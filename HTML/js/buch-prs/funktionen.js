@@ -42,6 +42,66 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-8)
 
         // book prs-12 mathegy10-prs:
+        // shared with prs-8: Funktion = تابع, Nullstelle = صفر تابع, Parabel = پارابول, Scheitel = رأس, Periode = دوره (detektiv);
+        // new: Umkehrfunktion = تابع معکوس, Grundfunktion = تابع اساسی, Bogenmaß = رادیان, Amplitude = دامنه, Mittellinie = خط وسط,
+        // Polstelle = قطب, Vorzeichenwechsel = تغییر علامه, Vielfachheit = مرتبهٔ تکرار, Halbwertszeit = نیمه‌عمر (estelahat.md prs-12)
+        // cover (lb4-4), einheitskreis, sinus (lb1-2)
+        'Graphen der Grundfunktionen': 'گراف‌های توابع اساسی',
+        'Abspielen': 'پخش', 'Anhalten': 'توقف', 'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Einheitskreis und Sinuskurve': 'دایرهٔ واحد و منحنی ساین',
+        'Amplitude $a$': 'دامنه $a$', 'Faktor $b$ (Periode $\\tfrac{2\\pi}{b}$)': 'ضریب $b$ (دوره $\\tfrac{2\\pi}{b}$)',
+        'Verschiebung $c$ nach rechts': 'انتقال $c$ به طرف راست', 'Verschiebung $d$ nach oben': 'انتقال $d$ به طرف بالا',
+        'Sinusfunktion mit Parametern': 'تابع ساین با پارامترها',
+        // tageslaenge (lb1-2): the months (the date of the slider is a rule)
+        'Tag des Jahres': 'روز سال', 't in Tagen': 't به روز', 'Stunden': 'ساعت', 'Tageslänge in Dresden': 'طول روز در درسدن',
+        'Jan': 'جنوری', 'Feb': 'فبروری', 'Mär': 'مارچ', 'Apr': 'اپریل', 'Mai': 'می', 'Jun': 'جون', 'Jul': 'جولای', 'Aug': 'اگست',
+        'Sep': 'سپتمبر', 'Okt': 'اکتوبر', 'Nov': 'نومبر', 'Dez': 'دسمبر',
+        // umkehr, expgleichung (lb4-1)
+        'Funktion und Umkehrfunktion, gespiegelt an y = x': 'تابع و تابع معکوس آن، منعکس‌شده نسبت به y = x',
+        'Basis $a$': 'قاعدهٔ $a$', 'rechte Seite $b$': 'طرف راست $b$', 'Lösen': 'حل کردن',
+        'Die Basis muss positiv und von 1 verschieden sein.': 'قاعده باید مثبت و مخالف 1 باشد.',
+        // parameter (GY 9/10)
+        'Grundfunktion': 'تابع اساسی', 'Grundfunktion und veränderte Funktion': 'تابع اساسی و تابع تغییر یافته',
+        'Das ist die Grundfunktion selbst.': 'این خود تابع اساسی است.',
+        // graphquiz (lb4-4)
+        'Graph, zu dem der Term gesucht ist': 'گرافی که افادهٔ آن خواسته شده است', 'Nächster Graph': 'گراف بعدی',
+        // parabel (GY 9)
+        'Streckfaktor $a$': 'ضریب کشش $a$', 'Verschiebung nach rechts $d$': 'انتقال به طرف راست $d$', 'Verschiebung nach oben $e$': 'انتقال به طرف بالا $e$',
+        'Parabel mit verschiebbarem Scheitelpunkt': 'پارابول با رأس قابل حرکت',
+        'Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.': 'برای $a = 0$ گراف پارابول نیست، بلکه یک خط مستقیم است.',
+        // parabelschar (GY 9/10)
+        'Funktionenschar': 'خانوادهٔ توابع', 'Parameter': 'پارامتر', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'خانوادهٔ پارابول‌ها با یک عضو برجسته',
+        // ganzrational (GY 11)
+        'Vielfachheit': 'مرتبهٔ تکرار', 'Vielfachheit kleiner': 'مرتبهٔ تکرار کمتر', 'Vielfachheit größer': 'مرتبهٔ تکرار بیشتر', 'Faktor $a$': 'جزء ضربی $a$',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.':
+            'صفرهای تابع را روی محور $x$ بکشید. مرتبهٔ تکرار 0 جزء ضربی خطی را حذف می‌کند.',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'تابع کثیرالحدود با صفرهای قابل حرکت',
+        // potenzfunktion (GY 9): the rows of its table (Definitionsbereich … Monotonie are prs-8 words)
+        'Exponent': 'طاقت‌نما', 'Verwandte zeigen': 'نشان دادن توابع هم‌خانواده', 'Graph einer Potenzfunktion': 'گراف یک تابع طاقتی',
+        'Nullstelle': 'صفر تابع', 'Polstelle': 'قطب', 'Gemeinsame Punkte': 'نقاط مشترک',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'ندارد، $f$ فقط برای $x \\geq 0$ تعریف شده است',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': 'متناظر محوری نسبت به محور $y$، زیرا $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'متناظر مرکزی نسبت به مبدأ، زیرا $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': 'برای $x \\geq 0$ صعودی', 'steigt überall': 'در همه جا صعودی',
+        'fällt für $x < 0$, steigt für $x > 0$': 'برای $x < 0$ نزولی، برای $x > 0$ صعودی',
+        'steigt für $x < 0$, fällt für $x > 0$': 'برای $x < 0$ صعودی، برای $x > 0$ نزولی',
+        'fällt für $x < 0$ und fällt für $x > 0$': 'برای $x < 0$ نزولی و برای $x > 0$ نزولی',
+        '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$، بدون تغییر علامه', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$، با تغییر علامه',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'قایم $x = 0$، افقی $y = 0$',
+        // extremwert (GY 9): the units leave the formulas
+        'Aufgabe': 'سؤال', 'Seite $x$': 'ضلع $x$', 'Flächeninhalt in Abhängigkeit von x': 'مساحت به حیث تابعی از x', 'MAUER': 'دیوار',
+        'x in m': 'x به متر', 'x in cm': 'x به سانتی‌متر',
+        'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.':
+            'کمیت هدف $A = x \\cdot (40 - 2x)$، شرط فرعی: طول کتاره $x + (40 - 2x) + x = 40$.',
+        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'حد اعظمی: $x = 10$ متر، عرض $20$ متر، $A = 200$ متر مربع.',
+        'Such die größte Fläche. Sie liegt am Scheitel der Parabel.': 'بزرگترین مساحت را دریابید. آن در رأس پارابول قرار دارد.',
+        'Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.': 'کمیت هدف $A = x \\cdot y$، شرط فرعی $2x + 2y = 24$، پس $y = 12 - x$.',
+        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'حد اعظمی: مربع با طول ضلع $6$ سانتی‌متر، $A = 36$ سانتی‌متر مربع.',
+        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'کدام مستطیل با محیط $24$ سانتی‌متر بزرگترین مساحت را دارد؟',
+        // wachstum (lb1-1): presets, sliders, the coloured labels of "Eigene Werte"
+        'Sparen': 'پس‌انداز', 'Kernzerfall': 'تجزیهٔ هسته‌ای', 'Eigene Werte': 'قیمت‌های خودتان', 'Lineares und exponentielles Wachstum': 'رشد خطی و نمایی',
+        'Startwert $a$': 'قیمت آغازین $a$', 'linear: Änderung $m$ pro Schritt': 'خطی: تغییر $m$ در هر گام', 'exponentiell: Faktor $q$': 'نمایی: ضریب $q$',
+        'Zeitraum': 'مدت زمان', 'linear:': 'خطی:', 'exponentiell:': 'نمایی:', 'Jahre': 'سال‌ها', 'Tage': 'روز', 'Schritte': 'گام‌ها',
+        'Verdopplungszeit': 'زمان دو برابر شدن', 'Halbwertszeit': 'نیمه‌عمر',
         // (end prs-12)
     },
     phrase: [
@@ -93,6 +153,37 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-8)
 
         // book prs-12 mathegy10-prs:
+        // einheitskreis, sinus (lb1-2)
+        ['$ im Bogenmaß · ', '$ به رادیان · '], ['Amplitude $|a| = ', 'دامنه $|a| = '], [' · Periode $p = ', ' · دوره $p = '],
+        ['$ · Mittellinie $y = ', '$ · خط وسط $y = '], ['$ · Wertebereich $', '$ · ساحهٔ قیمت‌ها $'],
+        // umkehr (lb4-1): the point and its mirror image (the point rule of js/buch-prs.js writes P(1,5; 2,25))
+        [' · Der Punkt $P(', ' · نقطهٔ $P('], [')$ auf $f$ wird zum Punkt $P\'(', ')$ روی $f$ به نقطهٔ $P\'('], [')$ auf $f^{-1}$.', ')$ روی $f^{-1}$ تبدیل می‌شود.'],
+        // expgleichung (lb4-2)
+        ['Probe: $', 'امتحان: $'],
+        // parabel, parabelschar, extremwert (GY 9/10)
+        ['eine (doppelte) Nullstelle: $x = ', 'یک صفر (مضاعف): $x = '], ['Nullstellen: $', 'صفرهای تابع: $'],
+        ['Scheitelpunktform: $', 'شکل رأس: $'], ['$ · Scheitel $S(', '$ · رأس $S('], ['Normalform: $', 'شکل نورمال: $'],
+        ['$ für $', '$ برای $'], [' · Scheitel $(', ' · رأس $('],
+        ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', 'محوطهٔ مستطیلی کنار دیوار با 40 متر کتاره'],
+        ['Rechteck mit festem Umfang 24 cm', 'مستطیل با محیط ثابت 24 سانتی‌متر'],
+        // parameter (GY 9/10): the slider labels (the sentence "Der Graph ist …" is a rule)
+        [': strecken in $y$-Richtung', ': کشیدن در جهت $y$'], [': verschieben in $y$-Richtung', ': انتقال در جهت $y$'],
+        [': stauchen in $x$-Richtung', ': فشردن در جهت $x$'], [': verschieben in $x$-Richtung', ': انتقال در جهت $x$'],
+        ['mit $c = 0$ ist $g(x) = f(0)$ konstant', 'با $c = 0$، $g(x) = f(0)$ ثابت است'],
+        // ganzrational (GY 11)
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'بدون تغییر علامه، گراف با محور $x$ <b>تماس دارد</b>'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'تغییر علامه، گراف محور $x$ را <b>هموار</b> قطع می‌کند (نقطهٔ زینی)'],
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'تغییر علامه، گراف محور $x$ را <b>قطع می‌کند</b>'],
+        ['$ · Grad $', '$ · درجه $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'برای $x \\to +\\infty$ داریم $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$، برای $x \\to -\\infty$ داریم $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'فقط جزء جمع با بزرگترین طاقت تعیین‌کننده است: $'],
+        // wachstum (lb1-1): the two models and the sentences under the plot (the time units are rules)
+        ['einfache Zinsen (30 € pro Jahr)', 'ربح ساده (30 یورو در سال)'], ['Zinseszins (3 % pro Jahr)', 'ربح مرکب (3 % در سال)'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'خطی: هر روز 6,25 واحد فیصدی کمتر'], ['Jod-131: Halbwertszeit 8 Tage', 'ید-131: نیمه‌عمر 8 روز'],
+        ['$ — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', '$ — در هر گام در <b>همان ضریب</b> ضرب می‌شود'],
+        ['$ — in jedem Schritt ', '$ — در هر گام '], ['geht <b>gleich viel</b> weg', '<b>به همان اندازه</b> کم می‌شود'],
+        ['kommt <b>gleich viel</b> hinzu.', '<b>به همان اندازه</b> اضافه می‌شود.'],
+        [', das sind ', '، یعنی '], [' % pro Schritt. ', ' % در هر گام. '], ['Verdopplungszeit: $', 'زمان دو برابر شدن: $'], ['Halbwertszeit: $', 'نیمه‌عمر: $'],
         // (end prs-12)
     ],
     rule: [
@@ -111,6 +202,40 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-8)
 
         // book prs-12 mathegy10-prs:
+        // tageslaenge (lb1-2): the date of the slider ("21. Jun" → «21 جون») and the sentence under the plot
+        [/^(\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)$/, (m, d, mo) => d + ' ' + ({ Jan: 'جنوری', Feb: 'فبروری', 'Mär': 'مارچ', Apr: 'اپریل',
+            Mai: 'می', Jun: 'جون', Jul: 'جولای', Aug: 'اگست', Sep: 'سپتمبر', Okt: 'اکتوبر', Nov: 'نومبر', Dez: 'دسمبر' })[mo]],
+        [/\$ · am (\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez): <b>(\d+) h (\d+) min<\/b> Tageslicht/g, (m, d, mo, h, mi) => '$ · در ' + d + ' ' +
+            ({ Jan: 'جنوری', Feb: 'فبروری', 'Mär': 'مارچ', Apr: 'اپریل', Mai: 'می', Jun: 'جون', Jul: 'جولای', Aug: 'اگست', Sep: 'سپتمبر', Okt: 'اکتوبر',
+                Nov: 'نومبر', Dez: 'دسمبر' })[mo] + ': <b>' + h + ' ساعت و ' + mi + ' دقیقه</b> روشنی روز'],
+        // expgleichung (lb4-2): "Keine Lösung: $2^x$ ist immer positiv, kann also nie $-3$ werden."
+        [/Keine Lösung: \$([^$]*)\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g,
+            (m, a, b) => 'حل ندارد: $' + a + '^x$ همیشه مثبت است، پس هرگز $' + b + '$ نمی‌شود.'],
+        // parameter (GY 9/10): "Der Graph ist A, B." → «گراف A، B است.»; the pieces of the list
+        [/Der Graph ist ([^<]*)\.(?=<\/p>)/g, (m, t) => 'گراف ' + t.replace(/, (?=gespiegelt|in \$|um \$|mit \$c)/g, '، ') + ' است.'],
+        [/gespiegelt an der \$([xy])\$-Achse und mit \$([^$]+)\$ (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => 'نسبت به محور $' + ax + '$ منعکس و با ضریب $' + f + '$ ' + (w === 'gestreckt' ? 'کشیده' : 'فشرده') + ' شده'],
+        [/gespiegelt an der \$([xy])\$-Achse, in \$x\$-Richtung mit Faktor (\$[^$]+\$)/g,
+            (m, ax, f) => 'نسبت به محور $' + ax + '$ منعکس و در جهت $x$ با ضریب ' + f + ' تغییر یافته'],
+        [/gespiegelt an der \$([xy])\$-Achse/g, (m, ax) => 'نسبت به محور $' + ax + '$ منعکس شده'],
+        [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$) (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => 'در جهت $' + ax + '$ با ضریب ' + f + ' ' + (w === 'gestreckt' ? 'کشیده' : 'فشرده') + ' شده'],
+        [/um \$([^$]+)\$ nach (links|rechts|oben|unten) verschoben/g,
+            (m, c, d) => '$' + c + '$ واحد به طرف ' + { links: 'چپ', rechts: 'راست', oben: 'بالا', unten: 'پایین' }[d] + ' انتقال یافته'],
+        // parabel (GY 9): no zeros
+        [/keine Nullstellen: Der Scheitel liegt (über|unter) der \$x\$-Achse und die Parabel ist nach (oben|unten) geöffnet\./g,
+            (m, l, o) => 'صفر ندارد: رأس ' + (l === 'über' ? 'بالای' : 'پایین') + ' محور $x$ است و دهانهٔ پارابول به طرف ' + (o === 'oben' ? 'بالا' : 'پایین') + ' باز است.'],
+        // ganzrational (GY 11): "$x = 1$: doppelt → …" → «$x = 1$: مرتبهٔ تکرار 2 → …»
+        [/\$: (einfach|doppelt|dreifach|vierfach|fünffach|sechsfach|siebenfach|achtfach|neunfach) → /g,
+            (m, w) => '$: مرتبهٔ تکرار ' + (['einfach', 'doppelt', 'dreifach', 'vierfach', 'fünffach', 'sechsfach', 'siebenfach', 'achtfach', 'neunfach'].indexOf(w) + 1) + ' → '],
+        // extremwert (GY 9): "Jetzt: A(6) = 6 · 28 = 168 m²" and the slider value "3 cm" with the units out of TeX ("6 m" is a prs-8 rule)
+        [/Jetzt: \$(A\([^$]*?)\\,\\text\{(c?m)\}\^2\$/g, (m, t, u) => 'اکنون: $' + t + '$ ' + (u === 'cm' ? 'سانتی‌متر مربع' : 'متر مربع')],
+        [/^(\d+(?:,\d+)?) cm$/, '$1 سانتی‌متر'],
+        // wachstum (lb1-1): the time unit of the presets after a number (slider, "Nach $16$ Tagen …", "Halbwertszeit: $8$ Tage.")
+        [/^(\d+) (Jahre|Tage|Schritte)$/, (m, n, u) => n + ' ' + { Jahre: 'سال', Tage: 'روز', Schritte: 'گام' }[u]],
+        [/\. Nach (\$[^$]*\$) (Jahre|Tage|Schritte)n wäre alles verbraucht\./g,
+            (m, x, u) => '. بعد از ' + x + ' ' + { Jahre: 'سال', Tage: 'روز', Schritte: 'گام' }[u] + ' همه چیز تمام می‌شد.'],
+        [/(: \$[^$]*\$ )(Jahre|Tage|Schritte)\./g, (m, a, u) => a + { Jahre: 'سال', Tage: 'روز', Schritte: 'گام' }[u] + '.'],
         // (end prs-12)
     ]
 });
