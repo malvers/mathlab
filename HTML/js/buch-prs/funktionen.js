@@ -48,7 +48,7 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // cover (lb4-4), einheitskreis, sinus (lb1-2)
         'Graphen der Grundfunktionen': 'گراف‌های توابع اساسی',
         'Abspielen': 'پخش', 'Anhalten': 'توقف', 'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Einheitskreis und Sinuskurve': 'دایرهٔ واحد و منحنی ساین',
-        'Amplitude $a$': 'دامنه $a$', 'Faktor $b$ (Periode $\\tfrac{2\\pi}{b}$)': 'ضریب $b$ (دوره $\\tfrac{2\\pi}{b}$)',
+        'Amplitude $a$': 'دامنه $a$', 'Faktor $b$ (Periode $\\tfrac{2\\pi}{b}$)': 'ضریب $b$، دوره $\\tfrac{2\\pi}{b}$',
         'Verschiebung $c$ nach rechts': 'انتقال $c$ به طرف راست', 'Verschiebung $d$ nach oben': 'انتقال $d$ به طرف بالا',
         'Sinusfunktion mit Parametern': 'تابع ساین با پارامترها',
         // tageslaenge (lb1-2): the months (the date of the slider is a rule)
