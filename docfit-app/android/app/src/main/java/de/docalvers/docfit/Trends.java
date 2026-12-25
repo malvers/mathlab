@@ -132,7 +132,7 @@ final class Trends {
     }
 
     /** The moving average's name in the legend under the steps chart, and in the readout of a picked day. */
-    static final String STEP_MEAN_LEGEND = "Ø 7 Tage (gleitend)", STEP_MEAN_WORD = "Ø 7 Tage";
+    static final String STEP_MEAN_LEGEND = "⌀ 7 Tage (gleitend)", STEP_MEAN_WORD = "⌀ 7 Tage";
 
     /**
      * The 7-day moving average of the steps (Doc, 25.12.2026: "in der Grafik einen 7 Tage Moving Average", "7 Tage

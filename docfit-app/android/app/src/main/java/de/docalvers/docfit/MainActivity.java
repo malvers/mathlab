@@ -5028,13 +5028,21 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(stepsBig, lp);
         // right under it the mean per day over all days, clearly readable (Doc, 25.12.2026: "den Durchschnitt deutlich
         // besser sichtbar", "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind"):
-        // "Ø 7.420 · 41 Tage" - the number in the ink its steps have in the list
+        // "⌀ 7.420 · 41 Tage" - the number in the ink its steps have in the list. The sign is the round diameter sign
+        // (Doc, 25.12.2026: "das Durchschnittszeichen sieht irgendwie doof aus" - Roboto's oval "Ø" beside Orbitron's
+        // square digits), muted like the days. Orbitron has no "⌀": Android draws it from Noto Sans Symbols, 0.116 to
+        // 0.586 em over the baseline - its middle (0.351 em) where a DigitsView puts the digits' middle (0.36 em), so
+        // in a DigitsView of its own the sign stands centred on the number; 34 sp makes it about 4/5 of the digits'
+        // height (0.47 · 34 ≈ 16 sp beside 0.72 · 28 ≈ 20 sp)
         LinearLayout meanRow = new LinearLayout(this);
         meanRow.setGravity(Gravity.CENTER);
-        meanRow.addView(text("Ø", 24, TEXT, false));
+        DigitsView avg = new DigitsView(this, orbitron, 34, MUTED);
+        avg.setTight(true);
+        avg.setText("⌀");
+        meanRow.addView(avg);
         stepsMean = new DigitsView(this, orbitron, 28, TEXT);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = dp(8);
+        lp.leftMargin = dp(6);
         meanRow.addView(stepsMean, lp);
         stepsMeanDays = text("", 17, MUTED, false);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -5062,17 +5070,19 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(2);
         page.addView(stepsKcal, lp);
+        // a muted line only when there is something to say (a problem, a member's "Docs Schritte"); no goal any more
+        // (Doc, 25.12.2026: "Da steht Ziel 8000, das kann man weglassen") - the days' "Ziel erreicht" stays
         stepsLine = text("", 14, MUTED, false);
         stepsLine.setGravity(Gravity.CENTER);
         stepsLine.setMaxLines(2);
+        stepsLine.setVisibility(View.GONE);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(4);
         page.addView(stepsLine, lp);
         stepsBig.setOnClickListener(v -> onStepsTapped());   // read again (or ask)
 
-        page.addView(sectionHead("TAGE", null, null), headParams());
-
-        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway
+        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway; no
+        // "TAGE" heading over them (Doc, 25.12.2026: "steht als Überschrift Tage ... Können wir weglassen")
         stepsAdapter = new StepsAdapter();
         RecyclerView rv = new RecyclerView(this);
         rv.setLayoutManager(new LinearLayoutManager(this));
@@ -5080,7 +5090,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         rv.setPadding(0, 0, 0, dp(64));
         rv.setClipToPadding(false);
         stepsDaysEmpty = emptyText("Noch keine Tage gesammelt.");
-        page.addView(listBox(rv, stepsDaysEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        lp.topMargin = dp(24);
+        page.addView(listBox(rv, stepsDaysEmpty), lp);
         relistStepDays();
         paintStepsHead();
         paintStepsAsk();
@@ -5090,7 +5102,6 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** The big number of the "Schritte" tab and the line under it, from LiveSteps (or the kept day). */
     private void paintStepsHead() {
         if (stepsBig == null) return;
-        String goal = "Ziel " + Steps.number(Steps.GOAL);
         stepsKm.setVisibility(View.GONE);
         stepsKcal.setVisibility(View.GONE);
         stepsMeanRow.setVisibility(View.GONE);
@@ -5099,14 +5110,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
-            stepsLine.setText("Schritte erst ab Android 14");
+            sayStepsLine("Schritte erst ab Android 14");
             return;
         }
         if (!look && !Steps.allowed(this)) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
-            stepsLine.setText(goal);
+            sayStepsLine(null);   // the request card above says what is missing
             return;
         }
         long n = stepsShown >= 0 && !look ? stepsShown : stepDays.get(LocalDate.now());
@@ -5127,7 +5138,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
         // the mean per day of all days of the list, today with them (Doc, 25.12.2026: "den Tagesdurchschnitt über
-        // alle"), only those with steps (Steps.allMean), and how many they are (Steps.allDays); none yet: only the goal
+        // alle"), only those with steps (Steps.allMean), and how many they are (Steps.allDays); none yet: no row
         long mean = stepDays.allMean();
         if (mean >= 0) {
             stepsMean.setText(Steps.number(mean));
@@ -5135,7 +5146,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             stepsMeanDays.setText("· " + Steps.daysText(stepDays.allDays()));
             stepsMeanRow.setVisibility(View.VISIBLE);
         }
-        stepsLine.setText(look ? "Docs Schritte · " + goal : stepsProblem != null ? stepsProblem : goal);
+        sayStepsLine(look ? "Docs Schritte" : stepsProblem);
+    }
+
+    /** The muted line under today's steps: shown only with something to say (null or empty: gone). */
+    private void sayStepsLine(String s) {
+        stepsLine.setText(s == null ? "" : s);
+        stepsLine.setVisibility(s == null || s.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     /**

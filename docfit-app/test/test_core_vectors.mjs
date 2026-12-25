@@ -135,7 +135,7 @@ same('steps.allDays', 3, S.allDays({ '2026-12-25': 3000, '2026-12-24': 6000, '20
 same('steps.allDays none', [0, 0, 1], [S.allDays(new Map()), S.allDays({ '2026-12-25': 0, '2026-12-24': null }),
     S.allDays(new Map([['2026-12-25', 12]]))]);
 same('steps.daysText', ['1 Tag', '2 Tage', '41 Tage', '1.000 Tage'], [1, 2, 41, 1000].map(S.daysText));
-same('steps.meanNames', ['Ø 7 Tage (gleitend)', 'Ø 7 Tage'], [C.Trends.STEP_MEAN_LEGEND, C.Trends.STEP_MEAN_WORD]);
+same('steps.meanNames', ['⌀ 7 Tage (gleitend)', '⌀ 7 Tage'], [C.Trends.STEP_MEAN_LEGEND, C.Trends.STEP_MEAN_WORD]);
 // the moving average's smooth line: the same slopes as the app's History.tangents
 for (const [i, c] of ST.tangents.entries()) same('tangents[' + i + ']', c.m, H.tangents(c.x, c.y));
 same('tangents count', 6, ST.tangents.length);

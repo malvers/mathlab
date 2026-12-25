@@ -154,7 +154,7 @@ final class HistoryChart extends View {
     }
 
     /**
-     * ... and its name for the readout ({@code word}, e.g. "Ø 7 Tage": a line of its own); null - the two series are
+     * ... and its name for the readout ({@code word}, e.g. "⌀ 7 Tage": a line of its own); null - the two series are
      * one reading, written as a pair ("128/82"). A named one is an average (the steps' 7-day moving average): a
      * stronger, smooth line over the first series, without dots.
      */

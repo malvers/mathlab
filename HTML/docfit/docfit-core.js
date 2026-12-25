@@ -695,7 +695,7 @@
     /**
      * The phone counts the steps (Health Connect's sum per local calendar day) and syncs one docfit_steps row per day;
      * the web only reads them. A day is 'YYYY-MM-DD' in the local time zone, as the phone keeps it. The same numbers as
-     * the app: the goal 8.000, "Ø 7.420 · 41 Tage" = the mean of all days with steps and how many, "Ø 7 Tage (gleitend)" = the
+     * the app: the goal 8.000, "⌀ 7.420 · 41 Tage" = the mean of all days with steps and how many, "⌀ 7 Tage (gleitend)" = the
      * moving average of the seven days up to and with a day, only days with steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
      * horizontal term, 0.5 kcal per kg and km - see Steps.java for the sources).
      */
@@ -782,7 +782,7 @@
         },
         /** how many days allMean is over: the stored days with steps (a 0 or nothing does not count) - "· 41 Tage" */
         allDays: stored => [...(stored instanceof Map ? stored.values() : Object.values(stored))].filter(n => n > 0).length,
-        /** "1 Tag", "41 Tage" - after the mean on the tab: "Ø 7.420 · 41 Tage" (Doc, 25.12.2026: "wie viele Tage") */
+        /** "1 Tag", "41 Tage" - after the mean on the tab: "⌀ 7.420 · 41 Tage" (Doc, 25.12.2026: "wie viele Tage") */
         daysText: days => Steps.number(days) + (days === 1 ? ' Tag' : ' Tage'),
         reached: n => n >= Steps.GOAL,
         ofGoal: n => (n <= 0 ? 0 : Math.min(100, Math.floor(n * 100 / Steps.GOAL))),
@@ -924,8 +924,8 @@
             return out;
         },
         /** the moving average's name in the legend under the steps chart and in the readout of a picked day */
-        STEP_MEAN_LEGEND: 'Ø 7 Tage (gleitend)',
-        STEP_MEAN_WORD: 'Ø 7 Tage',
+        STEP_MEAN_LEGEND: '⌀ 7 Tage (gleitend)',
+        STEP_MEAN_WORD: '⌀ 7 Tage',
         /**
          * the 7-day moving average of the steps (Trends.stepMeans - Doc, 25.12.2026: "In der Grafik 7 Tage gleitend"),
          * oldest first: at each day with steps the mean of the seven days up to and with it (Steps.weekMean, days

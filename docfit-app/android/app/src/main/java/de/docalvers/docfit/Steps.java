@@ -100,7 +100,7 @@ final class Steps {
 
     /**
      * The steps per day of the {@link #WEEK_DAYS} days up to and with {@code day}, from the stored days (StepDays, the
-     * numbers of the list of the "Schritte" tab) - the moving average "Ø 7 Tage" in Verlauf (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"). Only days with steps count: a day
+     * numbers of the list of the "Schritte" tab) - the moving average "⌀ 7 Tage" in Verlauf (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"). Only days with steps count: a day
      * without a value (not stored, or 0 - before the phone counted, or not given by Health Connect) is left out
      * instead of counting as 0, so it does not pull the mean down. {@code day} itself is in it, today too, as it stands
      * so far - the mean of the days the list shows (Doc, 02.12.2026, on a mean of only the days before: "das stimmt
@@ -120,7 +120,7 @@ final class Steps {
     }
 
     /**
-     * The steps per day of all stored days, today with them as it stands so far - "Ø 7.420 · 41 Tage" on the
+     * The steps per day of all stored days, today with them as it stands so far - "⌀ 7.420 · 41 Tage" on the
      * "Schritte" tab (Doc, 25.12.2026: "den Tagesdurchschnitt über alle", "in der Anzeige von Schritte heute ... den
      * Gesamtdurchschnitt"). Days without steps are left out as in {@link #weekMean}; -1 without any.
      */
@@ -146,7 +146,7 @@ final class Steps {
     }
 
     /**
-     * "1 Tag", "41 Tage" - how many days a mean is over; on the "Schritte" tab after the mean: "Ø 7.420 · 41 Tage"
+     * "1 Tag", "41 Tage" - how many days a mean is over; on the "Schritte" tab after the mean: "⌀ 7.420 · 41 Tage"
      * (Doc, 25.12.2026: "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind").
      */
     static String daysText(int days) {

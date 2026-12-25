@@ -188,8 +188,8 @@ public class TrendsTest {
 
     @Test
     public void movingAverageNames() {
-        assertEquals("Ø 7 Tage (gleitend)", Trends.STEP_MEAN_LEGEND);
-        assertEquals("Ø 7 Tage", Trends.STEP_MEAN_WORD);
+        assertEquals("⌀ 7 Tage (gleitend)", Trends.STEP_MEAN_LEGEND);
+        assertEquals("⌀ 7 Tage", Trends.STEP_MEAN_WORD);
     }
 
     @Test

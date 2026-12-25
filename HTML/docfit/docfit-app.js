@@ -219,7 +219,7 @@
 
     /**
      * Today's steps big - red over orange to green at the goal (Palette.stepInk), gold and glittering from the goal on -
-     * with the distance and the walking's kcal (or what is missing for them), the goal and "Ø 7.420 · 41 Tage"
+     * with the distance and the walking's kcal (or what is missing for them) and "⌀ 7.420 · 41 Tage"
      * (Steps.allMean / allDays: over all days with steps); below one row per day, newest first: the date ("· heute"), "Ziel erreicht" with a gold star or
      * how much of the goal, the steps in their ink and small under them km and kcal at the weight of that day. The
      * phone counts (Health Connect) and syncs one docfit_steps row per day; the page only reads, so today is the
@@ -254,14 +254,13 @@
         $('stepsKcal').textContent = hint ? kcal : '';
         $('stepsKcal').hidden = !hint || !kcal;
         $('stepsKcal').classList.toggle('hint', hint);
-        // "Ø 7.420 · 41 Tage": the mean over all days with steps and how many they are (Doc, 25.12.2026)
+        // "⌀ 7.420 · 41 Tage": the mean over all days with steps and how many they are (Doc, 25.12.2026)
         const mean = S.allMean(stored);
         $('stepsMeanRow').hidden = mean < 0;
         if (mean >= 0) {
             CyberClock.digits($('stepsMean'), S.number(mean), { style: { color: rgb(S.color(mean, ...inks)) } });
             $('stepsMeanDays').textContent = '· ' + S.daysText(S.allDays(stored));
         }
-        $('stepsLine').textContent = 'Ziel ' + S.number(S.GOAL);
         // where the number comes from: the web cannot count, it shows the phone's last sum of today
         $('stepsFrom').textContent = todayRow
             ? 'vom Phone' + (todayRow._updated ? ' · Stand ' + C.Times.clock(todayRow._updated) + ' Uhr' : '')
@@ -566,7 +565,7 @@
      * before. Points { time, value, label? }, oldest first.
      * opt: goals [{ value, label }], second (a second series in phi green under the first, e.g. the diastolic - the
      * readout and the row write both as "128/82"), secondWord (the second series is a thing of its own, named by this
-     * word in the readout - the steps' "Ø 7 Tage" -, so no "a/b" and the row only for the first; an average, so a
+     * word in the readout - the steps' "⌀ 7 Tage" -, so no "a/b" and the row only for the first; an average, so a
      * stronger, smooth line over the first series, without dots), decimals (of
      * the axis values, as History.decimals), fmt (how a value
      * is written without its unit; decimals without), unit ("kg", "mmHg"; none without), width / height (the drawn size
@@ -1348,7 +1347,7 @@
     /**
      * The steps card of Verlauf, as the app's (MainActivity.refreshHist; Doc, 04.12.2026: the step counter online too):
      * the phone's steps per day (docfit_steps - the phone counts and syncs them, the web only reads), the
-     * 7-day moving average "Ø 7 Tage (gleitend)" as a smooth second line (Trends.stepMeans: the seven days up to and
+     * 7-day moving average "⌀ 7 Tage (gleitend)" as a smooth second line (Trends.stepMeans: the seven days up to and
      * with each day, only days with steps, from the seventh day on), the goal 8.000 as a solid line; on top the newest day with its distance, under it its walking kcal at
      * the weight of that day - both from Doc's profile and weigh-ins, as on the phone (or what is missing for them).
      * The legend names the average's newest value. A finished day with 0 counts as not measured: a gap. Null without any step row.
