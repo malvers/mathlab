@@ -97,7 +97,9 @@
     // after the pieces: a calculation written as plain text inside a Dari sentence ("4700 + 1300 = 6000") runs left to
     // right in its own isolate (U+2066 … U+2069) - in a right-to-left line the bidi algorithm would show "6000 = 1300 + 4700"
     // (the artefact of the Afghan teacher guides, tools/buch-prs/estelahat.md 1.2); TeX ($…$), parked tags and labels stay
-    const POST = [[/^[\s\S]*$/, s => isolate(s)]];
+    // and the thin U+202F the German widgets group thousands with becomes U+00A0 (U+202F is almost invisible in Vazirmatn;
+    // both are bidi class CS) - only here, at the end: the module rules still see the German string as it was written
+    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0']];
 
     // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □) joined by operators
     const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□])';
@@ -122,7 +124,8 @@
         for (let n; (n = tw.nextNode());) if (ARABIC.test(n.data) && /\d/.test(n.data)) todo.push(n);
         todo.forEach(n => { const v = isolate(n.data); if (v !== n.data) n.data = v; });
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
+    if (typeof NodeFilter === 'undefined' || !document.createTreeWalker) { /* tools/buch-en/check.mjs reads the rules only */ }
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
     else isolateText(document.body);
 
     // ---------- the module files ----------
@@ -204,7 +207,7 @@
         // of one number with at most € or %, so an SVG path or a decimal point is never touched
         if (typeof s === 'string' && THOU.test(s)) return thou(s);
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
         if (dirty) compile();
         const m = memo[kind];
         let r = m.get(s);

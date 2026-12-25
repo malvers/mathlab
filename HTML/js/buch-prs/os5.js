@@ -149,8 +149,8 @@ window.BuchPRS && BuchPRS.add('os5', {
         ['Durch 2, aber nicht durch 3 teilbar.', 'بر 2 قابل تقسیم است، اما بر 3 نه.'], ['Durch 3, aber nicht durch 2 teilbar.', 'بر 3 قابل تقسیم است، اما بر 2 نه.'],
         ['Weder durch 2 noch durch 3 teilbar.', 'نه بر 2 قابل تقسیم است و نه بر 3.'], ['<b>Alle Teiler</b> (', '<b>همهٔ قاسم‌ها</b> ('],
         // rundenos5 (the same pieces as zahlenstrahl5 in gy5.js)
-        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'اگر 5، 6، 7، 8 یا 9 باشد، <b>به بالا تقریب</b> می‌کنیم.'],
-        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'اگر 0، 1، 2، 3 یا 4 باشد، <b>به پایین تقریب</b> می‌کنیم.'],
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'اگر 5، 6، 7، 8 یا 9 باشد، <b>به بالا تقریب</b> می‌شود.'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'اگر 0، 1، 2، 3 یا 4 باشد، <b>به پایین تقریب</b> می‌شود.'],
         // wuerfelnetzos5
         ['<b>Kein Würfelnetz.</b>', '<b>شکل باز شدهٔ مکعب نیست.</b>'], ['<b>Ein Würfelnetz!</b>', '<b>یک شکل باز شدهٔ مکعب!</b>'],
         // bandos5
