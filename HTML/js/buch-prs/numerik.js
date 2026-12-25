@@ -12,11 +12,16 @@ window.BuchPRS && BuchPRS.add('numerik', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-13 mathegy11-prs:
+        // bisektion (wb2): Bisektion = روش تنصیف, Startintervall = انتروال آغازین, Mitte = وسط
+        'Bisektionsverfahren': 'روش تنصیف', 'Intervall halbieren': 'نصف کردن انتروال', '5 Schritte': '5 قدم',
+        'Schritt': 'قدم', 'Mitte $m$': 'وسط $m$', 'Breite': 'پهنا',
         // (end prs-13)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-13 mathegy11-prs:
+        // bisektion (wb2)
+        ['$ · Startintervall $', '$ · انتروال آغازین $'], ['$ mit $f(', '$ با $f('], ['$ und $f(', '$ و $f('],
         // (end prs-13)
     ],
     rule: [
