@@ -133,4 +133,16 @@ public class YouTubeTest {
         assertEquals("a &bogus; b", YouTube.unescape("a &bogus; b"));
         assertEquals("", YouTube.unescape(null));
     }
+
+    @Test
+    public void aListBecomesOneTemporaryPlaylist() {
+        assertEquals("https://www.youtube.com/watch_videos?video_ids=AbCdEfGhIjK,aaaaa-aa_aa",
+                YouTube.playlistUrl(java.util.Arrays.asList("AbCdEfGhIjK", "no", null, "aaaaa-aa_aa", "AbCdEfGhIjK")));
+        assertEquals(null, YouTube.playlistUrl(new java.util.ArrayList<>()));
+        java.util.List<String> many = new java.util.ArrayList<>();
+        for (int i = 0; i < 60; i++) many.add(String.format(java.util.Locale.ROOT, "video%06d", i));
+        String url = YouTube.playlistUrl(many);
+        assertEquals(50, url.split(",").length);
+        assertEquals(true, url.endsWith("video000049"));
+    }
 }

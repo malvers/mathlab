@@ -188,6 +188,11 @@ public class MainActivity extends Activity implements Player.Listener {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService lookups = Executors.newSingleThreadExecutor();
     private volatile YouTube.Request ytRequest;
+    /** "Liste in YouTube abspielen": the running preparation (another number = cancelled), and its button */
+    private volatile int handGen;
+    private boolean handing;
+    private TextView handBtn;
+    private static final String HAND_LABEL = "Liste in YouTube abspielen ↗", YT_APP = "com.google.android.youtube";
     private String certSha1;
     private final Runnable startCheck = () -> {
         if (playingVideo != null && ytState != ST_PLAYING && ytState != ST_BUFFERING && ytState != ST_PAUSED) {
@@ -261,6 +266,7 @@ public class MainActivity extends Activity implements Player.Listener {
         if (request != null) request.cancel();
         stopPlayback();
         ytGen++;
+        handGen++;
         YouTube.Request r = ytRequest;
         if (r != null) r.cancel();
         lookups.shutdownNow();
@@ -580,6 +586,15 @@ public class MainActivity extends Activity implements Player.Listener {
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, -2);
         pp.topMargin = px(12);
         listHead.addView(prow, pp);
+        // the YouTube app plays on in the background (Doc's Premium), which the embedded player must not
+        handBtn = button(HAND_LABEL, false);
+        handBtn.setOnClickListener(v -> {
+            if (handing) stopHandOver();
+            else handOver();
+        });
+        LinearLayout.LayoutParams hbp = new LinearLayout.LayoutParams(-1, -2);
+        hbp.topMargin = px(10);
+        listHead.addView(handBtn, hbp);
         listView.addHeaderView(listHead, null, false);
 
         // footer: nothing found / no list yet, then "Ausgeblendet (N)" with "wiederherstellen"
@@ -921,6 +936,87 @@ public class MainActivity extends Activity implements Player.Listener {
         if (songs.isEmpty()) return;
         hideKeyboard();
         playQueue(shuffle ? Queue.shuffled(songs, new Random(), true) : Queue.inOrder(songs, start, true), auto);
+    }
+
+    /**
+     * "Liste in YouTube abspielen": the shown songs, from the top, go to the YouTube app as one temporary playlist
+     * (at most 50). Videos not known yet are searched first and remembered - at most 50 searches per tap; without a
+     * key or after an error only known videos are taken.
+     */
+    private void handOver() {
+        final List<Song> songs = new ArrayList<>();
+        for (Liste.Item it : shown.songs) songs.add(it.song());
+        if (songs.isEmpty()) return;
+        hideKeyboard();
+        final int gen = ++handGen;
+        handing = true;
+        handBtn.setText("Abbrechen");
+        listSay("Stelle die Liste für YouTube zusammen …", 0);
+        final String key = ytKey(), pkg = getPackageName(), cert = certSha1(false);
+        lookups.execute(() -> {
+            java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>();
+            YouTube.Fail fail = null;
+            int searches = 0;
+            for (Song s : songs) {
+                if (gen != handGen) return;
+                if (ids.size() >= YouTube.PLAYLIST_MAX) break;
+                VideoCache.Entry e = videos.get(s.artist, s.title);
+                boolean known = e != null && (e.playable() || e.freshNone(System.currentTimeMillis()));
+                if (!known && !key.isEmpty() && fail == null && searches < YouTube.PLAYLIST_MAX) {
+                    searches++;
+                    final int n = ids.size();
+                    main.post(() -> {
+                        if (gen == handGen) listSay("Suche Videos für YouTube … " + n + " / "
+                                + Math.min(YouTube.PLAYLIST_MAX, songs.size()), 0);
+                    });
+                    try {
+                        e = lookup(s, key, pkg, cert, false);
+                    } catch (YouTube.Fail f) {
+                        fail = f;   // no further searches; the known videos still go
+                    }
+                }
+                if (e != null && e.playable()) ids.add(e.id);
+            }
+            final YouTube.Fail why = fail;
+            main.post(() -> {
+                if (gen == handGen && !isDestroyed()) handOverNow(new ArrayList<>(ids), why, key.isEmpty());
+            });
+        });
+    }
+
+    private void stopHandOver() {
+        if (!handing) return;
+        handGen++;
+        handing = false;
+        handBtn.setText(HAND_LABEL);
+        listSay("", 0);
+    }
+
+    private void handOverNow(List<String> ids, YouTube.Fail why, boolean noKey) {
+        handing = false;
+        handBtn.setText(HAND_LABEL);
+        String url = YouTube.playlistUrl(ids);
+        if (url == null) {
+            listSay(why != null ? why.getMessage() : noKey ? "Noch keine Videos bekannt – erst den YouTube-Schlüssel "
+                    + "in den Einstellungen einfügen." : "Auf YouTube nichts Abspielbares gefunden.", ALARM);
+            return;
+        }
+        if (!visible) {   // Android lets no app open another one from the background
+            listSay("Die Liste für YouTube ist fertig – nochmal tippen.", PHI);
+            return;
+        }
+        String done = ids.size() + (ids.size() == 1 ? " Song" : " Songs") + " an YouTube übergeben.";
+        listSay(why == null ? done : done + " " + why.getMessage(), why == null ? PHI : ALARM);
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        try {
+            startActivity(new Intent(i).setPackage(YT_APP));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(i);   // no YouTube app, or it does not take this link: the browser
+            } catch (ActivityNotFoundException e2) {
+                listSay("Kein Programm für YouTube gefunden.", ALARM);
+            }
+        }
     }
 
     private boolean isPlaying(Liste.Item it) {
@@ -1863,6 +1959,7 @@ public class MainActivity extends Activity implements Player.Listener {
      * {@code auto} = part of "Verlauf abspielen" / "Shuffle" / "weiter": a song without a playable video is skipped.
      */
     private void playSong(Song s, boolean auto) {
+        stopHandOver();   // a song tapped here must not wait behind its searches
         final int gen = ++ytGen;
         this.auto = auto;
         main.removeCallbacks(startCheck);

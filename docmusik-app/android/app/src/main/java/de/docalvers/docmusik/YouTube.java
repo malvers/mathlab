@@ -139,6 +139,23 @@ final class YouTube {
         }
     }
 
+    // ---------- a whole list for the YouTube app ----------
+
+    /** a temporary playlist takes at most this many videos */
+    static final int PLAYLIST_MAX = 50;
+
+    /**
+     * The link that YouTube turns into a temporary playlist of these videos (in this order, doubles and broken ids
+     * dropped, at most {@link #PLAYLIST_MAX}); null when none is left. Not officially documented by YouTube.
+     */
+    static String playlistUrl(List<String> ids) {
+        java.util.LinkedHashSet<String> ok = new java.util.LinkedHashSet<>();
+        for (String id : ids) {
+            if (ok.size() < PLAYLIST_MAX && id != null && ID.matcher(id).matches()) ok.add(id);
+        }
+        return ok.isEmpty() ? null : "https://www.youtube.com/watch_videos?video_ids=" + String.join(",", ok);
+    }
+
     // ---------- answer ----------
 
     /** The hits of a search.list answer, in YouTube's order; entries without a proper video id are dropped. */

@@ -83,6 +83,10 @@ Liste ist … Wie kann ich die jetzt abspielen? Ich sehe immer nur Verlauf." - s
   The videos the Mac already found (`youtube_id`, alternatives, bad ids) go into the app's video memory
   (`Liste.seed`), so those songs play without a search; the others are searched once with the app's YouTube key and
   remembered, as in the history. Without a key a running list jumps to the next song with a known video.
+- **"Liste in YouTube abspielen ↗"** (Doc, 25.12.2026: the music stopped when he left the app): hands the shown songs,
+  from the top, to the YouTube app as one temporary playlist (`watch_videos?video_ids=…`, at most 50), where Premium
+  plays on in the background. Unknown videos are searched first (at most 50 searches per tap, half a day's quota, then
+  remembered); a second tap cancels. The link is not officially documented by YouTube and not yet tried on the Pixel.
 - **✕**: hides the song at once, "„…“ ausgeblendet · Rückgängig" for 7 s; "Ausgeblendet (N)" under the last song
   lists them with "wiederherstellen". A ✕ on the playing song moves on to the next one. The change goes to the Mac
   (`POST /api/remove` / `/api/restore`, the same effect as the ✕ on the Mac page: `removed: true` in
