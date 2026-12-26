@@ -821,6 +821,59 @@ Decided 26.12.2026 (prs-14). Grade 12 = صنف دوازدهم, the last grade of
 
 ### prs-15 mathegy11lk-prs (Gymnasium 11 LK)
 
+Decided 26.12.2026 (prs-15, two translators: lb1-1 … lb3-3 and the start page by the first, lb4-1 … lb4-3 by the second). Leistungskurs =
+**کورس پیشرفته** (prs-13), grade 11 = صنف 11 (لیسه). Wherever the German LK chapter is word for word the Grundkurs, the Dari of mathegy11-prs
+(prs-13) was taken over. Latin letters for variables, points and vectors; the German initials of the widgets (H, T, W; R, B; T, N; W, Z; R, Z, E
+of verflechtung) stay and are named once next to their widget. Also the words of the prs-15 blocks of `js/buch-prs/gy11lk.js`, `gy11lk-vek.js`,
+`gy11lk-stoch.js`, `numerik.js` (gy11.js and exponential.js: nothing new). (low) = my choice, no Afghan source seen.
+
+- **Limits, derivative (1.1–1.3):** as prs-13 (لیمت، متمادی، مشتق، خارج قسمت دیفرنسیالی، قاعدهٔ زنجیری) · abschnittsweise definiert =
+  **چندضابطه‌ای** (low), Übergangsstelle = نقطهٔ اتصال, hebbar = قابل رفع · ε-δ: Streifen = نوار, Behauptung = ادعا · lineare Approximation =
+  **تقریب خطی**, Ausschnitt = پنجره, Schrittweite = طول قدم · Zuwachs = افزایش, Ecke = کنج · Umkehrung des Ableitens = عکس مشتق‌گیری.
+- **Curve sketching, Steckbrief (1.4, 1.5):** as prs-13 · lokal / global = نسبی / مطلق, Rand (of an interval) = سرحد · Steckbrief =
+  **شناسنامهٔ تابع** (low; prs-13 writes «تابع‌های سفارشی» for "Funktionen nach Maß") · Rettungsschwimmerin = نجات‌دهنده, Brechungsgesetz =
+  قانون انکسار.
+- **Matrices (2):** as prs-13 (ماتریس، هم‌خوان، روش گاوس–جوردن، ماتریس دوران) · Drehachse = محور دوران · Verflechtung = زنجیرهٔ تولید,
+  ME = واحد, Rohstoff / Zwischen- / Endprodukt = مادهٔ خام / محصول میانی / محصول نهایی, Tafel / Box = قالب / جعبه, Zartbitter / Vollmilch =
+  تلخ / شیری, Zucker = **بوره**; the product names «Classic» and «Mix» stay.
+- **Numerical methods (W):** as prs-13 (روش تنصیف، روش نیوتن) · Fixpunkt(-Iteration) = (تکرار) **نقطهٔ ثابت**, anziehend / abstoßend =
+  جذب‌کننده / دفع‌کننده, Spinnennetz = تار عنکبوت, Satz von Banach = قضیهٔ باناخ · Rechteck- / Trapezverfahren = روش مستطیل‌ها / ذوزنقه‌ها
+  (numerik flaeche, as prs-14).
+- **Vectors, lines, planes (3):** as prs-13 (وکتور، مستوی، وابسته / مستقل خطی، هم‌خط، هم‌مستوی، نقطهٔ اثر، متنافر) · Zylinder- /
+  Kugelkoordinaten = مختصات استوانه‌ای / کروی, geographische Länge / Breite = طول / عرض جغرافیایی · Mittenviereck = چهارضلعی نقطه‌های وسط,
+  räumliches Viereck = چهارضلعی فضایی, konvex = محدب · Spurgerade = خط اثر, Dach = بام · rechte Seite (of an equation) = طرف راست.
+- **Probability and counting (4.1):** statistisch / Laplace / axiomatisch = **احصائیوی** (not the Iranian آماری) / لاپلاس / **اکسیوماتیک**
+  (low), Axiom = **اکسیوم** (low; a loanword like لیمت and وکتور), Kolmogorow = کولموگوروف, Folgerungen = نتیجه‌گیری‌ها · relative Häufigkeit =
+  فریکونسی نسبی, empirisches Gesetz der großen Zahlen = قانون تجربی اعداد بزرگ, Schätzwert = قیمت تخمینی, gleich wahrscheinlich = **هم‌احتمال**,
+  günstig / möglich = مساعد / ممکن, unvereinbar = ناسازگار, Additionssatz = قضیهٔ جمع · Zufallsexperiment = تجربهٔ تصادفی, mehrstufig =
+  چندمرحله‌ای, Augenzahl / Augensumme = تعداد خال / مجموع خال‌ها, Pasch = دو خال یکسان, gerade = جفت, Paar (two dice, two persons) = **جوره**,
+  Münze = سکه, Wappen / Zahl = شیر / خط, Reißzwecke = پونز, Rücken- / Seitenlage = روی پشت / روی پهلو · Urne = ظرف, Kugel = مهره, mit / ohne
+  Zurücklegen = با / بدون برگرداندن, Pfadende = آخر مسیر, Knoten / Ast = گره / شاخه, Schnittwahrscheinlichkeit = احتمال تقاطع, Rand- / Zeilen- /
+  Spaltensumme = مجموع کنار / سطر / ستون · Abzählverfahren = روش‌های شمارش, Produktregel = قاعدهٔ ضرب, mit / ohne Reihenfolge = با / بدون در نظر
+  گرفتن ترتیب, Anordnung = ترتیب, Fakultät = فکتوریل, «n über k» = «انتخاب k از n» (prs-17) · mindestens / höchstens / genau = **دست کم** (as GY 11
+  lb4; the glossary also has حد اقل) / حد اکثر / پوره · Skat: Herz / Bube = دل / **غلام** (low), Lotto «6 aus 49» = لاتری «6 از 49», Tipp = تکت,
+  Richtige = عدد درست, Fahrradschloss = قفل بایسکل, PIN stays · Pascal / Fermat = بلز پاسکال / پیر دو فرما, Pistole (coin) = پیستول, das
+  abgebrochene Spiel = بازی نیمه‌تمام · mischerbig = ناخالص, rezessiv / dominant = مغلوب / غالب, Allel = الیل, Kreuzung = تلقیح, Nachkommen = اولاده.
+- **Conditional probability (4.2):** bedingte Wahrscheinlichkeit = **احتمال شرطی**, «unter der Bedingung» = به شرط, Multiplikationssatz = قضیهٔ
+  ضرب, totale Wahrscheinlichkeit = **احتمال کل**, Satz von Bayes = **قضیهٔ بیز**, umgekehrter Baum = دیاگرام درختی برعکس, natürliche Häufigkeiten
+  = فریکونسی‌های طبیعی (prs-17), Basisrate = نرخ پایه (low), Ausgangswahrscheinlichkeit = احتمال آغازین · stochastisch unabhängig = مستقل احتمالی,
+  abhängig = وابسته, paarweise = دوبه‌دو, Zufallsgröße = متحول تصادفی, gleichwertig = هم‌ارز, Grundmenge = ست اساسی · Schnelltest = تست سریع,
+  krank / gesund = **مریض / صحت‌مند** (umkehrbaum; the schnelltest widget of prs-17 writes بیمار / صحتمند), positiv / negativ = مثبت / منفی,
+  Spamfilter = فلتر سپم, „Gratis“ = «مجانی», Ausschuss = جنس معیوب, defekt = خراب, Bauteil = پرزه, Reihen- / Parallelschaltung = وصل سلسله‌وار /
+  موازی · Ziegenproblem = مسئلهٔ بزها, Tür / Auto / Moderator = دروازه / موتر / مجری · Alarmanlage / Einbruch / Fehlalarm = سیستم آلارم / دزدی / آلارم
+  غلط, Brille = عینک, linkshändig = چپ‌دست, Umfrage = نظرسنجی, Streamingdienst = خدمت استریم.
+- **Binomial distribution (4.3):** as prs-13 (آزمایش / زنجیرهٔ برنولی، موفقیت / ناکامی، توزیع دوحده‌ای، احتمال تکی / تجمعی، قیمت متوقعه،
+  واریانس، انحراف معیاری، همسایگی σ) · Formel von Bernoulli = فورمول برنولی, Herleitung = استخراج, Summenzeichen = **علامهٔ مجموع**, Index =
+  اندیس, binomischer Lehrsatz = قضیهٔ دوحده‌ای, Summand = جمع‌شونده · Kenngrößen = کمیت‌های مشخصه, Modellieren = مدل‌سازی, fair = منصفانه ·
+  Galtonbrett = تختهٔ گالتن, Nagelreihe = ردیف میخ, Fach = خانه, Balken = میله · Glockenkurve = منحنی زنگوله‌ای, de Moivre = دموآور · «Ars
+  Conjectandi» stays (= هنر حدس زدن), goldenes Theorem = قضیهٔ طلایی · Imker / Bienenvolk / Varroamilbe = زنبوردار / کندوی زنبور عسل / کنهٔ واروا,
+  Bildung für nachhaltige Entwicklung = آموزش برای انکشاف پایدار, keimen = سبز شدن, Fluggesellschaft = شرکت هوایی.
+- **Notation helpers of this book:** points and dice pairs $(1;\ 6)$ in the chapter TeX, lists of numbers $2;\ 3;\ \ldots;\ 12$; a conditional
+  probability keeps $P(B \mid A)$; `P_{\text{…}}(\text{…})` with Dari words and numbers spelled out (`P_{\text{مجموع هشت}}`); the axioms line
+  «(K1) …&rlm;، (K2) …» and a task list «(a)&rlm; 20 بار …» with `&rlm;`; formula-only solutions in `<bdi dir="ltr">`; a spreadsheet formula
+  in English (`=INT(6*RAND())+1`); sources keep their original title (encheck lists them as "Latin:", lb1-1 as "DE text:"),
+  only Kolmogorow's German book in lb4-1 is given in Dari («مفاهیم اساسی حساب احتمالات»).
+
 ### prs-16 mathe11-prs (Berufliches Gymnasium 11)
 
 Decided 26.12.2026 (prs-16). Grade 11 of the Berufliches Gymnasium = **صنف یازدهم** (لیسه); the school form is named once on the start
