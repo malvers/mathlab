@@ -18,6 +18,13 @@ window.BuchPRS && BuchPRS.add('numerik', {
         // (end prs-13)
 
         // book prs-15 mathegy11lk-prs:
+        // flaeche (mathegy12 wb5, mathe11 wb3): Rechteck- / Trapezverfahren = روش مستطیل‌ها / ذوزنقه‌ها, Streifen = نوار; the same German
+        // labels are in js/buch-gy12.js (prs-14), which mathe11 does not load
+        'Rechtecke links': 'مستطیل‌های چپ', 'Rechtecke Mitte': 'مستطیل‌های وسط', 'Trapeze': 'ذوزنقه‌ها', 'Verfahren': 'روش',
+        'Anzahl der Streifen $n$': 'تعداد نوارها $n$', 'x² auf [0; 2]': 'x² روی [0; 2]', '√x auf [0; 4]': '√x روی [0; 4]', 'sin x auf [0; π]': 'sin x روی [0; π]',
+        'Flächeninhalt mit Streifen angenähert': 'مساحت تقریبی با نوارها',
+        // mc-flaeche (mathe11 wb3): the buttons "+1 000 Punkte" as «1 000 نقطهٔ دیگر» (U+00A0; a leading plus jumps in a right-to-left line)
+        '+100 Punkte': '100 نقطهٔ دیگر', '+1 000 Punkte': '1 000 نقطهٔ دیگر', '+10 000 Punkte': '10 000 نقطهٔ دیگر',
         // (end prs-15)
     },
     phrase: [
@@ -28,6 +35,14 @@ window.BuchPRS && BuchPRS.add('numerik', {
         // (end prs-13)
 
         // book prs-15 mathegy11lk-prs:
+        // flaeche ("Näherung mit $n = 4$: $A \approx …$ · genauer Wert … · Fehler …")
+        ['Näherung mit $n = ', 'تقریب با $n = '], ['$ · genauer Wert $', '$ · قیمت دقیق $'], ['$ · Fehler $', '$ · خطا $'],
+        // mc-flaeche (the aria-label of the plot only matches as a phrase; Schätzwert = قیمت تخمینی, prs-11)
+        ['Zufallspunkte im Rechteck, Treffer unter der Parabel', 'نقطه‌های تصادفی در مستطیل، نقطه‌های زیر پارابول'],
+        ['Wirf Zufallspunkte in das Rechteck $0 \\leq x \\leq 2$, $0 \\leq y \\leq 4$. Der Anteil der Treffer unter $y = x^2$ schätzt den Anteil der Fläche.',
+            'نقطه‌های تصادفی را در مستطیل $0 \\leq x \\leq 2$، $0 \\leq y \\leq 4$ بیندازید. حصهٔ نقطه‌های زیر $y = x^2$ حصهٔ مساحت را تخمین می‌کند.'],
+        ['$ Punkten liegen $', '$ نقطه، $'], ['$ unter der Parabel. Rechteck: $2 \\cdot 4 = 8$. ', '$ نقطه زیر پارابول قرار دارند. مستطیل: $2 \\cdot 4 = 8$. '],
+        ['Schätzwert: $A \\approx \\tfrac{', 'قیمت تخمینی: $A \\approx \\tfrac{'], ['$ · genau: $', '$ · دقیق: $'],
         // (end prs-15)
     ],
     rule: [
@@ -36,6 +51,8 @@ window.BuchPRS && BuchPRS.add('numerik', {
         // (end prs-13)
 
         // book prs-15 mathegy11lk-prs:
+        // mc-flaeche: "Von $100$ Punkten liegen $34$ unter der Parabel." → «از $100$ نقطه، $34$ نقطه زیر پارابول قرار دارند.»
+        [/Von \$(\d+)\$ Punkten liegen \$(\d+)\$ unter der Parabel\. /g, (m, t, h) => 'از $' + t + '$ نقطه، $' + h + '$ نقطه زیر پارابول قرار دارند. '],
         // (end prs-15)
     ]
 });

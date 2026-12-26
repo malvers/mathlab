@@ -103,6 +103,10 @@ window.BuchPRS && BuchPRS.add('exponential', {
         'Überleg zuerst selbst: Welche Grundfunktion steckt darin? Wie ist sie verschoben oder gestreckt? Dann Schritt für Schritt aufdecken.':
             'اول خودتان فکر کنید: کدام تابع اساسی در آن پنهان است؟ چطور انتقال یافته یا کشیده شده است؟ بعد قدم به قدم آن را باز کنید.',
         // (end prs-11)
+
+        // book prs-15 mathegy11lk-prs:
+        // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
+        // (end prs-15)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -144,6 +148,10 @@ window.BuchPRS && BuchPRS.add('exponential', {
         ['Im Allgemeinen ist $f(g(x)) \\neq g(f(x))$: Probier die andere Reihenfolge.', 'به طور عموم $f(g(x)) \\neq g(f(x))$ است: ترتیب دیگر را امتحان کنید.'],
         ['Skizziere ohne Taschenrechner:', 'بدون ماشین حساب خاکه بکشید:'],
         // (end prs-11)
+
+        // book prs-15 mathegy11lk-prs:
+        // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
+        // (end prs-15)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -160,5 +168,9 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // book prs-11 for mathegy10-prs (prs-12): skizze "(Funktion 1 von 6)"
         [/\(Funktion (\d+) von (\d+)\)/g, '(تابع $1 از $2)'],
         // (end prs-11)
+
+        // book prs-15 mathegy11lk-prs:
+        // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
+        // (end prs-15)
     ]
 });
