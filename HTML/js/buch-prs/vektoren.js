@@ -50,6 +50,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-14)
 
         // book prs-18 mathegy12lk-prs:
+        // zentralprojektion (mathe12, mathefos12): Zentralprojektion = تصویر مرکزی, Fluchtpunkt = نقطهٔ گریز, Horizont = افق, Bildebene = مستوی تصویر
+        'Abstand des Auges $a$': 'فاصلهٔ چشم $a$', 'Horizont': 'افق',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'نقطهٔ گریز V را بکشید. این نقطه روی افق در ارتفاع چشم قرار دارد.',
         // (end prs-18)
     },
     phrase: [
@@ -141,6 +144,14 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-14)
 
         // book prs-18 mathegy12lk-prs:
+        // zentralprojektion (mathe12, mathefos12)
+        [' Fluchtlinien zeigen', ' نمایش خط‌های گریز'],
+        ['Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt', 'تصویر مرکزی یک مکعب مستطیل و یک قطار پایه‌ها با نقطهٔ گریز'],
+        ['Fluchtpunkt $V(', 'نقطهٔ گریز $V('], [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · مستوی تصویر پیش روی مکعب مستطیل، چشم به فاصلهٔ $a = '], ['$ davor', '$ پیش روی آن'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+        'همهٔ ضلع‌هایی که به عمق می‌روند در $V$ به هم می‌رسند. ضلع‌های موازی با مستوی تصویر موازی می‌مانند و نسبت خود را نگه می‌دارند.'],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{', 'یک پایه در عمق $z$ با ضریب $\\dfrac{a}{a + z}$ دیده می‌شود: برای $z = 8$ یعنی $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ برابر بلندی پایهٔ پیشین.'],
         // (end prs-18)
     ],
     rule: [
