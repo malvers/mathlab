@@ -107,6 +107,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // book prs-16 mathe11-prs:
         // titelbild (the cover of BGY 11)
         'Titelbild: Parabel, Sinuskurve, Exponentialfunktion und Gerade': 'تصویر جلد: پارابول، منحنی ساین، تابع نمایی و خط مستقیم',
+        // anscombe (lb3-5): Datensatz = مجموعهٔ معلومات, Regressionsgerade = خط رگرسیون (prs-8)
+        'Datensatz': 'مجموعهٔ معلومات', 'Datensatz I': 'مجموعهٔ معلومات I', 'Datensatz II': 'مجموعهٔ معلومات II',
+        'Datensatz III': 'مجموعهٔ معلومات III', 'Datensatz IV': 'مجموعهٔ معلومات IV', 'Anscombe-Quartett': 'چهارگانهٔ انسکوم',
         // (end prs-16)
     },
     phrase: [
@@ -192,6 +195,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-12)
 
         // book prs-16 mathe11-prs:
+        // anscombe: the line under the plot ("… · $R^2 = …$" stays)
+        ['Regressionsgerade: $', 'خط رگرسیون: $'],
         // (end prs-16)
     ],
     rule: [
