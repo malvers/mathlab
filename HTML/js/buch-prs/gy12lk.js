@@ -35,7 +35,7 @@ window.BuchPRS && BuchPRS.add('gy12lk', {
         // simpson (wb5): Simpsonregel = قاعدهٔ سیمپسون, Abbruchregel = قاعدهٔ توقف, Parabelbogen = کمان پارابول
         'Anzahl der Streifen $n$ (gerade)': 'تعداد نوارها $n$ (جفت)', 'Graph mit Parabelbögen über je zwei Streifen': 'گراف با کمان‌های پارابول بالای هر دو نوار',
         'Trapez': 'ذوزنقه', 'Simpson': 'سیمپسون',
-        // uneigentlich (lb9-2): uneigentliches Integral = انتگرال ناسره, unbegrenzte Fläche = ساحهٔ نامحدود, Grenze = حد, Grenzwert = لیمت
+        // uneigentlich (lb9-2): unbegrenzte Fläche = مساحت نامحدود (an unbounded region: ساحهٔ نامحدود), Grenze = حد, Grenzwert = لیمت
         'Grenze': 'حد', 'obere Grenze $b$': 'حد بالا $b$',
         'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'مساحت زیر یک منحنی تا یک حد قابل حرکت',
         // (end prs-18)
