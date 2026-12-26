@@ -776,3 +776,54 @@ The words of `js/buch-prs/analysis.js`, `vektoren.js`, `gy11.js`, `numerik.js` a
 ### prs-16 mathe11-prs (Berufliches Gymnasium 11)
 
 ### prs-17 mathefos11-prs (Fachoberschule 11)
+
+Decided 26.12.2026 (prs-17). Grade 11 = صنف یازدهم (لیسه); the school form is explained once on the start page: «Fachoberschule نوعی مکتب
+مسلکی در آلمان برای صنف‌های 11 و 12 … با شهادت‌نامهٔ Fachhochschulreife … پوهنتون‌های علوم کاربردی (Fachhochschule)». Latin letters for
+variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. Also the words of the prs-17 blocks of `js/buch-prs/stochastik.js`,
+`zahlen.js`, `finanz.js` (FOS 11, and the stochastik widgets that GY 12, GY 11 LK and BGY 11 show). (low) = my choice, no Afghan source seen.
+
+- **Structure:** Ausblicke = **نگاه به آینده** (lb, k «آینده»; prs-1 chip word), Wahlbereich = بخش انتخابی (k «انتخابی»), Exkurs = فراتر از درس,
+  Klausur = امتحان کتبی («آمادگی برای امتحان کتبی 1»).
+- **Numbers, terms (1.1):** Zahlenbereich = ساحهٔ اعداد, abbrechend / periodisch = (اعشاری) محدود / متوالی, nicht abbrechend = نامختوم ·
+  Betrag = قیمت مطلقه, Abstand = فاصله · Struktur eines Terms = ساختار افاده, binomische Formeln = **فورمول‌های دوحده‌ای** (اول / دوم / سوم) ·
+  Formel umstellen nach … = فورمول را نسبت به … تبدیل کردن · Widerspruchsbeweis = **ثبوت از راه تناقض** (ثبوت غیر مستقیم) · Bewegungsenergie
+  = انرژی حرکی, Joule = ژول · Mehrwertsteuer = مالیات بر ارزش افزوده, netto / brutto = خالص / ناخالص, Prozentpunkt = واحد فیصدی (prs-6) ·
+  Zehnerpotenz = طاقت‌های 10 · DIN = «معیار آلمانی DIN».
+- **Functions (1.2–1.7):** Zuordnung = رابطه, eindeutig = یک‌قیمتی, Senkrechter Test = امتحان خط قایم, Fixkosten / variable Kosten = مصارف ثابت /
+  **مصارف تغییرپذیر** (low; متغیر is Iranian), Punkt-Steigungs-Form = شکل نقطه–میل, Steigungswinkel = زاویهٔ میلان, Steigung (Straße) = میلان ·
+  Lagebeziehung = وضعیت نسبت به هم, identisch = منطبق, orthogonal = عمود بر یکدیگر, Geradenschar / Funktionenschar = **خانوادهٔ** خط‌های مستقیم /
+  تابع‌ها, Ortskurve = منحنی مکان هندسی · Gleichsetzungs- / Einsetzungs- / Additionsverfahren = روش مساوی‌سازی / تعویض / جمع (prs-8) ·
+  Grundmenge = ست اساسی (low), Scheinlösung = حل کاذب, Bruchgleichung = معادلهٔ کسری, Hauptnenner = مخرج مشترک · Linearfaktor(form) =
+  (شکل) اجزای ضربی خطی, Fallunterscheidung = بررسی حالت‌ها, berühren = لمس کردن (Berührpunkt = نقطهٔ تماس) · ganzrational = **کثیرالحدود**
+  (as the funktionen widget ganzrational; prs-13 writes کثیرالحد), Leitkoeffizient = ضریب پیشرو, Absolutglied = حد ثابت, Substitution = تعویض,
+  Vielfachheit = مرتبهٔ تکرار, einfach / doppelt / dreifach = ساده / مضاعف / سه‌گانه, Verhalten im Unendlichen = رفتار در بی‌نهایت · the IS9 name
+  «فورمول محمد بن موسی» named once in lb1-5 le2 · Brennpunkt = محراق, Brennspiegel = آیینهٔ سوزان, Kettenlinie = منحنی زنجیر (prs-10).
+- **Chance (2.1–2.3):** as prs-8/prs-13 (تجربهٔ تصادفی، نتیجه، ست نتیجه‌ها، حادثه، ست حادثه‌ها، حادثهٔ حتمی / ناممکن / متمم، ناسازگار،
+  اتحاد / تقاطع، قضیهٔ جمع، دمورگان، ظرف، مهره، برگرداندن، دیاگرام درختی، قاعدهٔ مسیر، موفقیت / ناکامی، زنجیرهٔ برنولی، ضریب دوحده‌ای،
+  فکتوریل، پرموتیشن / ترتیب / ترکیب) · Pasch = **دو خال یکسان** (جفت is "even") · stochastisch unabhängig = مستقل احتمالی, Multiplikationsregel =
+  قاعدهٔ ضرب, Pfadmultiplikation / -addition = ضرب در امتداد مسیر / جمع مسیرها, Knoten / Ast / Wurzel / Blatt = گره / شاخه / ریشه / برگ ·
+  natürliche Häufigkeiten = فریکونسی‌های طبیعی, Vierfeldertafel = جدول چهارخانه‌ای · Zählprinzip = اصل شمارش, Urnenmodell = مدل ظرف,
+  «n über k» = «انتخاب k از n» · Bauteil = پرزه, Ausschuss = جنس معیوب, Qualitätskontrolle = کنترول کیفیت · the German tree letters W/Z, R/B,
+  K/G and T/N stay and are named once next to their widget · the dice table of lb2-1 and the truth table of exkurse get `dir="ltr"`.
+- **Widgets of this block:** schnelltest: krank / gesund = بیمار / **صحتمند**, Sensitivität / Spezifität = حساسیت / **اختصاصیت** (low) ·
+  stichprobe: Stichprobe = نمونه, Stichprobenumfang = اندازهٔ نمونه, Grundgesamtheit = **جامعهٔ احصائیوی** (low), Theorie = تیوری ·
+  signifikanztest: Nullhypothese = فرضیهٔ صفر, Signifikanzniveau = سطح معنی‌داری, Ablehnungsbereich = ساحهٔ رد, Irrtumswahrscheinlichkeit =
+  احتمال خطا, Fehler 2. Art = خطای نوع دوم, links- / rechts- / zweiseitig = یک‌طرفهٔ چپ / یک‌طرفهٔ راست / دوطرفه (low), the region
+  \{32; \ldots; 50\} with semicolons · schaltung: Schaltung = مدار, Quelle = منبع, Schalter umlegen = تغییر دادن سویچ, Term = افاده.
+- **Money (W):** as prs-5/prs-11 (ربح، ربح مرکب، ربح ساده، سرمایه، نرخ ربح، مدت، قرضه، قسط، بازپرداخت، قرض باقی‌مانده، پلان پس‌انداز) ·
+  Ratentilgung = بازپرداخت مساوی اصل قرض, Annuitätentilgung = **بازپرداخت با قسط ثابت**, Annuität = قسط ثابت سالانه (the finanz widget words) ·
+  Barwert = ارزش فعلی, abzinsen = تنزیل کردن, Aufzinsungsfaktor = ضریب ربح, Tilgungsplan = پلان بازپرداخت, effektiver Jahreszins = نرخ ربح
+  مؤثر سالانه, Dispozins = ربح اضافه‌برداشت, Ratenkauf = خرید قسطی, Barpreis = قیمت نقد · Oma = مادرکلان.
+- **Outlooks (E):** komplexe Zahl = عدد مختلط, imaginäre Einheit = واحد موهومی, Real- / Imaginärteil = قسمت حقیقی / موهومی, konjugiert = مزدوج,
+  Gaußsche Zahlenebene = **مستوی اعداد گاوس** (zahlen.js; prs-12 writes صفحهٔ گاوس) · Schaltalgebra = **الجبر سویچ‌ها** (low; «الجبر بول»
+  named once), UND / ODER / NICHT = و / یا / نه, Konjunktion / Disjunktion / Negation = عطف / فصل / نفی, Wahrheitstafel = **جدول صدق** (low),
+  Reihen- / Parallelschaltung = وصل سلسله‌وار / موازی (the zahlen.js words), Wechselschaltung = سویچ دوطرفه, Treppenhaus = راه‌زینه, Öffner =
+  سویچ بازکننده, Halbaddierer / Volladdierer = نیم‌جمع‌کننده / جمع‌کنندهٔ کامل, Binärzahl = عدد دوتایی.
+- **Names, everyday:** families احمدی / نوری (Lehmann / Krause) · گدام، دیش ستلایت، پروژکتور، فواره، لاری، موتر سواری، موتر باربری، دریور،
+  تکسی، پارکینگ، استاکار، برق‌کار، غذاخانه، نانوایی، حوض آببازی، جواز رانندگی، کار جانبی، معاش دورهٔ آموزش مسلکی · Pascal's triangle: «مثلث
+  خیام» named once (lb2-3 excursion) · Money stays یورو.
+- **Notation helpers of this book:** formula-only task lists in `<bdi dir="ltr">`; in a Dari line of task parts, an item that is only a formula
+  or a number gets `&rlm;` at its end, and a label right before a plain number gets `&rlm;` after its bracket («b)&rlm; 2,5 ساعت») – else the
+  formula and the next label merge into one left-to-right run («c) x = −3 &nbsp; d) حل ندارد» showed «d» before the formula of c);
+  `P(\text{…})` only with Dari words, numbers spelled out inside (`P(\text{حد اکثر دو})`); spaces inside `<code>` as `&nbsp;` (no break
+  inside a spreadsheet formula); units and € out of the chapter TeX.
