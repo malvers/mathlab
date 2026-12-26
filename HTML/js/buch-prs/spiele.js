@@ -29,12 +29,12 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // spielstreuung (Spiel = بازی, Runde = دور, Kontostand = موجودی حساب, Gewinn = برد, Standardabweichung = انحراف معیاری, Risiko = خطر)
         'Spiel': 'بازی', 'Noch einmal spielen': 'دوباره بازی کنید', 'Runde': 'دور', 'Kontostand in €': 'موجودی حساب به یورو',
         'Kontostände von acht Spielern über hundert Runden': 'موجودی حساب هشت بازیکن در صد دور',
-        // fairesspiel (Einsatz = شرط as prs-8, Auszahlung = جایزه, Pasch = جفت, Erwartungswert = قیمت متوقعه, low)
+        // fairesspiel (Einsatz = شرط as prs-8, Auszahlung = جایزه, Pasch = دو خال یکسان, Erwartungswert = قیمت متوقعه, low)
         'Beim Schulfest wirft man zwei Würfel. Ein <b>Pasch</b> (zwei gleiche Augenzahlen) bringt den ersten Preis, die <b>Augensumme 7</b> den zweiten, alles andere nichts. Der Einsatz ist in jedem Fall weg.':
-            'در جشن مکتب دو دانهٔ تاس انداخته می‌شود. یک <b>جفت</b> (دو تعداد خال یکسان) جایزهٔ اول را می‌برد، <b>مجموع خال‌های 7</b> جایزهٔ دوم را، و باقی هیچ. شرط در هر حالت از دست می‌رود.',
-        'Einsatz $e$': 'شرط $e$', 'Auszahlung bei Pasch': 'جایزه برای جفت', 'Auszahlung bei Summe 7': 'جایزه برای مجموع 7',
+            'در جشن مکتب دو دانهٔ تاس انداخته می‌شود. <b>دو خال یکسان</b> (عدد یکسان روی هر دو تاس) جایزهٔ اول را می‌برد، <b>مجموع خال‌های 7</b> جایزهٔ دوم را، و باقی هیچ. شرط در هر حالت از دست می‌رود.',
+        'Einsatz $e$': 'شرط $e$', 'Auszahlung bei Pasch': 'جایزه برای دو خال یکسان', 'Auszahlung bei Summe 7': 'جایزه برای مجموع 7',
         'Fairen Einsatz einstellen': 'تنظیم شرط عادلانه', '1000 Spiele': '1000 بازی',
-        'Pasch': 'جفت', 'Summe 7': 'مجموع 7', 'sonst': 'باقی', 'Gewinn $x_i$ in €': 'برد $x_i$ به یورو',
+        'Pasch': 'دو خال یکسان', 'Summe 7': 'مجموع 7', 'sonst': 'باقی', 'Gewinn $x_i$ in €': 'برد $x_i$ به یورو',
         'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'بازی را 1000 بار اجرا کنید و برد اوسط را با قیمت متوقعه مقایسه کنید.',
         // (end prs-11)
 
