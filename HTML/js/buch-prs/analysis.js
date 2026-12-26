@@ -76,9 +76,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         'im Exponenten $b$': 'در طاقت‌نما $b$', 'Verschiebung $c$': 'انتقال $c$', 'Verzinsung': 'ربح‌گذاری',
         'jährlich': 'سالانه', 'halbjährlich': 'هر شش ماه', 'vierteljährlich': 'هر سه ماه', 'monatlich': 'ماهانه',
         'wöchentlich': 'هفته‌وار', 'täglich': 'روزانه', 'stündlich': 'هر ساعت', 'minütlich': 'هر دقیقه',
-        // gewinn (FOS 12 wb3): Kosten / Erlös / Gewinn = مصارف / عاید / فایده, Gewinnschwelle / -grenze = آستانهٔ فایده / سرحد فایده, Stück = دانه
+        // gewinn (FOS 12 wb3): Kosten / Erlös / Gewinn = مصارف / عاید / مفاد, Gewinnschwelle / -grenze = آستانهٔ مفاد / حد مفاد, Stück = دانه
         'Verkaufspreis $p$ (€ pro Stück)': 'قیمت فروش $p$ (یورو فی دانه)', 'x in Stück': 'x به دانه', '€': 'یورو',
-        'Kosten, Erlös und Gewinn': 'مصارف، عاید و فایده',
+        'Kosten, Erlös und Gewinn': 'مصارف، عاید و مفاد',
         // (end prs-19)
 
         // book prs-22 mathe12lk-prs:
@@ -228,10 +228,10 @@ window.BuchPRS && BuchPRS.add('analysis', {
         ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.',
             'هر قدر ربح بیشتر حساب شود، پول به $\\mathrm{e} = 2{,}718281\\ldots$ نزدیک‌تر می‌شود، ولی هرگز از آن بیشتر نمی‌شود: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.'],
         // gewinn (FOS 12 wb3)
-        ['Gewinnschwelle bei $x \\approx ', 'آستانهٔ فایده در $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$، سرحد فایده در $x \\approx '],
-        ['$ Stück.', '$ دانه.'], ['Gewinn ab $x \\approx ', 'فایده از $x \\approx '], ['Bei diesem Preis wird nie Gewinn gemacht.', 'با این قیمت هیچ وقت فایده به دست نمی‌آید.'],
-        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'بیشترین فایده: $G\'(x) = 0$ در $x \\approx '], ['$ Stück, $G \\approx ', '$ دانه، $G \\approx '],
-        ['$ €', '$ یورو'], ['Kein positives Gewinnmaximum.', 'بیشترین فایدهٔ مثبت وجود ندارد.'],
+        ['Gewinnschwelle bei $x \\approx ', 'آستانهٔ مفاد در $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$، حد مفاد در $x \\approx '],
+        ['$ Stück.', '$ دانه.'], ['Gewinn ab $x \\approx ', 'مفاد از $x \\approx '], ['Bei diesem Preis wird nie Gewinn gemacht.', 'با این قیمت هیچ وقت مفاد به دست نمی‌آید.'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'بیشترین مفاد: $G\'(x) = 0$ در $x \\approx '], ['$ Stück, $G \\approx ', '$ دانه، $G \\approx '],
+        ['$ €', '$ یورو'], ['Kein positives Gewinnmaximum.', 'بیشترین مفاد مثبت وجود ندارد.'],
         // (end prs-19)
 
         // book prs-22 mathe12lk-prs:
