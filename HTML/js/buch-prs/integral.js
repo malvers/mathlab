@@ -59,6 +59,9 @@ window.BuchPRS && BuchPRS.add('integral', {
         // (end prs-18)
 
         // book prs-21 mathe13-prs:
+        // titelbild13 (start page): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade',
+            'تصویر جلد: منحنی زنگوله‌ای بالای هستوگرام یک آزمون با ساحهٔ رد، یک مستوی در فضا با وکتور نورمال و یک خط مستقیم'],
         // (end prs-21)
     ],
     rule: [
