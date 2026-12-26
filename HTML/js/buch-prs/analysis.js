@@ -193,6 +193,11 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-14)
 
         // book prs-19 mathe12-prs:
+        // titelbild12, titelbildfos12 (start pages of BGY 12 and FOS 12): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: Kurve mit Wendetangente und Ableitung, Binomialverteilung und ein Vektor im Raum',
+            'تصویر جلد: یک منحنی با مماس در نقطهٔ انعطاف و مشتق آن، یک توزیع دوحده‌ای و یک وکتور در فضا'],
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            'تصویر جلد: یک منحنی نمایی با نقطهٔ اعظمی، مماس در نقطهٔ انعطاف و مستطیل‌هایی زیر آن، یک هایپربول با مجانب‌ها و یک متوازی الاضلاع در فضا با ضرب وکتوری آن'],
         // (end prs-19)
     ],
     rule: [
