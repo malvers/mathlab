@@ -109,7 +109,7 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         ['Größter Wert $', 'بزرگ‌ترین قیمت $'], ['$, kleinster Wert $', '$، کوچک‌ترین قیمت $'], [' · Amplitude $', ' · امپلیتود $'],
         // book prs-11 for mathegy10-prs (prs-12): titelbildgy10 (start page), tangensfunktion
         ['Titelbild: eine Sinuswelle, eine Exponentialkurve, ein allgemeines Dreieck mit Umkreis und eine Zahlenfolge, die sich ihrem Grenzwert nähert',
-            'تصویر جلد: یک موج ساین، یک منحنی نمایی، یک مثلث عمومی با دایرهٔ محیطی و یک رشتهٔ اعداد که به حد خود نزدیک می‌شود'],
+            'تصویر جلد: یک موج ساین، یک منحنی نمایی، یک مثلث عمومی با دایرهٔ محیطی و یک ترادف عددی که به لیمت خود نزدیک می‌شود'],
         ['^\\circ$: Hier ist $\\cos\\alpha = 0$. Der Radius läuft parallel zur Tangente, $\\tan\\alpha$ ist <b>nicht definiert</b>. Der Graph hat eine <b>Polstelle</b>.',
             '^\\circ$: این‌جا $\\cos\\alpha = 0$ است. شعاع با مماس موازی است و $\\tan\\alpha$ <b>تعریف نشده</b> است. گراف یک <b>قطب</b> دارد.'],
         ['$ · Am Kreis: die Länge des Abschnitts auf der Tangente bei $x = 1$', '$ · روی دایره: طول قطعه روی مماس در $x = 1$'], [' (nach unten, also negativ)', ' (به طرف پایین، پس منفی)'],

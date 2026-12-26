@@ -21,8 +21,8 @@ window.BuchPRS && BuchPRS.add('gy11', {
         '(2,2) · (2,2)': '(2 × 2) · (2 × 2)', '(2,3) · (3,1)': '(2 × 3) · (3 × 1)', '(2,3) · (3,2)': '(2 × 3) · (3 × 2)', '(3,3) · (3,1)': '(3 × 3) · (3 × 1)',
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'یک شکل با یک ماتریس دوران به دور مبدأ دوران داده می‌شود',
         'Drehwinkel $\\varphi$': 'زاویهٔ دوران $\\varphi$',
-        // newton (wb2): Newton-Verfahren = روش نیوتن, Startwert = قیمت آغازین, Folge = رشته (prs-9)
-        'Nächster Schritt': 'قدم بعدی', '5 Schritte': '5 قدم', 'Die Folge läuft weg: anderer Startwert.': 'رشته دور می‌رود: قیمت آغازین دیگری انتخاب کنید.',
+        // newton (wb2): Newton-Verfahren = روش نیوتن, Startwert = قیمت آغازین, Folge = ترادف (prs-12, unified by prs-k)
+        'Nächster Schritt': 'قدم بعدی', '5 Schritte': '5 قدم', 'Die Folge läuft weg: anderer Startwert.': 'ترادف دور می‌رود: قیمت آغازین دیگری انتخاب کنید.',
         // (end prs-13)
 
         // book prs-15 mathegy11lk-prs:
