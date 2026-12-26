@@ -21,6 +21,9 @@ window.BuchPRS && BuchPRS.add('gy12', {
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'مقدارهای پُرشدهٔ نمونه به شکل دیاگرام نقطه‌ای با اوسط آن‌ها و قیمت مطلوب',
         'Sollwert': 'قیمت مطلوب', 'ml': 'ملی‌لیتر',
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -39,6 +42,9 @@ window.BuchPRS && BuchPRS.add('gy12', {
         ['Die Anlage füllt im Mittel $\\mu = ', 'ماشین پُرکننده به طور اوسط $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ملی‌لیتر با انحراف معیاری $\\sigma = '],
         ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ملی‌لیتر پُر می‌کند. ولی بررسی‌کننده این را نمی‌داند: او هر دو را از روی نمونه تخمین می‌کند.'],
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -51,5 +57,8 @@ window.BuchPRS && BuchPRS.add('gy12', {
         [/Stichprobe: ([^<]*?) ml(?=<\/p>|$)/g, (m, l) => 'نمونه: ' + l.replace(/; /g, '؛ ') + ' ملی‌لیتر'], [/ \((\d+) Werte\)/g, ' ($1 قیمت)'],
         [/(\$s \\approx [^$]*\$) ml/g, '$1 ملی‌لیتر'], [/Im Mittel über (\d+) Stichproben: /g, 'به طور اوسط در $1 نمونه: '],
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ]
 });

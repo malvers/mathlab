@@ -111,6 +111,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         'Datensatz': 'مجموعهٔ معلومات', 'Datensatz I': 'مجموعهٔ معلومات I', 'Datensatz II': 'مجموعهٔ معلومات II',
         'Datensatz III': 'مجموعهٔ معلومات III', 'Datensatz IV': 'مجموعهٔ معلومات IV', 'Anscombe-Quartett': 'چهارگانهٔ انسکوم',
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -198,6 +201,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // anscombe: the line under the plot ("… · $R^2 = …$" stays)
         ['Regressionsgerade: $', 'خط رگرسیون: $'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -257,5 +263,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // the list rule of prs-12 has already turned its comma into «،», so the rest is translated here
         [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$)(?! (?:gestreckt|gestaucht))/g, (m, ax, f) => 'در جهت $' + ax + '$ با ضریب ' + f + ' تغییر یافته'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ]
 });

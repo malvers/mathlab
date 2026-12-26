@@ -68,6 +68,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'خانوادهٔ خط‌های مستقیم با خط برجسته برای پارامتر انتخاب‌شده',
         'Funktionenschar': 'خانوادهٔ توابع',
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -188,6 +191,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'پوره یک نقطه: خط مستقیم در $x = '],
         ['$. Das passiert für $a = \\pm 2$.', '$ بر پارابول <b>مماس</b> است. این برای $a = \\pm 2$ رخ می‌دهد.'],
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -215,5 +221,8 @@ window.BuchPRS && BuchPRS.add('analysis', {
 
         // book prs-14 mathegy12-prs:
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ]
 });

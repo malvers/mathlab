@@ -929,3 +929,9 @@ variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. 
   formula and the next label merge into one left-to-right run («c) x = −3 &nbsp; d) حل ندارد» showed «d» before the formula of c);
   `P(\text{…})` only with Dari words, numbers spelled out inside (`P(\text{حد اکثر دو})`); spaces inside `<code>` as `&nbsp;` (no break
   inside a spreadsheet formula); units and € out of the chapter TeX.
+
+### prs-18 mathegy12lk-prs (Gymnasium 12 LK)
+
+### prs-19 mathe12-prs (Berufliches Gymnasium 12)
+
+### prs-20 mathefos12-prs (Fachoberschule 12)

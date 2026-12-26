@@ -48,6 +48,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'ثابت $d$ در $\\vec{n} \\circ \\vec{x} = d$',
         'Der Normalenvektor darf nicht der Nullvektor sein.': 'وکتور نورمال نباید وکتور صفر باشد.',
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -136,6 +139,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         ['Abstand: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = ', 'فاصله: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = '], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · بدون پای عمود: $\\dfrac{|'],
         ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', 'نقطهٔ انعکاس: $t$ را دو برابر کنید، $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$، پس $P\'('],
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -149,5 +155,8 @@ window.BuchPRS && BuchPRS.add('vektoren', {
 
         // book prs-14 mathegy12-prs:
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ]
 });

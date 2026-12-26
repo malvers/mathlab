@@ -29,6 +29,9 @@ window.BuchPRS && BuchPRS.add('integral', {
         'Parabel und Gerade': 'پارابول و خط مستقیم', 'Kubik und Parabel': 'تابع درجهٔ سوم و پارابول', 'Sinus und Kosinus': 'ساین و کوساین',
         'Funktionen': 'تابع‌ها', 'Fläche zwischen zwei Graphen': 'مساحت میان دو گراف', 'Zu wenige Schnittstellen im Bild.': 'نقطه‌های تقاطع در تصویر کافی نیستند.',
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -48,6 +51,9 @@ window.BuchPRS && BuchPRS.add('integral', {
         // zwischenflaeche (lb5-3): the whole sentence also as a phrase (a header rule could take "Zu …" first)
         ['$ · Schnittstellen: ', '$ · نقطه‌های تقاطع: '], ['Zu wenige Schnittstellen im Bild.', 'نقطه‌های تقاطع در تصویر کافی نیستند.'],
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -55,5 +61,8 @@ window.BuchPRS && BuchPRS.add('integral', {
         // bestand: the units leave the TeX of its own sentences ("$20\,\text{l}$" → "$20$ لیتر") and on the time slider ("4 min", "2,5 s")
         [/\\,\\text\{(l|m)\}\$/g, (m, u) => '$ ' + (u === 'l' ? 'لیتر' : 'متر')], [/^([\d,]+) (min|s)$/, (m, v, u) => v + ' ' + (u === 'min' ? 'دقیقه' : 'ثانیه')],
         // (end prs-14)
+
+        // book prs-18 mathegy12lk-prs:
+        // (end prs-18)
     ]
 });

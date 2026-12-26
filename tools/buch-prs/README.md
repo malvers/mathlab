@@ -113,3 +113,13 @@ grep js/buch-prs/ for it (check.mjs reports two different Dari for one German as
 ## Round 5 (26.12.2026): GY 12, GY 11 LK, BGY 11, FOS 11
 
 prs-14 mathegy12 (analysis, gy12, integral, vektoren); prs-15 mathegy11lk (gy11, gy11lk, gy11lk-stoch, gy11lk-vek, numerik); prs-16 mathe11 (funktionen, gleichungen, lgs); prs-17 mathefos11 (finanz, stochastik, zahlen). Each owner writes, in a new block, the Dari of every widget of its modules that any book of this round shows and that has no Dari yet. One Dari per German across all files.
+
+## Round 6 (26.12.2026): GY 11 LK (rest), GY 12 LK, BGY 12, FOS 12
+
+prs-15 mathegy11lk finishes lb4-1 … lb4-3 (its first translator ran out of context after 10 of 13 chapters - a commit per
+chapter saved the rest); prs-18 mathegy12lk (gy12lk, gy12, integral, vektoren); prs-19 mathe12 (analysis, stochastik);
+prs-20 mathefos12 (funktionen, lgs, numerik). Each owner writes, in a new block, the Dari of every widget of its modules
+that any book of this round shows and that has no Dari yet. GY 12 LK takes the Dari of GY 12 (mathegy12-prs) wherever the
+German is the same. What round 5 taught: a German number group written by `toLocaleString('de-DE')` arrives on a Dari page
+with U+00A0 («+1 000 Punkte»), so a word key with a number group needs the U+00A0 form; `check.mjs --accept` rewrites
+known.json with another indentation - add accepted strings by hand in the file's own format.

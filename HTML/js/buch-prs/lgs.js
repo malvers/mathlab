@@ -31,6 +31,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // pagerank (BGY 11 lb4): Schritt = قدم (numerik.js), Webseite = صفحهٔ ویب
         '1 Schritt': '1 قدم', '10 Schritte': '10 قدم', 'Vier Webseiten und ihre Links': 'چهار صفحهٔ ویب و لینک‌های آن‌ها',
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -62,6 +65,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // pagerank: the sum under the vector
         ['Summe: $', 'مجموع: $'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -80,5 +86,8 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // pagerank: "Schritt 3:" above the vector
         [/>Schritt (\d+):</g, '>قدم $1:<'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ]
 });

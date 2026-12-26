@@ -88,6 +88,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'Beobachtete Trefferzahl $k$': 'تعداد موفقیت‌های مشاهده‌شده $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'نمایش خطای نوع دوم با p واقعی',
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'توزیع دوحده‌ای تحت فرضیهٔ صفر با ساحهٔ رد',
         // (end prs-17)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -166,6 +169,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         ['Ist in Wahrheit $p = ', 'اگر در حقیقت $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (بنفش) باشد، $H_0$ با احتمال $\\beta \\approx '],
         ['$ fälschlich beibehalten (Fehler 2. Art).', '$ به اشتباه نگه داشته می‌شود (خطای نوع دوم).'],
         // (end prs-17)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ],
     rule: [
         // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
@@ -212,5 +218,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // signifikanztest: the rejection region "\{32, \ldots, 50\}" with semicolons (a comma between Persian digits reads as a decimal comma)
         [/\\\{(\d+), \\ldots, (\d+)\\\}/g, (m, a, b) => '\\{' + a + '; \\ldots; ' + b + '\\}'],
         // (end prs-17)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ]
 });
