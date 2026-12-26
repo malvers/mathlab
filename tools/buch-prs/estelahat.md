@@ -1139,3 +1139,43 @@ the form the widgets in js/buch-prs/ already use was taken. Also the words of th
 ### prs-24 pruefung-prs, Abitur (Prüfungstraining)
 
 ### prs-24b pruefung-prs, BLF und Vergleichsarbeit (Prüfungstraining)
+
+Decided 26.12.2026 (prs-24b: start page, blf-*, va-*). The shared list of both halves is followed (Abitur, BLF, Vergleichsarbeit,
+Berufliches Gymnasium, MMS stay German and are explained once on the start page; بخش A / B، نمره، سطح دشواری I–III، وسایل کمکی،
+ماشین حساب، کورس اساسی / پیشرفته، تمرین نهایی، حل، صنف دهم / یازدهم). Box titles, band labels and the footer are those of the
+Abitur half (prs-24): شروع، جعبهٔ ابزار (ابزار)، این‌ها امتحان می‌شود، آمادگی: این‌ها را لازم دارید، آنچه برای این فصل لازم دارید،
+برای تکرار، سطح دشواری I · بازتولید / II · ارتباط‌ها / III · ارزیابی، مرور، ایده و دام، آزمون، همان ایده‌ها، عددهای نو، دور 1.
+(low) = my choice, no Afghan source seen.
+
+- **Exam words:** BE = **نمره**, so the school grade (Note 1–6) is **درجه** (low), explained once in each overview («درجه در آلمان از 1
+  (بهترین) تا 6 (ضعیف‌ترین)»; Notenskala = جدول درجه‌ها, eine Vier = درجهٔ 4 (کامیاب)) · Klassenarbeit = امتحان صنفی · Ankreuzaufgabe =
+  **سؤال چندگزینه‌ای**, ankreuzen = علامت زدن · Satz 1 / 2 (of Teil A) = **سری 1 / 2** · Aufgabe = **سؤال**, Teilaufgabe = سؤال فرعی ·
+  Aufgabenblatt = ورق سؤال‌ها · Zeichengeräte = وسایل رسم · Wörterbuch = قاموس · Formelsammlung = مجموعهٔ فورمول‌ها (Tabellen- und
+  Formelsammlung = مجموعهٔ جدول‌ها و فورمول‌ها) · Rechenweg = راه حل · Näherungswert = قیمت تقریبی · Abzug = کم شدن نمره · Wecker = زنگ
+  ساعت · Falle = دام · Strategie = راهبرد · Überblick = نمای کلی · MMS = modulares Mathematiksystem: ماشین حسابی که CAS، گراف، جدول
+  محاسباتی و هندسهٔ پویا را با هم دارد (start page) · BGY Klasse 11 = «BGY، صنف یازدهم» (kapitel.js when).
+- **Operators (tasks in the plural, no German in brackets – the operator table is prs-24's abi-ueberblick):** berechnen = محاسبه کنید ·
+  bestimmen = دریابید · ermitteln = معلوم کنید · angeben = بنویسید · begründen = دلیل بیاورید · zeigen = نشان دهید · nachweisen = ثابت
+  کنید · beurteilen = ارزیابی کنید · deuten / interpretieren = تفسیر کنید · prüfen / untersuchen = بررسی کنید · skizzieren = خاکهٔ … را رسم
+  کنید · erläutern = توضیح دهید · beschreiben = توضیح دهید · lösen = حل کنید · aufstellen = بسازید · umstellen nach = نسبت به … تبدیل کنید.
+- **Functions:** Anstieg / Steigung (of a line) = **میل** (gerade widget), Steigung in Prozent / Neigungswinkel (ramps, roofs) = میلان به
+  فیصد / زاویهٔ میلان (prs-9) · y-Achsenabschnitt = عرض از مبدأ · Senkrechte = خط عمود · Scheitelform = شکل رأس · Polstelle = قطب ·
+  Definitionslücke = نقطه‌ای که در ساحهٔ تعریف نیست · Argument (x-value) = قیمت $x$ · streng monoton steigend = اکیداً صعودی · LE / FE =
+  واحد طول / واحد مساحت · Hyperbel = هایپربول · Spiegelbild = انعکاس · Sehne = وتر · Berührpunkt = نقطهٔ تماس · Diskriminante =
+  دیسکریمینانت · p-q-Formel = فورمول p-q · Halbwertszeit = **نیمه‌عمر** (prs-16) · Raumtemperatur = حرارت اتاق.
+- **Chance:** Pasch = **دو خال یکسان**, Augensumme = مجموع خال‌ها · Erwartungswert = **قیمت متوقعه** · Einsatz / Auszahlung / Gewinn
+  (game) = شرط / جایزه / برد · Los / Gewinnlos / Niete = تکت / تکت برنده / **تکت پوچ** · Lostrommel = صندوق لاتری, Losbude = دکان
+  لاتری · Kopf (coin) = شیر · Ass = آس · Skatblatt = دستهٔ کارت بازی · Bezugsgruppe = **گروه مرجع** · Merkmal = ویژگی · zufrieden = راضی.
+- **Solids, triangles:** Gewächshaus = گلخانه · Stirnseite = دیوار سر · Glasdach = سقف شیشه‌ای · Eiswaffel = قیف شیریخ, Eiskugel =
+  گلولهٔ شیریخ · Öffnungswinkel (camera) = زاویهٔ دید, (cone) = زاویهٔ رأس · Boje = بویه · Peilung = نشانه‌گیری · Nebenwinkel = زاویهٔ
+  مجاور (مکمل) · Umkreis / Inkreis = دایرهٔ محیطی / محاطی · Slipanlage = سرازیری کشتی · Fahrmischer = موتر کانکریت‌ساز.
+- **Places, people, culture:** Kriebstein, Bastei, Lilienstein, Königstein, Görlitz, Pillnitz, Moritzburg = کریبشتاین، باستای، لیلین‌اشتاین،
+  کونیگ‌اشتاین، گورلیتس، پیلنیتس، موریتسبورگ (German name in brackets where it is a sight) · Striezelmarkt = بازار جشن کریسمس درسدن ·
+  **Glühwein → «نوشیدنی گرم»** (cups of a hot-drink stall; the mathematics is unchanged) · Weihnachtspyramide = هرم کریسمس (explained
+  once) · Engel / Bergmann = فرشته / معدنچی · Mensa = طعام‌خانه · Lena = لیلا, Tom = احمد.
+- **Notation helpers of this half:** points $(2;\ 5)$ also in SVG labels (post-fixed where the label had no word); units out of the
+  formulas («$12$ متر»), inside TeX only as the last item (`\approx 66{,}8\ \text{متر مکعب}`) – **a Dari `\text{}` followed by
+  more digits in the same formula turns the rest round** (`$1\ \text{لیتر} = 1\ \text{دسی‌متر مکعب}$` shows «دسی‌متر مکعب ۱ = لیتر ۱»):
+  such unit equations are sentences («$1$ لیتر برابر $1$ دسی‌متر مکعب است»); a Latin letter right before a number in Dari prose is
+  avoided («بخش B سی نمره دارد»); SVG labels that start with a Latin letter sit in U+2067 … U+2069; axis labels «x به متر», «T به درجه»
+  (short, the y-axis label grows to the left).
