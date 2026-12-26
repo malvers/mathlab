@@ -934,4 +934,59 @@ variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. 
 
 ### prs-19 mathe12-prs (Berufliches Gymnasium 12)
 
+Decided 26.12.2026 (prs-19). Grade 12 of the Berufliches Gymnasium = **صنف دوازدهم** (لیسه); the start page says that in Germany grade 13 still
+follows («در آلمان بعد از آن هنوز صنف 13 می‌آید») and names کورس اساسی (Grundkurs, this book) / کورس پیشرفته (Leistungskurs) once. Letters,
+sin/cos/ln and the German initials H, T, W (named once in lb2-4 le2), W/Z (Wappen/Zahl, named once in lb1-2), N (Niete, named once in lb1-3)
+and R/B as prs-13. Also the words of the prs-19 blocks of `js/buch-prs/analysis.js` (titelbild12, titelbildfos12, efunktion, gewinn).
+Where an older block had a word, it was kept; (low) = my choice, no Afghan source seen.
+
+- **Conditional probability (1.1):** bedingte Wahrscheinlichkeit = احتمال شرطی (prs-16), «P von A unter B» = «احتمال A به شرط B» ·
+  Multiplikationssatz = قضیهٔ ضرب · stochastisch (un)abhängig = مستقل احتمالی / وابسته · unvereinbar = ناسازگار (prs-8) · Grundmenge = ست اساسی
+  (prs-17) · Schnittwahrscheinlichkeit = احتمال تقاطع · umgekehrter Baum = درخت معکوس · krank / gesund = بیمار / صحتمند (prs-17) · falsch positiv =
+  به اشتباه مثبت · Spam = سپم, E-Mail = ایمیل · Royal Statistical Society = انجمن شاهی احصائیه (named in English once).
+- **Random variables (1.2):** Zufallsgröße = **متحول تصادفی** (prs-13), diskret = **گسسته** (low) · Wahrscheinlichkeitsverteilung = توزیع احتمال ·
+  Stabdiagramm = گراف میله‌ای · Erwartungswert = قیمت متوقعه · Varianz = واریانس · Standardabweichung = انحراف معیاری · fair = **عادلانه** (spiele,
+  stochastik widgets) · Einsatz / Auszahlung / Gewinn (game) = فیس بازی / پول دریافتی / برد (prs-13) · Glücksrad = چرخ بخت · Tombola / Los = لاتری /
+  تکت · Versicherung / Prämie = بیمه / حق بیمه · Abfüllanlage = ماشین پُرکننده (prs-14) · Chuck-a-Luck = چاک‌اِلاک (the widget button keeps
+  "Chuck-a-luck") · Petersburger Spiel = بازی پترزبورگ, Nutzen = فایده.
+- **Binomial distribution (1.3):** as prs-13 (آزمایش / زنجیرهٔ برنولی، موفقیت / ناکامی، ضریب دوحده‌ای، فکتوریل، توزیع دوحده‌ای) ·
+  kumuliert = تجمعی · höchstens / mindestens / genau = حد اکثر / حد اقل / پوره · Ausschuss = جنس معیوب (prs-17) · überbucht = بیشتر از ظرفیت
+  فروخته شده · Faustregel = قاعدهٔ سرانگشتی · Wurzel-n-Gesetz = قانون جذر n · Galtonbrett = تختهٔ گالتن (the lab name of mathe11-prs) ·
+  rechtsschief / linksschief = به راست کج / به چپ کج · Lotto «6 aus 49» = لوتوی «6 از 49» · nCr, binompdf, binomcdf stay.
+- **Limits (2.1):** as prs-13 (لیمت، مجانب افقی / عمودی، قطب، سوراخ، متمادی / متمادیت، لیمت چپ / راست) · ganzrational = **کثیرالحدود** (the
+  funktionen widget's word, as prs-17; prs-13 wrote کثیرالحد) · gebrochenrational = تابع ناطق کسری · Verhalten im Unendlichen = رفتار در بی‌نهایت
+  (prs-17) · stetige Ergänzung = تکمیل متمادی (low) · Definitionslücke = نقطهٔ تعریف‌نشده · Paketporto = کرایهٔ پارسل · Zenon / Achilles =
+  زنون الئایی / آشیل.
+- **Derivative (2.2, 2.3):** mittlere / lokale Änderungsrate = **میزان اوسط تغییر / میزان لحظه‌ای تغییر** (the forms already in the pages;
+  «موضعی» once in brackets) · Differenzenquotient = خارج قسمت تفاضل‌ها · Momentangeschwindigkeit = سرعت لحظه‌ای · grafisches Ableiten =
+  مشتق‌گیری گرافیکی · Ableitungsregeln = قاعده‌های مشتق‌گیری · Knick = شکستگی (prs-13) · Exponent = طاقت‌نما, Basis (of a power) = قاعده ·
+  Bogenmaß = رادیان · Fluxionsrechnung = حساب فلاکسیون‌ها · Newton / Leibniz / Lagrange = نیوتن / لایبنیتس / لاگرانژ · lab names as the
+  other prs books (لابراتوار میل، لابراتوار دیفرنسیال، لابراتوار طاقت).
+- **Curve sketching (2.4, 2.5):** Monotonie = صعودی و نزولی بودن, Monotonieintervall = انتروال صعود و نزول, Monotoniesatz = قضیهٔ صعود و نزول (low) ·
+  links- / rechtsgekrümmt = انحنای چپ / راست (خم رو به بالا / پایین) (prs-13) · notwendige / hinreichende Bedingung = شرط لازم / کافی ·
+  Randwert / Randextremum = قیمت سرحدی / اکستریمم سرحدی · Sattelpunkt = نقطهٔ زینی · Wendetangente = مماس در نقطهٔ انعطاف · Normale = خط نورمال ·
+  achsen- / punktsymmetrisch = **متناظر محوری / متناظر مرکزی** · Vorzeichentabelle = جدول علامه · Grenzkosten = مصرف نهایی (low) ·
+  Apollonios = آپولونیوس پرگایی, Kegelschnitte = مقاطع مخروطی, Ellipse = بیضی (الیپس).
+- **Steckbriefe, optimisation (2.6):** Steckbrief(aufgabe) = **(سؤال) شناسنامهٔ تابع** (prs-12/16) · Ansatz = شکل فرضی · Probe = امتحان ·
+  Zielfunktion / Nebenbedingung = تابع هدف / شرط جانبی (prs-13) · Extremwertproblem = مسئلهٔ قیمت اعظمی و اصغری · Optimum = بهترین حالت ·
+  Teilchenschwarm (particle swarm) = **ازدحام ذرات** (low; also the lab name) · Lückenschluss = پر کردن خالیگاه · isoperimetrisches Problem =
+  مسئلهٔ هم‌محیطی · Dido / Karthago = دیدو / کارتاژ, Vergil: Aeneis = ویرژیل: انه‌اید.
+- **Vectors (5.1, 5.2):** as prs-13/prs-14 (وکتور، وکتور موقعیت، وکتور وصل‌کننده «نوک منفی پایه»، طول، وکتور واحد، ترکیب خطی، هم‌خط، مرکز
+  ثقل، ضرب سکالری، عمود) · Komponente = **مؤلفه** · resultierende Kraft = قوهٔ محصله · Raute = معین · Raumdiagonale = قطر فضایی ·
+  Seitenhalbierende = میانه · Satz des Thales = قضیهٔ تالس · Kosinus-Ähnlichkeit = شباهت کوساینی · Graßmann = هرمان گراسمان (his German book title
+  stays, «علم امتداد خطی» once). The German ∘ for the scalar product stays (as prs-13/14); **a number times a vector** is written
+  `r \mathbin{\cdotp} \vec{a}` (a `\cdot` would be drawn as × and read as a cross product).
+- **Everyday, names:** Schulbus = سرویس, verspätet = ناوقت · Theater-AG = گروه تیاتر, Informatik = درس کمپیوتر · Brille = عینک · Basketball /
+  Freiwurf = باسکتبال / پرتاب آزاد · Fahrrad = بایسکل · Radtour = سفر با بایسکل, Gefälle = سرازیری · Skisprungschanze = سکوی پرش اسکی ·
+  Freizeitpark = پارک تفریحی · Springbrunnen = فواره · Becken = حوض · Fenster = کلکین · Zaun = کتاره (prs-13) · Dose = قوطی · Schlitten = سورتمه
+  (prs-14) · Dachstuhl / First / Sparren = چوب‌بست بام / تیر بالایی / تیر مایل · Kosten / Erlös / Gewinn (firm) = **مصارف / عاید / فایده**,
+  Gewinnschwelle / -grenze = آستانهٔ فایده / سرحد فایده (gewinn widget, low) · Stück = دانه · Money stays یورو, cent = سنت.
+- **Notation helpers of this book:** formula-only task lists and solutions in `<bdi dir="ltr">` (as prs-13/16); in a Dari line of task
+  parts `&rlm;` after a formula item (rlm17.py; a TeX `(… \le b)` must not get one - the script found «b) » inside a formula once, removed by
+  hand); number lists in the text with «؛» (decimals) or «،»; sets and vector rows with semicolons (`\{1;\ 2\}`, `(3;\ 1;\ 0)`); points
+  $P(1;\ 2;\ 3)$; a plain-text implication arrow between two formulas in a Dari line is **⇐** / **←** (reading direction); a formula that
+  would start with «=» after Dari words was moved whole into the result span; Dari in TeX only as `\text{…}` and without digits
+  (`P_{\text{باز شدن در سوم}}(\text{موتر پشت در دوم})` – a digit at the start of a Dari `\text` lands at the wrong end); Latin source
+  titles in `<bdi dir="ltr">`.
+
 ### prs-20 mathefos12-prs (Fachoberschule 12)
