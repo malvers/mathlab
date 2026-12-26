@@ -27,7 +27,7 @@ window.BuchPRS && BuchPRS.add('bgy12lk', {
             'تصویر جلد: یک تابع توزیع به شکل زینه بالای میله‌هایش، یک منحنی با مماسی که در نقطهٔ تماس جای آن را می‌گیرد، و یک هرم مثلث‌القاعده با مرکز ثقلش'],
         // verteilungsfunktion: "$X$ = <x>. Oben die …, unten die …"
         ['Anzahl Wappen bei drei Münzwürfen', 'تعداد شیرها در سه بار انداختن سکه'], ['Augenzahl eines Würfels', 'تعداد خال یک دانهٔ تاس'],
-        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'برد به یورو (پول دریافتی منفی 2 یورو فیس بازی)'],
+        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'برد به یورو (پول دریافتی منهای 2 یورو فیس بازی)'],
         ['. Oben die Wahrscheinlichkeitsfunktion', '. در بالا تابع احتمال'], [', unten die Verteilungsfunktion', '، در پایین تابع توزیع'],
         // (end prs-22)
     ],
@@ -35,7 +35,7 @@ window.BuchPRS && BuchPRS.add('bgy12lk', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-22 mathe12lk-prs:
         // verteilungsfunktion: the die on its seg button (gy7 has the word 'Würfel' = مکعب for the solid)
-        [/(data-v="wuerfel">)Würfel(?=<)/g, '$1تاس'],
+        [/(data-v="wuerfel">)Würfel(?=<)/g, '$1دانهٔ تاس'],
         // verteilungsfunktion: "$X$ = تعداد …" → "$X$: تعداد …" (a definition, not an equation), before or after the phrases
         [/^\$X\$ = (?=تعداد شیرها در|تعداد خال یک|برد به یورو \(|Anzahl Wappen bei drei|Augenzahl eines Würfels|Gewinn in € \()/, '$X$: '],
         // (end prs-22)
