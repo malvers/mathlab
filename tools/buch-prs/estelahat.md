@@ -823,4 +823,58 @@ Decided 26.12.2026 (prs-14). Grade 12 = صنف دوازدهم, the last grade of
 
 ### prs-16 mathe11-prs (Berufliches Gymnasium 11)
 
+Decided 26.12.2026 (prs-16). Grade 11 of the Berufliches Gymnasium = **صنف یازدهم** (لیسه); the school form is named once on the start
+page («نوعی لیسهٔ مسلکی در آلمان … از صنف 11 تا صنف 13 … Abitur»). Latin letters for variables and points, sin, log, lg, ln as the German
+book. The words of the prs-16 blocks of `js/buch-prs/funktionen.js`, `lgs.js` and `gleichungen.js` follow this list; where an older block
+already had a word, it was kept (prs-8 … prs-13). (low) = my choice, no Afghan source seen.
+
+- **Equations (lb2):** Äquivalenzumformung = تبدیل معادل · Fahrplan = پلان کار · Formel umstellen nach = فورمول را نسبت به … تبدیل کردن ·
+  inhaltliches Lösen = **حل مفهومی** (low) · Werkzeugebenen = سطح‌های وسایل · exakt / numerisch / grafisch / algebraisch = دقیق / عددی / گرافیکی /
+  الجبری · Plausibilität = معقول بودن · Hilfsmittel = وسایل کمکی (as all prs books) · GTR = ماشین حساب گرافیکی (GTR) · binomische Formel =
+  فورمول دوحده‌ای (prs-8) · faktorisieren = تجزیه به اجزای ضربی · antiproportional = متناسب معکوس · Personentage = روز‌کار (low) ·
+  Mehrwertsteuer / Nettopreis = مالیات بر ارزش افزوده / قیمت خالص · Fahrenheit = فارنهایت · Diophantos = **دیوفانت اسکندرانی**, Arithmetica =
+  «آریتمتیکا» (حساب), Anthologia Graeca = گلچین یونانی · m/s, m/s² = متر فی ثانیه / متر فی ثانیه مربع (as prs-9/10) · Ω, V, A = اهم، ولت، امپیر.
+- **Functions (lb3-1):** Wortvorschrift = قاعدهٔ لفظی, Wertetabelle = جدول قیمت‌ها (prs-5/8) · Senkrechtentest = امتحان خط قایم (prs-8) ·
+  Treppe = زینه · Periodizität = **تناوب** · asymptotisches Verhalten = رفتار مجانبی · implizite Kurve = **منحنی ضمنی** (low) · Produkt-Null-Regel =
+  قاعدهٔ حاصل ضرب صفر (prs-13) · Kennzeichen = نمبر پلیت · Handwerker = استاکار (prs-10).
+- **Growth (lb3-2):** Wachstum / Zerfall = رشد / زوال · Halbwertszeit = **نیمه‌عمر** (prs-12/13 and the funktionen widget; prs-11 «نیم‌عمر») ·
+  Verdopplungszeit = زمان دو برابر شدن · lineare Abschreibung = **استهلاک خطی**, Buchwert = **ارزش دفتری**, Anschaffungspreis = قیمت خرید (low) ·
+  Differenzen / Quotienten aufeinanderfolgender Werte = تفاضل‌ها / خارج قسمت‌های قیمت‌های پی‌درپی · Faustregel = قاعدهٔ سرانگشتی ·
+  Bildung für nachhaltige Entwicklung = آموزش برای انکشاف پایدار · Club of Rome = کلوپ روم, „Die Grenzen des Wachstums“ = «حدود رشد» ·
+  Jod-131 / Cäsium-137 = یود 131 / سزیم 137 · Ibn Challikan = ابن خلکان · Fibonacci-Folge = رشتهٔ فیبوناچی (prs-9), goldener Schnitt = نسبت طلایی.
+- **Quadratics (lb3-3):** as prs-9 (شکل رأس، شکل نورمال، تکمیل مربع، فورمول حل، دیسکریمینانت، قضیهٔ ویت) – the IS9 name «فورمول محمد بن موسی»
+  with $\Delta = b^2 - 4ac$ is said once in the box (Δ = 4D for a = 1) · gleichmäßig beschleunigte Bewegung = **حرکت با تعجیل یکنواخت**
+  (Afghan physics تعجیل; low) · freier Fall = سقوط آزاد · Bremsweg / Anhalteweg / Reaktionszeit = مسافهٔ برک (widget) / مسافهٔ توقف / زمان عکس‌العمل ·
+  Fahrschul-Faustformel = قاعدهٔ سرانگشتی مکتب دریوری · Gehege = آغل (prs-10) · Galileis Fallrinne = ناوهٔ مایل گالیله.
+- **Sine (lb3-4):** Bogenmaß = رادیان · Einheitskreis = دایرهٔ واحد · Amplitude = **دامنه** (the word of the sinus widget, prs-12; prs-11 wrote
+  «امپلیتود») · Mittellinie = خط وسط · Riesenrad / Gondel = چرخ فلک بزرگ / کابین · Netzspannung = ولتاژ برق شهری, Effektivwert = قیمت مؤثر ·
+  Ebbe / Flut = جزر / مد · Kammerton a′ = نت مرجع a′, Obertöne = صداهای بالایی (هارمونیک‌ها) · Fourier = ژوزف فوریه.
+- **Regression (lb3-5):** Regressionsfunktion = تابع رگرسیون · Bestimmtheitsmaß = ضریب تعیین · Punktwolke = ابر نقطه‌ها · Interpolation /
+  Extrapolation = **انترپولیشن / اکستراپولیشن** · Prognose = پیش‌بینی · Modellkritik = نقد مدل · Sachzusammenhang = متن سؤال · Ausreißer = قیمت پرت ·
+  Datensatz = **مجموعهٔ معلومات** (anscombe widget) · Anscombe-Quartett = چهارگانهٔ انسکوم · Bewegungsenergie = انرژی حرکی.
+- **Inverse, logarithm (lb3-6):** Umkehrfunktion = تابع معکوس · Wurzelfunktion = تابع جذری · Zehnerlogarithmus = لوگاریتم اعشاری (prs-12) ·
+  Basiswechsel = تبدیل قاعده · logarithmieren = لوگاریتم گرفتن · Kehrwert = معکوس ضربی · Benfordsches Gesetz = قانون بنفورد ·
+  Radiokarbon-Methode = روش کاربن رادیواکتیف · Napier = جان نپیر.
+- **Parameters (lb3-7):** Grundfunktion = تابع اساسی · strecken / stauchen / spiegeln / verschieben = کشیدن / فشرده کردن / منعکس کردن /
+  انتقال دادن (prs-10), Streckung / Stauchung = کشش / فشردگی · Steckbrief = شناسنامهٔ تابع (prs-12) · Modellierungskreislauf = چرخهٔ مدل‌سازی
+  (فهمیدن، ریاضی‌سازی، محاسبه، تفسیر، ارزیابی اعتبار) · Achterbahn = قطار شهربازی (رولر کوستر) · Flatrate = بستهٔ ثابت.
+- **LGS, matrices (lb4):** as prs-13 (ماتریس، سطر، ستون، ماتریس توسعه‌یافتهٔ ضریب‌ها، شکل زینه‌ای، عنصر محوری، گاوس–جوردن، ماتریس واحد / صفر) ·
+  quadratisch / obere Dreiecks- / Diagonal- / Spalten- / Zeilenmatrix = مربعی / مثلثی بالایی / قطری / ستونی / سطری · Nullzeile = سطر صفر ·
+  Element / Eintrag = **عنصر** · skalare Multiplikation = ضرب در یک عدد (ضرب اسکالر) · transponieren = **ترانسپوز کردن** (low) ·
+  Format = نوع (prs-13) · Filiale = شعبه · PageRank stays, Zufallssurfer = گردشگر تصادفی, Webseite = صفحهٔ ویب.
+- **Multi-stage chance (lb1):** as prs-8/prs-13 (دیاگرام درختی، مسیر، قاعده‌های مسیر، حادثهٔ متمم، ظرف، مهره، با / بدون برگرداندن، جدول چهارخانه‌ای) ·
+  Merkmal / Ausprägung = ویژگی / حالت · bedingte Wahrscheinlichkeit = **احتمال شرطی** · empirisches Gesetz der großen Zahlen = قانون تجربی
+  اعداد بزرگ · Pasch = **دو خال یکسان** (prs-12: جفت is "even") · Schnelltest = تست سریع · Geburtstagsparadoxon = پارادوکس روز تولد ·
+  Ziegenproblem = مسئلهٔ بزها · de Méré = دو مِره (as the stochastik widget) · R, B (rot/blau), W, Z (Wappen/Zahl) stay and are named once.
+- **Numerics (wb3, kicker «فصل انتخابی · بخش انتخابی 3»):** Bisektion = روش تنصیف (prs-13) · durchgehend (ohne Sprung) = بدون انقطاع (بدون جهش) ·
+  Streifenverfahren = **روش نوارها**, Mittelpunkt-Rechtecke = مستطیل‌های نقطهٔ وسط (low) · Monte-Carlo-Methode = روش مونت کارلو, Treffer = اصابت ·
+  Hilberts Hotel = هوتل هیلبرت, Portier = دربان · Cantor = گیورگ کانتور.
+- **Names, everyday:** سمیرا (Lisa), لیلا (Lena), نرگس (Lea), فرید (Tim), مینا (Mia), زهرا / احمد / فرید (Anna, Ben, Cem) · موبایل، تکسی،
+  بایسکل کرایی، قوطی نوشابه، قیف شیریخ، حوض آب‌بازی، لپ‌تاپ، پطرول، کولا، آب میوه. Money stays یورو.
+- **Notation helpers of this book:** formula-only task lists and solutions in `<bdi dir="ltr">` (as prs-3/9/13); units out of the chapter TeX;
+  points and lists `(2;\ 5)`, `$2;\ 6;\ 18$`; number lists in the text with «؛» (decimals) or «،»; ÷ for divisions (`\big|\; \div 2{,}2`, `\text{II} \div (-2)`);
+  Dari inside TeX only as `\text{…}` (`P(\text{سرخ})`, `\tfrac{\text{ضلع مقابل}}{\text{وتر}}`); GeoGebra commands in English (Solve, NSolve, Root,
+  FitLine, FitPoly, FitExp, If, Sequence, RandomBetween, CountIf – the English names work in every language); spreadsheet functions in English
+  (RANDBETWEEN, COUNTIF, IF) with the German name once in brackets; code comments in Dari, identifiers in English (`hits`).
+
 ### prs-17 mathefos11-prs (Fachoberschule 11)
