@@ -106,6 +106,14 @@
 [dir="rtl"] .b-main :is(.b-svgbox, svg) { direction: ltr; }
 /* SVG labels as well ("12 متر", "a ضلع مقابل"): the first letter decides; text-anchor keeps its left-to-right meaning */
 [dir="rtl"] [data-widget] text, [dir="rtl"] .b-main svg text { unicode-bidi: plaintext; }
+/* a short inline formula is never broken after "=", "+" or "≤" (js/buch-prs.js marks those of 15 signs or fewer in the
+ * running text): broken, its second half starts the next right-to-left line on the right and reads backwards */
+[dir="rtl"] .katex.b-prs-short { white-space: nowrap; }
+/* cells the German chapter aligns left by hand (style="text-align:left", mathe11-prs lb3-7) start on the right in a Dari
+ * table - not in a widget or a digit table, which run left to right */
+[dir="rtl"] :is(td, th):is([style*="text-align:left" i], [style*="text-align: left" i]):not([data-widget] *, :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div) *) {
+    text-align: right !important;
+}
 /* labels the book CSS sets in Times New Roman (side lengths, angles, areas in geometry pictures): their digits Persian too */
 [dir="rtl"] :is(.g-area, .g-side, .g-ang, .bf8-in, .bf8-side, .sc8-it, .vn-name, .zb-name) { font-family: 'Dari Ziffern', 'Times New Roman', serif; }
 

@@ -323,14 +323,32 @@
         });
         todo.forEach(([el, ff]) => el.style.setProperty('font-family', '"Dari Ziffern", ' + ff));
     }
+
+    // ---------- short inline formulas in one piece (prs-e) ----------
+    // KaTeX may break an inline formula after "=", "+" or "≤"; in a right-to-left line the rest then starts the next line
+    // on the right and the formula reads in the wrong order (a phone, 390 px). A short one (15 signs or fewer, about
+    // 150 px) stays in one piece (js/buch-prs.css .b-prs-short) - in the running text only, not in a table, a widget or
+    // a display formula, where the box may be narrower than the formula.
+    function shortFormulas(nodes) {
+        nodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            (n.matches('.katex') ? [n] : n.querySelectorAll('.katex')).forEach(k => {
+                if (k.closest('.katex-display, [data-widget], table')) return;
+                const t = (k.querySelector('.katex-html') || k).textContent.replace(/[\s\u200b]/g, '');
+                if ([...t].length <= 15) k.classList.add('b-prs-short');
+            });
+        });
+    }
     if (SEEN && typeof MutationObserver !== 'undefined' && document.body) {
         new MutationObserver(recs => {
             const nodes = [];
             recs.forEach(r => { if (r.type === 'characterData') nodes.push(r.target); else r.addedNodes.forEach(n => nodes.push(n)); });
             digitFonts(nodes);
+            shortFormulas(nodes);
         }).observe(document.body, { childList: true, subtree: true, characterData: true });
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => digitFonts([document.body]));
-        else digitFonts([document.body]);
+        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all);
+        else all();
     }
 
     // canvas: labels drawn by the widgets; numbers keep their decimal comma (unlike the English editions)
