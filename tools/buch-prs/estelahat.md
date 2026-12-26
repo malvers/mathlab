@@ -985,6 +985,46 @@ variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. 
 
 ### prs-18 mathegy12lk-prs (Gymnasium 12 LK)
 
+Decided 26.12.2026 (prs-18). GY 12 LK takes the Dari of GY 12 (prs-14) wherever the German line is the same (a translation memory of all
+Dari books, line by line); terms, letters and notation as prs-13 and prs-14. Leistungskurs = **کورس پیشرفته** (prs-13, prs-15), the start
+page explains it («در هفته 5 ساعت درسی به جای 4 ساعت، با ثبوت‌ها …»). Also the words of the prs-18 blocks of `js/buch-prs/gy12lk.js`
+(new) and `vektoren.js` (zentralprojektion of BGY 12 and FOS 12). (low) = my choice, no Afghan source seen.
+
+- **Integral calculus, LK parts:** lineare Substitution = **تعویض خطی** (Substitution = تعویض, prs-13), Kettenregel rückwärts = **قاعدهٔ زنجیری
+  معکوس**, innere Ableitung = مشتق تابع درونی (prs-14), Beweis = **ثبوت** (beweisen = ثبوت کردن), Riemann-Summe = مجموع ریمان, physikalische
+  Größe = کمیت فزیکی, Ladung = چارج, Stromstärke = شدت جریان, Akku = بتری, Federkonstante = ثابت فنر, Hooke = قانون هوک, Gravitationskraft =
+  قوهٔ جاذبه, Fluchtgeschwindigkeit = سرعت فرار · Rotationskörper = **جسم دورانی** (Rotation um die $x$-Achse = دوران به دور محور $x$), Kreisscheibe
+  = **قرص دایره‌ای**, Hohlkörper = جسم میان‌خالی, Kegelstumpf = مخروط ناقص, Mantellinie = مولد, Fass = بشکه, Paraboloid = پارابولوئید (low),
+  herleiten = استخراج کردن · Fassregel / Simpsonregel = **قاعدهٔ بشکه / قاعدهٔ سیمپسون** (Keplersche Fassregel = قاعدهٔ بشکهٔ کپلر, prs-14),
+  Parabelbogen = کمان پارابول, Abbruchregel = **قاعدهٔ توقف** (low), Fluss = دریا (Afghan: river).
+- **Normal distribution (6):** Normalverteilung = **توزیع نورمال**, normalverteilt = دارای توزیع نورمال, Standardnormalverteilung = **توزیع نورمال
+  معیاری**, standardisieren = **معیاری ساختن** (Standardabweichung = انحراف معیاری), Dichte(funktion) = **(تابع) کثافت** (the same word as the
+  physical Dichte, gy7: one German, one Dari), Verteilungsfunktion = **تابع توزیع**, stetige Zufallsgröße = متحول تصادفی متمادی, Gaußsche
+  Glockenkurve = منحنی زنگوله‌ای گاوس, σ-Regeln = قاعده‌های σ, Satz von de Moivre-Laplace = **قضیهٔ دموآور–لاپلاس** (low), Laplace-Bedingung =
+  شرط لاپلاس, Faustregel = قاعدهٔ سرانگشتی, Stetigkeitskorrektur = **تصحیح متمادیت** (low), Säule = ستون, Klasse = دسته, Exponentialverteilung =
+  توزیع نمایی, Median = میانه, Lebensdauer = عمر, Bauteil = پرزه, Galtonbrett = تختهٔ گالتن (prs-13) · Kopf (coin) = شیر (prs-12), Flasche =
+  بوتل, Ampel = چراغ ترافیک, Ausschuss (rejects) = محصول معیوب, Toleranz = حد مجاز, Multiple-Choice-Test = آزمون چندگزینه‌ای, Airline = شرکت
+  هوایی, Ticket = تکت, Platz = چوکی, Zehnmarkschein = نوت ده مارکی, Portemonnaie = بکس پول, Hugenotte = هوگنو.
+- **Inferential statistics (7):** as prs-14, but **Signifikanz = معنی‌داری** (Signifikanztest = آزمون معنی‌داری, Signifikanzniveau = سطح معنی‌داری,
+  signifikant = معنی‌دار): the form of the widgets in `js/buch-prs/stochastik.js`; the GY 12 chapter text (prs-14) writes معناداری – one of the two
+  should go there too. statistische Sicherheit = اطمینان احصائیوی (low).
+- **Vectors, LK parts (8):** Hessesche Normalform = شکل نورمال هسه (prs-14), Normaleneinheitsvektor = وکتور واحد نورمال, Abstand mit Vorzeichen =
+  **فاصلهٔ علامه‌دار**, Aufpunkt = نقطهٔ تکیه, Hilfsebene = **مستوی کمکی**, windschief = متنافر (prs-13), Lotfußpunkt = پای عمود (prs-14), das
+  kürzeste Verbindungsstück = کوتاه‌ترین قطعه خط وصل‌کننده, Ebenenschar = خانوادهٔ مستوی‌ها, Ebenenbüschel = دستهٔ مستوی‌ها, Trägergerade = خط
+  مستقیم حامل · Zentralprojektion = **تصویر مرکزی**, Fluchtpunkt / Fluchtlinie = **نقطهٔ گریز / خط گریز** (low), Horizont = افق, Bildebene = مستوی
+  تصویر.
+- **Connected topics (9):** Sehwinkel = **زاویهٔ دید**, Additionstheorem = فورمول جمع زاویه‌ها, geometrisches Mittel = اوسط هندسی,
+  uneigentliches Integral / unbegrenzte Fläche = **مساحت نامحدود** (an unbounded region with finite area: «ساحهٔ نامحدود … مساحت محدود»),
+  Polstelle = قطب (prs-13), Gabriels Horn = شیپور جبرئیل, Torricellis Körper = جسم توریچلی.
+- **Everyday, names:** Kamera = کمره, Flugzeug = طیاره, Seil = ریسمان, Mast = میله, Statue = مجسمه, Sockel = پایه, Anzeigetafel = تختهٔ اعلانات,
+  Rugby = رگبی (a try = «امتیاز (try)», Kicker = شوت‌زننده), LED-Lampe = گروپ LED, Generalprobe = تمرین نهایی · Regiomontanus = رگیومونتانوس,
+  Otto Hesse = اوتو هسه, de Moivre = آبراهام دموآور, Thomas Simpson = توماس سیمپسون.
+- **Widget words:** pink = **گلابی** (the colour of a line), Kreisscheiben $n$ «خاموش» for "aus" (slider at 0), Simpson in the table = سیمپسون,
+  Trapez = ذوزنقه.
+- **Notation helpers of this book:** a long formula of a solution split into two formulas inside `<bdi dir="ltr">` (lb6, values of φ and the
+  trapezoid sum: overflow at 390 px – the German page overflows there too); the right-to-left mark after a formula-only task part (rlm17.py)
+  in every chapter; a Latin comma between two formulas outside TeX became «،».
+
 ### prs-19 mathe12-prs (Berufliches Gymnasium 12)
 
 ### prs-20 mathefos12-prs (Fachoberschule 12)
