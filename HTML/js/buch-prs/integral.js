@@ -12,16 +12,48 @@ window.BuchPRS && BuchPRS.add('integral', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-14 mathegy12-prs:
+        // stammfunktion (lb5-1): Stammfunktion = تابع اولیه, Schar = خانواده, Steigung = میل, Funktionswert = قیمت تابع
+        'Konstante $C$': 'ثابت $C$', 'Schar von Stammfunktionen': 'خانوادهٔ تابع‌های اولیه', 'Die Funktion f': 'تابع f',
+        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
+            'بالا: تابع‌های اولیهٔ F + C (تابع انتخاب‌شده روشن). نقطه را بکشید. پایین: f. میل F در آن نقطه پوره همان قیمت تابع f(x₀) است.',
+        // bestand (lb5-2): Bestand = موجودی (prs-12), Änderungsrate = میزان تغییر, Zuflussrate = میزان جریان ورودی; units spelled out
+        'Wassertank': 'ذخیرهٔ آب', 'Zuflussrate in l/min': 'میزان جریان ورودی به لیتر فی دقیقه', 'Wasser in l': 'آب به لیتر', 'Autofahrt': 'سفر با موتر',
+        'v in m/s': 'v به متر فی ثانیه', 's in m': 's به متر', 'Zeit $t$': 'زمان $t$',
+        'Bis $t = 6$ fließt Wasser zu, danach läuft es ab (negative Änderungsrate). Der Bestand ist bei $t = 6$ am größten.':
+            'تا $t = 6$ آب داخل می‌شود و بعد از آن بیرون می‌رود (میزان تغییر منفی). موجودی در $t = 6$ از همه بیشتر است.',
+        'Die Fläche unter dem Geschwindigkeitsgraphen ist der zurückgelegte Weg.': 'مساحت زیر گراف سرعت همان فاصلهٔ طی‌شده است.',
+        'Änderungsrate mit Fläche': 'میزان تغییر با مساحت', 'Rekonstruierter Bestand': 'موجودی بازسازی‌شده',
+        // integral (lb5-2): bestimmtes Integral = انتگرال معین, Grenze = حد (حد پایین / حد بالا)
+        'Bestimmtes Integral zwischen zwei Grenzen': 'انتگرال معین میان دو حد',
+        // zwischenflaeche (lb5-3): Schnittstelle = نقطهٔ تقاطع
+        'Parabel und Gerade': 'پارابول و خط مستقیم', 'Kubik und Parabel': 'تابع درجهٔ سوم و پارابول', 'Sinus und Kosinus': 'ساین و کوساین',
+        'Funktionen': 'تابع‌ها', 'Fläche zwischen zwei Graphen': 'مساحت میان دو گراف', 'Zu wenige Schnittstellen im Bild.': 'نقطه‌های تقاطع در تصویر کافی نیستند.',
         // (end prs-14)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-14 mathegy12-prs:
+        // commas between two formulas of one line
+        ['$, $', '$، $'],
+        // stammfunktion (lb5-1)
+        ['$ · Stammfunktionen $F(x) = ', '$ · تابع‌های اولیه $F(x) = '], [' + C$, denn $F\'(x) = f(x)$.', ' + C$، زیرا $F\'(x) = f(x)$.'],
+        ['Bei $x_0 = ', 'در $x_0 = '], ['$: Steigung von $F$ $= f(', '$: میل $F = f('], ['$, egal welches $C$.', '$، هر قدر که $C$ باشد.'],
+        // bestand (lb5-2)
+        ['$ · Anfangsbestand $', '$ · موجودی آغازین $'], ['Bestand nach $t = ', 'موجودی بعد از $t = '],
+        // integral (lb5-2)
+        ['Teilstücke zwischen den Nullstellen: ', 'قطعه‌ها میان صفرها: '],
+        ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'مساحت میان گراف و محور $x$: $A \\approx '],
+        [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · انتگرال کوچک‌تر است، زیرا مساحت‌های زیر محور (سرخ) منفی حساب می‌شوند.'],
+        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · دقت کنید: $a > b$ علامه را برعکس می‌کند.'],
+        // zwischenflaeche (lb5-3): the whole sentence also as a phrase (a header rule could take "Zu …" first)
+        ['$ · Schnittstellen: ', '$ · نقطه‌های تقاطع: '], ['Zu wenige Schnittstellen im Bild.', 'نقطه‌های تقاطع در تصویر کافی نیستند.'],
         // (end prs-14)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-14 mathegy12-prs:
+        // bestand: the units in the TeX of its own sentences ("20\,\text{l}$") and on the time slider ("4 min", "2,5 s")
+        [/\\,\\text\{(l|m)\}\$/g, (m, u) => '\\,\\text{' + (u === 'l' ? 'لیتر' : 'متر') + '}$'], [/^([\d,]+) (min|s)$/, (m, v, u) => v + ' ' + (u === 'min' ? 'دقیقه' : 'ثانیه')],
         // (end prs-14)
     ]
 });
