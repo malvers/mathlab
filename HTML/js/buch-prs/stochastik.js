@@ -71,12 +71,12 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-13)
 
         // book prs-17 mathefos11-prs:
-        // schnelltest (FOS 11 lb2-2, GY 11 LK, BGY 11): krank / gesund = بیمار / صحتمند, Sensitivität / Spezifität = حساسیت / اختصاصیت (low),
+        // schnelltest (FOS 11 lb2-2, GY 11 LK, BGY 11): krank / gesund = مریض / صحت‌مند, Sensitivität / Spezifität = حساسیت / اختصاصیت (low),
         // positiv / negativ getestet = تست مثبت / منفی; Anteil = سهم (as prs-13 unabhaengig)
-        'Anteil der Erkrankten': 'سهم بیماران', 'Test erkennt Kranke (Sensitivität)': 'تست بیماران را تشخیص می‌دهد (حساسیت)',
-        'Test erkennt Gesunde (Spezifität)': 'تست افراد صحتمند را تشخیص می‌دهد (اختصاصیت)', 'Anzahlen (von 10 000)': 'تعدادها (از 10\u00a0000)',
-        'positiv $T^+$': 'مثبت $T^+$', 'negativ $T^-$': 'منفی $T^-$', 'krank $K$': 'بیمار $K$', 'gesund $\\overline{K}$': 'صحتمند $\\overline{K}$',
-        'krank': 'بیمار', 'gesund': 'صحتمند', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'دیاگرام درختی: بیمار یا صحتمند، بعد نتیجهٔ تست',
+        'Anteil der Erkrankten': 'سهم مریضان', 'Test erkennt Kranke (Sensitivität)': 'تست مریضان را تشخیص می‌دهد (حساسیت)',
+        'Test erkennt Gesunde (Spezifität)': 'تست افراد صحت‌مند را تشخیص می‌دهد (اختصاصیت)', 'Anzahlen (von 10 000)': 'تعدادها (از 10\u00a0000)',
+        'positiv $T^+$': 'مثبت $T^+$', 'negativ $T^-$': 'منفی $T^-$', 'krank $K$': 'مریض $K$', 'gesund $\\overline{K}$': 'صحت‌مند $\\overline{K}$',
+        'krank': 'مریض', 'gesund': 'صحت‌مند', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'دیاگرام درختی: مریض یا صحت‌مند، بعد نتیجهٔ تست',
         // stichprobe, signifikanztest (GY 12): Stichprobe = نمونه, Stichprobenumfang = اندازهٔ نمونه, Grundgesamtheit = جامعهٔ احصائیوی (low),
         // Nullhypothese = فرضیهٔ صفر, Signifikanzniveau = سطح معنی‌داری, Ablehnungsbereich = ساحهٔ رد, Fehler 1. / 2. Art = خطای نوع اول / دوم,
         // links- / rechts- / zweiseitig = یک‌طرفهٔ چپ / یک‌طرفهٔ راست / دوطرفه (low)
@@ -163,7 +163,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
 
         // book prs-17 mathefos11-prs:
         // schnelltest: the result lines (the counts by the rule below, the share as a phrase)
-        ['Anteil der Kranken unter den positiv Getesteten: ', 'سهم بیماران در میان کسانی که تست‌شان مثبت است: '],
+        ['Anteil der Kranken unter den positiv Getesteten: ', 'سهم مریضان در میان کسانی که تست‌شان مثبت است: '],
         // stichprobe: the means of the samples, the theory line
         ['Mittelwert der $h$: $', 'اوسط $h$: $'], ['$ · Standardabweichung der $h$: $', '$ · انحراف معیاری $h$: $'], ['Theorie: $', 'تیوری: $'],
         ['$. Viermal so großes $n$ halbiert die Streuung.', '$. اگر $n$ چهار برابر شود، پراکندگی نصف می‌شود.'],
@@ -222,7 +222,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // book prs-17 mathefos11-prs:
         // schnelltest: "Positiv getestet werden <b>690</b> von 10 000 Personen – aber nur <b>190</b> davon sind wirklich krank."
         [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
-            'از 10\u00a0000 نفر، تست <b>$1</b> نفر مثبت می‌شود – اما فقط <b>$2</b> نفر از آن‌ها واقعاً بیمار اند.'],
+            'از 10\u00a0000 نفر، تست <b>$1</b> نفر مثبت می‌شود – اما فقط <b>$2</b> نفر از آن‌ها واقعاً مریض اند.'],
         // stichprobe: "250 Stichproben vom Umfang 50 · letzte: $h = 0,32$ (gold)"
         [/([\d\u202f\u00a0]+) Stichproben? vom Umfang (\d+) · letzte: (\$[^$]*\$) \(gold\)/g, '$1 نمونه با اندازهٔ $2 · آخرین: $3 (طلایی)'],
         // signifikanztest: the Persian comma between the two formulas "$n = 50$, $\alpha = 5\,\%$" (only after $n = …$)
