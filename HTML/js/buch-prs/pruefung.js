@@ -15,6 +15,9 @@ window.BuchPRS && BuchPRS.add('pruefung', {
         // (end prs-24)
 
         // book prs-24b pruefung-prs:
+        // beverteilung: the labels of data-teile in the BLF and Vergleichsarbeit overviews (kept German in the pages, the
+        // skeleton stays that of the German book); an exam task is «سؤال», «Teil A» is the shared word of block prs-24
+        'Aufgabe 1': 'سؤال 1', 'Aufgabe 2': 'سؤال 2', 'Aufgabe 3': 'سؤال 3',
         // (end prs-24b)
     },
     phrase: [
