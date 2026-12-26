@@ -12,6 +12,13 @@ window.BuchPRS && BuchPRS.add('pruefung', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-24 pruefung-prs:
+        // beverteilung: the labels of data-teile on the three overview pages (kept German in the pages, so the skeleton stays
+        // the German one); Teil A = بخش A (Latin A / B as in the German exam), Aufgabe = سؤال, Stochastik = احتمالات و احصائیه
+        'Teil A': 'بخش A', 'Analysis': 'آنالیز', 'Geometrie oder Algebra': 'هندسه یا الجبر', 'Stochastik': 'احتمالات و احصائیه',
+        'Aufgabe 1': 'سؤال 1', 'Aufgabe 2': 'سؤال 2', 'Aufgabe 3': 'سؤال 3',
+        // pruefungsuhr (the three rehearsal pages): Start = شروع (gy7), Pause = توقف; "Zurück" sets the clock back here, so
+        // it is the reset word of js/buch-prs.js ('Zurücksetzen'), not the shared «برگشت» (no other widget on these pages uses it)
+        'Start': 'شروع', 'Pause': 'توقف', 'Zurück': 'از سر گرفتن',
         // (end prs-24)
 
         // book prs-24b pruefung-prs:
