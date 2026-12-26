@@ -136,7 +136,7 @@ window.BuchPRS && BuchPRS.add('analysis', {
         ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'درجهٔ صورت کوچک‌تر از درجهٔ مخرج: مجانب افقی $y = 0$، یعنی محور $x$.'],
         ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'درجهٔ صورت مساوی درجهٔ مخرج: مجانب افقی $y = '],
         ['$ (Quotient der Leitkoeffizienten).', '$ (خارج قسمت ضریب‌های پیشرو).'],
-        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'درجهٔ صورت 1 واحد بیشتر: تقسیم کثیرالحدها می‌دهد $f(x) = '],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'درجهٔ صورت 1 واحد بیشتر: تقسیم کثیرالحدودها می‌دهد $f(x) = '],
         ['}$, schiefe Asymptote $y = ', '}$، مجانب مایل $y = '], ['Kürzen: $f(x) = ', 'اختصار: $f(x) = '], ['$ für $x \\neq ', '$ برای $x \\neq '],
         ['$ · hebbare Lücken', '$ · سوراخ‌های قابل رفع'], ['$ · hebbare Lücke', '$ · سوراخ قابل رفع'],
         ['Nullstellen: ', 'صفرها: '], [' · Polstellen: ', ' · قطب‌ها: '],
