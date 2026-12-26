@@ -163,11 +163,11 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // integrieren (lb5-1): the widget ("Richtig!", "Das kann ich nicht lesen …" and "· 3 von 4 gelöst" are prs-13's)
         ['Bestimme eine Stammfunktion: $f(x) = ', 'یک تابع اولیه معلوم کنید: $f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'هنوز نه. برای امتحان از جواب خود مشتق بگیرید. رهنمایی: '],
-        // abstandmin (lb8-1)
+        // abstandmin (lb8-1): "Winkel $\\approx 90^\\circ$" → «زاویه تقریباً $90^\\circ$ است» (a formula that starts with ≈ reads backwards in a right-to-left line)
         ['Jetzt: $x = ', 'حالا: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · کمترین در $x \\approx '],
         ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ روی منحنی قرار دارد، فاصله $0$ است.'],
-        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'کوتاه‌ترین قطعه خط (سبز) بر مماس عمود است: زاویه $\\approx '],
-        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. به همین دلیل این نقطه را پای عمود هم می‌گویند.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'کوتاه‌ترین قطعه خط (سبز) بر مماس عمود است: زاویه تقریباً $'],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$ است. به همین دلیل این نقطه را پای عمود هم می‌گویند.'],
         ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.',
             'کمترین قیمت در کنارهٔ ساحه است؛ آن‌جا لازم نیست قطعه خط بر مماس عمود باشد.'],
         // schar (lb8-2): "Hochpunkt $(…)$" with the point rule's semicolon
