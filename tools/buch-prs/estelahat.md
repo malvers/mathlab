@@ -771,6 +771,54 @@ The words of `js/buch-prs/analysis.js`, `vektoren.js`, `gy11.js`, `numerik.js` a
 
 ### prs-14 mathegy12-prs (Gymnasium 12)
 
+Decided 26.12.2026 (prs-14). Grade 12 = صنف دوازدهم, the last grade of the لیسه (said on the start page: «صنف 12 آخرین صنف Gymnasium است … که آن
+هم آخرین صنف مکتب است»). Letters, sin/cos/ln and the German initials H, T, W, G, M, O as prs-13. Also the words of the prs-14 blocks of
+`js/buch-prs/analysis.js`, `integral.js`, `gy12.js`, `vektoren.js`. (low) = my choice, no Afghan source seen.
+
+- **Integral calculus (5.1–5.3):** Stammfunktion = **تابع اولیه** (prs-13), integrieren = انتگرال گرفتن, Integration / Integralrechnung = انتگرال‌گیری /
+  حساب انتگرال, unbestimmtes / bestimmtes Integral = **انتگرال نامعین / انتگرال معین**, Integrationskonstante = ثابت انتگرال‌گیری, Grundintegrale =
+  انتگرال‌های اساسی, Faktor- / Summenregel = قاعدهٔ ضریب ثابت / قاعدهٔ جمع (prs-13), lineare Verkettung = **تابع درونی خطی** («ترکیب با تابع درونی
+  خطی»; not ترکیب خطی, that is the Linearkombination of prs-13) (low), innere Ableitung = مشتق تابع درونی · Ober- / Untersumme = **مجموع بالایی /
+  مجموع پایینی** (letters O, U kept) (low), Streifen = نوار, orientierter Flächeninhalt = **مساحت جهت‌دار** (low), Hauptsatz der Differential- und
+  Integralrechnung = قضیهٔ اساسی حساب دیفرنسیال و انتگرال, Integralfunktion = تابع انتگرالی, untere / obere Grenze = حد پایین / حد بالا (Grenze of an
+  integral = حد; Grenzwert stays لیمت), Integrand = تابع زیر انتگرال, Intervalladditivität = جمع‌پذیری انتروال‌ها · Bestand = **موجودی** (prs-12),
+  Änderungsrate = میزان تغییر (prs-13), Zuflussrate = میزان جریان ورودی, Anfangsbestand = موجودی آغازین · Schnittstelle (x of an intersection) =
+  نقطهٔ تقاطع, Differenzfunktion = تابع تفاضل, Sehne = وتر · units out of the TeX («$20$ لیتر»), m/s = متر فی ثانیه, m/s² = متر فی ثانیه مربع.
+- **Numerical integration (W):** Rechteck- / Trapezverfahren = **روش مستطیل‌ها / روش ذوزنقه‌ها**, Mittelpunktsregel = قاعدهٔ نقطهٔ وسط,
+  Stützstelle = نقطهٔ تکیه, Näherung = قیمت تقریبی, Genauigkeit = دقت, Fehler = خطا, Keplersche Fassregel = **قاعدهٔ بشکهٔ کپلر** (low),
+  Glockenkurve = منحنی زنگوله‌ای, Tabellenkalkulation = جدول محاسباتی (prs-10), spreadsheet functions in English (SUM, EXP) with the German name once.
+- **Inferential statistics (6):** beurteilende Statistik = **احصائیهٔ استنباطی** (low), Stichprobe = **نمونه**, Stichprobenumfang = اندازهٔ نمونه,
+  Grundgesamtheit = **جامعهٔ احصائیوی** (low), Stichprobenmittel / -varianz = اوسط نمونه / واریانس نمونه, schätzen = تخمین کردن, Hochrechnung =
+  برآورد برای کل (low), Anteil = حصه (zahlen), relative Häufigkeit = فریکونسی نسبی (stochastik), Streuung = پراکندگی · Signifikanztest =
+  **آزمون معناداری**, ein- / zweiseitig = یک‌طرفه / دوطرفه, rechts- / linksseitig = طرف راست / طرف چپ, Nullhypothese = **فرضیهٔ صفر**, Testgröße =
+  متحول آزمون (low), Ablehnungsbereich = **ساحهٔ رد**, Signifikanzniveau = سطح معناداری, kritischer Wert = قیمت بحرانی, Entscheidungsregel = قاعدهٔ
+  تصمیم, Fehler 1. / 2. Art = **خطای نوع اول / دوم**, signifikant = معنادار · Erwartungswert = قیمت متوقعه (prs-13) · Sollwert = قیمت مطلوب,
+  Abfüllanlage = ماشین پُرکننده, Prüferin = بررسی‌کننده · Münze: Wappen / Zahl = شیر / خط (prs-12).
+- **Vectors (7.1–7.3):** Skalarprodukt = **ضرب سکالری** (low; Iranian ضرب داخلی avoided), Vektorprodukt = **ضرب وکتوری** (low); the German ∘ stays
+  (prs-13), and where the German text names the other notation $\vec a \cdot \vec b$ the Dari text writes `\mathbin{\cdotp}` (a `\cdot` would be
+  drawn as ×) · Projektion = تصویر, Orthogonalität(sbedingung) = (شرط) عمود بودن, orthogonal = عمود (funktionen) · Normalenform = **شکل نورمال**
+  (low; the same words as the Normalform of a quadratic in prs-9, a different grade), Hessesche Normalform = شکل نورمال هسه, Koordinatenform = شکل
+  مختصاتی, Spurpunkt / Spurdreieck = نقطهٔ اثر / مثلث اثر (prs-13), Achsenabschnittsform = شکل قطعه‌های محوری · Schnittwinkel = **زاویهٔ تقاطع**,
+  Schnittgerade = خط تقاطع, Neigung(swinkel) = میلان (زاویهٔ میلان), Steigungswinkel = زاویهٔ میل, Innenwinkel = زاویهٔ داخلی, Nebenwinkel = زاویهٔ
+  مجاور, spitz / stumpf = حاده / منفرجه (gy5) · Abstand = فاصله, Lot / Lotgerade = عمود / خط عمود, Lotfußpunkt = **پای عمود**, Abstandsformel = فورمول
+  فاصله · Grundfläche G / Mantel M / Oberfläche O = مساحت قاعده / سطح جانبی / مساحت تمام سطوح (os8), Seitenkante / Seitenhöhe = ضلع جانبی / ارتفاع
+  سطح جانبی (prs-9), Tetraeder = چهاروجهی, Prinzip von Cavalieri = اصل کاوالیری · Arbeit / Kraft = کار / قوه, N / J = نیوتن / ژول.
+- **Connected topics (8.1, 8.2):** Abstandsfunktion = **تابع فاصله**, extremale Entfernung = فاصلهٔ اکستریمم · spiegeln / Spiegelung = منعکس کردن /
+  **انعکاس** (prs-10), Spiegelpunkt = نقطهٔ انعکاس, Spiegelebene = مستوی انعکاس, Einfalls- / Ausfallswinkel = زاویهٔ تابش / انعکاس, Brechung = شکست
+  نور · Funktionenschar = **خانوادهٔ توابع** (funktionen.js), Geradenschar = خانوادهٔ خط‌های مستقیم, Parallelenschar = خانوادهٔ خط‌های موازی,
+  Geradenbüschel = **دستهٔ خط‌ها** (low), Ortskurve = **منحنی مکان** (low), Hüllkurve = منحنی پوش (low), Fadenbild = تصویر نخی, Parameter = پارامتر,
+  Diskriminante = دیسکریمینانت (prs-10; prs-8/prs-12 write ممیز – one of the two should go) · vernetzte Aufgaben = سؤال‌های ترکیبی.
+- **Abitur chapter:** Gebiet = ساحه, Analysis = آنالیز, Analytische Geometrie = هندسهٔ تحلیلی, Stochastik = **احتمالات و احصائیه**, Checkliste =
+  چک‌لیست, Prüfungsaufgabe = سؤال امتحانی, Antwortsatz = جملهٔ جواب, Folgefehler = اشتباه ناشی از جواب میانی, Klausur = امتحان کتبی (prs-13),
+  the online trainings keep their German names («Konsultation»).
+- **Everyday, names:** Lea → لیلا, Max → فرید · Fahrstuhl = لفت, Zug = قطار, Radfahrer = بایسکل‌ران, Tacho = سرعت‌سنج, Ortsschild = تابلوی نام شهر,
+  Wasserzähler = میتر آب, Tank = ذخیرهٔ آب, Freibad = حوض آب‌بازی سرباز, Bäcker / Brötchen = نانوا / نان‌های کوچک, Saatgut keimt = تخم سبز می‌شود
+  (prs-13), Schlitten = سورتمه, Leuchtturm = برج نور, Billard / Bande = بلیارد / کنارهٔ میز, Sonnensegel = سایبان, Drohne = درون (prs-13), Satellit =
+  ستلایت, Ziegenproblem = مسئلهٔ بزها · Kepler's wine barrels named once («بشکه‌های شراب», the title of his book), the heading says «کپلر و بشکه‌ها».
+- **Notation helpers of this book:** formula-only solution lists in `<bdi dir="ltr">`; points $P(1;\ 2;\ 3)$ also in 2D; units out of the chapter
+  TeX; a widget sentence whose TeX begins with «=» or «≈» right after Dari words reads backwards in a right-to-left line: merged into one formula
+  (stammfunktion «میل $F = f(…)$») or the ≈ said in words (abstandmin «زاویه تقریباً $90^\circ$ است»).
+
 ### prs-15 mathegy11lk-prs (Gymnasium 11 LK)
 
 ### prs-16 mathe11-prs (Berufliches Gymnasium 11)
