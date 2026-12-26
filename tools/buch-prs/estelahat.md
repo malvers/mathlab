@@ -1134,6 +1134,48 @@ the form the widgets in js/buch-prs/ already use was taken. Also the words of th
 
 ### prs-21 mathe13-prs (Berufliches Gymnasium 13)
 
+Decided 26.12.2026 (prs-21). Grade 13 of the Berufliches Gymnasium = **صنف سیزدهم**, the Abitur year («سال Abitur»); the start page
+says that the لیسه in Afghanistan ends with grade 12 and grade 13 is one year more («یک سال بیشتر از آن»), names کورس اساسی (Grundkurs,
+this book) / کورس پیشرفته once. Wahlpflicht 1 = **بخش انتخابی 1**, the chapter numbers W.1–W.3 and A stay those of the German book
+(the start page says W = Wahlpflicht once). Letters, sin/cos/ln, H₀/H₁ and vectors as prs-13/14/19. Where an older block had a word,
+it was kept; (low) = my choice, no Afghan source seen. Also the words of the prs-21 blocks of `js/buch-prs/integral.js` and `vektoren.js`.
+
+- **Integral (3.1–3.4):** as prs-14 (تابع اولیه، انتگرال نامعین / معین، ثابت، قاعدهٔ طاقت، قاعدهٔ ضریب ثابت / جمع، قضیهٔ اساسی، حد پایین / بالا،
+  موجودی بازسازی‌شده، میزان تغییر، میزان جریان ورودی، جمع‌پذیری انتروال‌ها، روش مستطیل‌ها / ذوزنقه‌ها، نقطهٔ تکیه، قاعدهٔ بشکهٔ کپلر) ·
+  rückwärts ableiten = **مشتق‌گیری معکوس** · Nachweis (durch Ableiten) = ثبوت · Anfangsbedingung = شرط آغازین · Linearität = خطی بودن ·
+  Gesamtänderung = تغییر کلی · Flächenfunktion = تابع مساحت · Betrag = قیمت مطلقه, an Nullstellen zerlegen = در صفرها تقسیم کردن ·
+  Differenzfunktion = تابع تفاضل · Mittelwert einer Funktion = **قیمت اوسط** (mean of data: اوسط) · Messwerte = قیمت‌های اندازه‌گیری‌شده ·
+  Leistung = توان, kW / kWh = کیلووات / کیلووات ساعت, Federkonstante = ثابت فنر, Arbeit = کار · INTEGRAL-REAKTOR (lab) = راکتور انتگرال ·
+  Eingangstest 13 = آزمون ورودی صنف 13 · Leibniz = لایبنیتس, Barrow = آیزک بارو, Archimedes von Syrakus = ارشمیدس سیراکوزی,
+  Kepler (Linz, Fassregel) = کپلر (لینتس، قاعدهٔ بشکه).
+- **Inferential statistics (4.1, 4.2):** as prs-14 (نمونه، جامعهٔ احصائیوی، اوسط / واریانس نمونه، فرضیهٔ صفر، ساحهٔ رد، قیمت بحرانی، قاعدهٔ
+  تصمیم، خطای نوع اول / دوم، متحول آزمون) · Gegenhypothese = **فرضیهٔ مقابل** (low) · Signifikanz(test) = **معنی‌داری** (آزمون معنی‌داری;
+  the widget word; prs-14 wrote معناداری) · rechts- / linksseitig = **یک‌طرفهٔ راست / یک‌طرفهٔ چپ** (signifikanztest widget) · verwerfen =
+  رد کردن · repräsentativ = نماینده (low) · Schätzproblem / Testproblem = مسئلهٔ تخمین / مسئلهٔ آزمون (low) · Verzerrung = کج شدن نتیجه (low) ·
+  Umfrage = سروی · Prozentpunkt = واحد فیصدی · Wahlberechtigte = رأی‌دهندگان, Partei = حزب · Stichprobenkennwerte = مشخصه‌های نمونه ·
+  Literary Digest / Gallup / Fisher («خانمی که چای را آزمود») named in Latin once in `<bdi dir="ltr">`.
+- **Lines and planes (W.1–W.3):** as prs-13/14/20 (خط مستقیم، مستوی، معادلهٔ پارامتری، شکل پارامتری، وکتور تکیه / جهت، نقطهٔ تکیه، امتحان
+  نقطه، نقطهٔ اثر، مثلث اثر، وکتورهای سازنده، وکتور نورمال، ضرب وکتوری، معادلهٔ مختصاتی، شکل قطعه‌های محوری، منطبق / موازی / متقاطع / متنافر،
+  موازی واقعی، زاویهٔ تقاطع، پای عمود) · Gleichsetzen = **مساوی قرار دادن** (geradenlage widget) · Komponente = مؤلفه · Schrägbild of a
+  pen in space: دو قلم در فضا · Oberfläche = مساحت تمام سطوح, Mantel = سطح جانبی, Grundfläche = قاعده / مساحت قاعده (os8) ·
+  Pyramidenstumpf = هرم ناقص (low) · Elle = ذراع · Descartes = رنه دکارت, «Discours de la méthode» = گفتار در روش, kartesisch = کارتیزی,
+  Fermat = پیر دو فرما · Lambert (Photometria) = یوهان هاینریش لامبرت.
+- **Further applications (6):** Funktionenschar = خانوادهٔ توابع, Ortskurve = منحنی مکان (prs-14) · wandernde Scheitel = رأس‌های سرگردان ·
+  Lösbarkeit = **قابل حل بودن** · Sonderfall = حالت خاص · Kosten / Erlös / Gewinn = **مصارف / عاید / مفاد** (as prs-20; the gewinn widget
+  of analysis.js still says فایده) · Gewinnschwelle / Gewinngrenze / Gewinnmaximum = آستانهٔ مفاد / حد مفاد / مفاد اعظمی · Grenzerlös =
+  عاید نهایی · Stückkosten = مصارف فی دانه · Betriebsoptimum = بهینهٔ تولید (low) · Preisuntergrenze = حد پایین قیمت · ertragsgesetzlich =
+  مطابق قانون بازده (low) · Cournot = آنتوان اوگوستن کورنو, Cournotscher Punkt = نقطهٔ کورنو · Fließband = تسمهٔ نقاله.
+- **Abitur chapter:** Gebiet = ساحه, Abituraufgabe = **سؤال Abitur**, Checkliste = چک‌لیست, Operatoren = فعل‌های سؤال, Ansatz = شکل فرضی,
+  Folgefehler = اشتباه ناشی از جواب میانی (prs-14) · Hochwasser = سیلاب, Stausee = بند, Rücksendung = بستهٔ برگشتی, Zelt = خیمه,
+  Zeltstoff = تکهٔ خیمه. The revision cards link to the Dari editions (`../mathe12-prs/`, `../mathe11-prs/`), as the other editions link to
+  their own language (wrap.py reports these hrefs as its only differences).
+- **Notation helpers of this book:** points `P(1;\ 2;\ 3)` and vector rows `(1;\ -1;\ 2)` in all TeX (also in TeX copied from other
+  books), sets `\{0;\ \ldots;\ 9\}`, data lists `-2;\ 2;\ 0`; a number times a vector `t \mathbin{\cdotp} \vec{u}` (and in the widgets by
+  the prs-21 rule of `vektoren.js`); formula-only solution lists in `<bdi dir="ltr">`; in task-part lines `&rlm;` after a formula item,
+  also when the item has a Persian comma between two formulas («a) $F$، $f$ b) …»); a formula that would start with «=» after Dari words
+  was moved whole into the result span (lb6 example 1); plain-text arrows ← in the reading direction; thousands `1&nbsp;000`; units out
+  of TeX (لیتر، متر، متر مربع، متر مکعب، کیلووات ساعت، ژول، درجهٔ سانتی‌گراد).
+
 ### prs-22 mathe12lk-prs (Berufliches Gymnasium 12 LK)
 
 ### prs-24 pruefung-prs, Abitur (Prüfungstraining)
