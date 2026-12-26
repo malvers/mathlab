@@ -83,7 +83,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'Anteil in der Grundgesamtheit $p$': 'سهم در جامعهٔ احصائیوی $p$', 'Stichprobenumfang $n$': 'اندازهٔ نمونه $n$',
         'Stichproben ziehen:': 'گرفتن نمونه‌ها:', 'Verteilung der relativen Häufigkeiten vieler Stichproben': 'توزیع فریکونسی‌های نسبی نمونه‌های زیاد',
         'Noch keine Stichprobe gezogen.': 'هنوز هیچ نمونه‌ای گرفته نشده است.',
-        'Nullhypothese $p_0$': 'فرضیهٔ صفر $p_0$', 'Test:': 'تست:', 'linksseitig': 'یک‌طرفهٔ چپ', 'rechtsseitig': 'یک‌طرفهٔ راست', 'zweiseitig': 'دوطرفه',
+        'Nullhypothese $p_0$': 'فرضیهٔ صفر $p_0$', 'Test:': 'آزمون:', 'linksseitig': 'یک‌طرفهٔ چپ', 'rechtsseitig': 'یک‌طرفهٔ راست', 'zweiseitig': 'دوطرفه',
         'Art des Tests': 'نوع تست', 'Signifikanzniveau $\\alpha$:': 'سطح معنی‌داری $\\alpha$:', 'Signifikanzniveau': 'سطح معنی‌داری',
         'Beobachtete Trefferzahl $k$': 'تعداد موفقیت‌های مشاهده‌شده $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'نمایش خطای نوع دوم با p واقعی',
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'توزیع دوحده‌ای تحت فرضیهٔ صفر با ساحهٔ رد',
