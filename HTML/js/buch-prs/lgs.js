@@ -26,7 +26,14 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-13)
 
         // book prs-16 mathe11-prs:
+        // matrizen (BGY 11 lb4): Matrix = ماتریس (prs-13), Element / Eintrag = عنصر, transponieren = ترانسپوز
+        'mit $r =$': 'با $r =$', 'Neue Matrizen': 'ماتریس‌های نو', 'Wähle eine Rechnung.': 'یک محاسبه را انتخاب کنید.',
+        // pagerank (BGY 11 lb4): Schritt = قدم (numerik.js), Webseite = صفحهٔ ویب
+        '1 Schritt': '1 قدم', '10 Schritte': '10 قدم', 'Vier Webseiten und ihre Links': 'چهار صفحهٔ ویب و لینک‌های آن‌ها',
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -49,7 +56,18 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-13)
 
         // book prs-16 mathe11-prs:
+        // matrizen: the sentence after the result
+        ['Gleiche Stellen werden addiert.', 'عنصرهای هم‌جای با هم جمع می‌شوند.'],
+        ['Gleiche Stellen werden subtrahiert.', 'عنصرهای هم‌جای از هم تفریق می‌شوند.'],
+        ['Jeder Eintrag wird mit $r$ multipliziert.', 'هر عنصر در $r$ ضرب می‌شود.'],
+        ['Aus Zeilen werden Spalten: aus einer $2 \\times 3$- wird eine $3 \\times 2$-Matrix.',
+            'سطرها ستون می‌شوند: از یک ماتریس $2 \\times 3$ یک ماتریس $3 \\times 2$ ساخته می‌شود.'],
+        // pagerank: the sum under the vector
+        ['Summe: $', 'مجموع: $'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -65,6 +83,11 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-13)
 
         // book prs-16 mathe11-prs:
+        // pagerank: "Schritt 3:" above the vector
+        [/>Schritt (\d+):</g, '>قدم $1:<'],
         // (end prs-16)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ]
 });

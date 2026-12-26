@@ -53,7 +53,24 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-13)
 
         // book prs-14 mathegy12-prs:
+        // integrieren (lb5-1): Stammfunktion = تابع اولیه, lineare Verkettung = تابع درونی خطی (ترکیب با تابع درونی خطی); the other kinds are prs-13's
+        'Lineare Verkettung': 'تابع درونی خطی', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'مثلاً: x^3/3 - 2x',
+        // abstandmin (lb8-1): Abstandsfunktion = تابع فاصله, Lotfußpunkt = پای عمود, Schieber = لغزنده
+        'Gerade': 'خط مستقیم', 'Wurzelkurve': 'منحنی جذر', 'Kurve:': 'منحنی:', '$x$-Koordinate von $Q$': 'مختصهٔ $x$ نقطهٔ $Q$',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).':
+            'نقطهٔ P را بکشید. لغزنده Q را روی منحنی حرکت می‌دهد و پایین فاصلهٔ d(x) بزرگ و کوچک می‌شود.',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'منحنی، نقطهٔ P و نقطهٔ Q روی منحنی با فاصلهٔ آن‌ها',
+        'Abstandsfunktion d(x) mit ihrem Minimum': 'تابع فاصلهٔ d(x) با کمترین قیمت آن',
+        // schar, geradenschar (lb8-2): Funktionenschar = خانوادهٔ توابع (funktionen.js), Geradenschar = خانوادهٔ خط‌های مستقیم,
+        // Ortskurve = منحنی مکان, Geradenbüschel = دستهٔ خط‌ها; the letters H, T on the canvas stay (named in lb1-4 of GY 11)
+        'Funktionenschar mit Ortskurve': 'خانوادهٔ توابع با منحنی مکان', 'Parameter $a$': 'پارامتر $a$', 'Ortskurve der Extrempunkte zeigen': 'نشان دادن منحنی مکان نقطه‌های اکستریمم',
+        'Büschel': 'دستهٔ خط‌ها', 'Parallelen': 'خط‌های موازی', 'Gerade und Parabel': 'خط مستقیم و پارابول', 'Geradenschar': 'خانوادهٔ خط‌های مستقیم',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'خانوادهٔ خط‌های مستقیم با خط برجسته برای پارامتر انتخاب‌شده',
+        'Funktionenschar': 'خانوادهٔ توابع',
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -128,7 +145,55 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-13)
 
         // book prs-14 mathegy12-prs:
+        // titelbildgy12 (start page): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor',
+            'تصویر جلد: مساحت زیر یک منحنی با ذوزنقه‌ها، یک هستوگرام با ساحهٔ رد سرخ، یک خط مستقیم که از یک مستوی می‌گذرد با زاویهٔ تقاطع آن و وکتور نورمال'],
+        // commas between two formulas of one line
+        ['$, $', '$، $'], ['$, also $', '$، پس $'],
+        // integrieren (lb5-1): the tips of the integration tasks (module helpers ITASKS)
+        ['Potenzregel rückwärts: Exponent um 1 erhöhen, durch den neuen Exponenten teilen, ', 'قاعدهٔ طاقت برعکس: طاقت‌نما را 1 واحد زیاد کنید و بر طاقت‌نمای نو تقسیم کنید، '],
+        ['Summen- und Faktorregel: Jeder Summand wird einzeln integriert, ein Faktor bleibt stehen. Eine Konstante $a$ hat die Stammfunktion $ax$.',
+            'قاعدهٔ جمع و قاعدهٔ ضریب ثابت: از هر جزء جمع جداگانه انتگرال گرفته می‌شود و ضریب به جای خود می‌ماند. تابع اولیهٔ عدد ثابت $a$ همان $ax$ است.'],
+        [': Exponent $', ': طاقت‌نما $'], ['$, durch $\\tfrac32$ teilen heißt mit $\\tfrac23$ malnehmen.', '$؛ تقسیم بر $\\tfrac32$ یعنی ضرب در $\\tfrac23$.'],
+        ['$, durch $-1$ teilen, also $', '$، تقسیم بر $-1$، پس $'], ['$, durch $\\tfrac12$ teilen heißt verdoppeln.', '$؛ تقسیم بر $\\tfrac12$ یعنی دو برابر کردن.'],
+        ['Die Potenzregel gilt für jeden Exponenten $r \\neq -1$: ', 'قاعدهٔ طاقت برای هر طاقت‌نمای $r \\neq -1$ صدق می‌کند: '],
+        ['$ ist seine eigene Ableitung, also auch seine eigene Stammfunktion.', '$ مشتق خودش است، پس تابع اولیهٔ خودش هم است.'],
+        ['Die Lücke der Potenzregel: $', 'خلای قاعدهٔ طاقت: $'], ['$. Für $x > 0$ reicht $\\ln x$.', '$. برای $x > 0$ همان $\\ln x$ کافی است.'],
+        ['Lineare Verkettung: $', 'تابع درونی خطی: $'],
+        ['$. Probe: Die Kettenregel liefert den Faktor $a$, $\\tfrac1a$ hebt ihn auf.', '$. امتحان: قاعدهٔ زنجیری ضریب $a$ را می‌دهد و $\\tfrac1a$ آن را خنثی می‌کند.'],
+        ['$: erst die Stammfunktion von $\\sin$, dann durch die innere Ableitung $a$ teilen.', '$: اول تابع اولیهٔ $\\sin$، بعد تقسیم بر مشتق تابع درونی، یعنی $a$.'],
+        ['$: Potenzregel für die Klammer, dann durch die innere Ableitung teilen.', '$: قاعدهٔ طاقت برای قوس، بعد تقسیم بر مشتق تابع درونی.'],
+        // integrieren (lb5-1): the widget ("Richtig!", "Das kann ich nicht lesen …" and "· 3 von 4 gelöst" are prs-13's)
+        ['Bestimme eine Stammfunktion: $f(x) = ', 'یک تابع اولیه معلوم کنید: $f(x) = '],
+        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'هنوز نه. برای امتحان از جواب خود مشتق بگیرید. رهنمایی: '],
+        // abstandmin (lb8-1): "Winkel $\\approx 90^\\circ$" → «زاویه تقریباً $90^\\circ$ است» (a formula that starts with ≈ reads backwards in a right-to-left line)
+        ['Jetzt: $x = ', 'حالا: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · کمترین در $x \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ روی منحنی قرار دارد، فاصله $0$ است.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'کوتاه‌ترین قطعه خط (سبز) بر مماس عمود است: زاویه تقریباً $'],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$ است. به همین دلیل این نقطه را پای عمود هم می‌گویند.'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.',
+            'کمترین قیمت در کنارهٔ ساحه است؛ آن‌جا لازم نیست قطعه خط بر مماس عمود باشد.'],
+        // schar (lb8-2): "Hochpunkt $(…)$" with the point rule's semicolon
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            'برای $a \\le 0$ نقطهٔ اکستریمم وجود ندارد: در این صورت $f_a\'(x) = 3x^2 - a$ هیچ صفری با تغییر علامه ندارد.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'هر پارابول این خانواده از مبدأ می‌گذرد، زیرا برای همهٔ $a$ داریم $f_a(0) = 0$.'],
+        ['Hochpunkt $(', 'نقطهٔ اعظمی $('], ['Tiefpunkt $(', 'نقطهٔ اصغری $('],
+        ['Ortskurve aller Extrempunkte (violett): $', 'منحنی مکان همهٔ نقطه‌های اکستریمم (بنفش): $'],
+        // geradenschar (lb8-2): the point rule has already made (2 \mid 1) into (2; 1)
+        ['Alle Geraden gehen durch $(2; 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
+            'همهٔ خط‌ها از $(2; 1)$ می‌گذرند: برای $x = 2$ پارامتر $a$ حذف می‌شود. پارامتر همان میل است، ولی یک خط کم است: خط عمودی $x = 2$.'],
+        ['Alle Geraden gehen durch $(2 \\mid 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
+            'همهٔ خط‌ها از $(2; 1)$ می‌گذرند: برای $x = 2$ پارامتر $a$ حذف می‌شود. پارامتر همان میل است، ولی یک خط کم است: خط عمودی $x = 2$.'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.',
+            'میل همیشه $0{,}5$ است: خط‌ها موازی اند و نقطهٔ مشترک ندارند. پارامتر آن‌ها را انتقال می‌دهد.'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', 'تقاطع با $y = x^2 + 2$: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$، دیسکریمینانت $a^2 - 4 = '],
+        ['zwei Schnittpunkte.', 'دو نقطهٔ تقاطع.'], ['kein gemeinsamer Punkt.', 'نقطهٔ مشترک ندارد.'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'پوره یک نقطه: خط مستقیم در $x = '],
+        ['$. Das passiert für $a = \\pm 2$.', '$ بر پارابول <b>مماس</b> است. این برای $a = \\pm 2$ رخ می‌دهد.'],
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -156,5 +221,8 @@ window.BuchPRS && BuchPRS.add('analysis', {
 
         // book prs-14 mathegy12-prs:
         // (end prs-14)
+
+        // book prs-19 mathe12-prs:
+        // (end prs-19)
     ]
 });

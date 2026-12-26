@@ -771,8 +771,167 @@ The words of `js/buch-prs/analysis.js`, `vektoren.js`, `gy11.js`, `numerik.js` a
 
 ### prs-14 mathegy12-prs (Gymnasium 12)
 
+Decided 26.12.2026 (prs-14). Grade 12 = صنف دوازدهم, the last grade of the لیسه (said on the start page: «صنف 12 آخرین صنف Gymnasium است … که آن
+هم آخرین صنف مکتب است»). Letters, sin/cos/ln and the German initials H, T, W, G, M, O as prs-13. Also the words of the prs-14 blocks of
+`js/buch-prs/analysis.js`, `integral.js`, `gy12.js`, `vektoren.js`. (low) = my choice, no Afghan source seen.
+
+- **Integral calculus (5.1–5.3):** Stammfunktion = **تابع اولیه** (prs-13), integrieren = انتگرال گرفتن, Integration / Integralrechnung = انتگرال‌گیری /
+  حساب انتگرال, unbestimmtes / bestimmtes Integral = **انتگرال نامعین / انتگرال معین**, Integrationskonstante = ثابت انتگرال‌گیری, Grundintegrale =
+  انتگرال‌های اساسی, Faktor- / Summenregel = قاعدهٔ ضریب ثابت / قاعدهٔ جمع (prs-13), lineare Verkettung = **تابع درونی خطی** («ترکیب با تابع درونی
+  خطی»; not ترکیب خطی, that is the Linearkombination of prs-13) (low), innere Ableitung = مشتق تابع درونی · Ober- / Untersumme = **مجموع بالایی /
+  مجموع پایینی** (letters O, U kept) (low), Streifen = نوار, orientierter Flächeninhalt = **مساحت جهت‌دار** (low), Hauptsatz der Differential- und
+  Integralrechnung = قضیهٔ اساسی حساب دیفرنسیال و انتگرال, Integralfunktion = تابع انتگرالی, untere / obere Grenze = حد پایین / حد بالا (Grenze of an
+  integral = حد; Grenzwert stays لیمت), Integrand = تابع زیر انتگرال, Intervalladditivität = جمع‌پذیری انتروال‌ها · Bestand = **موجودی** (prs-12),
+  Änderungsrate = میزان تغییر (prs-13), Zuflussrate = میزان جریان ورودی, Anfangsbestand = موجودی آغازین · Schnittstelle (x of an intersection) =
+  نقطهٔ تقاطع, Differenzfunktion = تابع تفاضل, Sehne = وتر · units out of the TeX («$20$ لیتر»), m/s = متر فی ثانیه, m/s² = متر فی ثانیه مربع.
+- **Numerical integration (W):** Rechteck- / Trapezverfahren = **روش مستطیل‌ها / روش ذوزنقه‌ها**, Mittelpunktsregel = قاعدهٔ نقطهٔ وسط,
+  Stützstelle = نقطهٔ تکیه, Näherung = قیمت تقریبی, Genauigkeit = دقت, Fehler = خطا, Keplersche Fassregel = **قاعدهٔ بشکهٔ کپلر** (low),
+  Glockenkurve = منحنی زنگوله‌ای, Tabellenkalkulation = جدول محاسباتی (prs-10), spreadsheet functions in English (SUM, EXP) with the German name once.
+- **Inferential statistics (6):** beurteilende Statistik = **احصائیهٔ استنباطی** (low), Stichprobe = **نمونه**, Stichprobenumfang = اندازهٔ نمونه,
+  Grundgesamtheit = **جامعهٔ احصائیوی** (low), Stichprobenmittel / -varianz = اوسط نمونه / واریانس نمونه, schätzen = تخمین کردن, Hochrechnung =
+  برآورد برای کل (low), Anteil = حصه (zahlen), relative Häufigkeit = فریکونسی نسبی (stochastik), Streuung = پراکندگی · Signifikanztest =
+  **آزمون معناداری**, ein- / zweiseitig = یک‌طرفه / دوطرفه, rechts- / linksseitig = طرف راست / طرف چپ, Nullhypothese = **فرضیهٔ صفر**, Testgröße =
+  متحول آزمون (low), Ablehnungsbereich = **ساحهٔ رد**, Signifikanzniveau = سطح معناداری, kritischer Wert = قیمت بحرانی, Entscheidungsregel = قاعدهٔ
+  تصمیم, Fehler 1. / 2. Art = **خطای نوع اول / دوم**, signifikant = معنادار · Erwartungswert = قیمت متوقعه (prs-13) · Sollwert = قیمت مطلوب,
+  Abfüllanlage = ماشین پُرکننده, Prüferin = بررسی‌کننده · Münze: Wappen / Zahl = شیر / خط (prs-12).
+- **Vectors (7.1–7.3):** Skalarprodukt = **ضرب سکالری** (low; Iranian ضرب داخلی avoided), Vektorprodukt = **ضرب وکتوری** (low); the German ∘ stays
+  (prs-13), and where the German text names the other notation $\vec a \cdot \vec b$ the Dari text writes `\mathbin{\cdotp}` (a `\cdot` would be
+  drawn as ×) · Projektion = تصویر, Orthogonalität(sbedingung) = (شرط) عمود بودن, orthogonal = عمود (funktionen) · Normalenform = **شکل نورمال**
+  (low; the same words as the Normalform of a quadratic in prs-9, a different grade), Hessesche Normalform = شکل نورمال هسه, Koordinatenform = شکل
+  مختصاتی, Spurpunkt / Spurdreieck = نقطهٔ اثر / مثلث اثر (prs-13), Achsenabschnittsform = شکل قطعه‌های محوری · Schnittwinkel = **زاویهٔ تقاطع**,
+  Schnittgerade = خط تقاطع, Neigung(swinkel) = میلان (زاویهٔ میلان), Steigungswinkel = زاویهٔ میل, Innenwinkel = زاویهٔ داخلی, Nebenwinkel = زاویهٔ
+  مجاور, spitz / stumpf = حاده / منفرجه (gy5) · Abstand = فاصله, Lot / Lotgerade = عمود / خط عمود, Lotfußpunkt = **پای عمود**, Abstandsformel = فورمول
+  فاصله · Grundfläche G / Mantel M / Oberfläche O = مساحت قاعده / سطح جانبی / مساحت تمام سطوح (os8), Seitenkante / Seitenhöhe = ضلع جانبی / ارتفاع
+  سطح جانبی (prs-9), Tetraeder = چهاروجهی, Prinzip von Cavalieri = اصل کاوالیری · Arbeit / Kraft = کار / قوه, N / J = نیوتن / ژول.
+- **Connected topics (8.1, 8.2):** Abstandsfunktion = **تابع فاصله**, extremale Entfernung = فاصلهٔ اکستریمم · spiegeln / Spiegelung = منعکس کردن /
+  **انعکاس** (prs-10), Spiegelpunkt = نقطهٔ انعکاس, Spiegelebene = مستوی انعکاس, Einfalls- / Ausfallswinkel = زاویهٔ تابش / انعکاس, Brechung = شکست
+  نور · Funktionenschar = **خانوادهٔ توابع** (funktionen.js), Geradenschar = خانوادهٔ خط‌های مستقیم, Parallelenschar = خانوادهٔ خط‌های موازی,
+  Geradenbüschel = **دستهٔ خط‌ها** (low), Ortskurve = **منحنی مکان** (low), Hüllkurve = منحنی پوش (low), Fadenbild = تصویر نخی, Parameter = پارامتر,
+  Diskriminante = دیسکریمینانت (prs-10; prs-8/prs-12 write ممیز – one of the two should go) · vernetzte Aufgaben = سؤال‌های ترکیبی.
+- **Abitur chapter:** Gebiet = ساحه, Analysis = آنالیز, Analytische Geometrie = هندسهٔ تحلیلی, Stochastik = **احتمالات و احصائیه**, Checkliste =
+  چک‌لیست, Prüfungsaufgabe = سؤال امتحانی, Antwortsatz = جملهٔ جواب, Folgefehler = اشتباه ناشی از جواب میانی, Klausur = امتحان کتبی (prs-13),
+  the online trainings keep their German names («Konsultation»).
+- **Everyday, names:** Lea → لیلا, Max → فرید · Fahrstuhl = لفت, Zug = قطار, Radfahrer = بایسکل‌ران, Tacho = سرعت‌سنج, Ortsschild = تابلوی نام شهر,
+  Wasserzähler = میتر آب, Tank = ذخیرهٔ آب, Freibad = حوض آب‌بازی سرباز, Bäcker / Brötchen = نانوا / نان‌های کوچک, Saatgut keimt = تخم سبز می‌شود
+  (prs-13), Schlitten = سورتمه, Leuchtturm = برج نور, Billard / Bande = بلیارد / کنارهٔ میز, Sonnensegel = سایبان, Drohne = درون (prs-13), Satellit =
+  ستلایت, Ziegenproblem = مسئلهٔ بزها · Kepler's wine barrels named once («بشکه‌های شراب», the title of his book), the heading says «کپلر و بشکه‌ها».
+- **Notation helpers of this book:** formula-only solution lists in `<bdi dir="ltr">`; points $P(1;\ 2;\ 3)$ also in 2D; units out of the chapter
+  TeX; a widget sentence whose TeX begins with «=» or «≈» right after Dari words reads backwards in a right-to-left line: merged into one formula
+  (stammfunktion «میل $F = f(…)$») or the ≈ said in words (abstandmin «زاویه تقریباً $90^\circ$ است»).
+
 ### prs-15 mathegy11lk-prs (Gymnasium 11 LK)
 
 ### prs-16 mathe11-prs (Berufliches Gymnasium 11)
 
+Decided 26.12.2026 (prs-16). Grade 11 of the Berufliches Gymnasium = **صنف یازدهم** (لیسه); the school form is named once on the start
+page («نوعی لیسهٔ مسلکی در آلمان … از صنف 11 تا صنف 13 … Abitur»). Latin letters for variables and points, sin, log, lg, ln as the German
+book. The words of the prs-16 blocks of `js/buch-prs/funktionen.js`, `lgs.js` and `gleichungen.js` follow this list; where an older block
+already had a word, it was kept (prs-8 … prs-13). (low) = my choice, no Afghan source seen.
+
+- **Equations (lb2):** Äquivalenzumformung = تبدیل معادل · Fahrplan = پلان کار · Formel umstellen nach = فورمول را نسبت به … تبدیل کردن ·
+  inhaltliches Lösen = **حل مفهومی** (low) · Werkzeugebenen = سطح‌های وسایل · exakt / numerisch / grafisch / algebraisch = دقیق / عددی / گرافیکی /
+  الجبری · Plausibilität = معقول بودن · Hilfsmittel = وسایل کمکی (as all prs books) · GTR = ماشین حساب گرافیکی (GTR) · binomische Formel =
+  فورمول دوحده‌ای (prs-8) · faktorisieren = تجزیه به اجزای ضربی · antiproportional = متناسب معکوس · Personentage = روز‌کار (low) ·
+  Mehrwertsteuer / Nettopreis = مالیات بر ارزش افزوده / قیمت خالص · Fahrenheit = فارنهایت · Diophantos = **دیوفانت اسکندرانی**, Arithmetica =
+  «آریتمتیکا» (حساب), Anthologia Graeca = گلچین یونانی · m/s, m/s² = متر فی ثانیه / متر فی ثانیه مربع (as prs-9/10) · Ω, V, A = اهم، ولت، امپیر.
+- **Functions (lb3-1):** Wortvorschrift = قاعدهٔ لفظی, Wertetabelle = جدول قیمت‌ها (prs-5/8) · Senkrechtentest = امتحان خط قایم (prs-8) ·
+  Treppe = زینه · Periodizität = **تناوب** · asymptotisches Verhalten = رفتار مجانبی · implizite Kurve = **منحنی ضمنی** (low) · Produkt-Null-Regel =
+  قاعدهٔ حاصل ضرب صفر (prs-13) · Kennzeichen = نمبر پلیت · Handwerker = استاکار (prs-10).
+- **Growth (lb3-2):** Wachstum / Zerfall = رشد / زوال · Halbwertszeit = **نیمه‌عمر** (prs-12/13 and the funktionen widget; prs-11 «نیم‌عمر») ·
+  Verdopplungszeit = زمان دو برابر شدن · lineare Abschreibung = **استهلاک خطی**, Buchwert = **ارزش دفتری**, Anschaffungspreis = قیمت خرید (low) ·
+  Differenzen / Quotienten aufeinanderfolgender Werte = تفاضل‌ها / خارج قسمت‌های قیمت‌های پی‌درپی · Faustregel = قاعدهٔ سرانگشتی ·
+  Bildung für nachhaltige Entwicklung = آموزش برای انکشاف پایدار · Club of Rome = کلوپ روم, „Die Grenzen des Wachstums“ = «حدود رشد» ·
+  Jod-131 / Cäsium-137 = یود 131 / سزیم 137 · Ibn Challikan = ابن خلکان · Fibonacci-Folge = رشتهٔ فیبوناچی (prs-9), goldener Schnitt = نسبت طلایی.
+- **Quadratics (lb3-3):** as prs-9 (شکل رأس، شکل نورمال، تکمیل مربع، فورمول حل، دیسکریمینانت، قضیهٔ ویت) – the IS9 name «فورمول محمد بن موسی»
+  with $\Delta = b^2 - 4ac$ is said once in the box (Δ = 4D for a = 1) · gleichmäßig beschleunigte Bewegung = **حرکت با تعجیل یکنواخت**
+  (Afghan physics تعجیل; low) · freier Fall = سقوط آزاد · Bremsweg / Anhalteweg / Reaktionszeit = مسافهٔ برک (widget) / مسافهٔ توقف / زمان عکس‌العمل ·
+  Fahrschul-Faustformel = قاعدهٔ سرانگشتی مکتب دریوری · Gehege = آغل (prs-10) · Galileis Fallrinne = ناوهٔ مایل گالیله.
+- **Sine (lb3-4):** Bogenmaß = رادیان · Einheitskreis = دایرهٔ واحد · Amplitude = **دامنه** (the word of the sinus widget, prs-12; prs-11 wrote
+  «امپلیتود») · Mittellinie = خط وسط · Riesenrad / Gondel = چرخ فلک بزرگ / کابین · Netzspannung = ولتاژ برق شهری, Effektivwert = قیمت مؤثر ·
+  Ebbe / Flut = جزر / مد · Kammerton a′ = نت مرجع a′, Obertöne = صداهای بالایی (هارمونیک‌ها) · Fourier = ژوزف فوریه.
+- **Regression (lb3-5):** Regressionsfunktion = تابع رگرسیون · Bestimmtheitsmaß = ضریب تعیین · Punktwolke = ابر نقطه‌ها · Interpolation /
+  Extrapolation = **انترپولیشن / اکستراپولیشن** · Prognose = پیش‌بینی · Modellkritik = نقد مدل · Sachzusammenhang = متن سؤال · Ausreißer = قیمت پرت ·
+  Datensatz = **مجموعهٔ معلومات** (anscombe widget) · Anscombe-Quartett = چهارگانهٔ انسکوم · Bewegungsenergie = انرژی حرکی.
+- **Inverse, logarithm (lb3-6):** Umkehrfunktion = تابع معکوس · Wurzelfunktion = تابع جذری · Zehnerlogarithmus = لوگاریتم اعشاری (prs-12) ·
+  Basiswechsel = تبدیل قاعده · logarithmieren = لوگاریتم گرفتن · Kehrwert = معکوس ضربی · Benfordsches Gesetz = قانون بنفورد ·
+  Radiokarbon-Methode = روش کاربن رادیواکتیف · Napier = جان نپیر.
+- **Parameters (lb3-7):** Grundfunktion = تابع اساسی · strecken / stauchen / spiegeln / verschieben = کشیدن / فشرده کردن / منعکس کردن /
+  انتقال دادن (prs-10), Streckung / Stauchung = کشش / فشردگی · Steckbrief = شناسنامهٔ تابع (prs-12) · Modellierungskreislauf = چرخهٔ مدل‌سازی
+  (فهمیدن، ریاضی‌سازی، محاسبه، تفسیر، ارزیابی اعتبار) · Achterbahn = قطار شهربازی (رولر کوستر) · Flatrate = بستهٔ ثابت.
+- **LGS, matrices (lb4):** as prs-13 (ماتریس، سطر، ستون، ماتریس توسعه‌یافتهٔ ضریب‌ها، شکل زینه‌ای، عنصر محوری، گاوس–جوردن، ماتریس واحد / صفر) ·
+  quadratisch / obere Dreiecks- / Diagonal- / Spalten- / Zeilenmatrix = مربعی / مثلثی بالایی / قطری / ستونی / سطری · Nullzeile = سطر صفر ·
+  Element / Eintrag = **عنصر** · skalare Multiplikation = ضرب در یک عدد (ضرب اسکالر) · transponieren = **ترانسپوز کردن** (low) ·
+  Format = نوع (prs-13) · Filiale = شعبه · PageRank stays, Zufallssurfer = گردشگر تصادفی, Webseite = صفحهٔ ویب.
+- **Multi-stage chance (lb1):** as prs-8/prs-13 (دیاگرام درختی، مسیر، قاعده‌های مسیر، حادثهٔ متمم، ظرف، مهره، با / بدون برگرداندن، جدول چهارخانه‌ای) ·
+  Merkmal / Ausprägung = ویژگی / حالت · bedingte Wahrscheinlichkeit = **احتمال شرطی** · empirisches Gesetz der großen Zahlen = قانون تجربی
+  اعداد بزرگ · Pasch = **دو خال یکسان** (prs-12: جفت is "even") · Schnelltest = تست سریع · Geburtstagsparadoxon = پارادوکس روز تولد ·
+  Ziegenproblem = مسئلهٔ بزها · de Méré = دو مِره (as the stochastik widget) · R, B (rot/blau), W, Z (Wappen/Zahl) stay and are named once.
+- **Numerics (wb3, kicker «فصل انتخابی · بخش انتخابی 3»):** Bisektion = روش تنصیف (prs-13) · durchgehend (ohne Sprung) = بدون انقطاع (بدون جهش) ·
+  Streifenverfahren = **روش نوارها**, Mittelpunkt-Rechtecke = مستطیل‌های نقطهٔ وسط (low) · Monte-Carlo-Methode = روش مونت کارلو, Treffer = اصابت ·
+  Hilberts Hotel = هوتل هیلبرت, Portier = دربان · Cantor = گیورگ کانتور.
+- **Names, everyday:** سمیرا (Lisa), لیلا (Lena), نرگس (Lea), فرید (Tim), مینا (Mia), زهرا / احمد / فرید (Anna, Ben, Cem) · موبایل، تکسی،
+  بایسکل کرایی، قوطی نوشابه، قیف شیریخ، حوض آب‌بازی، لپ‌تاپ، پطرول، کولا، آب میوه. Money stays یورو.
+- **Notation helpers of this book:** formula-only task lists and solutions in `<bdi dir="ltr">` (as prs-3/9/13); units out of the chapter TeX;
+  points and lists `(2;\ 5)`, `$2;\ 6;\ 18$`; number lists in the text with «؛» (decimals) or «،»; ÷ for divisions (`\big|\; \div 2{,}2`, `\text{II} \div (-2)`);
+  Dari inside TeX only as `\text{…}` (`P(\text{سرخ})`, `\tfrac{\text{ضلع مقابل}}{\text{وتر}}`); GeoGebra commands in English (Solve, NSolve, Root,
+  FitLine, FitPoly, FitExp, If, Sequence, RandomBetween, CountIf – the English names work in every language); spreadsheet functions in English
+  (RANDBETWEEN, COUNTIF, IF) with the German name once in brackets; code comments in Dari, identifiers in English (`hits`).
+
 ### prs-17 mathefos11-prs (Fachoberschule 11)
+
+Decided 26.12.2026 (prs-17). Grade 11 = صنف یازدهم (لیسه); the school form is explained once on the start page: «Fachoberschule نوعی مکتب
+مسلکی در آلمان برای صنف‌های 11 و 12 … با شهادت‌نامهٔ Fachhochschulreife … پوهنتون‌های علوم کاربردی (Fachhochschule)». Latin letters for
+variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. Also the words of the prs-17 blocks of `js/buch-prs/stochastik.js`,
+`zahlen.js`, `finanz.js` (FOS 11, and the stochastik widgets that GY 12, GY 11 LK and BGY 11 show). (low) = my choice, no Afghan source seen.
+
+- **Structure:** Ausblicke = **نگاه به آینده** (lb, k «آینده»; prs-1 chip word), Wahlbereich = بخش انتخابی (k «انتخابی»), Exkurs = فراتر از درس,
+  Klausur = امتحان کتبی («آمادگی برای امتحان کتبی 1»).
+- **Numbers, terms (1.1):** Zahlenbereich = ساحهٔ اعداد, abbrechend / periodisch = (اعشاری) محدود / متوالی, nicht abbrechend = نامختوم ·
+  Betrag = قیمت مطلقه, Abstand = فاصله · Struktur eines Terms = ساختار افاده, binomische Formeln = **فورمول‌های دوحده‌ای** (اول / دوم / سوم) ·
+  Formel umstellen nach … = فورمول را نسبت به … تبدیل کردن · Widerspruchsbeweis = **ثبوت از راه تناقض** (ثبوت غیر مستقیم) · Bewegungsenergie
+  = انرژی حرکی, Joule = ژول · Mehrwertsteuer = مالیات بر ارزش افزوده, netto / brutto = خالص / ناخالص, Prozentpunkt = واحد فیصدی (prs-6) ·
+  Zehnerpotenz = طاقت‌های 10 · DIN = «معیار آلمانی DIN».
+- **Functions (1.2–1.7):** Zuordnung = رابطه, eindeutig = یک‌قیمتی, Senkrechter Test = امتحان خط قایم, Fixkosten / variable Kosten = مصارف ثابت /
+  **مصارف تغییرپذیر** (low; متغیر is Iranian), Punkt-Steigungs-Form = شکل نقطه–میل, Steigungswinkel = زاویهٔ میلان, Steigung (Straße) = میلان ·
+  Lagebeziehung = وضعیت نسبت به هم, identisch = منطبق, orthogonal = عمود بر یکدیگر, Geradenschar / Funktionenschar = **خانوادهٔ** خط‌های مستقیم /
+  تابع‌ها, Ortskurve = منحنی مکان هندسی · Gleichsetzungs- / Einsetzungs- / Additionsverfahren = روش مساوی‌سازی / تعویض / جمع (prs-8) ·
+  Grundmenge = ست اساسی (low), Scheinlösung = حل کاذب, Bruchgleichung = معادلهٔ کسری, Hauptnenner = مخرج مشترک · Linearfaktor(form) =
+  (شکل) اجزای ضربی خطی, Fallunterscheidung = بررسی حالت‌ها, berühren = لمس کردن (Berührpunkt = نقطهٔ تماس) · ganzrational = **کثیرالحدود**
+  (as the funktionen widget ganzrational; prs-13 writes کثیرالحد), Leitkoeffizient = ضریب پیشرو, Absolutglied = حد ثابت, Substitution = تعویض,
+  Vielfachheit = مرتبهٔ تکرار, einfach / doppelt / dreifach = ساده / مضاعف / سه‌گانه, Verhalten im Unendlichen = رفتار در بی‌نهایت · the IS9 name
+  «فورمول محمد بن موسی» named once in lb1-5 le2 · Brennpunkt = محراق, Brennspiegel = آیینهٔ سوزان, Kettenlinie = منحنی زنجیر (prs-10).
+- **Chance (2.1–2.3):** as prs-8/prs-13 (تجربهٔ تصادفی، نتیجه، ست نتیجه‌ها، حادثه، ست حادثه‌ها، حادثهٔ حتمی / ناممکن / متمم، ناسازگار،
+  اتحاد / تقاطع، قضیهٔ جمع، دمورگان، ظرف، مهره، برگرداندن، دیاگرام درختی، قاعدهٔ مسیر، موفقیت / ناکامی، زنجیرهٔ برنولی، ضریب دوحده‌ای،
+  فکتوریل، پرموتیشن / ترتیب / ترکیب) · Pasch = **دو خال یکسان** (جفت is "even") · stochastisch unabhängig = مستقل احتمالی, Multiplikationsregel =
+  قاعدهٔ ضرب, Pfadmultiplikation / -addition = ضرب در امتداد مسیر / جمع مسیرها, Knoten / Ast / Wurzel / Blatt = گره / شاخه / ریشه / برگ ·
+  natürliche Häufigkeiten = فریکونسی‌های طبیعی, Vierfeldertafel = جدول چهارخانه‌ای · Zählprinzip = اصل شمارش, Urnenmodell = مدل ظرف,
+  «n über k» = «انتخاب k از n» · Bauteil = پرزه, Ausschuss = جنس معیوب, Qualitätskontrolle = کنترول کیفیت · the German tree letters W/Z, R/B,
+  K/G and T/N stay and are named once next to their widget · the dice table of lb2-1 and the truth table of exkurse get `dir="ltr"`.
+- **Widgets of this block:** schnelltest: krank / gesund = بیمار / **صحتمند**, Sensitivität / Spezifität = حساسیت / **اختصاصیت** (low) ·
+  stichprobe: Stichprobe = نمونه, Stichprobenumfang = اندازهٔ نمونه, Grundgesamtheit = **جامعهٔ احصائیوی** (low), Theorie = تیوری ·
+  signifikanztest: Nullhypothese = فرضیهٔ صفر, Signifikanzniveau = سطح معنی‌داری, Ablehnungsbereich = ساحهٔ رد, Irrtumswahrscheinlichkeit =
+  احتمال خطا, Fehler 2. Art = خطای نوع دوم, links- / rechts- / zweiseitig = یک‌طرفهٔ چپ / یک‌طرفهٔ راست / دوطرفه (low), the region
+  \{32; \ldots; 50\} with semicolons · schaltung: Schaltung = مدار, Quelle = منبع, Schalter umlegen = تغییر دادن سویچ, Term = افاده.
+- **Money (W):** as prs-5/prs-11 (ربح، ربح مرکب، ربح ساده، سرمایه، نرخ ربح، مدت، قرضه، قسط، بازپرداخت، قرض باقی‌مانده، پلان پس‌انداز) ·
+  Ratentilgung = بازپرداخت مساوی اصل قرض, Annuitätentilgung = **بازپرداخت با قسط ثابت**, Annuität = قسط ثابت سالانه (the finanz widget words) ·
+  Barwert = ارزش فعلی, abzinsen = تنزیل کردن, Aufzinsungsfaktor = ضریب ربح, Tilgungsplan = پلان بازپرداخت, effektiver Jahreszins = نرخ ربح
+  مؤثر سالانه, Dispozins = ربح اضافه‌برداشت, Ratenkauf = خرید قسطی, Barpreis = قیمت نقد · Oma = مادرکلان.
+- **Outlooks (E):** komplexe Zahl = عدد مختلط, imaginäre Einheit = واحد موهومی, Real- / Imaginärteil = قسمت حقیقی / موهومی, konjugiert = مزدوج,
+  Gaußsche Zahlenebene = **مستوی اعداد گاوس** (zahlen.js; prs-12 writes صفحهٔ گاوس) · Schaltalgebra = **الجبر سویچ‌ها** (low; «الجبر بول»
+  named once), UND / ODER / NICHT = و / یا / نه, Konjunktion / Disjunktion / Negation = عطف / فصل / نفی, Wahrheitstafel = **جدول صدق** (low),
+  Reihen- / Parallelschaltung = وصل سلسله‌وار / موازی (the zahlen.js words), Wechselschaltung = سویچ دوطرفه, Treppenhaus = راه‌زینه, Öffner =
+  سویچ بازکننده, Halbaddierer / Volladdierer = نیم‌جمع‌کننده / جمع‌کنندهٔ کامل, Binärzahl = عدد دوتایی.
+- **Names, everyday:** families احمدی / نوری (Lehmann / Krause) · گدام، دیش ستلایت، پروژکتور، فواره، لاری، موتر سواری، موتر باربری، دریور،
+  تکسی، پارکینگ، استاکار، برق‌کار، غذاخانه، نانوایی، حوض آببازی، جواز رانندگی، کار جانبی، معاش دورهٔ آموزش مسلکی · Pascal's triangle: «مثلث
+  خیام» named once (lb2-3 excursion) · Money stays یورو.
+- **Notation helpers of this book:** formula-only task lists in `<bdi dir="ltr">`; in a Dari line of task parts, an item that is only a formula
+  or a number gets `&rlm;` at its end, and a label right before a plain number gets `&rlm;` after its bracket («b)&rlm; 2,5 ساعت») – else the
+  formula and the next label merge into one left-to-right run («c) x = −3 &nbsp; d) حل ندارد» showed «d» before the formula of c);
+  `P(\text{…})` only with Dari words, numbers spelled out inside (`P(\text{حد اکثر دو})`); spaces inside `<code>` as `&nbsp;` (no break
+  inside a spreadsheet formula); units and € out of the chapter TeX.
+
+### prs-18 mathegy12lk-prs (Gymnasium 12 LK)
+
+### prs-19 mathe12-prs (Berufliches Gymnasium 12)
+
+### prs-20 mathefos12-prs (Fachoberschule 12)

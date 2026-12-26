@@ -26,7 +26,12 @@ window.BuchPRS && BuchPRS.add('numerik', {
         'Flächeninhalt mit Streifen angenähert': 'مساحت تقریبی با نوارها',
         // mc-flaeche (mathe11 wb3): the buttons "+1 000 Punkte" as «1 000 نقطهٔ دیگر» (U+00A0; a leading plus jumps in a right-to-left line)
         '+100 Punkte': '100 نقطهٔ دیگر', '+1 000 Punkte': '1 000 نقطهٔ دیگر', '+10 000 Punkte': '10 000 نقطهٔ دیگر',
+        // on a Dari page toLocaleString('de-DE') already writes the group with U+00A0 (js/buch-prs.js), so the button says "+1\u00a0000"
+        '+1\u00a0000 Punkte': '1 000 نقطهٔ دیگر', '+10\u00a0000 Punkte': '10 000 نقطهٔ دیگر',
         // (end prs-15)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -45,6 +50,9 @@ window.BuchPRS && BuchPRS.add('numerik', {
         ['$ Punkten liegen $', '$ نقطه، $'], ['$ unter der Parabel. Rechteck: $2 \\cdot 4 = 8$. ', '$ نقطه زیر پارابول قرار دارند. مستطیل: $2 \\cdot 4 = 8$. '],
         ['Schätzwert: $A \\approx \\tfrac{', 'قیمت تخمینی: $A \\approx \\tfrac{'], ['$ · genau: $', '$ · دقیق: $'],
         // (end prs-15)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -55,5 +63,8 @@ window.BuchPRS && BuchPRS.add('numerik', {
         // mc-flaeche: "Von $100$ Punkten liegen $34$ unter der Parabel." → «از $100$ نقطه، $34$ نقطه زیر پارابول قرار دارند.»
         [/Von \$(\d+)\$ Punkten liegen \$(\d+)\$ unter der Parabel\. /g, (m, t, h) => 'از $' + t + '$ نقطه، $' + h + '$ نقطه زیر پارابول قرار دارند. '],
         // (end prs-15)
+
+        // book prs-20 mathefos12-prs:
+        // (end prs-20)
     ]
 });

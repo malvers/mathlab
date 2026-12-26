@@ -28,6 +28,9 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         // (end prs-10)
 
         // book prs-17 mathefos11-prs:
+        // schaltung (exkurse): Schaltung = مدار, Schalter umlegen = سویچ را تغییر دادن, Quelle = منبع (the battery), Lampe = گروپ (prs-10)
+        'Schaltung': 'مدار', 'Schalter $a$ umlegen': 'تغییر دادن سویچ $a$', 'Schalter $b$ umlegen': 'تغییر دادن سویچ $b$',
+        'Schalter a': 'سویچ a', 'Schalter b': 'سویچ b', 'Quelle': 'منبع',
         // (end prs-17)
     },
     phrase: [
@@ -53,6 +56,12 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         // (end prs-10)
 
         // book prs-17 mathefos11-prs:
+        // schaltung: the aria-label of the svg (a phrase) and the line under the circuit (L is the lamp; the state by the rules)
+        ['Stromkreis mit zwei Schaltern und einer Lampe', 'مدار برقی با دو سویچ و یک گروپ'], ['Term: $L = ', 'افاده: $L = '],
+        ['$ · jetzt: $a = ', '$ · حالا: $a = '],
+        // titelbildfos11: the aria-label of the cover (a phrase, it sits inside the svg tag)
+        ['Titelbild: zwei Geraden mit Schnittpunkt, eine Parabel, eine Funktion dritten Grades mit drei Nullstellen und ein Säulendiagramm',
+            'تصویر جلد: دو خط مستقیم با نقطهٔ تقاطع، یک پارابول، یک تابع درجهٔ سوم با سه صفر و یک گراف ستونی'],
         // (end prs-17)
     ],
     rule: [
@@ -67,6 +76,9 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         // (end prs-10)
 
         // book prs-17 mathefos11-prs:
+        // schaltung: "· jetzt: $a = 1$, $b = 0$ → Lampe <b>aus</b>" → the Persian comma, the arrow to the left, the lamp on / off
+        [/(\$ · jetzt: \$a = \d\$), (\$b = )/g, '$1، $2'],
+        [/\$ → Lampe <b>an<\/b>/g, '$$ ← گروپ <b>روشن</b>'], [/\$ → Lampe <b>aus<\/b>/g, '$$ ← گروپ <b>خاموش</b>'],
         // (end prs-17)
     ]
 });
