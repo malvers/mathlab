@@ -238,6 +238,12 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-22)
 
         // book prs-23b mathe13lk-prs:
+        // schar (lb7-1, mathe13-prs lb6): the notes start right after the locus formula ("…$. Für $a"): a shorter phrase that
+        // starts at that "$" took "Für $" away from the whole note, so the notes are keyed from the "$. " on
+        ['$. Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            '$. برای $a \\le 0$ نقطهٔ اکستریمم وجود ندارد: در این صورت $f_a\'(x) = 3x^2 - a$ هیچ صفری با تغییر علامه ندارد.'],
+        ['$. Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.',
+            '$. هر پارابول این خانواده از مبدأ می‌گذرد، زیرا برای همهٔ $a$ داریم $f_a(0) = 0$.'],
         // (end prs-23b)
     ],
     rule: [
