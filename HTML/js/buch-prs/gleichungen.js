@@ -26,6 +26,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-10)
 
         // book prs-16 mathe11-prs:
+        // binom (BGY 11 lb2): Seitenlänge = طول ضلع; its sliders "Länge $a$", "Länge $b$" are a rule (os7 has the word with a unit)
+        'Quadrat mit Seitenlänge a + b': 'مربع با طول ضلع a + b',
         // (end prs-16)
     },
     phrase: [
@@ -53,6 +55,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-10)
 
         // book prs-16 mathe11-prs:
+        // binom: the sentence under the square (the numbers between the pieces come from the sliders)
+        ['Der häufigste Fehler: ', 'رایج‌ترین اشتباه: '],
+        ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. در این صورت در تصویر دو مستطیل آبی کم اند، این‌جا '],
         // (end prs-16)
     ],
     rule: [
@@ -83,6 +88,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-10)
 
         // book prs-16 mathe11-prs:
+        // binom: the slider labels "Länge $a$", "Länge $b$" (no unit; the word of os7.js, with a unit, wins where it is loaded)
+        [/(^|>)Länge \$([ab])\$(?=<|$)/g, (m, pre, v) => pre + 'طول $' + v + '$'],
         // (end prs-16)
     ]
 });
