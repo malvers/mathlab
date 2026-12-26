@@ -144,8 +144,9 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         [/Für \$a = ([^$]*)\$ geht der Quotient gegen \$\\ln a \\approx ([^$]*)\$, also /g, (m, a, l) => 'برای $a = ' + a + '$ خارج قسمت به $\\ln a \\approx ' + l + '$ نزدیک می‌شود، پس '],
         // randextrema: the Persian comma between the two global extrema
         [/(\d), (<span style="color:rgb\(160,200,90\)">)/g, (m, d, t) => d + '، ' + t],
-        // … and a left-to-right mark before a negative extremum («اصغری مطلق ‎−2»): U+2212 is a neutral in a right-to-left line
-        [/(<\/span> )−(?=\d)/g, (m, t) => t + '\u200e−'],
+        // … and a negative extremum («اصغری مطلق −2») in a left-to-right isolate (U+2066 … U+2069): U+2212 is a neutral in a
+        // right-to-left line, and a mark U+200E would turn the direction of the widget's plaintext paragraph
+        [/(<\/span> )(−[\d,]+)/g, (m, t, n) => t + '\u2066' + n + '\u2069'],
         // drehraum: "Drehung um die z-Achse um 90°:" → «دوران دور محور z به اندازهٔ 90°:»
         [/Drehung um die ([xyz])-Achse um (\d+)°:/g, (m, a, w) => 'دوران دور محور ' + a + ' به اندازهٔ ' + w + '°:'],
         // verflechtung: the order sentence in Dari word order (the verb at the end), the quantities under the boxes ("12 ME" → «12 واحد»)
