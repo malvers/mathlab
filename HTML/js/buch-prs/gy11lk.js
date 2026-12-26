@@ -13,12 +13,13 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-15 mathegy11lk-prs:
         // the helpers of the module (outside every widget; check.mjs gy11lk/*): the examples of epsdelta, stetigkeit, linapprox
-        // ("x² bei 1" = «x² در نقطهٔ 1»), the products of verflechtung ("Classic" and "Mix" stay as product names; Zartbitter /
+        // ("x² bei 1" = «x² در نقطهٔ 1», the formula in a left-to-right isolate U+2066 … U+2069 first, so the Dari word decides
+        // the direction of the button: a right-to-left line that reads x² first), the products of verflechtung ("Classic" and "Mix" stay as product names; Zartbitter /
         // Vollmilch = تلخ / شیری, the chocolate; Zucker = بوره, the Afghan word)
-        'x² bei 1': 'x² در نقطهٔ 1', '(x² − 4)/(x − 2) bei 2': '(x² − 4)/(x − 2) در نقطهٔ 2', 'sin x / x bei 0': 'sin x / x در نقطهٔ 0', '√x bei 4': '√x در نقطهٔ 4',
+        'x² bei 1': '⁦x²⁩ در نقطهٔ 1', '(x² − 4)/(x − 2) bei 2': '⁦(x² − 4)/(x − 2)⁩ در نقطهٔ 2', 'sin x / x bei 0': '⁦sin x / x⁩ در نقطهٔ 0', '√x bei 4': '⁦√x⁩ در نقطهٔ 4',
         'Sprung bei 0': 'جهش در نقطهٔ 0', 'zwei Parabel- und Geradenstücke': 'تکه‌های پارابول و خط مستقیم', 'Parameter $a$': 'پارامتر $a$',
         'Gerade und Wurzel': 'خط مستقیم و جذر', 'Lücke füllen': 'پر کردن سوراخ', 'Funktionswert $b$ an der Stelle 1': 'قیمت تابع $b$ در نقطهٔ 1',
-        'eˣ bei 0': 'eˣ در نقطهٔ 0', 'sin x bei 0': 'sin x در نقطهٔ 0', 'ln x bei 1': 'ln x در نقطهٔ 1',
+        'eˣ bei 0': '⁦eˣ⁩ در نقطهٔ 0', 'sin x bei 0': '⁦sin x⁩ در نقطهٔ 0', 'ln x bei 1': '⁦ln x⁩ در نقطهٔ 1',
         'Kakao': 'کاکائو', 'Zucker': 'بوره', 'Milch': 'شیر', 'Zartbitter': 'تلخ', 'Vollmilch': 'شیری', 'Classic': 'Classic', 'Mix': 'Mix',
         // epsdelta (lb1-1): Streifen = نوار, Behauptung = ادعا
         'Streifenbreite $\\varepsilon$': 'پهنای نوار $\\varepsilon$',
