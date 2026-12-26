@@ -1315,3 +1315,25 @@ Abitur half (prs-24): شروع، جعبهٔ ابزار (ابزار)، این‌�
 ### prs-23 mathe13lk-prs, lb3-1 … wp1-1 (Berufliches Gymnasium 13 LK)
 
 ### prs-23b mathe13lk-prs, wp1-2 … abi (Berufliches Gymnasium 13 LK)
+
+### prs-k: unified terms (26.12.2026)
+
+One pass over all finished Dari books (not mathe13lk-prs, which takes the same list) and the values of `js/buch-prs/*.js`,
+place by place in context; the form of the widgets and most books wins. Use these from now on:
+1. Grenzwert = **لیمت** (لیمت‌ها, لیمتی); «لمیت» is gone (GY 10 lb4-5, folgen widget).
+2. Signifikanz = **معنی‌داری**, signifikant = **معنی‌دار** (GY 12 lb6); «معنادار» in the everyday sense «sinnvoll» stays.
+3. Erwartungswert = **قیمت متوقعه**, with the ezafe **قیمت متوقعهٔ** before a genitive or adjective (قیمت متوقعهٔ برد،
+   قیمت متوقعهٔ یکسان، قیمت متوقعهٔ $X$). After other nouns the adjective stays «متوقع» (برد / ضرر / پرداخت / تعداد / جایزهٔ متوقع).
+4. krank / gesund (test context) = **مریض / صحت‌مند**, Kranke = مریضان, Krankheit = **مریضی**; «بیماری» of an epidemic (GY 8 wb) stays.
+5. Halbwertszeit = **نیمه‌عمر**.
+6. ganzrationale Funktion = **تابع کثیرالحدود**; the bare «کثیرالحد» is gone also for the Polynom (Polynomdivision =
+   **تقسیم کثیرالحدودها**), so no chapter mixes both. Open: GY 9's Polynom word «کثیرالحده» (GY 9 lb1-2, GY 12 wb5) stays.
+7. Diskriminante = **دیسکریمینانت**; «ممیزه» (decimal sign) stays.
+8. Pasch = **دو خال یکسان**; «جفت» = gerade / Paar stays, also «جفت شش» = Sechserpasch (GY 8 lb2-2, GY 11 lb4-1).
+9. Gewinn (profit of a firm, a seller, an insurer, the class fund) = **مفاد**, verdienen = **مفاد کردن**, Gewinnschwelle /
+   Gewinngrenze = **آستانهٔ مفاد / حد مفاد**; also where «نفع» stood (GY 11 lb1-4/5, OS 9 lb4, OS 8 lb6). «فایده» = Nutzen /
+   «به فایده است» = lohnt sich, «به نفع» = in favour of, and the player's win **برد** stay.
+10. Folge (Zahlenfolge, iteration, Fibonacci-Folge) = **ترادف** (ترادف‌های عددی، ترادف فیبوناچی). «رشته» = Fachrichtung,
+    Datenreihe / Messreihe, گروپ رشته‌ای stay; GY 6 «رشتهٔ مضرب‌ها» (Vielfachenfolge, before sequences) stays.
+Not unified (noticed): Gewinnmaximum = مفاد اعظمی (prs-20) / بیشترین مفاد (gewinn widget); Bestand = مقدار (prs-11) /
+موجودی (prs-12 …); OS 10 lb3 «چانس، متوقع نیست» for "Chance ist nicht Erwartung".
