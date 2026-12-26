@@ -19,9 +19,10 @@ window.BuchPRS && BuchPRS.add('numerik', {
 
         // book prs-15 mathegy11lk-prs:
         // flaeche (mathegy12 wb5, mathe11 wb3): Rechteck- / Trapezverfahren = روش مستطیل‌ها / ذوزنقه‌ها, Streifen = نوار; the same German
-        // labels are in js/buch-gy12.js (prs-14), which mathe11 does not load
+        // labels are in js/buch-gy12.js (prs-14), which mathe11 does not load; formula and interval in left-to-right isolates (U+2066 … U+2069), the
+        // Dari word between them decides the direction of the button
         'Rechtecke links': 'مستطیل‌های چپ', 'Rechtecke Mitte': 'مستطیل‌های وسط', 'Trapeze': 'ذوزنقه‌ها', 'Verfahren': 'روش',
-        'Anzahl der Streifen $n$': 'تعداد نوارها $n$', 'x² auf [0; 2]': 'x² روی [0; 2]', '√x auf [0; 4]': '√x روی [0; 4]', 'sin x auf [0; π]': 'sin x روی [0; π]',
+        'Anzahl der Streifen $n$': 'تعداد نوارها $n$', 'x² auf [0; 2]': '⁦x²⁩ روی ⁦[0; 2]⁩', '√x auf [0; 4]': '⁦√x⁩ روی ⁦[0; 4]⁩', 'sin x auf [0; π]': '⁦sin x⁩ روی ⁦[0; π]⁩',
         'Flächeninhalt mit Streifen angenähert': 'مساحت تقریبی با نوارها',
         // mc-flaeche (mathe11 wb3): the buttons "+1 000 Punkte" as «1 000 نقطهٔ دیگر» (U+00A0; a leading plus jumps in a right-to-left line)
         '+100 Punkte': '100 نقطهٔ دیگر', '+1 000 Punkte': '1 000 نقطهٔ دیگر', '+10 000 Punkte': '10 000 نقطهٔ دیگر',

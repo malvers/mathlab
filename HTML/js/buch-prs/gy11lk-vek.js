@@ -95,6 +95,8 @@ window.BuchPRS && BuchPRS.add('gy11lk-vek', {
         [/Genau eine Lösung (\$t = [^$]*\$): <b>Durchstoßpunkt \$S\(/g, (m, t) => 'پوره یک حل ' + t + ': <b>نقطهٔ عبور $S('],
         // ebenenlage: the factor sentence and the free variable in Dari word order
         [/Die linke Seite von \$E_2\$ ist das ([^ ]+)-Fache der linken Seite von \$E_1\$\. Rechts: /g, (m, q) => 'طرف چپ $E_2$ برابر است با ' + q + ' ضرب طرف چپ $E_1$. طرف راست: '],
+        // ebenenlage: the solved line "Gelöst: $x = …$, $\;y = …$, $\;z = t$" with Persian commas between the formulas
+        [/Gelöst: \$([^$]*)\$, \$\\;([^$]*)\$, \$\\;/g, (m, x, y) => 'حل شد: $' + x + '$، $\\;' + y + '$، $\\;'],
         [/Freie Variable \$([xyz]) = t\$, übrig bleibt für \$([xyz])\$ und \$([xyz])\$: /g, (m, k, i, j) => 'متحول آزاد $' + k + ' = t$؛ برای $' + i + '$ و $' + j + '$ باقی می‌ماند: '],
         // (end prs-15)
     ]

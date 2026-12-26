@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی GY 11 کورس پیشرفته · فصل انتخابی · روش‌های عددی | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="حل گرافیکی، روش تنصیف، روش نیوتن، تکرار نقطهٔ ثابت، قضیهٔ باناخ. فصل انتخابی کتاب درسی تعاملی ریاضی · Gymnasium 11 · کورس پیشرفته: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · GYMNASIUM 11 · کورس پیشرفته</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل انتخابی · بخش انتخابی 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل انتخابی · بخش انتخابی 2 · جنوری</p>
+            <h1>روش‌های عددی</h1>
+            <p class="b-hero-lead">معادلهٔ $\cos x = x$ پوره یک حل دارد، اما هیچ فورمولی آن را نمی‌دهد. آن را فقط می‌توان <b>به طور تقریبی</b> پیدا کرد، اما هر قدر دقیق که بخواهید:
+                با نصف کردن یک انتروال، با مماس‌ها مطابق نیوتن، یا با فشار دادن پی‌درپی دکمهٔ $\cos$. در کورس پیشرفته می‌پرسید که یک روش <b>چرا</b>
+                متقارب می‌شود، با چه سرعتی، و چه وقت ناکام می‌شود، تا قضیه‌ای که استفان باناخ در سال 1922 ثابت کرد.</p>
+            <div class="b-chips"><span class="b-chip">10 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">3 صفحهٔ تمرین</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["cos(x)","x"]' data-labels='["cos x","y = x"]' data-lat="[2.2,1.25]" data-x="-0.5,2.6" data-y="-0.6,1.5" data-pts="[[0.739,0.739]]" data-h="240" data-aria="گراف‌های cos x و y = x یک‌دیگر را تقریباً در 0,739 قطع می‌کنند"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>معادله‌ها را <b>به طور گرافیکی</b> حل کنید و قیمت‌های آغازین پیدا کنید</li>
+                <li><b>روش تنصیف</b> و <b>روش نیوتن</b> را با اطمینان به کار ببرید، همچنین با رابطهٔ بازگشتی یا لست‌های CAS</li>
+                <li><b>روش تکرار</b> عمومی $x_{n+1} = \varphi(x_n)$ و شرط تقارب آن $|\varphi'| < 1$ را بشناسید</li>
+                <li>ارزیابی کنید که چه وقت یک روش الجبری، گرافیکی یا عددی مناسب است</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="1" data-ph="عدد"><p class="b-q-text">$f(x) = x^3 + x - 1$. $f(1)$ چقدر است؟</p><div class="b-sol"><p>$1 + 1 - 1 = 1$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f$ متمادی است، $f(0) < 0$ و $f(1) > 0$. چه نتیجه می‌شود؟</p><div class="b-mc"><button>$f$ در $]0;\, 1[$ یک صفر دارد.</button><button>$f$ آن‌جا پوره دو صفر دارد.</button><button>هیچ چیز.</button></div><div class="b-sol"><p>گراف باید محور $x$ را قطع کند (فصل 1.1، متمادیت).</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="m ="><p class="b-q-text">مماس بر $y = x^2 - 3$ در $x = -1$ چه میلی دارد؟</p><div class="b-sol"><p>$f'(x) = 2x$، پس ⁦−2⁩.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">خط مستقیم $y = 2x - 1$ محور $x$ را کجا قطع می‌کند؟</p><div class="b-sol"><p>$2x - 1 = 0$، $x = \tfrac12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">حدس زدن عدد</div>
+            <div class="b-text"><p>یک نفر عددی میان 1 و 1000 را در ذهن می‌گیرد و فقط «بزرگ‌تر» یا «کوچک‌تر» می‌گوید.</p>
+                <ul><li>با کدام استراتژی آن را از همه تیزتر پیدا می‌کنید؟ حد اکثر به چند سؤال ضرورت دارید؟</li><li>همین فکر در $x^3 + x - 1 = 0$ چطور کمک می‌کند؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ترفند ماشین حساب</div>
+            <div class="b-text"><p>ماشین حساب را روی رادیان بگذارید، یک عدد دلخواه بنویسید و پی‌درپی <code>cos</code> را فشار دهید.</p>
+                <ul><li>چه اتفاق می‌افتد؟ آیا نتیجه به آغاز وابسته است؟</li><li>همین کار را با <code>x²</code> به جای <code>cos</code> امتحان کنید، یک بار با 0,9 و یک بار با 1,1 به عنوان آغاز.</li></ul></div>
+            <span class="b-pair">درس 3 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">مماس‌ها به عنوان راهنما</div>
+            <div class="b-text"><p>$y = x^2 - 2$ را بزرگ رسم کنید. در $x = 2$ مماس را بکشید و معلوم کنید که محور $x$ را کجا قطع می‌کند.</p>
+                <ul><li>این کار را در نقطهٔ نو تکرار کنید. چقدر به $\sqrt2$ نزدیک هستید؟</li><li>این طرز کار چه وقت ممکن است اشتباه شود؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="حل گرافیکی و روش تنصیف" data-toc-k="1" data-toc-short="1 تنصیف">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>حل گرافیکی و روش تنصیف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>در حدس زدن عدد هر سؤال ساحه را نصف می‌کند: بعد از 10 سؤال از 1000 عدد فقط یکی می‌ماند، زیرا $2^{10} = 1024$.
+                در $f(x) = x^3 + x - 1$ هم همین طور: $f(0) = -1 < 0$ و $f(1) = 1 > 0$، میان آن‌ها یک صفر قرار دارد. وسط را امتحان می‌کنند و نصفی را نگه می‌دارند که در دو انجام آن علامهٔ $f$ مختلف است.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · حل گرافیکی و روش تنصیف</div>
+                <div class="b-text">
+                    <p><b>گرافیکی:</b> حل‌های $g(x) = h(x)$ قیمت‌های $x$ نقطه‌های تقاطع گراف‌های $g$ و $h$ اند، یا صفرهای $f = g - h$. این تعداد حل‌ها و قیمت‌های آغازین را می‌دهد.</p>
+                    <p><b>قضیهٔ قیمت میانی:</b> اگر $f$ روی $[a;\, b]$ متمادی باشد و $f(a)$ و $f(b)$ علامه‌های مختلف داشته باشند، آن‌گاه $f$ در $]a;\, b[$ یک صفر دارد.</p>
+                    <p><b>روش تنصیف:</b> $m = \tfrac{a + b}{2}$ را حساب کنید. اگر $f(a)$ و $f(m)$ علامه‌های مختلف داشته باشند، $[a;\, m]$ انتروال نو است، در غیر آن $[m;\, b]$.
+                        بعد از $n$ قدم طول انتروال $\tfrac{b - a}{2^n}$ است.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>آهسته، اما مطمئن:</b> روش تنصیف همیشه متقارب می‌شود، اگر شرط‌ها برآورده باشند. اما در هر قدم فقط یک رقم دودویی به دست می‌آورد، برای سه رقم اعشاری تقریباً ده قدم.</p>
+            <p class="b-note"><b>در CAS:</b> در یک جدول $a$، $b$، $m$ و $f(m)$ کنار هم قرار دارند. با شرط‌ها (<code>when</code>) سطر بعدی را می‌سازند.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · نصف کردن انتروال‌ها</div>
+        <p class="b-help" style="margin:0 0 12px">یک تابع را انتخاب کنید و قدم به قدم نصف کنید. جدول نشان می‌دهد که انتروال دور صفر چطور کوچک می‌شود.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · سه قدم</div>
+            <div class="b-text"><p>برای $f(x) = x^3 + x - 1$ روی $[0;\, 1]$ سه قدم روش تنصیف را انجام دهید.</p></div>
+            <div class="b-sol"><p>$m = 0{,}5$: $f(0{,}5) = -0{,}375 < 0$، انتروال نو $[0{,}5;\, 1]$.</p>
+                <p>$m = 0{,}75$: $f(0{,}75) \approx 0{,}172 > 0$، انتروال نو $[0{,}5;\, 0{,}75]$.</p>
+                <p>$m = 0{,}625$: $f(0{,}625) \approx -0{,}131 < 0$، <span class="b-res">انتروال نو $[0{,}625;\, 0{,}75]$</span>. صفر $0{,}6823\ldots$ است.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · جایی که روش تنصیف ناکام می‌شود</div>
+            <div class="b-text"><p>روش تنصیف را به کار ببرید: a) $f(x) = (x - 1)^2$ روی $[0;\, 3]$ &nbsp; b) $g(x) = \tfrac{1}{x - 1}$ روی $[0;\, 3]$. چه چیزی اشتباه می‌شود؟</p></div>
+            <div class="b-sol"><p>a) $f(0) = 1 > 0$ و $f(3) = 4 > 0$: تغییر علامه نیست، روش اصلاً شروع نمی‌شود، با این‌که در 1 یک صفر (مضاعف) قرار دارد.</p>
+                <p>b) $g(0) = -1 < 0$، $g(3) = \tfrac12 > 0$. روش تنصیف کار می‌کند و به 1 می‌رسد، اما آن‌جا یک <b>قطب</b> است، نه یک صفر.
+                    <span class="b-res">شرط «متمادی روی $[a;\, b]$» برآورده نشده است.</span> اول فکر کنید، بعد بگذارید حساب شود.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$e^x = 3 - x$ را به طور گرافیکی حل کنید. چند حل وجود دارد، حل در کدام انتروال با طول 1 قرار دارد؟ آن را با CAS تا سه رقم بنویسید.</p></div>
+            <div class="b-sol"><p>$e^x$ صعودی است، $3 - x$ نزولی: پوره یک نقطهٔ تقاطع. $f(x) = e^x + x - 3$: $f(0) = -2$، $f(1) \approx 0{,}72$. حل $x \approx 0{,}792$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>برای $f(x) = x^3 - 2x - 5$ روی $[2;\, 3]$ سه قدم روش تنصیف را انجام دهید.</p></div>
+            <div class="b-sol"><p>$f(2) = -1$، $f(3) = 16$. $f(2{,}5) = 5{,}625$: $[2;\, 2{,}5]$. $f(2{,}25) \approx 1{,}89$: $[2;\, 2{,}25]$. $f(2{,}125) \approx 0{,}35$: $[2;\, 2{,}125]$. صفر $2{,}0946\ldots$ است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>روی $[1;\, 2]$ حد اقل چند قدم روش تنصیف لازم است تا انتروال کوتاه‌تر از 0,001 شود؟ و برای $10^{-6}$؟</p></div>
+            <div class="b-sol"><p>$2^{-n} < 0{,}001 \iff 2^n > 1000$: $n = 10$. برای $10^{-6}$: $2^n > 10^6$، $n > \tfrac{6}{\lg 2} \approx 19{,}9$، پس 20 قدم.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3 - 3x + 1$. به طور گرافیکی معلوم کنید که $f$ چند صفر دارد، و برای هر کدام یک انتروال آغازین با طول 1 و تغییر علامه بنویسید.</p></div>
+            <div class="b-sol"><p>سه صفر. $f(-2) = -1$، $f(-1) = 3$، $f(0) = 1$، $f(1) = -1$، $f(2) = 3$: انتروال‌های $[-2;\, -1]$، $[0;\, 1]$ و $[1;\, 2]$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ثابت کنید: اگر بعد از $n$ قدم روش تنصیف وسط انتروال را به عنوان تقریب بگیریم، خطا حد اکثر $\tfrac{b - a}{2^{n + 1}}$ است.</p></div>
+            <div class="b-sol"><p>مطابق قضیهٔ قیمت میانی در هر انتروال $[a_n;\, b_n]$ یک صفر $x^*$ قرار دارد، و $b_n - a_n = \tfrac{b - a}{2^n}$. وسط از هر نقطهٔ انتروال حد اکثر نصف طول فاصله دارد: $|m_n - x^*| \le \tfrac{b - a}{2^{n + 1}}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="1,5" data-ph="a ="><p class="b-q-text">روش تنصیف برای $x^2 - 3$ روی $[1;\, 2]$: انتروال بعد از قدم اول از کجا شروع می‌شود؟</p><div class="b-sol"><p>$f(1{,}5) = -0{,}75 < 0$، پس $[1{,}5;\, 2]$.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="قدم"><p class="b-q-text">برای این‌که یک انتروال با طول 1 کوتاه‌تر از 0,01 شود، چند قدم لازم است؟</p><div class="b-sol"><p>$2^7 = 128 > 100$، $2^6 = 64$ کافی نیست.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">روش تنصیف روی $[a;\, b]$ به چه چیزی ضرورت دارد؟</p><div class="b-mc"><button>فقط یک تغییر علامه</button><button>فقط متمادیت</button><button>متمادیت و یک تغییر علامه</button></div><div class="b-sol"><p>هر دو، در غیر آن مانند مثال 2 به یک قطب می‌رسید یا روش اصلاً شروع نمی‌شود.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="روش نیوتن" data-toc-k="2" data-toc-short="2 نیوتن">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>روش نیوتن</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>نزدیک یک صفر، گراف مانند مماس خود دیده می‌شود (فصل 1.2). پس به جای منحنی مماس را می‌گیرند و صفر آن را حساب می‌کنند، این کار با یک فورمول ممکن است.
+                مماس در $x_n$ برابر است با $y = f(x_n) + f'(x_n)(x - x_n)$. این مماس محور $x$ را در $x = x_n - \tfrac{f(x_n)}{f'(x_n)}$ قطع می‌کند.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · روش نیوتن</div>
+                <div class="b-text">
+                    <p>از یک قیمت آغازین $x_0$: $\displaystyle x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.</p>
+                    <p>اگر به اندازهٔ کافی نزدیک یک صفر ساده شروع کنیم، روش بسیار تیز متقارب می‌شود: تعداد رقم‌های درست در هر قدم تقریباً <b>دو برابر</b> می‌شود (تقارب درجه دوم).</p>
+                    <p><b>ممکن است ناکام شود:</b> در $f'(x_n) = 0$ (مماس افقی)، با یک قیمت آغازین بد (رشته به یک صفر دیگر می‌جهد، دور می‌رود یا در یک دور می‌افتد).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>در CAS:</b> رابطهٔ بازگشتی $x_{n+1} = x_n - f(x_n)/f'(x_n)$ را با قیمت آغازین بنویسید و رشته را به شکل جدول نشان دهید.</p>
+            <p class="b-note"><b>توقف:</b> وقتی دو تقریب در رقم‌های خواسته‌شده دیگر فرق ندارند، کار را بس می‌کنند و $f(x_n) \approx 0$ را امتحان می‌کنند.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · مماس‌ها به سوی صفر</div>
+        <p class="b-help" style="margin:0 0 12px">قیمت آغازین را بکشید و قدم به قدم پیش بروید. در $x^3 - 2x + 2$ آغاز 0 را امتحان کنید.</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · رقم‌ها دو برابر می‌شوند</div>
+            <div class="b-text"><p>$\sqrt2$ را با روش نیوتن برای $f(x) = x^2 - 2$ با آغاز $x_0 = 1$ حساب کنید.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^2 - 2}{2x_n} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$، همان روش قدیمی هرون.</p>
+                <p>$x_1 = 1{,}5$؛ $x_2 = 1{,}41\underline{6}\,667$؛ $x_3 = 1{,}41421\underline{5}\,686$؛ $x_4 = 1{,}41421356237\underline{4}\,69$.</p>
+                <p><span class="b-res">رقم‌های درست: 1، 3، 6، 12</span>. در مقایسه با $\sqrt2 = 1{,}414\,213\,562\,373\,095\ldots$ در هر قدم دو برابر می‌شوند.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · یک دور</div>
+            <div class="b-text"><p>روش نیوتن را برای $f(x) = x^3 - 2x + 2$ به کار ببرید، یک بار با $x_0 = 0$، یک بار با $x_0 = -2$.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^3 - 2x_n + 2}{3x_n^2 - 2}$. آغاز 0: $x_1 = 0 - \tfrac{2}{-2} = 1$، $x_2 = 1 - \tfrac{1}{1} = 0$، و همین طور: <b>دور</b> $0, 1, 0, 1, \ldots$</p>
+                <p>آغاز ⁦−2⁩: $x_1 = -1{,}8$، $x_2 \approx -1{,}76995$، $x_3 \approx -1{,}769293$. <span class="b-res">صفر ⁦−1,7693⁩ است.</span> قیمت آغازین تصمیم می‌گیرد.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با روش نیوتن دو تقریب برای $\sqrt5$ با $f(x) = x^2 - 5$ و $x_0 = 2$ حساب کنید، بدون وسایل کمکی به شکل کسر.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{4} = \tfrac94 = 2{,}25$؛ $x_2 = \tfrac94 - \tfrac{1/16}{9/2} = \tfrac94 - \tfrac{1}{72} = \tfrac{161}{72} \approx 2{,}23611$. دقیق: 2,23607.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x^3 - 2x - 5 = 0$ را با روش نیوتن، آغاز $x_0 = 2$، حل کنید. با تمرین 2 مقایسه کنید.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{10} = 2{,}1$؛ $x_2 \approx 2{,}094568$؛ $x_3 \approx 2{,}094551$. بعد از دو قدم، روش نیوتن از سه قدم روش تنصیف دقیق‌تر است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\cos x = x$ را با روش نیوتن، آغاز $x_0 = 1$، حل کنید. برای شش رقم بعد از علامهٔ اعشاری چند قدم لازم دارید؟</p></div>
+            <div class="b-sol"><p>$f(x) = \cos x - x$، $f'(x) = -\sin x - 1$. $x_1 \approx 0{,}750364$، $x_2 \approx 0{,}739113$، $x_3 \approx 0{,}739085$: سه قدم.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>روش نیوتن برای $f(x) = x^3 - 3x$ با کدام قیمت‌های آغازین فوراً متوقف می‌شود؟ در $x_0 = 1$ چه اتفاق می‌افتد؟</p></div>
+            <div class="b-sol"><p>در $f'(x_0) = 3x_0^2 - 3 = 0$، یعنی $x_0 = \pm 1$: مماس افقی است و محور $x$ را قطع نمی‌کند. $x_0 = 1$ درست چنین قیمت آغازین است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>نشان دهید: روش نیوتن برای $f(x) = \tfrac1x - a$ ($a > 0$) چنین است: $x_{n+1} = x_n(2 - a x_n)$. چرا این برای کمپیوتر عملی است؟ با آن $\tfrac17$ را با $x_0 = 0{,}1$ حساب کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = -\tfrac{1}{x^2}$: $x - \tfrac{1/x - a}{-1/x^2} = x + x^2\left(\tfrac1x - a\right) = 2x - ax^2$. هیچ تقسیمی نیست، فقط ضرب‌ها: بعضی پروسسورها همین طور تقسیم می‌کنند.
+                $x_1 = 0{,}13$، $x_2 = 0{,}1417$، $x_3 \approx 0{,}142848$، $\tfrac17 = 0{,}142857\ldots$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="1,75" data-ph="x₁ ="><p class="b-q-text">روش نیوتن برای $x^2 - 3$ با $x_0 = 2$: $x_1$ چند است؟</p><div class="b-sol"><p>$2 - \tfrac14 = 1{,}75$</p></div></div>
+        <div class="b-q" data-ans="10/3" data-ph="x₁ ="><p class="b-q-text">روش نیوتن برای $x^3 - 8$ با $x_0 = 1$: $x_1$ چند است؟</p><div class="b-sol"><p>$1 - \tfrac{-7}{3} = \tfrac{10}{3}$. بسیار دور: آغاز مناسب نیست، با این هم رشته به 2 می‌رسد.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">روش نیوتن چه وقت متوقف می‌شود؟</p><div class="b-mc"><button>وقتی $f(x_n) = 1$ باشد</button><button>وقتی $f'(x_n) = 0$ باشد</button><button>وقتی $x_n$ منفی باشد</button></div><div class="b-sol"><p>در این صورت مماس افقی است و باید بر 0 تقسیم می‌کردیم.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="نقطه‌های ثابت و قضیهٔ باناخ" data-toc-k="3" data-toc-short="3 نقطه‌های ثابت">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>نقطه‌های ثابت و قضیهٔ باناخ</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>کسی که پی‌درپی <code>cos</code> را فشار دهد، به $0{,}739085\ldots$ می‌رسد، با هر عددی که شروع کند. این عدد دیگر تغییر نمی‌کند: $\cos(0{,}739085) = 0{,}739085$.
+                این عدد یک <b>نقطهٔ ثابت</b> $\cos$ و حل $\cos x = x$ است. اما با $x^2$ از 0,9 به زودی 0 و از 1,1 عددی بسیار بزرگ به دست می‌آید، با این‌که 1 یک نقطهٔ ثابت است. دلیل آن چیست؟</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تکرار نقطهٔ ثابت</div>
+                <div class="b-text">
+                    <p>معادله را به شکل $x = \varphi(x)$ می‌نویسند و $x_{n+1} = \varphi(x_n)$ را حساب می‌کنند. اگر رشته متقارب شود، به طرف یک <b>نقطهٔ ثابت</b> $x^* = \varphi(x^*)$ می‌رود.</p>
+                    <p><b>شرط تقارب:</b> اگر $\varphi$ انتروال $I = [a;\, b]$ را به خودش تصویر کند و $|\varphi'(x)| \le L < 1$ برای همهٔ $x \in I$ باشد، آن‌گاه $\varphi$ در $I$ پوره یک نقطهٔ ثابت دارد،
+                        و رشته برای هر قیمت آغازین از $I$ به طرف آن متقارب می‌شود. در این حالت $|x_n - x^*| \le \tfrac{L^n}{1 - L}\,|x_1 - x_0|$ صدق می‌کند.</p>
+                    <p>اگر $|\varphi'(x^*)| > 1$ باشد، نقطهٔ ثابت <b>دفع‌کننده</b> است و تکرار آن را پیدا نمی‌کند.</p>
+                    <p>این یک حالت خاص <b>قضیهٔ نقطهٔ ثابت باناخ</b> (1922) دربارهٔ نگاشت‌های انقباضی است.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>چرا $|\varphi'| < 1$؟</b> نزدیک $x^*$ داریم $x_{n+1} - x^* = \varphi(x_n) - \varphi(x^*) \approx \varphi'(x^*)\,(x_n - x^*)$. خطا در هر قدم تقریباً با $\varphi'(x^*)$ ضرب می‌شود.</p>
+            <p class="b-note"><b>روش نیوتن هم یک تکرار نقطهٔ ثابت است:</b> $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$. در یک صفر ساده $\varphi'(x^*) = 0$ است، به همین دلیل این قدر تیز است.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · تار عنکبوت</div>
+        <p class="b-help" style="margin:0 0 12px">به بالا تا گراف $\varphi$، به طور افقی تا خط مستقیم $y = x$، دوباره به طور عمودی تا گراف: $x_{n+1} = \varphi(x_n)$ چنین دیده می‌شود. قیمت آغازین را بکشید و شش تابع را مقایسه کنید.</p>
+        <div data-widget="fixpunkt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · cos x = x</div>
+            <div class="b-text"><p>با شرط تقارب نشان دهید که $x_{n+1} = \cos x_n$ برای هر آغاز در $[0;\, 1]$ متقارب می‌شود. تخمین خطا برای سه رقم چند قدم را تضمین می‌کند؟</p></div>
+            <div class="b-sol"><p>$\cos$ روی $[0;\, 1]$ از 1 تا $\cos 1 \approx 0{,}540$ نزول می‌کند: $[0;\, 1]$ به خودش تصویر می‌شود. $|\varphi'(x)| = \sin x \le \sin 1 \approx 0{,}841 = L < 1$.</p>
+                <p>با $x_0 = 1$، $x_1 \approx 0{,}540$: $\tfrac{0{,}841^n}{0{,}159} \cdot 0{,}460 \le 0{,}001$ از <span class="b-res">$n = 47$</span>.
+                    در واقع 15 قدم کافی است: این تخمین محتاط است، زیرا در همه جا با بدترین $L$ حساب می‌کند، نزدیک $x^*$ داریم $|\varphi'| \approx 0{,}67$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · سه راه به √2</div>
+            <div class="b-text"><p>معادلهٔ $x^2 = 2$ را می‌توان به چند طریق به شکل $x = \varphi(x)$ نوشت. $\varphi_1(x) = \tfrac2x$، $\varphi_2(x) = x - \tfrac{x^2 - 2}{4}$ و $\varphi_3(x) = \tfrac12\left(x + \tfrac2x\right)$ را مقایسه کنید.</p></div>
+            <div class="b-sol"><p>$\varphi_1'(\sqrt2) = -\tfrac{2}{2} = -1$: حکمی نمی‌شود، در واقع دور $1, 2, 1, 2, \ldots$</p>
+                <p>$\varphi_2'(\sqrt2) = 1 - \tfrac{\sqrt2}{2} \approx 0{,}29$: تقارب، خطا در هر قدم تقریباً به یک سوم کوچک می‌شود (1,25؛ 1,359؛ 1,397؛ 1,409؛ …).</p>
+                <p>$\varphi_3'(\sqrt2) = \tfrac12 - \tfrac{1}{2} = 0$: <span class="b-res">روش نیوتن، با فاصلهٔ زیاد از همه تیزتر.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\varphi(x) = \sqrt{x + 2}$ را با $x_0 = 0$ چهار بار تکرار کنید. رشته به طرف کدام نقطهٔ ثابت می‌رود؟ آن را به طور الجبری تأیید کنید.</p></div>
+            <div class="b-sol"><p>1,414؛ 1,848؛ 1,962؛ 1,990. $x = \sqrt{x + 2} \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = 2$ (حل ⁦−1⁩ حذف می‌شود، زیرا جذر منفی نیست).</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>نقطه‌های ثابت $\varphi(x) = x^2 - 2$ را معلوم کنید و تصمیم بگیرید که جذب‌کننده اند یا دفع‌کننده.</p></div>
+            <div class="b-sol"><p>$x^2 - x - 2 = 0$: $x = 2$ و $x = -1$. $\varphi'(2) = 4$، $\varphi'(-1) = -2$: هر دو دفع‌کننده.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>معادلهٔ $x^3 + x - 1 = 0$ (حل 0,6823) را می‌توان به شکل $x = \tfrac{1}{1 + x^2}$ یا $x = 1 - x^3$ نوشت. کدام شکل برای تکرار مناسب است؟ با $\varphi'$ دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>$\varphi_1(x) = \tfrac{1}{1 + x^2}$: $\varphi_1'(x^*) = -\tfrac{2x^*}{(1 + x^{*2})^2} \approx -0{,}64$، جذب‌کننده. $\varphi_2(x) = 1 - x^3$: $\varphi_2'(x^*) = -3x^{*2} \approx -1{,}40$، دفع‌کننده. پس شکل اول.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ارزیابی کنید که کدام روش را انتخاب می‌کنید و دلیل بیاورید: a) $x^2 - 5x + 6 = 0$ &nbsp; b) $x^5 - x - 1 = 0$ &nbsp; c) $e^{-x} = x$ &nbsp; d) $\sin x = \tfrac{x}{2}$، همهٔ حل‌ها</p></div>
+            <div class="b-sol"><p>a) الجبری، فورمول $p$-$q$: 2 و 3 دقیق. &nbsp; b) فورمول ندارد، عددی (نیوتن). &nbsp; c) تکرار نقطهٔ ثابت با $\varphi(x) = e^{-x}$، زیرا نزدیک حل 0,567 داریم $|\varphi'| < 1$. &nbsp;
+                d) اول گرافیکی: سه حل، 0 و $\pm 1{,}8955$؛ بعد نیوتن با قیمت‌های آغازین از روی تصویر.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ثابت کنید: اگر $|\varphi(x) - \varphi(y)| \le L\,|x - y|$ با $L < 1$ برای همهٔ $x, y \in I$ صدق کند، آن‌گاه $\varphi$ در $I$ حد اکثر یک نقطهٔ ثابت دارد. (از $|\varphi'| \le L$ این نامساوی مطابق قضیهٔ قیمت اوسط نتیجه می‌شود.)</p></div>
+            <div class="b-sol"><p>اگر $x^*$ و $y^*$ نقطه‌های ثابت باشند، آن‌گاه $|x^* - y^*| = |\varphi(x^*) - \varphi(y^*)| \le L\,|x^* - y^*|$. اگر $x^* \neq y^*$ می‌بود، می‌توانستیم بر $|x^* - y^*| > 0$ تقسیم کنیم و $1 \le L$ به دست می‌آمد، یک تناقض. پس $x^* = y^*$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="6" data-ph="x* ="><p class="b-q-text">$\varphi(x) = \tfrac12 x + 3$ کدام نقطهٔ ثابت را دارد؟</p><div class="b-sol"><p>$x = \tfrac12 x + 3 \iff x = 6$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="φ′(2) ="><p class="b-q-text">$\varphi'(x^*)$ برای $\varphi(x) = \sqrt{x + 2}$ در نقطهٔ ثابت $x^* = 2$ چقدر است؟</p><div class="b-sol"><p>$\tfrac{1}{2\sqrt{4}} = \tfrac14$، جذب‌کننده.</p></div></div>
+        <div class="b-q" data-ans="0,540" data-tol="0.001" data-ph="x₂ ="><p class="b-q-text">$x_{n+1} = \cos x_n$ با $x_0 = 0$. $x_2$ چقدر است (سه رقم بعد از علامهٔ اعشاری)؟</p><div class="b-sol"><p>$x_1 = \cos 0 = 1$، $x_2 = \cos 1 \approx 0{,}540$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 1.5:</b> نجات‌دهنده باید $T'(x) = 0$ را حل کند. حل را با روش نیوتن در CAS، آغاز $x_0 = 40$، معلوم کنید.</p></div>
+            <div class="b-sol"><p>با $T'(x) = \tfrac{x}{6\sqrt{900 + x^2}} - \tfrac{50 - x}{2\sqrt{400 + (50 - x)^2}}$ و مشتق $T''$ از CAS، رشته در چند قدم به طرف $x \approx 44{,}26$ متقارب می‌شود.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برای روش نیوتن $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$ است. با قاعدهٔ تقسیم $\left(\tfrac uv\right)' = \tfrac{u'v - uv'}{v^2}$ نشان دهید که $\varphi'(x) = \tfrac{f(x)\,f''(x)}{f'(x)^2}$ است، و نتیجه بگیرید که در یک صفر ساده $\varphi'(x^*) = 0$ است.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac{f}{f'}\right)' = \tfrac{f'^2 - f f''}{f'^2} = 1 - \tfrac{f f''}{f'^2}$، پس $\varphi' = 1 - 1 + \tfrac{f f''}{f'^2}$. در یک صفر ساده $f(x^*) = 0$ و $f'(x^*) \neq 0$ است، پس $\varphi'(x^*) = 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$e^{-x} = x$ را به سه طریق حل کنید: گرافیکی، با سه قدم روش تنصیف روی $[0;\, 1]$ و با تکرار نقطهٔ ثابت $x_{n+1} = e^{-x_n}$ از $x_0 = 0{,}5$. زحمت آن‌ها را مقایسه کنید.</p></div>
+            <div class="b-sol"><p>نقطهٔ تقاطع تقریباً در 0,57. روش تنصیف با $f(x) = e^{-x} - x$: $[0{,}5;\, 1]$، $[0{,}5;\, 0{,}75]$، $[0{,}5;\, 0{,}625]$. تکرار: 0,607؛ 0,545؛ 0,580؛ 0,560؛ … به طرف 0,5671،
+                جذب‌کننده به دلیل $|\varphi'(x^*)| = e^{-x^*} = x^* \approx 0{,}57$. هر دو تقریباً با یک سرعت پیش می‌روند، روش نیوتن بسیار تیزتر می‌بود.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برای کدام $c > 0$ رشتهٔ $x_{n+1} = x_n - c\,(x_n^2 - 2)$ به طرف $\sqrt2$ متقارب می‌شود، اگر به اندازهٔ کافی نزدیک شروع کنیم؟ برای کدام $c$ از همه تیزتر؟</p></div>
+            <div class="b-sol"><p>$\varphi'(x) = 1 - 2cx$، $\varphi'(\sqrt2) = 1 - 2\sqrt2\,c$. شرط $|1 - 2\sqrt2\,c| < 1 \iff 0 < c < \tfrac{1}{\sqrt2} \approx 0{,}707$. از همه تیزتر برای $\varphi'(\sqrt2) = 0$: $c = \tfrac{1}{2\sqrt2} \approx 0{,}354$. مثال 6 $c = 0{,}25$ داشت.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: استفان باناخ و کافهٔ اسکاتلندی" data-toc-k="ف" data-toc-short="باناخ">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>استفان باناخ و کافهٔ اسکاتلندی</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>استفان باناخ، متولد 1892 در کراکوف، ریاضی را بیشتر به تنهایی آموخت. ریاضی‌دان هوگو اشتاین‌هاوس در سال 1916 در یک پارک تصادفاً شنید که دو مرد جوان دربارهٔ انتگرال لبگ صحبت می‌کنند،
+                و با آن‌ها صحبت کرد. یکی از آن‌ها باناخ بود. اشتاین‌هاوس از او حمایت کرد، و باناخ در سال 1920 در لمبرگ (امروز لویو) رسالهٔ دکتورای خود را تسلیم کرد، بدون این‌که هرگز تحصیلی را تمام کرده باشد.</p>
+            <p>قضیه‌ای که در درس 3 با آن آشنا شدید، از همین رساله است، به شکل بسیار عمومی‌تر: نگاشتی که همهٔ فاصله‌ها را با یک ضریب ثابت $L < 1$ کوچک می‌کند،
+                پوره یک نقطهٔ ثابت دارد، و تکرار آن را از هر آغازی پیدا می‌کند. امروز با آن نشان می‌دهند که معادله‌های دیفرنسیالی حل دارند، که موتورهای جست‌وجو می‌توانند ترتیب صفحه‌ها را حساب کنند، و چیزهای زیاد دیگر.</p>
+            <p>باناخ و همکارانش بیشتر از همه دوست داشتند در کافهٔ اسکاتلندی در لمبرگ کار کنند. مسئله‌های باز خود را در یک کتابچهٔ ضخیم، «کتاب اسکاتلندی»، می‌نوشتند و برای آن‌ها جایزه تعیین می‌کردند،
+                از یک بوتل شراب تا یک قاز زنده. باناخ اشغال آلمان را به عنوان تغذیه‌کنندهٔ شپش در یک انستیتوت واکسین تیفوس زنده گذراند و در اگست 1945 درگذشت.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> Stefan Banach، «Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales»، Fundamenta Mathematicae 3 (1922)، صفحه‌های 133–181.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>گرافیکی</h4><p>نقطه‌های تقاطع $g$ و $h$ یا صفرهای $g - h$: تعداد و قیمت‌های آغازین.</p></div>
+        <div><p>$e^x = 3 - x$: یک حل در 0,79</p></div></div>
+    <div class="b-rueck"><div><h4>روش تنصیف</h4><p>متمادی و تغییر علامه؛ بعد از $n$ قدم طول $\tfrac{b - a}{2^n}$. مطمئن، اما آهسته.</p></div>
+        <div><p>دقت $10^{-6}$ روی $[1;\, 2]$: 20 قدم</p></div></div>
+    <div class="b-rueck"><div><h4>نیوتن</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$؛ رقم‌ها دو برابر می‌شوند؛ در $f' = 0$، دورها و آغاز بد ناکام می‌شود.</p></div>
+        <div><p>$\sqrt2$: 1، 3، 6، 12 رقم درست</p></div></div>
+    <div class="b-rueck"><div><h4>تکرار نقطهٔ ثابت</h4><p>$x_{n+1} = \varphi(x_n)$؛ $I$ به خودش و $|\varphi'| \le L < 1$: پوره یک نقطهٔ ثابت، تقارب از هر آغاز (باناخ).</p></div>
+        <div><p>$\cos$ روی $[0;\, 1]$: $L = \sin 1 \approx 0{,}84$، $x^* = 0{,}739$</p></div></div>
+    <div class="b-rueck"><div><h4>انتخاب روش</h4><p>دقیق، اگر فورمولی وجود داشته باشد؛ در غیر آن اول گرافیکی برای نمای کلی، بعد عددی.</p></div>
+        <div><p>$|\varphi'(x^*)| > 1$: دفع‌کننده، شکل را تغییر دهید</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="0,125" data-ph="طول"><p class="b-q-text">یک انتروال با طول 4 پنج بار نصف می‌شود. آن‌گاه طول آن چقدر است؟</p><div class="b-sol"><p>$\tfrac{4}{32} = 0{,}125$</p></div></div>
+            <div class="b-q" data-ans="19/6" data-ph="x₁ ="><p class="b-q-text">روش نیوتن برای $x^2 - 10$ با $x_0 = 3$: $x_1$ چند است (به شکل کسر)؟</p><div class="b-sol"><p>$3 - \tfrac{-1}{6} = \tfrac{19}{6}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x* ="><p class="b-q-text">$\varphi(x) = \tfrac14 x + 3$ کدام نقطهٔ ثابت را دارد؟</p><div class="b-sol"><p>$\tfrac34 x = 3$، $x = 4$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="0,682" data-tol="0.001" data-ph="x ="><p class="b-q-text">$x^3 + x - 1 = 0$ را حل کنید (سه رقم بعد از علامهٔ اعشاری).</p><div class="b-sol"><p>$x \approx 0{,}682$</p></div></div>
+            <div class="b-q" data-ans="0,567" data-tol="0.001" data-ph="x ="><p class="b-q-text">$e^{-x} = x$ را حل کنید (سه رقم بعد از علامهٔ اعشاری).</p><div class="b-sol"><p>$x \approx 0{,}567$</p></div></div>
+            <div class="b-q" data-ans="1,895" data-tol="0.001" data-ph="x ="><p class="b-q-text">$\sin x = \tfrac{x}{2}$ کدام حل مثبت را دارد (سه رقم بعد از علامهٔ اعشاری)؟</p><div class="b-sol"><p>روش نیوتن با آغاز 2: $x \approx 1{,}895$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-bisektion-newton.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">روش تنصیف و نیوتن</span><span class="b-lab-what">20 سؤال با حل</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-iterationsverfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">روش‌های تکرار</span><span class="b-lab-what">20 سؤال با حل</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Gymnasium صنف 11، کورس پیشرفته · بخش انتخابی 2 مطابق نصاب تعلیمی ریاضی Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-prs/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-prs/gy11.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-prs/gy11lk.js"></script>
+</body>
+</html>

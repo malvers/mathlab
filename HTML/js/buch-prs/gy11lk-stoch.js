@@ -17,13 +17,13 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         'Schnelltest': 'تست سریع', 'Spamfilter': 'فلتر سپم', 'Zwei Maschinen': 'دو ماشین', 'Spam': 'سپم',
         // geburtstag (lb4-1): Geburtstagsproblem = مسئلهٔ روز تولد
         'Personen $n$': 'تعداد اشخاص $n$', '1000 Klassen simulieren': 'شبیه‌سازی 1000 صنف',
-        'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'احتمال حد اقل دو روز تولد یکسان وابسته به تعداد اشخاص',
+        'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'احتمال دست کم دو روز تولد یکسان وابسته به تعداد اشخاص',
         // umkehrbaum (lb4-2): Baumdiagramm = دیاگرام درختی (prs-8), umgekehrter Baum = دیاگرام درختی برعکس; "von 10 000" with U+00A0
         'Dieses Bild braucht js/buch-stochastik.js.': 'این تصویر به js/buch-stochastik.js ضرورت دارد.', 'von 10 000': 'از 10 000',
         'Baumdiagramm: erst A, dann B': 'دیاگرام درختی: اول A، بعد B', 'Umgekehrtes Baumdiagramm: erst B, dann A': 'دیاگرام درختی برعکس: اول B، بعد A',
         // galton (lb4-3): Galtonbrett = تختهٔ گالتن (prs-13), Nagelreihe = ردیف میخ, Fach = خانه, Kugel = مهره (prs-8)
         'Nagelreihen $n$': 'ردیف‌های میخ $n$', 'nach rechts mit $p$': 'به راست با احتمال $p$',
-        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'فراوانی‌های نسبی خانه‌ها در مقایسه با توزیع دوحده‌ای',
+        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'فریکونسی‌های نسبی خانه‌ها در مقایسه با توزیع دوحده‌ای',
         // (end prs-15)
     },
     phrase: [
@@ -36,7 +36,7 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         [' Geburtstage verschieden: $', ' روز تولد مختلف اند: $'],
         ['$ günstige von $365^{', '$ حالت مساعد از $365^{'],
         ['}$ gleich wahrscheinlichen Ergebnissen, also $P(\\text{alle verschieden}) \\approx ', '}$ نتیجهٔ هم‌احتمال، پس $P(\\text{همه مختلف}) \\approx '],
-        ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{حد اقل دو یکسان}) = 1 - '],
+        ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{دست کم دو یکسان}) = 1 - '],
         [' In 1000 simulierten Klassen hatten ', ' در 1000 صنف شبیه‌سازی‌شده، '], [' einen doppelten Geburtstag.', ' صنف یک روز تولد مشترک داشتند.'],
         // umkehrbaum (the legend and "In Zahlen: …" have their rules below)
         ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
@@ -44,7 +44,7 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: به شرط $B$ نمی‌توان چیزی محاسبه کرد.'],
         // galton (Dari keeps the German order: "تختهٔ گالتن با 8 ردیف میخ", "1000 مهره. …")
         ['Galtonbrett mit ', 'تختهٔ گالتن با '], [' Nagelreihen', ' ردیف میخ'],
-        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' مهره. میله‌ها: فراوانی نسبی هر خانه، نقطه‌ها: $P(X = k)$ برای $X \\sim B('],
+        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' مهره. میله‌ها: فریکونسی نسبی هر خانه، نقطه‌ها: $P(X = k)$ برای $X \\sim B('],
         ['Mittleres Fach $', 'اوسط شمارهٔ خانه‌ها $'], ['$, Erwartungswert $n \\cdot p = ', '$، قیمت متوقعه $n \\cdot p = '],
         ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
             'مهره‌ها را رها کنید: هر مهره به $n$ میخ می‌خورد و هر بار با احتمال $p$ به راست می‌جهد.'],
