@@ -33,6 +33,8 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // (end prs-11)
 
         // book prs-17 mathefos11-prs:
+        // tilgung: the first column of the tables (the word of funktionen.js, for a page without it)
+        'Jahr': 'سال',
         // (end prs-17)
     },
     phrase: [

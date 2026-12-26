@@ -71,6 +71,22 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-13)
 
         // book prs-17 mathefos11-prs:
+        // schnelltest (FOS 11 lb2-2, GY 11 LK, BGY 11): krank / gesund = بیمار / صحتمند, Sensitivität / Spezifität = حساسیت / اختصاصیت (low),
+        // positiv / negativ getestet = تست مثبت / منفی; Anteil = سهم (as prs-13 unabhaengig)
+        'Anteil der Erkrankten': 'سهم بیماران', 'Test erkennt Kranke (Sensitivität)': 'تست بیماران را تشخیص می‌دهد (حساسیت)',
+        'Test erkennt Gesunde (Spezifität)': 'تست افراد صحتمند را تشخیص می‌دهد (اختصاصیت)', 'Anzahlen (von 10 000)': 'تعدادها (از 10\u00a0000)',
+        'positiv $T^+$': 'مثبت $T^+$', 'negativ $T^-$': 'منفی $T^-$', 'krank $K$': 'بیمار $K$', 'gesund $\\overline{K}$': 'صحتمند $\\overline{K}$',
+        'krank': 'بیمار', 'gesund': 'صحتمند', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'دیاگرام درختی: بیمار یا صحتمند، بعد نتیجهٔ تست',
+        // stichprobe, signifikanztest (GY 12): Stichprobe = نمونه, Stichprobenumfang = اندازهٔ نمونه, Grundgesamtheit = جامعهٔ احصائیوی (low),
+        // Nullhypothese = فرضیهٔ صفر, Signifikanzniveau = سطح معنی‌داری, Ablehnungsbereich = ساحهٔ رد, Fehler 1. / 2. Art = خطای نوع اول / دوم,
+        // links- / rechts- / zweiseitig = یک‌طرفهٔ چپ / یک‌طرفهٔ راست / دوطرفه (low)
+        'Anteil in der Grundgesamtheit $p$': 'سهم در جامعهٔ احصائیوی $p$', 'Stichprobenumfang $n$': 'اندازهٔ نمونه $n$',
+        'Stichproben ziehen:': 'گرفتن نمونه‌ها:', 'Verteilung der relativen Häufigkeiten vieler Stichproben': 'توزیع فریکونسی‌های نسبی نمونه‌های زیاد',
+        'Noch keine Stichprobe gezogen.': 'هنوز هیچ نمونه‌ای گرفته نشده است.',
+        'Nullhypothese $p_0$': 'فرضیهٔ صفر $p_0$', 'Test:': 'تست:', 'linksseitig': 'یک‌طرفهٔ چپ', 'rechtsseitig': 'یک‌طرفهٔ راست', 'zweiseitig': 'دوطرفه',
+        'Art des Tests': 'نوع تست', 'Signifikanzniveau $\\alpha$:': 'سطح معنی‌داری $\\alpha$:', 'Signifikanzniveau': 'سطح معنی‌داری',
+        'Beobachtete Trefferzahl $k$': 'تعداد موفقیت‌های مشاهده‌شده $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'خطای نوع دوم را نشان دهید، با $p$ واقعی:',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'توزیع دوحده‌ای تحت فرضیهٔ صفر با ساحهٔ رد',
         // (end prs-17)
     },
     phrase: [
@@ -137,6 +153,18 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-13)
 
         // book prs-17 mathefos11-prs:
+        // schnelltest: the result lines (the counts by the rule below, the share as a phrase)
+        ['Anteil der Kranken unter den positiv Getesteten: ', 'سهم بیماران در میان کسانی که تست‌شان مثبت است: '],
+        // stichprobe: the means of the samples, the theory line
+        ['Mittelwert der $h$: $', 'اوسط $h$: $'], ['$ · Standardabweichung der $h$: $', '$ · انحراف معیاری $h$: $'], ['Theorie: $', 'تیوری: $'],
+        ['$. Viermal so großes $n$ halbiert die Streuung.', '$. اگر $n$ چهار برابر شود، پراکندگی نصف می‌شود.'],
+        // signifikanztest: hypotheses, the rejection region, the decision, the error of the second kind
+        ['$ gegen $H_1\\colon ', '$ در مقابل $H_1\\colon '], ['Ablehnungsbereich (rot): $', 'ساحهٔ رد (سرخ): $'],
+        ['$ · tatsächliche Irrtumswahrscheinlichkeit $', '$ · احتمال واقعی خطا $'], ['Beobachtet $k = ', 'مشاهده‌شده: $k = '],
+        ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>$H_0$ رد می‌شود.</b> نتیجه معنی‌دار است.'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>$H_0$ رد نمی‌شود.</b> اما این ثابت نمی‌کند که $H_0$ درست است.'],
+        ['Ist in Wahrheit $p = ', 'اگر در حقیقت $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (بنفش) باشد، $H_0$ با احتمال $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ به اشتباه نگه داشته می‌شود (خطای نوع دوم).'],
         // (end prs-17)
     ],
     rule: [
@@ -174,6 +202,13 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-13)
 
         // book prs-17 mathefos11-prs:
+        // schnelltest: "Positiv getestet werden <b>690</b> von 10 000 Personen – aber nur <b>190</b> davon sind wirklich krank."
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
+            'از 10\u00a0000 نفر، تست <b>$1</b> نفر مثبت می‌شود – اما فقط <b>$2</b> نفر از آن‌ها واقعاً بیمار اند.'],
+        // stichprobe: "250 Stichproben vom Umfang 50 · letzte: $h = 0,32$ (gold)"
+        [/([\d\u202f\u00a0]+) Stichproben? vom Umfang (\d+) · letzte: (\$[^$]*\$) \(gold\)/g, '$1 نمونه با اندازهٔ $2 · آخرین: $3 (طلایی)'],
+        // signifikanztest: the Persian comma between the two formulas "$n = 50$, $\alpha = 5\,\%$" (only after $n = …$)
+        [/(\$n = \d+\$), (\$\\alpha = )/g, '$1، $2'],
         // (end prs-17)
     ]
 });
