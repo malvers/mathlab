@@ -265,6 +265,11 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-16)
 
         // book prs-20 mathefos12-prs:
+        // ganzrational (FOS 12 lb2-3): the summary line "$f(x) = …$ · Grad $4$ · $f(0) = -3$" - next to Persian digits the
+        // middle dot reads like a zero («−۳ · ۴» looked like «−۳۰۴»), so the separators become «،»; and the arrow of the
+        // list points in the reading direction of a right-to-left line («مرتبهٔ تکرار 2 ← …», as notation.md: next = ←)
+        [/\$ · Grad \$(\d+)\$ · \$f\(0\) = /g, (m, n) => '$، درجه $' + n + '$، $f(0) = '],
+        [/(مرتبهٔ تکرار \d+) → /g, '$1 ← '],
         // (end prs-20)
     ]
 });
