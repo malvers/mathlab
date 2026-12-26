@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی BGY 13 کورس پیشرفته · فصل 4 · متحول‌های تصادفی با توزیع نورمال | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="منحنی زنگوله‌ای، تابع کثافت و تابع توزیع، قیمت متوقعه، انحراف معیاری، قاعده‌های σ. فصل 4 کتاب درسی تعاملی ریاضی · Berufliches Gymnasium 13 · کورس پیشرفته: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · BERUFLICHES GYMNASIUM 13 · کورس پیشرفته</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 4 · بخش آموزشی 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 4 · بخش آموزشی 4 · نومبر</p>
+            <h1>متحول‌های تصادفی با توزیع نورمال</h1>
+            <p class="b-hero-lead">مقدار پُرشدهٔ بوتل‌ها، قد انسان‌ها، خطاهای اندازه‌گیری، تعداد شیرها در هزار بار انداختن سکه: همیشه همان یک شکل پیدا می‌شود،
+                <b>منحنی زنگوله‌ای گاوس</b>. یاد می‌گیرید که احتمال‌ها را به شکل <b>مساحت زیر یک تابع کثافت</b> حساب کنید، با تابع توزیع $\Phi$ و
+                <b>قاعده‌های $\sigma$</b> کار کنید و بفهمید که چرا هر توزیع دوحده‌ای با $n$ بزرگ خود را به این منحنی نزدیک می‌کند.</p>
+            <div class="b-chips"><span class="b-chip">12 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">3 بخش تعاملی</span><span class="b-chip">1 لابراتوار</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-x*x/2)/sqrt(2*PI)", "exp(-(x-1)*(x-1)/8)/(2*sqrt(2*PI))"]' data-labels='["φ", "σ = 2"]' data-lat="[0.6, 3.4]" data-x="-4,5" data-y="-0.05,0.48" data-h="240" data-yl="φ" data-aria="دو منحنی زنگوله‌ای: توزیع نورمال معیاری و یک منحنی پهن‌تر و هموارتر با قیمت متوقعهٔ 1 و انحراف معیاری 2"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li><b>متحول‌های تصادفی متمادی</b> را با یک تابع کثافت توصیف کنید: احتمال مساحت است</li>
+                <li><b>منحنی زنگوله‌ای گاوس</b> $\varphi_{\mu;\sigma}$ را بشناسید و اثر $\mu$ و $\sigma$ را توضیح دهید، با مشتق‌ها هم</li>
+                <li>با <b>تابع توزیع</b> و با <b>معیاری ساختن</b> احتمال‌ها و حدها را حساب کنید و از قاعده‌های $\sigma$ کار بگیرید</li>
+                <li>توزیع‌های دوحده‌ای را با قضیهٔ <b>دموآور–لاپلاس</b> به وسیلهٔ توزیع نورمال تقریب کنید و خوبی تقریب را ارزیابی کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="30" data-ph="μ ="><p class="b-q-text">قیمت متوقعهٔ $X \sim B(100;\ 0{,}3)$ چند است؟</p><div class="b-sol"><p>$\mu = n \cdot p$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="σ ="><p class="b-q-text">انحراف معیاری $X \sim B(100;\ 0{,}5)$ چند است؟</p><div class="b-sol"><p>$\sqrt{100 \cdot 0{,}5 \cdot 0{,}5}$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="قیمت"><p class="b-q-text">$\int_0^1 2x\,\mathrm{d}x$ را حساب کنید.</p><div class="b-sol"><p>$\left[x^2\right]_0^1$</p></div></div>
+            <div class="b-q" data-ans="0,2" data-ph="قیمت"><p class="b-q-text">$P(X \le 3) = 0{,}8$. قیمت $P(X > 3)$ چند است؟</p><div class="b-sol"><p>حادثهٔ متمم</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">پوره 180 سانتی‌متر</div>
+            <div class="b-text"><p>احتمال این‌که یک شخص تصادفی <b>پوره</b> $180$ سانتی‌متر قد داشته باشد، یعنی $180{,}000\ldots$ سانتی‌متر، چقدر است؟</p>
+                <ul><li>با «میان $179{,}5$ و $180{,}5$ سانتی‌متر» و «میان $179{,}95$ و $180{,}05$ سانتی‌متر» مقایسه کنید.</li><li>وقتی انتروال پیوسته باریک‌تر شود، چه باقی می‌ماند؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ماشین پُرکننده</div>
+            <div class="b-text"><p>یک ماشین بوتل‌ها را به طور اوسط با $500$ ملی‌لیتر پُر می‌کند، مقدارهای پُرشده با $\sigma = 4$ ملی‌لیتر پراکنده‌اند. روی بوتل $495$ ملی‌لیتر نوشته شده است.</p>
+                <ul><li>تخمین کنید: چند فیصد بوتل‌ها کمتر دارند؟</li><li>اوسط را چقدر باید بالا برد تا فقط 1٪ باشند؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">تختهٔ گالتن</div>
+            <div class="b-text"><p>مهره‌ها از میان قطارهای میخ‌ها پایین می‌افتند و در هر میخ به طور تصادفی به چپ یا راست می‌پرند.</p>
+                <ul><li>خانه‌هایی که مهره‌ها در آن‌ها می‌افتند چه توزیعی دارند؟</li><li>اگر قطارها پیوسته بیشتر شوند، شکل چه می‌شود؟</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تختهٔ گالتن</span><span class="b-lab-what">مهره‌ها، میخ‌ها و زنگوله</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="کثافت و منحنی زنگوله‌ای" data-toc-k="1" data-toc-short="1 کثافت">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>متحول‌های تصادفی متمادی و منحنی زنگوله‌ای</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>قد یک انسان می‌تواند هر قیمتی را در یک انتروال بگیرد، نه فقط سانتی‌مترهای تام. چنین <b>متحول تصادفی متمادی</b> برای هر قیمت تکی
+                احتمال $0$ دارد. فقط انتروال‌ها معنا دارند. یک هستوگرام با دسته‌های پیوسته باریک‌تر، که مساحت ستون‌های آن احتمال‌ها هستند، به یک منحنی نزدیک می‌شود:
+                <b>تابع کثافت</b>.</p></div></div>
+            <div class="b-text"><p>در یک تابع کثافت، <b>مساحت</b> احتمال است، نه قیمت تابع. به همین دلیل تمام مساحت زیر گراف باید $1$ باشد. مهم‌ترین تابع کثافت
+                منحنی زنگوله‌ای گاوس است. نقطهٔ اعظمی آن در قیمت متوقعه $\mu$ است و نقطه‌های انعطاف آن پوره به اندازهٔ یک انحراف معیاری در چپ و راست آن قرار دارند. یک $\sigma$ بزرگ
+                زنگوله را پهن و هموار می‌سازد، زیرا مساحت $1$ می‌ماند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · کثافت و توزیع نورمال</div>
+                <div class="b-text">
+                    <p>یک <b>تابع کثافت</b> $f$ دارای $f(x) \ge 0$ و $\displaystyle\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = 1$ است. برای متحول تصادفی $X$ داریم $P(a \le X \le b) = \displaystyle\int_a^b f(x)\,\mathrm{d}x$.</p>
+                    <p>$X$ را با پارامترهای $\mu$ و $\sigma > 0$ <b>دارای توزیع نورمال</b> می‌گویند، به طور مختصر $X \sim N(\mu;\ \sigma^2)$، اگر
+                        $\varphi_{\mu;\sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$ تابع کثافت آن باشد.</p>
+                    <p>آن‌گاه $E(X) = \mu$ و $V(X) = \sigma^2$. گراف نسبت به $x = \mu$ متناظر است، نقطهٔ اعظمی آن همان‌جاست و در $\mu \pm \sigma$ نقطه‌های انعطاف دارد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>$\le$ یا $&lt;$؟</b> در متحول‌های تصادفی متمادی فرقی ندارد، زیرا $P(X = a) = 0$. در توزیع دوحده‌ای فرق بزرگی است.</p>
+            <p class="b-note"><b>توزیع نورمال معیاری:</b> $\mu = 0$، $\sigma = 1$. تابع کثافت آن به طور مختصر $\varphi$ و تابع توزیع آن $\Phi$ نامیده می‌شود.</p>
+            <p class="b-note"><b>در CAS:</b> <i>normPdf(x, μ, σ)</i> برای تابع کثافت، <i>normCdf(a, b, μ, σ)</i> برای $P(a \le X \le b)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · منحنی زنگوله‌ای</div>
+        <p class="b-help" style="margin:0 0 12px">$\mu$ و $\sigma$ را تغییر دهید و موقعیت، ارتفاع و پهنا را ببینید. مساحت زرد احتمال است. «قاعده‌های $\sigma$» را انتخاب کنید تا سه همسایگی را ببینید.</p>
+        <div data-widget="normalverteilung" data-mu="0" data-sigma="1" data-xr="-4,4" data-a="-1" data-b="1"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · ثبوت نقطه‌های انعطاف</div>
+            <div class="b-text"><p>نشان دهید که $\varphi(x) = \tfrac{1}{\sqrt{2\pi}}\,\mathrm{e}^{-x^2/2}$ در $x = \pm 1$ نقطه‌های انعطاف دارد.</p></div>
+            <div class="b-sol"><p>قاعدهٔ زنجیری: $\varphi'(x) = -x\,\varphi(x)$. قاعدهٔ ضرب: $\varphi''(x) = -\varphi(x) - x\,\varphi'(x) = (x^2 - 1)\,\varphi(x)$.</p>
+                <p>چون $\varphi(x) > 0$، داریم $\varphi''(x) = 0$ پوره برای $x = \pm 1$، و $x^2 - 1$ آن‌جا علامه‌اش را تغییر می‌دهد: <span class="b-res">نقطه‌های انعطاف در $\pm 1 = \mu \pm \sigma$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · احتمال به شکل مساحت</div>
+            <div class="b-text"><p>$X \sim N(0;\ 1)$. $P(-1 \le X \le 1)$ و $P(X > 2)$ را حساب کنید.</p></div>
+            <div class="b-sol"><p>$P(-1 \le X \le 1) = \int_{-1}^{1} \varphi(x)\,\mathrm{d}x \approx 0{,}6827$ (CAS). یک تابع اولیه به شکل بسته وجود ندارد، به همین دلیل با $\Phi$ یا با CAS حساب می‌کنیم.</p>
+                <p>$P(X > 2) = 1 - \Phi(2) \approx 1 - 0{,}9772 = $ <span class="b-res">$0{,}0228$</span>، یعنی کمی بیشتر از 2٪.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>برای $X \sim N(170;\ 8^2)$ (قد به سانتی‌متر) موقعیت نقطهٔ اعظمی و نقطه‌های انعطاف تابع کثافت را بنویسید. نقطهٔ اعظمی چقدر بلند است؟</p></div>
+            <div class="b-sol"><p>نقطهٔ اعظمی در $x = 170$، نقطه‌های انعطاف در $162$ و $178$. ارتفاع $\varphi_{170;8}(170) = \tfrac{1}{8\sqrt{2\pi}} \approx 0{,}0499$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>دو منحنی زنگوله‌ای قیمت متوقعهٔ یکسان دارند. یکی دو برابر پهن‌تر است. دربارهٔ نقطه‌های اعظمی آن‌ها چه می‌توان گفت؟ با مساحت دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>$\sigma$ دو برابر، ضریب $\tfrac{1}{\sigma\sqrt{2\pi}}$ را نصف می‌کند: نقطهٔ اعظمی نصف ارتفاع دارد. هر دو مساحت $1$ اند.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بررسی کنید که آیا $f(x) = \tfrac{3}{4}(1 - x^2)$ برای $-1 \le x \le 1$ (در غیر آن $0$) یک تابع کثافت است، و $P(X \ge 0{,}5)$ را حساب کنید.</p></div>
+            <div class="b-sol"><p>$f \ge 0$ و $\int_{-1}^{1} \tfrac34(1 - x^2)\,\mathrm{d}x = \tfrac34 \cdot \tfrac43 = 1$: بلی. $P(X \ge 0{,}5) = \tfrac34\left[x - \tfrac13 x^3\right]_{0{,}5}^{1} = \tfrac34\left(\tfrac23 - \tfrac{11}{24}\right) = \tfrac{5}{32} \approx 0{,}156$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>به طور عمومی نشان دهید: نقطه‌های انعطاف $\varphi_{\mu;\sigma}$ در $\mu \pm \sigma$ قرار دارند.</p></div>
+            <div class="b-hint"><p>بنویسید $\varphi_{\mu;\sigma}(x) = c \cdot \mathrm{e}^{-u^2/2}$ با $u = \tfrac{x - \mu}{\sigma}$.</p></div>
+            <div class="b-sol"><p>$\varphi' = -\tfrac{x - \mu}{\sigma^2}\varphi$، $\varphi'' = \left(\tfrac{(x - \mu)^2}{\sigma^4} - \tfrac{1}{\sigma^2}\right)\varphi = 0 \iff (x - \mu)^2 = \sigma^2 \iff x = \mu \pm \sigma$، با تغییر علامه.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>مدت انتظار $T$ (به دقیقه) پشت یک چراغ ترافیک تابع کثافت $f(t) = \tfrac12$ را برای $0 \le t \le 2$ دارد. $E(T) = \int t\,f(t)\,\mathrm{d}t$ و $V(T) = \int (t - \mu)^2 f(t)\,\mathrm{d}t$ را حساب کنید.</p></div>
+            <div class="b-sol"><p>$E(T) = \int_0^2 \tfrac t2\,\mathrm{d}t = 1$. $V(T) = \int_0^2 \tfrac12 (t - 1)^2\,\mathrm{d}t = \tfrac12 \cdot \tfrac23 = \tfrac13$، پس $\sigma \approx 0{,}58$ دقیقه. به این ترتیب $E$ و $V$ از مجموع‌ها به انتگرال‌ها برده می‌شوند.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="0,6827" data-tol="0.001" data-ph="P"><p class="b-q-text">$P(-1 \le Z \le 1)$ برای $Z \sim N(0;\ 1)$؟ تا چهار رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$\Phi(1) - \Phi(-1)$</p></div></div>
+        <div class="b-q" data-ans="178" data-ph="x ="><p class="b-q-text">$X \sim N(170;\ 8^2)$: نقطهٔ انعطاف راست تابع کثافت کجاست؟</p><div class="b-sol"><p>$\mu + \sigma$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">برای $X$ متمادی، $P(X = 3)$ …</p><div class="b-mc"><button>مساوی $f(3)$ است.</button><button>مساوی $0$ است.</button><button>تعریف نشده است.</button></div><div class="b-sol"><p>یک نقطه مساحت ندارد.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="تابع توزیع و قاعده‌های σ" data-toc-k="2" data-toc-short="2 Φ و σ">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>تابع توزیع، معیاری ساختن و قاعده‌های $\sigma$</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>ماشین پُرکننده: $X \sim N(500;\ 4^2)$. چند بوتل کمتر از $492$ ملی‌لیتر دارند؟ $492$ پوره دو انحراف معیاری زیر $\mu$ است.
+                برای توزیع نورمال معیاری می‌دانیم $P(Z \le -2) \approx 0{,}0228$. پس کمی بیشتر از 2٪ اند، کاملاً بدون حساب نو، فقط با تبدیل به <b>انحراف‌های معیاری</b>.</p></div></div>
+            <div class="b-text"><p>این است مفهوم <b>معیاری ساختن</b>: هر توزیع نورمال یک توزیع نورمال معیاری است که انتقال یافته و کش شده است. با $z = \tfrac{x - \mu}{\sigma}$ می‌شماریم
+                که $x$ چند انحراف معیاری از قیمت متوقعه دور است. آن‌گاه یک تابع واحد، $\Phi$، برای همهٔ توزیع‌های نورمال کافی است. برعکس، می‌توان
+                حدها، اوسط‌ها و پراکندگی‌ها را معلوم کرد، وقتی یک احتمال داده شده باشد.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع توزیع و معیاری ساختن</div>
+                <div class="b-text">
+                    <p>$F(x) = P(X \le x) = \displaystyle\int_{-\infty}^{x} \varphi_{\mu;\sigma}(t)\,\mathrm{d}t = \Phi\!\left(\dfrac{x - \mu}{\sigma}\right)$</p>
+                    <p>$P(a \le X \le b) = \Phi\!\left(\tfrac{b - \mu}{\sigma}\right) - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $P(X \ge a) = 1 - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $\Phi(-z) = 1 - \Phi(z)$</p>
+                    <p><b>قاعده‌های $\sigma$:</b> $68{,}3\,\%$ در $[\mu - \sigma;\ \mu + \sigma]$ قرار دارند، $95{,}4\,\%$ در $\mu \pm 2\sigma$ و $99{,}7\,\%$ در $\mu \pm 3\sigma$.
+                        برعکس: $90\,\%$ در $\mu \pm 1{,}64\sigma$، $95\,\%$ در $\mu \pm 1{,}96\sigma$، $99\,\%$ در $\mu \pm 2{,}58\sigma$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حساب برعکس:</b> اگر یک احتمال داده شده باشد، $z$ مناسب را با <i>invNorm</i> در CAS می‌جوییم: $\Phi(z) = 0{,}95$ قیمت $z \approx 1{,}645$ را می‌دهد.</p>
+            <p class="b-note"><b>شکل تقریبی:</b> زنگوله را رسم کنید، $\mu$ را نشانی کنید، مساحت خواسته‌شده را هاشور بزنید. آن‌گاه فوراً دیده می‌شود که $\Phi$، $1 - \Phi$ یا یک تفاضل منظور است.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · ماشین پُرکننده</div>
+        <p class="b-help" style="margin:0 0 12px">به جای مساحت با $\Phi$ حساب کنید: «تابع توزیع» را انتخاب کنید. احتمال خواسته‌شده آن‌جا تفاوت ارتفاع گراف است.</p>
+        <div data-widget="normalverteilung" data-mu="500" data-sigma="4" data-xr="480,520" data-unit="ml" data-a="495" data-b="505"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · میان دو حد</div>
+            <div class="b-text"><p>$X \sim N(500;\ 4^2)$. چند بوتل میان $495$ و $505$ ملی‌لیتر دارند؟</p></div>
+            <div class="b-sol"><p>$z_1 = \tfrac{495 - 500}{4} = -1{,}25$، $z_2 = 1{,}25$. $P = \Phi(1{,}25) - \Phi(-1{,}25) = 2\,\Phi(1{,}25) - 1 \approx 2 \cdot 0{,}8944 - 1$: <span class="b-res">$\approx 0{,}789$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · محدود کردن پراکندگی</div>
+            <div class="b-text"><p>حد اکثر 1٪ بوتل‌ها می‌توانند زیر $490$ ملی‌لیتر باشند ($\mu = 500$). $\sigma$ حد اکثر چقدر می‌تواند باشد؟</p></div>
+            <div class="b-sol"><p>$\Phi\!\left(\tfrac{490 - 500}{\sigma}\right) \le 0{,}01$. $\Phi(z) = 0{,}01$ برای $z \approx -2{,}326$. پس $-\tfrac{10}{\sigma} \le -2{,}326$:
+                <span class="b-res">$\sigma \le \tfrac{10}{2{,}326} \approx 4{,}30$ ملی‌لیتر</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>فرض کنید قد مردان جوان دارای توزیع $N(180;\ 7^2)$ است (به سانتی‌متر). حصهٔ بالای $190$ سانتی‌متر و حصهٔ میان $170$ و $185$ سانتی‌متر را حساب کنید.</p></div>
+            <div class="b-sol"><p>$1 - \Phi\!\left(\tfrac{10}{7}\right) \approx 1 - 0{,}9234 = 0{,}077$. $\Phi\!\left(\tfrac57\right) - \Phi\!\left(-\tfrac{10}{7}\right) \approx 0{,}7625 - 0{,}0766 = 0{,}686$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با قاعده‌های $\sigma$ و بدون حساب بنویسید: تقریباً $95\,\%$ مقدارهای پُرشده در کدام انتروال دور $500$ ملی‌لیتر قرار دارند ($\sigma = 4$)؟</p></div>
+            <div class="b-sol"><p>$500 \pm 1{,}96 \cdot 4$، یعنی تقریباً $[492{,}2;\ 507{,}8]$ ملی‌لیتر.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$95\,\%$ بوتل‌ها از کدام مقدار پُرشده بیشتر دارند ($\mu = 500$، $\sigma = 4$)؟</p></div>
+            <div class="b-sol"><p>$x$ را با $P(X \le x) = 0{,}05$ می‌جوییم: $z \approx -1{,}645$، $x = 500 - 1{,}645 \cdot 4 \approx 493{,}4$ ملی‌لیتر.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ماشین ($\sigma = 4$) را روی کدام اوسط باید تنظیم کرد تا فقط 1٪ بوتل‌ها زیر $495$ ملی‌لیتر باشند؟</p></div>
+            <div class="b-sol"><p>$\tfrac{495 - \mu}{4} = -2{,}326$، پس $\mu = 495 + 9{,}31 \approx 504{,}3$ ملی‌لیتر.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>در یک امتحان نمره‌ها تقریباً توزیع نورمال دارند. 15٪ امتحان‌دهندگان بیشتر از $80$ نمره و 10٪ کمتر از $40$ نمره دارند. $\mu$ و $\sigma$ را معلوم کنید.</p></div>
+            <div class="b-hint"><p>دو شرط دو معادله می‌دهند: $\tfrac{80 - \mu}{\sigma} = z_1$ و $\tfrac{40 - \mu}{\sigma} = z_2$.</p></div>
+            <div class="b-sol"><p>$\Phi(z_1) = 0{,}85$: $z_1 \approx 1{,}036$. $\Phi(z_2) = 0{,}10$: $z_2 \approx -1{,}282$. $80 - \mu = 1{,}036\sigma$، $40 - \mu = -1{,}282\sigma$. تفریق: $40 = 2{,}318\sigma$،
+                پس <span class="b-res">$\sigma \approx 17{,}3$، $\mu \approx 62{,}1$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="0,0228" data-tol="0.0005" data-ph="P"><p class="b-q-text">$X \sim N(500;\ 4^2)$: $P(X &lt; 492)$؟ تا چهار رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$\Phi(-2)$</p></div></div>
+        <div class="b-q" data-ans="0,789" data-tol="0.002" data-ph="P"><p class="b-q-text">$X \sim N(500;\ 4^2)$: $P(495 \le X \le 505)$؟ تا سه رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$2\,\Phi(1{,}25) - 1$</p></div></div>
+        <div class="b-q" data-ans="4,3" data-tol="0.02" data-ph="σ ≤"><p class="b-q-text">اگر حد اکثر 1٪ زیر $490$ ملی‌لیتر باشد ($\mu = 500$)، $\sigma$ حد اکثر چقدر می‌تواند باشد؟ تا یک رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$10 / 2{,}326$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="دموآور–لاپلاس" data-toc-k="3" data-toc-short="3 دموآور">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>از توزیع دوحده‌ای تا توزیع نورمال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$1000$ بار انداختن سکه: احتمال این‌که میان $480$ و $520$ شیر بیاید چقدر است؟ به طور دقیق این $41$ جزء جمع با ضریب‌های دوحده‌ای بسیار بزرگ است.
+                ولی هستوگرام $B(1000;\ 0{,}5)$ مانند یک زنگوله با $\mu = 500$ و $\sigma = \sqrt{250} \approx 15{,}8$ دیده می‌شود. اگر مساحت زیر این زنگوله را
+                از $479{,}5$ تا $520{,}5$ حساب کنیم، $0{,}8052$ به دست می‌آید. قیمت دقیق $0{,}8052$ است.</p></div></div>
+            <div class="b-text"><p>چرا $479{,}5$ و نه $480$؟ هر ستون هستوگرام روی یک انتروال به عرض $1$ دور قیمت خود $k$ قرار دارد. پس ستون‌های $480$ تا $520$
+                از $479{,}5$ تا $520{,}5$ امتداد دارند. این <b>تصحیح متمادیت</b> تقریب را به طور واضح بهتر می‌سازد. این‌که تقریب چقدر خوب است به $\sigma$ وابسته است: اگر $\sigma$ کوچک باشد یا
+                $p$ نزدیک به $0$ یا $1$ باشد، هستوگرام کج است و زنگولهٔ متناظر خوب بر آن جور نمی‌آید.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · قضیهٔ دموآور–لاپلاس</div>
+                <div class="b-text">
+                    <p>اگر $X \sim B(n;\ p)$ با $\mu = np$ و $\sigma = \sqrt{np(1 - p)}$ باشد، برای $n$ بزرگ به طور تقریبی داریم</p>
+                    <p>$P(X \le k) \approx \Phi\!\left(\dfrac{k + 0{,}5 - \mu}{\sigma}\right)$ و $P(X = k) \approx \dfrac{1}{\sigma}\,\varphi\!\left(\dfrac{k - \mu}{\sigma}\right)$.</p>
+                    <p>قاعدهٔ سرانگشتی (<b>شرط لاپلاس</b>): تقریب قابل استفاده است، اگر $\sigma > 3$ باشد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>امروز:</b> CAS قیمت $B(1000;\ 0{,}5)$ را هم دقیق حساب می‌کند. تقریب مهم می‌ماند، زیرا نشان می‌دهد <b>چرا</b> این قدر زیاد کمیت‌ها توزیع نورمال دارند: آن‌ها مجموع بسیاری اثرهای کوچک و تصادفی‌اند.</p>
+            <p class="b-note"><b>تختهٔ گالتن:</b> هر مهره یک زنجیرهٔ برنولی را طی می‌کند. با قطارهای زیاد، توزیع خانه‌ها زنگوله می‌شود.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · زنگوله بالای هستوگرام</div>
+        <p class="b-help" style="margin:0 0 12px">$n$ را بزرگ کنید و ببینید که ستون‌ها چطور به منحنی نزدیک می‌شوند. $p = 0{,}05$ را تنظیم کنید: برای $n$ کوچک هستوگرام کج است. در نمای معیاری‌شده همهٔ هستوگرام‌ها بالای همان یک منحنی قرار دارند.</p>
+        <div data-widget="moivre" data-n="20" data-p="0.3"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · احتمال تکی</div>
+            <div class="b-text"><p>$X \sim B(100;\ 0{,}5)$. $P(X = 50)$ را تقریب کنید و با قیمت دقیق مقایسه کنید.</p></div>
+            <div class="b-sol"><p>$\mu = 50$، $\sigma = 5$: $P(X = 50) \approx \tfrac15\,\varphi(0) = \tfrac{1}{5\sqrt{2\pi}} \approx 0{,}0798$. دقیق: $\binom{100}{50} \cdot 0{,}5^{100} \approx 0{,}0796$.
+                <span class="b-res">تفاوت کمتر از 0,3٪ قیمت</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · جایی که تقریب ضعیف می‌شود</div>
+            <div class="b-text"><p>یک شرکت هوایی $300$ تکت برای $285$ چوکی می‌فروشد. هر مسافر با احتمال $p = 0{,}92$ می‌آید. احتمال این‌که چوکی‌ها کافی باشند چقدر است؟</p></div>
+            <div class="b-sol"><p>$\mu = 276$، $\sigma \approx 4{,}70 > 3$. تقریب: $\Phi\!\left(\tfrac{285{,}5 - 276}{4{,}70}\right) = \Phi(2{,}02) \approx 0{,}978$. دقیق با CAS: $0{,}984$.</p>
+                <p><span class="b-res">قابل استفاده، ولی کم‌دقت‌تر</span>: $p$ نزدیک به $1$ است و هستوگرام کج است.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>شرط لاپلاس را برای $B(50;\ 0{,}1)$، $B(200;\ 0{,}1)$ و $B(100;\ 0{,}5)$ بررسی کنید.</p></div>
+            <div class="b-sol"><p>$\sigma = \sqrt{4{,}5} \approx 2{,}12$ (نخیر)، $\sqrt{18} \approx 4{,}24$ (بلی)، $5$ (بلی).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$X \sim B(200;\ 0{,}3)$. $P(X \le 50)$ را با تصحیح متمادیت و بدون آن تقریب کنید. قیمت دقیق $P(X \le 50) \approx 0{,}0695$ است.</p></div>
+            <div class="b-sol"><p>$\mu = 60$، $\sigma = \sqrt{42} \approx 6{,}48$. با تصحیح: $\Phi\!\left(\tfrac{50{,}5 - 60}{6{,}48}\right) = \Phi(-1{,}47) \approx 0{,}071$. بدون آن: $\Phi(-1{,}54) \approx 0{,}062$. تصحیح بهتر نزدیک می‌شود.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>یک تاس $600$ بار انداخته می‌شود. تعداد شش‌ها با احتمال تقریباً $95\,\%$ در کدام انتروال متناظر نسبت به قیمت متوقعه قرار دارد؟</p></div>
+            <div class="b-sol"><p>$\mu = 100$، $\sigma = \sqrt{600 \cdot \tfrac16 \cdot \tfrac56} \approx 9{,}13$. $100 \pm 1{,}96 \cdot 9{,}13$: تقریباً $[82;\ 118]$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک سکه را دست کم چند بار باید انداخت تا فریکونسی نسبی شیر با احتمال $95\,\%$ حد اکثر $0{,}01$ از $0{,}5$ فرق داشته باشد؟</p></div>
+            <div class="b-hint"><p>برای فریکونسی نسبی $H = \tfrac Xn$ داریم $\sigma_H = \sqrt{\tfrac{p(1 - p)}{n}}$.</p></div>
+            <div class="b-sol"><p>$1{,}96 \cdot \sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \iff \sqrt n \ge 98 \iff n \ge 9604$. برای دقت یک واحد فیصدی تقریباً ده هزار بار انداختن لازم است؛ قانون اعداد بزرگ آهسته است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="0,0798" data-tol="0.0005" data-ph="P ≈"><p class="b-q-text">تقریب $P(X = 50)$ برای $X \sim B(100;\ 0{,}5)$؟ تا چهار رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$\tfrac{1}{5\sqrt{2\pi}}$</p></div></div>
+        <div class="b-q" data-ans="9604" data-ph="n ≥"><p class="b-q-text">کمترین تعداد انداختن برای $|H - 0{,}5| \le 0{,}01$ با $95\,\%$؟</p><div class="b-sol"><p>$(1{,}96 \cdot 0{,}5 / 0{,}01)^2$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">شرط لاپلاس برای کدام توزیع برقرار است؟</p><div class="b-mc"><button>$B(50;\ 0{,}1)$</button><button>$B(30;\ 0{,}5)$</button><button>$B(200;\ 0{,}1)$</button></div><div class="b-sol"><p>$\sigma = \sqrt{18} > 3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>سیب‌های یک نوع به طور اوسط $180$ گرام وزن دارند با $\sigma = 15$ گرام (توزیع نورمال). سیب‌های زیر $160$ گرام به آب میوه می‌روند. این چه حصه‌ای است؟</p></div>
+            <div class="b-sol"><p>$\Phi\!\left(\tfrac{160 - 180}{15}\right) = \Phi(-1{,}33) \approx 0{,}091$، کمی بیشتر از 9٪.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 3.4:</b> $\int_{-3}^{3} \varphi(x)\,\mathrm{d}x$ را با قاعدهٔ ذوزنقه و $n = 6$ نوار حساب کنید و با $0{,}9973$ مقایسه کنید.</p></div>
+            <div class="b-sol"><p>قیمت‌ها در $-3, \ldots, 3$: <bdi dir="ltr">$0{,}0044;\ 0{,}0540;\ 0{,}2420;\ 0{,}3989;$ $0{,}2420;\ 0{,}0540;\ 0{,}0044$</bdi>. ذوزنقه (با $h = 1$): <bdi dir="ltr">$\tfrac{0{,}0044 + 0{,}0044}{2} + 0{,}0540 + 0{,}2420$ $+\ 0{,}3989 + 0{,}2420 + 0{,}0540 \approx 0{,}995$</bdi>. همین با شش نوار خیلی نزدیک است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>یک ماشین میله‌ها را با $\sigma = 0{,}8$ ملی‌متر می‌بُرد. حد مجاز: $200 \pm 1{,}5$ ملی‌متر. با $\mu = 200$ ملی‌متر چقدر محصول معیوب به وجود می‌آید، و چقدر اگر ماشین روی $200{,}5$ ملی‌متر جابه‌جا شده باشد؟</p></div>
+            <div class="b-sol"><p>$\mu = 200$: $1 - (\Phi(1{,}875) - \Phi(-1{,}875)) \approx 1 - 0{,}939 = 0{,}061$. $\mu = 200{,}5$: $1 - (\Phi(1{,}25) - \Phi(-2{,}5)) \approx 1 - (0{,}894 - 0{,}006) = 0{,}112$. این جابه‌جایی محصول معیوب را تقریباً دو برابر می‌کند.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>با جدول محاسباتی:</b> در نسخهٔ آلمانی، تابع توزیع <code>NORM.VERT(x; μ; σ; WAHR)</code> نام دارد و معکوس آن <code>NORM.INV(p; μ; σ)</code> (در نسخهٔ انگلیسی <bdi dir="ltr">NORM.DIST(…; TRUE)</bdi> و <bdi dir="ltr">NORM.INV</bdi>). ماشین‌های پُرکننده به طور اوسط 500 گرام با $\sigma = 4$ گرام پُر می‌کنند. جدولی بسازید که برای $\mu$ از 500 تا 510 گرام با قدم‌های 1 گرام، حصهٔ بسته‌های کمتر از 495 گرام را نشان دهد. از کدام $\mu$ به بعد این حصه کمتر از 1٪ است؟</p></div>
+            <div class="b-hint"><p>در هر سطر <code>=NORM.VERT(495; A2; 4; WAHR)</code>، اگر $\mu$ در ستون A باشد.</p></div>
+            <div class="b-sol"><p>$P(X &lt; 495) = \Phi\!\left(\tfrac{495 - \mu}{4}\right) &lt; 0{,}01$ ایجاب می‌کند که $\tfrac{495 - \mu}{4} &lt; -2{,}326$، پس $\mu &gt; 504{,}3$ گرام. در جدول: در 504 گرام هنوز 1,2٪، <span class="b-res">از 505 گرام به بعد کمتر از 1٪</span> (0,62٪).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک آزمون چندگزینه‌ای $100$ سؤال دارد با $4$ جواب برای هر سؤال. کسی که فقط حدس می‌زند: احتمال دست کم $35$ جواب درست چقدر است؟ با دموآور–لاپلاس تقریب کنید و دلیل بیاورید که آیا این تقریب مجاز است.</p></div>
+            <div class="b-sol"><p>$\mu = 25$، $\sigma = \sqrt{18{,}75} \approx 4{,}33 > 3$: مجاز. $P(X \ge 35) = 1 - P(X \le 34) \approx 1 - \Phi\!\left(\tfrac{34{,}5 - 25}{4{,}33}\right) = 1 - \Phi(2{,}19) \approx 0{,}014$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: زنگوله در بکس پول" data-toc-k="X" data-toc-short="زنگوله">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>زنگوله در بکس پول</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>در 12 نومبر 1733 ریاضی‌دان آبراهام دموآور (1667–1754)، یک پروتستان فرانسوی (هوگنو) که به لندن پناه برده بود، یک رسالهٔ هفت‌صفحه‌ای لاتینی را میان دوستانش پخش کرد:
+                <i>Approximatio ad Summam Terminorum Binomii (a + b)<sup>n</sup> in Seriem expansi</i>. او در آن جمله‌های دوحده‌ای را برای $n$ بزرگ با منحنی‌ای تقریب می‌کند که امروز آن را
+                منحنی زنگوله‌ای می‌نامیم، و انحراف معیاری را به حیث واحد طبیعی اندازه‌گیری پراکندگی می‌شناسد. فقط دو نسخه از این رساله باقی مانده است. یک ترجمهٔ انگلیسی خود را
+                در سال 1738 در چاپ دوم کتابش <i>The Doctrine of Chances</i> آورد.</p>
+            <p>با این هم منحنی نامش را از کس دیگری گرفت: کارل فریدریش گاوس آن را در سال 1809 در کتاب <i>Theoria motus corporum coelestium</i> به حیث قانون خطاهای مشاهده به کار برد،
+                وقتی مدارهای سیاره‌ها را از اندازه‌گیری‌های نادقیق حساب می‌کرد. پیر سیمون لاپلاس در سال 1812 در کتاب <i>Théorie analytique des probabilités</i> یک شکل عمومی
+                قضیهٔ لیمت را ثبوت کرد: مجموع بسیاری اثرهای کوچک تصادفی تقریباً توزیع نورمال دارد.</p>
+            <p>از سال 1991 تا آخر 2001 روی هر نوت ده مارکی در آلمان تصویر گاوس بود، پشت سر او خانه‌های شهر گوتینگن و در کنارش منحنی زنگوله‌ای با فورمول آن. بانک مرکزی آلمان (Bundesbank) این نوت را
+                اولین بار در 16 اپریل 1991 به جریان انداخت. شاید هرگز یک فورمول از حساب احتمالات این قدر زیاد در این قدر جیب‌ها نبوده است.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منابع:</b> MacTutor History of Mathematics (St Andrews)، «Abraham de Moivre»؛ W. E. Deming، Nature 132 (1933)، ص. 713؛ Deutsche Bundesbank، نوت‌های DM سلسلهٔ BBK III.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>کثافت</h4><p>$f \ge 0$، مساحت کل $1$، احتمال $=$ مساحت</p></div>
+        <div><p>$P(a \le X \le b) = \int_a^b f(x)\,\mathrm{d}x$، $P(X = a) = 0$</p></div></div>
+    <div class="b-rueck"><div><h4>توزیع نورمال</h4><p>$\varphi_{\mu;\sigma}(x) = \tfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$</p></div>
+        <div><p>نقطهٔ اعظمی در $\mu$، نقطه‌های انعطاف در $\mu \pm \sigma$</p></div></div>
+    <div class="b-rueck"><div><h4>معیاری ساختن</h4><p>$P(X \le x) = \Phi\!\left(\tfrac{x - \mu}{\sigma}\right)$</p></div>
+        <div><p>$N(500;\ 4^2)$: $P(X &lt; 492) = \Phi(-2) \approx 0{,}023$</p></div></div>
+    <div class="b-rueck"><div><h4>قاعده‌های σ</h4><p>$68{,}3\,\%$ · $95{,}4\,\%$ · $99{,}7\,\%$</p></div>
+        <div><p>$95\,\%$ در $\mu \pm 1{,}96\sigma$ قرار دارند</p></div></div>
+    <div class="b-rueck"><div><h4>دموآور–لاپلاس</h4><p>$P(X \le k) \approx \Phi\!\left(\tfrac{k + 0{,}5 - \mu}{\sigma}\right)$ برای $\sigma > 3$</p></div>
+        <div><p>$1000$ بار انداختن سکه، $480$ تا $520$ شیر: $\approx 0{,}805$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="162" data-ph="x ="><p class="b-q-text">$X \sim N(170;\ 8^2)$: نقطهٔ انعطاف چپ تابع کثافت کجاست؟</p><div class="b-sol"><p>$\mu - \sigma$</p></div></div>
+            <div class="b-q" data-ans="0,954" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">احتمال $\mu - 2\sigma \le X \le \mu + 2\sigma$؟ تا سه رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>قاعدهٔ $\sigma$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">اگر $\sigma$ دو برابر شود، نقطهٔ اعظمی زنگوله …</p><div class="b-mc"><button>نصف بلند می‌شود.</button><button>دو برابر بلند می‌شود.</button><button>همان‌قدر بلند می‌ماند.</button></div><div class="b-sol"><p>مساحت $1$ می‌ماند.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="0,077" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">$X \sim N(180;\ 7^2)$: $P(X &gt; 190)$؟ تا سه رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$1 - \Phi(10/7)$</p></div></div>
+            <div class="b-q" data-ans="504,3" data-tol="0.1" data-ph="μ ="><p class="b-q-text">$\sigma = 4$: کدام $\mu$ سبب می‌شود که پوره 1٪ زیر $495$ ملی‌لیتر باشد؟ تا یک رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$495 + 2{,}326 \cdot 4$</p></div></div>
+            <div class="b-q" data-ans="0,014" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">حدس زدن در $100$ سؤال با $p = 0{,}25$: تقریب $P(X \ge 35)$؟ تا سه رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$1 - \Phi(9{,}5 / 4{,}33)$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-normalverteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">توزیع نورمال</span><span class="b-lab-what">کثافت، Φ، قاعده‌های σ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-moivre-laplace.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">دموآور–لاپلاس</span><span class="b-lab-what">توزیع دوحده‌ای و توزیع نورمال</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تختهٔ گالتن</span><span class="b-lab-what">زنجیره‌های برنولی زنگوله می‌شوند</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Berufliches Gymnasium صنف 13، کورس پیشرفته · بخش آموزشی 4 مطابق نصاب تعلیمی ریاضی Berufliches Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-prs/stochastik.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-prs/gy12lk.js"></script>
+</body>
+</html>

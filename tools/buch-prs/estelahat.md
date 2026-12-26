@@ -1314,4 +1314,33 @@ Abitur half (prs-24): شروع، جعبهٔ ابزار (ابزار)، این‌�
 
 ### prs-23 mathe13lk-prs, lb3-1 … wp1-1 (Berufliches Gymnasium 13 LK)
 
+Decided 26.12.2026 (prs-23). BGY 13 LK takes the Dari of BGY 13 (prs-21), BGY 12 LK (prs-22) and GY 12 LK (prs-18) wherever the German
+line is the same (translation memory of all Dari pages, line by line, mathe13-prs first; about 85 % of the lines came over unchanged).
+Grade = صنف سیزدهم, Leistungskurs = **کورس پیشرفته** (the start page explains both as mathe13-prs and mathe12lk-prs do), Wahlpflicht 1 / 2 =
+**بخش انتخابی 1 / 2**, the chapter numbers W1.1 … W2.3 stay. The unified terms of round 8 hold everywhere. (low) = my choice, no Afghan source seen.
+
+- **Integral, LK parts (3.1–3.4):** Satz und Beweis = **قضیه و ثبوت**, Nachweis / nachweisen (by differentiating) = ثبوت / **ثابت کردن**
+  (prs-21), Voraussetzung „Intervall“ = شرط «انتروال», Monotoniesatz = قضیهٔ صعودی و نزولی بودن (prs-15), Integrand = **تابع زیر انتگرال**
+  (prs-18), faktorweise integrieren = ضریب به ضریب انتگرال گرفتن, Term und Variable (CAS input) = عبارت و متحول, die Lücke bei minus eins =
+  خالیگاه در منفی یک (low), Glasscheibe = شیشهٔ کلکین, Gurke = بادرنگ, Weinfass = **بشکهٔ چوبی** (no wine in an Afghan school book),
+  Fass aus Scheiben = بشکه‌ای از قرص‌ها, Hohlkörper = جسم میان‌خالی (prs-18), Sekundarstufe I = صنف‌های 5 تا 10, Vernetzen mit der Wirtschaft =
+  پیوند با اقتصاد, Offene Aufgabe = **سؤال باز**, Max = فرید (as mathegy12lk-prs), Lena = زهرا.
+- **Normal distribution, statistics (4, 5.1, 5.2):** as prs-18/prs-21 · Tabellenkalkulation = **جدول محاسباتی** (prs-18); the German function
+  names stay in `<code>` (NORM.VERT, WAHR, MITTELWERT, STABW.S) and the English ones follow once in `<bdi dir="ltr">` (as the Ukrainian
+  edition does) · Hochrechnung = برآورد برای کل (prs-18), Verschiebungssatz = قضیهٔ انتقال (prs-22), Tests planen = آزمون‌ها را طرح‌ریزی کردن,
+  statistische Sicherheit = اطمینان احصائیوی (prs-18), Bäckerei = نانوایی, Abfüllmaschine = ماشین پُرکننده, «FÜR DEN LEISTUNGSKURS» =
+  «برای کورس پیشرفته».
+- **Planes (W1.1):** Hessesche Normalform = **شکل نورمال هسه** (also for «HNF», never abbreviated), Abstand mit Vorzeichen = **فاصلهٔ علامه‌دار**
+  (prs-18), Einheitsvektor = وکتور واحد, Punktprobe = امتحان نقطه, Spannvektor = وکتور سازنده, Ebenenbüschel = دستهٔ مستوی‌ها (prs-18), Buchrücken =
+  پشت کتاب · „in der Ebene“ meaning two dimensions = **در دو بعد** (مستوی is the plane in space; «در مستوی، یک خط مستقیم نقش مستوی را …» would be
+  nonsense), Idee = ایده.
+- **Start page, kapitel.js:** Populationsmodelle = **مدل‌های جمعیت** (low; W2.3 is prs-23b's, who may choose otherwise – then the description of
+  kapitel.js and the start page follow), Käferpopulation = جمعیت یک نوع قنغوزک (low), Volkswirtschaft = اقتصاد یک کشور, Leontief = لئونتیف
+  (prs-24), Histogramm = هستوگرام.
+- **Notation helpers of this book:** lessons and examples that the LK book numbers differently from the book they came from (lb3-4, lb5-2,
+  wp1-1) follow the German ids, data-toc-k, h2 numbers and «مثال n»; four digits without a group space in the text (3750, 1000 – lines taken over
+  from mathe13-prs had «1 000»); points and vector rows `(1;\ 2;\ 3)` in all TeX (vec21.py of prs-21); units out of TeX (دسی‌متر مکعب، گرام);
+  `&rlm;` after formula-only task parts; Persian commas between formulas.
+
+
 ### prs-23b mathe13lk-prs, wp1-2 … abi (Berufliches Gymnasium 13 LK)
