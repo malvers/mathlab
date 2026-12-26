@@ -52,8 +52,8 @@ window.BuchPRS && BuchPRS.add('integral', {
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-14 mathegy12-prs:
-        // bestand: the units in the TeX of its own sentences ("20\,\text{l}$") and on the time slider ("4 min", "2,5 s")
-        [/\\,\\text\{(l|m)\}\$/g, (m, u) => '\\,\\text{' + (u === 'l' ? 'لیتر' : 'متر') + '}$'], [/^([\d,]+) (min|s)$/, (m, v, u) => v + ' ' + (u === 'min' ? 'دقیقه' : 'ثانیه')],
+        // bestand: the units leave the TeX of its own sentences ("$20\,\text{l}$" → "$20$ لیتر") and on the time slider ("4 min", "2,5 s")
+        [/\\,\\text\{(l|m)\}\$/g, (m, u) => '$ ' + (u === 'l' ? 'لیتر' : 'متر')], [/^([\d,]+) (min|s)$/, (m, v, u) => v + ' ' + (u === 'min' ? 'دقیقه' : 'ثانیه')],
         // (end prs-14)
     ]
 });
