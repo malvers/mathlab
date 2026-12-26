@@ -84,8 +84,8 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         [' pro Einheit von $h$. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
             ' در هر واحد $h$. $r$ را کوچک‌تر کنید: خطا تیزتر از $h$ کوچک می‌شود و منحنی از نزدیک مانند مماس خود دیده می‌شود.'],
         // ablnachdef ("Für $a = 2$ geht der Quotient gegen …" has its rule below; the engine has made (0 \mid 1) into (0; 1) before)
-        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0; 1)$.', ': کافی است لیمت $\\dfrac{a^h - 1}{h}$ را برای $h \\to 0$ بدانیم، یعنی میل گراف در $(0; 1)$.'],
-        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0 \\mid 1)$.', ': کافی است لیمت $\\dfrac{a^h - 1}{h}$ را برای $h \\to 0$ بدانیم، یعنی میل گراف در $(0; 1)$.'],
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0; 1)$.', ': کافی است لیمت $\\dfrac{a^h - 1}{h}$ را برای $h \\to 0$ بدانیم، یعنی میل گراف در $(0;\\ 1)$.'],
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0 \\mid 1)$.', ': کافی است لیمت $\\dfrac{a^h - 1}{h}$ را برای $h \\to 0$ بدانیم، یعنی میل گراف در $(0;\\ 1)$.'],
         ['$ geht der Quotient gegen $\\ln a \\approx ', '$ خارج قسمت به $\\ln a \\approx '],
         ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$ نزدیک می‌شود، پس $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', 'برای $a = e$ لیمت پوره 1 است: $\\left(e^x\\right)\' = e^x$.'],
@@ -144,6 +144,8 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         [/Für \$a = ([^$]*)\$ geht der Quotient gegen \$\\ln a \\approx ([^$]*)\$, also /g, (m, a, l) => 'برای $a = ' + a + '$ خارج قسمت به $\\ln a \\approx ' + l + '$ نزدیک می‌شود، پس '],
         // randextrema: the Persian comma between the two global extrema
         [/(\d), (<span style="color:rgb\(160,200,90\)">)/g, (m, d, t) => d + '، ' + t],
+        // … and a left-to-right mark before a negative extremum («اصغری مطلق ‎−2»): U+2212 is a neutral in a right-to-left line
+        [/(<\/span> )−(?=\d)/g, (m, t) => t + '\u200e−'],
         // drehraum: "Drehung um die z-Achse um 90°:" → «دوران دور محور z به اندازهٔ 90°:»
         [/Drehung um die ([xyz])-Achse um (\d+)°:/g, (m, a, w) => 'دوران دور محور ' + a + ' به اندازهٔ ' + w + '°:'],
         // verflechtung: the order sentence in Dari word order (the verb at the end), the quantities under the boxes ("12 ME" → «12 واحد»)
