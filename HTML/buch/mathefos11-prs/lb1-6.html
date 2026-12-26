@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی FOS 11 · فصل 1.6 · پارابول‌های سفارشی | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="اجزای ضربی خطی، معادلهٔ تابع از روی شرط‌ها، پارامترها با بررسی حالت‌ها. فصل 1.6 کتاب درسی تعاملی ریاضی · Fachoberschule 11: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 1.6 · بخش آموزشی 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 1.6 · بخش آموزشی 1 · جنوری</p>
+            <h1>پارابول‌های سفارشی</h1>
+            <p class="b-hero-lead">یک فوارهٔ آب باید پوره در حوض فرود آید، یک قوس باید از سه نقطهٔ داده‌شده بگذرد، یک خط مستقیم باید یک پارابول را فقط لمس کند.
+                حالا کار را برعکس می‌کنید: از شرط‌ها یک <b>معادلهٔ تابع</b> می‌سازید. و یاد می‌گیرید که با <b>پارامترها</b> کار کنید،
+                که در آن‌ها جواب به این بستگی دارد که کدام عدد را قرار می‌دهیم.</p>
+            <div class="b-chips"><span class="b-chip">6 ساعت درسی</span><span class="b-chip">2 درس</span><span class="b-chip">ماشین حساب گرافیکی بدون CAS</span><span class="b-chip">بررسی حالت‌ها</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*(x-1)*(x-5)","x^2-2*x+0.5"]' data-labels='["فواره","خانواده"]' data-lat="[4.3, -0.8]" data-x="-1.5,6" data-y="-1.2,4" data-pts="[[1,0],[5,0],[3,2]]" data-h="240" data-aria="یک پارابول که از دو صفر و یک نقطه می‌گذرد و یک پارابول دوم"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>تابع‌های درجهٔ دوم را به <b>شکل اجزای ضربی خطی</b> بنویسید و بخوانید</li>
+                <li>معادله‌های تابع را از روی <b>شرط‌های داده‌شده</b> بنویسید: شکل مناسب را انتخاب کنید</li>
+                <li>سیستم‌های معادلات با سه مجهول را با <b>ماشین حساب گرافیکی</b> حل کنید</li>
+                <li><b>خانواده‌های تابع</b> را بررسی کنید و <b>بررسی حالت‌ها</b> را نظر به پارامتر انجام دهید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">صفر مثبت $f(x) = x^2 - 4$ کدام است؟</p><div class="b-sol"><p>$x = 2$ (و $x = -2$)</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="D ="><p class="b-q-text">دیسکریمینانت $\left(\tfrac{p}{2}\right)^2 - q$ برای $x^2 - 6x + 9 = 0$ چقدر است؟</p><div class="b-sol"><p>$9 - 9 = 0$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$(x - 2)(x + 3)$ چه می‌شود؟</p><div class="b-mc"><button>$x^2 - 6$</button><button>$x^2 + x - 6$</button><button>$x^2 - x - 6$</button></div><div class="b-sol"><p>$x^2 + 3x - 2x - 6$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="عدد"><p class="b-q-text">$a + b = 4$، $a - b = 2$ را حل کنید. $a$ چند است؟</p><div class="b-sol"><p>جمع کردن: $2a = 6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">فواره</div>
+            <div class="b-text"><p>یک فوارهٔ آب در فاصلهٔ 1 متر و 5 متر از کنار حوض به سطح آب می‌رسد. در وسط این دو جای، ارتفاع آن 2 متر است.</p>
+                <ul><li>مسیر آب را در یک سیستم مختصات خاکه کنید. کدام نقطه‌ها را می‌دانید؟</li><li>یک معادله پیدا کنید. کدام شکل معادلهٔ پارابول از همه آسان‌تر است؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">سه نقطه، یک پارابول</div>
+            <div class="b-text"><p>سه نقطه رسم کنید که روی یک خط مستقیم قرار ندارند، مثلاً $(0;\ 1)$، $(1;\ 0)$ و $(3;\ 7)$.</p>
+                <ul><li>آیا همیشه پوره یک پارابول از آن‌ها می‌گذرد؟ اگر دو نقطه بالای یکدیگر قرار داشته باشند چه می‌شود؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">لمس کردن، قطع کردن، نرسیدن</div>
+            <div class="b-text"><p>پارابول نورمال $y = x^2$ و خط‌های مستقیم $y = 2x + c$ را برای $c = 1$، $c = 0$، $c = -1$ و $c = -2$ رسم کنید.</p>
+                <ul><li>در هر حالت چند نقطهٔ مشترک وجود دارد؟</li><li>برای کدام $c$ خط مستقیم پارابول را فقط لمس می‌کند؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="اجزای ضربی خطی و شرط‌ها" data-toc-k="1" data-toc-short="1 شرط‌ها">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>اجزای ضربی خطی و معادلهٔ تابع از روی شرط‌ها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>فواره صفرهای $x = 1$ و $x = 5$ را دارد. پس $f(x) = a(x - 1)(x - 5)$ جور می‌آید: برای هر $a$ افاده پوره در همین جاها صفر می‌شود.
+                نقطهٔ $(3;\ 2)$، $a$ را تعیین می‌کند: $a \cdot 2 \cdot (-2) = 2$، پس $a = -0{,}5$ و $f(x) = -0{,}5(x - 1)(x - 5)$.</p></div></div>
+            <div class="b-text"><p>یک تابع درجهٔ دوم سه ضریب دارد. به همین دلیل برای تعیین آن <b>سه شرط</b> ضرورت است. کسی که با هوشیاری انتخاب کند که با کدام شکل
+                شروع کند، از بسیاری محاسبه‌ها نجات می‌یابد: یک رأس معلوم دو شرط را در شکل رأس جا می‌دهد، و دو صفر معلوم دو شرط را در شکل اجزای ضربی خطی.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · شکل اجزای ضربی خطی و شرط‌ها</div>
+                <div class="b-text">
+                    <p><b>شکل اجزای ضربی خطی:</b> $f(x) = a(x - x_1)(x - x_2)$ با صفرهای $x_1$ و $x_2$. در یک صفر مضاعف $f(x) = a(x - x_1)^2$.
+                        بدون صفر، تجزیه به اجزای ضربی خطی وجود ندارد.</p>
+                    <p><b>انتخاب شکل مناسب:</b> رأس معلوم ← $a(x - d)^2 + e$ · صفرها معلوم ← $a(x - x_1)(x - x_2)$ · سه نقطهٔ دلخواه ← $ax^2 + bx + c$.</p>
+                    <p>سه نقطه که در $ax^2 + bx + c$ قرار داده شوند، یک <b>سیستم معادلات با سه مجهول</b> $a$، $b$ و $c$ می‌دهند. سیستم‌های بزرگ‌تر را با ماشین حساب گرافیکی حل می‌کنند.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بیرون کشیدن جزء ضربی مشترک کمک می‌کند:</b> $2x^2 - 4x - 6 = 2(x^2 - 2x - 3) = 2(x - 3)(x + 1)$.</p>
+            <p class="b-note"><b>یک نقطه روی محور $y$</b> فوراً $c$ را می‌دهد: $f(0) = c$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · پارابول از سه نقطه</div>
+        <p class="b-help" style="margin:0 0 12px">سه نقطه را بکشید. سیستم معادلات برای $a$، $b$ و $c$ و حل آن در پایین دیده می‌شوند.</p>
+        <div data-widget="steckbrief" data-modes="p3"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">با ماشین حساب گرافیکی · سیستم معادلات با سه مجهول</div>
+        <div class="b-text"><p>ضریب‌ها را به شکل ماتریس توسعه‌یافته بنویسید، برای $(0;\ 1)$، $(1;\ 0)$ و $(3;\ 7)$ یعنی سطرهای <bdi dir="ltr">$0\;0\;1\;|\;1$، $\;1\;1\;1\;|\;0$، $\;9\;3\;1\;|\;7$</bdi>.
+            بعد حل‌کنندهٔ معادله‌ها یا تابع «rref» (شکل زینه‌ای کاهش‌یافته) را اجرا کنید. در ستون آخر $a = 1{,}5$، $b = -2{,}5$ و $c = 1$ نوشته می‌شود.</p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · تجزیه به اجزای ضربی خطی</div>
+            <div class="b-text"><p>$f(x) = 2x^2 - 4x - 6$ را به شکل اجزای ضربی خطی بنویسید.</p></div>
+            <div class="b-sol"><p>$2$ را بیرون بکشید: $2(x^2 - 2x - 3)$. صفرهای $x^2 - 2x - 3$: $x = 1 \pm 2$، پس $3$ و $-1$.</p>
+                <p><span class="b-res">$f(x) = 2(x - 3)(x + 1)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · سه نقطه</div>
+            <div class="b-text"><p>پارابولی را معلوم کنید که از $A(0;\ 1)$، $B(1;\ 0)$ و $C(3;\ 7)$ می‌گذرد.</p></div>
+            <div class="b-sol"><p>$A$: $c = 1$. $B$: $a + b + 1 = 0$. $C$: $9a + 3b + 1 = 7$، پس $3a + b = 2$.</p>
+                <p>تفریق کردن: $2a = 3$، $a = 1{,}5$، $b = -2{,}5$. <span class="b-res">$f(x) = 1{,}5x^2 - 2{,}5x + 1$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اگر ممکن باشد، به شکل اجزای ضربی خطی بنویسید: <bdi dir="ltr">a) $x^2 - 5x + 6$ &nbsp; b) $2x^2 - 8$ &nbsp; c) $-x^2 + 2x - 1$ &nbsp; d) $x^2 + 4$</bdi></p></div>
+            <div class="b-sol"><p>a) $(x - 2)(x - 3)$&rlm; &nbsp; b) $2(x - 2)(x + 2)$&rlm; &nbsp; c) $-(x - 1)^2$&rlm; &nbsp; d) ممکن نیست، صفر ندارد</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>یک پارابول صفرهای $-2$ و $4$ را دارد و از $(0;\ -4)$ می‌گذرد. معادلهٔ آن را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 2)(x - 4)$، $f(0) = -8a = -4$، پس $a = 0{,}5$: $f(x) = 0{,}5(x + 2)(x - 4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>رأس یک پارابول $S(2;\ -1)$ است و از $P(4;\ 3)$ می‌گذرد. معادلهٔ آن را به شکل عمومی معلوم کنید.</p></div>
+            <div class="b-sol"><p>$a(x - 2)^2 - 1$ با $4a - 1 = 3$: $a = 1$. $f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>پارابولی را که از $(-1;\ 6)$، $(1;\ 2)$ و $(2;\ 3)$ می‌گذرد، بدون ماشین حساب گرافیکی و با آن معلوم کنید.</p></div>
+            <div class="b-hint"><p>دو معادلهٔ اول را از یکدیگر تفریق کنید، بعد $a$ و $c$ حذف می‌شوند.</p></div>
+            <div class="b-sol"><p>$a - b + c = 6$، $a + b + c = 2$، $4a + 2b + c = 3$. اول $b = -2$، بعد $a + c = 4$ و $4a + c = 7$: $a = 1$، $c = 3$. <span class="b-res">$f(x) = x^2 - 2x + 3$</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>نل یک فواره 0,5 متر بالاتر از آب قرار دارد. آب 2 متر دورتر به بلندترین نقطهٔ خود در ارتفاع 2,5 متر می‌رسد. آب در چه فاصله‌ای از نل به آب حوض می‌رسد؟</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 + 2{,}5$ با $f(0) = 4a + 2{,}5 = 0{,}5$: $a = -0{,}5$. $f(x) = 0 \Rightarrow (x - 2)^2 = 5 \Rightarrow x = 2 + \sqrt5 \approx$ <span class="b-res">4,24 متر</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="-0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x - 1)(x - 5)$ از $(3;\ 2)$ می‌گذرد. $a$ چند است؟</p><div class="b-sol"><p>$-4a = 2$، $a = -0{,}5$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">کدام افاده را <b>نمی‌توان</b> به اجزای ضربی خطی تجزیه کرد؟</p><div class="b-mc"><button>$x^2 - 9$</button><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button></div><div class="b-sol"><p>$x^2 + 9 = 0$ حل ندارد.</p></div></div>
+        <div class="b-q" data-ans="1,5" data-ph="a ="><p class="b-q-text">ضریب $a$ پارابولی که از $(0;\ 1)$، $(1;\ 0)$ و $(3;\ 7)$ می‌گذرد چند است؟</p><div class="b-sol"><p>$a = 1{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="پارامترها و بررسی حالت‌ها" data-toc-k="2" data-toc-short="2 پارامترها">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>خانواده‌های تابع و بررسی حالت‌ها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>خط مستقیم $y = 2x + c$ چه وقت به پارابول $y = x^2$ می‌رسد؟ مساوی قرار دادن $x^2 - 2x - c = 0$ را با دیسکریمینانت $D = 1 + c$ می‌دهد.
+                برای $c > -1$ دو نقطهٔ تقاطع وجود دارد، برای $c = -1$ پوره یکی – در این صورت خط مستقیم پارابول را <b>لمس می‌کند</b> – و برای $c < -1$ هیچ.</p></div></div>
+            <div class="b-text"><p>اگر در یک افاده یک <b>پارامتر</b> باشد، آن افاده نه یک تابع، بلکه یک <b>خانوادهٔ</b> کامل را بیان می‌کند. سؤال‌هایی مانند «چند صفر؟»
+                در این صورت یک جواب تنها ندارند، بلکه برای هر ساحهٔ پارامتر یک جواب. این ساحه‌ها را در یک <b>بررسی حالت‌ها</b> منظم می‌کنند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · خانوادهٔ تابع‌ها و بررسی حالت‌ها</div>
+                <div class="b-text">
+                    <p>یک <b>خانوادهٔ تابع‌ها</b> $f_a$ یک افادهٔ تابع با یک پارامتر $a$ است. هر عدد برای $a$ یک تابع از این خانواده را می‌دهد.</p>
+                    <p>اگر یک جواب به پارامتر بستگی داشته باشد، حالت‌ها را جداجدا بررسی می‌کنند. دلیل‌های معمول:</p>
+                    <p>· علامهٔ <b>دیسکریمینانت</b> ($D > 0$، $D = 0$، $D < 0$) · یک <b>تقسیم</b> بر یک افاده با پارامتر (آیا می‌تواند صفر باشد؟) ·
+                        پارامتر <b>پیش از $x^2$</b> قرار دارد: برای قیمت صفر دیگر پارابول نیست.</p>
+                    <p><b>حالت‌های سرحدی</b> مانند $D = 0$ را همیشه جداگانه بررسی کنید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>رهنمایی:</b> اول حالت‌ها را جمع کنید، بعد هر کدام را جداگانه حل کنید و در آخر یک خلاصه با همهٔ حالت‌ها بنویسید.</p>
+            <p class="b-note"><b>منحنی مکان هندسی:</b> رأس‌های یک خانواده اکثراً خودشان روی یک منحنی قرار دارند. برای $x^2 + ax$ این منحنی پارابول $y = -x^2$ است.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · سه خانوادهٔ تابع</div>
+        <p class="b-help" style="margin:0 0 12px">خاکستری: عضوهای خانواده برای پارامترهای تام. زرد: عضو مربوط به لغزنده. جدول نشان می‌دهد که حالا در کدام حالت هستید.</p>
+        <div data-widget="parabelschar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · تعداد صفرها</div>
+            <div class="b-text"><p>صفرهای $f_a(x) = x^2 - 2x + a$ را بررسی کنید.</p></div>
+            <div class="b-sol"><p>$x^2 - 2x + a = 0$: $x = 1 \pm \sqrt{1 - a}$، دیسکریمینانت $D = 1 - a$ است.</p>
+                <p><span class="b-res">$a < 1$: دو صفر · $a = 1$: یک صفر، $x = 1$ · $a > 1$: هیچ</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · پارامتر پیش از $x^2$</div>
+            <div class="b-text"><p>$k\,x^2 + 4x + 2 = 0$ نظر به $k$ چند حل دارد؟</p></div>
+            <div class="b-sol"><p>$k = 0$: $4x + 2 = 0$ باقی می‌ماند، پوره یک حل $x = -0{,}5$.</p>
+                <p>$k \neq 0$: تقسیم بر $k$، $D = \tfrac{4}{k^2} - \tfrac{2}{k} = \tfrac{4 - 2k}{k^2}$. دو حل برای $k < 2$ ($k \neq 0$)، یک حل برای $k = 2$، <span class="b-res">هیچ حل برای $k > 2$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>برای کدام $a$ تابع $f_a(x) = x^2 + a$ دو صفر، پوره یک صفر یا هیچ صفر دارد؟</p></div>
+            <div class="b-sol"><p>$a < 0$: دو ($\pm\sqrt{-a}$) · $a = 0$: یک ($x = 0$) · $a > 0$: هیچ</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>برای کدام $a$ تابع $f_a(x) = a\,x^2 + 3$ از $P(2;\ -5)$ می‌گذرد؟</p></div>
+            <div class="b-sol"><p>$4a + 3 = -5 \Rightarrow a = -2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای کدام $c$ خط مستقیم $y = 2x + c$ پارابول نورمال را لمس می‌کند؟ در کدام نقطه؟</p></div>
+            <div class="b-sol"><p>$D = 1 + c = 0 \Rightarrow c = -1$. بعد $x^2 - 2x + 1 = (x - 1)^2 = 0$: نقطهٔ تماس $(1;\ 1)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای تعداد صفرهای $f_t(x) = x^2 - t\,x + 4$ بررسی حالت‌ها را انجام دهید.</p></div>
+            <div class="b-sol"><p>$D = \tfrac{t^2}{4} - 4$. دو صفر برای $t < -4$ یا $t > 4$، یک صفر برای $t = \pm 4$، هیچ صفر برای $-4 < t < 4$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>نشان دهید: رأس‌های پارابول‌های $f_a(x) = x^2 + a\,x$ همه روی منحنی $y = -x^2$ قرار دارند.</p></div>
+            <div class="b-sol"><p>تکمیل مربع: $f_a(x) = \left(x + \tfrac{a}{2}\right)^2 - \tfrac{a^2}{4}$، پس $S\left(-\tfrac{a}{2};\ -\tfrac{a^2}{4}\right)$. با $x = -\tfrac{a}{2}$، $a = -2x$ و $y = -\tfrac{4x^2}{4} = -x^2$ است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">برای کدام $a$ افادهٔ $x^2 - 2x + a$ پوره یک صفر دارد؟</p><div class="b-sol"><p>$D = 1 - a = 0$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="c ="><p class="b-q-text">برای کدام $c$ خط $y = 2x + c$ پارابول $y = x^2$ را لمس می‌کند؟</p><div class="b-sol"><p>$c = -1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$f_a(x) = x^2 + a$ برای $a = -4$ چند صفر دارد؟</p><div class="b-mc"><button>هیچ</button><button>یک</button><button>دو</button></div><div class="b-sol"><p>$x^2 = 4$: $\pm 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>صفرها و جهت دهانهٔ $f(x) = -2(x + 3)(x - 1)$ را بخوانید. رأس کجا قرار دارد؟</p></div>
+            <div class="b-sol"><p>صفرهای $-3$ و $1$، دهانه به طرف پایین باز. رأس در وسط در $x = -1$: $f(-1) = -2 \cdot 2 \cdot (-2) = 8$، پس $S(-1;\ 8)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>پارابول $f(x) = ax^2 + bx + c$ محور $y$ را در 3 قطع می‌کند و رأس آن $S(2;\ -1)$ است. $a$، $b$ و $c$ را از دو راه معلوم کنید.</p></div>
+            <div class="b-sol"><p>شکل رأس: $a(x - 2)^2 - 1$ با $f(0) = 4a - 1 = 3$، پس $a = 1$: $x^2 - 4x + 3$. یا با معادله‌ها: $c = 3$، از تناظر $b = -4a$، و $f(2) = -1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 1.4:</b> برای کدام $a$ سیستم معادلات $y = x^2$، $y = a$ دو حل، یک حل یا هیچ حل دارد؟ به شکل گرافیکی تفسیر کنید.</p></div>
+            <div class="b-sol"><p>$x^2 = a$: دو حل برای $a > 0$، یک حل برای $a = 0$، هیچ حل برای $a < 0$. خط مستقیم افقی $y = a$ پارابول را قطع می‌کند، لمس می‌کند یا به آن نمی‌رسد.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برای کدام $a$ معادلهٔ $a\,x^2 - 2x + 1 = 0$ پوره دو حل دارد؟ به حالت $a = 0$ توجه کنید.</p></div>
+            <div class="b-sol"><p>$a = 0$: $-2x + 1 = 0$، فقط یک حل. $a \neq 0$: $D = \tfrac{1}{a^2} - \tfrac{1}{a} = \tfrac{1 - a}{a^2} > 0$ برای $a < 1$. پس پوره دو حل برای $a < 1$ با $a \neq 0$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: زنجیر یا پارابول؟" data-toc-k="ف" data-toc-short="زنجیر">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">یک اشتباه با پیامدها</span></div>
+    <h2>زنجیر یا پارابول؟</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>اگر یک زنجیر را از دو نقطه آویزان کنیم، مانند یک پارابول دیده می‌شود. گالیله در سال 1638 آن را پارابول می‌پنداشت. تازه در سال 1691
+                گوتفرید ویلهلم لایب‌نیتس، کریستیان هویگنس و یوهان برنولی جدا از یکدیگر نشان دادند: این منحنی چیز دیگری است، یعنی <b>منحنی زنجیر</b>.
+                نزدیک پایین‌ترین نقطه، این دو تقریباً فرقی ندارند، اما دورتر از آن فرق دارند.</p>
+            <p>اما در یک <b>پل معلق</b> پارابول بسیار خوب جور می‌آید: آن‌جا سیم بیشتر سرک را که به طور یکسان پخش شده است حمل می‌کند، نه وزن خودش را.
+                زیر این بار سیم پوره شکل پارابول را می‌گیرد.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع‌ها:</b> گالیله، «گفتارها و ثبوت‌های ریاضی دربارهٔ دو علم نو» (به ایتالیایی: Discorsi e dimostrazioni matematiche intorno a due nuove scienze، 1638)، روز دوم. · حل‌های لایب‌نیتس، هویگنس و یوهان برنولی در جون 1691 در مجلهٔ «Acta Eruditorum» (لایپزیگ) نشر شدند.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>شکل اجزای ضربی خطی</h4><p>$a(x - x_1)(x - x_2)$: صفرها مستقیماً خوانده می‌شوند. بدون صفر، تجزیه نیست.</p></div>
+        <div><p>$2x^2 - 4x - 6 = 2(x - 3)(x + 1)$</p></div></div>
+    <div class="b-rueck"><div><h4>شکل مناسب</h4><p>رأس ← شکل رأس · صفرها ← شکل اجزای ضربی خطی · سه نقطه ← شکل عمومی با سیستم معادلات</p></div>
+        <div><p>فواره: $-0{,}5(x - 1)(x - 5)$</p></div></div>
+    <div class="b-rueck"><div><h4>سه نقطه</h4><p>قرار دادن در $ax^2 + bx + c$، سه معادله، حل با ماشین حساب گرافیکی.</p></div>
+        <div><p>$(0;\ 1)$، $(1;\ 0)$، $(3;\ 7)$: $1{,}5x^2 - 2{,}5x + 1$</p></div></div>
+    <div class="b-rueck"><div><h4>خانوادهٔ تابع‌ها</h4><p>یک افاده با پارامتر تابع‌های زیادی را بیان می‌کند.</p></div>
+        <div><p>$f_a(x) = x^2 - 2x + a$</p></div></div>
+    <div class="b-rueck"><div><h4>بررسی حالت‌ها</h4><p>دیسکریمینانت، تقسیم بر افاده‌های پارامتردار، پارامتر پیش از $x^2$ – حالت‌های سرحدی جداگانه.</p></div>
+        <div><p>$a < 1$: دو · $a = 1$: یک · $a > 1$: هیچ صفر</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">صفر بزرگ‌تر $f(x) = 2(x - 3)(x + 1)$ کدام است؟</p><div class="b-sol"><p>$x = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">برای کدام $a$ افادهٔ $x^2 + a$ صفر ندارد؟</p><div class="b-mc"><button>$a < 0$</button><button>$a = 0$</button><button>$a > 0$</button></div><div class="b-sol"><p>$x^2 = -a$ برای $a > 0$ حل ندارد.</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="a ="><p class="b-q-text">برای کدام $a$ افادهٔ $a\,x^2 + 3$ از $(2;\ -5)$ می‌گذرد؟</p><div class="b-sol"><p>$4a = -8$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="4,24" data-tol="0.01" data-ph="متر"><p class="b-q-text">معادلهٔ یک فواره $f(x) = -0{,}5(x - 2)^2 + 2{,}5$ است. آب کجا به حوض می‌رسد ($f(x) = 0$، حل مثبت، با دو رقم بعد از علامهٔ اعشاری)؟</p><div class="b-sol"><p>$2 + \sqrt5 \approx 4{,}24$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="k ="><p class="b-q-text">برای کدام $k \neq 0$ معادلهٔ $k\,x^2 + 4x + 2 = 0$ پوره یک حل دارد؟</p><div class="b-sol"><p>$4 - 2k = 0$، $k = 2$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="c ="><p class="b-q-text">پارابولی که از $(-1;\ 6)$، $(1;\ 2)$ و $(2;\ 3)$ می‌گذرد، کدام قیمت $c$ را دارد؟</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-linearfaktoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">اجزای ضربی خطی</span><span class="b-lab-what">معادلهٔ تابع از روی شرط‌ها</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-parameter-fallunterscheidung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">پارامترها</span><span class="b-lab-what">خانواده‌ها و بررسی حالت‌ها</span></span></a>
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">پارابول‌ها</span><span class="b-lab-what">مطالعهٔ پارامترهای تابع‌های درجهٔ دوم</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Fachoberschule صنف 11 · بخش آموزشی 1 مطابق نصاب تعلیمی ریاضی Fachoberschule زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-prs/analysis.js"></script>
+</body>
+</html>
