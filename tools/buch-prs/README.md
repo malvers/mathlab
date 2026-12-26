@@ -148,3 +148,20 @@ books (the forms the widgets use), and one on js/buch-prs.css / js/buch-prs.js (
 What round 7 taught: a link of a Dari chapter to another book goes to that book's Dari edition once it exists (the
 orchestrator rewrites them at the merge); `\text{…}` with Dari and more digits after it turns the formula round - write
 such equations of units as a sentence; kapitel.js shared by two halves: resolve the merge entry by entry.
+
+## Engine pass prs-e (26.12.2026): Persian digits whatever loads later
+
+- **Faces through the FontFace API (`js/buch-prs.js`):** the faces of `js/buch-prs.css` win the digits only as the last
+  sheet that defines Raleway, Orbitron …; `js/solita-frage.css` (added after the page) @imports `fonts/raleway.css` again,
+  and Raleway's own 0-9 came back (SVG labels `font-family="Raleway, …"`, the start page's credits, the foreword). The
+  engine adds the same faces with `document.fonts.add()` (they rank after every CSS face) and re-adds them after every
+  sheet that loads later; it loads them at once. A new family with Persian digits goes into `js/buch-prs.css` only.
+- **System faces:** an element whose digits are set in a face without the Persian ones ("Cambria Math", Georgia,
+  "Courier New", Arial, system-ui … – lab icons, figures, widget SVGs) gets `"Dari Ziffern", <its own list>` inline, at
+  load and for everything a widget writes later (MutationObserver). Not in code, typed text or KaTeX.
+- **Canvas:** a font that draws digits or Dari letters before it has loaded is loaded, then the page gets one `resize`
+  (B.Plot and the other canvas widgets redraw on it).
+- **Short inline formulas** (≤ 15 signs, running text) stay in one piece (`.b-prs-short`, `white-space: nowrap`);
+  **`td`/`th` with `style="text-align:left"`** from the German start on the right (not in widgets or digit tables).
+- **encheck:** "Latin digits" now asks the browser which face draws 0-9 (one CDP probe per font group,
+  `CSS.getPlatformFontsForNode`); a line reads `Raleway [Raleway Thin]: 1` when it is not Vazirmatn.
