@@ -253,6 +253,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-12)
 
         // book prs-16 mathe11-prs:
+        // parameter: for c < 0, |c| ≠ 1 in f(c·x) the widget writes "gespiegelt an der $y$-Achse, in $x$-Richtung mit Faktor $\tfrac{1}{3}$" -
+        // the list rule of prs-12 has already turned its comma into «،», so the rest is translated here
+        [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$)(?! (?:gestreckt|gestaucht))/g, (m, ax, f) => 'در جهت $' + ax + '$ با ضریب ' + f + ' تغییر یافته'],
         // (end prs-16)
     ]
 });
