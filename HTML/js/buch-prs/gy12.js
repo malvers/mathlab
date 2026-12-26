@@ -17,7 +17,7 @@ window.BuchPRS && BuchPRS.add('gy12', {
         'Rechtecke links': 'مستطیل‌های چپ', 'Rechtecke rechts': 'مستطیل‌های راست', 'Rechtecke Mitte': 'مستطیل‌های وسط', 'Trapeze': 'ذوزنقه‌ها',
         'Verfahren': 'روش', 'Näherung': 'قیمت تقریبی', 'Anzahl der Streifen $n$': 'تعداد نوارها $n$', 'Streifen unter einem Funktionsgraphen': 'نوارهای زیر گراف یک تابع',
         // schaetzen (lb6): Stichprobe = نمونه, Stichprobenumfang = اندازهٔ نمونه, Sollwert = قیمت مطلوب, Abfüllanlage = ماشین پُرکننده
-        'Stichprobenumfang $n$': 'اندازهٔ نمونه $n$', 'Neue Stichprobe': 'نمونهٔ نو', '+1000 Stichproben': '+1000 نمونه', 'Anzahl': 'تعداد',
+        'Stichprobenumfang $n$': 'اندازهٔ نمونه $n$', 'Neue Stichprobe': 'نمونهٔ نو', '+1000 Stichproben': '1000 نمونهٔ دیگر', 'Anzahl': 'تعداد',
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'مقدارهای پُرشدهٔ نمونه به شکل دیاگرام نقطه‌ای با اوسط آن‌ها و قیمت مطلوب',
         'Sollwert': 'قیمت مطلوب', 'ml': 'ملی‌لیتر',
         // (end prs-14)
@@ -34,7 +34,7 @@ window.BuchPRS && BuchPRS.add('gy12', {
         ['Hier ist das Verfahren schon exakt.', 'این‌جا روش همین حالا دقیق است.'],
         ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'نوارها دو برابر: خطا تقریباً $'], ['$ kleiner.', '$ برابر کوچک‌تر می‌شود.'],
         // schaetzen (lb6)
-        ['$ ml · $s^2 = ', '$ ملی‌لیتر · $s^2 = '], ['$ (wahr: ', '$ (قیمت واقعی: '], ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$s^2$ با $\\tfrac{1}{n-1}$: $'], ['$, mit $\\tfrac1n$: $', '$، با $\\tfrac1n$: $'],
+        ['$ ml · $s^2 = ', '$ ملی‌لیتر · $s^2 = '], ['$ (wahr: ', '$ (قیمت واقعی: '], ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$s^2$ با $\\tfrac{1}{n-1}$: $'], ['), $s^2$ mit $\\tfrac{1}{n-1}$: $', ')، $s^2$ با $\\tfrac{1}{n-1}$: $'], ['$, mit $\\tfrac1n$: $', '$، با $\\tfrac1n$: $'],
         ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'تقسیم بر $n$ به طور اوسط قیمتی می‌دهد که با ضریب $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ کوچک‌تر از قیمت واقعی است.'],
         ['Die Anlage füllt im Mittel $\\mu = ', 'ماشین پُرکننده به طور اوسط $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ملی‌لیتر با انحراف معیاری $\\sigma = '],
         ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ملی‌لیتر پُر می‌کند. ولی بررسی‌کننده این را نمی‌داند: او هر دو را از روی نمونه تخمین می‌کند.'],
