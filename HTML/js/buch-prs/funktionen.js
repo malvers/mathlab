@@ -105,6 +105,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // (end prs-12)
 
         // book prs-16 mathe11-prs:
+        // titelbild (the cover of BGY 11)
+        'Titelbild: Parabel, Sinuskurve, Exponentialfunktion und Gerade': 'تصویر جلد: پارابول، منحنی ساین، تابع نمایی و خط مستقیم',
         // (end prs-16)
     },
     phrase: [
