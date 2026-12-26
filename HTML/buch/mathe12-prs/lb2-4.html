@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی BGY 12 · فصل 2.4 · صعودی و نزولی بودن، اکستریمم‌ها، نقطه‌های انعطاف | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="آنچه f′ و f″ دربارهٔ گراف نشان می‌دهند. فصل 2.4 کتاب درسی تعاملی ریاضی · Berufliches Gymnasium 12: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 2.4 · بخش آموزشی 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 2.4 · بخش آموزشی 2 · جنوری · مارچ</p>
+            <h1>صعودی و نزولی بودن، اکستریمم‌ها، نقطه‌های انعطاف</h1>
+            <p class="b-hero-lead">فروش چه وقت از همه بیشتر است؟ از چه وقت آهسته‌تر زیاد می‌شود؟ یک سرک در کجا از همه تندتر است؟ مشتق نشان می‌دهد که یک گراف در کجا
+                <b>صعود</b> و <b>نزول</b> می‌کند، <b>نقطه‌های اعظمی و اصغری</b> آن کجا اند و در کجا از یک انحنای چپ به یک انحنای راست می‌رود.
+                با $f'$ و $f''$ یک گراف را می‌خوانید، بی آن که آن را رسم کنید.</p>
+            <div class="b-chips"><span class="b-chip">12 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">2 لابراتوار</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-3*x+1"]' data-labels='["f"]' data-lat="[4.1]" data-pts="[[-2,5],[2,-3],[0,1]]" data-x="-5,5" data-y="-6,8" data-h="240" data-aria="منحنی با نقطهٔ اعظمی، نقطهٔ اصغری و نقطهٔ انعطاف"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li><b>صعودی و نزولی بودن</b> را از علامهٔ $f'$ معلوم کنید</li>
+                <li><b>نقطه‌های اکستریمم</b> را با شرط لازم و شرط کافی محاسبه کنید، و <b>نسبی</b> و <b>مطلق</b> را از هم فرق کنید</li>
+                <li><b>انحنا</b> را با $f''$ بررسی کنید و <b>نقطه‌های انعطاف</b> را معلوم کنید</li>
+                <li>گراف‌های $f$، $f'$ و $f''$ را به یکدیگر نسبت دهید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="6" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2 - 6x$ است. $f'(2)$ چقدر است؟</p><div class="b-sol"><p>$f'(x) = 6x - 6$، $f'(2) = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$4x - 8 = 0$ را حل کنید.</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">معادلهٔ $x^2 - 9 = 0$ دو حل دارد. حل مثبت را بنویسید.</p><div class="b-sol"><p>$x = \pm 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f'(x) > 0$ در یک انتروال یعنی گراف $f$ …</p>
+                <div class="b-mc"><button>آن‌جا صعود می‌کند</button><button>آن‌جا نزول می‌کند</button><button>بالای محور $x$ است</button></div>
+                <div class="b-sol"><p>میل مماس مثبت.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">قطار شهربازی</div>
+            <div class="b-text"><p>نیمرخ یک قطار شهربازی (رولر کوستر) را به شکل یک منحنی رسم کنید.</p>
+                <ul><li>همهٔ نقطه‌های اعظمی و اصغری را نشانی کنید. میل در آن‌جا چگونه است؟</li><li>اگر از چپ به راست روی خط برانیم، خط در کجا از یک خم به چپ به یک خم به راست می‌رود؟</li></ul></div>
+            <span class="b-pair">درس‌های 2 و 3 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">افقی، ولی قله نیست</div>
+            <div class="b-text"><p>$f(x) = x^3$ را در نزدیکی 0 رسم کنید.</p>
+                <ul><li>مماس در $x = 0$ چگونه است؟</li><li>آیا $f$ آن‌جا یک نقطهٔ اعظمی یا اصغری دارد؟ از این برای شرط $f'(x) = 0$ چه نتیجه می‌شود؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">پرفروش‌ترین</div>
+            <div class="b-text"><p>یک بازی نو در 12 ماه اول تقریباً مطابق $V(t) = -t^3 + 12t^2$ فروخته می‌شود (مجموع، به صد دانه).</p>
+                <ul><li>در کدام ماه بیشترین خریداران نو اضافه شدند؟</li><li>تعداد مجموعی چه وقت از همه بزرگ‌تر است؟</li></ul></div>
+            <span class="b-pair">درس 3 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="صعودی و نزولی بودن" data-toc-k="1" data-toc-short="1 صعود و نزول">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>صعودی و نزولی بودن و مشتق اول</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مشتق $f(x) = x^3 - 3x^2$ این است: $f'(x) = 3x^2 - 6x = 3x(x - 2)$. برای $x < 0$ و $x > 2$ داریم $f'(x) > 0$، و میان آن‌ها $f'(x) < 0$.</p></div></div>
+            <div class="b-text"><p>جایی که همهٔ مماس‌ها رو به بالا اند، گراف صعود می‌کند. پس $f$ برای $x \le 0$ صعود می‌کند، برای $0 \le x \le 2$ نزول می‌کند و برای $x \ge 2$ باز صعود می‌کند.
+                صفرهای $f'$ سرحدهای انتروال‌های صعود و نزول اند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · قضیهٔ صعود و نزول</div>
+                <div class="b-text">
+                    <p>اگر برای همهٔ $x$های یک انتروال $f'(x) > 0$ باشد، $f$ آن‌جا <b>اکیداً صعودی</b> است.</p>
+                    <p>اگر برای همهٔ $x$های یک انتروال $f'(x) < 0$ باشد، $f$ آن‌جا <b>اکیداً نزولی</b> است.</p>
+                    <p>طرز کار: صفرهای $f'$ را معلوم کنید، بعد در هر انتروال جزئی علامهٔ $f'$ را در یک نقطه امتحان کنید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>عکس آن کاملاً صدق نمی‌کند:</b> $f(x) = x^3$ در همه جا اکیداً صعودی است، با آن که $f'(0) = 0$ است. صفرهای جداگانهٔ $f'$ مزاحم نیستند.</p>
+            <p class="b-note"><b>جدول علامه:</b> این جدول انتروال‌ها را به طور واضح مرتب می‌کند، مانند بخش تعاملی درس بعدی.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · انتروال‌های صعود و نزول</div>
+            <div class="b-text"><p>$f(x) = x^2 - 6x + 5$ را از نظر صعود و نزول بررسی کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 6$، صفر $x = 3$. برای $x < 3$: $f' < 0$، $f$ نزول می‌کند. برای $x > 3$: $f' > 0$، $f$ صعود می‌کند.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · همیشه صعودی</div>
+            <div class="b-text"><p>نشان دهید که $f(x) = x^3 + x$ در همه جا اکیداً صعودی است.</p></div>
+            <div class="b-sol"><p>برای همهٔ $x$ داریم $f'(x) = 3x^2 + 1 \ge 1 > 0$. <span class="b-res">اکیداً صعودی.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>انتروال‌های صعود و نزول را معلوم کنید: a) $f(x) = x^2 + 4x$&rlm; &nbsp; b) $f(x) = -x^2 + 2x + 3$</p></div>
+            <div class="b-sol"><p>a) $f'(x) = 2x + 4$: برای $x \le -2$ نزولی، برای $x \ge -2$ صعودی &nbsp; b) $f'(x) = -2x + 2$: برای $x \le 1$ صعودی، برای $x \ge 1$ نزولی</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>انتروال‌های صعود و نزول $f(x) = x^3 - 12x$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12 = 3(x - 2)(x + 2)$: برای $x \le -2$ صعودی، برای $-2 \le x \le 2$ نزولی، برای $x \ge 2$ صعودی.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>نشان دهید که $f(x) = \mathrm{e}^x - x$ برای $x > 0$ صعود و برای $x < 0$ نزول می‌کند.</p></div>
+            <div class="b-sol"><p>$f'(x) = \mathrm{e}^x - 1$. برای $x > 0$ داریم $\mathrm{e}^x > 1$، پس $f' > 0$. برای $x < 0$ داریم $\mathrm{e}^x < 1$، پس $f' < 0$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>برای کدام قیمت‌های $a$ تابع $f(x) = x^3 + ax$ در همه جا اکیداً صعودی است؟</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 + a$. برای $a \ge 0$ داریم $f' \ge 0$ با حد اکثر یک صفر در 0: صعودی. برای $a < 0$ داریم $f'(0) = a < 0$: در همه جا صعودی نیست. پس $a \ge 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 8x$ است. $f$ از کدام $x$ به بعد صعود می‌کند؟</p><div class="b-sol"><p>$2x - 8 \ge 0 \Rightarrow x \ge 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x) = -(x - 1)^2 - 2$ است. پس $f$ …</p>
+            <div class="b-mc"><button>در همه جا صعودی است</button><button>در همه جا نزولی است</button><button>اول صعودی، بعد نزولی است</button></div>
+            <div class="b-sol"><p>برای همهٔ $x$ داریم $f'(x) \le -2 < 0$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="نقطه‌های اکستریمم" data-toc-k="2" data-toc-short="2 اکستریمم">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>محاسبهٔ نقطه‌های اکستریمم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>برای $f(x) = x^3 - 3x^2$ علامهٔ $f'$ در $x = 0$ از $+$ به $-$ و در $x = 2$ از $-$ به $+$ تغییر می‌کند. این برای گراف چه معنا دارد؟</p></div></div>
+            <div class="b-text"><p>در $x = 0$ گراف از صعود باز می‌ماند و شروع به نزول می‌کند: یک <b>نقطهٔ اعظمی</b> $H(0;\ 0)$. در $x = 2$ برعکس است: یک <b>نقطهٔ اصغری</b> $T(2;\ -4)$.
+                (حرف‌های H، T و W از کلمه‌های آلمانی Hochpunkt، Tiefpunkt و Wendepunkt اند: نقطهٔ اعظمی، نقطهٔ اصغری و نقطهٔ انعطاف.)
+                در هر دو نقطه مماس افقی است. ولی هر مماس افقی به یک نقطهٔ اکستریمم تعلق ندارد: برای $x^3$ در نقطهٔ 0 گراف پیش از آن و بعد از آن صعود می‌کند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · نقطه‌های اکستریمم</div>
+                <div class="b-text">
+                    <p><b>شرط لازم:</b> اگر $f$ در نقطهٔ $x_0$ یک اکستریمم نسبی داشته باشد، $f'(x_0) = 0$ است.</p>
+                    <p><b>شرط کافی:</b> اگر $f'(x_0) = 0$ و $f''(x_0) < 0$ باشد، یک <b>نقطهٔ اعظمی</b> وجود دارد؛ اگر $f'(x_0) = 0$ و $f''(x_0) > 0$ باشد، یک <b>نقطهٔ اصغری</b>.
+                        معادل با آن: علامهٔ $f'$ در $x_0$ تغییر می‌کند (از $+$ به $-$: نقطهٔ اعظمی).</p>
+                    <p><b>نسبی و مطلق:</b> یک اکستریمم نسبی بزرگ‌ترین یا کوچک‌ترین قیمت در همسایگی خود است. بزرگ‌ترین یا کوچک‌ترین قیمت را در تمام انتروال
+                        با مقایسهٔ اکستریمم‌های نسبی با <b>قیمت‌های سرحدی</b> پیدا می‌کنند.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>مشتق دوم:</b> $f''$ مشتق $f'$ است. برای $f(x) = x^3 - 3x^2$: $f'(x) = 3x^2 - 6x$، $f''(x) = 6x - 6$.</p>
+            <p class="b-note"><b>اگر $f''(x_0) = 0$ باشد:</b> در آن صورت فقط تغییر علامهٔ $f'$ کمک می‌کند. بدون تغییر علامه: نقطهٔ زینی.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · بررسی منحنی‌های درجهٔ سوم</div>
+        <p class="b-help" style="margin:0 0 12px">ضریب‌ها را تغییر دهید. سرخ: نقطهٔ اعظمی، سبز: نقطهٔ اصغری، سفید: نقطهٔ انعطاف. $f'$ و $f''$ را نشان دهید و صفرهای آن‌ها را با نقطه‌های نشانی‌شده مقایسه کنید.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · نقطهٔ اعظمی و اصغری</div>
+            <div class="b-text"><p>نقطه‌های اکستریمم $f(x) = -x^3 + 3x + 2$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = -3x^2 + 3 = 0 \Rightarrow x = \pm 1$. $f''(x) = -6x$.</p>
+                <p>$f''(1) = -6 < 0$: نقطهٔ اعظمی $H(1;\ 4)$. $f''(-1) = 6 > 0$: نقطهٔ اصغری $T(-1;\ 0)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · مطلق با کناره‌ها</div>
+            <div class="b-text"><p>بزرگ‌ترین و کوچک‌ترین قیمت $f(x) = x^3 - 3x$ را در انتروال $[-2;\, 3]$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>نسبی: $H(-1;\ 2)$، $T(1;\ -2)$. کناره‌ها: $f(-2) = -2$، $f(3) = 18$.</p>
+                <p><span class="b-res">اعظمی مطلق 18 در $x = 3$</span> (در کناره)، اصغری مطلق $-2$ در $x = 1$ و $x = -2$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار دیفرنسیال</span><span class="b-lab-what">بررسی منحنی برای آزمودن</span></span></a>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>نقطه‌های اکستریمم را معلوم کنید: a) $f(x) = x^2 - 4x + 1$&rlm; &nbsp; b) $f(x) = x^3 - 3x^2$</p></div>
+            <div class="b-sol"><p>a) $f'(x) = 2x - 4 = 0$ در $x = 2$، $f'' = 2 > 0$: $T(2;\ -3)$&rlm; &nbsp; b) $H(0;\ 0)$، $T(2;\ -4)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>نقطه‌های اکستریمم $f(x) = \tfrac12 x^3 - \tfrac32 x$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac32 x^2 - \tfrac32 = 0 \Rightarrow x = \pm 1$، $f''(x) = 3x$: $T(1;\ -1)$، $H(-1;\ 1)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>نشان دهید: $f(x) = x^4 - 2x^2$ دو نقطهٔ اصغری و یک نقطهٔ اعظمی دارد.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x^3 - 4x = 4x(x^2 - 1)$، صفرها $-1$، $0$ و $1$. $f''(x) = 12x^2 - 4$: $f''(\pm1) = 8 > 0$، $f''(0) = -4 < 0$.
+                $T(-1;\ -1)$، $H(0;\ 0)$، $T(1;\ -1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>نقطهٔ اصغری $f(x) = x \cdot \mathrm{e}^x$ را معلوم کنید (از فصل 2.3: $f'(x) = (1 + x)\,\mathrm{e}^x$).</p></div>
+            <div class="b-sol"><p>$f'(x) = 0$ فقط در $x = -1$؛ علامهٔ $f'$ آن‌جا از $-$ به $+$ تغییر می‌کند. $T\left(-1;\ -\tfrac{1}{\mathrm{e}}\right) \approx T(-1;\ -0{,}368)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$f(x) = x^4$ و $g(x) = x^3$ را در نقطهٔ 0 بررسی کنید. برای هر دو $f'(0) = f''(0) = 0$ است. کدام آن‌جا اکستریمم دارد؟ با تغییر علامهٔ مشتق اول دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>علامهٔ $f'(x) = 4x^3$ در 0 از $-$ به $+$ تغییر می‌کند: نقطهٔ اصغری. علامهٔ $g'(x) = 3x^2 \ge 0$ تغییر نمی‌کند: اکستریمم نیست، بلکه یک نقطهٔ زینی است.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 6x + 2$ نقطهٔ اصغری خود را در کدام نقطه دارد؟</p><div class="b-sol"><p>$2x - 6 = 0 \Rightarrow x = 3$</p></div></div>
+        <div class="b-q" data-ans="16" data-ph="y ="><p class="b-q-text">$f(x) = -x^2 + 8x$ است. قیمت $y$ نقطهٔ اعظمی چقدر است؟</p><div class="b-sol"><p>$x = 4$، $f(4) = -16 + 32 = 16$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(2) = 0$ و $f''(2) = -3$ است. پس $f$ در $x = 2$ …</p>
+            <div class="b-mc"><button>یک نقطهٔ اصغری دارد</button><button>یک نقطهٔ اعظمی دارد</button><button>یک نقطهٔ انعطاف دارد</button></div>
+            <div class="b-sol"><p>$f'' < 0$: انحنای راست، پس نقطهٔ اعظمی.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="انحنا و نقطه‌های انعطاف" data-toc-k="3" data-toc-short="3 انعطاف">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>انحنا و نقطه‌های انعطاف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>برای بازی پرفروش $V(t) = -t^3 + 12t^2$، مشتق $V'(t) = -3t^2 + 24t$ تعداد خریداران نو در هر ماه است. این تعداد چه وقت از همه بزرگ‌تر است؟</p></div></div>
+            <div class="b-text"><p>$V'$ در جایی از همه بزرگ‌تر است که $V''(t) = -6t + 24 = 0$ باشد، یعنی در $t = 4$. آن‌جا فروش از همه تندتر بالا می‌رود: $V'(4) = 48$، یعنی 4&nbsp;800 دانه در ماه.
+                تا $t = 4$ صعود تندتر می‌شود (انحنای چپ)، بعد از آن هموارتر (انحنای راست). نقطهٔ $W(4;\ 128)$ یک <b>نقطهٔ انعطاف</b> است.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · انحنا و نقطهٔ انعطاف</div>
+                <div class="b-text">
+                    <p>$f''(x) > 0$: گراف <b>انحنای چپ</b> دارد (خم رو به بالا، میل زیاد می‌شود). $f''(x) < 0$: <b>انحنای راست</b> (خم رو به پایین، میل کم می‌شود).</p>
+                    <p>در یک <b>نقطهٔ انعطاف</b> انحنا تغییر می‌کند. شرط: $f''(x_0) = 0$ و علامهٔ $f''$ آن‌جا تغییر کند (یا $f'''(x_0) \neq 0$ باشد).</p>
+                    <p>نقطهٔ انعطاف جایی با <b>میل اکستریمم</b> است: آن‌جا میزان موضعی تغییر از همه بزرگ‌تر یا از همه کوچک‌تر است.
+                        نقطهٔ انعطاف با مماس افقی را <b>نقطهٔ زینی</b> می‌گویند.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>کمک حافظه:</b> اگر با بایسکل از چپ به راست روی گراف برانید، در انحنای چپ دستک را به طرف چپ می‌چرخانید.</p>
+            <p class="b-note"><b>در بخش تعاملی بالا</b> نقطهٔ انعطاف یک منحنی درجهٔ سوم همیشه پوره در وسط نقطهٔ اعظمی و نقطهٔ اصغری قرار دارد.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · نقطهٔ انعطاف</div>
+            <div class="b-text"><p>نقطه‌های اکستریمم و نقطهٔ انعطاف $f(x) = x^3 - 6x^2 + 9x + 1$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$، $f''(x) = 6x - 12$.</p>
+                <p>$H(1;\ 5)$، $T(3;\ 1)$. $f''(x) = 0$ در $x = 2$ با تغییر علامه: <span class="b-res">$W(2;\ 3)$</span>؛ آن‌جا گراف از همه تندتر نزول می‌کند، $f'(2) = -3$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · نقطهٔ زینی</div>
+            <div class="b-text"><p>$f(x) = x^3$ را در نقطهٔ 0 بررسی کنید.</p></div>
+            <div class="b-sol"><p>$f'(0) = 0$ و علامهٔ $f''(x) = 6x$ در 0 تغییر می‌کند. <span class="b-res">نقطهٔ زینی $S(0;\ 0)$</span>: نقطهٔ انعطاف با مماس افقی.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>نقطه‌های انعطاف را معلوم کنید: a) $f(x) = x^3 - 3x^2 + 1$&rlm; &nbsp; b) $f(x) = -2x^3 + 6x$</p></div>
+            <div class="b-sol"><p>a) $f''(x) = 6x - 6 = 0$ در $x = 1$: $W(1;\ -1)$&rlm; &nbsp; b) $f''(x) = -12x = 0$ در $x = 0$: $W(0;\ 0)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x^3 - 3x^2 + 1$ در کجا انحنای چپ و در کجا انحنای راست دارد؟</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6$: برای $x < 1$ انحنای راست، برای $x > 1$ انحنای چپ.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>نقطه‌های انعطاف $f(x) = x^4 - 2x^2$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 4 = 0 \Rightarrow x = \pm\tfrac{1}{\sqrt3} \approx \pm 0{,}577$، با تغییر علامه. $f\left(\pm\tfrac{1}{\sqrt3}\right) = \tfrac19 - \tfrac23 = -\tfrac59$.
+                $W_1$ و $W_2$: $\left(\pm 0{,}577;\ -0{,}556\right)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>کاوش «پرفروش‌ترین» را کاملاً حل کنید: تعداد مجموعی چه وقت از همه بزرگ‌تر است و چقدر است؟ چرا مدل بعد از آن ختم می‌شود؟</p></div>
+            <div class="b-sol"><p>$V'(t) = 3t(8 - t) = 0$ در $t = 8$، $V''(8) = -24 < 0$: اعظمی $V(8) = 256$، یعنی 25&nbsp;600 دانه. بعد از آن $V$ نزول می‌کرد، ولی بازی‌های فروخته‌شده از بین نمی‌روند: مدل فقط تا $t = 8$ صدق می‌کند.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>نشان دهید: هر تابع $f(x) = ax^3 + bx^2 + cx + d$ با $a \neq 0$ پوره یک نقطهٔ انعطاف دارد که در $x = -\tfrac{b}{3a}$ قرار دارد.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6ax + 2b = 0 \Rightarrow x = -\tfrac{b}{3a}$. $f''$ یک خط مستقیم با میل $6a \neq 0$ است، پس علامهٔ آن آن‌جا تغییر می‌کند.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 6x^2 + 5$ نقطهٔ انعطاف خود را در کدام نقطه دارد؟</p><div class="b-sol"><p>$f''(x) = 6x - 12 = 0 \Rightarrow x = 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f''(x) > 0$ در یک انتروال یعنی …</p>
+            <div class="b-mc"><button>انحنای چپ، میل زیاد می‌شود</button><button>انحنای راست، میل کم می‌شود</button><button>گراف صعود می‌کند</button></div>
+            <div class="b-sol"><p>$f''$ میزان تغییر میل است.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>نقطه‌های اکستریمم و نقطهٔ انعطاف $f(x) = \tfrac14 x^3 - 3x + 1$ را معلوم کنید و با بخش تعاملی (قیمت‌های آغازین) مقایسه کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac34 x^2 - 3 = 0 \Rightarrow x = \pm 2$؛ $H(-2;\ 5)$، $T(2;\ -3)$؛ $f''(x) = \tfrac32 x$: $W(0;\ 1)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حرارت روزانه برای $0 \le t \le 24$ با $T(t) = -0{,}01t^3 + 0{,}3t^2 - 1{,}5t + 10$ شرح داده می‌شود (به درجه، $t$ به ساعت). چه وقت از همه سردتر و چه وقت از همه گرم‌تر است؟ حرارت چه وقت از همه تیزتر بالا می‌رود؟</p></div>
+            <div class="b-sol"><p>$T'(t) = -0{,}03t^2 + 0{,}6t - 1{,}5 = 0 \Rightarrow t^2 - 20t + 50 = 0 \Rightarrow t = 10 \pm \sqrt{50}$، پس $t \approx 2{,}93$ یا $t \approx 17{,}07$.
+                نقطهٔ اصغری نزدیک ساعت 2:56 ($T \approx 7{,}9$ درجه)، نقطهٔ اعظمی نزدیک ساعت 17:04 ($T \approx 22{,}1$ درجه). قیمت‌های سرحدی $T(0) = 10$ و $T(24) \approx 8{,}6$ درجه میان آن‌ها اند، پس اکستریمم‌ها مطلق هم هستند.
+                تیزترین بالا رفتن در $T''(t) = -0{,}06t + 0{,}6 = 0$: ساعت 10، با $T'(10) = 1{,}5$ درجه فی ساعت.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>پیوند با فصل 2.2:</b> برای $f(x) = x^3 - 3x$ گراف‌های $f'$ و $f''$ را زیر هم رسم کنید. نشانی کنید که کدام نقطه‌ها به هم تعلق دارند.</p></div>
+            <div class="b-sol"><p>نقطه‌های اکستریمم $f$ ($x = \pm1$) ↔ صفرهای $f'$. نقطهٔ انعطاف $f$ ($x = 0$) ↔ نقطهٔ اصغری $f'$ ↔ صفر $f''$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>یک تابع درجهٔ سوم بنویسید که در $x = 1$ یک نقطهٔ زینی داشته باشد.</p></div>
+            <div class="b-sol"><p>مثلاً $f(x) = (x - 1)^3$: $f'(x) = 3(x - 1)^2$ در 1 یک صفر مضاعف بدون تغییر علامه دارد، و $f''(1) = 0$ با تغییر علامه است.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: روش فرما" data-toc-k="ف" data-toc-short="فرما">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">قیمت‌های اکستریمم پیش از مشتق</span></div>
+    <h2>روش فرما برای اعظمی‌ها و اصغری‌ها</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>تقریباً 50 سال پیش از نیوتن و لایبنیتس، حقوق‌دان و ریاضی‌دان فرانسوی پیر دو فرما قیمت‌های اکستریمم را جست‌وجو می‌کرد. فکر او: در نزدیکی یک اعظمی
+                قیمت تابع تقریباً تغییر نمی‌کند، اگر $x$ را به اندازهٔ یک پارچهٔ بسیار کوچک $e$ انتقال دهیم. $f(x + e)$ و $f(x)$ را «تقریباً مساوی» می‌گذارند، بر $e$ تقسیم می‌کنند و بعد $e$ را حذف می‌کنند.</p>
+            <p>مثال او: یک قطعه خط به طول $a$ باید طوری به دو قسمت $x$ و $a - x$ تقسیم شود که حاصل ضرب آن‌ها تا حد امکان بزرگ باشد.
+                از $(x + e)(a - x - e) \approx x(a - x)$ بعد از باز کردن قوس‌ها و تقسیم بر $e$ نتیجه می‌شود: $a - 2x - e \approx 0$، و با حذف $e$: $x = \tfrac{a}{2}$.</p>
+            <p>این در اصل پوره شرط ما $f'(x) = 0$ است. فرما این روش را حدود سال 1636 در نامه‌ها شرح داد؛ چاپ آن فقط بعد از مرگ او صورت گرفت.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> <bdi dir="ltr">Pierre de Fermat: Methodus ad disquirendam maximam et minimam. In: Varia Opera Mathematica, Toulouse 1679</bdi>.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>صعود و نزول</h4><p>$f' > 0$: صعودی · $f' < 0$: نزولی.</p></div>
+        <div><p>$x^3 - 3x^2$: صعود، نزول در $[0;\, 2]$، صعود</p></div></div>
+    <div class="b-rueck"><div><h4>نقطه‌های اکستریمم</h4><p>$f'(x_0) = 0$ و $f''(x_0) < 0$: نقطهٔ اعظمی، $f''(x_0) > 0$: نقطهٔ اصغری. یا تغییر علامهٔ $f'$.</p></div>
+        <div><p>$-x^3 + 3x + 2$: $H(1;\ 4)$، $T(-1;\ 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>مطلق</h4><p>اکستریمم‌های نسبی را با قیمت‌های سرحدی مقایسه کنید.</p></div>
+        <div><p>$x^3 - 3x$ در $[-2;\, 3]$: اعظمی 18 در کناره</p></div></div>
+    <div class="b-rueck"><div><h4>انحنا</h4><p>$f'' > 0$: انحنای چپ · $f'' < 0$: انحنای راست.</p></div>
+        <div><p>قاعدهٔ بایسکل</p></div></div>
+    <div class="b-rueck"><div><h4>نقطهٔ انعطاف</h4><p>$f''(x_0) = 0$ با تغییر علامه: جای میل اکستریمم. نقطهٔ زینی: علاوه بر آن $f'(x_0) = 0$.</p></div>
+        <div><p>$x^3 - 6x^2 + 9x + 1$: $W(2;\ 3)$ · $x^3$: نقطهٔ زینی</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1</div>
+            <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 3x$ است. نقطهٔ اعظمی در کدام نقطه قرار دارد؟</p><div class="b-sol"><p>$3x^2 - 3 = 0 \Rightarrow x = \pm1$، $f''(-1) = -6 < 0$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="y ="><p class="b-q-text">قیمت $y$ نقطهٔ اصغری $f(x) = x^3 - 3x$ چقدر است؟</p><div class="b-sol"><p>$f(1) = -2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">$f(x) = 2x^3 - 6x^2 + 1$ نقطهٔ انعطاف خود را در کدام نقطه دارد؟</p><div class="b-sol"><p>$f''(x) = 12x - 12 = 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f'(x_0) = 0$ و $f''(x_0) = 0$ است. چه چیزی به طور حتمی نتیجه می‌شود؟</p>
+                <div class="b-mc"><button>یک نقطهٔ اعظمی</button><button>یک نقطهٔ زینی</button><button>هیچ چیز حتمی، باید بیشتر بررسی کرد</button></div>
+                <div class="b-sol"><p>$x^4$ در 0 یک نقطهٔ اصغری دارد و $x^3$ یک نقطهٔ زینی.</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="اعظمی"><p class="b-q-text">بزرگ‌ترین قیمت $f(x) = x^2$ در انتروال $[-2;\, 2\sqrt3]$ چقدر است؟</p><div class="b-sol"><p>قیمت سرحدی $f(2\sqrt3) = 12$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="f'(4) ="><p class="b-q-text">$V(t) = -t^3 + 12t^2$ است. میل در نقطهٔ انعطاف چقدر است؟</p><div class="b-sol"><p>$W$ در $t = 4$، $V'(4) = -48 + 96 = 48$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">بررسی منحنی 1</span><span class="b-lab-what">نقطه‌های اکستریمم و انعطاف</span></span></a>
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار طاقت</span><span class="b-lab-what">بررسی منحنی در تابع‌های طاقتی</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Berufliches Gymnasium صنف 12 · بخش آموزشی 2 مطابق نصاب تعلیمی ریاضی Berufliches Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-prs/analysis.js"></script>
+</body>
+</html>

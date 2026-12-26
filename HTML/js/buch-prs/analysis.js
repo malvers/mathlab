@@ -70,6 +70,15 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-14)
 
         // book prs-19 mathe12-prs:
+        // efunktion (FOS 12 lb2-1, lb4-2): Basis (of a power) = قاعده, Zinseszins = ربح مرکب (finanz), verzinsen = ربح حساب کردن
+        'Welche Basis?': 'کدام قاعده؟', 'Zinseszins': 'ربح مرکب', 'Was wird gezeigt?': 'چه چیزی نشان داده شود؟',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'تابع‌های نمایی و عدد اویلر e', 'a = e setzen': 'گذاشتن a = e',
+        'im Exponenten $b$': 'در طاقت‌نما $b$', 'Verschiebung $c$': 'انتقال $c$', 'Verzinsung': 'ربح‌گذاری',
+        'jährlich': 'سالانه', 'halbjährlich': 'هر شش ماه', 'vierteljährlich': 'هر سه ماه', 'monatlich': 'ماهانه',
+        'wöchentlich': 'هفته‌وار', 'täglich': 'روزانه', 'stündlich': 'هر ساعت', 'minütlich': 'هر دقیقه',
+        // gewinn (FOS 12 wb3): Kosten / Erlös / Gewinn = مصارف / عاید / فایده, Gewinnschwelle / -grenze = آستانهٔ فایده / سرحد فایده, Stück = دانه
+        'Verkaufspreis $p$ (€ pro Stück)': 'قیمت فروش $p$ (یورو فی دانه)', 'x in Stück': 'x به دانه', '€': 'یورو',
+        'Kosten, Erlös und Gewinn': 'مصارف، عاید و فایده',
         // (end prs-19)
     },
     phrase: [
@@ -193,6 +202,30 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-14)
 
         // book prs-19 mathe12-prs:
+        // titelbild12, titelbildfos12 (start pages of BGY 12 and FOS 12): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: Kurve mit Wendetangente und Ableitung, Binomialverteilung und ein Vektor im Raum',
+            'تصویر جلد: یک منحنی با مماس در نقطهٔ انعطاف و مشتق آن، یک توزیع دوحده‌ای و یک وکتور در فضا'],
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            'تصویر جلد: یک منحنی نمایی با نقطهٔ اعظمی، مماس در نقطهٔ انعطاف و مستطیل‌هایی زیر آن، یک هایپربول با مجانب‌ها و یک متوازی الاضلاع در فضا با ضرب وکتوری آن'],
+        // efunktion (FOS 12 lb2-1, lb4-2): the sentences of the three modes ("$, also $" is prs-14's); the monotony sentence and the
+        // interest sentence are rules
+        ['Steigung in $(0; 1)$', 'میل در $(0; 1)$'],
+        ['<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f\'(x) = f(x)$: Die Graphen von $f$ und $f\'$ liegen aufeinander.',
+            '<b>یافتید:</b> برای $a = \\mathrm{e} \\approx 2{,}71828$ میل پوره $1$ است و $f\'(x) = f(x)$: گراف‌های $f$ و $f\'$ روی هم قرار دارند.'],
+        ['Die Ableitung ist $f\'(x) = ', 'مشتق این است: $f\'(x) = '],
+        [' \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?', ' \\cdot f(x)$، یعنی یک مضرب $f$. برای کدام قاعده این ضریب پوره $1$ است؟'],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · با $a = 0$ یا $b = 0$ تابع $f$ ثابت است.'],
+        ['Schnittpunkt mit der $y$-Achse: ', 'نقطهٔ تقاطع با محور $y$: '], [' · Nullstelle: ', ' · صفر: '],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', 'ندارد، زیرا $\\mathrm{e}^{bx} > 0$ نمی‌تواند مساوی به $'], ['$ sein', '$ باشد'],
+        ['$ geht $f(x) \\to ', '$ داریم $f(x) \\to '], ['$: waagerechte Asymptote $y = ', '$: مجانب افقی $y = '],
+        ['Für $', 'برای $'], ['$. Für $', '$. برای $'],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.',
+            'هر قدر ربح بیشتر حساب شود، پول به $\\mathrm{e} = 2{,}718281\\ldots$ نزدیک‌تر می‌شود، ولی هرگز از آن بیشتر نمی‌شود: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.'],
+        // gewinn (FOS 12 wb3)
+        ['Gewinnschwelle bei $x \\approx ', 'آستانهٔ فایده در $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$، سرحد فایده در $x \\approx '],
+        ['$ Stück.', '$ دانه.'], ['Gewinn ab $x \\approx ', 'فایده از $x \\approx '], ['Bei diesem Preis wird nie Gewinn gemacht.', 'با این قیمت هیچ وقت فایده به دست نمی‌آید.'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'بیشترین فایده: $G\'(x) = 0$ در $x \\approx '], ['$ Stück, $G \\approx ', '$ دانه، $G \\approx '],
+        ['$ €', '$ یورو'], ['Kein positives Gewinnmaximum.', 'بیشترین فایدهٔ مثبت وجود ندارد.'],
         // (end prs-19)
     ],
     rule: [
@@ -223,6 +256,15 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // (end prs-14)
 
         // book prs-19 mathe12-prs:
+        // efunktion: "$f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." (the verb goes to the end), and the
+        // interest sentence "Ein Euro, 100 % Zinsen im Jahr, monatlich verzinst: 12-mal …" (frequency and count change places)
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ در همه جا اکیداً ' + (a === 'steigend' ? 'صعودی' : 'نزولی') + ' است، زیرا $f\'(x)$ همیشه ' + (b === 'positiv' ? 'مثبت' : 'منفی') + ' است.'],
+        [/Ein Euro, 100\s?[%٪] Zinsen im Jahr, (\S+) verzinst: ([\d\u00a0\u202f.]+)-mal /g, (m, t, n) => 'یک یورو با 100٪ ربح در سال، ربح ' +
+            ({ 'jährlich': 'سالانه', 'halbjährlich': 'هر شش ماه', 'vierteljährlich': 'هر سه ماه', 'monatlich': 'ماهانه', 'wöchentlich': 'هفته‌وار',
+               'täglich': 'روزانه', 'stündlich': 'هر ساعت', 'minütlich': 'هر دقیقه' }[t] || t) + ': ' + n.replace(/\./g, '\u00a0') + ' بار '],
+        // gewinn: the value of the price slider ("30 €")
+        [/^(\d+) €$/, '$1\u00a0یورو'],
         // (end prs-19)
     ]
 });
