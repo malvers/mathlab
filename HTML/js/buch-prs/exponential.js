@@ -109,6 +109,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // (end prs-15)
 
         // book prs-24 pruefung-prs:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     },
     phrase: [
@@ -157,6 +158,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // (end prs-15)
 
         // book prs-24 pruefung-prs:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     ],
     rule: [
@@ -180,6 +182,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // (end prs-15)
 
         // book prs-24 pruefung-prs:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     ]
 });

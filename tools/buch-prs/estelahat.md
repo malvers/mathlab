@@ -1138,4 +1138,55 @@ the form the widgets in js/buch-prs/ already use was taken. Also the words of th
 
 ### prs-24 pruefung-prs, Abitur (Prüfungstraining)
 
+Decided 26.12.2026 (prs-24). Title «تمرین امتحان ریاضی · Abitur، BLF و Vergleichsarbeit», short «تمرین امتحان», widmung «تقدیم به فرانسیسکا و
+فرانتس». The shared decisions of both halves (Abitur, BLF, Vergleichsarbeit, Berufliches Gymnasium, MMS stay German; Teil A / B = بخش A / B; BE = نمره;
+AFB I/II/III = سطح دشواری I/II/III; Hilfsmittel = وسایل کمکی; Taschenrechner = ماشین حساب, GTR = ماشین حساب گرافیکی; GK / LK = کورس اساسی / کورس
+پیشرفته, short اساسی / پیشرفته; Generalprobe = تمرین نهایی; Lösung = حل) are used throughout. abi-ueberblick explains Abitur and Berufliches
+Gymnasium in the hero, Grundkurs / Leistungskurs, BLF and Vergleichsarbeit in the first text box. Also the words of the prs-24 blocks of
+`js/buch-prs/pruefung.js` and `bgy13lk.js`. (low) = my choice, no Afghan source seen.
+
+- **Structure of every chapter:** Kapitel = فصل, Überblick = نگاه کلی, Aufgabe = سؤال, Pflichtaufgabe = سؤال اجباری, Wahlaufgabe = سؤال انتخابی,
+  Teilaufgabe = قسمت سؤال, Ankreuzaufgabe = سؤال چندگزینه‌ای, ankreuzen = علامت زدن, "Richtig ist (B)" = «جواب درست (B) است», Kennziffer = کود
+  (Kennziffer named once) · boxes: DAS WIRD GEPRÜFT = این‌ها امتحان می‌شود, CHECK-IN: DAS BRAUCHST DU = آمادگی: این‌ها را لازم دارید,
+  WERKZEUGKASTEN = جعبهٔ ابزار (sub آنچه برای این فصل لازم دارید), MERKE = به یاد داشته باشید, STRATEGIE = استراتیژی, METHODE = روش, INTERAKTIV =
+  تعاملی · bands: AFB I · REPRODUZIEREN / II · ZUSAMMENHÄNGE / III · BEURTEILEN = سطح دشواری I · بازتولید / II · ارتباط‌ها / III · ارزیابی,
+  RÜCKBLICK · DIE IDEE UND DIE FALLE = مرور · ایده و دام (Falle = دام), TEST · DIESELBEN IDEEN, NEUE ZAHLEN = آزمون · همان ایده‌ها، عددهای نو ·
+  captions "Zu c)" = «مربوط به c)» · footer «Doc Alvers Mathe-Labor · تمرین امتحان ریاضی · بر اساس نوع سؤال‌های امتحان‌های Abitur و BLF زاکسن و
+  Vergleichsarbeit صنف 11 از 2021/22 تا 2024/25.» and «همهٔ متن‌ها، سؤال‌ها و شکل‌ها محتوای خود این کتاب است. امتحان‌های اصلی نقل نمی‌شوند.»
+- **Operators** (the table once in abi-ueberblick, Dari verb + German operator in «…»; in the tasks only the plural verb): angeben / nennen =
+  بنویسید / نام ببرید, berechnen / bestimmen / ermitteln = محاسبه کنید / معلوم کنید / دریابید, zeigen / nachweisen = نشان دهید / ثابت کنید,
+  begründen = دلیل بیاورید, beurteilen = ارزیابی کنید («این ادعا را ارزیابی کنید: «…»»), deuten = تفسیر کنید, untersuchen = بررسی کنید,
+  entscheiden = تصمیم بگیرید, skizzieren = خاکه کنید (prs-14).
+- **Analysis:** Schar = خانواده (Scharkurve = منحنی خانواده, Funktionenschar = خانوادهٔ توابع), Ortskurve = منحنی مکان, Nahtstelle = **جای اتصال**,
+  knickfrei = بدون شکستگی, Ruck = **تکان** (low), Übergangsbogen = کمان انتقالی, Klothoide = کلوتوئید, Gefälle = سرازیری, Periode = دوره, Mittellinie
+  (sine) = خط وسط, Halbgerade = نیم‌خط, Winkelhalbierende = خط ناصف‌الزاویه, Punktspiegelung = انعکاس مرکزی, Symmetriezentrum = مرکز تناظر,
+  Halbwertszeit = نیمه‌عمر (the exponential word), Sättigungsgrenze = حد اشباع, Prozentpunkt = واحد فیصدی, Akku / Ladegerät = بتری / چارجر,
+  Leistung / Energie = توان / انرژی (kW, kWh = کیلووات، کیلووات ساعت), Konzentration = غلظت, Flächeneinheit (FE) = واحد مساحت.
+- **Geometry:** Walmdach = **بام چهارشیبه** (low), Pultdach = بام یک‌طرفه (low), First(linie) = (خط) **تیغهٔ بام** (low), Traufe = لبهٔ بام, Quader =
+  مکعب مستطیل, Kompaktheit = فشردگی, Hüllfläche = سطح پوش, Aufriss / Aufsicht = نمای روبه‌رو / نمای از بالا, gleichschenklig = متساوی‌الساقین,
+  Gerätehaus = خانهٔ ابزار, Pavillon = سایه‌بان (prs-20) · the x-y-Ebene is written `مستوی $xy$`: the German `$x$-$y$` reads «y-x» in a right-to-left
+  line.
+- **Linear algebra:** Mengeneinheit (ME) = **واحد مقدار** (ME named once; slider values of the leontief widget «100 واحد»), Rohstoff / Zwischen- /
+  Endprodukt = مادهٔ خام / محصول میانی / محصول نهایی, Verflechtungsdiagramm = دیاگرام زنجیرهٔ تولید, Gozinto-Graph = گراف گوزینتو, Deckungsbeitrag =
+  **سهم پوشش** (low), variable / fixe Kosten = مصارف متغیر / ثابت, Erlös = عاید, Gewinn = مفاد, Lager = گدام, überbestimmt = بیش از حد معین ·
+  Technologiematrix = **ماتریس تکنالوژی**, Leontief-Inverse = معکوس لئونتیف, Sektor = سکتور, Endnachfrage = تقاضای نهایی, Konsum = مصرف,
+  Input-Output-Tabelle = جدول ورودی–خروجی, Determinante = دترمینانت, invertierbar = معکوس‌پذیر, Entwicklung nach der Zeile = بسط نسبت به سطر,
+  Landwirtschaft / Industrie / Dienstleistung = زراعت / صنعت / خدمات (letters L, I, D of the widget table stay) · the matrix product stays `\cdot`
+  (drawn ×) as in prs-13.
+- **Stochastics:** Signifikanz = **معنی‌داری** (Festlegung round 7; the translation memory once gave معناداری of GY 12, corrected), Annahmebereich =
+  ساحهٔ قبول, Gegenhypothese = فرضیهٔ مقابل · Los / Losbude = تکت / غرفهٔ لاتری, Glücksrad = چرخ بخت, Sektor (wheel) = **قطاع**, Hauptgewinn =
+  جایزهٔ بزرگ, Kugel = مهره, Gesetz der großen Zahlen = قانون عددهای بزرگ · Einsatz / Auszahlung / Gewinn (game) = **شرط / جایزه / برد**: the words
+  of the fairesspiel widget on the same page (prs-11); prs-13/prs-19 chapter texts and the zufallsgroesse widget say فیس بازی / پول دریافتی - one
+  of the two should go · Beanstandung = ایراد, Zulieferer = تأمین‌کننده, schadhaft = معیوب, Bayes = بیز · German event letters (S Schüler, G Grill)
+  named once in the text.
+- **Everyday:** Keller = تهکاوی, Schublade = دراز میز, Grillstand = غرفهٔ کباب, Schulfest = جشن مکتب, Vereinsfest = جشن باشگاه, Achterbahn = ترن
+  هوایی, Lern-App = اپلیکیشن آموزشی, Versandhandel = فروش آنلاین, Retoure = برگشتی, See = جهیل, Ufer = ساحل, Kabel = کیبل, Verteilerkasten = صندوق
+  توزیع برق, Becquerel = بکرل, Energydrink = نوشابهٔ انرژی‌زا, Bakterienkultur = کشت باکتری, Wirkstoff = مادهٔ مؤثر, Photovoltaikanlage = سیستم برق
+  آفتابی (فوتوولتاییک).
+- **Notation helpers of this book:** points with `;\ ` in the chapter TeX (the conversion of `\mid` leaves conditions `P(X \le 39 \mid p = 0{,}25)`,
+  events and the scheme `(E - A \mid E)` alone); vector rows `(1;\ 0;\ 0)`; a number times a vector `\mathbin{\cdotp}`; units out of the TeX
+  («$6$ متر»); every SVG label with a German word and every SVG aria-label translated («8 €» → «8 یورو»); lab cards link to the Dari books
+  (mathe11/12/12lk/13, mathegy10 -prs), the BGY 13 LK cards stay on the German mathe13lk with «(آلمانی)» until it exists in Dari (round 8);
+  a ratio in task text `<bdi dir="ltr">1 : 7</bdi>`.
+
 ### prs-24b pruefung-prs, BLF und Vergleichsarbeit (Prüfungstraining)

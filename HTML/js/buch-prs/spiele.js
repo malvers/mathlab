@@ -39,6 +39,7 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // (end prs-11)
 
         // book prs-24 pruefung-prs:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     },
     phrase: [
@@ -79,6 +80,7 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // (end prs-11)
 
         // book prs-24 pruefung-prs:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     ],
     rule: [
@@ -105,6 +107,7 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // (end prs-11)
 
         // book prs-24 pruefung-prs:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the prs-11 block - nothing to add)
         // (end prs-24)
     ]
 });
