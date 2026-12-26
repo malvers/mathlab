@@ -25,6 +25,8 @@ window.BuchPRS && BuchPRS.add('numerik', {
         'Flächeninhalt mit Streifen angenähert': 'مساحت تقریبی با نوارها',
         // mc-flaeche (mathe11 wb3): the buttons "+1 000 Punkte" as «1 000 نقطهٔ دیگر» (U+00A0; a leading plus jumps in a right-to-left line)
         '+100 Punkte': '100 نقطهٔ دیگر', '+1 000 Punkte': '1 000 نقطهٔ دیگر', '+10 000 Punkte': '10 000 نقطهٔ دیگر',
+        // on a Dari page toLocaleString('de-DE') already writes the group with U+00A0 (js/buch-prs.js), so the button says "+1\u00a0000"
+        '+1\u00a0000 Punkte': '1 000 نقطهٔ دیگر', '+10\u00a0000 Punkte': '10 000 نقطهٔ دیگر',
         // (end prs-15)
     },
     phrase: [
