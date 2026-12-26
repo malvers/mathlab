@@ -1131,3 +1131,11 @@ the form the widgets in js/buch-prs/ already use was taken. Also the words of th
   the FHR chapter links its FOS 11 revision cards to `../mathefos11-prs/` (as the Ukrainian edition links to -uk). Widget rules of this block:
   `funktionen.js` ganzrational – the summary separators « · » become «،» (a middle dot next to Persian digits reads as ۰: «−۳ · ۴» ≈ «−۳۰۴»)
   and its list arrow → becomes ←; `numerik.js` flaeche – the result line separators « · » become «،».
+
+### prs-21 mathe13-prs (Berufliches Gymnasium 13)
+
+### prs-22 mathe12lk-prs (Berufliches Gymnasium 12 LK)
+
+### prs-24 pruefung-prs, Abitur (Prüfungstraining)
+
+### prs-24b pruefung-prs, BLF und Vergleichsarbeit (Prüfungstraining)

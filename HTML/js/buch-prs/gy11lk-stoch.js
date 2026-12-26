@@ -25,6 +25,9 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         'Nagelreihen $n$': 'ردیف‌های میخ $n$', 'nach rechts mit $p$': 'به راست با احتمال $p$',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'فریکونسی‌های نسبی خانه‌ها در مقایسه با توزیع دوحده‌ای',
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -49,6 +52,9 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
             'مهره‌ها را رها کنید: هر مهره به $n$ میخ می‌خورد و هر بار با احتمال $p$ به راست می‌جهد.'],
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -73,5 +79,8 @@ window.BuchPRS && BuchPRS.add('gy11lk-stoch', {
         // galton: the count of balls at the start of the sentence, its plain-space groups → U+00A0
         [/^(<p style="margin:0">)(\d{1,3}(?: \d{3})+)( Kugeln\.)/, (m, p, n, k) => p + n.replace(/ /g, '\u00a0') + k],
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ]
 });

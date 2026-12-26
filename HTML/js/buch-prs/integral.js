@@ -32,6 +32,9 @@ window.BuchPRS && BuchPRS.add('integral', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -54,6 +57,9 @@ window.BuchPRS && BuchPRS.add('integral', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -64,5 +70,8 @@ window.BuchPRS && BuchPRS.add('integral', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     ]
 });

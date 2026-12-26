@@ -38,6 +38,9 @@ window.BuchPRS && BuchPRS.add('daten', {
         'Klassenbreite': 'عرض دسته', 'Erste Klasse ab': 'دستهٔ اول از', 'Körpergröße in cm': 'قد به سانتی‌متر',
         'Histogramm der Körpergrößen': 'هستوگرام قدها',
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -62,6 +65,9 @@ window.BuchPRS && BuchPRS.add('daten', {
         ['Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.',
             'دسته‌های بسیار باریک تقریباً فقط قیمت‌های جداگانه را نشان می‌دهند و دسته‌های بسیار پهن همه چیز را محو می‌کنند. در بین این دو، شکل توزیع دیده می‌شود.'],
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -86,5 +92,8 @@ window.BuchPRS && BuchPRS.add('daten', {
             (m, k, w, c, a, n, p) => '<p style="margin:0">' + k + ' دسته به عرض ' + w + ' سانتی‌متر · پرتکرارترین دسته ' + c + ' با ' + a + ' قیمت از ' + n + ' قیمت (' + p + '٪)</p>'],
         [/^(\d+) cm$/, '$1\u00a0سانتی‌متر'],
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ]
 });

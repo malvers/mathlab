@@ -107,6 +107,9 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // book prs-15 mathegy11lk-prs:
         // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
         // (end prs-15)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -152,6 +155,9 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // book prs-15 mathegy11lk-prs:
         // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
         // (end prs-15)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -172,5 +178,8 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // book prs-15 mathegy11lk-prs:
         // (no exponential widget on the pages of GY 11 LK, BGY 11, GY 12, FOS 11 in round 5 - nothing to add)
         // (end prs-15)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     ]
 });

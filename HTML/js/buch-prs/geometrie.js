@@ -64,6 +64,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         'Mittelpunktswinkel $\\alpha$': 'زاویهٔ مرکزی $\\alpha$', 'Kreisbogen': 'قوس دایره', 'Kreisausschnitt': 'قطاع دایره',
         'Kreis mit Kreisausschnitt und Kreisbogen': 'دایره با قطاع دایره و قوس دایره',
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -98,6 +101,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // kreisteil
         ['Anteil am Vollkreis: ', 'حصه از دایرهٔ کامل: '],
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -143,5 +149,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
             ];
         })(),
         // (end prs-10)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ]
 });

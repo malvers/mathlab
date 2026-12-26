@@ -123,3 +123,16 @@ that any book of this round shows and that has no Dari yet. GY 12 LK takes the D
 German is the same. What round 5 taught: a German number group written by `toLocaleString('de-DE')` arrives on a Dari page
 with U+00A0 («+1 000 Punkte»), so a word key with a number group needs the U+00A0 form; `check.mjs --accept` rewrites
 known.json with another indentation - add accepted strings by hand in the file's own format.
+
+## Round 7 (26.12.2026): BGY 13, BGY 12 LK, Prüfungstraining (two halves)
+
+prs-21 mathe13 (integral, lgs, numerik, vektoren); prs-22 mathe12lk (bgy12lk, gy11, gy11lk, gy11lk-stoch, analysis,
+funktionen); prs-24 pruefung, Abitur half: the pages abi-*, the title, short, widmung and description of kapitel.js
+(pruefung, bgy13lk, exponential, spiele); prs-24b pruefung, BLF and Vergleichsarbeit half: the pages blf-*, va-* and the
+start page (stochastik, daten, geometrie, trigonometrie, and the pruefung widgets that only its pages show, in block
+prs-24b). `HTML/buch/pruefung-prs/kapitel.js` was written by the orchestrator with the German entries, so both halves can
+wrap at once; each half puts its own entries into Dari. BGY 12 LK takes the Dari of BGY 12 (mathe12-prs) and GY 11/12 LK
+wherever the German is the same. BGY 13 LK (prs-23) follows in round 8 with the Dari of BGY 13.
+What round 6 taught: a translation memory of all Dari pages (line by line, German → Dari, by prs-18) makes the LK books
+cheap; `data-labels` of the graph widget are chapter text (translate them on the page); a "·" between Persian digits reads
+like ۰ - write «،» in widget summaries.

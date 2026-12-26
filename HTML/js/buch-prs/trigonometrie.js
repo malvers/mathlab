@@ -61,6 +61,9 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         // book prs-11 for mathegy10-prs (prs-12): tangensfunktion (Polstelle = قطب, low), titelbildgy10
         'Einheitskreis mit Tangente an der Stelle 1': 'دایرهٔ واحد با مماس در نقطهٔ 1', 'Graph der Tangensfunktion mit Polstellen': 'گراف تابع تانجانت با قطب‌ها',
         // (end prs-11)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -111,6 +114,9 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
             '^\\circ$: این‌جا $\\cos\\alpha = 0$ است. شعاع با مماس موازی است و $\\tan\\alpha$ <b>تعریف نشده</b> است. گراف یک <b>قطب</b> دارد.'],
         ['$ · Am Kreis: die Länge des Abschnitts auf der Tangente bei $x = 1$', '$ · روی دایره: طول قطعه روی مماس در $x = 1$'], [' (nach unten, also negativ)', ' (به طرف پایین، پس منفی)'],
         // (end prs-11)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -126,5 +132,8 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         // dreieck-hero (motif vermessung): the canvas label "50 m"
         [/^(\d+) m$/, '$1\u00a0متر'],
         // (end prs-11)
+
+        // book prs-24b pruefung-prs:
+        // (end prs-24b)
     ]
 });

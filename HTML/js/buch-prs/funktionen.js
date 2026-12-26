@@ -114,6 +114,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
 
         // book prs-20 mathefos12-prs:
         // (end prs-20)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -204,6 +207,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
 
         // book prs-20 mathefos12-prs:
         // (end prs-20)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -271,5 +277,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         [/\$ · Grad \$(\d+)\$ · \$f\(0\) = /g, (m, n) => '$، درجه $' + n + '$، $f(0) = '],
         [/(مرتبهٔ تکرار \d+) → /g, '$1 ← '],
         // (end prs-20)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ]
 });

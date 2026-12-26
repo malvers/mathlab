@@ -55,6 +55,9 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         'Funktion φ': 'تابع φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'تکرار نقطهٔ ثابت: تار عنکبوت میان گراف φ و خط مستقیم y = x',
         '10 Schritte': '10 قدم',
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -133,6 +136,9 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
         ['$ mit $\\varphi(x) = ', '$ با $\\varphi(x) = '], ['$, Fixpunkt $x^* \\approx ', '$، نقطهٔ ثابت $x^* \\approx '], ['$ (grün), $|\\varphi\'(x^*)| \\approx ', '$ (سبز)، $|\\varphi\'(x^*)| \\approx '],
         ['\\text{sehr groß}', '\\text{بسیار بزرگ}'],
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -154,5 +160,8 @@ window.BuchPRS && BuchPRS.add('gy11lk', {
             'برای ' + a + ' قالب و ' + b + ' جعبه <b>' + c + ' واحد کاکائو، ' + d + ' واحد بوره و ' + e + ' واحد شیر</b> لازم است.'],
         [/(<text class="lk-gz-qty"[^>]*>)([\d.]+) ME<\/text>/g, (m, t, q) => t + q + ' واحد</text>'],
         // (end prs-15)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ]
 });

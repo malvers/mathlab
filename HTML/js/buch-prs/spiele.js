@@ -37,6 +37,9 @@ window.BuchPRS && BuchPRS.add('spiele', {
         'Pasch': 'جفت', 'Summe 7': 'مجموع 7', 'sonst': 'باقی', 'Gewinn $x_i$ in €': 'برد $x_i$ به یورو',
         'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'بازی را 1000 بار اجرا کنید و برد اوسط را با قیمت متوقع مقایسه کنید.',
         // (end prs-11)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -74,6 +77,9 @@ window.BuchPRS && BuchPRS.add('spiele', {
         ['Gespielt: ', 'بازی‌شده: '], [' Spiele, mittlerer Gewinn <b>', ' بازی، برد اوسط <b>'], [' €</b> pro Spiel (Erwartungswert ', ' یورو</b> در هر بازی (قیمت متوقع '],
         ['</b> pro Spiel (Erwartungswert ', '</b> در هر بازی (قیمت متوقع '], [' €).', ' یورو).'],
         // (end prs-11)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -97,5 +103,8 @@ window.BuchPRS && BuchPRS.add('spiele', {
         [/^(\d+(?:,\d+)?) €$/, '$1\u00a0یورو'],
         [/\$([ \u00a0])€/g, (m, s) => '$' + s + 'یورو'],
         // (end prs-11)
+
+        // book prs-24 pruefung-prs:
+        // (end prs-24)
     ]
 });

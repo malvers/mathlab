@@ -54,6 +54,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         'Abstand des Auges $a$': 'فاصلهٔ چشم $a$', 'Horizont': 'افق',
         'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'نقطهٔ گریز V را بکشید. این نقطه روی افق در ارتفاع چشم قرار دارد.',
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -153,6 +156,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{', 'یک پایه در عمق $z$ با ضریب $\\dfrac{a}{a + z}$ دیده می‌شود: برای $z = 8$ یعنی $\\dfrac{'],
         ['$ so hoch wie vorn.', '$ برابر بلندی پایهٔ پیشین.'],
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -169,5 +175,8 @@ window.BuchPRS && BuchPRS.add('vektoren', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-21 mathe13-prs:
+        // (end prs-21)
     ]
 });

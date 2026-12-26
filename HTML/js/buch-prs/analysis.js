@@ -80,6 +80,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         'Verkaufspreis $p$ (€ pro Stück)': 'قیمت فروش $p$ (یورو فی دانه)', 'x in Stück': 'x به دانه', '€': 'یورو',
         'Kosten, Erlös und Gewinn': 'مصارف، عاید و فایده',
         // (end prs-19)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -227,6 +230,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'بیشترین فایده: $G\'(x) = 0$ در $x \\approx '], ['$ Stück, $G \\approx ', '$ دانه، $G \\approx '],
         ['$ €', '$ یورو'], ['Kein positives Gewinnmaximum.', 'بیشترین فایدهٔ مثبت وجود ندارد.'],
         // (end prs-19)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -266,5 +272,8 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // gewinn: the value of the price slider ("30 €")
         [/^(\d+) €$/, '$1\u00a0یورو'],
         // (end prs-19)
+
+        // book prs-22 mathe12lk-prs:
+        // (end prs-22)
     ]
 });
