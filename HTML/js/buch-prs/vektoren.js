@@ -158,6 +158,8 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-18)
 
         // book prs-21 mathe13-prs:
+        // lot3d: the rule turns "2t \cdot \vec{n}" into \mathbin{\cdotp} before the phrases run
+        ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\mathbin{\\cdotp} \\vec{n}$, also $P\'(', 'نقطهٔ انعکاس: $t$ را دو برابر کنید، $\\vec{OP\'} = \\vec{OP} + 2t \\mathbin{\\cdotp} \\vec{n}$، پس $P\'('],
         // (end prs-21)
     ],
     rule: [
@@ -177,6 +179,10 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-18)
 
         // book prs-21 mathe13-prs:
+        // a number times a vector (and the dot notation of the scalar product) in the widget TeX: \mathbin{\cdotp}, because the
+        // Dari pages draw \cdot as × (KaTeX macro), which reads as a cross product (gerade3d, geradenlage, ebene3d, lot3d …)
+        // only after a number or t, r, s (matrices times vectors of gy11lk/bgy13lk keep their \cdot and their phrases)
+        [/((?:[$=+] |\$)(?:-?[\d{},]+|\d*[trs])) \\cdot (?=\\begin\{pmatrix\}|\\vec)/g, '$1 \\mathbin{\\cdotp} '],
         // (end prs-21)
     ]
 });
