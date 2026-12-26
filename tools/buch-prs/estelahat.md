@@ -1136,6 +1136,45 @@ the form the widgets in js/buch-prs/ already use was taken. Also the words of th
 
 ### prs-22 mathe12lk-prs (Berufliches Gymnasium 12 LK)
 
+Decided 26.12.2026 (prs-22). BGY 12 LK takes the Dari of BGY 12 (prs-19), GY 11 LK (prs-15) and GY 12 LK (prs-18) wherever the German line
+is the same (translation memory of all Dari pages, line by line; pages whose line count differs from the German were aligned by their tag
+skeleton). Grade = صنف دوازدهم, Leistungskurs = **کورس پیشرفته** (the start page explains it as in mathe12-prs and mathegy12lk-prs). The
+unified terms of round 7 were applied to everything taken over: krank / gesund = **مریض / صحت‌مند** (prs-19 had بیمار / صحتمند),
+Gewinn (profit) = **مفاد** (Nutzen stays فایده), Grenzwert = لیمت, ganzrational = کثیرالحدود. Also the words of the new module
+`js/buch-prs/bgy12lk.js` (titelbildbgy12lk, verteilungsfunktion). (low) = my choice, no Afghan source seen.
+
+- **Random variables (1.1, 1.2):** Satz von der totalen Wahrscheinlichkeit = **قضیهٔ احتمال کل** (prs-15), Zerlegung (of the sample space) =
+  **افراز** (low), Pfad = مسیر · Verteilungsfunktion = **تابع توزیع**, Wahrscheinlichkeitsfunktion = **تابع احتمال** (low), Treppenfunktion =
+  تابع زینه‌ای (prs-13), Treppe / Stufe = زینه / پله, Sprungstelle / Sprunghöhe = نقطهٔ جهش / بلندی جهش, «höchstens / mehr als / zwischen» =
+  «حد اکثر / بیشتر از / میان», abschnittsweise angeben = به شکل چندضابطه‌ای نوشتن (prs-15) · Verschiebungssatz = **قضیهٔ انتقال** (low),
+  Bonus = جایزه, Gewinnerwartungswert = قیمت متوقعهٔ برد, Summand = جمع‌شونده · Zulieferer / Lieferant = تهیه‌کننده, Sensor = سنسور,
+  Qualitätsprüfung = کنترول کیفیت, defekt = معیوب, natürliche Häufigkeiten = فریکونسی‌های طبیعی (prs-15), Mammografie = ماموگرافی,
+  Brustkrebs = سرطان سینه, Befund = نتیجهٔ معاینه, Ausgangswahrscheinlichkeit = احتمال آغازین, Chor = گروه سرود, Bus und Bahn = بس و قطار.
+- **Binomial distribution (1.3):** gesuchtes n oder p = **n یا p مطلوب**, logarithmieren = لوگاریتم گرفتن (the spelling of all pages),
+  binomischer Lehrsatz = قضیهٔ دوحده‌ای, Galtonbrett: Kugeln = مهره‌ها (the word of the galton widget).
+- **Limits, derivative (2.1, 2.2):** Unstetigkeitsstelle = **نقطهٔ عدم متمادیت**, hebbare Unstetigkeit = عدم متمادیت قابل رفع (prs-15),
+  Lücke = سوراخ, stetig ergänzen = به شکل متمادی تکمیل کردن, Nahtstelle = نقطهٔ اتصال, Zwischenwertsatz = قضیهٔ قیمت میانی, Taxitarif =
+  تعرفهٔ تکسی · differenzierbar / Differenzierbarkeit = **مشتق‌پذیر / مشتق‌پذیری**, «differenzierbar heißt stetig» = «مشتق‌پذیر یعنی
+  متمادی», glatt zusammensetzen = هموار وصل کردن, Gegenbeispiel = مثال نقض, Grundstück = زمین, Grenzerlös = **عاید نهایی** (low).
+- **Rules (2.3, 2.4):** Logarithmusfunktion = تابع لوگاریتمی, Umkehrfunktion = تابع معکوس, Kehrwert = معکوس, Logarithmengesetze = قانون‌های
+  لوگاریتم, Spiegelachse = محور انعکاس · Produktregel = **قاعدهٔ ضرب**, Verkettung = **ترکیب / تابع مرکب**, innere / äußere Funktion =
+  تابع درونی / بیرونی, Ausklammern = بیرون کشیدن جزء ضربی مشترک, Quotientenregel = قاعدهٔ خارج قسمت, Satz vom Nullprodukt = قضیهٔ حاصل ضرب
+  صفر, «trigonometrischer Pythagoras» = «فیثاغورث مثلثاتی», Konzentration = غلظت, Wirkstoff = مادهٔ مؤثر, Bateman-Funktion = تابع بیتمن,
+  harmonische Schwingung = نوسان هارمونیک, Leibniz' «Nova methodus» = «روش نوی» لایبنیتس (the Latin title stays).
+- **Curve sketching, models (2.5–2.8):** globales / lokales Extremum = **اکستریمم مطلق / نسبی** (prs-15), Kandidat = نامزد,
+  Fallunterscheidung = جدا کردن حالت‌ها (heading: بررسی حالت‌ها, prs-18), Wendetangente = مماس در نقطهٔ انعطاف (prs-19, also as a graph
+  label), Absatz (sales) = فروش, App / Nutzer = اپلیکیشن / استفاده‌کننده · Lückenschluss = پر کردن خالیگاه (prs-19, also the graph label),
+  Bestand = موجودی, Methode der kleinsten Quadrate = روش کمترین مربع‌ها, Ceres / Zwergplanet = سرس / سیارهٔ کوتوله, Piazzi, von Zach,
+  Olbers = پیاتزی، فون تساخ، اولبرس · Baumstamm = تنهٔ درخت, Balken = شاه‌تیر, Tragfähigkeit = ظرفیت باربری.
+- **Vectors (6.1, 6.2):** dreiseitige Pyramide = **هرم مثلث‌القاعده**, Spitze = رأس بالایی, Grundfläche = قاعده, Seitenhalbierende = میانه,
+  Raute = معین (prs-19), a number times a vector `\tfrac34 \mathbin{\cdotp} \vec{DG}` (prs-19).
+- **Notation helpers of this book:** formula-only task lists in `<bdi dir="ltr">` (as prs-19); a «·» between two formulas in a Dari line
+  became «؛» in the lines I wrote (a «·» between Persian digits reads like ۰); a Latin comma between formulas «،» (commafix); points
+  `P(1;\ 2;\ 3)` in TeX; percentages 30٪ in the text; numbers in words where a percentage would follow a formula directly («تهیه‌کنندهٔ
+  $Z_1$ پنجاه فیصد …», else the formula and the number merge into one left-to-right run); `$$… \quad \text{für } x > 0$$` became
+  «برای $x > 0$: $$…$$»; a section title that starts with Latin letters got a Dari word first («مشتق eˣ، sin x و cos x»), so that the entry
+  starts right to left in the table of contents; data-ph of answers with units in Dari (متر، متر مربع) or a letter («c =»).
+
 ### prs-24 pruefung-prs, Abitur (Prüfungstraining)
 
 ### prs-24b pruefung-prs, BLF und Vergleichsarbeit (Prüfungstraining)
