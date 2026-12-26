@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematik 13 LK · فصل W2.2 · زنجیره‌های تولید و مدل لئونتیف | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="گراف‌های گوزینتو، تولید چندمرحله‌ای، حساب مصارف، تحلیل ورودی–خروجی. فصل W2.2 کتاب درسی تعاملی Mathematik · Berufliches Gymnasium 13 · Leistungskurs: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATHEMATIK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل W2.2 · بخش انتخابی 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل W2.2 · بخش انتخابی 2 · جنوری · فبروری</p>
+            <h1>زنجیره‌های تولید و مدل لئونتیف</h1>
+            <p class="b-hero-lead">یک کارگاه موسلی از جو دلیده، مغزیجات و میوهٔ خشک اول دو مخلوط پایه و از آن‌ها دو نوع موسلی می‌سازد. یک سفارش چقدر مادهٔ خام لازم دارد،
+                یک بسته چقدر مصرف دارد، آیا تولید به صرفه است؟ با <b>گراف گوزینتو</b> و ضرب ماتریس‌ها این را در چند سطر حساب می‌کنید.
+                و یک اقتصاد ملی کامل را، که در آن هر سکتور به سکتورهای دیگر هم تحویل می‌دهد، <b>مدل لئونتیف</b> با یک معادلهٔ ماتریسی واحد توصیف می‌کند.</p>
+            <div class="b-chips"><span class="b-chip">9 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">بخش انتخابی 2</span></div>
+        </div>
+        <div class="b-hero-art"><svg viewBox="0 0 560 300" role="img" aria-label="گراف گوزینتوی کارگاه موسلی: سه مادهٔ خام، دو محصول میانی، دو محصول نهایی؛ روی تیرها واحدهای مقدار لازم"><defs><marker id="gz13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:#6d8199"/></marker></defs><line x1="120" y1="50" x2="226" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="151.8" cy="65.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="151.8" y="70.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">4</text><line x1="120" y1="50" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="132.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="137.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="120" y1="150" x2="226" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="151.8" cy="135.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="151.8" y="140.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="120" y1="150" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="177.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="182.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="120" y1="250" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="222.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="227.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="330" y1="100" x2="436" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="361.8" cy="100.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="361.8" y="105.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="330" y1="100" x2="436" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="356.5" cy="125.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="356.5" y="130.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="330" y1="200" x2="436" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="393.6" cy="140.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="393.6" y="145.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="330" y1="200" x2="436" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="361.8" cy="200.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="361.8" y="205.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><rect x="20" y="26" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="47" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₁</text><text x="70" y="65" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">جو دلیده</text><rect x="20" y="126" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="147" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₂</text><text x="70" y="165" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">مغزیجات</text><rect x="20" y="226" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="247" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₃</text><text x="70" y="265" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">میوهٔ خشک</text><rect x="230" y="76" width="100" height="48" rx="11" style="fill:#7fd8ee;fill-opacity:0.16;stroke:#7fd8ee;stroke-width:1.6"/><text x="280" y="97" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Z₁</text><text x="280" y="115" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">پایه</text><rect x="230" y="176" width="100" height="48" rx="11" style="fill:#7fd8ee;fill-opacity:0.16;stroke:#7fd8ee;stroke-width:1.6"/><text x="280" y="197" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Z₂</text><text x="280" y="215" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">میوه‌ای</text><rect x="440" y="76" width="100" height="48" rx="11" style="fill:rgb(160,200,90);fill-opacity:0.16;stroke:rgb(160,200,90);stroke-width:1.6"/><text x="490" y="97" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">E₁</text><text x="490" y="115" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">کلاسیک</text><rect x="440" y="176" width="100" height="48" rx="11" style="fill:rgb(160,200,90);fill-opacity:0.16;stroke:rgb(160,200,90);stroke-width:1.6"/><text x="490" y="197" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">E₂</text><text x="490" y="215" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">موسلی میوه‌ای</text></svg></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>جریان‌های تولید دومرحله‌ای را با <b>گراف‌های گوزینتو</b> و <b>ماتریس‌های ضرورت</b> توصیف کنید</li>
+                <li>ضرورت مواد خام و محصولات میانی را برای یک <b>پلان تولید</b> حساب کنید و برعکس، از موجودی‌ها به تولید پی ببرید</li>
+                <li><b>مصارف</b>، <b>عاید</b>، <b>سهم پوشش</b> و <b>مفاد</b> را با ماتریس‌ها و وکتورها حساب کنید</li>
+                <li>یک <b>جدول ورودی–خروجی</b> را به ماتریس تکنالوژی تبدیل کنید و با <b>معکوس لئونتیف</b> تولید لازم را معلوم کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="7" data-ph="عنصر"><p class="b-q-text">$\begin{pmatrix} 1 & 2 \\ 3 & 0 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$: عنصر بالایی؟</p><div class="b-sol"><p>$1 + 6$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="عنصر"><p class="b-q-text">$(1 \;\; 1) \cdot \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$: عنصر دوم؟</p><div class="b-sol"><p>$1 \cdot 2 + 1 \cdot 1$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="عنصر"><p class="b-q-text">معکوس $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$: عنصر بالا راست؟</p><div class="b-sol"><p>$ad - bc = 1$، پس $-b = -1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">در بسته چه می‌رود؟</div>
+            <div class="b-text"><p>گراف گوزینتوی بالا را بخوانید: یک بستهٔ کلاسیک از 2 واحد مقدار «پایه» و 1 واحد مقدار «میوه‌ای» ساخته می‌شود، یک واحد مقدار «پایه» از 4 واحد مقدار جو دلیده و 1 واحد مقدار مغزیجات …</p>
+                <ul><li>در یک بستهٔ کلاسیک چند واحد مقدار جو دلیده است؟ همهٔ راه‌ها را از $R_1$ تا $E_1$ دنبال کنید.</li><li>راه محاسبهٔ شما با ضرب ماتریس‌ها چه ارتباطی دارد؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">آیا به صرفه است؟</div>
+            <div class="b-text"><p>یک بستهٔ کلاسیک به 25 یورو فروخته می‌شود. جو دلیده فی واحد مقدار 0,50 یورو، مغزیجات 2 یورو و میوهٔ خشک 1,50 یورو قیمت دارد. مصارف مخلوط کردن و بسته‌بندی هم اضافه می‌شود.</p>
+                <ul><li>فی بسته کدام مصارف پیش می‌آیند؟ برای محاسبهٔ مفاد هنوز چه چیزی کم دارید؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">برق برای فابریکهٔ برق</div>
+            <div class="b-text"><p>یک فابریکهٔ برق خودش برق لازم دارد، یک فابریکهٔ فولاد برای ماشین‌هایش فولاد لازم دارد، و هر دو به یکدیگر تحویل می‌دهند.</p>
+                <ul><li>اگر خانواده‌ها بخواهند 100 واحد برق بخرند: آیا کافی است که 100 واحد تولید شود؟</li></ul></div>
+            <span class="b-pair">درس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="گراف‌های گوزینتو و تولید چندمرحله‌ای" data-toc-k="1" data-toc-short="1 گوزینتو">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>گراف‌های گوزینتو و تولید چندمرحله‌ای</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>در یک بستهٔ کلاسیک 2 واحد مقدار «پایه» هر کدام با 4 واحد مقدار جو دلیده و 1 واحد مقدار «میوه‌ای» با 2 واحد مقدار جو دلیده است: $2 \cdot 4 + 1 \cdot 2 = 10$ واحد مقدار.
+                این سطر $R_1$ ماتریس «مادهٔ خام–محصول میانی» ضرب ستون $E_1$ ماتریس «محصول میانی–محصول نهایی» است، یعنی یک عنصر حاصل ضرب ماتریس‌ها.</p></div></div>
+            <div class="b-text"><p>عددهای روی تیرهای یک <b>گراف گوزینتو</b> را در <b>ماتریس‌های ضرورت</b> جمع می‌کنند: سطرها به آنچه وارد می‌شود تعلق دارند، ستون‌ها به آنچه ساخته می‌شود.
+                یک <b>پلان تولید</b> $\vec{p}$ نشان می‌دهد که چند محصول نهایی ساخته می‌شود. اگر از طرف چپ در ماتریس‌های ضرورت ضرب کنیم، ضرورت هر مرحله به دست می‌آید.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تولید دومرحله‌ای</div>
+                <div class="b-text">
+                    <p>$M_{RZ}$: مواد خام فی محصول میانی؛ $M_{ZE}$: محصولات میانی فی محصول نهایی؛ <b>ماتریس ضرورت کل</b> $M_{RE} = M_{RZ} \cdot M_{ZE}$: مواد خام فی محصول نهایی.</p>
+                    <p>ضرورت برای پلان تولید $\vec{p}$: محصولات میانی $\vec{z} = M_{ZE} \cdot \vec{p}$، مواد خام $\vec{r} = M_{RE} \cdot \vec{p} = M_{RZ} \cdot \vec{z}$.</p>
+                    <p><b>برعکس:</b> از موجودی‌های $\vec{z}$ نتیجه می‌شود $\vec{p} = M_{ZE}^{-1} \cdot \vec{z}$، اگر $M_{ZE}$ مربعی و معکوس‌پذیر باشد. در غیر آن یک سیستم معادلات را حل کنید و بررسی کنید که آیا جور می‌آید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>نام:</b> «گوزینتو» شوخی‌ای از محقق مدیریت اندرو واژونی است که از یک ریاضی‌دان ساختگی ایتالیایی به نام «زپارتزات گوزینتو» نقل قول می‌کرد: <i>the part that goes into</i>، یعنی قطعه‌ای که داخل می‌رود.</p>
+            <p class="b-note"><b>ترتیب:</b> $M_{RZ} \cdot M_{ZE}$ هم‌خوان است (محصولات میانی در وسط)، $M_{ZE} \cdot M_{RZ}$ نیست.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · یک گراف گوزینتو با پلان تولید</div>
+        <p class="b-help" style="margin:0 0 12px">مثال دوم، یک فابریکهٔ چاکلیت. پلان تولید را تنظیم کنید: گراف ضرورت هر مرحله را نشان می‌دهد. در این بخش ماتریس‌ها به طور کوتاه $A = M_{RZ}$، $B = M_{ZE}$ و $C = M_{RE}$ نامیده می‌شوند.</p>
+        <div data-widget="verflechtung"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · سفارش</div>
+            <div class="b-text"><p>کارگاه باید 30 بستهٔ کلاسیک و 20 بستهٔ موسلی میوه‌ای تحویل دهد. $M_{RE}$ و ضرورت را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$M_{RZ} = \begin{pmatrix} 4 & 2 \\ 1 & 1 \\ 0 & 2 \end{pmatrix}$، $M_{ZE} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$، $M_{RE} = M_{RZ} \cdot M_{ZE} = \begin{pmatrix} 10 & 8 \\ 3 & 3 \\ 2 & 4 \end{pmatrix}$.</p>
+                <p>$\vec{z} = M_{ZE} \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} 80 \\ 70 \end{pmatrix}$، <span class="b-res">$\vec{r} = M_{RE} \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} 460 \\ 150 \\ 140 \end{pmatrix}$</span> واحد مقدار جو دلیده، مغزیجات و میوهٔ خشک.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · آیا گدام بدون باقی‌مانده مصرف می‌شود؟</div>
+            <div class="b-text"><p>در گدام 520 واحد مقدار جو دلیده، 165 واحد مقدار مغزیجات و 170 واحد مقدار میوهٔ خشک است. آیا همه را بدون باقی‌مانده به موسلی تبدیل کرده می‌توانیم؟</p></div>
+            <div class="b-sol"><p>$M_{RE} \cdot \vec{p} = \vec{r}$: از $10a + 8b = 520$ و $3a + 3b = 165$ نتیجه می‌شود $a = 40$، $b = 15$.</p>
+                <p>سطر سوم: $2 \cdot 40 + 4 \cdot 15 = 140 \neq 170$. <span class="b-res">بدون باقی‌مانده ممکن نیست: 30 واحد مقدار میوهٔ خشک باقی می‌ماند.</span> سه معادله، دو مجهول: سیستم بیش از حد معین است.</p></div>
+        </div>
+    </div>
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>از $M_{RE}$ بخوانید: یک بستهٔ موسلی میوه‌ای چند واحد مقدار مغزیجات لازم دارد؟ آن را با راه‌های گراف گوزینتو تأیید کنید.</p></div>
+            <div class="b-sol"><p>$m_{22} = 3$: از راه «پایه» $1 \cdot 1 = 1$، از راه «میوه‌ای» $1 \cdot 2 = 2$، با هم 3.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ضرورت مواد خام را برای 50 بستهٔ کلاسیک و 10 بستهٔ موسلی میوه‌ای حساب کنید.</p></div>
+            <div class="b-sol"><p>$M_{RE} \cdot \begin{pmatrix} 50 \\ 10 \end{pmatrix} = \begin{pmatrix} 580 \\ 180 \\ 140 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>در گدام میانی 80 واحد مقدار «پایه» و 70 واحد مقدار «میوه‌ای» است. کدام پلان تولید هر دو را کاملاً مصرف می‌کند؟ با $M_{ZE}^{-1}$ حساب کنید.</p></div>
+            <div class="b-sol"><p>$M_{ZE}^{-1} = \tfrac13 \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$، $\vec{p} = \tfrac13 \begin{pmatrix} 160 - 70 \\ -80 + 140 \end{pmatrix} = \begin{pmatrix} 30 \\ 20 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای $M_{RZ} = \begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix}$ و $M_{ZE} = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 4 \end{pmatrix}$ یک گراف گوزینتو رسم کنید. چند مادهٔ خام، محصول میانی و محصول نهایی وجود دارد؟ $M_{RE}$ را حساب کنید.</p></div>
+            <div class="b-sol"><p>2 مادهٔ خام، 2 محصول میانی، 3 محصول نهایی. $M_{RE} = \begin{pmatrix} 2 & 1 & 0 \\ 4 & 5 & 12 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برای کدام موجودی‌های $r_1$، $r_2$ و $r_3$ از جو دلیده، مغزیجات و میوهٔ خشک گدام بدون باقی‌مانده مصرف می‌شود؟ با حذف کردن $a$ و $b$ از $\vec{r} = M_{RE} \cdot \begin{pmatrix} a \\ b \end{pmatrix}$ یک شرط به دست آورید.</p></div>
+            <div class="b-hint"><p>از سطر اول و دوم، $a$ و $b$ را با $r_1$ و $r_2$ بیان کنید، بعد در سطر سوم قرار دهید.</p></div>
+            <div class="b-sol"><p>از $10a + 8b = r_1$ و $3a + 3b = r_2$ نتیجه می‌شود $a = \tfrac{3r_1 - 8r_2}{6}$ و $b = \tfrac{10r_2 - 3r_1}{6}$.</p>
+                <p>سطر سوم: $r_3 = 2a + 4b = \tfrac{6r_1 - 16r_2 + 40r_2 - 12r_1}{6} = 4r_2 - r_1$. <span class="b-res">بدون باقی‌مانده دقیقاً وقتی که $r_3 = 4r_2 - r_1$ باشد</span> و در عین حال $a, b \ge 0$. امتحان با مثال 2: $4 \cdot 165 - 520 = 140$، اما در گدام 170 است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="10" data-ph="واحد"><p class="b-q-text">در یک بستهٔ کلاسیک چند واحد مقدار جو دلیده است؟</p><div class="b-sol"><p>$2 \cdot 4 + 1 \cdot 2$</p></div></div>
+        <div class="b-q" data-ans="140" data-ph="واحد"><p class="b-q-text">سفارش 30 بستهٔ کلاسیک و 20 بستهٔ موسلی میوه‌ای چند واحد مقدار میوهٔ خشک لازم دارد؟</p><div class="b-sol"><p>$2 \cdot 30 + 4 \cdot 20$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">ماتریس ضرورت کل …</p><div class="b-mc"><button>$M_{RZ} \cdot M_{ZE}$</button><button>$M_{ZE} \cdot M_{RZ}$</button><button>$M_{RZ} + M_{ZE}$</button></div><div class="b-sol"><p>مواد خام در طرف چپ، محصولات نهایی در طرف راست</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="مصارف، عاید و مفاد" data-toc-k="2" data-toc-short="2 مصارف">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>حساب مصارف در زنجیره‌های تولید خطی</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مصارف مواد خام فی بسته: جو دلیده، مغزیجات و میوهٔ خشک فی واحد مقدار 0,50 یورو، 2 یورو و 1,50 یورو قیمت دارند. برای یک بستهٔ کلاسیک این می‌شود
+                $0{,}5 \cdot 10 + 2 \cdot 3 + 1{,}5 \cdot 2 = 14$ یورو: <b>وکتور سطری</b> مصارف ضرب ستون $E_1$ از $M_{RE}$.</p></div></div>
+            <div class="b-text"><p>مصارف در هر مرحله پیش می‌آیند: برای مواد خام، برای ساختن محصولات میانی و برای تکمیل محصولات نهایی. وکتورهای مصارف را به شکل سطر می‌نویسند،
+                زیرا <b>از طرف چپ</b> در ماتریس‌های ضرورت ضرب می‌شوند. این‌طور <b>مصارف متغیر فی دانهٔ</b> هر محصول نهایی به دست می‌آید. به آن <b>مصارف ثابت</b> هم اضافه می‌شود که به مقدار تولید وابسته نیست.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · مصارف، عاید، مفاد</div>
+                <div class="b-text">
+                    <p><b>مصارف متغیر فی دانه:</b> $\vec{k}_v = \vec{k}_R \cdot M_{RE} + \vec{k}_Z \cdot M_{ZE} + \vec{k}_E$ (همه وکتورهای سطری)</p>
+                    <p><b>مصارف کل</b> $K = \vec{k}_v \cdot \vec{p} + K_{\text{fix}}$؛ <b>عاید</b> $E = \vec{e} \cdot \vec{p}$ با وکتور قیمت‌ها $\vec{e}$؛ <b>مفاد</b> $G = E - K$</p>
+                    <p><b>سهم پوشش فی دانه:</b> $\vec{d} = \vec{e} - \vec{k}_v$؛ این سهم مصارف ثابت را «می‌پوشاند». $G = \vec{d} \cdot \vec{p} - K_{\text{fix}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>سطر یا ستون؟</b> مقدارها ستون اند (از راست اضافه می‌شوند)، قیمت‌ها و مصارف سطر اند (در طرف چپ قرار دارند). آن‌گاه همهٔ حاصل ضرب‌ها هم‌خوان اند.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · مصارف فی دانه</div>
+            <div class="b-text"><p>مصارف ساختن: «پایه» 1 یورو و «میوه‌ای» 1,50 یورو فی واحد مقدار؛ بسته‌بندی: کلاسیک 2 یورو و موسلی میوه‌ای 2,50 یورو فی بسته. $\vec{k}_v$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$\vec{k}_R \cdot M_{RE} = (0{,}5 \;\; 2 \;\; 1{,}5) \cdot \begin{pmatrix} 10 & 8 \\ 3 & 3 \\ 2 & 4 \end{pmatrix} = (14 \;\; 16)$، $\vec{k}_Z \cdot M_{ZE} = (1 \;\; 1{,}5) \cdot \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = (3{,}5 \;\; 4)$.</p>
+                <p><span class="b-res">$\vec{k}_v = (14 + 3{,}5 + 2 \;\;\; 16 + 4 + 2{,}5) = (19{,}5 \;\; 22{,}5)$</span> یورو فی بسته.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · مفاد</div>
+            <div class="b-text"><p>قیمت‌ها 25 یورو و 30 یورو، مصارف ثابت 250 یورو. مفاد سفارش 30 و 20 بسته چقدر است؟</p></div>
+            <div class="b-sol"><p>سهم‌های پوشش: $\vec{d} = (25 - 19{,}5 \;\;\; 30 - 22{,}5) = (5{,}5 \;\; 7{,}5)$.</p>
+                <p><span class="b-res">$G = 5{,}5 \cdot 30 + 7{,}5 \cdot 20 - 250 = 165 + 150 - 250 = 65$ یورو</span>. امتحان: عاید 1350 یورو، مصارف $19{,}5 \cdot 30 + 22{,}5 \cdot 20 + 250 = 1285$ یورو.</p></div>
+        </div>
+    </div>
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>مصارف مواد خام سفارش مثال 1 را به دو راه حساب کنید: با $\vec{k}_R \cdot \vec{r}$ و با $(\vec{k}_R \cdot M_{RE}) \cdot \vec{p}$.</p></div>
+            <div class="b-sol"><p>$(0{,}5 \;\; 2 \;\; 1{,}5) \cdot \begin{pmatrix} 460 \\ 150 \\ 140 \end{pmatrix} = 230 + 300 + 210 = 740$ یورو و $(14 \;\; 16) \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = 420 + 320 = 740$ یورو ✓ (خاصیت اتحادی)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اگر تنها کلاسیک تولید شود، تولید از چند بسته به بعد به صرفه است؟ و اگر تنها موسلی میوه‌ای؟</p></div>
+            <div class="b-sol"><p>کلاسیک: $5{,}5 \cdot a &gt; 250 \Rightarrow a \ge 46$. موسلی میوه‌ای: $7{,}5 \cdot b &gt; 250 \Rightarrow b \ge 34$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>قیمت مغزیجات از 2 یورو به 3 یورو فی واحد مقدار بالا می‌رود. مصارف متغیر فی بسته چقدر بالا می‌روند؟ جواب را مستقیم از $M_{RE}$ بخوانید.</p></div>
+            <div class="b-sol"><p>سطر «مغزیجات» از $M_{RE}$ برابر $(3 \;\; 3)$ است: هر بسته $3 \cdot 1 = 3$ یورو گران‌تر می‌شود، $\vec{k}_v = (22{,}5 \;\; 25{,}5)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>کارگاه در هر هفته حد اکثر 520 واحد مقدار جو دلیده به دست آورده می‌تواند، باقی همه به اندازهٔ کافی موجود است. هر قدر تولید کند، فروخته می‌شود. کدام پلان تولید بیشترین مفاد را می‌آورد؟ با سهم پوشش <b>فی واحد مقدار جو دلیده</b> دلیل بیاورید.</p></div>
+            <div class="b-hint"><p>کلاسیک 10 واحد مقدار جو دلیده لازم دارد و 5,50 یورو سهم پوشش می‌آورد، موسلی میوه‌ای 8 واحد مقدار و 7,50 یورو.</p></div>
+            <div class="b-sol"><p>فی واحد مقدار جو دلیده: کلاسیک $\tfrac{5{,}5}{10} = 0{,}55$ یورو، موسلی میوه‌ای $\tfrac{7{,}5}{8} \approx 0{,}94$ یورو. پس تنها موسلی میوه‌ای: $b = 520 \div 8 = 65$ بسته،
+                <span class="b-res">$G = 7{,}5 \cdot 65 - 250 = 237{,}50$ یورو</span>. تنها با کلاسیک فقط $5{,}5 \cdot 52 - 250 = 36$ یورو می‌شد.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="22,5" data-ph="یورو"><p class="b-q-text">مصارف متغیر یک بستهٔ موسلی میوه‌ای؟</p><div class="b-sol"><p>$16 + 4 + 2{,}5$</p></div></div>
+        <div class="b-q" data-ans="65" data-ph="یورو"><p class="b-q-text">مفاد برای 30 بستهٔ کلاسیک و 20 بستهٔ موسلی میوه‌ای، با مصارف ثابت 250 یورو؟</p><div class="b-sol"><p>$165 + 150 - 250$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="مدل لئونتیف" data-toc-k="3" data-toc-short="3 لئونتیف">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>مدل لئونتیف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>دو سکتور، انرژی $S_1$ و صنعت $S_2$، به یکدیگر و به بازار تحویل می‌دهند. در یک سال (به واحد مقدار) داریم:</p>
+                <div class="b-table-wrap"><table class="b-table"><thead><tr><th>از ↓ به ←</th><th>$S_1$</th><th>$S_2$</th><th>مصرف</th><th>تولید</th></tr></thead>
+                    <tbody><tr><th>$S_1$</th><td>20</td><td>60</td><td>120</td><td>200</td></tr><tr><th>$S_2$</th><td>40</td><td>30</td><td>80</td><td>150</td></tr></tbody></table></div>
+                <p>هر سطر جور می‌آید: $20 + 60 + 120 = 200$. از 200 واحد مقدار انرژی فقط 120 برای بازار می‌ماند، باقی در خود جریان تولید مصرف می‌شود.</p></div></div>
+            <div class="b-text"><p>واسیلی لئونتیف فرض کرد که هر سکتور ورودی‌های تولید خود را <b>متناسب</b> با تولید خود لازم دارد. $S_2$ برای 150 واحد مقدار صنعت به 60 واحد مقدار انرژی نیاز دارد، پس برای یک واحد مقدار $a_{12} = \tfrac{60}{150} = 0{,}4$.
+                این سهم‌ها <b>ماتریس تکنالوژی</b> $A$ را می‌سازند. آن‌گاه تولید $\vec{x}$ از مصرف خودی $A \cdot \vec{x}$ و آنچه به بازار می‌رود، یعنی <b>تقاضای نهایی</b> $\vec{y}$، تشکیل می‌شود.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · مدل لئونتیف</div>
+                <div class="b-text">
+                    <p><b>ماتریس تکنالوژی:</b> $a_{ij} = \dfrac{x_{ij}}{x_j}$، یعنی تحویل از $S_i$ به $S_j$ تقسیم بر تولید سکتور <b>گیرندهٔ</b> $S_j$ (ستون به ستون تقسیم کنید).</p>
+                    <p>$\vec{x} = A \cdot \vec{x} + \vec{y} \iff (E - A) \cdot \vec{x} = \vec{y}$. اگر $E - A$ معکوس‌پذیر باشد: $\vec{x} = (E - A)^{-1} \cdot \vec{y}$ با <b>معکوس لئونتیف</b> $(E - A)^{-1}$.</p>
+                    <p>عنصر $l_{ij}$ آن نشان می‌دهد که اگر تقاضای نهایی برای $S_j$ یک واحد مقدار بالا رود، $S_i$ چقدر بیشتر باید تولید کند.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>دام:</b> کسی که سطر به سطر بر تولید خود تقسیم کند، ماتریس کاملاً دیگری به دست می‌آورد. تقسیم بر تولید سکتوری است که ستون زیر آن قرار دارد.</p>
+            <p class="b-note"><b>تقاضای نهایی، مصرف، تحویل به بازار</b> یک معنا دارند: آنچه از چرخهٔ تولید بیرون می‌رود.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · یک اقتصاد با سه سکتور</div>
+        <p class="b-help" style="margin:0 0 12px">تقاضای نهایی را تنظیم کنید. این بخش تولید لازم را با معکوس لئونتیف حساب می‌کند و جدول ورودی–خروجی را پر می‌کند. ببینید که چگونه تقاضای بیشتر در یک سکتور هر سه سکتور را به حرکت می‌آورد.</p>
+        <div data-widget="leontief"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · ماتریس تکنالوژی</div>
+            <div class="b-text"><p>$A$ را از جدول معلوم کنید و $(E - A) \cdot \vec{x} = \vec{y}$ را بررسی کنید.</p></div>
+            <div class="b-sol"><p>ستون $S_1$ تقسیم بر 200، ستون $S_2$ تقسیم بر 150: $A = \begin{pmatrix} 0{,}1 & 0{,}4 \\ 0{,}2 & 0{,}2 \end{pmatrix}$.</p>
+                <p>$\begin{pmatrix} 0{,}9 & -0{,}4 \\ -0{,}2 & 0{,}8 \end{pmatrix} \cdot \begin{pmatrix} 200 \\ 150 \end{pmatrix} = \begin{pmatrix} 180 - 60 \\ -40 + 120 \end{pmatrix} = \begin{pmatrix} 120 \\ 80 \end{pmatrix}$ ✓ <span class="b-res">درست ستون مصرف</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · تقاضای نو</div>
+            <div class="b-text"><p>سال آینده بازار 150 واحد مقدار انرژی و 100 واحد مقدار صنعت می‌خواهد. چقدر باید تولید شود؟</p></div>
+            <div class="b-sol"><p>$\det(E - A) = 0{,}72 - 0{,}08 = 0{,}64$، $(E - A)^{-1} = \tfrac{1}{0{,}64} \begin{pmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}9 \end{pmatrix} = \begin{pmatrix} 1{,}25 & 0{,}625 \\ 0{,}3125 & 1{,}40625 \end{pmatrix}$.</p>
+                <p><span class="b-res">$\vec{x} = (E - A)^{-1} \cdot \begin{pmatrix} 150 \\ 100 \end{pmatrix} = \begin{pmatrix} 250 \\ 187{,}5 \end{pmatrix}$</span>. برای 30 واحد مقدار انرژی بیشتر در بازار، $S_1$ باید 50 واحد مقدار بیشتر تولید کند.</p></div>
+        </div>
+    </div>
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>عنصرهای $a_{21} = 0{,}2$ و $l_{12} = 0{,}625$ را در زمینهٔ مسئله تفسیر کنید.</p></div>
+            <div class="b-sol"><p>$a_{21}$: سکتور $S_1$ برای یک واحد مقدار انرژی 0,2 واحد مقدار از صنعت لازم دارد. $l_{12}$: اگر تقاضای نهایی برای کالاهای صنعتی یک واحد مقدار بالا رود، تولید انرژی باید 0,625 واحد مقدار بالا رود، زیرا صنعت انرژی لازم دارد، و خود انرژی هم باز کمی.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>جدول ورودی–خروجی سال نو را از مثال 6 بسازید: تحویل‌ها $x_{ij} = a_{ij} \cdot x_j$، مصرف، تولید. بررسی کنید که هر سطر جور می‌آید.</p></div>
+            <div class="b-sol"><p>$S_1$: $0{,}1 \cdot 250 = 25$، $0{,}4 \cdot 187{,}5 = 75$، مصرف 150، مجموع 250 ✓. $S_2$: $0{,}2 \cdot 250 = 50$، $0{,}2 \cdot 187{,}5 = 37{,}5$، مصرف 100، مجموع 187,5 ✓.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>سکتور انرژی حد اکثر 300 واحد مقدار تولید کرده می‌تواند، صنعت ظرفیت کافی دارد. تقاضا برای کالاهای صنعتی 100 واحد مقدار می‌ماند. حد اکثر چقدر انرژی به بازار رفته می‌تواند؟</p></div>
+            <div class="b-sol"><p>$x_1 = 1{,}25 y_1 + 0{,}625 \cdot 100 \le 300 \Rightarrow y_1 \le 190$. <span class="b-res">حد اکثر 190 واحد مقدار انرژی.</span> آن‌گاه $x_2 = 0{,}3125 \cdot 190 + 140{,}625 = 200$ است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>به طور عموم برای دو سکتور نشان دهید: اگر مجموع هر ستون $A$ کوچک‌تر از 1 باشد و همهٔ $a_{ij} \ge 0$ باشند، آن‌گاه $\det(E - A) &gt; 0$ است و هیچ عنصر معکوس لئونتیف منفی نیست. این از نظر اقتصادی چه معنا دارد؟</p></div>
+            <div class="b-hint"><p>$\det(E - A) = (1 - a_{11})(1 - a_{22}) - a_{12} a_{21}$، و $a_{12} &lt; 1 - a_{22}$، $a_{21} &lt; 1 - a_{11}$.</p></div>
+            <div class="b-sol"><p>از $a_{12} &lt; 1 - a_{22}$ و $a_{21} &lt; 1 - a_{11}$ نتیجه می‌شود که $a_{12} a_{21} &lt; (1 - a_{11})(1 - a_{22})$، پس $\det(E - A) &gt; 0$.
+                معکوس $\tfrac{1}{\det} \begin{pmatrix} 1 - a_{22} & a_{12} \\ a_{21} & 1 - a_{11} \end{pmatrix}$ فقط عنصرهای $\ge 0$ دارد.</p>
+                <p>از نظر اقتصادی: هر سکتور برای یک واحد مقدار در مجموع کمتر از یک واحد مقدار ورودی لازم دارد. آن‌گاه <b>هر</b> تقاضای غیرمنفی با یک تولید غیرمنفی برآورده می‌شود؛ اقتصاد «تولیدی» است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="0,4" data-ph="a₁₂ ="><p class="b-q-text">$S_1$ به $S_2$ تعداد 60 واحد مقدار تحویل می‌دهد و تولید $S_2$ برابر 150 واحد مقدار است. $a_{12}$ چقدر است؟</p><div class="b-sol"><p>$\tfrac{60}{150}$</p></div></div>
+        <div class="b-q" data-ans="187,5" data-tol="0.01" data-ph="واحد"><p class="b-q-text">تولید صنعت با تقاضای نهایی 150 واحد مقدار انرژی و 100 واحد مقدار صنعت؟</p><div class="b-sol"><p>$0{,}3125 \cdot 150 + 1{,}40625 \cdot 100$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>یک شرکت از 2 مادهٔ خام مستقیماً 2 محصول می‌سازد: $M_{RE} = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$. از 110 واحد مقدار $R_1$ و 140 واحد مقدار $R_2$ از هر محصول چقدر بدون باقی‌مانده ساخته می‌شود؟</p></div>
+            <div class="b-sol"><p>$M_{RE}^{-1} = \tfrac{1}{10} \begin{pmatrix} 4 & -1 \\ -2 & 3 \end{pmatrix}$، $\vec{p} = \tfrac{1}{10} \begin{pmatrix} 440 - 140 \\ -220 + 420 \end{pmatrix} = \begin{pmatrix} 30 \\ 20 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل W2.1:</b> دلیل بیاورید که چرا $\vec{k}_R \cdot (M_{RZ} \cdot \vec{z}) = (\vec{k}_R \cdot M_{RZ}) \cdot \vec{z}$ صدق می‌کند و دو طرف آن در زمینهٔ مسئله چه معنا دارند.</p></div>
+            <div class="b-sol"><p>خاصیت اتحادی ضرب ماتریس‌ها. طرف چپ: اول ضرورت مواد خام $\vec{r}$، بعد مصارف آن. طرف راست: اول مصارف مواد خام فی محصول میانی، بعد ضرب تعداد. هر دو همان مصارف مواد خام اند.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با بخش آموزشی 7:</b> اگر قرار باشد $b$ بسته فروخته شود (تقاضا)، قیمت موسلی میوه‌ای تا $e_2 = 30 - 0{,}1\,b$ یورو پایین آورده می‌شود. برای کدام $b$ مفاد تنها از موسلی میوه‌ای بیشترین است؟</p></div>
+            <div class="b-sol"><p>$G(b) = (30 - 0{,}1 b - 22{,}5) \cdot b - 250 = 7{,}5 b - 0{,}1 b^2 - 250$، $G'(b) = 7{,}5 - 0{,}2 b = 0$: $b = 37{,}5$، یعنی 37 یا 38 بسته. آن‌گاه $G(37{,}5) = 281{,}25 - 140{,}625 - 250 \approx -109{,}4$ یورو است: حتی در بهترین حالت ضرر باقی می‌ماند؛ موسلی میوه‌ای به تنهایی مصارف ثابت را نمی‌پوشاند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>سؤال باز:</b> یک اقتصاد کوچک با دو سکتور از محیط خود بسازید (مثلاً نانوایی و آسیاب). یک جدول ورودی–خروجی بسازید، $A$ و معکوس لئونتیف را حساب کنید، و تولید را برای یک تقاضای نو که خود انتخاب می‌کنید معلوم کنید. بررسی کنید که آیا اقتصاد شما تولیدی است.</p></div>
+            <div class="b-sol"><p>مثلاً: آسیاب 30 به خودش (تخم برای کشت)، 50 به نانوایی و 20 به بازار تحویل می‌دهد (تولید 100)؛ نانوایی 10 به آسیاب، 0 به خودش و 90 به بازار تحویل می‌دهد (تولید 100).
+                $A = \begin{pmatrix} 0{,}3 & 0{,}5 \\ 0{,}1 & 0 \end{pmatrix}$، مجموع ستون‌ها 0,4 و 0,5: تولیدی. محاسبهٔ خود را با $(E - A) \cdot \vec{x} = \vec{y}$ بررسی کنید.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: لئونتیف و جدول ورودی–خروجی" data-toc-k="ف" data-toc-short="لئونتیف">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">یک ماتریس برای یک اقتصاد ملی</span></div>
+    <h2>واسیلی لئونتیف</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>واسیلی لئونتیف در سال 1905 در مونیخ به دنیا آمد، در سنت پترزبورگ بزرگ شد، در برلین دکتورا گرفت و در سال 1931 به ایالات متحدهٔ امریکا رفت. در سال 1936 جدولی نشر کرد که در آن اقتصاد ایالات متحده
+                به سکتورهای زیاد تقسیم شده بود، با همهٔ تحویل‌ها میان آن‌ها. برای محاسبه با آن باید سیستم‌های معادلات بزرگ حل می‌شدند؛ کاری برای نخستین ماشین‌های حساب.</p>
+            <p>لئونتیف برای تحلیل ورودی–خروجی در سال 1973 جایزهٔ نوبل اقتصاد را گرفت. امروز ادارات احصائیه، در آلمان ادارهٔ احصائیهٔ فدرال، این نوع جدول‌ها را به طور منظم نشر می‌کنند.
+                با آن‌ها مثلاً تخمین می‌زنند که چند جای کار یا چقدر CO₂ به یک تقاضای اضافی وابسته است.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> Wassily Leontief: Quantitative Input and Output Relations in the Economic System of the United States. The Review of Economic Statistics 18 (3)، 1936، صفحه‌های 105–125 · آرشیف جایزهٔ نوبل، اقتصاد 1973.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>ضرورت</h4><p>$M_{RE} = M_{RZ} \cdot M_{ZE}$، $\vec{z} = M_{ZE}\,\vec{p}$، $\vec{r} = M_{RE}\,\vec{p}$</p></div>
+        <div><p>30 و 20 بسته: $\vec{r} = (460;\ 150;\ 140)$</p></div></div>
+    <div class="b-rueck"><div><h4>برعکس</h4><p>$\vec{p} = M_{ZE}^{-1}\,\vec{z}$ یا سیستم معادلات؛ بیش از حد معین: بررسی کنید که جور می‌آید یا نه</p></div>
+        <div><p>گدام: 30 واحد مقدار میوهٔ خشک باقی می‌ماند</p></div></div>
+    <div class="b-rueck"><div><h4>مصارف</h4><p>$\vec{k}_v = \vec{k}_R M_{RE} + \vec{k}_Z M_{ZE} + \vec{k}_E$، $G = (\vec{e} - \vec{k}_v)\,\vec{p} - K_{\text{fix}}$</p></div>
+        <div><p>$\vec{k}_v = (19{,}5 \;\; 22{,}5)$، $G = 65$ €</p></div></div>
+    <div class="b-rueck"><div><h4>لئونتیف</h4><p>$a_{ij} = \tfrac{x_{ij}}{x_j}$، $(E - A)\,\vec{x} = \vec{y}$، $\vec{x} = (E - A)^{-1}\,\vec{y}$</p></div>
+        <div><p>150 واحد مقدار انرژی و 100 واحد مقدار صنعت برای بازار: $\vec{x} = \begin{pmatrix} 250 \\ 187{,}5 \end{pmatrix}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="4" data-ph="واحد"><p class="b-q-text">یک بستهٔ موسلی میوه‌ای چند واحد مقدار میوهٔ خشک لازم دارد (عنصر $m_{32}$ از $M_{RE}$)؟</p><div class="b-sol"><p>$0 \cdot 1 + 2 \cdot 2$</p></div></div>
+            <div class="b-q" data-ans="7,5" data-ph="یورو"><p class="b-q-text">سهم پوشش یک بستهٔ موسلی میوه‌ای (قیمت 30 یورو، مصارف متغیر 22,50 یورو)؟</p><div class="b-sol"><p>$30 - 22{,}5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">در ماتریس تکنالوژی هر تحویل تقسیم می‌شود بر تولید …</p><div class="b-mc"><button>سکتور دهنده.</button><button>سکتور گیرنده.</button><button>همهٔ سکتورها با هم.</button></div><div class="b-sol"><p>ستون به ستون</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="250" data-ph="واحد"><p class="b-q-text">تولید انرژی با تقاضای نهایی 150 واحد مقدار انرژی و 100 واحد مقدار صنعت؟</p><div class="b-sol"><p>$1{,}25 \cdot 150 + 0{,}625 \cdot 100$</p></div></div>
+            <div class="b-q" data-ans="190" data-ph="واحد"><p class="b-q-text">حد اکثر 300 واحد مقدار انرژی، تقاضای صنعت 100 واحد مقدار: چقدر انرژی به بازار رفته می‌تواند؟</p><div class="b-sol"><p>$1{,}25 y_1 + 62{,}5 \le 300$</p></div></div>
+            <div class="b-q" data-ans="30" data-ph="واحد"><p class="b-q-text">در گدام 520، 165 و 170 واحد مقدار است: چند واحد مقدار میوهٔ خشک باقی می‌ماند؟</p><div class="b-sol"><p>$170 - 140$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تمرین Abitur</span><span class="b-lab-what">زنجیرهٔ تولید، مصارف، سهم پوشش</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-leontief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تمرین Abitur کورس پیشرفته</span><span class="b-lab-what">مدل لئونتیف</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-drehung-verflechtung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">زنجیره‌های تولید</span><span class="b-lab-what">تمرین گراف‌های گوزینتو</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Berufliches Gymnasium صنف 13، کورس پیشرفته · بخش انتخابی 2 مطابق نصاب تعلیمی ریاضی Berufliches Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-prs/gy11lk.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-prs/bgy13lk.js"></script>
+</body>
+</html>
