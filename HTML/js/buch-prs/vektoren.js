@@ -31,6 +31,22 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-13)
 
         // book prs-14 mathegy12-prs:
+        // skalarprodukt, kreuzprodukt (lb7-1): Skalarprodukt = ضرب سکالری (the German ∘ stays), Vektorprodukt = ضرب وکتوری,
+        // spitzer / stumpfer Winkel = زاویهٔ حاده / منفرجه (gy5), Flächeneinheit = واحد مساحت
+        'spitzer Winkel': 'زاویهٔ حاده', 'orthogonal': 'عمود', 'stumpfer Winkel': 'زاویهٔ منفرجه',
+        'Mit dem Nullvektor gibt es keinen Winkel.': 'با وکتور صفر هیچ زاویه‌ای وجود ندارد.',
+        'zwei Vektoren': 'دو وکتور', 'Dachfläche': 'مساحت بام', 'in der x-y-Ebene': 'در مستوی x-y', 'Dreieck': 'مثلث', 'Welche Fläche?': 'کدام سطح؟',
+        // pyramide (lb7-2): Grundfläche G, Mantel M, Oberfläche O = مساحت قاعده، سطح جانبی، مساحت تمام سطوح (os8; the German letters stay)
+        'Pyramide': 'هرم', 'Prisma (schief möglich)': 'منشور (مایل هم ممکن است)', 'Körper': 'جسم', 'Grundkante $a$': 'ضلع قاعده $a$', 'Höhe $h$': 'ارتفاع $h$',
+        'Verschiebung der Spitze in $x$': 'انتقال رأس در جهت $x$',
+        // winkel3d (lb7-2): Schnittwinkel = زاویهٔ تقاطع, Nebenwinkel = زاویهٔ مجاور, Projektion = تصویر
+        'Gerade – Gerade': 'خط مستقیم – خط مستقیم', 'Gerade – Ebene': 'خط مستقیم – مستوی', 'Ebene – Ebene': 'مستوی – مستوی', 'spitz': 'حاده',
+        'stumpfe Vektoren': 'وکتورها با زاویهٔ منفرجه', 'senkrecht': 'عمود', 'schräg': 'مایل', 'Dach und Boden': 'بام و زمین', 'Welcher Winkel?': 'کدام زاویه؟',
+        'Der Nullvektor hat keine Richtung, er liefert keinen Winkel.': 'وکتور صفر جهت ندارد و هیچ زاویه‌ای نمی‌دهد.',
+        // lot3d (lb7-3, lb8-1): Lotgerade = خط عمود, Lotfußpunkt = پای عمود, Spiegelpunkt = نقطهٔ انعکاس
+        'Punkt über E': 'نقطه بالای E', 'Ursprung': 'مبدأ', 'Punkt unter E': 'نقطه زیر E', 'Punkt in E': 'نقطه در E', 'Spiegelpunkt P′ zeigen': 'نشان دادن نقطهٔ انعکاس P′',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'ثابت $d$ در $\\vec{n} \\circ \\vec{x} = d$',
+        'Der Normalenvektor darf nicht der Nullvektor sein.': 'وکتور نورمال نباید وکتور صفر باشد.',
         // (end prs-14)
     },
     phrase: [
@@ -79,6 +95,46 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // (end prs-13)
 
         // book prs-14 mathegy12-prs:
+        // commas between two formulas of one line (also "$, also $")
+        ['$, $', '$، $'], ['$, also $', '$، پس $'],
+        // skalarprodukt (lb7-1)
+        [' (stumpf: das Skalarprodukt ist negativ)', ' (منفرجه: ضرب سکالری منفی است)'], [' (spitz: das Skalarprodukt ist positiv)', ' (حاده: ضرب سکالری مثبت است)'],
+        [' (parallel, gleiche Richtung)', ' (موازی، هم‌جهت)'],
+        // kreuzprodukt (lb7-1): the area keeps the German A
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.',
+            '$\\vec{u}$ و $\\vec{v}$ موازی اند: ضرب وکتوری وکتور صفر است و آن‌ها هیچ سطحی نمی‌سازند.'],
+        ['Probe: $(\\vec{u} \\times \\vec{v})', 'امتحان: $(\\vec{u} \\times \\vec{v})'], ['$ und $(\\vec{u} \\times \\vec{v}) \\circ \\vec{v} = ', '$ و $(\\vec{u} \\times \\vec{v}) \\circ \\vec{v} = '],
+        ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: ضرب وکتوری بر هر دو وکتور عمود است'], [' (im Bild verkürzt gezeichnet)', ' (در تصویر کوتاه‌تر رسم شده است)'],
+        ['Dreieck: $A = \\tfrac12\\,|', 'مثلث: $A = \\tfrac12\\,|'], ['Parallelogramm: $A = |', 'متوازی الاضلاع: $A = |'], [' Flächeneinheiten', ' واحد مساحت'],
+        // pyramide (lb7-2)
+        ['Grundfläche $G = ', 'مساحت قاعده $G = '], ['$, Spitze $S(', '$، رأس $S('], ['$, Höhe $h = ', '$، ارتفاع $h = '], ['$ (rot)', '$ (سرخ)'], ['Volumen $V = ', 'حجم $V = '],
+        ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · سطح جانبی (4 مثلث، هر کدام $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx '],
+        ['Oberfläche $O = ', 'مساحت تمام سطوح $O = '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · اگر رأس را به طور افقی انتقال دهید، حجم ثابت می‌ماند، ولی سطح جانبی نه.'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$، انتقال سطح بالایی $\\vec{w} = '],
+        ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ',
+            '$ (اصل کاوالیری: برای منشور مایل هم) · سطح جانبی (4 متوازی الاضلاع، هر کدام $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
+        // winkel3d (lb7-2)
+        ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.',
+            'وکتورهای جهت موازی اند: خط‌ها موازی یا منطبق اند و یک‌دیگر را زیر هیچ زاویه‌ای قطع نمی‌کنند.'],
+        ['Die Vektoren selbst schließen $', 'خود وکتورها زاویهٔ $'],
+        ['$ ein, also einen stumpfen Winkel. Die Geraden bilden den spitzen Nebenwinkel $180^\\circ - ', '$ را می‌سازند، یعنی یک زاویهٔ منفرجه. خط‌ها زاویهٔ مجاور حادهٔ $180^\\circ - '],
+        ['$; dafür steht der Betrag im Zähler.', '$ را می‌سازند؛ به همین دلیل قیمت مطلقه در صورت است.'],
+        ['Das Skalarprodukt ist $0$: Die Geraden schneiden sich senkrecht.', 'ضرب سکالری $0$ است: خط‌ها یک‌دیگر را به طور عمود قطع می‌کنند.'],
+        ['Das Skalarprodukt ist positiv, der Winkel zwischen den Vektoren ist schon spitz.', 'ضرب سکالری مثبت است و زاویهٔ میان وکتورها همین حالا حاده است.'],
+        ['Winkel zwischen $\\vec{u}$ und dem Normalenvektor: $\\cos\\alpha = ', 'زاویه میان $\\vec{u}$ و وکتور نورمال: $\\cos\\alpha = '],
+        ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi = ', 'زاویه با مستوی آن را تا $90^\\circ$ تکمیل می‌کند: $\\sin\\varphi = '],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '. ضرب سکالری $0$ است: $g$ با $E$ موازی است یا در $E$ قرار دارد.'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '. $\\vec{u}$ مضربی از $\\vec{n}$ است: $g$ بر $E$ عمود است.'],
+        ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '. خط‌چین زرد: تصویر $g$ روی مستوی.'],
+        ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', 'وکتورهای نورمال موازی اند: مستوی‌ها موازی یا منطبق اند.'],
+        ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'سفید: خط تقاطع $s$ با وکتور جهت $\\vec{n}_1 \\times \\vec{n}_2 = '],
+        ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$. زاویه عمود بر آن، میان دو خط رنگی در مستوی‌ها، اندازه می‌شود.'],
+        // lot3d (lb7-3, lb8-1)
+        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · خط عمود $l\\colon \\vec{x} = '], ['$l$ in $E$ einsetzen: $', 'قرار دادن $l$ در $E$: $'], ['$ · Lotfußpunkt $F(', '$ · پای عمود $F('],
+        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', '$t = 0$: نقطهٔ $P$ خودش در مستوی قرار دارد و فاصلهٔ آن $0$ است.'],
+        ['Abstand: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = ', 'فاصله: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = '], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · بدون پای عمود: $\\dfrac{|'],
+        ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', 'نقطهٔ انعکاس: $t$ را دو برابر کنید، $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$، پس $P\'('],
         // (end prs-14)
     ],
     rule: [
