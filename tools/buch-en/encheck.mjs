@@ -94,20 +94,57 @@ for (const f of files) {
       const cv = [...window.__cv].filter(v => GERMAN.test(v) || (src.en && /\d,\d/.test(v)));
       // Ukrainian: a line with a Latin word of five letters or more outside the maths and the allowed names
       const lat = src.uk ? [...new Set(lines.filter(l => /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{5,}(?![\p{L}])/u.test(l.replace(ALLOW, '').replace(/Solita|Claude|Anthropic|Wikimedia|Commons|YouTube|docalvers|Orbitron|Raleway|English|edition|Edición|española|Edizione|italiana|Édition|française|Edição|portuguesa|Nederlandse|editie|Türkçe|baskı|Oberschule|Gymnasium|Berufliches|Fachoberschule|Abitur|Hauptschulabschluss|Realschulabschluss|Lernbereich|Wahlbereich/g, ''))))] : [];
-      // Dari: digits in a font without the Persian digits of js/buch-prs.css stay 0-9 on the page
-      const FD = /^["']?(Lab Ziffern|Dari Ziffern|Raleway|Orbitron|KaTeX_\w+)["']?$/;
-      const ld = [];
+      // Dari: digits in a font without the Persian digits of js/buch-prs.css stay 0-9 on the page. The texts are grouped by
+      // their font (family list, weight, style); one element of each group gets a probe "0123456789" after this evaluate,
+      // and CDP says which face draws it (CSS.getPlatformFontsForNode) - the family name alone does not tell: a sheet
+      // loaded later that redefines Raleway (js/solita-frage.css) brought Raleway's own digits back (prs-e, 26.12.2026).
+      // Without a probe (an SVG element that is no text) the first family decides, as before.
+      const FD = /^["']?(Lab Ziffern|Dari Ziffern|Raleway|Orbitron|Outfit|KaTeX_\w+)["']?$/;
+      const ld = [], keys = new Map();
       if (src.rtl) {
         const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n; (n = tw.nextNode());) {
           const el = n.parentElement;
-          if (!/\d/.test(n.data) || !el || el.closest('script, style, .katex-mathml, .b-meld, .b-solita-panel, pre, code')) continue;
-          const first = getComputedStyle(el).fontFamily.split(',')[0].trim();
-          if (!FD.test(first) && el.getClientRects().length) ld.push(first + ': ' + n.data.trim().slice(0, 60));
+          if (!/\d/.test(n.data) || !el || el.closest('script, style, .katex-mathml, .b-meld, .b-solita-panel, pre, code') || !el.getClientRects().length) continue;
+          const cs = getComputedStyle(el), first = cs.fontFamily.split(',')[0].trim();
+          const key = [cs.fontFamily, cs.fontWeight, cs.fontStyle, cs.fontStretch].join('|');
+          if (!keys.has(key)) {
+            const host = !(el instanceof SVGElement) || /^(text|tspan|textPath)$/.test(el.localName);
+            if (host) el.setAttribute('data-ld-key', keys.size);
+            keys.set(key, { id: keys.size, fd: FD.test(first), host, lines: [] });
+          }
+          keys.get(key).lines.push(first + ': ' + n.data.trim().slice(0, 60));
         }
       }
-      return { ld: [...new Set(ld)], lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
+      return { ld, ldk: [...keys.values()], lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
     }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' || LANG === 'prs', rtl: LANG === 'prs' });
+    // Dari: the probes (above) - which face draws 0-9 in each font group of the page
+    if (LANG === 'prs' && w === 1280 && r.ldk.length) {
+      await page.evaluate(async () => {
+        document.querySelectorAll('[data-ld-key]').forEach(el => {
+          const p = el instanceof SVGElement ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
+          p.textContent = '0123456789'; p.setAttribute('data-ld-probe', el.getAttribute('data-ld-key')); el.appendChild(p);
+        });
+        await document.fonts.ready; await new Promise(res => setTimeout(res, 300)); await document.fonts.ready;
+      });
+      const face = {};
+      try {
+        const cdp = await ctx.newCDPSession(page);
+        await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+        const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+        const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '[data-ld-probe]' });
+        for (const nodeId of nodeIds) {
+          const { attributes: a } = await cdp.send('DOM.getAttributes', { nodeId });
+          const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+          if (fonts.length) face[a[a.indexOf('data-ld-probe') + 1]] = fonts.filter(x => !/vazirmatn/i.test(x.familyName)).map(x => x.familyName).join(', ');
+        }
+      } catch (e) { errs.push('CDP probe: ' + e.message); }
+      for (const k of r.ldk) {
+        const latin = k.id in face ? face[k.id] : (k.fd ? '' : '?');
+        if (latin) k.lines.forEach(l => r.ld.push(latin === '?' ? l : l.replace(': ', ' [' + latin + ']: ')));
+      }
+      r.ld = [...new Set(r.ld)];
+    }
     const bad = r.kerr || r.raw$.length || r.empty.length || r.sw > w + 1 || errs.length;
     console.log((bad ? 'XX ' : 'ok ') + f + ' @' + w, JSON.stringify({ kerr: r.kerr, raw$: r.raw$, empty: r.empty, sw: r.sw, wide: r.wide }), errs.slice(0, 3).join(' | ').slice(0, 300));
     if (w === 1280) {

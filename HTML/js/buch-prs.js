@@ -263,11 +263,122 @@
         }));
     }
 
+    // ---------- the Persian digits stay the last word (prs-e, 26.12.2026) ----------
+    // js/buch-prs.css mixes Vazirmatn into Raleway, Orbitron, Outfit, 'Lab Ziffern' and KaTeX_Main and wins the digits
+    // only as the last sheet that defines those families. A sheet added later that @imports fonts/raleway.css again
+    // (js/solita-frage.css, which js/buch-solita.js adds to the head after the page) put Raleway's own faces after ours,
+    // and every Raleway digit (SVG labels font-family="Raleway, …", the start page's credits, the foreword) was 0-9 again.
+    // Faces added with document.fonts.add() rank after every face of a style sheet (CSS Font Loading 3: the CSS-connected
+    // faces first, then the others; Blink and Gecko keep it so), so the faces of js/buch-prs.css are added once more that
+    // way, and re-added after every sheet that loads later (WebKit appends new CSS faces at the end). They are loaded at
+    // once: the same five files the page needs anyway, and a canvas finds them ready.
+    // tools/buch-en/check.mjs runs this file without a DOM: no FontFace there.
+    const FONTS = typeof FontFace !== 'undefined' && document.fonts && document.fonts.add && document.styleSheets ? document.fonts : null;
+    const FACES = [];
+    if (FONTS) {
+        const sheet = [...document.styleSheets].find(s => /\/js\/buch-prs\.css(?:[?#]|$)/.test(s.href || ''));
+        let rules = null;
+        try { rules = sheet && sheet.cssRules; } catch (_) { /* a file:// page: the sheet alone has to do */ }
+        [...(rules || [])].filter(r => r.type === 5).forEach(r => {          // CSSRule.FONT_FACE_RULE
+            const get = p => r.style.getPropertyValue(p).trim();
+            const src = get('src').replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (m, q, u) => 'url("' + new URL(u, sheet.href).href + '")');
+            const d = { style: get('font-style') || 'normal', weight: get('font-weight') || 'normal', display: get('font-display') || 'auto' };
+            if (get('unicode-range')) d.unicodeRange = get('unicode-range');
+            if (get('size-adjust')) d.sizeAdjust = get('size-adjust');
+            try { FACES.push(new FontFace(get('font-family').replace(/^(["'])(.*)\1$/, '$2'), src, d)); } catch (_) { }
+        });
+        const addFaces = () => FACES.forEach(f => { FONTS.delete(f); FONTS.add(f); });
+        addFaces();
+        FACES.forEach(f => f.load().catch(() => { }));
+        document.addEventListener('load', e => {
+            const t = e.target;
+            if (t && (t.localName === 'style' || (t.localName === 'link' && /stylesheet/i.test(t.rel)))) addFaces();
+        }, true);
+    }
+
+    // ---------- digits in a face without the Persian ones (prs-e) ----------
+    // A system face (SVG labels and lab icons in "Cambria Math", Georgia, "Courier New", Arial, system-ui …) cannot get
+    // the Vazirmatn digits through the style sheet, so 'Dari Ziffern' (only 0-9, js/buch-prs.css) goes in front of such an
+    // element's own font list: its letters, signs and look stay as they were, its digits become ۰–۹. Once for the page and
+    // for everything a widget writes later. Not in code, typed text or KaTeX (whose own faces have them, js/buch-prs.css).
+    const OURS = /^["']?(?:Raleway|Orbitron|Outfit|Lab Ziffern|Dari Ziffern|KaTeX_\w+)["']?$/i;
+    const NOFIX = 'script, style, pre, code, kbd, samp, textarea, .katex, title, desc, metadata';
+    const SEEN = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    function digitFonts(nodes) {
+        const els = new Set();
+        nodes.forEach(n => {
+            if (n.nodeType === 3) { if (/\d/.test(n.data) && n.parentElement) els.add(n.parentElement); return; }
+            if (n.nodeType !== 1 || !/\d/.test(n.textContent)) return;
+            const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+            for (let t; (t = tw.nextNode());) if (/\d/.test(t.data) && t.parentElement) els.add(t.parentElement);
+        });
+        // all reads first, then all writes: one style recalculation, not one per label
+        const todo = [];
+        els.forEach(el => {
+            if (SEEN.has(el) || !el.isConnected) return;
+            SEEN.add(el);
+            if (el.closest(NOFIX)) return;
+            const ff = getComputedStyle(el).fontFamily;
+            if (ff && !OURS.test(ff.split(',')[0].trim())) todo.push([el, ff]);
+        });
+        todo.forEach(([el, ff]) => el.style.setProperty('font-family', '"Dari Ziffern", ' + ff));
+    }
+
+    // ---------- short inline formulas in one piece (prs-e) ----------
+    // KaTeX may break an inline formula after "=", "+" or "≤"; in a right-to-left line the rest then starts the next line
+    // on the right and the formula reads in the wrong order (a phone, 390 px). A short one (15 signs or fewer, about
+    // 150 px) stays in one piece (js/buch-prs.css .b-prs-short) - in the running text only, not in a table, a widget or
+    // a display formula, where the box may be narrower than the formula.
+    function shortFormulas(nodes) {
+        nodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            (n.matches('.katex') ? [n] : n.querySelectorAll('.katex')).forEach(k => {
+                if (k.closest('.katex-display, [data-widget], table')) return;
+                const t = (k.querySelector('.katex-html') || k).textContent.replace(/[\s\u200b]/g, '');
+                if ([...t].length <= 15) k.classList.add('b-prs-short');
+            });
+        });
+    }
+    if (SEEN && typeof MutationObserver !== 'undefined' && document.body) {
+        new MutationObserver(recs => {
+            const nodes = [];
+            recs.forEach(r => { if (r.type === 'characterData') nodes.push(r.target); else r.addedNodes.forEach(n => nodes.push(n)); });
+            digitFonts(nodes);
+            shortFormulas(nodes);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all);
+        else all();
+    }
+
     // canvas: labels drawn by the widgets; numbers keep their decimal comma (unlike the English editions)
     const canvas = s => typeof s === 'string' ? tr(s, 'p') : s;
+    // A canvas keeps what it drew: a label drawn before its Vazirmatn face had loaded stays in the fallback face, with
+    // Latin digits (B.Plot's axis numbers, now and then on a first visit). So the first time a font draws digits or Dari
+    // letters while it is not loaded yet, it is loaded and the page then gets one 'resize' - B.Plot and the other canvas
+    // widgets redraw on it (js/buch-plot.js, buch-trigonometrie.js, buch-stochastik.js, buch-funktionen.js); no widget
+    // changes for it.
+    const READY = new Map();            // ctx.font → true once its faces are loaded
+    let redraw = 0;
+    function fontReady(ctx, s) {
+        if (!FONTS || typeof s !== 'string' || !/[\d\u0600-\u06FF]/.test(s)) return;
+        const f = ctx.font;
+        if (READY.has(f)) return;
+        let ok = true;
+        try { ok = FONTS.check(f, '0\u0628'); } catch (_) { }
+        READY.set(f, ok);
+        if (ok) return;
+        FONTS.load(f, '0\u0628').catch(() => { }).then(() => {
+            READY.set(f, true);
+            clearTimeout(redraw);
+            redraw = setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+        });
+    }
     const C2D = CanvasRenderingContext2D.prototype;
     ['fillText', 'strokeText', 'measureText'].forEach(fn => {
         const orig = C2D[fn];
-        C2D[fn] = function (s, ...rest) { return orig.call(this, canvas(s), ...rest); };
+        C2D[fn] = fn === 'measureText'
+            ? function (s, ...rest) { return orig.call(this, canvas(s), ...rest); }
+            : function (s, ...rest) { const v = canvas(s); fontReady(this, v); return orig.call(this, v, ...rest); };
     });
 })();
