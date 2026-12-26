@@ -85,7 +85,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'Noch keine Stichprobe gezogen.': 'هنوز هیچ نمونه‌ای گرفته نشده است.',
         'Nullhypothese $p_0$': 'فرضیهٔ صفر $p_0$', 'Test:': 'تست:', 'linksseitig': 'یک‌طرفهٔ چپ', 'rechtsseitig': 'یک‌طرفهٔ راست', 'zweiseitig': 'دوطرفه',
         'Art des Tests': 'نوع تست', 'Signifikanzniveau $\\alpha$:': 'سطح معنی‌داری $\\alpha$:', 'Signifikanzniveau': 'سطح معنی‌داری',
-        'Beobachtete Trefferzahl $k$': 'تعداد موفقیت‌های مشاهده‌شده $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'خطای نوع دوم را نشان دهید، با $p$ واقعی:',
+        'Beobachtete Trefferzahl $k$': 'تعداد موفقیت‌های مشاهده‌شده $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'نمایش خطای نوع دوم با p واقعی',
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'توزیع دوحده‌ای تحت فرضیهٔ صفر با ساحهٔ رد',
         // (end prs-17)
     },
@@ -209,6 +209,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         [/([\d\u202f\u00a0]+) Stichproben? vom Umfang (\d+) · letzte: (\$[^$]*\$) \(gold\)/g, '$1 نمونه با اندازهٔ $2 · آخرین: $3 (طلایی)'],
         // signifikanztest: the Persian comma between the two formulas "$n = 50$, $\alpha = 5\,\%$" (only after $n = …$)
         [/(\$n = \d+\$), (\$\\alpha = )/g, '$1، $2'],
+        // signifikanztest: the rejection region "\{32, \ldots, 50\}" with semicolons (a comma between Persian digits reads as a decimal comma)
+        [/\\\{(\d+), \\ldots, (\d+)\\\}/g, (m, a, b) => '\\{' + a + '; \\ldots; ' + b + '\\}'],
         // (end prs-17)
     ]
 });
