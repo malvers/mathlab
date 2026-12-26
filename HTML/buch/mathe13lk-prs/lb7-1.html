@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematik 13 LK · فصل 7.1 · معادله‌های دومجذوری و خانواده‌های توابع | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="تعویض متحول، خانواده‌ها، پارامتر و تعداد حل‌ها، منحنی‌های مکان. فصل 7.1 کتاب درسی تعاملی Mathematik · Berufliches Gymnasium 13 · Leistungskurs: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATHEMATIK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 7.1 · بخش آموزشی 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 7.1 · بخش آموزشی 7 · فبروری · مارچ</p>
+            <h1>معادله‌های دومجذوری و خانواده‌های توابع</h1>
+            <p class="b-hero-lead">$x^4 - 5x^2 + 4 = 0$ مانند یک معادلهٔ درجهٔ چهارم به نظر می‌رسد، اما در واقع یک معادلهٔ درجهٔ دوم با لباس دیگر است. با یک ترفند، یعنی <b>تعویض متحول</b>، آن را بدون CAS حل می‌کنید.
+                بعد یک <b>پارامتر</b> در تابع است: یک خانوادهٔ کامل از گراف‌ها که نقطه‌های اعظمی و اصغری آن‌ها روی یک <b>منحنی مکان</b> حرکت می‌کنند.
+                و در آخر سؤال اصلی کورس پیشرفته: برای کدام قیمت‌های پارامتر هیچ حل، یک حل، دو حل یا بی‌نهایت حل وجود دارد؟</p>
+            <div class="b-chips"><span class="b-chip">8 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">بررسی حالت‌ها</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^4-5*x^2+4"]' data-labels='["f"]' data-lat="[2.3]" data-x="-3,3" data-y="-3,6" data-pts="[[-2,0],[-1,0],[1,0],[2,0]]" data-h="240" data-aria="گراف x به توان 4 منفی 5 x مربع جمع 4 با چهار صفر در منفی 2، منفی 1، 1 و 2"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li><b>معادله‌های دومجذوری</b> را با تعویض متحول حل کنید و برای تعداد حل‌ها دلیل بیاورید</li>
+                <li><b>خانوادهٔ توابع</b> را بررسی کنید: نقطه‌های مشترک، نقطه‌های اکستریمم و انعطاف وابسته به پارامتر، <b>منحنی‌های مکان</b></li>
+                <li>معادله‌ها و مسئله‌های پارامتردار را حل کنید و <b>تعداد حل‌های</b> آن‌ها را با بررسی حالت‌ها به طور کامل توصیف کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$z^2 - 5z + 4 = 0$. حل بزرگ‌تر چند است؟</p><div class="b-sol"><p>$z = \tfrac52 \pm \sqrt{\tfrac{25}{4} - 4} = \tfrac52 \pm \tfrac32$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 = -3$ چند حل دارد؟</p><div class="b-mc"><button>دو</button><button>یک</button><button>هیچ</button></div><div class="b-sol"><p>مربع‌ها هرگز منفی نیستند.</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="تعداد"><p class="b-q-text">$x^2 - 6x + 9 = 0$ چند حل دارد؟</p><div class="b-sol"><p>$(x - 3)^2 = 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">درجهٔ دوم با لباس دیگر</div>
+            <div class="b-text"><p>در $x^4 - 5x^2 + 4 = 0$ تنها $x^4 = (x^2)^2$ و $x^2$ آمده‌اند.</p>
+                <ul><li>$x^2$ را به سادگی $z$ بنامید. کدام معادله به وجود می‌آید؟ آن را حل کنید.</li><li>از حل‌های $z$ چگونه به $x$ برمی‌گردید؟ چند $x$ وجود دارد؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">رأس‌های سرگردان</div>
+            <div class="b-text"><p>پارابول‌های $f_a(x) = -x^2 + ax$ را برای $a = -2;\ 0;\ 2;\ 4$ در یک سیستم مختصات رسم کنید.</p>
+                <ul><li>همهٔ آن‌ها کدام نقطه را مشترک دارند؟</li><li>رأس‌ها روی کدام منحنی قرار دارند؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">چند نقطهٔ تقاطع؟</div>
+            <div class="b-text"><p>پارابول نورمال $y = x^2$ و خط‌های مستقیم $y = 2x + a$.</p>
+                <ul><li>$a = 3$، $a = 0$، $a = -1$ و $a = -2$ را امتحان کنید. هر بار چند نقطهٔ تقاطع وجود دارد؟</li><li>برای کدام $a$ تعداد تغییر می‌کند؟ در این نقطه چه چیزی خاص است؟</li></ul></div>
+            <span class="b-pair">درس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="معادله‌های دومجذوری" data-toc-k="1" data-toc-short="1 دومجذوری">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>معادله‌های دومجذوری</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>اگر در $x^4 - 5x^2 + 4 = 0$ به جای $x^2$ متحول نوی $z$ را بگذاریم، $z^2 - 5z + 4 = 0$ به دست می‌آید با حل‌های $z = 1$ و $z = 4$.
+                برگشت: $x^2 = 1$ حل‌های $x = \pm 1$ را می‌دهد و $x^2 = 4$ حل‌های $x = \pm 2$ را. چهار حل، بدون فورمولی برای معادله‌های درجهٔ چهارم.</p></div></div>
+            <div class="b-text"><p>معادله‌هایی به شکل $ax^4 + bx^2 + c = 0$ <b>دومجذوری</b> نامیده می‌شوند. <b>تعویض متحول</b> $z = x^2$ از آن‌ها یک معادلهٔ درجهٔ دوم می‌سازد.
+                در <b>تعویض برگشتی</b> علامهٔ هر حل $z$ تصمیم می‌گیرد: یک حل مثبت دو حل $x$ می‌دهد، صفر یک حل، و یک حل منفی هیچ.
+                به همین دلیل یک معادلهٔ دومجذوری می‌تواند صفر تا چهار حل داشته باشد. حل‌های آن نسبت به 0 متناظر اند، زیرا اگر $x$ حل باشد، $-x$ هم حل است.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تعویض متحول</div>
+                <div class="b-text">
+                    <p>با $z = x^2$: &nbsp; $ax^4 + bx^2 + c = 0$ &nbsp; به &nbsp; $az^2 + bz + c = 0$ تبدیل می‌شود؛ این را حل کنید.</p>
+                    <p><b>تعویض برگشتی:</b> $z &gt; 0 \Rightarrow x = \pm\sqrt z$؛ $z = 0 \Rightarrow x = 0$؛ $z &lt; 0$: حل ندارد.</p>
+                    <p>همین ایده برای $x^6 + px^3 + q = 0$ با $z = x^3$ کمک می‌کند، و در هر جایی که یک افاده و مربع آن با هم بیایند.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>گراف:</b> $f(x) = ax^4 + bx^2 + c$ نسبت به محور $y$ متناظر است. به همین دلیل صفرها همیشه جوره‌جوره $\pm x_0$ اند، شاید به جز 0.</p>
+            <p class="b-note"><b>احتیاط:</b> تعویض برگشتی را فراموش نکنید. $z = 4$ حل $x^4 - 5x^2 + 4 = 0$ نیست.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · از z به x</div>
+        <p class="b-help" style="margin:0 0 12px">در طرف چپ پارابول به متحول $z$، در طرف راست گراف به متحول $x$. $p$ و $q$ را تغییر دهید: هر صفر مثبت در طرف چپ دو صفر در طرف راست می‌سازد، و یک صفر منفی هیچ. آیا تنظیم‌هایی با پوره یک حل و با پوره سه حل پیدا می‌کنید؟</p>
+        <div data-widget="biquadratisch"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · دو حل</div>
+            <div class="b-text"><p>$x^4 + x^2 - 12 = 0$ را حل کنید.</p></div>
+            <div class="b-sol"><p>$z^2 + z - 12 = 0$: $z = 3$ یا $z = -4$. تنها $z = 3 &gt; 0$ حل می‌دهد.</p>
+                <p><span class="b-res">$x = \pm\sqrt3 \approx \pm 1{,}73$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · صفرها و نقطه‌های اکستریمم</div>
+            <div class="b-text"><p>صفرها و نقطه‌های اکستریمم $f(x) = \tfrac14 x^4 - 2x^2 + 3$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>ضرب در 4: $x^4 - 8x^2 + 12 = 0$، $z = 2$ یا $z = 6$: <span class="b-res">$x = \pm\sqrt2$، $x = \pm\sqrt6$</span>.</p>
+                <p>$f'(x) = x^3 - 4x = x(x^2 - 4)$: نقطهٔ اعظمی $(0;\ 3)$، نقطه‌های اصغری $(\pm 2;\ -1)$.</p></div>
+        </div>
+    </div>
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حل کنید: <bdi dir="ltr">a) $x^4 - 10x^2 + 9 = 0$ &nbsp; b) $x^4 - 3x^2 - 4 = 0$ &nbsp; c) $x^4 - 4x^2 = 0$</bdi></p></div>
+            <div class="b-sol"><p>a) $z = 1$، $z = 9$: $x = \pm 1$، $\pm 3$&rlm; &nbsp; b) $z = 4$، $z = -1$: $x = \pm 2$&rlm; &nbsp; c) با بیرون کشیدن جزء ضربی مشترک یا $z = 0$، $z = 4$: $x = 0$، $\pm 2$، سه حل</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>گراف‌های $f(x) = x^4$ و $g(x) = 3x^2 + 4$ در کدام نقطه‌ها یکدیگر را قطع می‌کنند؟</p></div>
+            <div class="b-sol"><p>$x^4 - 3x^2 - 4 = 0$: $x = \pm 2$ (از سؤال 1 b). نقطه‌های تقاطع $(-2;\ 16)$ و $(2;\ 16)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x^6 - 9x^3 + 8 = 0$ را با یک تعویض مناسب حل کنید. چرا این‌جا تنها دو حل وجود دارد، با آن‌که هر دو $z$ مثبت اند؟</p></div>
+            <div class="b-sol"><p>$z = x^3$: $z^2 - 9z + 8 = 0$، $z = 1$ یا $z = 8$. $x^3 = 1$ و $x^3 = 8$ هر کدام پوره یک حل حقیقی دارند: $x = 1$، $x = 2$. جذر سوم برخلاف جذر مربع یکتاست.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>مساحتی را که گراف $f(x) = 4 - \tfrac14 x^4$ با محور $x$ محاط می‌کند، حساب کنید.</p></div>
+            <div class="b-sol"><p>$x^4 = 16$، پس $x = \pm 2$. $A = \int_{-2}^{2} \left(4 - \tfrac14 x^4\right)\mathrm{d}x = \left[4x - \tfrac{1}{20} x^5\right]_{-2}^{2} = 2\,(8 - 1{,}6) = 12{,}8$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بررسی کنید که $x^4 - 2ax^2 + a^2 - 1 = 0$ وابسته به $a$ چند حل دارد. همهٔ حالت‌ها را بنویسید.</p></div>
+            <div class="b-hint"><p>معادله به متحول $z$ را می‌توان تجزیه کرد: $(z - a)^2 = 1$.</p></div>
+            <div class="b-sol"><p>$z = a + 1$ یا $z = a - 1$.</p>
+                <p>$a &gt; 1$: هر دو مثبت، <b>چهار</b> حل $\pm\sqrt{a + 1}$ و $\pm\sqrt{a - 1}$؛ $a = 1$: $z = 2$، $z = 0$، <b>سه</b> حل؛ $-1 &lt; a &lt; 1$: تنها $a + 1 &gt; 0$، <b>دو</b> حل؛ $a = -1$: $z = 0$، <b>یک</b> حل $x = 0$؛ $a &lt; -1$: <b>هیچ</b> حل.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="4" data-ph="تعداد"><p class="b-q-text">$x^4 - 5x^2 + 4 = 0$ چند حل دارد؟</p><div class="b-sol"><p>$\pm 1$، $\pm 2$</p></div></div>
+        <div class="b-q" data-ans="1,732" data-tol="0.002" data-ph="x ="><p class="b-q-text">بزرگ‌ترین حل $x^4 + x^2 - 12 = 0$ تا سه رقم بعد از علامهٔ اعشاری؟</p><div class="b-sol"><p>$\sqrt3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="تعداد"><p class="b-q-text">$x^4 - 2ax^2 + a^2 - 1 = 0$ برای $a = 1$ چند حل دارد؟</p><div class="b-sol"><p>$z = 0$ و $z = 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="خانوادهٔ توابع و منحنی‌های مکان" data-toc-k="2" data-toc-short="2 خانواده">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>خانوادهٔ توابع و منحنی‌های مکان</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>برای هر قیمت $a$، $f_a(x) = -x^2 + ax$ یک پارابول دیگر است. همهٔ آن‌ها از مبدأ می‌گذرند، زیرا $f_a(0) = 0$. رأس‌های آن‌ها در
+                $\left(\tfrac a2;\ \tfrac{a^2}{4}\right)$ قرار دارند. اگر $x = \tfrac a2$، یعنی $a = 2x$ بگذاریم، $y = \tfrac{a^2}{4} = x^2$ می‌شود: همهٔ رأس‌ها روی پارابول نورمال قرار دارند.</p></div></div>
+            <div class="b-text"><p>چنین خانواده‌ای را <b>خانوادهٔ توابع</b> می‌گویند و $a$ <b>پارامتر</b> آن است. آن را مانند یک تابع تنها بررسی می‌کنند، فقط $a$ به حیث یک عدد ثابت ولی نامعلوم همراه است.
+                اکثراً به بررسی حالت‌ها ضرورت است: برای بعضی $a$ نقطه‌های اکستریمم هست و برای بعضی نه. منحنی‌ای را که همهٔ نقطه‌های اکستریمم (یا نقطه‌های انعطاف) روی آن قرار دارند، <b>منحنی مکان</b> می‌گویند.
+                یک CAS با لغزنده در کشف کمک می‌کند؛ دلیل از محاسبه می‌آید.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · خانوادهٔ توابع</div>
+                <div class="b-text">
+                    <p><b>نقطه‌های مشترک:</b> $f_a(x) = f_b(x)$ را برای $a \neq b$ حل کنید؛ حل‌ها به پارامتر وابسته نیستند.</p>
+                    <p><b>نقطه‌های خاص:</b> نسبت به $x$ مشتق بگیرید و با $a$ مانند یک عدد رفتار کنید؛ حالت‌های $a$ را بررسی کنید.</p>
+                    <p><b>منحنی مکان:</b> نقطهٔ $\big(x(a);\ y(a)\big)$؛ معادلهٔ $x = x(a)$ را نسبت به $a$ حل کنید و در $y(a)$ قرار دهید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>طرز نوشتن:</b> $f_a$ تابعی از $x$ است؛ اندیس $a$ می‌گوید که کدام عضو خانواده منظور است. $f_a'$ مشتق نسبت به $x$ است.</p>
+            <p class="b-note"><b>معلوم کردن پارامتر:</b> شرط را بنویسید (نقطه، میل، مساحت) و نسبت به $a$ حل کنید، مانند سؤال‌های تابع از روی شرط‌ها در صنف 12.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · یک خانواده و منحنی مکان آن</div>
+        <p class="b-help" style="margin:0 0 12px">پارامتر $a$ را تغییر دهید. خاکستری اعضای دیگر خانواده و بنفش منحنی مکان همهٔ نقطه‌های اکستریمم است.</p>
+        <div data-widget="schar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · یک خانوادهٔ درجهٔ سوم</div>
+            <div class="b-text"><p>$f_a(x) = x^3 - 3ax^2$ را برای $a > 0$ از نظر نقطه‌های اکستریمم و انعطاف بررسی کنید. نقطه‌های انعطاف روی کدام منحنی قرار دارند؟</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x(x - 2a)$: نقطهٔ اعظمی $(0;\ 0)$، نقطهٔ اصغری $(2a;\ -4a^3)$. $f_a''(x) = 6x - 6a = 0$: نقطهٔ انعطاف $(a;\ -2a^3)$.</p>
+                <p>با قرار دادن $x = a$: <span class="b-res">منحنی مکان نقطه‌های انعطاف $y = -2x^3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · پارامتر از روی یک مساحت</div>
+            <div class="b-text"><p>گراف $f_t(x) = tx - x^2$ با $t > 0$ با محور $x$ یک مساحت را محاط می‌کند. برای کدام $t$ این مساحت $36$ است؟</p></div>
+            <div class="b-sol"><p>صفرهای $0$ و $t$: $\int_0^t (tx - x^2)\,\mathrm{d}x = \tfrac{t^3}{2} - \tfrac{t^3}{3} = \tfrac{t^3}{6}$.</p>
+                <p>$\tfrac{t^3}{6} = 36$: <span class="b-res">$t = 6$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>رأس $f_a(x) = x^2 - 2ax$ و منحنی مکان همهٔ رأس‌ها را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 2x - 2a = 0$: رأس $(a;\ -a^2)$. منحنی مکان $y = -x^2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>همهٔ گراف‌های $f_a(x) = a\,x\,(x - 2)$ با $a \neq 0$ کدام نقطه‌ها را مشترک دارند؟</p></div>
+            <div class="b-sol"><p>$(a - b)\,x\,(x - 2) = 0$: $(0;\ 0)$ و $(2;\ 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_a(x) = x^3 - ax$ وابسته به $a$ چند صفر دارد؟ برای $a > 0$ نقطه‌های اکستریمم کجا اند؟</p></div>
+            <div class="b-sol"><p>$x(x^2 - a) = 0$: برای $a > 0$ سه صفر ($0$ و $\pm\sqrt a$)، برای $a \le 0$ یک صفر. نقطه‌های اکستریمم: $3x^2 = a$، $x = \pm\sqrt{\tfrac a3}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای $f_a(x) = \mathrm{e}^x - ax$ با $a > 0$ نقطهٔ اصغری و منحنی مکان آن را معلوم کنید. برای کدام $a$ نقطهٔ اصغری روی محور $x$ قرار دارد؟</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^x = a$: $T(\ln a;\ a - a\ln a)$. با $a = \mathrm{e}^x$: منحنی مکان $y = \mathrm{e}^x (1 - x)$. روی محور: $a(1 - \ln a) = 0$، <span class="b-res">$a = \mathrm{e}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f_a(x) = x^2 - ax$ با $a > 0$ داده شده است. a) برای کدام $a$ نقطهٔ اصغری در $x = 3$ است؟ b) برای کدام $a$ گراف با محور $x$ مساحت $36$ را محاط می‌کند؟ چه چیزی جلب توجه می‌کند؟</p></div>
+            <div class="b-sol"><p>a) $2x - a = 0$ در $x = 3$: $a = 6$. b) صفرهای $0$ و $a$، مساحت $\tfrac{a^3}{6} = 36$: $a = 6$. این همان عضو خانواده است، و انعکاس $f_6$ مثال 4 نسبت به محور $x$ است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">منحنی مکان رأس‌های $x^2 - 2ax$: در $x = 2$ کدام قیمت $y$ را دارد؟</p><div class="b-sol"><p>$y = -x^2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="t ="><p class="b-q-text">برای کدام $t > 0$ گراف $tx - x^2$ با محور مساحت $36$ را محاط می‌کند؟</p><div class="b-sol"><p>$t^3 = 216$</p></div></div>
+        <div class="b-q" data-ans="2,72" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">برای کدام $a$ نقطهٔ اصغری $\mathrm{e}^x - ax$ روی محور $x$ قرار دارد؟</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="پارامتر و تعداد حل‌ها" data-toc-k="3" data-toc-short="3 تعداد حل‌ها">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">2 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>پارامتر و تعداد حل‌ها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 = 2x + a$ به $x^2 - 2x - a = 0$ می‌رسد با دیسکریمینانت $1 + a$. برای $a &gt; -1$ خط مستقیم پارابول را دو بار قطع می‌کند، برای $a = -1$ آن را لمس می‌کند (مماس)، و برای $a &lt; -1$ هیچ.</p></div></div>
+            <div class="b-text"><p>یک مسئلهٔ پارامتردار تنها وقتی حل شده است که برای <b>هر</b> قیمت پارامتر روشن باشد چه می‌شود. قیمت‌هایی از پارامتر که در آن‌ها تعداد حل‌ها تغییر می‌کند، <b>قیمت‌های بحرانی</b> اند.
+                آن‌ها در جایی به وجود می‌آیند که چیزی صفر می‌شود: یک دیسکریمینانت، یک ضریب پیشرو، یک مخرج، یک میل. میان دو قیمت بحرانی وضع یکسان می‌ماند.
+                این هم مهم است که یک شرط <b>لازم</b> است یا <b>کافی</b>: $f'(x) = 0$ برای یک نقطهٔ اکستریمم لازم است، اما کافی نیست.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · بررسی حالت‌ها</div>
+                <div class="b-text">
+                    <p>1. معادله را بسازید و تا جایی که ممکن است به طور عمومی تبدیل کنید. &nbsp; 2. <b>قیمت‌های بحرانی</b> را پیدا کنید: کجا بر صفر تقسیم می‌شود، کجا یک ضریب یا دیسکریمینانت صفر می‌شود؟</p>
+                    <p>3. هر قیمت بحرانی و هر ساحهٔ میان آن‌ها را <b>جداگانه</b> بررسی کنید. &nbsp; 4. نتیجه را به شکل یک نگاه کلی کامل بنویسید؛ هیچ حالتی نباید کم باشد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>اشتباه رایج:</b> تقسیم بر یک افاده با پارامتر، بدون این‌که حالت «افاده برابر صفر» جداگانه بررسی شود.</p>
+            <p class="b-note"><b>در CAS:</b> یک لغزنده برای پارامتر نشان می‌دهد که کجا چیزی تغییر می‌کند. با این هم باید آن را با محاسبه دلیل آورد.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · حالت فراموش‌شده</div>
+            <div class="b-text"><p>$ax^2 + 2x + 1 = 0$ وابسته به $a$ چند حل دارد؟</p></div>
+            <div class="b-sol"><p>$a = 0$: معادلهٔ درجهٔ دوم نیست، بلکه $2x + 1 = 0$ است، با پوره یک حل $x = -\tfrac12$.</p>
+                <p>$a \neq 0$: دیسکریمینانت $4 - 4a$. <span class="b-res">$a &lt; 1$ و $a \neq 0$: دو؛ $a = 1$: یک ($x = -1$)؛ $a &gt; 1$: هیچ</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · تابع e و خط مستقیم</div>
+            <div class="b-text"><p>$f(x) = \mathrm{e}^x$ و خط مستقیم گذرنده از مبدأ $g_a(x) = ax$ چند نقطهٔ تقاطع دارند؟</p></div>
+            <div class="b-sol"><p>لمس کردن: $\mathrm{e}^x = ax$ و $\mathrm{e}^x = a$ هم‌زمان، پس $x = 1$، $a = \mathrm{e}$. تابع $h(x) = \mathrm{e}^x - ax$ برای $a &gt; 0$ کوچک‌ترین قیمت $a(1 - \ln a)$ را در $x = \ln a$ دارد.</p>
+                <p><span class="b-res">$a &lt; 0$: یک؛ $0 \le a &lt; \mathrm{e}$: هیچ؛ $a = \mathrm{e}$: یک (مماس)؛ $a &gt; \mathrm{e}$: دو</span>.</p></div>
+        </div>
+    </div>
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_a(x) = x^3 - 3x + a$ وابسته به $a$ چند صفر دارد؟</p></div>
+            <div class="b-hint"><p>نقطه‌های اکستریمم در $x = -1$ و $x = 1$ اند. نقطهٔ اعظمی و اصغری کی در دو طرف مختلف محور $x$ قرار دارند؟</p></div>
+            <div class="b-sol"><p>$f_a(-1) = 2 + a$ (نقطهٔ اعظمی)، $f_a(1) = a - 2$ (نقطهٔ اصغری). <span class="b-res">$-2 &lt; a &lt; 2$: سه؛ $a = \pm 2$: دو (یکی دوگانه)؛ $|a| &gt; 2$: یک</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای کدام $a$ معادلهٔ $\dfrac{x + a}{x - 1} = 2$ پوره یک حل دارد؟ به ساحهٔ تعریف توجه کنید.</p></div>
+            <div class="b-sol"><p>$x + a = 2x - 2$، پس $x = a + 2$. این تنها وقتی مجاز است که $x \neq 1$، یعنی $a \neq -1$ باشد. <span class="b-res">برای $a \neq -1$ پوره یک حل، برای $a = -1$ هیچ حل.</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>سؤال باز:</b> یک معادله با پارامتر $a$ بسازید که برای $a = 1$ پوره سه حل، برای $a &gt; 1$ چهار حل و برای $a &lt; 1$ حد اکثر دو حل داشته باشد. دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>مثلاً معادلهٔ سؤال 5: $x^4 - 2ax^2 + a^2 - 1 = 0$. برای $a = 1$، $z = 0$ یک حل است ($x = 0$ را می‌دهد) و $z = 2$ هم ($\pm\sqrt2$ را می‌دهد). مثال‌های دیگر درست اند، اگر بررسی حالت‌ها درست باشد.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">برای کدام $a$ خط $y = 2x + a$ با $y = x^2$ مماس است؟</p><div class="b-sol"><p>دیسکریمینانت $1 + a = 0$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="تعداد"><p class="b-q-text">$ax^2 + 2x + 1 = 0$ برای $a = 0$ چند حل دارد؟</p><div class="b-sol"><p>$2x + 1 = 0$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.002" data-ph="a ≈"><p class="b-q-text">برای کدام $a$ خط $y = ax$ گراف $\mathrm{e}^x$ را لمس می‌کند؟</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>صفرها، نقطه‌های اکستریمم و نقطه‌های انعطاف $f(x) = x^4 - 2x^2$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>صفرها 0 و $\pm\sqrt2$. $f'(x) = 4x(x^2 - 1)$: نقطهٔ اعظمی $(0;\ 0)$، نقطه‌های اصغری $(\pm 1;\ -1)$. $f''(x) = 12x^2 - 4 = 0$: نقطه‌های انعطاف در $x = \pm\tfrac{1}{\sqrt3}$ با $y = -\tfrac59$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 3.3:</b> برای کدام $a &gt; 0$ تابع $f_a(x) = x^4 - a^2 x^2$ با محور $x$ میان صفرهای بیرونی مساحتی به اندازهٔ $\tfrac{16}{15}$ را محاط می‌کند؟</p></div>
+            <div class="b-sol"><p>صفرها 0 و $\pm a$؛ میان $-a$ و $a$ زیر محور. $\int_0^a (a^2x^2 - x^4)\,\mathrm{d}x = \tfrac{a^5}{3} - \tfrac{a^5}{5} = \tfrac{2a^5}{15}$، هر دو نیمه: $\tfrac{4a^5}{15} = \tfrac{16}{15}$، پس $a^5 = 4$، <span class="b-res">$a = \sqrt[5]{4} \approx 1{,}32$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 5.2:</b> ساحهٔ رد یک آزمون به سطح معنی‌داری $\alpha$ وابسته است، مانند یک حل به پارامتر. توضیح دهید که چرا یک $\alpha$ کوچک‌تر ساحهٔ رد را هرگز بزرگ‌تر نمی‌کند.</p></div>
+            <div class="b-sol"><p>در آزمون یک‌طرفهٔ راست $K = \{k;\ \ldots;\ n\}$ است با کوچک‌ترین $k$ که برای آن $P(X \ge k) \le \alpha$. اگر $\alpha$ کوچک‌تر شود، $k$ های کمتری در این شرط صدق می‌کنند؛ کوچک‌ترین $k$ ممکن بزرگ‌تر می‌شود یا ثابت می‌ماند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>خانوادهٔ $f_a(x) = x^4 - ax^2$ با $a &gt; 0$ داده شده است. نقطه‌های اصغری و منحنی مکان آن‌ها را معلوم کنید. برای کدام $a$ نقطه‌های اصغری روی خط مستقیم $y = -4$ قرار دارند؟</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 4x^3 - 2ax = 0$: $x = 0$ یا $x = \pm\sqrt{\tfrac a2}$. نقطه‌های اصغری $\left(\pm\sqrt{\tfrac a2};\ -\tfrac{a^2}{4}\right)$. با $a = 2x^2$: <span class="b-res">منحنی مکان $y = -x^4$</span>. از $-\tfrac{a^2}{4} = -4$ نتیجه می‌شود $a = 4$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: یک پارابول فقط از خط‌های مستقیم" data-toc-k="ف" data-toc-short="تصویر نخی">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">ریاضی برای حیرت</span></div>
+    <h2>یک پارابول فقط از خط‌های مستقیم</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>اگر میان دو ساق یک زاویهٔ قایمه نخ‌ها را بکشیم، نقطهٔ اول یک ساق را به نقطهٔ آخر ساق دیگر، نقطهٔ دوم را به نقطهٔ یکی مانده به آخر و به همین ترتیب،
+                یک منحنی خمیده به وجود می‌آید، با آن‌که هر نخ تنها مستقیم است. نخ‌ها فقط با این منحنی مماس اند: این منحنی <b>منحنی پوش</b> خانوادهٔ خط‌های مستقیم است.</p>
+            <p>برای یک خانوادهٔ سادهٔ خط‌های مستقیم می‌توانید این را حساب کنید: خط‌های $y = ax - \tfrac{a^2}{4}$ همه با پارابول نورمال مماس اند، هر کدام در یک نقطهٔ دیگر. منحنی تصویر نخی هم
+                یک پارابول است. ساق‌ها روی محورها، نخ‌ها از $(k;\ 0)$ تا $(0;\ c - k)$: منحنی پوش معادلهٔ $\sqrt x + \sqrt y = \sqrt c$ را دارد، و اگر دو بار به توان دو برسانیم،
+                معادلهٔ یک پارابول به دست می‌آید که نسبت به محورها مایل است.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>برای حساب کردن:</b> با دو بار به توان دو رساندن $\sqrt x + \sqrt y = \sqrt c$ به دست می‌آید $(x - y)^2 - 2c(x + y) + c^2 = 0$، یک پارابول با محور تناظر $y = x$.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>تعویض متحول</h4><p>$z = x^2$؛ برگشت: $z &gt; 0$ دو حل، $z = 0$ یک حل، $z &lt; 0$ هیچ حل</p></div>
+        <div><p>$x^4 - 5x^2 + 4 = 0$: $\pm 1$، $\pm 2$</p></div></div>
+    <div class="b-rueck"><div><h4>خانوادهٔ توابع</h4><p>پارامتر را مانند یک عدد به کار ببرید؛ نقطه‌های مشترک، نقطه‌های اکستریمم، حالت‌ها</p></div>
+        <div><p>$x^3 - 3ax^2$: نقطهٔ انعطاف $(a;\ -2a^3)$</p></div></div>
+    <div class="b-rueck"><div><h4>منحنی مکان</h4><p>$x(a)$ را نسبت به $a$ حل کنید و در $y(a)$ قرار دهید</p></div>
+        <div><p>$-x^2 + ax$: رأس‌ها روی $y = x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>تعداد حل‌ها</h4><p>قیمت‌های بحرانی را پیدا کنید، هر حالت را جداگانه، نگاه کلی کامل</p></div>
+        <div><p>$ax^2 + 2x + 1 = 0$: حالت $a = 0$ را فراموش نکنید</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">بزرگ‌ترین حل $x^4 - 10x^2 + 9 = 0$؟</p><div class="b-sol"><p>$z = 9$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="تعداد"><p class="b-q-text">$x^4 - 3x^2 - 4 = 0$ چند حل دارد؟</p><div class="b-sol"><p>$z = 4$ و $z = -1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f_a(x) = x^3 - 3x + a$ دقیقاً وقتی سه صفر دارد که …</p><div class="b-mc"><button>$a &gt; 2$</button><button>$-2 &lt; a &lt; 2$</button><button>$a = \pm 2$</button></div><div class="b-sol"><p>نقطهٔ اعظمی و اصغری در دو طرف مختلف محور</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="12,8" data-tol="0.01" data-ph="مساحت"><p class="b-q-text">مساحت میان $4 - \tfrac14 x^4$ و محور $x$؟</p><div class="b-sol"><p>$2\,(8 - 1{,}6)$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">برای کدام $a$ نقطه‌های اصغری $x^4 - ax^2$ روی $y = -4$ قرار دارند؟</p><div class="b-sol"><p>$\tfrac{a^2}{4} = 4$</p></div></div>
+            <div class="b-q" data-ans="1,32" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">برای کدام $a &gt; 0$ مساحت $x^4 - a^2x^2$ برابر $\tfrac{16}{15}$ است؟</p><div class="b-sol"><p>$a^5 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-scharen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">خانواده‌ها</span><span class="b-lab-what">خانوادهٔ توابع و منحنی‌های مکان</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-schar.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تمرین Abitur</span><span class="b-lab-what">خانوادهٔ توابع</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-analysis-lk.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تمرین Abitur کورس پیشرفته</span><span class="b-lab-what">تحلیل در کورس پیشرفته</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Berufliches Gymnasium صنف 13، کورس پیشرفته · بخش آموزشی 7 مطابق نصاب تعلیمی ریاضی Berufliches Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-prs/analysis.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-prs/bgy13lk.js"></script>
+</body>
+</html>

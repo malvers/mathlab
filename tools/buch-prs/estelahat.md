@@ -1344,3 +1344,57 @@ Grade = صنف سیزدهم, Leistungskurs = **کورس پیشرفته** (the st
 
 
 ### prs-23b mathe13lk-prs, wp1-2 … abi (Berufliches Gymnasium 13 LK)
+
+Decided 26.12.2026 (prs-23b: the chapters wp1-2 … abi, their entries in kapitel.js, the prs-23b blocks of `js/buch-prs/bgy13lk.js`
+and `analysis.js`). BGY 13 LK takes the Dari of BGY 13 (mathe13-prs), of the Prüfungstraining (abi-leontief, abi-matrizen) and of the
+LK books wherever the German line is the same (translation memory of all Dari pages, line by line). Leistungskurs = کورس پیشرفته,
+Wahlpflicht 1 / 2 = بخش انتخابی 1 / 2, Lernbereich 7 = بخش آموزشی 7; the chapter numbers W1.2 … W2.3, 7.1, 7.2, A stay. "FÜR DEN
+LEISTUNGSKURS" = برای کورس پیشرفته. (low) = my choice, no Afghan source seen.
+
+- **Lines and planes (W1.2, W1.3):** as prs-21 (وضعیت‌ها نسبت به هم، نقطهٔ تقاطع، نقطهٔ اثر، خط تقاطع، خط اثر، زاویهٔ تقاطع، پای عمود، شکل
+  نورمال هسه، مساحت تمام سطوح) · Satteldach = **بام دوطرفه**, First = **نوک بام** (prs-15/18/21; prs-24 wrote تیغهٔ بام) · Neigung gegen die
+  Waagerechte = میلان نسبت به خط افقی · Lampe = چراغ, Funkantenne = انتن رادیو, Hang = دامنهٔ کوه · Lotfußpunkt spiegeln = انعکاس دادن نسبت به
+  مستوی · schiefe Grundfläche = قاعدهٔ مایل · Widget (in the chapter text) = **بخش تعاملی** (as all Dari books, not ویجت).
+- **Matrices (W2.1):** Matrizenprodukt = حاصل ضرب ماتریس‌ها, verkettet = **هم‌خوان** (prs-13/15), Typ $(m;\ n)$ = نوع, Eintrag = **عنصر**,
+  quadratisch = مربعی, Einheits- / Null- / Diagonalmatrix = ماتریس واحد / صفر / قطری, Transponierte = ترانسپوز (low), Kommutativ- /
+  Assoziativ- / Distributivgesetz = خاصیت تبدیلی / اتحادی / توزیعی, Falksches Schema = طرح فالک, Zeilenvektor = وکتور سطری, Potenz = توان,
+  invertierbar (regulär) / nicht invertierbar (singulär) = **معکوس‌پذیر (غیرمنفرد) / معکوس‌ناپذیر (منفرد)** (low), Gauß-Jordan-Verfahren =
+  روش گاوس–جوردن, Zeilenumformung = عملیه‌های سطری, Nullzeile = سطر صفر, Matrizengleichung = معادلهٔ ماتریسی, „kürzen“ = «اختصار کردن» ·
+  Bäckerei = نانوایی, **Brötchen / Brezel = نان کوچک / کلچه** (low; the mathematics is unchanged, cf. «نوشیدنی گرم» of prs-24b), Mehl /
+  Butter = آرد / **مسکه**, Café = **چایخانه** · Socken / Schuhe = جوراب / بوت · Sylvester / Cayley = جیمز جوزف سیلوستر / آرتور کیلی,
+  Gebärmutter = رحم, Rechtsanwalt = وکیل مدافع.
+- **Verflechtung, Leontief (W2.2):** the Müsli words of abi-matrizen (prs-24): Haferflocken / Nüsse / Trockenfrüchte = جو دلیده / مغزیجات /
+  میوهٔ خشک, Basis / Frucht (intermediate) = «پایه» / «میوه‌ای», Classic / Frucht-Müsli = کلاسیک / موسلی میوه‌ای, Manufaktur = کارگاه, ME =
+  **واحد مقدار** (data-ph «واحد»), Bedarf(smatrix) = (ماتریس) **ضرورت**, Gesamtbedarfsmatrix = ماتریس ضرورت کل, Produktionsplan = **پلان
+  تولید**, Beutel = **بسته**, Lager = گدام, restlos = بدون باقی‌مانده, überbestimmt = بیش از حد معین · Stückkosten (variabel) = مصارف (متغیر)
+  فی دانه, Fixkosten = مصارف ثابت, Deckungsbeitrag = **سهم پوشش**, Preisvektor = وکتور قیمت‌ها · Volkswirtschaft = اقتصاد ملی, Kraftwerk /
+  Stahlhütte = فابریکهٔ برق / فابریکهٔ فولاد, Haushalte = خانواده‌ها, Vorleistungen = ورودی‌های تولید (low), Eigenverbrauch = مصرف خودی,
+  produktiv = تولیدی, Mühle = آسیاب, Saatgut = تخم برای کشت · Andrew Vazsonyi = اندرو واژونی, Wassily Leontief = واسیلی لئونتیف, Statistisches
+  Bundesamt = ادارهٔ احصائیهٔ فدرال.
+- **Population models (W2.3):** Population = **نفوس** (low; the Afghan word for a population count, used here also for beetles) ·
+  Übergangsmatrix / -graph = **ماتریس / گراف انتقال** (low), Zustand = حالت, „von“ / „nach“ = «از» / «به», Grenzmatrix = **ماتریس لیمت**,
+  Fixvektor = **وکتور ثابت** (as Fixpunkt = نقطهٔ ثابت, prs-15), stochastische Matrix = **ماتریس احتمالی** (low), zyklisch / Periode =
+  دوره‌ای / دوره, Wachstum / Aussterben = رشد / انقراض (in sentences: از بین رفتن), Klasse = گروه, absorbierender Zustand = حالت جذب‌کننده ·
+  Ei / Larve / Käfer = تخم / لارو / قنغوزک (prs-24), Jungtier / Jährling / Alttier = نوزاد / یک‌ساله / بالغ, Pflanzenschutzmittel = دوای ضد
+  آفات نباتی, Schädlingsbekämpfung = مبارزه با آفات · Stadtwerke / Konkurrenz = شرکت برق شهر / رقیب, Kunden(wanderung) = (جابه‌جایی)
+  مشتریان, Anbieter = فراهم‌کننده (prs-24), Mietwagen = موتر کرایی, Carsharing = کرایهٔ مشترک موتر, Glücksspiel = بازی بخت · Leslie = پاتریک
+  لزلی, Markow = آندری مارکوف, Puschkin / Eugen Onegin = الکساندر پوشکین / «یوگنی آنگین», Vokal / Konsonant = حرف صدادار / بی‌صدا,
+  Markow-Kette = زنجیرهٔ مارکوف (Markow's German-titled paper given in Dari in the source line).
+- **Parameters (7.1, 7.2):** biquadratisch = **دومجذوری** (low), Substitution / Rücksubstitution = **تعویض متحول / تعویض برگشتی** (pruefung:
+  تعویض), Lösungsvielfalt = تعداد حل‌ها, Fallunterscheidung = بررسی حالت‌ها (prs-18), kritische Werte = قیمت‌های بحرانی, notwendig /
+  hinreichend = لازم / کافی, Leitkoeffizient = ضریب پیشرو (low), Exponent = طاقت‌نما (mathe13-prs), dritte Wurzel / Quadratwurzel = جذر سوم /
+  جذر مربع, Ursprungsgerade = خط مستقیم گذرنده از مبدأ · Extremwerte (title) = **قیمت‌های اعظمی و اصغری** (mathe12-prs 2.6), Drehmatrix =
+  ماتریس دوران, gegen den Uhrzeigersinn = خلاف جهت عقربه‌های ساعت, längentreu = حافظ طول, Drohne / Turm = درون / برج, Flugzeug = طیاره ·
+  Monopol = انحصار, Nachfrage = تقاضا, Cournotscher Punkt = نقطهٔ کورنو (prs-21).
+- **Abitur chapter:** as prs-21 (ساحه، سؤال Abitur، چک‌لیست، وسایل کمکی) · Online-Training (lab cards) = «تمرین آنلاین (آلمانی)», ABITUR-
+  TRAINING (LK) = تمرین Abitur (کورس پیشرفته), Teil A = بخش A · the Konsultation training = «مشوره» (Konsultation), as its card.
+- **Notation helpers of this half:** points and vector rows with `;\ ` in all TeX (also matrix types `(2;\ 3)`); in the matrix
+  chapters (W2.1–W2.3, 7.2, A) `\cdot` stays everywhere (matrix × matrix and matrix × vector are drawn ×; the vec21 `\mathbin{\cdotp}`
+  rule ran only on W1.2/W1.3, where only a number times a vector occurs); a formula that would end in «=» before a result span was
+  moved whole into the span (W2.1 Beispiel 6, W2.2 Beispiel 4); `(\text{Gesamtzahl}) \cdot \vec{v}` became «$N \cdot \vec{v}$، که $N$ تعداد
+  کل است»; the `\text{…}` of the matrix product formula moved out of the display formula; units out of TeX (گرام، کیلوگرام، متر مربع،
+  کیلومتر، دقیقه); «؛» between formula items of a Dari list; a number before an entity in widget summaries («(800 تخم، 200 لارو، 50
+  قنغوزک)», «(A: 5000، B: 3000، C: 2000)») by rules in bgy13lk.js; the long-run shares as «سهم A برابر 42,1٪ …».
+- **Engine notes:** the schar notes (analysis.js) were not translated at run time: a shorter phrase that starts at the «$» before
+  «Für $a …» took the start of the note; my block keys both notes from «$. » on (fixes mathe13-prs lb6 too). For check.mjs, the
+  pieces of the uebergang growth sentence are phrases as well (on the page the rules take the whole sentence first).
