@@ -29,13 +29,13 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // spielstreuung (Spiel = بازی, Runde = دور, Kontostand = موجودی حساب, Gewinn = برد, Standardabweichung = انحراف معیاری, Risiko = خطر)
         'Spiel': 'بازی', 'Noch einmal spielen': 'دوباره بازی کنید', 'Runde': 'دور', 'Kontostand in €': 'موجودی حساب به یورو',
         'Kontostände von acht Spielern über hundert Runden': 'موجودی حساب هشت بازیکن در صد دور',
-        // fairesspiel (Einsatz = شرط as prs-8, Auszahlung = جایزه, Pasch = جفت, Erwartungswert = قیمت متوقع, low)
+        // fairesspiel (Einsatz = شرط as prs-8, Auszahlung = جایزه, Pasch = دو خال یکسان, Erwartungswert = قیمت متوقعه, low)
         'Beim Schulfest wirft man zwei Würfel. Ein <b>Pasch</b> (zwei gleiche Augenzahlen) bringt den ersten Preis, die <b>Augensumme 7</b> den zweiten, alles andere nichts. Der Einsatz ist in jedem Fall weg.':
-            'در جشن مکتب دو دانهٔ تاس انداخته می‌شود. یک <b>جفت</b> (دو تعداد خال یکسان) جایزهٔ اول را می‌برد، <b>مجموع خال‌های 7</b> جایزهٔ دوم را، و باقی هیچ. شرط در هر حالت از دست می‌رود.',
-        'Einsatz $e$': 'شرط $e$', 'Auszahlung bei Pasch': 'جایزه برای جفت', 'Auszahlung bei Summe 7': 'جایزه برای مجموع 7',
+            'در جشن مکتب دو دانهٔ تاس انداخته می‌شود. <b>دو خال یکسان</b> (عدد یکسان روی هر دو تاس) جایزهٔ اول را می‌برد، <b>مجموع خال‌های 7</b> جایزهٔ دوم را، و باقی هیچ. شرط در هر حالت از دست می‌رود.',
+        'Einsatz $e$': 'شرط $e$', 'Auszahlung bei Pasch': 'جایزه برای دو خال یکسان', 'Auszahlung bei Summe 7': 'جایزه برای مجموع 7',
         'Fairen Einsatz einstellen': 'تنظیم شرط عادلانه', '1000 Spiele': '1000 بازی',
-        'Pasch': 'جفت', 'Summe 7': 'مجموع 7', 'sonst': 'باقی', 'Gewinn $x_i$ in €': 'برد $x_i$ به یورو',
-        'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'بازی را 1000 بار اجرا کنید و برد اوسط را با قیمت متوقع مقایسه کنید.',
+        'Pasch': 'دو خال یکسان', 'Summe 7': 'مجموع 7', 'sonst': 'باقی', 'Gewinn $x_i$ in €': 'برد $x_i$ به یورو',
+        'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'بازی را 1000 بار اجرا کنید و برد اوسط را با قیمت متوقعه مقایسه کنید.',
         // (end prs-11)
 
         // book prs-24 pruefung-prs:
@@ -67,16 +67,16 @@ window.BuchPRS && BuchPRS.add('spiele', {
         ['$ € · gestrichelt: $\\pm\\sigma\\sqrt{n}$, nach 100 Runden $\\pm ', '$ یورو · نقطه‌چین: $\\pm\\sigma\\sqrt{n}$، بعد از 100 دور $\\pm '],
         ['Kontostände nach 100 Runden: ', 'موجودی حساب‌ها بعد از 100 دور: '],
         ['. Gleicher Erwartungswert, aber je größer $\\sigma$, desto weiter liegen Gewinner und Verlierer auseinander: <b>$\\sigma$ misst das Risiko.</b>',
-            '. قیمت متوقع یکسان است، اما هر قدر $\\sigma$ بزرگ‌تر باشد، به همان اندازه برنده‌ها و بازنده‌ها از هم دورتر اند: <b>$\\sigma$ خطر را اندازه می‌کند.</b>'],
+            '. قیمت متوقعه یکسان است، اما هر قدر $\\sigma$ بزرگ‌تر باشد، به همان اندازه برنده‌ها و بازنده‌ها از هم دورتر اند: <b>$\\sigma$ خطر را اندازه می‌کند.</b>'],
         [' €. Gleicher Erwartungswert, aber je größer $\\sigma$, desto weiter liegen Gewinner und Verlierer auseinander: <b>$\\sigma$ misst das Risiko.</b>',
-            ' یورو. قیمت متوقع یکسان است، اما هر قدر $\\sigma$ بزرگ‌تر باشد، به همان اندازه برنده‌ها و بازنده‌ها از هم دورتر اند: <b>$\\sigma$ خطر را اندازه می‌کند.</b>'],
+            ' یورو. قیمت متوقعه یکسان است، اما هر قدر $\\sigma$ بزرگ‌تر باشد، به همان اندازه برنده‌ها و بازنده‌ها از هم دورتر اند: <b>$\\sigma$ خطر را اندازه می‌کند.</b>'],
         // fairesspiel
         ['Das Spiel ist <b>fair</b>.', 'بازی <b>عادلانه</b> است.'],
         ['Für die Spielerin oder den Spieler <b>ungünstig</b>: Die Klasse verdient im Mittel ', 'برای بازیکن <b>به ضرر</b> است: سود اوسط صنف در هر بازی '],
         ['Für die Spielerin oder den Spieler <b>günstig</b>: Die Klasse verliert im Mittel ', 'برای بازیکن <b>به نفع</b> است: ضرر اوسط صنف در هر بازی '],
         [' pro Spiel.', ' است.'], [' € pro Spiel.', ' یورو است.'], [' Fair wäre der Einsatz $e = \\tfrac{', ' شرط عادلانه این می‌بود: $e = \\tfrac{'],
-        ['Gespielt: ', 'بازی‌شده: '], [' Spiele, mittlerer Gewinn <b>', ' بازی، برد اوسط <b>'], [' €</b> pro Spiel (Erwartungswert ', ' یورو</b> در هر بازی (قیمت متوقع '],
-        ['</b> pro Spiel (Erwartungswert ', '</b> در هر بازی (قیمت متوقع '], [' €).', ' یورو).'],
+        ['Gespielt: ', 'بازی‌شده: '], [' Spiele, mittlerer Gewinn <b>', ' بازی، برد اوسط <b>'], [' €</b> pro Spiel (Erwartungswert ', ' یورو</b> در هر بازی (قیمت متوقعه '],
+        ['</b> pro Spiel (Erwartungswert ', '</b> در هر بازی (قیمت متوقعه '], [' €).', ' یورو).'],
         // (end prs-11)
 
         // book prs-24 pruefung-prs:

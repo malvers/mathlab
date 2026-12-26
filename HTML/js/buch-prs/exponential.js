@@ -13,7 +13,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-11 mathe10-prs:
         // the helpers of the module (outside every widget; check.mjs exponential/*): Wachstum / Zerfall = رشد / زوال (low),
-        // Bestand = مقدار, Schranke = حد, Wachstumsfaktor = ضریب رشد, Halbwertszeit = نیم‌عمر, Polstelle = قطب (low),
+        // Bestand = مقدار, Schranke = حد, Wachstumsfaktor = ضریب رشد, Halbwertszeit = نیمه‌عمر, Polstelle = قطب (low),
         // Asymptote = مجانب (prs-8), Nullstelle = صفر تابع (prs-8/9). Word values are final: ٪ and (0;\ 1) are written here.
         // MODELS of wachstumsmodell ('linear', 'exponentiell', 'Modell' are in js/buch-prs.js)
         'beschränkt': 'محدود', 'logistisch': 'لوجستیک',
@@ -54,7 +54,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         // APPS of expanwendung: the four situations, their sentences and axes (the questions are rules below)
         'Sparen': 'پس‌انداز', 'Medikament': 'دوا', 'Bakterien': 'باکتریا', 'Jahre': 'سال‌ها',
         '2000 € werden mit 3 % pro Jahr verzinst.': '2000 یورو با ربح سالانهٔ 3٪ گذاشته می‌شود.',
-        'Kohlenstoff-14 zerfällt mit einer Halbwertszeit von 5730 Jahren.': 'کاربن-14 با نیم‌عمر 5730 سال زوال می‌یابد.',
+        'Kohlenstoff-14 zerfällt mit einer Halbwertszeit von 5730 Jahren.': 'کاربن-14 با نیمه‌عمر 5730 سال زوال می‌یابد.',
         '400 mg eines Wirkstoffs, der Körper baut pro Stunde 20 % ab.': '400 ملی‌گرام مادهٔ دوا؛ بدن در هر ساعت 20٪ آن را از بین می‌برد.',
         '500 Bakterien, die Anzahl verdoppelt sich alle 3 Stunden.': '500 باکتریا؛ تعداد آن‌ها هر 3 ساعت دو برابر می‌شود.',
         't in Jahre': 't به سال', 't in Stunden': 't به ساعت', 'in €': 'به یورو', 'in %': 'به ٪', 'in mg': 'به ملی‌گرام',

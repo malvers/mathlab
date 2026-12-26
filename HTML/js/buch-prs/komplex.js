@@ -23,8 +23,8 @@ window.BuchPRS && BuchPRS.add('komplex', {
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-12 mathegy10-prs:
-        // quadkomplex (wb): the case of the discriminant (Diskriminante = ممیز as prs-8) and Vieta
-        ['$ · Diskriminante $D = ', '$ · ممیز $D = '],
+        // quadkomplex (wb): the case of the discriminant (Diskriminante = دیسکریمینانت as prs-10, unified by prs-k) and Vieta
+        ['$ · Diskriminante $D = ', '$ · دیسکریمینانت $D = '],
         [': zwei reelle Lösungen $x_{1,2} = ', ': دو حل حقیقی $x_{1,2} = '], ['$, die Parabel schneidet die $x$-Achse zweimal.', '$، پارابول محور $x$ را دو بار قطع می‌کند.'],
         [': genau eine Lösung $x = ', ': پوره یک حل $x = '], ['$, die Parabel berührt die $x$-Achse.', '$، پارابول با محور $x$ تماس دارد.'],
         [': keine reelle Lösung, die Parabel bleibt über der $x$-Achse. In $\\mathbb{C}$: $z_{1,2} = ', ': حل حقیقی ندارد، پارابول بالای محور $x$ می‌ماند. در $\\mathbb{C}$: $z_{1,2} = '],
