@@ -161,7 +161,7 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         ['Abwurfhöhe $h_0$', 'ارتفاع پرتاب $h_0$'], ['Abwurfgeschwindigkeit $v_0$', 'سرعت پرتاب $v_0$'],
         // helpers of the module (parabelschar, GY 9/10)
         ['zwei Nullstellen ', 'دو صفر '], ['eine (doppelte) Nullstelle ', 'یک صفر (مضاعف) '], ['eine doppelte Nullstelle ', 'یک صفر مضاعف '],
-        ['keine Nullstelle', 'صفر ندارد'], ['Diskriminante: $', 'ممیز: $'], ['$ hat $D = 1 - a$.', '$ دارای $D = 1 - a$ است.'],
+        ['keine Nullstelle', 'صفر ندارد'], ['Diskriminante: $', 'دیسکریمینانت: $'], ['$ hat $D = 1 - a$.', '$ دارای $D = 1 - a$ است.'],
         ['Ausklammern: $', 'بیرون کشیدن عامل مشترک: $'], ['$. Die Scheitel $S', '$. رأس‌های $S'],
         ['$ liegen alle auf der Parabel $y = -x^2$ (gestrichelt).', '$ همه روی پارابول $y = -x^2$ (نقطه‌چین) قرار دارند.'],
         ['keine Parabel, sondern die Gerade ', 'پارابول نیست، بلکه خط مستقیم '], ['nach unten geöffnet mit dem Scheitel ', 'رو به پایین باز، با رأس '],
