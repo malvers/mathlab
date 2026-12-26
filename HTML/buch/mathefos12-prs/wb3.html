@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی FOS 12 · فصل انتخابی · حساب دیفرنسیال و انتگرال با CAS | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="خانواده‌ها با دو پارامتر، تابع‌های چندضابطه‌ای، رگرسیون، نگاهی به تصویر مرکزی. فصل انتخابی کتاب درسی تعاملی ریاضی · Fachoberschule 12: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل انتخابی · بخش انتخابی 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل انتخابی · بخش انتخابی 3 · جون</p>
+            <h1>حساب دیفرنسیال و انتگرال با CAS</h1>
+            <p class="b-hero-lead">بعد از امتحان ماشین حساب اجازهٔ بیشتر دارد: یک <b>سیستم الجبر کمپیوتری</b> (CAS) دقیقاً مشتق می‌گیرد، با پارامترها انتگرال می‌گیرد و معادله‌ها را با حروف حل می‌کند.
+                با آن خانواده‌هایی از اقتصاد با دو پارامتر، تابع‌هایی که قطعه به قطعه ساخته شده‌اند و رشته‌های اندازه‌گیری را با <b>رگرسیون</b> بررسی می‌کنید.
+                و چون آنالیز حالا می‌تواند محاسبه را به ماشین بسپارد، وقت برای فکر کردن می‌ماند: «بهینه» در اصل یعنی چه؟</p>
+            <div class="b-chips"><span class="b-chip">8 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">GEOGEBRA CAS</span><span class="b-chip">نگاهی به پرسپکتیف</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x به دانه" data-yl="یورو" data-h="240" data-aria="تابع مفاد قطعه به قطعه با یک شکستگی در 50 دانه و ماکزیمم در 80 دانه"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>با یک <b>CAS</b> دقیقاً مشتق بگیرید، انتگرال بگیرید و معادله‌هایی با پارامتر را حل کنید</li>
+                <li><b>خانوادهٔ توابع</b> با یک یا دو پارامتر را از اقتصاد و تخنیک بررسی کنید</li>
+                <li>مسئله‌های قیمت اعظمی و اصغری را با <b>تابع‌های چندضابطه‌ای</b> حل کنید و نتیجه‌ها را مطابق هدف تفسیر کنید</li>
+                <li>رشته‌های اندازه‌گیری را با <b>رگرسیون</b> مدل‌سازی کنید و مدل‌ها را به شکل انتقادی ارزیابی کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="40" data-ph="x ="><p class="b-q-text">$G(x) = -0{,}02x^3 + 1{,}2x^2 - 200$: برای $x > 0$ در کجا $G'(x) = 0$ است؟</p><div class="b-sol"><p>$-0{,}06x^2 + 2{,}4x = 0$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">$f(x) = x^2$ برای $x \le 1$ و $2x + a$ برای $x > 1$. به ازای کدام $a$ تابع $f$ متمادی است؟</p><div class="b-sol"><p>$1 = 2 + a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 12x$: نقطهٔ اصغری کجاست؟</p><div class="b-sol"><p>$3x^2 = 12$، $x = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">یک شمع به طور یکنواخت کوتاه می‌شود. کدام مدل مناسب است؟</p><div class="b-mc"><button>خطی</button><button>درجهٔ دوم</button><button>نمایی</button></div><div class="b-sol"><p>در هر ساعت همان اندازه کم می‌شود</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی · با GeoGebra</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ماشین حسابی که حروف را می‌فهمد</div>
+            <div class="b-text"><p>GeoGebra را باز کنید و نمای CAS را انتخاب کنید. <code>f(x)&nbsp;:=&nbsp;a*x^3&nbsp;-&nbsp;b*x</code> را وارد کنید، بعد <code>Derivative(f(x))</code> و <code>Solve(Derivative(f(x))&nbsp;=&nbsp;0,&nbsp;x)</code> را (نام‌های انگلیسی فرمان‌ها در هر زبان کار می‌کنند؛ آلمانی: Ableitung، Löse).</p>
+                <ul><li>ماشین حساب چه می‌دهد؟ چه چیزی را هنوز باید خودتان تصمیم بگیرید؟</li><li>$a = 1$، $b = 12$ را امتحان کنید و با حساب ذهنی مقایسه کنید.</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">تخفیف مقدار</div>
+            <div class="b-text"><p>یک شرکت یک پرزه را دانه‌ای 20 یورو می‌فروشد. از دانهٔ 51 به بعد تخفیفی می‌دهد که با مقدار زیاد می‌شود.</p>
+                <ul><li>عاید را نسبت به تعداد دانه‌ها رسم کنید. در 50 دانه با گراف چه می‌شود؟</li><li>آیا فروش بیشتر می‌تواند سودمند باشد، با اینکه هر دانه ارزان‌تر می‌شود؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">یک منحنی از میان قیمت‌های اندازه‌گیری‌شده</div>
+            <div class="b-text"><p>هر 5 دقیقه درجهٔ حرارت یک پیاله چای و درجهٔ حرارت اتاق را اندازه کنید.</p>
+                <ul><li>تفاوت را نسبت به زمان رسم کنید. آیا نقطه‌ها روی یک خط مستقیم، یک پارابول یا یک منحنی دیگر قرار دارند؟</li><li>بگذارید ماشین حساب یک منحنی مناسب پیدا کند. چقدر خوب جور می‌آید؟</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">خط تعدیل</span><span class="b-lab-what">بهترین خط مستقیم از میان نقطه‌ها</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="CAS و خانوادهٔ توابع" data-toc-k="1" data-toc-short="1 CAS">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">3 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>محاسبهٔ دقیق با CAS: خانواده‌هایی از اقتصاد</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>برای $f(x) = ax^3 - bx$ سیستم CAS به <code>Solve(Derivative(f(x))&nbsp;=&nbsp;0,&nbsp;x)</code> با $x = \pm\sqrt{\tfrac{b}{3a}}$ جواب می‌دهد. محاسبه انجام شده، اما فکر کردن نه:
+                برای $a, b > 0$ دو نقطهٔ اکستریمم وجود دارد و برای $a > 0$ و $b < 0$ هیچ. با $a = 1$ و $b = 12$ در $\pm 2$ اند و نقطهٔ اصغری $T(2;\ -16)$ است.</p></div></div>
+            <div class="b-text"><p>یک <b>CAS</b> به جای عددها با افاده‌ها حساب می‌کند: مشتق می‌گیرد، انتگرال می‌گیرد، تجزیه می‌کند و معادله‌ها را حل می‌کند، حتی وقتی پارامترها در آن‌ها باشند. این کار خانواده‌هایی با
+                دو پارامتر را قابل دسترس می‌سازد. در اقتصاد این‌ها مثلاً قیمت فروش و مصارف ثابت اند: بهترین مقدار فروش چطور به قیمت وابسته است؟</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · کار با CAS</div>
+                <div class="b-text">
+                    <p><b>فرمان‌ها در GeoGebra CAS:</b> <code>f(x)&nbsp;:=&nbsp;…</code> تعریف می‌کند، <code>Derivative(f(x))</code>، <code>Integral(f(x),&nbsp;a,&nbsp;b)</code>، <code>Solve(معادله,&nbsp;x)</code>، <code>Factor(…)</code></p>
+                    <p><b>مصارف، عاید، مفاد:</b> $G(x) = E(x) - K(x)$ با $E(x) = p \cdot x$. <b>آستانهٔ مفاد</b> و <b>حد مفاد</b>: صفرهای $G$. <b>مفاد اعظمی</b>: $G'(x) = 0$، یعنی $K'(x) = p$.</p>
+                    <p>CAS حل‌ها را برای <b>همهٔ</b> پارامترها می‌دهد. اینکه کدام یک در متن سؤال معنا دارد، تصمیم شما است.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>دقیق یا عددی:</b> CAS می‌نویسد $\sqrt2$، نه 1,414. با <code>Numeric(…)</code> یا ≈ عدد اعشاری را می‌گیرید.</p>
+            <p class="b-note"><b>مصارف نهایی:</b> $K'(x)$ در اقتصاد مصارف نهایی نام دارد، یعنی مصارف یک دانهٔ اضافی.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · مصارف، عاید و مفاد</div>
+        <p class="b-help" style="margin:0 0 12px">قیمت فروش $p$ پارامتر است. ببینید که آستانهٔ مفاد، حد مفاد و مفاد اعظمی با قیمت چطور جابه‌جا می‌شوند، و از کدام قیمت به پایین تولید دیگر اصلاً سودمند نیست.</p>
+        <div data-widget="gewinn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · یک خانواده با دو پارامتر</div>
+            <div class="b-text"><p>$f_{a,b}(x) = ax^3 - bx$ با $a > 0$ را از نظر نقطه‌های اکستریمم بررسی کنید.</p></div>
+            <div class="b-sol"><p>CAS: $f'(x) = 3ax^2 - b$، $x = \pm\sqrt{\tfrac{b}{3a}}$. برای $b > 0$ یک نقطهٔ اعظمی و یک نقطهٔ اصغری، برای $b \le 0$ نقطهٔ اکستریمم ندارد.</p>
+                <p>برای $a = 1$، $b = 12$: <span class="b-res">$H(-2;\ 16)$، $T(2;\ -16)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · مفاد اعظمی</div>
+            <div class="b-text"><p>$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ (به یورو)، قیمت فروش 30 یورو برای هر دانه. آستانهٔ مفاد، حد مفاد و مفاد اعظمی را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$G(x) = 30x - K(x) = -0{,}02x^3 + 1{,}2x^2 - 200$. صفرها با CAS: تقریباً 14,9 و 56,9 دانه.</p>
+                <p>$G'(x) = -0{,}06x^2 + 2{,}4x = 0$: <span class="b-res">40 دانه، $G(40) = 440$ یورو</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با CAS مشتق و یک تابع اولیهٔ $f(x) = ax^2 + bx + c$ را معلوم کنید. با دست کنترول کنید.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2ax + b$، $F(x) = \tfrac{a}{3} x^3 + \tfrac{b}{2} x^2 + cx$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>در مثال 2 قیمت به 40 یورو بالا می‌رود. حالا چند دانه بیشترین مفاد را می‌آورد؟ از بخش تعاملی استفاده کنید و با $K'(x) = 40$ بررسی کنید.</p></div>
+            <div class="b-sol"><p>$0{,}06x^2 - 2{,}4x + 30 = 40$: $x \approx 43{,}8$ دانه، مفاد تا تقریباً 860 یورو بالا می‌رود.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>در مثال 2 برای کدام قیمت‌های $p$ اصلاً مفاد ممکن است؟ با بخش تعاملی امتحان کنید و دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>مفاد در جایی بیشترین است که $K'(x) = p$ باشد. پایین‌تر از تقریباً 18 یورو ماکزیمم منفی می‌شود: آن وقت عاید هیچ وقت مصارف را نمی‌پوشاند، هر قدر هم که بفروشیم.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_{a}(x) = x^2 \mathrm{e}^{-ax}$ با $a > 0$. با CAS جاهای اکستریمم را وابسته به $a$ معلوم کنید. نقطه‌های اعظمی روی کدام منحنی قرار دارند؟</p></div>
+            <div class="b-sol"><p>$f_a'(x) = (2x - ax^2)\,\mathrm{e}^{-ax} = 0$: $x = 0$ (نقطهٔ اصغری) و $x = \tfrac2a$ (نقطهٔ اعظمی) با $y = \tfrac{4}{a^2}\,\mathrm{e}^{-2}$.
+                با $a = \tfrac2x$: $y = x^2\,\mathrm{e}^{-2}$، یک پارابول.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک تابع مصارف شکل $K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + F$ با مصارف ثابت $F$ را دارد. با کدام مصارف ثابت مفاد اعظمی برای قیمت 30 یورو پوره 0 یورو است؟</p></div>
+            <div class="b-sol"><p>مصارف ثابت $G$ را تنها به پایین انتقال می‌دهند و ماکزیمم در 40 دانه می‌ماند. $G(40) = 640 - F = 0$: <span class="b-res">$F = 640$ یورو</span>. با مصارف ثابت بیشتر شرکت همیشه ضرر می‌کند.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="-16" data-ph="y ="><p class="b-q-text">نقطهٔ اصغری $x^3 - 12x$ کدام مختصهٔ $y$ را دارد؟</p><div class="b-sol"><p>$f(2) = 8 - 24$</p></div></div>
+        <div class="b-q" data-ans="440" data-ph="یورو"><p class="b-q-text">بیشترین مفاد در مثال 2 چقدر است؟</p><div class="b-sol"><p>$G(40)$</p></div></div>
+        <div class="b-q" data-ans="640" data-ph="یورو"><p class="b-q-text">با کدام مصارف ثابت این بیشترین مفاد پوره 0 است؟</p><div class="b-sol"><p>$440 + 200$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="تابع‌های چندضابطه‌ای" data-toc-k="2" data-toc-short="2 قطعه‌ها">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">2,5 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>تابع‌های چندضابطه‌ای و بهینه‌سازی باز</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تا 50 دانه هر پرزه 20 یورو می‌آورد و بیشتر از آن تخفیف داده می‌شود: $E(x) = 20x$ برای $x \le 50$، $E(x) = 20x - 0{,}2(x - 50)^2$ برای $x > 50$. مصارف $K(x) = 8x + 300$ است.
+                در قطعهٔ اول مفاد $12x - 300$ تا 300 یورو بالا می‌رود. در قطعهٔ دوم $G'(x) = 12 - 0{,}4(x - 50) = 0$ در $x = 80$ است: در آنجا فروش <b>480 یورو</b> می‌آورد، با وجود تخفیف بیشتر.</p></div></div>
+            <div class="b-text"><p>بسیاری از جریان‌ها در ساحه‌های مختلف از قانون‌های مختلف پیروی می‌کنند: تعرفه‌ها، تخفیف‌ها، سرک‌هایی از خط‌های مستقیم و قوس‌ها. هر قطعه را جداگانه بررسی می‌کنیم
+                و <b>جاهای اتصال</b> را یکی یکی بررسی می‌کنیم. و اکثراً خود سؤال باز است: بیشترین مفاد، بیشترین فروش یا کمترین مواد هدف‌های مختلفی با جواب‌های مختلف اند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع‌های چندضابطه‌ای</div>
+                <div class="b-text">
+                    <p><b>متمادی</b> در جای اتصال $x_0$: هر دو قسمت در آنجا قیمت تابع یکسان دارند. <b>بدون شکستگی</b> (مشتق‌پذیر): علاوه بر آن میل یکسان.</p>
+                    <p><b>مسئله‌های قیمت اعظمی و اصغری:</b> در هر قطعه $f'(x) = 0$ را حل کنید، تنها حل‌هایی را که در همان قطعه اند نگه دارید، بعد جاهای اتصال و سرحدها را مقایسه کنید.</p>
+                    <p><b>سؤال‌های باز:</b> اول هدف را معین کنید، بعد بهینه کنید، و در آخر نتیجه را در متن سؤال ارزیابی کنید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>در GeoGebra:</b> <code>G(x) := If(x &lt;= 50, 12x - 300, 12x - 0.2(x - 50)^2 - 300)</code> هر دو قسمت را در یک گراف رسم می‌کند (آلمانی: Wenn).</p>
+            <p class="b-note"><b>متوجه شکستگی باشید:</b> در یک جای شکستگی مشتق وجود ندارد. با این هم ممکن است در آنجا اکستریمم باشد، مانند $|x|$ در مبدأ.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">شکل · مفاد با تخفیف مقدار</div>
+        <p class="b-help" style="margin:0 0 12px">در چپ 50 دانه یک خط مستقیم، در راست یک پارابول. جای 50 ماکزیمم نیست؛ ماکزیمم تازه در 80 دانه است.</p>
+        <div data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x به دانه" data-yl="یورو" data-h="280" data-aria="تابع مفاد از یک خط مستقیم و یک پارابول"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · بدون شکستگی به هم وصل شده</div>
+            <div class="b-text"><p>یک سرسره نیم‌رخ $f(x) = 0{,}5x^2$ برای $0 \le x \le 2$ و $f(x) = 2x - 2$ برای $x > 2$ دارد. آیا اتصال متمادی و بدون شکستگی است؟</p></div>
+            <div class="b-sol"><p>در $x = 2$: $0{,}5 \cdot 4 = 2$ و $2 \cdot 2 - 2 = 2$، متمادی. میل‌ها: چپ $f'(2) = 2$، راست $2$.</p>
+                <p><span class="b-res">متمادی و بدون شکستگی</span>: خط مستقیم مماس بر پارابول در 2 است.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · بهینه چیست؟</div>
+            <div class="b-text"><p>در تخفیف مقدار: چند دانه بیشترین <b>عاید</b> را می‌آورد و چند دانه بیشترین <b>مفاد</b> را؟</p></div>
+            <div class="b-sol"><p>عاید در راست: $E'(x) = 20 - 0{,}4(x - 50) = 0$ در $x = 100$، $E(100) = 1500$ یورو. مفاد: ماکزیمم در 80 دانه.</p>
+                <p><span class="b-res">بیشترین عاید و بیشترین مفاد در جاهای مختلف اند.</span> اینکه کدام هدف مهم است یک تصمیم است، نه یک محاسبه.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>یک بستهٔ موبایل تا 5 گیگابایت 10 یورو قیمت دارد و بیشتر از آن برای هر گیگابایت اضافی 2 یورو. مصارف را به شکل یک تابع چندضابطه‌ای بنویسید. آیا متمادی است؟ آیا بدون شکستگی است؟</p></div>
+            <div class="b-sol"><p>$T(x) = 10$ برای $x \le 5$، $T(x) = 10 + 2(x - 5)$ برای $x > 5$. متمادی، اما با شکستگی: در چپ میل 0 و در راست 2.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>به ازای کدام $c$ تابع $f(x) = x^2$ برای $x \le 2$ و $f(x) = 4x + c$ برای $x > 2$ متمادی است؟ آیا $f$ آن وقت بدون شکستگی هم است؟</p></div>
+            <div class="b-sol"><p>$4 = 8 + c$: $c = -4$. میل‌ها $2 \cdot 2 = 4$ و $4$: بدون شکستگی هم است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>در تخفیف مقدار، مصارف ثابت از 300 یورو به 500 یورو بالا می‌رود. آیا بهترین تعداد دانه‌ها تغییر می‌کند؟ آیا مفاد تغییر می‌کند؟</p></div>
+            <div class="b-sol"><p>تعداد دانه‌ها 80 می‌ماند، زیرا مصارف ثابت گراف را تنها به پایین انتقال می‌دهند. مفاد تا 280 یورو پایین می‌آید.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>کم‌مصرف‌ترین قوطی یک‌لیتری $h = 2r \approx 10{,}8$ سانتی‌متر دارد (فصل 2.4). قوطی‌های واقعی اکثراً باریک‌تر و بلندتر اند. سه هدف را بنویسید که این را توضیح داده می‌توانند.</p></div>
+            <div class="b-sol"><p>مثلاً: به خوبی در دست گرفته شود، جا در قفسه و یخچال، جا برای لیبل، ثبات در روی هم گذاشتن. برای این هدف‌ها یک $r$ دیگر بهینه است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک تکسی 4 یورو فیس اساسی دارد، 10 کیلومتر اول هر کدام 2 یورو و هر کیلومتر بعدی 1,50 یورو. یک موتر کرایی 25 یورو به اضافهٔ 0,80 یورو برای هر کیلومتر قیمت دارد.
+            هر دو مصرف را بنویسید و با CAS معلوم کنید که از کدام مسافه به بعد موتر کرایی ارزان‌تر است.</p></div>
+            <div class="b-sol"><p>تکسی: $4 + 2x$ برای $x \le 10$، $24 + 1{,}5(x - 10)$ برای $x > 10$. موتر کرایی: $25 + 0{,}8x$. در قطعهٔ اول برابر در $x = 17{,}5$، که در آن قطعه نیست.
+                در قطعهٔ دوم: $9 + 1{,}5x = 25 + 0{,}8x$، <span class="b-res">$x \approx 22{,}9$ کیلومتر</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="80" data-ph="دانه"><p class="b-q-text">با تخفیف مقدار، مفاد در کدام تعداد دانه‌ها بیشترین است؟</p><div class="b-sol"><p>$12 - 0{,}4(x - 50) = 0$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="c ="><p class="b-q-text">به ازای کدام $c$ تابع $x^2$ ($x \le 2$) با $4x + c$ ($x > 2$) به شکل متمادی وصل می‌شود؟</p><div class="b-sol"><p>$4 = 8 + c$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="دانه"><p class="b-q-text">با تخفیف مقدار، عاید در کدام تعداد دانه‌ها بیشترین است؟</p><div class="b-sol"><p>$20 - 0{,}4(x - 50) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="رگرسیون" data-toc-k="3" data-toc-short="3 رگرسیون">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">2,5 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>رگرسیون: تابع‌ها از روی قیمت‌های اندازه‌گیری‌شده</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>یک شمع در آغاز 20 سانتی‌متر طول دارد و هر ساعت اندازه می‌شود. نقطه‌ها تقریباً روی یک خط مستقیم قرار دارند. رگرسیون خطی $y \approx -1{,}57x + 20{,}0$ را می‌دهد.
+                در $y = 0$ شمع سوخته و تمام شده است: بعد از تقریباً 12,7 ساعت. ضریب تعیین $R^2 \approx 0{,}9997$ می‌گوید: خط مستقیم تقریباً به طور کامل جور می‌آید.</p></div></div>
+            <div class="b-text"><p>در <b>رگرسیون</b> ماشین حساب از میان همهٔ تابع‌های یک نوع آن یکی را جست‌وجو می‌کند که به نقطه‌های اندازه‌گیری‌شده نزدیک‌ترین است. نوع را شما انتخاب می‌کنید:
+                باید با متن سؤال جور بیاید، نه تنها با نقطه‌ها. و هر مدل تنها در ساحه‌ای صدق می‌کند که در آن اندازه‌گیری شده است. محاسبه خیلی بیرون از آن خطرناک است.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · رگرسیون</div>
+                <div class="b-text">
+                    <p><b>انتخاب مدل:</b> تغییر یکسان در هر گام ← خطی · ضریب یکسان در هر گام ← نمایی · مسافهٔ برک، پرتاب، مساحت ← درجهٔ دوم</p>
+                    <p><b>کیفیت:</b> ضریب تعیین $R^2$ میان 0 و 1 است. هر قدر به 1 نزدیک‌تر باشد، مدل نقطه‌ها را بهتر توصیف می‌کند.</p>
+                    <p><b>حدها:</b> انترپولیشن در میان قیمت‌های اندازه‌گیری‌شده معمولاً مطمئن است، اکستراپولیشن بیرون از آن‌ها تنها با احتیاط.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>در GeoGebra:</b> قیمت‌های اندازه‌گیری‌شده را در جدول بنویسید، نشانی کنید، وسیلهٔ «Two Variable Regression Analysis» (آلمانی: Zweidimensionale Analyse) را بگیرید و مدل رگرسیون را انتخاب کنید. فرمان‌ها: <code>FitPoly</code>، <code>FitExp</code>.</p>
+            <p class="b-note"><b>تنها یک $R^2$ خوب کافی نیست:</b> حتی یک مدل غلط می‌تواند در ساحهٔ اندازه‌گیری خوب جور بیاید و بیرون از آن کاملاً غلط باشد.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · رگرسیون</div>
+        <p class="b-help" style="margin:0 0 12px">یک رشتهٔ اندازه‌گیری و یک مدل را انتخاب کنید. می‌توانید نقطه‌ها را جابه‌جا کنید. کدام مدل با شمع، با مسافهٔ برک و با سرد شدن جور می‌آید؟</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · مسافهٔ برک</div>
+            <div class="b-text"><p>قیمت‌های اندازه‌گیری‌شدهٔ مسافهٔ برک برای 30 تا 130 کیلومتر فی ساعت در بخش تعاملی اند. کدام مدل جور می‌آید؟ مسافهٔ برک را برای 150 کیلومتر فی ساعت تخمین کنید.</p></div>
+            <div class="b-sol"><p>از نظر فزیکی مسافهٔ برک با مربع سرعت زیاد می‌شود: رگرسیون درجهٔ دوم، تقریباً $y \approx 0{,}0099x^2 + 0{,}013x - 0{,}27$.</p>
+                <p>در 150 کیلومتر فی ساعت: <span class="b-res">تقریباً 224 متر</span>، یک اکستراپولیشن کمی بیرون از ساحهٔ اندازه‌گیری.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · چای سرد می‌شود</div>
+            <div class="b-text"><p>تفاوت درجهٔ حرارت با اتاق 70 درجه بود، بعد از 5 دقیقه 55 درجه، بعد از 10 دقیقه 42 درجه و همین طور تا 15 درجه بعد از 30 دقیقه. آن را مدل‌سازی کنید.</p></div>
+            <div class="b-sol"><p>در هر 5 دقیقه تقریباً همان ضریب: نمایی، $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$.</p>
+                <p>بعد از 45 دقیقه <span class="b-res">هنوز تقریباً 7 درجه بالاتر از درجهٔ حرارت اتاق</span>. چای مطابق همان قانونی سرد می‌شود که قهوهٔ فصل 4.2.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>کدام مدل را انتخاب می‌کنید؟ a) پول حساب با نرخ ربح ثابت &nbsp; b) سطح آب یک ذخیره با جریان ورودی ثابت &nbsp; c) ارتفاع یک توپ پرتاب‌شده</p></div>
+            <div class="b-sol"><p>a) نمایی &nbsp; b) خطی &nbsp; c) درجهٔ دوم</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>در بخش تعاملی شمع را انتخاب کنید. مطابق مدل، وقتی 10 سانتی‌متر طول دارد، چقدر دیگر می‌سوزد؟</p></div>
+            <div class="b-sol"><p>$10 = -1{,}57x + 20$ در $x \approx 6{,}4$ ساعت. تا پایان در 12,7 ساعت تقریباً 6,4 ساعت باقی است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>در بخش تعاملی مسافهٔ برک و مدل <b>خطی</b> را انتخاب کنید. چقدر خوب جور می‌آید؟ چرا با این هم مدل غلط است؟</p></div>
+            <div class="b-sol"><p>$R^2$ نسبتاً بلند است، اما نقطه‌ها اول بالای خط، بعد زیر آن و باز بالای آن قرار دارند: یک الگو. از نظر فزیکی مسافهٔ برک به شکل درجهٔ دوم زیاد می‌شود.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>نفوس جهان را با مدل نمایی انتخاب کنید. برای 2050 چه پیش‌بینی می‌کند؟ چرا پیش‌بینی‌های ملل متحد به طور واضح پایین‌تر اند؟</p></div>
+            <div class="b-sol"><p>مدل نمایی خیلی بیشتر از 10 ملیارد می‌دهد. اما میزان رشد چند دهه است که پایین می‌آید و رشد دیگر نمایی نیست. پیش‌بینی‌ها از مدل‌های دقیق‌تر استفاده می‌کنند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>با ساعت توقف زمان سقوط یک توپ را از ارتفاع 0,5 متر، 1 متر، 1,5 متر و 2 متر اندازه کنید. با CAS یک تابع $h(t)$ پیدا کنید و با $h = 5t^2$ از فصل 2.1 مقایسه کنید.</p></div>
+            <div class="b-sol"><p>یک رگرسیون درجهٔ دوم از راه مبدأ باید تقریباً $h \approx 5t^2$ بدهد، دقیق‌تر $h = \tfrac{g}{2}t^2$ با $g \approx 9{,}81$ متر فی ثانیه مربع. زمان عکس‌العمل هنگام توقف ساعت اندازه‌گیری را خراب می‌کند.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="ساعت"><p class="b-q-text">مطابق مدل خطی، شمع بعد از چند ساعت سوخته و تمام می‌شود، با یک رقم اعشاری؟</p><div class="b-sol"><p>$\tfrac{20{,}0}{1{,}57}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">کدام مدل با سرد شدن جور می‌آید؟</p><div class="b-mc"><button>خطی</button><button>درجهٔ دوم</button><button>نمایی</button></div><div class="b-sol"><p>ضریب یکسان در هر گام زمانی</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$R^2 = 0{,}999$ یعنی …</p><div class="b-mc"><button>مدل برای همهٔ قیمت‌ها صدق می‌کند.</button><button>مدل نقطه‌های اندازه‌گیری‌شده را خیلی خوب توصیف می‌کند.</button><button>اندازه‌گیری بدون خطا است.</button></div><div class="b-sol"><p>تنها یک جمله دربارهٔ نقطه‌های اندازه‌گیری‌شده</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>بگذارید CAS انتگرال $\int_0^2 \left(ax^2 + 1\right)\mathrm{d}x$ را حساب کند. به ازای کدام $a$ انتگرال 10 است؟</p></div>
+            <div class="b-sol"><p>$\tfrac{8a}{3} + 2 = 10$: $a = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 2.4:</b> به ازای کدام $k$ خط مستقیم $y = kx$ گراف $f(x) = \mathrm{e}^x$ را لمس می‌کند؟ شرط‌های نقطهٔ تماس را با CAS حل کنید.</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^{x_0} = kx_0$ و $\mathrm{e}^{x_0} = k$: از آن $x_0 = 1$ و $k = \mathrm{e}$. مماس $y = \mathrm{e}\,x$ را از فصل 4.2 می‌شناسید.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 1.3:</b> بگذارید CAS ضرب وکتوری $(a;\ 1;\ 0)$ و $(0;\ 1;\ a)$ را حساب کند. به ازای کدام $a$ مساحت متوازی‌الاضلاع 3 واحد مساحت است؟</p></div>
+            <div class="b-sol"><p>$(a;\ -a^2;\ a)$ با طول $\sqrt{2a^2 + a^4}$. $a^4 + 2a^2 = 9$: $a^2 = -1 + \sqrt{10}$، پس $a \approx \pm 1{,}47$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>در گروه‌های کوچک یک رشتهٔ اندازه‌گیری خود را از رشتهٔ مسلکی خود ارائه کنید، مثلاً از تخنیک، اقتصاد یا صحت: معلومات، انتخاب مدل، رگرسیون، پیش‌بینی و یک ارزیابی انتقادی در پنج دقیقه.</p></div>
+            <div class="b-sol"><p>متوجه این‌ها باشید: دلیل انتخاب مدل از متن سؤال، $R^2$، خطاهای باقی‌مانده با الگو یا بدون الگو، ساحهٔ اعتبار، یک حد صادقانهٔ مدل.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: تصویر مرکزی" data-toc-k="ف" data-toc-short="پرسپکتیف">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">نگاهی به بخش انتخابی 1 · هنر و تخنیک</span></div>
+    <h2>تصویر مرکزی: پرسپکتیف چطور اختراع شد</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>تقریباً در سال 1420 معمار فلورانسی فیلیپو برونلسکی تعمیر تعمیدگاه فلورانس را طوری نقاشی کرد که بیننده‌ها می‌توانستند تصویر او را از راه یک سوراخ و یک آیینه با تعمیر واقعی مقایسه کنند.
+                همهٔ خط‌هایی که به عمق می‌رفتند در یک نقطه به هم می‌رسیدند. در سال 1435 لئون باتیستا آلبرتی این روش را در کتاب خود «De pictura» توضیح داد: تصویر یک کلکین است که از آن به جهان نگاه می‌کنیم.</p>
+            <p>از نظر ریاضی این یک <b>تصویر مرکزی</b> است: هر نقطه روی خط مستقیمی که به چشم می‌رود بر مستوی تصویر نقش می‌شود. یک جسم در عمق $z$ پشت مستوی تصویر با ضریب $\tfrac{a}{a + z}$ کوچک‌تر دیده می‌شود،
+                اگر چشم به فاصلهٔ $a$ پیش از آن باشد. یال‌هایی که به عمق می‌روند به سوی <b>نقطهٔ گریز</b> در ارتفاع چشم، یعنی افق، می‌روند.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> L. B. Alberti, «De pictura» (دربارهٔ نقاشی)، 1435. آزمایش برونلسکی مطابق زندگی‌نامه‌نویس او آنتونیو مانتی؛ نگاه کلی: Smarthistory, «Linear Perspective: Brunelleschi’s Experiment».</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · نقطهٔ گریز و افق</div>
+        <div data-widget="zentralprojektion"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>CAS</h4><p>دقیق با افاده‌ها و پارامترها: <code>Derivative</code>، <code>Integral</code>، <code>Solve</code></p></div>
+        <div><p>$ax^3 - bx$: $x = \pm\sqrt{\tfrac{b}{3a}}$</p></div></div>
+    <div class="b-rueck"><div><h4>اقتصاد</h4><p>$G = E - K$، آستانهٔ مفاد و حد مفاد به حیث صفرها، ماکزیمم در $K'(x) = p$</p></div>
+        <div><p>قیمت 30 یورو: 40 دانه، 440 یورو</p></div></div>
+    <div class="b-rueck"><div><h4>قطعه‌ها</h4><p>هر قطعه را جداگانه بررسی کنید و جاهای اتصال را از نظر متمادیت و شکستگی بررسی کنید.</p></div>
+        <div><p>$0{,}5x^2$ و $2x - 2$ در 2: بدون شکستگی</p></div></div>
+    <div class="b-rueck"><div><h4>سؤال‌های باز</h4><p>اول هدف را معین کنید. بیشترین عاید و بیشترین مفاد می‌توانند متفاوت باشند.</p></div>
+        <div><p>تخفیف: عاید در 100، مفاد در 80 دانه</p></div></div>
+    <div class="b-rueck"><div><h4>رگرسیون</h4><p>مدل از متن سؤال، کیفیت با $R^2$، احتیاط در اکستراپولیشن</p></div>
+        <div><p>شمع خطی، مسافهٔ برک درجهٔ دوم، سرد شدن نمایی</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">جای اکستریمم $ax^3 - bx$ برای $a = 1$ و $b = 12$ با $x > 0$ کجاست؟</p><div class="b-sol"><p>$\sqrt{12/3}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="a ="><p class="b-q-text">به ازای کدام $a$ داریم $\int_0^2 (ax^2 + 1)\,\mathrm{d}x = 10$؟</p><div class="b-sol"><p>$\tfrac{8a}{3} = 8$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2$ برای $x \le 2$ و $4x - 4$ برای $x > 2$ در 2 …</p><div class="b-mc"><button>غیرمتمادی است.</button><button>متمادی و بدون شکستگی است.</button><button>متمادی با شکستگی است.</button></div><div class="b-sol"><p>قیمت یکسان 4، میل یکسان 4</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="480" data-ph="یورو"><p class="b-q-text">بیشترین مفاد با تخفیف مقدار چقدر است؟</p><div class="b-sol"><p>$G(80) = 960 - 180 - 300$</p></div></div>
+            <div class="b-q" data-ans="22,9" data-tol="0.05" data-ph="کیلومتر"><p class="b-q-text">از چند کیلومتر به بعد موتر کرایی از تکسی ارزان‌تر است، با یک رقم اعشاری؟</p><div class="b-sol"><p>$9 + 1{,}5x = 25 + 0{,}8x$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.01" data-ph="ضریب"><p class="b-q-text">چشم 8 متر پیش از مستوی تصویر: یک پایه که 8 متر پشت آن است با کدام ضریب دیده می‌شود؟</p><div class="b-sol"><p>$\tfrac{8}{8 + 8}$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-cas1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS I</span><span class="b-lab-what">خانواده‌ها و مسئله‌های اعظمی و اصغری با CAS</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-cas2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS II</span><span class="b-lab-what">بهینه‌سازی باز و رگرسیون</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-zentralprojektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تصویر مرکزی</span><span class="b-lab-what">نقطه‌های گریز در هنر و تخنیک</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-jahresabschluss.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">پایان سال</span><span class="b-lab-what">بازی‌های ریاضی و معماها</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Fachoberschule صنف 12 · بخش انتخابی 3 مطابق نصاب تعلیمی ریاضی Fachoberschule زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-prs/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-prs/vektoren.js"></script>
+</body>
+</html>

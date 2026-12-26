@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی FOS 12 · فصل 3 · حساب انتگرال | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="تابع‌های اولیه، انتگرال معین، قضیهٔ اساسی، مساحت میان گراف‌ها. فصل 3 کتاب درسی تعاملی ریاضی · Fachoberschule 12: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 3 · بخش آموزشی 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 3 · بخش آموزشی 3 · فبروری · مارچ</p>
+            <h1>حساب انتگرال</h1>
+            <p class="b-hero-lead">از سرعت مسافه را، از میزان جریان ورودی مقدار آب را، از یک منحنی مساحت زیر آن را: <b>حساب انتگرال</b> راه مشتق را برعکس می‌پیماید.
+                یاد می‌گیرید که <b>تابع‌های اولیه</b> را بسازید، مساحت‌ها را با مستطیل‌ها به طور تقریبی حساب کنید و آن‌ها را با <b>قضیهٔ اساسی</b> دقیقاً محاسبه کنید، حتی میان دو گراف.</p>
+            <div class="b-chips"><span class="b-chip">10 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">4 بخش تعاملی</span><span class="b-chip">1 لابراتوار</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["4-x^2"]' data-labels='["f"]' data-lat="[1.4]" data-x="-3,3" data-y="-1,4.8" data-pts="[[-2,0],[2,0],[0,4]]" data-h="240" data-aria="قوس پارابول بالای محور x با صفرها و رأس آن"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li><b>تابع‌های اولیه</b> را بسازید و انتگرال نامعین را با قاعده‌های انتگرال‌گیری محاسبه کنید</li>
+                <li>مساحت‌ها را با <b>مجموع مستطیل‌ها</b> به طور تقریبی حساب کنید و <b>انتگرال معین</b> را تفسیر کنید</li>
+                <li><b>قضیهٔ اساسی حساب دیفرنسیال و انتگرال</b> را به کار ببرید</li>
+                <li><b>مساحت‌ها</b> را میان گراف و محور $x$ و میان دو گراف محاسبه کنید، حتی با یک حد نامعلوم</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^3$: $f'(2)$ چند است؟</p><div class="b-sol"><p>$3 \cdot 2^2 = 12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="مساحت"><p class="b-q-text">قاعدهٔ یک مثلث 4 و ارتفاع آن 3 است. مساحت آن چقدر است؟</p><div class="b-sol"><p>$\tfrac12 \cdot 4 \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x^2 - 4$ کدام صفر مثبت را دارد؟</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">مشتق کدام تابع $2x$ است؟</p><div class="b-mc"><button>$x^2$</button><button>$x^2 + 5$</button><button>هر دو</button></div><div class="b-sol"><p>ثابت در مشتق‌گیری از بین می‌رود.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">مشتق‌گیری برعکس</div>
+            <div class="b-text"><p>تابع‌هایی را جست‌وجو کنید که مشتق آن‌ها $3x^2$، $2x$، $5$ و $x$ باشد.</p>
+                <ul><li>آیا برای هر کدام بیش از یکی پیدا می‌کنید؟ چه تفاوتی با هم دارند؟</li><li>کدام قاعده برای $x^n$ پشت آن است؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">آب در ذخیره</div>
+            <div class="b-text"><p>ده دقیقه در هر دقیقه 2 لیتر آب به یک ذخیرهٔ آب جریان می‌کند. بعد تغییر داده می‌شود: جریان ورودی از 0 شروع می‌شود و به طور یکنواخت تا 5 لیتر در دقیقه بعد از ده دقیقه بالا می‌رود.</p>
+                <ul><li>هر دو میزان جریان ورودی را نسبت به زمان رسم کنید. در هر حالت چقدر آب وارد می‌شود؟</li><li>کدام مساحت در دیاگرام با مقدار آب برابر است؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">شمردن خانه‌ها</div>
+            <div class="b-text"><p>قوس بالا، $f(x) = 4 - x^2$، را روی کاغذ چهارخانه با 1 سانتی‌متر برای هر واحد رسم کنید.</p>
+                <ul><li>مساحت میان قوس و محور $x$ را با شمردن خانه‌ها تخمین کنید.</li><li>با مثلثی که از سه نقطهٔ نشانی‌شده ساخته می‌شود مقایسه کنید. چه ضریبی به دست می‌آید؟</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">انتگرال‌ها</span><span class="b-lab-what">مساحت‌های زیر منحنی‌ها</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="تابع‌های اولیه" data-toc-k="1" data-toc-short="1 تابع اولیه">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>تابع اولیه و انتگرال نامعین</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مشتق کدام تابع $2x$ است؟ $F(x) = x^2$، اما $x^2 + 1$ و $x^2 - 7$ هم. در مشتق‌گیری هر ثابت از بین می‌رود، و در حساب برعکس آن را نمی‌دانیم.
+                همهٔ حل‌ها شکل $x^2 + C$ را دارند و گراف‌های آن‌ها نسبت به هم به بالا و پایین انتقال یافته‌اند.</p></div></div>
+            <div class="b-text"><p>یک تابع $F$ با $F' = f$ را <b>تابع اولیه</b> $f$ می‌گویند. آن را با به کار بردن قاعده‌های مشتق‌گیری به طور برعکس پیدا می‌کنیم: توان را یک واحد زیاد کنید و بر توان تازه تقسیم کنید.
+                ست همهٔ تابع‌های اولیه را به شکل <b>انتگرال نامعین</b> می‌نویسند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع‌های اولیه</div>
+                <div class="b-text">
+                    <p>$F$ تابع اولیهٔ $f$ است، اگر $F'(x) = f(x)$ صدق کند. همهٔ تابع‌های اولیه: $F(x) + C$ با <b>ثابت انتگرال‌گیری</b> $C$.</p>
+                    <p><b>انتگرال نامعین:</b> $\displaystyle\int f(x)\,\mathrm{d}x = F(x) + C$</p>
+                    <p><b>انتگرال اساسی:</b> $\displaystyle\int x^n\,\mathrm{d}x = \frac{x^{n+1}}{n+1} + C$ برای $n \neq -1$ · <b>قاعدهٔ ضریب ثابت و قاعدهٔ جمع</b> مانند مشتق‌گیری</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>امتحان:</b> از تابع اولیه مشتق بگیرید؛ باید $f$ به دست آید. این همیشه سریع است.</p>
+            <p class="b-note"><b>توان‌های منفی هم:</b> $\int \tfrac{1}{x^2}\,\mathrm{d}x = \int x^{-2}\,\mathrm{d}x = \tfrac{x^{-1}}{-1} + C = -\tfrac1x + C$. تنها برای خود $\tfrac1x$ این طور نمی‌شود.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · f و تابع‌های اولیهٔ آن</div>
+        <p class="b-help" style="margin:0 0 12px">بالا یک تابع اولیهٔ $F$ با ثابت قابل تغییر $C$ و مماس آن، پایین $f$. میل $F$ در هر نقطه همان قیمت $f$ در آن نقطه است، هر قدر که $C$ باشد.</p>
+        <div data-widget="stammfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · جزء به جزء</div>
+            <div class="b-text"><p>$\displaystyle\int \left(6x^2 - 4x + 3\right)\mathrm{d}x$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>$6 \cdot \tfrac{x^3}{3} - 4 \cdot \tfrac{x^2}{2} + 3x + C$</p>
+                <p><span class="b-res">$2x^3 - 2x^2 + 3x + C$</span>. امتحان: $(2x^3 - 2x^2 + 3x)' = 6x^2 - 4x + 3$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · از یک نقطه</div>
+            <div class="b-text"><p>تابع اولیهٔ $f(x) = x^2 - 1$ را که گراف آن از $P(3;\ 5)$ می‌گذرد معلوم کنید.</p></div>
+            <div class="b-sol"><p>$F(x) = \tfrac13 x^3 - x + C$، $F(3) = 9 - 3 + C = 5$، پس $C = -1$.</p>
+                <p><span class="b-res">$F(x) = \tfrac13 x^3 - x - 1$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>محاسبه کنید: a) $\int x^4\,\mathrm{d}x$&rlm; &nbsp; b) $\int 3\,\mathrm{d}x$&rlm; &nbsp; c) $\int (2x + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac15 x^5 + C$ &nbsp; b) $3x + C$ &nbsp; c) $x^2 + x + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>محاسبه کنید: a) $\int (x^3 - 6x)\,\mathrm{d}x$&rlm; &nbsp; b) $\int \tfrac{1}{x^2}\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac14 x^4 - 3x^2 + C$ &nbsp; b) $-\tfrac1x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>با مشتق گرفتن بررسی کنید: آیا $F(x) = \tfrac13 (x - 1)^3$ یک تابع اولیهٔ $f(x) = x^2 - 2x + 1$ است؟</p></div>
+            <div class="b-sol"><p>قاعدهٔ زنجیری: $F'(x) = (x - 1)^2 = x^2 - 2x + 1$ ✔، بلی.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تابع اولیهٔ $f(x) = 2x - 4$ را که گراف آن از $(1;\ 0)$ می‌گذرد معلوم کنید.</p></div>
+            <div class="b-sol"><p>$F(x) = x^2 - 4x + C$، $F(1) = -3 + C = 0$: $F(x) = x^2 - 4x + 3$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک جسم از جای 0 شروع می‌کند و سرعت $v(t) = 2t + 1$ (به متر فی ثانیه) دارد. جای آن $s(t)$ را معلوم کنید. در 5 ثانیه چقدر راه می‌رود؟</p></div>
+            <div class="b-hint"><p>جای جسم یک تابع اولیهٔ سرعت است، زیرا $s'(t) = v(t)$.</p></div>
+            <div class="b-sol"><p>$s(t) = t^2 + t + C$ با $s(0) = 0$: $s(t) = t^2 + t$. بعد از 5 ثانیه: <span class="b-res">30 متر</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="3" data-ph="F(1) ="><p class="b-q-text">تابع اولیهٔ $F$ از $3x^2$ از $(0;\ 2)$ می‌گذرد. $F(1)$ چند است؟</p><div class="b-sol"><p>$F(x) = x^3 + 2$</p></div></div>
+        <div class="b-q" data-ans="0,2" data-ph="ضریب"><p class="b-q-text">$\int x^4\,\mathrm{d}x = k \cdot x^5 + C$. $k$ چند است؟</p><div class="b-sol"><p>$\tfrac15$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">اگر $F'(x) = f(x)$ صدق کند، $F$ …</p><div class="b-mc"><button>مشتق $f$ است.</button><button>یک تابع اولیهٔ $f$ است.</button><button>ثابت انتگرال‌گیری است.</button></div><div class="b-sol"><p>تعریف تابع اولیه</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="انتگرال معین و قضیهٔ اساسی" data-toc-k="2" data-toc-short="2 قضیهٔ اساسی">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>انتگرال معین و قضیهٔ اساسی</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>اگر جریان ورودی به طور یکنواخت مطابق $r(t) = 0{,}5t$ (به لیتر در دقیقه) بالا برود، در ده دقیقه به اندازهٔ مساحت مثلث زیر گراف لیتر آب وارد می‌شود: $\tfrac12 \cdot 10 \cdot 5 = 25$.
+                جالب است: $R(t) = 0{,}25t^2$ یک تابع اولیهٔ $r$ است، و $R(10) - R(0) = 25$. مساحت از روی تابع اولیه به دست می‌آید.</p></div></div>
+            <div class="b-text"><p>برای گراف‌های خمیده مساحت را با مستطیل‌های باریک به طور تقریبی حساب می‌کنیم: <b>مجموع پایینی</b> زیر آن قرار دارد و <b>مجموع بالایی</b> بالای آن. هر قدر نوارها باریک‌تر باشند،
+                به همان اندازه هر دو به یک لیمت نزدیک‌تر می‌شوند، یعنی <b>انتگرال معین</b>. <b>قضیهٔ اساسی</b> می‌گوید که آن را بدون نوارها چطور محاسبه کنیم.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · قضیهٔ اساسی حساب دیفرنسیال و انتگرال</div>
+                <div class="b-text">
+                    <p>$$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$ برای هر تابع اولیهٔ $F$ یک تابع متمادی $f$</p>
+                    <p>انتگرال یک <b>مساحت جهت‌دار</b> است: مساحت‌های بالای محور $x$ مثبت و زیر آن منفی حساب می‌شوند.</p>
+                    <p>$\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b + \int_b^c = \int_a^c$ · $\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>علامه:</b> لایبنیتز $\int$ را به شکل یک S کشیده برای واژهٔ لاتین «summa» (مجموع) نوشت. $\mathrm{d}x$ عرض نوارهای بی‌نهایت باریک را به یاد می‌آورد.</p>
+            <p class="b-note"><b>با GTR:</b> با فرمان انتگرال (fnInt) حساب کنید. ثابت $C$ در $F(b) - F(a)$ همیشه از بین می‌رود.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · نوارها زیر منحنی</div>
+        <p class="b-help" style="margin:0 0 12px">تعداد نوارها را زیاد کنید و میان مستطیل‌های چپ، مستطیل‌های وسط و ذوزنقه‌ها تبدیل کنید. مجموع با چه سرعتی به قیمت دقیق نزدیک می‌شود؟</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · مجموع پایینی، مجموع بالایی، قضیهٔ اساسی</div>
+            <div class="b-text"><p>$\int_0^2 x^2\,\mathrm{d}x$ را با چهار نوار به عرض 0,5 به طور تقریبی حساب کنید و قیمت دقیق را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>مجموع پایینی $0{,}5(0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$، مجموع بالایی $0{,}5(0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$.</p>
+                <p>دقیق: $\left[\tfrac13 x^3\right]_0^2 = \tfrac83$، <span class="b-res">تقریباً 2,67</span>، در میان آن‌ها.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · وقتی مساحت‌ها یکدیگر را خنثی می‌کنند</div>
+            <div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$ را محاسبه کنید و نتیجه را تفسیر کنید.</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 - x\right]_{-1}^{2} = \tfrac23 - \tfrac23 = 0$</p>
+                <p>زیر محور روی $[-1;\ 1]$ یک قطعه به اندازهٔ $\tfrac43$ قرار دارد و بالای آن روی $[1;\ 2]$ همچنین $\tfrac43$. <span class="b-res">آن‌ها یکدیگر را خنثی می‌کنند.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>محاسبه کنید: a) $\int_1^3 2x\,\mathrm{d}x$&rlm; &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $\left[x^3 + x\right]_0^1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\int_0^4 (4 - x)\,\mathrm{d}x$ را محاسبه کنید و با مساحت یک مثلث کنترول کنید.</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 8$، مثلث $\tfrac12 \cdot 4 \cdot 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>مجموع پایینی و بالایی $f(x) = x$ را روی $[0;\ 1]$ با چهار نوار محاسبه کنید و با انتگرال مقایسه کنید.</p></div>
+            <div class="b-sol"><p>مجموع پایینی 0,375، مجموع بالایی 0,625، انتگرال $\tfrac12$ درست در وسط.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بدون محاسبه دلیل بیاورید که $\int_{-2}^{2} x^3\,\mathrm{d}x = 0$ است.</p></div>
+            <div class="b-sol"><p>گراف نسبت به مبدأ متناظر مرکزی است: قطعهٔ زیر محور در چپ به همان اندازهٔ قطعهٔ بالای آن در راست است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>آب با میزان $r(t) = -0{,}5t^2 + 3t$ (به لیتر در دقیقه) به یک ذخیرهٔ آب جریان می‌کند. در 6 دقیقهٔ اول چقدر آب وارد می‌شود؟ بعد از آن تا $t = 8$ چه می‌شود؟</p></div>
+            <div class="b-sol"><p>$\int_0^6 r(t)\,\mathrm{d}t = \left[-\tfrac16 t^3 + 1{,}5t^2\right]_0^6 = 18$ لیتر. از $t = 6$ به بعد $r < 0$ است: آب بیرون می‌رود، تا $t = 8$ تقریباً 7,3 لیتر.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="قیمت"><p class="b-q-text">$\int_0^2 x^2\,\mathrm{d}x$ را حساب کنید.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="قیمت"><p class="b-q-text">$\int_1^3 2x\,\mathrm{d}x$ را محاسبه کنید.</p><div class="b-sol"><p>$9 - 1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$\int_{-1}^{2}(x^2 - 1)\,\mathrm{d}x = 0$ یعنی …</p><div class="b-mc"><button>هیچ مساحتی وجود ندارد.</button><button>مساحت‌های بالا و زیر محور برابر اند.</button><button>محاسبه غلط است.</button></div><div class="b-sol"><p>مساحت جهت‌دار</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="محاسبهٔ مساحت‌ها" data-toc-k="3" data-toc-short="3 مساحت‌ها">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">2 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>مساحت میان گراف و محور و میان دو گراف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>انتگرال $x^2 - 1$ روی $[-1;\ 2]$ صفر است، اما مساحت میان گراف و محور $\tfrac43 + \tfrac43 = \tfrac83$ است.
+                هر کس بخواهد مساحت‌ها را محاسبه کند، باید در <b>صفرها</b> تقسیم کند و قسمت‌ها را با قیمت مطلقهٔ آن‌ها جمع کند.</p></div>
+            <div class="b-text"><p>میان دو گراف با تابع تفاضل $f - g$ حساب می‌کنیم. صفرهای آن نقطه‌های تقاطع گراف‌ها اند و حدها را می‌سازند.
+                اگر مساحت داده شده و یک حد خواسته شده باشد، از قضیهٔ اساسی یک معادله برای حد به دست می‌آید.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · محاسبهٔ مساحت</div>
+                <div class="b-text">
+                    <p><b>گراف و محور $x$:</b> صفرها را در انتروال معلوم کنید، روی هر قطعه جداگانه انتگرال بگیرید و <b>قیمت‌های مطلقه</b> را جمع کنید.</p>
+                    <p><b>میان دو گراف:</b> نقطه‌های تقاطع $x_1 < x_2$ از $f(x) = g(x)$، بعد $A = \left|\displaystyle\int_{x_1}^{x_2} \big(f(x) - g(x)\big)\,\mathrm{d}x\right|$. با نقطه‌های تقاطع بیشتر، قطعه به قطعه.</p>
+                    <p><b>حد خواسته شده:</b> $F(b) - F(a) = A$ را نسبت به $b$ حل کنید.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>اول شکل:</b> یک گراف تقریبی نشان می‌دهد که کدام قسمت‌ها بالای محور و کدام زیر آن اند و کدام گراف در بالا است.</p>
+            <p class="b-note"><b>با GTR:</b> قیمت مطلقه را هم یکجا انتگرال بگیرید، $\int |f(x) - g(x)|\,\mathrm{d}x$، آن وقت تقسیم لازم نیست.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · مساحت جهت‌دار</div>
+        <p class="b-help" style="margin:0 0 12px">حدهای $a$ و $b$ را بکشید. قطعه‌های زرد بالای محور اند و مثبت حساب می‌شوند، قطعه‌های سرخ زیر آن اند و منفی حساب می‌شوند. انتگرال و مساحت را مقایسه کنید.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · مساحت میان دو گراف</div>
+        <p class="b-help" style="margin:0 0 12px">این بخش نقطه‌های تقاطع را معلوم می‌کند و از تابع تفاضل از یک نقطهٔ تقاطع تا نقطهٔ بعدی انتگرال می‌گیرد.</p>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · زیر محور</div>
+            <div class="b-text"><p>مساحت میان گراف $f(x) = x^2 - 4$ و محور $x$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>صفرها $\pm 2$: $\left[\tfrac13 x^3 - 4x\right]_{-2}^{2} = -\tfrac{32}{3}$؛ مساحت کاملاً زیر محور است.</p>
+                <p><span class="b-res">$A = \tfrac{32}{3} \approx 10{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · پارابول و خط مستقیم</div>
+            <div class="b-text"><p>مساحت میان $f(x) = -x^2 + 4$ و $g(x) = x + 2$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>$-x^2 + 4 = x + 2$: $x^2 + x - 2 = 0$، پس $x_1 = -2$، $x_2 = 1$.</p>
+                <p>$\int_{-2}^{1} \left(-x^2 - x + 2\right)\mathrm{d}x = \left[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\right]_{-2}^{1} = \tfrac76 + \tfrac{10}{3}$: <span class="b-res">$A = 4{,}5$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>مساحت زیر $f(x) = x^2 + 1$ را روی $[0;\ 3]$ حساب کنید.</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 + x\right]_0^3 = 9 + 3 = 12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>مساحت میان $f(x) = 3x - x^2$ و محور $x$ را حساب کنید.</p></div>
+            <div class="b-sol"><p>صفرها 0 و 3: $\left[1{,}5x^2 - \tfrac13 x^3\right]_0^3 = 13{,}5 - 9 = 4{,}5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>مساحت میان $f(x) = x^3 - x$ و محور $x$ را روی $[-1;\ 1]$ محاسبه کنید. چرا انتگرال روی $[-1;\ 1]$ صفر است؟</p></div>
+            <div class="b-sol"><p>تقسیم در 0: $\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$، و در چپ به همان اندازه $\tfrac14$ بالای محور. مساحت $\tfrac12$، انتگرال 0 به خاطر تناظر مرکزی.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>مساحت میان $f(x) = x^2$ و $g(x) = 2x$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>نقطه‌های تقاطع 0 و 2: $\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>a) به ازای کدام $b > 0$ داریم $\int_0^b x^2\,\mathrm{d}x = 9$؟ &nbsp; b) خط عمودی $x = k$ باید مساحت زیر $f(x) = x^2$ را روی $[0;\ 3]$ نصف کند. $k$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>a) $\tfrac{b^3}{3} = 9$: $b = 3$. &nbsp; b) مساحت کل 9، پس $\tfrac{k^3}{3} = 4{,}5$: <span class="b-res">$k = \sqrt[3]{13{,}5} \approx 2{,}38$</span>. نه 1,5، زیرا منحنی در راست بلندتر است.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="10,67" data-tol="0.01" data-ph="مساحت"><p class="b-q-text">مساحت میان $x^2 - 4$ و محور $x$، با دو رقم اعشاری؟</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-ph="مساحت"><p class="b-q-text">مساحت میان $3x - x^2$ و محور $x$؟</p><div class="b-sol"><p>$13{,}5 - 9$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">به ازای کدام $b > 0$ رابطهٔ $\int_0^b x^2\,\mathrm{d}x = 9$ صدق می‌کند؟</p><div class="b-sol"><p>$b^3 = 27$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\int_1^2 \left(4x^3 - 2x\right)\mathrm{d}x$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>$\left[x^4 - x^2\right]_1^2 = 12 - 0 = 12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 2.2:</b> موتر با $v(t) = 20 - 4t$ (به متر فی ثانیه) تا ایستادن برک می‌گیرد. مسافهٔ برک را به شکل انتگرال محاسبه کنید و با نتیجهٔ فصل 2.2 مقایسه کنید.</p></div>
+            <div class="b-sol"><p>ایستادن در $t = 5$: $\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ متر، همان نتیجهٔ آنجا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>دلیل بیاورید: برای یک تابع صعودی، مجموع پایینی با مستطیل‌های چپ همیشه کوچک‌تر است. برای یک تابع نزولی چه صدق می‌کند؟</p></div>
+            <div class="b-sol"><p>صعودی: کنارهٔ چپ هر نوار کوچک‌ترین قیمت در آن است و مستطیل زیر گراف می‌ماند. نزولی: برعکس، مستطیل‌های چپ بزرگ‌تر اند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>مماس بر $f(x) = -x^2 + 4$ در نقطهٔ $(1;\ 3)$، گراف $f$ و محور $y$ یک مساحت را محدود می‌کنند. آن را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>مماس $y = -2x + 5$. بالای پارابول قرار دارد: $\int_0^1 \left(-2x + 5 + x^2 - 4\right)\mathrm{d}x = \int_0^1 (x - 1)^2\,\mathrm{d}x = \tfrac13$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: ارشمیدس" data-toc-k="ف" data-toc-short="ارشمیدس">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>ارشمیدس و قوس پارابول</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>ارشمیدس در قرن سوم پیش از میلاد مساحت زیر یک قوس پارابول را محاسبه کرد، کاملاً بدون انتگرال. او یک مثلث در آن گذاشت، بعد در دو فاصلهٔ باقی‌مانده دو مثلث کوچک‌تر،
+                که با هم تنها یک چهارم آن بزرگی را دارند، بعد چهار مثلث باز هم کوچک‌تر، و همین طور. مجموع $1 + \tfrac14 + \tfrac{1}{16} + \ldots$ برابر $\tfrac43$ است.</p>
+            <p>نتیجهٔ او: یک قطعهٔ پارابول $\tfrac43$ برابر مثلثی است که همان قاعده و ارتفاع را دارد. برای قوس $4 - x^2$ در بالا: مثلث $\tfrac12 \cdot 4 \cdot 4 = 8$،
+                قطعه $\tfrac43 \cdot 8 = \tfrac{32}{3}$. با قضیهٔ اساسی: $\int_{-2}^{2}(4 - x^2)\,\mathrm{d}x = \tfrac{32}{3}$. دو هزار سال میان این دو محاسبه فاصله است.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> ارشمیدس، «تربیع پارابول»، قضیهٔ 24. توضیح: MacTutor History of Mathematics, «Archimedes: Quadrature of the parabola», University of St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>تابع اولیه</h4><p>$F' = f$، همهٔ تابع‌های اولیه $F + C$</p></div>
+        <div><p>$\int (6x^2 - 4x + 3)\,\mathrm{d}x = 2x^3 - 2x^2 + 3x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>انتگرال اساسی</h4><p>$\int x^n\,\mathrm{d}x = \tfrac{x^{n+1}}{n+1} + C$، $n \neq -1$</p></div>
+        <div><p>$\int x^{-2}\,\mathrm{d}x = -\tfrac1x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>قضیهٔ اساسی</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$، جهت‌دار</p></div>
+        <div><p>$\int_0^2 x^2\,\mathrm{d}x = \tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>مساحت با محور</h4><p>در صفرها تقسیم کنید و قیمت‌های مطلقه را جمع کنید.</p></div>
+        <div><p>$x^2 - 1$ روی $[-1;\ 2]$: انتگرال 0، مساحت $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>میان دو گراف</h4><p>$\left|\int_{x_1}^{x_2} (f - g)\,\mathrm{d}x\right|$ میان نقطه‌های تقاطع</p></div>
+        <div><p>$-x^2 + 4$ و $x + 2$: $A = 4{,}5$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="9" data-ph="قیمت"><p class="b-q-text">$\int_0^3 2x\,\mathrm{d}x$ را محاسبه کنید.</p><div class="b-sol"><p>$\left[x^2\right]_0^3 = 9$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="F(0) ="><p class="b-q-text">$F$ تابع اولیهٔ $2x - 4$ است که از $(1;\ 0)$ می‌گذرد. $F(0)$ چند است؟</p><div class="b-sol"><p>$F(x) = x^2 - 4x + 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$\int_{-2}^{2} x^3\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$0$</button><button>$8$</button><button>$4$</button></div><div class="b-sol"><p>تناظر مرکزی</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="4,5" data-ph="مساحت"><p class="b-q-text">مساحت میان $-x^2 + 4$ و $x + 2$؟</p><div class="b-sol"><p>حدها $-2$ و $1$</p></div></div>
+            <div class="b-q" data-ans="2,38" data-tol="0.01" data-ph="k ="><p class="b-q-text">به ازای کدام $k$ خط $x = k$ مساحت زیر $x^2$ را روی $[0;\ 3]$ نصف می‌کند، با دو رقم اعشاری؟</p><div class="b-sol"><p>$k^3 = 13{,}5$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="لیتر"><p class="b-q-text">میزان جریان ورودی $-0{,}5t^2 + 3t$: در 6 دقیقهٔ اول چند لیتر وارد می‌شود؟</p><div class="b-sol"><p>$-36 + 54$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-stammfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تابع اولیه</span><span class="b-lab-what">انتگرال نامعین، قاعده‌های انتگرال‌گیری</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">قضیهٔ اساسی</span><span class="b-lab-what">مجموع بالایی و پایینی، انتگرال معین</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-flaechen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مساحت‌ها</span><span class="b-lab-what">گراف و محور، دو گراف، حدها</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Fachoberschule صنف 12 · بخش آموزشی 3 مطابق نصاب تعلیمی ریاضی Fachoberschule زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-prs/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-prs/numerik.js"></script>
+</body>
+</html>

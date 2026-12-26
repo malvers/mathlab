@@ -65,6 +65,9 @@ window.BuchPRS && BuchPRS.add('numerik', {
         // (end prs-15)
 
         // book prs-20 mathefos12-prs:
+        // flaeche (FOS 12 lb3): next to Persian digits the middle dot between two formulas reads like a zero
+        // («A ≈ ۱٫۷۵ · قیمت دقیق»), so the separators of the result line become «،» (runs before the prs-15 phrases)
+        [/\$ · genauer Wert \$/g, '$، قیمت دقیق $'], [/\$ · Fehler \$/g, '$، خطا $'],
         // (end prs-20)
     ]
 });
