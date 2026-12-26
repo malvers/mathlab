@@ -935,3 +935,51 @@ variables and points as prs-5/prs-13; GTR = ماشین حساب گرافیکی. 
 ### prs-19 mathe12-prs (Berufliches Gymnasium 12)
 
 ### prs-20 mathefos12-prs (Fachoberschule 12)
+
+Decided 26.12.2026 (prs-20). Grade 12 = **صنف دوازدهم** (the last grade of the لیسه, said on the start page); the school form as prs-17
+(«Fachoberschule نوعی مکتب مسلکی در آلمان برای صنف‌های 11 و 12 …»), the final exam stays «امتحان FHR» (Fachhochschulreife named once).
+Latin letters for variables, points, vectors and the German initials H, T, W (named once in lb2-3) as prs-13. Where earlier blocks disagree,
+the form the widgets in js/buch-prs/ already use was taken. Also the words of the prs-20 rules in `funktionen.js` and `numerik.js`.
+(low) = my choice, no Afghan source seen.
+
+- **Structure:** Prüfung (k, lb) = **امتحان** («آماده برای امتحان FHR», k «امتحان»), Wahlbereich 3 = بخش انتخابی 3 (k «انتخابی»), Klausur =
+  امتحان کتبی, Lerneinheit = درس, Gebiet (FHR chapter) = ساحه, Checkliste = چک‌لیست, Prüfungsaufgabe = سؤال امتحانی, mündliche Prüfung =
+  امتحان شفاهی, Folgefehler = اشتباه ناشی از جواب میانی (prs-14), Abbildung (box title) = شکل.
+- **Vectors (1.1–1.4):** as prs-13/prs-14 (وکتور، طول، وکتور موقعیت، وکتور وصل‌کننده «نوک منفی پایه»، وکتور واحد، هم‌خط، ضرب سکالری $\circ$،
+  ضرب وکتوری، خط مستقیم، شکل پارامتری، وکتور تکیه، وکتور جهت، امتحان نقطه، نقطهٔ اثر، متنافر، مستوی، وکتورهای سازنده، معادلهٔ مختصاتی،
+  وکتور نورمال، نقطهٔ عبور، مثلث اثر، پای عمود، خط عمود، نقطهٔ انعکاس) · Punkt-Richtungs-Form / Zwei-Punkte-Form / Drei-Punkte-Form =
+  **شکل نقطه–جهت / شکل دو نقطه / شکل سه نقطه** (low) · Stützpunkt = نقطهٔ تکیه · echt parallel = **موازی واقعی** (low) · Schrägbild =
+  **تصویر مایل** (low) · Raumdiagonale = قطر فضایی · Miller-Indizes = اندیس‌های میلر · the other notation of the scalar product
+  $\vec a \mathbin{\cdotp} \vec b$ (prs-14), a scalar multiple stays `\cdot` (drawn ×) · Drohne = درون, Kran = جرثقیل, kN / kJ = کیلونیوتن / کیلوژول,
+  Flugsicherung = کنترول ترافیک هوایی, Flugfläche FL = سطح پرواز FL, Fuß = فت, nautische Meile = میل بحری, Pavillon = سایه‌بان.
+- **Limits, derivative (2.1–2.2):** Folge / Zahlenfolge = **ترادف / ترادف عددی** (the folgen widget and GY 10; prs-13 wrote رشته), Glied = حد
+  (folgen widget), konvergent / divergent = **متقارب / متباعد**, Nullfolge = ترادف صفری, Grenzwert = **لیمت** (the analysis widgets; prs-12 لمیت),
+  Toleranz = تلورانس (low) · Ableitung, Differenzialquotient, Kettenregel … as prs-13 · Konstantenregel = قاعدهٔ ثابت, Quotientenregel =
+  قاعدهٔ تقسیم, Produktregel = قاعدهٔ ضرب · Fluxionsrechnung = حساب فلوکسیون‌ها · Beschleunigung = تعجیل (prs-16) · Achill = آشیل,
+  Schildkröte = سنگ‌پشت, Zenon von Elea = زنون الیایی, Skisprungschanze = سکوی پرش اسکی.
+- **Curve sketching (2.3–2.4):** Kurvendiskussion = **بررسی منحنی** (low), Schema = طرح · Vielfachheit = **مرتبهٔ تکرار** (prs-17 and the
+  ganzrational widget; prs-13 تکرار), einfach / doppelt = ساده / مضاعف · linksgekrümmt / rechtsgekrümmt = انحنای چپ / انحنای راست (خم رو به
+  بالا / پایین) · Wendetangente = مماس نقطهٔ انعطاف · Schar = **خانواده**, Funktionenschar = خانوادهٔ توابع, Ortskurve = **منحنی مکان**
+  (prs-14; prs-17 منحنی مکان هندسی) · Steckbrief(aufgabe) = **شناسنامه / سؤال شناسنامه** (prs-12) · Extremalaufgabe = مسئلهٔ قیمت اعظمی و
+  اصغری, Haupt- / Nebenbedingung = شرط اصلی / شرط جانبی, Zielfunktion = تابع هدف · knickfrei = **بدون شکستگی** (low) · Wabenvermutung =
+  حدس شانهٔ عسل.
+- **Integral (3):** as prs-14 (تابع اولیه، انتگرال نامعین / معین، ثابت انتگرال‌گیری، انتگرال اساسی، مجموع بالایی / پایینی، نوار، مساحت جهت‌دار،
+  قضیهٔ اساسی، تابع تفاضل، حد) · Rechtecksumme = مجموع مستطیل‌ها · Archimedes' Quadratur der Parabel = «تربیع پارابول».
+- **Rational, exponential (4.1–4.2):** gebrochenrational = **ناطق کسری** (prs-13), Polstelle = قطب, (hebbare) Lücke = سوراخ (قابل رفع),
+  Definitionslücke = **نقطهٔ تعریف‌نشده** (low), waagerecht / senkrecht / schief Asymptote = مجانب افقی / عمودی / مایل, Zähler- / Nennergrad =
+  درجهٔ صورت / درجهٔ مخرج, Wertebereich = ساحهٔ قیمت‌ها (W kept) · Eulersche Zahl = عدد اویلر, natürliche Exponentialfunktion = تابع نمایی
+  طبیعی, e-Funktion = **تابع e**, Exponentenvergleich = مقایسهٔ توان‌ها, begrenztes Wachstum = رشد محدود, Schranke = حد, Halbwertszeit =
+  نیمه‌عمر, Verdopplungszeit = زمان دو برابر شدن · Enzym = انزایم, Substrat = سوبستریت, Michaelis / Menten = میکائیلیس / منتن, Linse =
+  عدسیه, Brennweite = فاصلهٔ محراقی, Radiokarbonmethode = روش کاربن رادیواکتیف · units out of TeX: ملی‌گرام در لیتر، درجهٔ سانتی‌گراد
+  فی ساعت، متر فی ثانیه مربع.
+- **CAS, economics (W):** CAS = سیستم الجبر کمپیوتری (CAS) · GeoGebra commands in English (Derivative, Solve, Integral, Factor, Numeric, If,
+  FitPoly, FitExp) with the German name once, as prs-16 · Kosten / Erlös / Gewinn = **مصارف / عاید / مفاد** (low; Afghan economics words),
+  Gewinnschwelle / Gewinngrenze / Gewinnmaximum = آستانهٔ مفاد / حد مفاد / مفاد اعظمی (low), Fixkosten = مصارف ثابت (prs-17), Grenzkosten =
+  مصارف نهایی, Stück = دانه, Mengenrabatt = تخفیف مقدار · abschnittsweise definiert = **چندضابطه‌ای** (low), Übergangsstelle = جای اتصال ·
+  Regression, Bestimmtheitsmaß, Interpolation / Extrapolation as prs-16 · Zentralprojektion = **تصویر مرکزی** (low), Fluchtpunkt = نقطهٔ گریز,
+  Perspektive = پرسپکتیف.
+- **Notation helpers of this book:** formula-only lists with `&rlm;` after each item (prs-17), points always `;\ ` (also in kept formula lines);
+  plain-text arrows in Dari sentences («یک حل ← نقطهٔ عبور») point in the reading direction, ←; a ratio in `<bdi dir="ltr">1 : 2</bdi>`;
+  the FHR chapter links its FOS 11 revision cards to `../mathefos11-prs/` (as the Ukrainian edition links to -uk). Widget rules of this block:
+  `funktionen.js` ganzrational – the summary separators « · » become «،» (a middle dot next to Persian digits reads as ۰: «−۳ · ۴» ≈ «−۳۰۴»)
+  and its list arrow → becomes ←; `numerik.js` flaeche – the result line separators « · » become «،».
