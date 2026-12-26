@@ -57,6 +57,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -161,6 +164,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // lot3d: the rule turns "2t \cdot \vec{n}" into \mathbin{\cdotp} before the phrases run
         ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\mathbin{\\cdotp} \\vec{n}$, also $P\'(', 'نقطهٔ انعکاس: $t$ را دو برابر کنید، $\\vec{OP\'} = \\vec{OP} + 2t \\mathbin{\\cdotp} \\vec{n}$، پس $P\'('],
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -184,5 +190,8 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // only after a number or t, r, s (matrices times vectors of gy11lk/bgy13lk keep their \cdot and their phrases)
         [/((?:[$=+] |\$)(?:-?[\d{},]+|\d*[trs])) \\cdot (?=\\begin\{pmatrix\}|\\vec)/g, '$1 \\mathbin{\\cdotp} '],
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ]
 });

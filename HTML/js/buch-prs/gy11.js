@@ -30,6 +30,9 @@ window.BuchPRS && BuchPRS.add('gy11', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -62,6 +65,9 @@ window.BuchPRS && BuchPRS.add('gy11', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -85,5 +91,8 @@ window.BuchPRS && BuchPRS.add('gy11', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ]
 });

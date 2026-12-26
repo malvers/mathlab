@@ -37,6 +37,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -74,6 +77,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -98,5 +104,8 @@ window.BuchPRS && BuchPRS.add('lgs', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ]
 });

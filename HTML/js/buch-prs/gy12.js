@@ -24,6 +24,9 @@ window.BuchPRS && BuchPRS.add('gy12', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -45,6 +48,9 @@ window.BuchPRS && BuchPRS.add('gy12', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -60,5 +66,8 @@ window.BuchPRS && BuchPRS.add('gy12', {
 
         // book prs-18 mathegy12lk-prs:
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });

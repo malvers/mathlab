@@ -32,6 +32,9 @@ window.BuchPRS && BuchPRS.add('gy11lk-vek', {
         'Koordinatenform': 'شکل مختصاتی', 'Gerade und Ebene': 'خط مستقیم و مستوی',
         'Eine Ebene im Raum mit ihrem Spurdreieck': 'یک مستوی در فضا با مثلث اثر آن',
         // (end prs-15)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -82,6 +85,9 @@ window.BuchPRS && BuchPRS.add('gy11lk-vek', {
         ['Die linke Seite von $E_2$ ist das ', 'طرف چپ $E_2$ برابر است با '], ['-Fache der linken Seite von $E_1$. Rechts: $', ' ضرب طرف چپ $E_1$. طرف راست: $'],
         ['Freie Variable $', 'متحول آزاد $'], [' = t$, übrig bleibt für $', ' = t$؛ برای $'], ['$ und $', '$ و $'],
         // (end prs-15)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -99,5 +105,8 @@ window.BuchPRS && BuchPRS.add('gy11lk-vek', {
         [/Gelöst: \$([^$]*)\$, \$\\;([^$]*)\$, \$\\;/g, (m, x, y) => 'حل شد: $' + x + '$، $\\;' + y + '$، $\\;'],
         [/Freie Variable \$([xyz]) = t\$, übrig bleibt für \$([xyz])\$ und \$([xyz])\$: /g, (m, k, i, j) => 'متحول آزاد $' + k + ' = t$؛ برای $' + i + '$ و $' + j + '$ باقی می‌ماند: '],
         // (end prs-15)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ]
 });

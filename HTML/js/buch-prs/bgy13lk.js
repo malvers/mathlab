@@ -22,6 +22,9 @@ window.BuchPRS && BuchPRS.add('bgy13lk', {
         'nicht invertierbar': 'معکوس‌ناپذیر', 'Beispielmatrix': 'ماتریس مثال',
         'Nächster Schritt': 'قدم بعدی', 'Alle Schritte': 'همهٔ قدم‌ها', 'Von vorn': 'از سر',
         // (end prs-24)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -52,6 +55,9 @@ window.BuchPRS && BuchPRS.add('bgy13lk', {
         // the slider values "100 ME": the short unit word, so the value fits beside the slider at 390 px
         [' ME', ' واحد'],
         // (end prs-24)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -62,5 +68,8 @@ window.BuchPRS && BuchPRS.add('bgy13lk', {
         [/In Spalte (\d) Nullen erzeugen: \$/g, 'در ستون $1 صفرها را بسازید: $$'],
         [/Schritt (\d+) von (\d+): /g, 'قدم $1 از $2: '],
         // (end prs-24)
+
+        // book prs-23b mathe13lk-prs:
+        // (end prs-23b)
     ]
 });

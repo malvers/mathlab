@@ -94,6 +94,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
 
         // book prs-24b pruefung-prs:
         // (end prs-24b)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -178,6 +181,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
 
         // book prs-24b pruefung-prs:
         // (end prs-24b)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
@@ -230,5 +236,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
 
         // book prs-24b pruefung-prs:
         // (end prs-24b)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });

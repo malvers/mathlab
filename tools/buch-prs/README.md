@@ -136,3 +136,15 @@ wherever the German is the same. BGY 13 LK (prs-23) follows in round 8 with the 
 What round 6 taught: a translation memory of all Dari pages (line by line, German → Dari, by prs-18) makes the LK books
 cheap; `data-labels` of the graph widget are chapter text (translate them on the page); a "·" between Persian digits reads
 like ۰ - write «،» in widget summaries.
+
+## Round 8 (26.12.2026): BGY 13 LK in two halves, and two passes over all Dari books
+
+prs-23 mathe13lk: start page, title/description of kapitel.js and the chapters lb3-1 … wp1-1 (integral, gy12, gy12lk,
+numerik, stochastik, funktionen); prs-23b mathe13lk: the chapters wp1-2 … abi (vektoren, gy11lk-vek, bgy13lk, gy11, gy11lk,
+lgs, analysis). `HTML/buch/mathe13lk-prs/kapitel.js` was written by the orchestrator with the German entries (as for the
+Prüfungstraining); each half puts its own entries into Dari. Both take the Dari of BGY 13 (mathe13-prs) and the LK books
+wherever the German is the same. In parallel, on their own branches: one pass that makes the terms agree across all Dari
+books (the forms the widgets use), and one on js/buch-prs.css / js/buch-prs.js (Persian digits in every SVG label).
+What round 7 taught: a link of a Dari chapter to another book goes to that book's Dari edition once it exists (the
+orchestrator rewrites them at the merge); `\text{…}` with Dari and more digits after it turns the formula round - write
+such equations of units as a sentence; kapitel.js shared by two halves: resolve the merge entry by entry.

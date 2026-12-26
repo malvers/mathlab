@@ -39,6 +39,9 @@ window.BuchPRS && BuchPRS.add('gy12lk', {
         'Grenze': 'حد', 'obere Grenze $b$': 'حد بالا $b$',
         'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'مساحت زیر یک منحنی تا یک حد قابل حرکت',
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -84,6 +87,9 @@ window.BuchPRS && BuchPRS.add('gy12lk', {
         [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', ': مساحت نامحدود است، با آن که گراف به محور نزدیک می‌شود.'],
         [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', ': این ساحهٔ نامحدود یک مساحت محدود دارد.'],
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -102,5 +108,8 @@ window.BuchPRS && BuchPRS.add('gy12lk', {
         'نوارها دو برابر: خطای روش ذوزنقه‌ها تقریباً بر $$$1$$ و خطای سیمپسون تقریباً بر $$$2$$ تقسیم می‌شود. '],
         [/erfüllt ab \$n = (\d+)\$\./g, 'از $$n = $1$$ به بعد برقرار است.'],
         // (end prs-18)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });

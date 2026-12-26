@@ -117,6 +117,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -210,6 +213,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -280,5 +286,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
 
         // book prs-22 mathe12lk-prs:
         // (end prs-22)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });

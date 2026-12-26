@@ -1311,3 +1311,7 @@ Abitur half (prs-24): شروع، جعبهٔ ابزار (ابزار)، این‌�
   such unit equations are sentences («$1$ لیتر برابر $1$ دسی‌متر مکعب است»); a Latin letter right before a number in Dari prose is
   avoided («بخش B سی نمره دارد»); SVG labels that start with a Latin letter sit in U+2067 … U+2069; axis labels «x به متر», «T به درجه»
   (short, the y-axis label grows to the left).
+
+### prs-23 mathe13lk-prs, lb3-1 … wp1-1 (Berufliches Gymnasium 13 LK)
+
+### prs-23b mathe13lk-prs, wp1-2 … abi (Berufliches Gymnasium 13 LK)

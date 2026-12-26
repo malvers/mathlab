@@ -35,6 +35,9 @@ window.BuchPRS && BuchPRS.add('numerik', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -59,6 +62,9 @@ window.BuchPRS && BuchPRS.add('numerik', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -78,5 +84,8 @@ window.BuchPRS && BuchPRS.add('numerik', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });

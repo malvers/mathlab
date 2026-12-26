@@ -35,6 +35,9 @@ window.BuchPRS && BuchPRS.add('integral', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -63,6 +66,9 @@ window.BuchPRS && BuchPRS.add('integral', {
         ['Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade',
             'تصویر جلد: منحنی زنگوله‌ای بالای هستوگرام یک آزمون با ساحهٔ رد، یک مستوی در فضا با وکتور نورمال و یک خط مستقیم'],
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -76,5 +82,8 @@ window.BuchPRS && BuchPRS.add('integral', {
 
         // book prs-21 mathe13-prs:
         // (end prs-21)
+
+        // book prs-23 mathe13lk-prs:
+        // (end prs-23)
     ]
 });
