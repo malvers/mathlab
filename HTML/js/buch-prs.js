@@ -210,8 +210,11 @@
         // of one number with at most € or %, so an SVG path or a decimal point is never touched
         if (typeof s === 'string' && THOU.test(s)) { s = thou(s); if (!/€/.test(s)) return s; }   // Dari: € goes on to the rules
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·%€\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
+        if (typeof s !== 'string' || !s || !/[A-Za-zÄÖÜäöüß{\\·%€\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
         if (dirty) compile();
+        // a very long string (OS 5 1.3: the picture of 12 by 12 tiles is longer than 20 000 characters): only the labels
+        // in its tags - title, aria-label, placeholder, alt - go through the words, the full pass would cost too much
+        if (s.length > 20000) return kind === 'h' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
         const m = memo[kind];
         let r = m.get(s);
         if (r === undefined) {

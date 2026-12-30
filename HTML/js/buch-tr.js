@@ -179,8 +179,11 @@
     function tr(s, kind) {
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its comma; and (Turkish
         // only) the percent sign and the narrow space, so a bare "2 %" of Buch.pct becomes "%2" and "1 111" becomes "1.111"
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß {\\%\u202f]/.test(s)) return s;
+        if (typeof s !== 'string' || !s || !/[A-Za-zÄÖÜäöüß {\\%\u202f]/.test(s)) return s;
         if (dirty) compile();
+        // a very long string (OS 5 1.3: the picture of 12 by 12 tiles is longer than 20 000 characters): only the labels
+        // in its tags - title, aria-label, placeholder, alt - go through the words, the full pass would cost too much
+        if (s.length > 20000) return kind === 'h' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
         const m = memo[kind];
         let r = m.get(s);
         if (r === undefined) {
