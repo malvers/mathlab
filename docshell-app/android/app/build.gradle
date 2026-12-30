@@ -1,5 +1,24 @@
 apply plugin: 'com.android.application'
 
+// The bell (DocDo only, Doc 30.12.2026: "wenn ich irgendwie eine Glocke drücke, sodass [sie] da dran erinnert wird in der
+// App"): Firebase Cloud Messaging. The Firebase project's client values (app id, API key, sender id, project id) end up in
+// the APK, but never in git (Regel 21): this file reads them from google-services.json as the Firebase console hands
+// it out, kept outside the repo at ~/.config/docalvers-android/docdo-google-services.json (or $DOCDO_GOOGLE_SERVICES), and
+// passes them on as the string resources the google-services plugin would generate - Firebase starts by itself from
+// those. Without the file DocDo builds as before, without the bell (the page then offers none).
+def fcm = [appId: '', apiKey: '', senderId: '', projectId: '']
+def fcmFile = file(System.getenv('DOCDO_GOOGLE_SERVICES') ?: "${System.getProperty('user.home')}/.config/docalvers-android/docdo-google-services.json")
+if (fcmFile.exists()) {
+    def gs = new groovy.json.JsonSlurper().parse(fcmFile)
+    def client = gs.client.find { it.client_info?.android_client_info?.package_name == 'de.docalvers.docdo' }
+    if (client) {
+        fcm = [appId: client.client_info.mobilesdk_app_id, apiKey: client.api_key[0].current_key,
+               senderId: gs.project_info.project_number, projectId: gs.project_info.project_id]
+    } else {
+        logger.warn("${fcmFile}: no Android app de.docalvers.docdo in it - DocDo builds without the bell")
+    }
+}
+
 // DocShell: Doc's web apps as real Android apps instead of Chrome shortcuts (Doc, 29.11.2026: "Ich will nicht dieses
 // komische Chrome-Logo da unten haben. Ich will eine richtige App.") - one full-screen WebView shell, one flavour per app.
 // Each flavour is its own app (own package, icon, name and storage); the shell's code is shared, so a fix reaches all of them.
@@ -10,8 +29,8 @@ android {
     defaultConfig {
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     // per app: name, address, the page's background (splash screen and window, the web manifest's background_color)
@@ -37,6 +56,11 @@ android {
             buildConfigField 'String', 'START_URL', '"https://doc-todo.pages.dev/"'
             buildConfigField 'boolean', 'FULLSCREEN', 'false'
             manifestPlaceholders = [webHost: 'doc-todo.pages.dev']
+            // the bell: what FirebaseInitProvider reads (empty app id = Firebase stays off, no bell)
+            resValue 'string', 'google_app_id', fcm.appId
+            resValue 'string', 'google_api_key', fcm.apiKey
+            resValue 'string', 'gcm_defaultSenderId', fcm.senderId
+            resValue 'string', 'project_id', fcm.projectId
         }
         // DocTagebuch - HTML/tagebuch/, deployed by tools/tagebuch_pages.py (music boxes, YouTube, full screen)
         doctagebuch {
@@ -76,4 +100,16 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    // the bell's code: the real one in src/docdo (Firebase), a silent stand-in for the other two apps
+    sourceSets {
+        doccal.java.srcDirs += 'src/nobell/java'
+        doctagebuch.java.srcDirs += 'src/nobell/java'
+    }
+}
+
+dependencies {
+    // DocDo only: Firebase Cloud Messaging for the bell - DocCal and DocTagebuch stay without any library.
+    // 24.1.x still builds with compileSdk 34 / AGP 8.2 (25+ wants newer ones)
+    docdoImplementation 'com.google.firebase:firebase-messaging:24.1.0'
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DocDo only (merged into src/main/AndroidManifest.xml): the bell - Firebase Cloud Messaging, see Bell.java -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 13+: asked for only when the bell is switched on in the page's settings -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <service
+            android:name=".BellService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- no registration with Google before the bell is switched on (Bell.enable turns this on) -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+        <!-- the bell's own channel; nothing of Google's own analytics -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="bell" />
+        <meta-data android:name="firebase_analytics_collection_deactivated" android:value="true" />
+    </application>
+</manifest>

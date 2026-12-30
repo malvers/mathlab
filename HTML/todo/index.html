@@ -105,6 +105,7 @@
             position: absolute; top: calc(100% + 8px); right: 0; z-index: 3; width: min(340px, 100%);
             padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
             box-shadow: 0 12px 40px var(--shadow);
+            overflow-y: auto; overscroll-behavior: contain;   /* max-height set by showSettings when the screen is short */
         }
         .set-title { margin: 0 0 12px; font: 700 12px Orbitron, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
         .set-label { display: block; margin: 0 0 8px; font: 15px Raleway, sans-serif; color: var(--text); }
@@ -145,6 +146,36 @@
         .who .wd { --c-rgb: var(--who-doc); --on: var(--ink-navy); }
         .who .wg { --c-rgb: var(--who-guest); --on: var(--ink-navy); }
         html.svp-light .who button:not([aria-checked="true"]) { color: var(--text); }
+        /* the bell (20261230_todo_bell.sql, Doc 30.12.2026: "wenn ich irgendwie eine Glocke drücke, sodass [sie] da dran
+           erinnert wird in der App, dass sie da mal reingucken muss"): right of the chips on Doc's page, in the guest's
+           colour - with an item selected (its text tapped) her phone shows that item, else "schau mal rein" */
+        .who-row { display: flex; gap: 8px; margin: 0 0 10px; }
+        .who-row .who { flex: 1 1 auto; min-width: 0; margin: 0; }
+        button.bell {
+            flex: 0 0 44px; height: 36px; border-radius: 10px; cursor: pointer; padding: 0; display: grid; place-items: center;
+            --c-rgb: var(--who-guest); background: transparent; color: rgb(var(--c-rgb));
+            border: 1px solid rgba(var(--c-rgb), var(--btn-rim-a));
+            -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+        }
+        button.bell svg { width: 22px; height: 22px; fill: currentColor; }
+        button.bell.off { opacity: .5; }   /* her phone does not ring yet: a tap says how to switch it on */
+        button.bell.rung { background: rgb(var(--c-rgb)); border-color: rgb(var(--c-rgb)); color: var(--ink-navy); }
+        button.bell:disabled { opacity: 1; cursor: progress; }
+        html.svp-light button.bell:not(.rung) { color: var(--text); }
+        /* the guest's page, once in the DocDo app: the bell to switch on (until she says yes or "Später") */
+        .bell-ask {
+            margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
+            border: 1px solid rgba(var(--who-doc), var(--btn-rim-a)); background: rgba(var(--who-doc), .14);
+            font: 15px/1.4 Raleway, sans-serif; color: var(--text);
+        }
+        .bell-ask p { margin: 0 0 8px; }
+        .bell-ask .share-btns button.wide { height: 40px; }
+        /* the item a bell pointed at (opened from the notification): a short gold glow */
+        ul.list li.bell-hit { animation: bell-hit 2.8s ease-out; }
+        @keyframes bell-hit {
+            0%, 35% { box-shadow: inset 0 0 0 2px var(--lambda), 0 0 16px rgba(245, 194, 66, .55); }
+            100% { box-shadow: inset 0 0 0 2px transparent; }
+        }
         /* new items go to the other one's list ("Aufgabe für ..."): the entry card says so with that person's colour */
         #entry.to-doc { border-color: rgb(var(--who-doc)); }
         #entry.to-guest { border-color: rgb(var(--who-guest)); }
@@ -458,10 +489,22 @@
 
             <div class="card" id="entry" hidden>
                 <!-- whose items show: only with two lists (labels set by paintView - the guest's name only from the database) -->
-                <div class="who" id="who" role="radiogroup" aria-label="Wessen Aufgaben" hidden>
-                    <button type="button" role="radio" data-view="me" aria-checked="false"></button>
-                    <button type="button" role="radio" data-view="other" aria-checked="false"></button>
-                    <button type="button" role="radio" data-view="both" aria-checked="false" class="wt">Beide</button>
+                <div class="who-row" id="whoRow" hidden>
+                    <div class="who" id="who" role="radiogroup" aria-label="Wessen Aufgaben" hidden>
+                        <button type="button" role="radio" data-view="me" aria-checked="false"></button>
+                        <button type="button" role="radio" data-view="other" aria-checked="false"></button>
+                        <button type="button" role="radio" data-view="both" aria-checked="false" class="wt">Beide</button>
+                    </div>
+                    <!-- the bell: Doc's page only, once the guest has a working link (labels set by renderBell) -->
+                    <button class="bell" id="bellBtn" type="button" hidden></button>
+                </div>
+                <!-- the guest's page in the DocDo app: switch the bell on once (texts set by renderGuestBell) -->
+                <div class="bell-ask" id="bellAsk" hidden>
+                    <p id="bellAskText"></p>
+                    <div class="share-btns">
+                        <button class="wide" id="bellAskYes" type="button">Erlauben</button>
+                        <button class="wide" id="bellAskNo" type="button">Später</button>
+                    </div>
                 </div>
                 <!-- surprise mode on (a long press on one's own chip): new items only for the one who writes them -->
                 <div class="surprise" id="surpriseBar" hidden>🎁 Überraschung – nur du siehst neue Einträge</div>
@@ -514,6 +557,13 @@
                                 <button class="wide" id="shareLock" type="button">Zugang sperren</button>
                             </div>
                         </div>
+                    </div>
+                    <!-- the bell: on Doc's page how it works, on the guest's page on / off for this phone -->
+                    <div id="bellSec" hidden>
+                        <hr class="set-sep">
+                        <span class="set-label">🔔 Glocke</span>
+                        <p class="set-text" id="bellText"></p>
+                        <button class="wide" id="bellToggle" type="button" hidden></button>
                     </div>
                     <!-- guest's view only: leave this device -->
                     <div id="guestEnd" hidden>
@@ -619,6 +669,16 @@
                 try { return localStorage.getItem(GUEST_TOKEN_KEY) || ''; } catch (e) { return ''; }
             })();
             const GUEST = !!guestToken;
+            /* ?bell=d123: the page was opened from a bell notification (docshell-app: Bell / MainActivity.EXTRA_BELL) - once
+               the list is loaded it scrolls to that item and lights it up ('list' = the whole list). Out of the address at once */
+            let bellAt = (() => {
+                const q = new URLSearchParams(location.search);
+                const v = q.get('bell');
+                if (v === null) return null;
+                q.delete('bell');
+                history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+                return /^(list|[do][1-9]\d{0,17})$/.test(v) ? v : null;
+            })();
             // Doc's name wherever the guest's page speaks of him - as in DocCal (Doc, 19.11.2026: "bei [ihr] soll überall Michi stehen")
             const OWNER_LABEL = 'Michi';
             const ME = GUEST ? 'own' : 'doc', OTHER = GUEST ? 'doc' : 'own';   // whose list is "me" on this page
@@ -646,6 +706,8 @@
             // Material Icons (Apache 2.0): "mail_outline", "done"
             const ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>';
             const ICON_SENT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+            // Material Icons (Apache 2.0): "notifications" - the bell
+            const ICON_BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>';
 
             let items = [];          // { id, text, done, done_at, created_at, prio, pos, wv_date, shared_by, list, key } - both lists
             let editingId = null;    // key of the item whose text is being edited in place - no re-render meanwhile
@@ -659,6 +721,11 @@
             let sharedCol = false;   // Doc's page: todo.shared_by is asked for (it came with todo_share)
             let guestShare = null;   // the guest's page: { id, label } from todo_shared_rows
             let guestGone = false;   // the guest's page: the link no longer works (locked, or replaced by a newer QR code)
+            /* The bell (20261230_todo_bell.sql, supabase/functions/todo-bell): Doc's page rings, the guest's phone shows it -
+               only in the DocDo app (docshell-app, window.DocShell.bell*): a WebView has no Web Push, so Firebase Cloud
+               Messaging delivers to the app itself. */
+            let bellPhones = null;   // Doc's page: the guest's phones with the bell on (null = the SQL has not run: no bell)
+            const BELL_KEY = 'todo-share-bell';   // the guest's page: '1' = switched on here, '0' = off or "Später", none = never asked
             /* Surprises (20261218_todo_private.sql): an item with private = true is seen only by the owner of its list - the
                database never hands it to the other one (Doc's: not in todo_shared_rows; hers: not readable with his login).
                A surprise is always written into the writer's own list, so its owner is the one who wrote it. */
@@ -817,7 +884,7 @@
                 }
                 try {
                     localStorage.setItem(CACHE_KEY, JSON.stringify(items));
-                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share, priv: privOk, nest: nestOk }));
+                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share, priv: privOk, nest: nestOk, bell: bellPhones }));
                 } catch (e) { }
                 saveFold();
             }
@@ -911,11 +978,14 @@
                     return go(0).catch(() => null);
                 };
                 const known = share;
-                const [doc, sh, own] = await Promise.all([
+                const [doc, sh, own, phones] = await Promise.all([
                     mine(),
                     send(`todo_share?select=${SHARE_COLS}&order=id.asc&limit=1`).catch(() => null),
-                    known ? theirs(known) : null
+                    known ? theirs(known) : null,
+                    // the bell: how many of the guest's phones ring (before 20261230_todo_bell.sql: no such function, no bell)
+                    send('rpc/todo_bell_devices', 'POST', {}).catch(() => null)
                 ]);
+                bellPhones = typeof phones === 'number' ? phones : null;
                 let guestRows = known ? own : [];
                 if (sh) {
                     shareTable = true;
@@ -948,7 +1018,7 @@
                 items = []; guestShare = null;
                 try { localStorage.removeItem(GUEST_CACHE_KEY); localStorage.setItem(GUEST_GONE_KEY, '1'); } catch (e) { }
                 $('dlg').hidden = $('wvDlg').hidden = $('settings').hidden = true;
-                $('entry').hidden = $('lists').hidden = true;
+                $('entry').hidden = $('lists').hidden = $('bellAsk').hidden = true;
                 $('guestGate').hidden = false;
             }
 
@@ -1627,8 +1697,15 @@
 
             /* the gear opens and closes the settings; a tap outside them or Escape closes them too */
             function showSettings(on) {
-                $('settings').hidden = !on;
+                const box = $('settings');
+                box.hidden = !on;
                 $('gearBtn').setAttribute('aria-expanded', String(on));
+                // the card hangs from the sticky top: taller than the room below it, it scrolls inside (a phone, the bell's part)
+                box.style.maxHeight = '';
+                if (on) {
+                    const room = Math.floor(innerHeight - box.getBoundingClientRect().top - 8);
+                    if (box.scrollHeight > room) box.style.maxHeight = Math.max(200, room) + 'px';
+                }
             }
 
             /* ---------- whose items show: me / the other one / "Beide" ----------
@@ -1641,7 +1718,7 @@
             const myName = () => (GUEST ? (guestShare && guestShare.label) || 'Meine' : 'Doc');   // the own chip's name
             function paintView() {
                 const two = twoLists();
-                $('who').hidden = !two;
+                $('who').hidden = $('whoRow').hidden = !two;
                 const [me, other] = $('who').children;
                 const gift = surpriseOn();
                 me.textContent = (gift ? '🎁 ' : '') + myName();
@@ -1664,6 +1741,7 @@
                 const forWhom = 'Aufgabe für ' + (GUEST ? OWNER_LABEL : guestName());
                 $('text').placeholder = to === ME ? (gift ? '🎁 Was ist zu tun?' : 'Was ist zu tun?') : forWhom;
                 $('text').setAttribute('aria-label', to === ME ? (gift ? 'Neue Überraschung' : 'Neue Aufgabe') : 'Neue ' + forWhom);
+                renderBell();
             }
 
             /* ---------- surprise mode (20261218_todo_private.sql) ----------
@@ -1813,6 +1891,191 @@
                 render(false);
             }
 
+            /* ---------- the bell (Doc, 30.12.2026: "wenn ich irgendwie eine Glocke drücke, sodass [sie] da dran erinnert wird in
+               der App, dass sie da mal reingucken muss") ----------
+               Doc's page: 🔔 right of the chips. An item selected (its text tapped, gold frame) - the guest's phone shows that
+               item; nothing selected - "schau mal in DocDo rein". The Edge Function todo-bell reads the item with Doc's login
+               (a surprise never rings) and lets the same item ring at most once a minute; a tap on the notification opens
+               DocDo there (?bell=). The guest's page: switched on once per phone in the DocDo app (its settings, or the
+               banner on top), the phone's id and key go to the database (todo_shared_bell_on); a browser cannot ring. */
+            function renderBell() {
+                const b = $('bellBtn');
+                const on = !GUEST && !!share && share.active && bellPhones !== null;
+                b.hidden = !on;
+                if (!GUEST) $('bellSec').hidden = !on;
+                if (!on) return;
+                if (!b.firstChild) b.innerHTML = ICON_BELL;
+                const name = guestName();
+                b.classList.toggle('off', !bellPhones);
+                b.title = bellPhones ? name + ' anstupsen – mit ausgewählter Aufgabe genau die' : name + ' hat die Glocke noch nicht eingeschaltet';
+                b.setAttribute('aria-label', name + ' anstupsen');
+                $('bellText').textContent = 'Aufgabe antippen, dann 🔔: ' + name + ' bekommt sie aufs Smartphone. Ohne Auswahl: „Schau mal rein“. ' +
+                    (bellPhones ? 'Bei ' + name + ' ist sie an' + (bellPhones > 1 ? ' (' + bellPhones + ' Geräte).' : '.')
+                        : 'Bei ' + name + ' ist sie noch aus – sie schaltet sie in ihrer DocDo-App ein (Zahnrad → 🔔 Glocke).');
+                $('bellToggle').hidden = true;
+            }
+            const shortText = t => (t.length > 40 ? t.slice(0, 39) + '…' : t);
+            let ringing = false;
+            async function ring() {
+                const b = $('bellBtn');
+                if (ringing || GUEST || !share) return;
+                ringing = true;
+                b.disabled = true;
+                try {
+                    // the selected item: a changed text is saved first (the function reads it from the database)
+                    const key = editingId;
+                    if (key) {
+                        const span = $('lists').querySelector(`li[data-id="${key}"] .txt`);
+                        if (span) span.blur();
+                        await textSaved;
+                    }
+                    const x = key ? byId(key) : null;
+                    if (key && !x) return;
+                    if (x && x.private) { status('Eine Überraschung sieht ' + guestName() + ' nicht – dafür keine Glocke.', 'err'); return; }
+                    await auth.ensureFreshToken();
+                    let res;
+                    try {
+                        res = await fetch(auth.DB_URL + '/functions/v1/todo-bell', {
+                            method: 'POST',
+                            headers: { apikey: auth.DB_KEY, Authorization: 'Bearer ' + auth.session.access_token, 'Content-Type': 'application/json' },
+                            body: JSON.stringify(x ? { list: x.list, id: x.id } : {})
+                        });
+                    } catch (e) { throw new Error('keine Verbindung'); }
+                    const d = await res.json().catch(() => ({}));
+                    if (typeof d.devices === 'number') bellPhones = d.devices;
+                    const name = guestName();
+                    if (d.code === 'again') { status('Eben schon geklingelt – nochmal geht in ' + (d.wait || 60) + ' s.'); return; }
+                    if (d.code === 'not_enabled') { status(name + ' hat die Glocke noch nicht eingeschaltet – in ihrer DocDo-App: Zahnrad → 🔔 Glocke.', 'err'); return; }
+                    if (!res.ok || !d.ok) throw new Error(d.error || 'HTTP ' + res.status);
+                    b.innerHTML = ICON_SENT;
+                    b.classList.add('rung');
+                    const said = name + ' benachrichtigt ✓' + (x ? ' – „' + shortText(x.text) + '“' : '');
+                    status(said);
+                    setTimeout(() => {
+                        b.innerHTML = ICON_BELL;
+                        b.classList.remove('rung');
+                        if ($('status').textContent === said) status('');
+                    }, 3000);
+                } catch (e) {
+                    status('Glocke ging nicht (' + e.message + ').', 'err');
+                } finally {
+                    // a second tap right away does nothing; the function lets the same item ring once a minute anyway
+                    setTimeout(() => { ringing = false; b.disabled = false; }, 1500);
+                    cache();
+                    renderBell();
+                }
+            }
+
+            /* the guest's page: the DocDo app's side of the bell (docshell-app Bell), null in a browser or an older app */
+            const nativeBell = () => (window.DocShell && typeof window.DocShell.bellState === 'function' ? window.DocShell : null);
+            function bellState() {
+                const N = nativeBell();
+                if (!N) return null;
+                try { return JSON.parse(N.bellState()); } catch (e) { return null; }
+            }
+            const bellWish = () => { try { return localStorage.getItem(BELL_KEY); } catch (e) { return '0'; } };
+            const setBellWish = v => { try { localStorage.setItem(BELL_KEY, v); } catch (e) { } };
+            let bellBusy = false, bellSynced = false;
+            /* Android's answer to bellEnable: permission, then the phone's id from Google (window.__docshellBell) */
+            function nativeEnable() {
+                return new Promise(ok => {
+                    const t = setTimeout(() => { window.__docshellBell = null; ok(bellState()); }, 30000);
+                    window.__docshellBell = r => { clearTimeout(t); window.__docshellBell = null; try { ok(JSON.parse(r)); } catch (e) { ok(null); } };
+                    nativeBell().bellEnable();
+                });
+            }
+            const bellError = e => (e.message === 'HTTP 404' ? 'geht noch nicht – ' + OWNER_LABEL + ' muss die Datenbank erst aktualisieren' : e.message);
+            async function bellOn() {
+                if (bellBusy || !nativeBell()) return;
+                bellBusy = true;
+                renderGuestBell();
+                try {
+                    const st = await nativeEnable();
+                    if (!st || !st.available) throw new Error('diese App-Version kann es noch nicht');
+                    if (st.permission !== 'granted') {
+                        setBellWish('0');
+                        status('Benachrichtigungen sind für DocDo aus – unter „🔔 Glocke“ im Zahnrad geht es zu den Android-Einstellungen.', 'err');
+                        return;
+                    }
+                    if (!st.device) throw new Error(st.error || 'keine Kennung von Google');
+                    await guestRpc('todo_shared_bell_on', { p_device: st.device, p_key: st.key });
+                    setBellWish('1');
+                    bellSynced = true;
+                    status('🔔 Glocke an – ' + OWNER_LABEL + ' kann dich jetzt an Einträge erinnern.');
+                } catch (e) {
+                    if (!e.gone) status('Glocke nicht eingeschaltet (' + bellError(e) + ').', 'err');
+                } finally {
+                    bellBusy = false;
+                    renderGuestBell();
+                }
+            }
+            async function bellOff(quiet) {
+                const st = bellState();
+                if (st && st.device) {
+                    try { await guestRpc('todo_shared_bell_off', { p_device: st.device }); }
+                    catch (e) { if (!quiet && !e.gone) { status('Glocke nicht ausgeschaltet (' + bellError(e) + ').', 'err'); return; } }
+                }
+                try { nativeBell().bellDisable(); } catch (e) { }
+                setBellWish('0');
+                bellSynced = false;
+                if (!quiet) status('Glocke aus.');
+                renderGuestBell();
+            }
+            /* after a load: this phone's id once more (Google may give a new one, a new QR code removes the old phones) */
+            function bellSync() {
+                if (!GUEST || guestGone || bellSynced || bellWish() !== '1') return;
+                const st = bellState();
+                if (!st || !st.available || st.permission !== 'granted' || !st.device) return;
+                bellSynced = true;
+                guestRpc('todo_shared_bell_on', { p_device: st.device, p_key: st.key }).catch(() => { bellSynced = false; });
+            }
+            function renderGuestBell() {
+                if (!GUEST) return;
+                const st = bellState();
+                const app = !!(st && st.available);
+                const wish = bellWish();
+                const on = app && wish === '1' && st.permission === 'granted' && !!st.device;
+                const blocked = app && st.permission === 'denied';
+                $('bellAsk').hidden = !app || wish !== null || guestGone;
+                $('bellAskText').textContent = '🔔 ' + OWNER_LABEL + ' kann dich hier an Einträge erinnern – mit einer Nachricht aufs Smartphone. Einmal erlauben?';
+                $('bellAskYes').disabled = bellBusy;
+                $('bellSec').hidden = false;
+                $('bellText').textContent = !app
+                    ? (nativeBell() ? 'Diese DocDo-App kann die Glocke noch nicht – ' + OWNER_LABEL + ' spielt eine neue auf.'
+                        : 'Die Glocke geht in der DocDo-App auf dem Smartphone: tippt ' + OWNER_LABEL + ' auf 🔔, kommt eine Nachricht.')
+                    : on ? 'An – tippt ' + OWNER_LABEL + ' auf 🔔, kommt eine Nachricht; ein Tipp darauf zeigt den Eintrag.'
+                    : blocked ? 'Android lässt DocDo keine Benachrichtigungen schicken – in den Einstellungen für DocDo einschalten.'
+                    : 'Aus – ' + OWNER_LABEL + ' kann dich mit 🔔 an Einträge erinnern.';
+                const t = $('bellToggle');
+                t.hidden = !app;
+                t.disabled = bellBusy;
+                t.textContent = on ? 'Ausschalten' : blocked ? 'Android-Einstellungen' : 'Einschalten';
+                t.dataset.act = on ? 'off' : blocked ? 'settings' : 'on';
+            }
+            /* opened from a bell: the item in view (all items shown, its rows unfolded), lit up for a moment */
+            function showBellAt() {
+                if (!bellAt) return;
+                const at = bellAt;
+                bellAt = null;
+                const who = GUEST ? OWNER_LABEL : guestName();
+                if (at === 'list') { status('🔔 ' + who + ' bittet dich, in DocDo reinzuschauen.'); return; }
+                const x = byId(at);
+                if (!x) { status('🔔 ' + who + ' hat geklingelt – den Eintrag gibt es nicht mehr.'); return; }
+                if (!shows(x)) setView('both');
+                if (filter) setFilter(0);
+                let opened = false;
+                for (let p = parentOf(x); p; p = parentOf(p)) if (folded.delete(p.key)) opened = true;
+                if (opened) saveFold();
+                render(false);
+                const li = $('lists').querySelector(`li[data-id="${x.key}"]`);
+                if (li) {
+                    li.scrollIntoView({ block: 'center' });
+                    li.classList.add('bell-hit');
+                    setTimeout(() => li.classList.remove('bell-hit'), 3000);
+                }
+                status('🔔 ' + who + ' bittet dich, hier reinzuschauen.');
+            }
+
             /* ---------- Doc's page: sharing with one guest (todo_share; her page reads through todo_shared_rows) ----------
                The token exists only in the QR code and the link beside it: here just its SHA-256 is written, a new code
                replaces the old one, "Zugang sperren" removes it. */
@@ -1950,7 +2213,8 @@
             /* the guest's page: "Zugang hier entfernen" - back only with a new QR code from Doc */
             async function forgetGuest() {
                 if (!(await confirmBox('Den Zugang zur Liste von ' + OWNER_LABEL + ' von diesem Gerät entfernen?\nZurück geht es nur mit einem neuen QR-Code von ' + OWNER_LABEL + '.', 'Entfernen'))) return;
-                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY, SURPRISE_KEY, FOLD_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
+                if (bellWish() === '1') await bellOff(true);   // this phone no longer rings either
+                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY, SURPRISE_KEY, FOLD_KEY, BELL_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
                 location.reload();
             }
 
@@ -1960,6 +2224,9 @@
                 renderShare();
                 paintView();
                 render();
+                renderGuestBell();
+                bellSync();
+                showBellAt();   // opened from a bell: now that the list is fresh
             }
 
             function showApp() {
@@ -1977,7 +2244,10 @@
                     try { items = (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).map(x => norm(x)).filter(notTheirSecret); } catch (e) { items = []; }
                     try {
                         const c = JSON.parse(localStorage.getItem(SHARE_KEY));
-                        if (c) { shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; privOk = !!c.priv; nestOk = !!c.nest; }
+                        if (c) {
+                            shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; privOk = !!c.priv; nestOk = !!c.nest;
+                            bellPhones = typeof c.bell === 'number' ? c.bell : null;
+                        }
                     } catch (e) { }
                 }
                 try { const v = localStorage.getItem(VIEW_KEY); if (['me', 'other', 'both'].includes(v)) view = v; } catch (e) { }
@@ -1989,6 +2259,7 @@
                 renderShare();
                 paintView();
                 render();
+                renderGuestBell();
                 refresh();
             }
 
@@ -2022,6 +2293,17 @@
                     if (pressFired) { pressFired = false; return; }   // the release of a long press
                     const b = e.target.closest('button');
                     if (b) whoChip(b.dataset.view);
+                };
+                // the bell: a tap keeps the selected item selected (no blur before the click), like the chips
+                $('bellBtn').addEventListener('pointerdown', e => e.preventDefault());
+                $('bellBtn').onclick = ring;
+                $('bellAskYes').onclick = bellOn;
+                $('bellAskNo').onclick = () => { setBellWish('0'); renderGuestBell(); status('Geht jederzeit im Zahnrad unter „🔔 Glocke“.'); };
+                $('bellToggle').onclick = () => {
+                    const a = $('bellToggle').dataset.act;
+                    if (a === 'off') bellOff(false);
+                    else if (a === 'settings') { try { nativeBell().bellSettings(); } catch (e) { } }
+                    else bellOn();
                 };
                 $('shareCreate').onclick = createShare;
                 $('shareLabel').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); createShare(); } });

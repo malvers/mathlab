@@ -37,6 +37,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import org.json.JSONObject;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -55,11 +57,16 @@ import java.util.regex.Pattern;
  * key, see ../build.sh). Links to other addresses open in the browser. assets/docshell.js adds what a bare WebView
  * lacks: status bar in the page's colour, share sheet, printing, dictation and a back key that closes dialogs first;
  * this class adds file upload, the microphone, full-screen video and (DocTagebuch) hidden system bars.
+ * DocDo also has the bell (Bell, BellService in src/docdo; a silent Bell for the other two in src/nobell): a tap on its
+ * notification opens the page at that item (EXTRA_BELL -> ?bell=d123).
  */
 public class MainActivity extends Activity {
     static final int REQ_FILE = 1;
     static final int REQ_MIC_WEB = 2;
     static final int REQ_MIC_SPEECH = 3;
+    static final int REQ_BELL = 4;
+    /** the item a bell notification points at: 'd123' (Doc's list), 'o45' (the guest's own) or 'list' */
+    static final String EXTRA_BELL = "de.docalvers.docshell.BELL";
     private static final long SPLASH_MAX_MS = 2500;
 
     private FrameLayout root;
@@ -106,8 +113,11 @@ public class MainActivity extends Activity {
         web.loadUrl(target(getIntent()));
     }
 
-    /** the address to open: a link to the app's own address (the guest link from Doc's QR code), else the start page */
+    /** the address to open: a bell's item, a link to the app's own address (the guest link from Doc's QR code), else the
+     *  start page */
     private String target(Intent intent) {
+        String bell = bellUrl(intent);
+        if (bell != null) return bell;
         Uri u = intent == null ? null : intent.getData();
         if (u != null && Intent.ACTION_VIEW.equals(intent.getAction()) && ours(u)) {
             remember(u);
@@ -121,6 +131,25 @@ public class MainActivity extends Activity {
      *  and is never kept here. A plain link to the address sets the plain start page again. */
     private void remember(Uri u) {
         prefs.edit().putString("start", u.buildUpon().fragment(null).build().toString()).apply();
+    }
+
+    static boolean bellItem(String s) {
+        return s != null && s.matches("^(list|[do][1-9][0-9]{0,17})$");
+    }
+
+    /** A tap on a bell notification: the start page with ?bell=<item> (the page scrolls there and lights it up). Not
+     *  remembered as the start page; reopening the app from the recent apps (the same intent once more) opens it plainly. */
+    private String bellUrl(Intent intent) {
+        if (intent == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
+        String item = intent.getStringExtra(EXTRA_BELL);
+        if (!bellItem(item)) return null;
+        return Uri.parse(startUrl()).buildUpon().appendQueryParameter("bell", item).build().toString();
+    }
+
+    /** the page's answer to bellEnable (window.__docshellBell), on the main thread */
+    void bellResult(String json) {
+        runOnUiThread(() -> web.evaluateJavascript(
+                "window.__docshellBell && window.__docshellBell(" + JSONObject.quote(json) + ")", null));
     }
 
     private String startUrl() {
@@ -162,6 +191,12 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        String bell = bellUrl(intent);
+        if (bell != null) {
+            useCache();
+            web.loadUrl(bell);
+            return;
+        }
         if (intent.getData() != null && Intent.ACTION_VIEW.equals(intent.getAction()) && ours(intent.getData())) {
             remember(intent.getData());
             useCache();
@@ -262,6 +297,8 @@ public class MainActivity extends Activity {
             pendingMic = null;
         } else if (request == REQ_MIC_SPEECH) {
             speech.onPermission(granted);
+        } else if (request == REQ_BELL) {
+            Bell.onPermission(this, granted);
         }
     }
 
@@ -464,6 +501,28 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void speechAbort() {
             runOnUiThread(() -> speech.abort());
+        }
+
+        /* DocDo's bell (Bell): its state as JSON, switch on (the answer comes as window.__docshellBell(json)), off, and
+           Android's notification settings of the app */
+        @JavascriptInterface
+        public String bellState() {
+            return Bell.state(MainActivity.this, null);
+        }
+
+        @JavascriptInterface
+        public void bellEnable() {
+            runOnUiThread(() -> Bell.enable(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public void bellDisable() {
+            runOnUiThread(() -> Bell.disable(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public void bellSettings() {
+            runOnUiThread(() -> Bell.openSettings(MainActivity.this));
         }
     }
 

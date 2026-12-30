@@ -8,6 +8,10 @@
 # macOS Keychain (service docshell-android, account keystore). Losing either means updates no longer install over
 # the old app (uninstall = login gone), so both belong into the Mac's backup. The first run creates them, and only
 # when BOTH are missing - never a second key next to an existing one.
+#
+# DocDo's bell (Firebase Cloud Messaging, see android/app/build.gradle): needs the Firebase project's
+# google-services.json for the Android app de.docalvers.docdo at ~/.config/docalvers-android/docdo-google-services.json
+# (never in git). Without it DocDo builds as before, without the bell - the last lines say which one was built.
 set -e
 cd "$(dirname "$0")/android"
 KEYDIR="$HOME/.config/docalvers-android"
@@ -30,6 +34,9 @@ elif [ ! -f "$KEYSTORE" ] || [ -z "$PASS" ]; then
     exit 1
 fi
 DOCSHELL_KEYSTORE="$KEYSTORE" DOCSHELL_KEY_PASSWORD="$PASS" ./gradlew -q assembleRelease
+GS="${DOCDO_GOOGLE_SERVICES:-$KEYDIR/docdo-google-services.json}"
+if [ -f "$GS" ]; then echo "DocDo mit Glocke (Firebase: $GS)"
+else echo "DocDo OHNE Glocke: $GS fehlt (Firebase-Konsole -> Android-App de.docalvers.docdo -> google-services.json)"; fi
 
 OUT=app/build/outputs/apk
 for APP in doccal docdo doctagebuch; do
