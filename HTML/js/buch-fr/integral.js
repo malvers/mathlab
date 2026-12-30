@@ -22,7 +22,7 @@ window.BuchFR && BuchFR.add('integral', {
         // book fr-2 mathe12-fr:
         // book fr-3 mathe13-fr:
         'Konstante $C$': 'Constante $C$',
-        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).': 'En haut : des primitives F + C (celle choisie en clair). Fais glisser le point. En bas : f. La pente de F en ce point est exactement la valeur f(x₀).',
+        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).': 'En haut : des primitives F + C (celle choisie en clair). Fais glisser le point. En bas : f. Le coefficient directeur de la tangente à la courbe de F en ce point est exactement la valeur f(x₀).',
         'Schar von Stammfunktionen': 'Famille de primitives',
         'Die Funktion f': 'La fonction f',
         'Wassertank': 'Cuve d’eau',
@@ -58,7 +58,7 @@ window.BuchFR && BuchFR.add('integral', {
         ['$ · Stammfunktionen $F(x) = ', '$ · primitives $F(x) = '],
         [' + C$, denn $F\'(x) = f(x)$.', ' + C$, car $F\'(x) = f(x)$.'],
         ['Bei $x_0 = ', 'En $x_0 = '],
-        ['$: Steigung von $F$ $= f(', '$ : pente de $F$ $= f('],
+        ['$: Steigung von $F$ $= f(', '$ : coefficient directeur de la tangente à la courbe de $F$ $= f('],
         ['$, egal welches $C$.', '$, quel que soit $C$.'],
         ['$ · Anfangsbestand $', '$ · quantité initiale $'],
         ['Bestand nach $t = ', 'Quantité après $t = '],

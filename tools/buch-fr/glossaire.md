@@ -154,7 +154,7 @@ l’accès à l’université, comme le baccalauréat.*
 | Monotonie, monoton steigend/fallend, streng monoton | sens de variation, croissante/décroissante, strictement croissante | "monotone" where the German says monoton |
 | Symmetrie, achsensymmetrisch (zur y-Achse) / punktsymmetrisch (zum Ursprung) | symétrie, symétrique par rapport à l’axe des ordonnées (fonction paire) / par rapport à l’origine (fonction impaire) | |
 | lineare Funktion ($y = mx + n$) | fonction affine | in France "linéaire" is only $y = mx$; lineares Wachstum: croissance linéaire. Letters (Doc, 26.10.2026, "lokal"): lycée books (BGY, FOS, GY 10-12) $y = mx + p$, collège books (GY 5-9, OS 5-9) $f(x) = ax + b$ - the widgets follow `BuchFR.college` in js/buch-fr/funktionen.js |
-| Steigung, Anstieg ($m$) | coefficient directeur (pente) ($m$; collège: $a$) | |
+| Steigung, Anstieg ($m$) | coefficient directeur ($m$; collège: $a$) | rule (Doc/Marie 30.12.2026): the slope of a line, tangent, secant, line through the origin, linear/affine function is always « le coefficient directeur » (« coefficient directeur de la tangente », « de la sécante »); the slope of a curve at a point is « le coefficient directeur de la tangente (en …) », or « nombre dérivé » where the German means the derivative. « pente » only for everyday steepness (road, path, ramp, roof, ski slope, pyramid of Khéops, « pente de 12 % ») and in fixed names: lab names (LABORATOIRE DE LA PENTE …), triangle de pente, forme point-pente. Mind the gender: le coefficient directeur (m) — positif, nul, il |
 | Achsenabschnitt ($n$) | ordonnée à l’origine ($p$; collège: $b$) | |
 | Normalparabel | parabole de référence ($y = x^2$) | |
 | Scheitelpunkt, Scheitelpunktform, Normalform | sommet, forme canonique, forme développée | the vertex keeps the letter S |
@@ -205,7 +205,7 @@ l’accès à l’université, comme le baccalauréat.*
 | Änderungsrate (mittlere / momentane) | taux de variation (moyen) / taux de variation instantané | |
 | Differenzenquotient, Differenzialquotient | taux d’accroissement, nombre dérivé (limite du taux d’accroissement) | |
 | Momentan-, Durchschnittsgeschwindigkeit | vitesse instantanée, vitesse moyenne | |
-| Steigungsdreieck | triangle de pente | |
+| Steigungsdreieck | triangle de pente | fixed name, stays (30.12.2026) |
 | Sekante, Tangente, Normale | sécante, tangente, normale | |
 | Ableitung, ableiten, Ableitungsfunktion, differenzierbar | dérivée (in a point: nombre dérivé $f'(a)$), dériver, fonction dérivée, dérivable | |
 | grafisches Ableiten | dériver graphiquement | |
@@ -447,7 +447,7 @@ Package fr-4 (Choquet), 22.10.2026: decisions made while translating FOS 11; not
 | Struktur eines Terms (Summe, Produkt …) | structure d’une expression (somme, produit …) | |
 | Widerspruchsbeweis | raisonnement par l’absurde | 1.1 excursion |
 | Steigungswinkel | angle d’inclinaison | 1.2 |
-| Punkt-Steigungs-Form | forme point-pente | |
+| Punkt-Steigungs-Form | forme point-pente | fixed name, stays (30.12.2026) |
 | Grundgebühr (Handy / Taxi) | abonnement / prise en charge | |
 | Zahlenstrahl, Halbgerade, Rand gefüllt / leer | droite graduée, demi-droite, extrémité pleine / vide | 1.3 |
 | Scheinlösung, doppelte Ungleichung | fausse solution, double inégalité | |
@@ -529,7 +529,7 @@ Package fr-6 (Saint-Raymond), 25.10.2026: decisions made while translating GY 10
 | umkehrbar, Winkelhalbierende $y = x$ | admettre une (fonction) réciproque, première bissectrice | 4.1 |
 | $\lg$ | $\log$ | as fr-1; 4.1 says once « le manuel allemand écrit lg »; graph labels « log x » |
 | Verknüpfen, Verketten, innere / äußere Funktion | opérations sur les fonctions, composer (composée), fonction intérieure / extérieure | 4.3, widget verkettung |
-| Steigung in % (road) | pente (12 % de pente) | 4.3 |
+| Steigung in % (road) | pente (12 % de pente) | 4.3; everyday steepness stays « pente » (30.12.2026), the slope of a line is « coefficient directeur » |
 | Funktionsklasse, ganzrational, gebrochenrational | famille de fonctions, fonction polynôme, fonction rationnelle | 4.4, widget funktionsklassen (buttons: polynôme, rationnelle, Racine carrée, exponentielle, logarithme, trigonométrique) |
 | Steckbrief | carte d’identité | as section 5 |
 | Glied, Schranken, Grenzwert, Nullfolge, Epsilon-Schlauch | terme, bornes (minorée / majorée), limite, suite convergente vers 0, bande de largeur ε | 4.5, widgets folge, epsilonschlauch |
@@ -953,7 +953,7 @@ too), P perimeter, A total area, points (2 ; 3), [AB] segment, AB its length, (A
 | Weg-Zeit-Diagramm, Weg $s$ | diagramme distance-temps, distance $d$ | 3.1, widget wegzeit8 (axis « d en m ») |
 | Zuhause, Haltestelle, Schule | Maison, Arrêt, École | widget wegzeit8 |
 | Klimadiagramm (Deutscher Wetterdienst), Bildfahrplan (Ibry) | diagramme climatique (Météo-France), horaire graphique | 3.1 |
-| lineare Funktion $y = mx + n$, Anstieg $m$, y-Achsenabschnitt $n$ | fonction affine $f(x) = ax + b$, coefficient directeur (pente) $a$, ordonnée à l’origine $b$ | 3.2: the French collège letters since 26.10.2026 (pages and the widgets gerade/lage via `BuchFR.college`); the taxis are $p_A$, $p_B$, the battery $f(t)$ |
+| lineare Funktion $y = mx + n$, Anstieg $m$, y-Achsenabschnitt $n$ | fonction affine $f(x) = ax + b$, coefficient directeur $a$, ordonnée à l’origine $b$ | 3.2: the French collège letters since 26.10.2026 (pages and the widgets gerade/lage via `BuchFR.college`); the taxis are $p_A$, $p_B$, the battery $f(t)$ |
 | Differenzenquotient, Steigungsdreieck, Gefälle | taux d’accroissement, triangle de pente, descente (pente) | 3.2 |
 | Schnittpunkt $S$ (two lines) | point d’intersection $I$ | 3.2 page text |
 | Regressionsgerade, Methode der kleinsten Quadrate, Trendlinie | droite de régression, méthode des moindres carrés, courbe de tendance | 3.2; Excel PENTE, ORDONNEE.ORIGINE |

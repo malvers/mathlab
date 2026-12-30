@@ -89,7 +89,7 @@ window.BuchFR && BuchFR.add('gy11lk', {
             ' par unité de $h$. Réduis $r$ : l’erreur diminue plus vite que $h$ ; vue de près, la courbe ressemble à sa tangente.'],
         // ablnachdef (the point rule has already made (0 \mid 1) into (0\,;\,1))
         [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0\\,;\\,1)$.',
-            ' : il suffit de connaître la limite de $\\dfrac{a^h - 1}{h}$ quand $h \\to 0$, c’est-à-dire la pente en $(0\\,;\\,1)$.'],
+            ' : il suffit de connaître la limite de $\\dfrac{a^h - 1}{h}$ quand $h \\to 0$, c’est-à-dire le coefficient directeur de la tangente en $(0\\,;\\,1)$.'],
         ['Für $a = ', 'Pour $a = '], ['$ geht der Quotient gegen $\\ln a \\approx ', '$, le quotient tend vers $\\ln a \\approx '],
         ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$, donc $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
         ['Für $a = e$ ist der Grenzwert genau 1: ', 'Pour $a = e$, la limite vaut exactement 1 : '],
