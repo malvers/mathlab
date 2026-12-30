@@ -110,13 +110,25 @@ Doc, 19.11.2026: "ja, bau das in DocFit ein". The scale: "Vitafit Smart Body Fat
   in German without abbreviations (BAUCH/GRÖSSE, BAUCH/HÜFTE). BMI stays for now. Under the two fields a small line
   sketch shows where to measure (`GirthSketch`: a tailor's dummy from the front, the tape for Bauch through the navel
   in λ, for Hüfte at the widest part in φ - drawn in code, no picture from elsewhere).
-- One weigh-in gives one row: a session ends with its first result, and a result with the same weight within three
-  minutes of the newest row is a repeat (a reconnect while the scale still shows it) - it only fills in a missing
-  resistance.
+- One weigh-in gives one row: the stable weight is saved at once ("Gewicht gespeichert – misst Körperfett …", no beep
+  yet), the resistance completes that same row when it comes (then "Fertig – gespeichert ✓" and the beep); a result
+  with the same weight within three minutes of the newest row is a repeat (a reconnect while the scale still shows
+  it) - it only fills in a missing resistance. On the server it is the same row (`measured_at`), sent again.
+- **Waiting for the resistance** (Doc, 29.12.2026: "ich hatte doch keine Socken an. Und die Waage selber hat auch
+  gemessen, das hat man gesehen. Aber es wurde nicht übertragen."): that morning a 0xFFFF came about 0.2 s after the
+  weight was confirmed and DocFit let go of the scale 0.8 s later - while the scale's display went on to show the
+  body fat. Since 30.12.2026 a 0xFFFF or a value outside 150-1500 Ω is confirmed but ends nothing: DocFit keeps the
+  connection up to 15 s after the weight settled, confirms the weight once more after 6 and 12 s while no measured
+  value has come, and lets go only after a measured resistance or the 15 s (`ScaleSession.IMPEDANCE_WAIT_MS`,
+  `ASK_AGAIN_MS`). Every frame in both directions is logged raw with what DocFit made of it:
+  `adb logcat -s DocFit` ("scale rx 5a 0b 26 11 … -> DONE", "scale tx a5 05 26 10 02 31 aa").
 - No skin contact (socks, feet off the metal plates, stepped off early): the scale sends the resistance 0xFFFF (real
-  test 19.11.2026). DocFit confirms it, saves the weight with resistance 0 and says so: state line "Gewicht gespeichert
-  – Körperfett nicht gemessen", under the tiles "Kein Körperfett gemessen – barfuß auf alle vier Metallflächen …"
-  (`ScaleTexts`). Old rows that still hold 65535 count as not measured too.
+  test 19.11.2026). After the 15 s DocFit keeps the weight with resistance 0 and says so: state line "Gewicht
+  gespeichert – Körperfett nicht gemessen", under the tiles "Kein Körperfett gemessen – barfuß auf alle vier
+  Metallflächen …" (`ScaleTexts`; while it still measures "Misst Körperfett – barfuß stehen bleiben …"). The row keeps
+  why, on the phone only (not synced): `miss` = "ffff" (the scale sent 0xFFFF), "range" (a value outside 150-1500 Ω),
+  "timeout" (no resistance frame at all), "lost" (the connection broke first), and for the first two `missOhm`, the
+  value the scale sent. Old rows that still hold 65535 count as not measured too.
 - Under the tiles a **fitness score 1-10** (Doc, 19.11.2026: "Ein Indikator von grottenschlecht bis 10
   Top-Athlet"): ten segments from Υ red to φ green, the number and its word (1-2 „grottenschlecht“, 3-4 „ausbaufähig“,
   5-6 „solide“, 7-8 „fit“, 9-10 „Top-Athlet“) and „Orientierung, keine ärztliche Bewertung“ - no sentences any more,

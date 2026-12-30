@@ -293,6 +293,30 @@ public class SyncPlanTest {
     }
 
     @Test
+    public void whyAResistanceIsMissingStaysOnThePhone() throws Exception {
+        String phone = "[{\"time\":" + T1 + ",\"centiKg\":8550,\"ohm\":0,\"miss\":\"ffff\",\"missOhm\":65535}]";
+        // no column for it: the row the phone sends is the same as without
+        assertEquals(weighRows("[{\"time\":" + T1 + ",\"centiKg\":8550,\"ohm\":0}]", 0).get(String.valueOf(T1)).canon(),
+                weighRows(phone, 0).get(String.valueOf(T1)).canon());
+        // the waist typed on the web comes back: the reason stays with the weigh-in
+        SyncRows.Row web = SyncRows.row(SyncRows.WEIGHING, false, "measured_at", T1, "person", 0, "centi_kg", 8550,
+                "ohm", 0, "waist_mm", 900);
+        Map<String, SyncRows.Row> put = new HashMap<>();
+        put.put(web.key, web);
+        Weighings.Weighing back = Weighings.parse(SyncRows.applyWeighings(new String[]{phone, "[]"}, put,
+                new HashSet<>())[0]).rows.get(0);
+        assertEquals(900, back.waistMm);
+        assertEquals(Weighings.MISS_FFFF, back.miss);
+        assertEquals(65535, back.missOhm);
+        // a resistance from the server: no reason any more
+        SyncRows.Row measured = SyncRows.row(SyncRows.WEIGHING, false, "measured_at", T1, "person", 0, "centi_kg",
+                8550, "ohm", 480);
+        put.put(measured.key, measured);
+        assertFalse(Weighings.parse(SyncRows.applyWeighings(new String[]{phone, "[]"}, put,
+                new HashSet<>())[0]).rows.get(0).hasMiss());
+    }
+
+    @Test
     public void anUnreadableWeighInListIsNeverWrittenOver() throws Exception {
         String broken = "[{\"time\":" + T1 + ",\"centiKg\":8550},{\"oops\":1}]";
         assertNull(SyncRows.applyWeighings(new String[]{broken, "[]"}, new HashMap<>(), new HashSet<>()));

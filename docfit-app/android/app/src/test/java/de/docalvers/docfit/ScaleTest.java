@@ -122,6 +122,14 @@ public class ScaleTest {
     }
 
     @Test
+    public void framesAsHexForTheLog() {
+        assertEquals("5a 0b 26 11 00 00 00 00 00 ff ff 3c aa", Vt701.hex(OHM_FFFF));
+        assertEquals("a5 05 26 10 02 31 aa", Vt701.hex(Vt701.ackWeight()));
+        assertEquals("", Vt701.hex(new byte[0]));
+        assertEquals("", Vt701.hex(null));
+    }
+
+    @Test
     public void scaleName() {
         assertTrue(Vt701.isScaleName("Vitafit"));
         assertTrue(Vt701.isScaleName("VITAFIT-701"));
@@ -147,6 +155,14 @@ public class ScaleTest {
         assertEquals(ScaleSession.Phase.IMPEDANCE, s.phase());
         assertEquals(8500, s.shownWeight());
         assertNull(s.takeResult());
+        // the weight is handed out at once, to be saved before the resistance comes
+        Weighings.Weighing early = s.takeWeight();
+        assertNotNull(early);
+        assertEquals(8500, early.centiKg);
+        assertEquals(2000, early.time);
+        assertEquals(0, early.ohm);
+        assertFalse(early.hasMiss());   // no reason: it is still being measured
+        assertNull(s.takeWeight());     // only once
 
         // the scale repeats the stable weight: no second confirmation, the kept weight stays
         assertTrue(s.onNotification(STABLE_8500, 2200).isEmpty());
@@ -161,9 +177,11 @@ public class ScaleTest {
         assertNotNull(r);
         assertEquals(8500, r.centiKg);
         assertEquals(393, r.ohm);
-        assertEquals(2000, r.time);   // the moment the weight settled
+        assertEquals(2000, r.time);   // the moment the weight settled - the same as the weight saved at once
         assertEquals(85.0, r.kg(), 1e-9);
+        assertFalse(r.hasMiss());
         assertNull(s.takeResult());   // only once
+        assertNull(s.takeWeight());
     }
 
     @Test
@@ -201,30 +219,93 @@ public class ScaleTest {
         assertNotNull(r);
         assertEquals(8500, r.centiKg);
         assertEquals(0, r.ohm);
+        assertEquals(Weighings.MISS_TIMEOUT, r.miss);            // nothing usable came within the wait
+        assertEquals(0, r.missOhm);
         assertEquals(ScaleSession.Phase.DONE, s.phase());
     }
 
+    /**
+     * Doc's morning of 29.12.2026, as Bluetooth logged it: weight settled at 09:33:55.41, DocFit let go of the scale
+     * at 09:33:56.44 - so the resistance frame that ended the weigh-in came about 0.2 s after the confirmation, while
+     * the scale's display went on to show the body fat. Such an early 0xFFFF is confirmed but ends nothing now: the
+     * measured value a few seconds later completes the same weigh-in.
+     */
     @Test
-    public void unmeasurableResistanceIsConfirmedAndSavesTheWeightAlone() {
+    public void anEarlyFfffIsNotTheEnd() {
+        long settled = 55_410;
         ScaleSession s = new ScaleSession();
-        s.onNotification(STABLE_8500, 10_000);
-        List<byte[]> out = s.onNotification(OHM_FFFF, 11_000);
+        s.onNotification(STABLE_8500, settled);
+        assertNotNull(s.takeWeight());                         // saved at once
+        List<byte[]> out = s.onNotification(OHM_FFFF, settled + 230);
         assertEquals(1, out.size());
         assertArrayEquals(Vt701.ackImpedance(), out.get(0));   // the scale wants its confirmation all the same
+        assertEquals(ScaleSession.Phase.IMPEDANCE, s.phase()); // ... but it is not the end
+        assertEquals(Weighings.MISS_FFFF, s.badReason());
+        assertNull(s.takeResult());
+        for (long t = settled + 500; t < settled + 4000; t += 500) s.tick(t);
+        assertNull(s.takeResult());                            // DocFit let go here before - now it listens on
+        out = s.onNotification(OHM_393, settled + 4200);
+        assertEquals(1, out.size());
+        assertArrayEquals(Vt701.ackImpedance(), out.get(0));
+        Weighings.Weighing r = s.takeResult();
+        assertNotNull(r);
+        assertEquals(393, r.ohm);
+        assertEquals(settled, r.time);                         // the same weigh-in as the weight saved at once
+        assertFalse(r.hasMiss());
         assertEquals(ScaleSession.Phase.DONE, s.phase());
+        assertTrue(s.onNotification(OHM_389, settled + 4500).isEmpty());   // one session, one result
+        assertNull(s.takeResult());
+    }
+
+    @Test
+    public void unmeasurableResistanceToTheEndSavesTheWeightAloneWithTheReason() {
+        ScaleSession s = new ScaleSession();
+        s.onNotification(STABLE_8500, 10_000);
+        assertEquals(1, s.onNotification(OHM_FFFF, 11_000).size());
+        assertEquals(1, s.onNotification(OHM_FFFF, 12_000).size());   // the scale repeats it: confirmed each time
+        s.tick(10_000 + ScaleSession.IMPEDANCE_WAIT_MS - 1);
+        assertNull(s.takeResult());
+        s.tick(10_000 + ScaleSession.IMPEDANCE_WAIT_MS);
         Weighings.Weighing r = s.takeResult();
         assertNotNull(r);
         assertEquals(8500, r.centiKg);
         assertEquals(0, r.ohm);                                // stored as "not measured", never as 65535
         assertEquals(10_000, r.time);
         assertFalse(r.hasResistance());
-        assertTrue(s.onNotification(OHM_393, 12_000).isEmpty());   // one session, one result
-        assertNull(s.takeResult());
+        assertEquals(Weighings.MISS_FFFF, r.miss);             // what the scale said, and its value
+        assertEquals(Vt701.NO_IMPEDANCE, r.missOhm);
 
         ScaleSession far = new ScaleSession();   // any value outside BodyComposition's range is no measurement either
         far.onNotification(STABLE_8500, 0);
         assertEquals(1, far.onNotification(OHM_2000, 500).size());
-        assertEquals(0, far.takeResult().ohm);
+        assertNull(far.takeResult());
+        far.connectionLost(3000);
+        Weighings.Weighing f = far.takeResult();
+        assertEquals(0, f.ohm);
+        assertEquals(Weighings.MISS_RANGE, f.miss);            // the scale's word counts more than the lost link
+        assertEquals(2000, f.missOhm);
+    }
+
+    @Test
+    public void withoutAMeasuredResistanceTheWeightIsConfirmedAgain() {
+        ScaleSession s = new ScaleSession();
+        s.onNotification(STABLE_8500, 0);
+        assertTrue(s.tick(ScaleSession.ASK_AGAIN_MS - 1).isEmpty());   // a normal measurement is over long before
+        List<byte[]> again = s.tick(ScaleSession.ASK_AGAIN_MS);
+        assertEquals(1, again.size());
+        assertArrayEquals(Vt701.ackWeight(), again.get(0));
+        assertTrue(s.tick(ScaleSession.ASK_AGAIN_MS + 500).isEmpty());   // not at every tick
+        s.onNotification(OHM_FFFF, ScaleSession.ASK_AGAIN_MS + 300);     // "not yet" - keeps waiting
+        assertEquals(1, s.tick(2 * ScaleSession.ASK_AGAIN_MS).size());
+        assertTrue(s.tick(ScaleSession.IMPEDANCE_WAIT_MS).isEmpty());    // the end, no more asking
+        assertEquals(Weighings.MISS_FFFF, s.takeResult().miss);
+        assertTrue(s.tick(ScaleSession.IMPEDANCE_WAIT_MS + 6000).isEmpty());
+
+        ScaleSession good = new ScaleSession();   // a measured resistance in time: nothing asked again
+        good.onNotification(STABLE_8500, 0);
+        good.onNotification(OHM_393, 3000);
+        assertTrue(good.tick(ScaleSession.ASK_AGAIN_MS).isEmpty());
+        assertEquals(393, good.takeResult().ohm);
     }
 
     @Test
@@ -236,11 +317,13 @@ public class ScaleTest {
         assertNotNull(r);
         assertEquals(12345, r.centiKg);
         assertEquals(0, r.ohm);
+        assertEquals(Weighings.MISS_LOST, r.miss);
 
         ScaleSession nobody = new ScaleSession();
         nobody.onNotification(SETTLING_8515, 5000);
         nobody.connectionLost(6000);
         assertNull(nobody.takeResult());   // nothing settled, nothing saved
+        assertNull(nobody.takeWeight());
     }
 
     @Test
@@ -253,6 +336,7 @@ public class ScaleTest {
         assertEquals(2, out.size());
         assertArrayEquals(Vt701.ackWeight(), out.get(0));
         assertArrayEquals(Vt701.ackImpedance(), out.get(1));
+        assertEquals(0, s.takeWeight().ohm);   // first the weight alone, then the end with the resistance
         assertEquals(389, s.takeResult().ohm);
     }
 
@@ -338,6 +422,31 @@ public class ScaleTest {
     }
 
     @Test
+    public void aWeighInInTwoStepsSaysWhatTheWholeGave() {
+        Weighings.Weighing early = new Weighings.Weighing(NOV_2026, 8500, 0);
+        Weighings.Weighing good = new Weighings.Weighing(NOV_2026, 8500, 512);
+        Weighings.Weighing none = early.withMiss(Weighings.MISS_FFFF, Vt701.NO_IMPEDANCE);
+        // the weight saved at once: the scale still measures
+        assertEquals(ScaleTexts.SAVED_MEASURING, ScaleTexts.done(Weighings.Added.NEW, early, false, false));
+        assertEquals("Doc: Gewicht gespeichert – misst Körperfett …",
+                ScaleTexts.doneFor("Doc", Weighings.Added.NEW, early, false, false));
+        assertEquals(ScaleTexts.REPEAT, ScaleTexts.done(Weighings.Added.REPEAT, early, false, false));
+        // its end completes that row: "gespeichert", not "ergänzt"
+        assertEquals(ScaleTexts.SAVED, ScaleTexts.done(Weighings.Added.COMPLETED, good, true, true));
+        assertEquals(ScaleTexts.SAVED_WEIGHT_ONLY, ScaleTexts.done(Weighings.Added.COMPLETED, none, true, true));
+        // a reconnect minutes later as before
+        assertEquals(ScaleTexts.COMPLETED, ScaleTexts.done(Weighings.Added.COMPLETED, good, true, false));
+        assertEquals(ScaleTexts.REPEAT, ScaleTexts.done(Weighings.Added.COMPLETED, none, true, false));
+        assertEquals(ScaleTexts.done(Weighings.Added.NEW, good), ScaleTexts.done(Weighings.Added.NEW, good, true, false));
+        // under the tiles: no warning while the scale still measures
+        assertEquals(ScaleTexts.NOTE_MEASURING, ScaleTexts.note(early, COMPLETE, true));
+        assertEquals(ScaleTexts.NOTE_NO_FAT, ScaleTexts.note(early, COMPLETE, false));
+        assertEquals(ScaleTexts.NOTE_NO_FAT, ScaleTexts.note(none, COMPLETE));
+        assertEquals("", ScaleTexts.note(good, COMPLETE, true));
+        assertEquals(ScaleTexts.NOTE_PROFILE, ScaleTexts.note(early, EMPTY, true));
+    }
+
+    @Test
     public void weightPillLabelIsTheMomentInCapitals() {
         Calendar c = Calendar.getInstance();
         c.clear();
@@ -355,6 +464,7 @@ public class ScaleTest {
         s.start();
         s.onNotification(STABLE_8500, 2000);
         s.onNotification(OHM_393, 3500);
+        assertEquals("AA:BB:CC:DD:EE:01", s.takeWeight().scale);
         Weighings.Weighing r = s.takeResult();
         assertNotNull(r);
         assertEquals("AA:BB:CC:DD:EE:01", r.scale);

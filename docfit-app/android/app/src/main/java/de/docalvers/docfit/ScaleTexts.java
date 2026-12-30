@@ -14,6 +14,8 @@ final class ScaleTexts {
     static final String SAVED_WEIGHT_ONLY = "Gewicht gespeichert – Körperfett nicht gemessen";
     static final String COMPLETED = "Fertig – Körperfett ergänzt ✓";
     static final String REPEAT = "Fertig – war schon gespeichert";
+    /** the weight is saved at once, the scale still measures the resistance (Doc, 29.12.2026) */
+    static final String SAVED_MEASURING = "Gewicht gespeichert – misst Körperfett …";
     /** a result near neither person's newest weigh-in (Weighings.whose = ASK): the state line meanwhile, and after "Keiner" */
     static final String ASKING = "Wessen Messung? – bitte antworten";
     static final String DISCARDED = "Nicht gespeichert";
@@ -22,6 +24,8 @@ final class ScaleTexts {
     static final String NOTE_PROFILE = "Profil fehlt – unter „Profil“ Größe, Geburtsjahr und Geschlecht eintragen.";
     static final String NOTE_NO_FAT = "Kein Körperfett gemessen – barfuß auf alle vier Metallflächen stellen und "
             + "stehen bleiben, bis „Fertig“ kommt.";
+    /** under the tiles while the newest weigh-in's resistance is still being measured */
+    static final String NOTE_MEASURING = "Misst Körperfett – barfuß stehen bleiben, bis „Fertig“ kommt.";
 
     private ScaleTexts() {
     }
@@ -154,6 +158,12 @@ final class ScaleTexts {
         return name + ": " + done(added, result);
     }
 
+    /** The same for a weigh-in in two steps: the weight saved at once, then its end (see the four-argument done). */
+    static String doneFor(String name, Weighings.Added added, Weighings.Weighing result, boolean last,
+                          boolean followUp) {
+        return name + ": " + done(added, result, last, followUp);
+    }
+
     /** Long press on a weigh-in in the list: move it to the other person. */
     static String moveQuestion(Weighings.Weighing w, String to) {
         return Times.kg(w.kg()) + " vom " + Times.day(w.time) + ", " + Times.clock(w.time) + " Uhr – zu " + to
@@ -162,11 +172,25 @@ final class ScaleTexts {
 
     /** The state line once a result from the scale has been added to the list. */
     static String done(Weighings.Added added, Weighings.Weighing result) {
+        return done(added, result, true, false);
+    }
+
+    /**
+     * The state line for a weigh-in that comes in two steps (ScaleLink, Doc 29.12.2026): {@code last} false = the weight
+     * alone, saved at once while the scale still measures ("Gewicht gespeichert – misst Körperfett …" when it made a new
+     * row); {@code followUp} = the end of the weigh-in whose weight this connection saved moments ago - it says what the
+     * whole weigh-in gave ("Fertig – gespeichert ✓" or "… Körperfett nicht gemessen"), not "ergänzt". Otherwise as
+     * {@link #done(Weighings.Added, Weighings.Weighing)}: a reconnect that brings a missing resistance says "ergänzt",
+     * one that brings nothing new "war schon gespeichert".
+     */
+    static String done(Weighings.Added added, Weighings.Weighing result, boolean last, boolean followUp) {
+        if (!last) return added == Weighings.Added.NEW ? SAVED_MEASURING : REPEAT;
+        if (followUp) return weightOnly(result) ? SAVED_WEIGHT_ONLY : SAVED;
         switch (added) {
             case NEW:
                 return weightOnly(result) ? SAVED_WEIGHT_ONLY : SAVED;
             case COMPLETED:
-                return COMPLETED;
+                return weightOnly(result) ? REPEAT : COMPLETED;
             default:
                 return REPEAT;
         }
@@ -193,8 +217,17 @@ final class ScaleTexts {
      * … Ω Widerstand' raus und tu ihn unter Einstellungen irgendwohin, damit wir da nicht den Platz verschwenden").
      */
     static String note(Weighings.Weighing last, Profile profile) {
+        return note(last, profile, false);
+    }
+
+    /**
+     * The same; {@code measuring}: the scale is still measuring the resistance of {@code last} (its weight is saved at
+     * once) - then a weight without one is no warning yet, only "stehen bleiben".
+     */
+    static String note(Weighings.Weighing last, Profile profile, boolean measuring) {
         if (last == null) return NOTE_EMPTY;
         if (!profile.complete()) return NOTE_PROFILE;
+        if (measuring && weightOnly(last)) return NOTE_MEASURING;
         if (fatMissing(last, profile)) return NOTE_NO_FAT;
         if (Double.isNaN(BodyComposition.of(last, profile).fatPercent)) {
             return "Widerstand " + last.ohm + " Ω unplausibel – barfuß, Füße auf die Elektroden?";

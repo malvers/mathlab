@@ -325,6 +325,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // a result near neither person waits for the answer to "Doc oder …?" (pendingWeigh); one answered "Keiner" is
     // remembered, so the scale's repeats of it (the resistance comes a moment later) are not stored either
     private Weighings.Weighing pendingWeigh, rejectedWeigh;
+    // whether pendingWeigh is the end of its weigh-in (ScaleLink.Callback: last) or only the weight, saved at once
+    private boolean pendingLast;
+    // the moment of the weigh-in whose weight was saved at once and whose end is still to come (0 = none): its end
+    // says "Fertig – gespeichert", not "Körperfett ergänzt" (Doc, 29.12.2026: the resistance comes after the weight)
+    private long savedEarly;
     private AlertDialog askDialog;
     private ImageView tabWatch, tabSteps, tabScale, tabBp, tabGlu, tabHist;
     private TextView scaleState, resWhen, resNote, scaleEmpty;
@@ -1449,9 +1454,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * asks "Doc oder …?" first and stores nothing until then (Doc, 20.11.2026: another person's weigh-in had landed in
      * his list). The scale's factor (Scales, Doc 24.12.2026) is applied first, so everything after works with the
      * corrected resistance and the measured one is kept in the weigh-in.
+     * The weight comes first ({@code last} false, saved at once), the end of the same weigh-in with the resistance a
+     * few seconds later ({@code last} true) and completes that row (Weighings.add) - only then the beep, so nobody
+     * steps off before the scale has measured (Doc, 29.12.2026).
      */
     @Override
-    public void onScaleResult(Weighings.Weighing measured) {
+    public void onScaleResult(Weighings.Weighing measured, boolean last) {
         Weighings.Weighing w = scales.corrected(measured);
         if (rejectedWeigh != null && Weighings.isRepeat(rejectedWeigh, w)) {   // the rest of a weigh-in dropped
             doneText = ScaleTexts.DISCARDED;
@@ -1461,16 +1469,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (pendingWeigh != null && Weighings.isRepeat(pendingWeigh, w)) {     // e.g. the resistance, while asking
             Weighings.Weighing completed = Weighings.completion(pendingWeigh, w);
             if (completed != null) pendingWeigh = completed;
+            pendingLast |= last;
             return;
         }
         Weighings.Weighing[] newest = new Weighings.Weighing[SLOTS.length];
         for (int i = 0; i < newest.length; i++) newest[i] = newest(i);
         int who = Weighings.whose(newest, scaleOn(), w);
         if (who == Weighings.ASK) {
-            askWhose(w);
+            askWhose(w, last);
             return;
         }
-        store(w, who);
+        store(w, who, last);
     }
 
     /** Who a weigh-in may go to: those switched on - on a member's phone only she (she weighs herself there). */
@@ -1486,9 +1495,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /** "Doc oder …?" in the app's dialog: a button per person, "Keiner" drops it. No typing, no way around. */
-    private void askWhose(Weighings.Weighing w) {
+    private void askWhose(Weighings.Weighing w, boolean last) {
         if (askDialog != null) askDialog.dismiss();
         pendingWeigh = w;
+        pendingLast = last;
         rejectedWeigh = null;
         doneText = ScaleTexts.ASKING;
         refreshScale();
@@ -1530,7 +1540,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             doneText = ScaleTexts.DISCARDED;
             refreshScale();
         } else {
-            store(w, who);
+            store(w, who, pendingLast);
         }
     }
 
@@ -1640,30 +1650,37 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         show(d);
     }
 
-    /** A result into a person's list (or completing her newest weigh-in), and the tab shows that person. */
-    private void store(Weighings.Weighing w, int who) {
+    /**
+     * A result into a person's list (or completing her newest weigh-in), and the tab shows that person. {@code last}
+     * false: the weight alone, saved at once while the scale still measures - no beep yet.
+     */
+    private void store(Weighings.Weighing w, int who, boolean last) {
         showPerson(who);
         if (pickedWeighing != 0) {   // a result from the scale always shows the newest again, no row framed
             pickedWeighing = 0;
             scaleAdapter.notifyDataSetChanged();
         }
+        boolean followUp = last && savedEarly != 0 && savedEarly == w.time;
         Weighings.Added added = weighings.add(w);
+        if (!last) savedEarly = added == Weighings.Added.NEW ? w.time : 0;
+        else savedEarly = 0;
         switch (added) {
             case NEW:
                 scaleAdapter.notifyItemInserted(0);
                 scaleList.scrollToPosition(0);
                 scaleHead.setOpen(true, true);
-                confirm(true);
+                if (last) confirm(true);
                 break;
             case COMPLETED:
                 scaleAdapter.notifyItemChanged(0);
                 scaleHead.setOpen(true, true);
-                confirm(true);
+                if (last) confirm(true);
                 break;
             default:
+                if (followUp) confirm(true);   // the end changed nothing in the row saved before: still the beep
                 break;
         }
-        doneText = ScaleTexts.doneFor(names[who], added, w);
+        doneText = ScaleTexts.doneFor(names[who], added, w, last, followUp);
         refreshScale();
         if (Scales.address(w.scale).isEmpty() || !scales.needsName(w.scale)) return;
         askScaleName(w.scale, false);   // a scale DocFit has not seen yet: once, its name
@@ -1878,8 +1895,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             tMuscle.show(Times.one(bc.muscleKg, "kg"), Ranges.muscle(bc.muscleKg, profile.heightCm, profile.sex));
             tBmi.show(Times.one(bc.bmi, ""), Double.isNaN(bc.bmi) ? null : Ranges.bmi(bc.bmi));
             showGirths(last);
-            // a weight without a usable resistance says so plainly instead of four silent dashes
-            showNote(ScaleTexts.note(last, profile), ScaleTexts.fatMissing(last, profile) ? LAMBDA : MUTED);
+            // a weight without a usable resistance says so plainly instead of four silent dashes - not while the scale
+            // is still measuring it (the weight is saved at once, the resistance follows)
+            boolean measuring = scale.isActive() && scale.status() == ScaleLink.Status.IMPEDANCE
+                    && shownWeighing() == 0;
+            String note = ScaleTexts.note(last, profile, measuring);
+            showNote(note, note.equals(ScaleTexts.NOTE_NO_FAT) ? LAMBDA : MUTED);
             showFitness(fit);
             compactWhen.setText(ScaleTexts.whenShort(last));
             compactWeight.setText(Times.kg(last.kg()));

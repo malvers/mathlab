@@ -240,4 +240,79 @@ public class WeighingsTest {
         Weighings.Weighing plain = new Weighings.Weighing(T1, 8500, 0);
         assertEquals(SCALE_B, Weighings.completion(plain, new Weighings.Weighing(T1 + 30_000, 8500, 512, 0, 0, SCALE_B)).scale);
     }
+    // ---------- why a resistance is missing (Doc, 29.12.2026) ----------
+
+    @Test
+    public void theReasonForAMissingResistanceIsStoredOnlyWhereThereIsOne() throws Exception {
+        Weighings.Weighing ffff = new Weighings.Weighing(T3, 8500, 0, 0, 0, SCALE_A, 0, Weighings.MISS_FFFF, 65535);
+        Weighings.Weighing far = new Weighings.Weighing(T2, 8520, 0, 0, 0, "", 0, Weighings.MISS_RANGE, 2000);
+        Weighings.Weighing late = new Weighings.Weighing(T1, 8540, 0, 0, 0, "", 0, Weighings.MISS_TIMEOUT, 0);
+        List<Weighings.Weighing> rows = new ArrayList<>();
+        rows.add(ffff);
+        rows.add(far);
+        rows.add(late);
+        String saved = Weighings.format(rows);
+        JSONArray a = new JSONArray(saved);
+        assertEquals("ffff", a.getJSONObject(0).getString("miss"));
+        assertEquals(65535, a.getJSONObject(0).getInt("missOhm"));
+        assertFalse(a.getJSONObject(2).has("missOhm"));                 // a timeout has no value of the scale
+        Weighings.Parsed back = Weighings.parse(saved);
+        assertTrue(back.complete());
+        assertEquals(Weighings.MISS_FFFF, back.rows.get(0).miss);
+        assertEquals(65535, back.rows.get(0).missOhm);
+        assertEquals(SCALE_A, back.rows.get(0).scale);
+        assertEquals(Weighings.MISS_RANGE, back.rows.get(1).miss);
+        assertEquals(2000, back.rows.get(1).missOhm);
+        assertEquals(Weighings.MISS_TIMEOUT, back.rows.get(2).miss);
+        assertEquals(0, back.rows.get(2).ohm);                          // still "not measured", never 65535
+        // the rows from before read and write exactly as they did
+        assertEquals(new JSONArray(OLD).toString(), Weighings.format(Weighings.parse(OLD).rows));
+        for (Weighings.Weighing w : Weighings.parse(OLD).rows) assertFalse(w.hasMiss());
+    }
+
+    @Test
+    public void aMeasuredRowOrAnUnknownReasonCarriesNone() {
+        Weighings.Weighing measured = new Weighings.Weighing(T1, 8500, 512, 0, 0, "", 0, Weighings.MISS_FFFF, 65535);
+        assertFalse(measured.hasMiss());
+        assertEquals(0, measured.missOhm);
+        Weighings.Weighing odd = new Weighings.Weighing(T1, 8500, 0, 0, 0, "", 0, "socks", 65535);
+        assertFalse(odd.hasMiss());
+        assertEquals(0, odd.missOhm);
+        // the value only goes with "ffff" / "range"
+        assertEquals(0, new Weighings.Weighing(T1, 8500, 0, 0, 0, "", 0, Weighings.MISS_LOST, 65535).missOhm);
+        // girths, scale and factor keep it
+        Weighings.Weighing w = new Weighings.Weighing(T1, 8500, 0).withMiss(Weighings.MISS_FFFF, 65535);
+        assertEquals(Weighings.MISS_FFFF, w.withGirths(900, 0).miss);
+        assertEquals(65535, w.withScale(SCALE_B).missOhm);
+        // a resistance measured after all clears it
+        assertFalse(w.withOhm(512, 0).hasMiss());
+    }
+
+    @Test
+    public void theEndOfAWeighInCompletesTheRowSavedAtOnce() {
+        Weighings.Weighing early = new Weighings.Weighing(T1, 8500, 0, 905, 0, SCALE_A);   // the weight, saved at once
+        // the end with a measured resistance: one row, the resistance in it
+        Weighings.Weighing done = Weighings.completion(early, new Weighings.Weighing(T1, 8500, 512, 0, 0, SCALE_A));
+        assertEquals(T1, done.time);
+        assertEquals(512, done.ohm);
+        assertEquals(905, done.waistMm);
+        assertFalse(done.hasMiss());
+        // the end without one: one row, with the reason
+        Weighings.Weighing none = Weighings.completion(early,
+                new Weighings.Weighing(T1, 8500, 0, 0, 0, SCALE_A, 0, Weighings.MISS_FFFF, 65535));
+        assertEquals(T1, none.time);
+        assertEquals(0, none.ohm);
+        assertEquals(Weighings.MISS_FFFF, none.miss);
+        assertEquals(65535, none.missOhm);
+        assertEquals(905, none.waistMm);
+        assertEquals(SCALE_A, none.scale);
+        // the same reason again changes nothing; a resistance later still completes it
+        assertNull(Weighings.completion(none,
+                new Weighings.Weighing(T1 + 60_000, 8500, 0, 0, 0, SCALE_A, 0, Weighings.MISS_FFFF, 65535)));
+        assertEquals(480, Weighings.completion(none, new Weighings.Weighing(T1 + 60_000, 8500, 480)).ohm);
+        assertFalse(Weighings.completion(none, new Weighings.Weighing(T1 + 60_000, 8500, 480)).hasMiss());
+        // a measured row is never touched by a reason
+        assertNull(Weighings.completion(done,
+                new Weighings.Weighing(T1, 8500, 0, 0, 0, SCALE_A, 0, Weighings.MISS_TIMEOUT, 0)));
+    }
 }

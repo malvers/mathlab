@@ -36,6 +36,11 @@ import java.util.UUID;
  * only when somebody steps on it. No pairing: the scale talks to any phone that connects. Each result carries the
  * scale's Bluetooth address (fixed per scale), so DocFit can tell Doc's scales apart (Scales) - nothing is logged of it.
  *
+ * The stable weight is handed to the screen at once (saved), the resistance follows as the end of the same weigh-in
+ * (ScaleSession); the scale is let go only after that end, not after the weight (Doc, 29.12.2026: the body fat the
+ * scale showed never arrived). Every frame in both directions is logged raw with what the session made of it, under
+ * the tag "DocFit" ({@code adb logcat -s DocFit}): "scale rx 5a 0b 26 11 ... -> IMPEDANCE", "scale tx a5 05 26 10 02 ...".
+ *
  * Android allows one GATT operation at a time, so writes go through a small queue. Everything runs on the main
  * thread; the Bluetooth callbacks only post into it.
  */
@@ -46,7 +51,12 @@ final class ScaleLink {
         /** @param centiKg the weight to show with the status (live or kept), 0 = none */
         void onScaleStatus(Status status, int centiKg);
 
-        void onScaleResult(Weighings.Weighing w);
+        /**
+         * A weigh-in from the scale. {@code last} false: the weight alone, as soon as it settled - save it now, the
+         * resistance is still being measured. {@code last} true: the end of the weigh-in, the same moment and weight with
+         * the resistance or the reason there is none (Weighing.miss) - it completes the one saved before.
+         */
+        void onScaleResult(Weighings.Weighing w, boolean last);
     }
 
     private static final String TAG = "DocFit";
@@ -63,6 +73,8 @@ final class ScaleLink {
     private final BluetoothAdapter adapter;
     private final ArrayDeque<Op> ops = new ArrayDeque<>();
     private boolean active, scanning, opBusy, receiverOn;
+    /** the tick is posted; frames arriving meanwhile do not push it back (the scale streams faster than TICK_MS) */
+    private boolean ticking;
     private long lastScanStart = -SCAN_GAP_MS;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic writeChar;
@@ -265,6 +277,7 @@ final class ScaleLink {
         main.removeCallbacks(connectTimeout);
         main.removeCallbacks(opTimeout);
         main.removeCallbacks(tick);
+        ticking = false;
         main.removeCallbacks(letGo);
         if (gatt != null) {
             try {
@@ -326,6 +339,7 @@ final class ScaleLink {
     @SuppressLint("MissingPermission")
     private void connectionChanged(BluetoothGatt g, int st, int state) {
         if (g != gatt) return;
+        Log.i(TAG, "scale connection state " + state + " status " + st);
         if (state == BluetoothProfile.STATE_CONNECTED && st == BluetoothGatt.GATT_SUCCESS) {
             boolean ok;
             try {
@@ -365,6 +379,7 @@ final class ScaleLink {
                     : BluetoothGattDescriptor.ENABLE_INDICATION_VALUE));
         }
         for (byte[] f : session.start()) ops.add(new Op(write, null, f));
+        Log.i(TAG, "scale services found, notifications on");
         setStatus(Status.WAITING, 0);
         next();
     }
@@ -401,10 +416,11 @@ final class ScaleLink {
                 started = false;
             }
             if (started) {
+                if (op.ch != null) Log.i(TAG, "scale tx " + Vt701.hex(op.value));
                 opBusy = true;
                 main.postDelayed(opTimeout, OP_TIMEOUT_MS);
             } else {
-                Log.w(TAG, "write not started");
+                Log.w(TAG, "write not started" + (op.ch != null ? ": " + Vt701.hex(op.value) : ""));
             }
         }
     }
@@ -424,16 +440,31 @@ final class ScaleLink {
     // ---------- what the scale says ----------
 
     private void notified(BluetoothGatt g, UUID id, byte[] value) {
-        if (g != gatt || session == null || writeChar == null || !Vt701.NOTIFY.equals(id)) return;
+        if (g != gatt || session == null || !Vt701.NOTIFY.equals(id)) return;
+        if (writeChar == null) {
+            Log.i(TAG, "scale rx " + Vt701.hex(value) + " (before the greeting, ignored)");
+            return;
+        }
+        ScaleSession.Phase before = session.phase();
+        String badBefore = session.badReason();
         for (byte[] f : session.onNotification(value, System.currentTimeMillis())) ops.add(new Op(writeChar, null, f));
+        ScaleSession.Phase after = session.phase();
+        String bad = session.badReason();
+        Log.i(TAG, "scale rx " + Vt701.hex(value) + (before == after ? " (" + after + ")" : " -> " + after)
+                + (!bad.equals(badBefore) ? " - no measurement (" + bad + "), waiting on" : ""));
         next();
         afterStep();
     }
 
-    /** While waiting for the resistance: checks the wait, so the weight alone is saved if nothing comes. */
+    /** While waiting for the resistance: asks again now and then, and ends with the weight alone if nothing comes. */
     private final Runnable tick = () -> {
+        ticking = false;
         if (session == null) return;
-        session.tick(System.currentTimeMillis());
+        for (byte[] f : session.tick(System.currentTimeMillis())) {
+            Log.i(TAG, "scale: no resistance yet, weight confirmed again");
+            if (writeChar != null) ops.add(new Op(writeChar, null, f));
+        }
+        next();
         afterStep();
     };
 
@@ -444,8 +475,11 @@ final class ScaleLink {
 
     private void afterStep() {
         if (session == null) return;
-        if (deliver()) {
+        boolean ended = deliver();
+        if (session == null) return;   // the screen stopped the link meanwhile
+        if (ended) {
             main.removeCallbacks(tick);
+            ticking = false;
             main.postDelayed(letGo, 800);
             return;
         }
@@ -458,19 +492,35 @@ final class ScaleLink {
                 break;
             case IMPEDANCE:
                 setStatus(Status.IMPEDANCE, session.shownWeight());
-                main.removeCallbacks(tick);
-                main.postDelayed(tick, TICK_MS);
+                if (!ticking) {
+                    ticking = true;
+                    main.postDelayed(tick, TICK_MS);
+                }
                 break;
             default:
                 break;
         }
     }
 
-    /** Hands a finished result to the screen; true if there was one. */
+    /**
+     * Hands the session's weigh-in to the screen: the weight as soon as it settled, the end once it is there (then the
+     * status is DONE). True if the end was handed over.
+     */
     private boolean deliver() {
-        Weighings.Weighing r = session == null ? null : session.takeResult();
+        ScaleSession s = session;
+        if (s == null) return false;
+        Weighings.Weighing w = s.takeWeight();
+        if (w != null) {
+            Log.i(TAG, "scale: weight settled, saved at once - waiting for the resistance");
+            status = Status.IMPEDANCE;   // already while the screen saves it: "misst Körperfett", not "nicht gemessen"
+            statusWeight = w.centiKg;
+            callback.onScaleResult(w, false);
+        }
+        Weighings.Weighing r = s.takeResult();
         if (r == null) return false;
-        callback.onScaleResult(r);
+        Log.i(TAG, "scale: weigh-in done, " + (r.hasResistance() ? "resistance measured"
+                : "no resistance (" + r.miss + (r.missOhm > 0 ? " " + r.missOhm : "") + ")"));
+        callback.onScaleResult(r, true);
         setStatus(Status.DONE, r.centiKg);
         return true;
     }
@@ -485,6 +535,7 @@ final class ScaleLink {
             } else if (state == BluetoothAdapter.STATE_TURNING_OFF || state == BluetoothAdapter.STATE_OFF) {
                 scanning = false;
                 if (session != null) {
+                    Log.i(TAG, "scale: Bluetooth off");
                     session.connectionLost(System.currentTimeMillis());
                     deliver();
                 }

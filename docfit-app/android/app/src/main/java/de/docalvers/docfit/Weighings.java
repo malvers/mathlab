@@ -31,6 +31,10 @@ import java.util.List;
  * in Dresden, which Doc checked against the gym's 4-electrode analyser): then "ohm" is the corrected
  * resistance everything is computed from, and "rawOhm" keeps what the scale itself measured - only in such rows, so a
  * row without a factor is written exactly as before.
+ * Since 30.12.2026 a weigh-in whose resistance did not come keeps why ("miss": the scale sent 0xFFFF, a value outside
+ * BodyComposition's range, nothing within the wait, or the connection broke) and, for the first two, the value the
+ * scale sent ("missOhm") - only in such rows, on the phone only (not synced), so a measured row is written exactly as
+ * before. Doc, 29.12.2026: "Die Waage selber hat auch gemessen ... Aber es wurde nicht übertragen."
  * A row that cannot be read is skipped, never the whole list; and before anything is written over a list that could
  * not be read completely, its text is kept once under its own key (KEY_KEPT), so no weigh-in on the phone gets lost.
  */
@@ -51,6 +55,13 @@ final class Weighings {
          * {@link #ohm} is the measured value itself
          */
         final int rawOhm;
+        /**
+         * why there is no resistance (MISS_FFFF, MISS_RANGE, MISS_TIMEOUT, MISS_LOST), "" = none given (measured, an
+         * older row, or the weight saved at once while the scale still measures); always "" with a measured resistance
+         */
+        final String miss;
+        /** with MISS_FFFF / MISS_RANGE: the value the scale sent (65535, or the one out of range), else 0 */
+        final int missOhm;
 
         Weighing(long time, int centiKg, int ohm) {
             this(time, centiKg, ohm, 0, 0, "");
@@ -65,6 +76,11 @@ final class Weighings {
         }
 
         Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm, String scale, int rawOhm) {
+            this(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm, MISS_NONE, 0);
+        }
+
+        Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm, String scale, int rawOhm, String miss,
+                 int missOhm) {
             this.time = time;
             this.centiKg = centiKg;
             this.ohm = ohm;
@@ -72,21 +88,35 @@ final class Weighings {
             this.hipMm = Math.max(0, hipMm);
             this.scale = Scales.address(scale);
             this.rawOhm = BodyComposition.isMeasured(rawOhm) ? rawOhm : 0;
+            boolean measured = BodyComposition.isMeasured(ohm);
+            this.miss = measured ? MISS_NONE : missReason(miss);
+            boolean sent = this.miss.equals(MISS_FFFF) || this.miss.equals(MISS_RANGE);
+            this.missOhm = sent && missOhm > 0 && missOhm <= 0xFFFF ? missOhm : 0;
         }
 
         /** The same weigh-in with other girths (mm, 0 = none). */
         Weighing withGirths(int waistMm, int hipMm) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm, miss, missOhm);
         }
 
         /** The same weigh-in from the scale with this Bluetooth address ("" = unknown). */
         Weighing withScale(String address) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm, address, rawOhm);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, address, rawOhm, miss, missOhm);
         }
 
         /** The same weigh-in with another resistance: {@code ohm} to compute from, {@code rawOhm} as measured (0 = same). */
         Weighing withOhm(int ohm, int rawOhm) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm, miss, missOhm);
+        }
+
+        /** The same weigh-in with the reason it has no resistance (MISS_*) and the value the scale sent (0 = none). */
+        Weighing withMiss(String miss, int missOhm) {
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm, miss, missOhm);
+        }
+
+        /** Whether the reason for a missing resistance is known (see {@link #miss}). */
+        boolean hasMiss() {
+            return !miss.isEmpty();
         }
 
         /** The resistance as the scale measured it: {@link #rawOhm} where a factor was applied, else {@link #ohm}. */
@@ -117,6 +147,28 @@ final class Weighings {
         /** Whether this weigh-in has a resistance fat, water and muscle can be computed from. */
         boolean hasResistance() {
             return BodyComposition.isMeasured(ohm);
+        }
+    }
+
+    /**
+     * Why a weigh-in has no resistance (Weighing.miss): the scale sent 0xFFFF ("could not measure"), it sent a value
+     * outside BodyComposition's range, no measured value came within ScaleSession.IMPEDANCE_WAIT_MS, or the connection
+     * broke first. "" = none given.
+     */
+    static final String MISS_NONE = "", MISS_FFFF = "ffff", MISS_RANGE = "range", MISS_TIMEOUT = "timeout",
+            MISS_LOST = "lost";
+
+    /** One of the MISS_* codes, anything else (an unknown or broken one) as none. */
+    static String missReason(String s) {
+        if (s == null) return MISS_NONE;
+        switch (s) {
+            case MISS_FFFF:
+            case MISS_RANGE:
+            case MISS_TIMEOUT:
+            case MISS_LOST:
+                return s;
+            default:
+                return MISS_NONE;
         }
     }
 
@@ -187,9 +239,10 @@ final class Weighings {
             try {
                 if (o == null) throw new JSONException("no object");
                 Object scale = o.opt("scale");
+                Object miss = o.opt("miss");
                 rows.add(new Weighing(o.getLong("time"), o.getInt("centiKg"), o.optInt("ohm", 0),
                         o.optInt("waistMm", 0), o.optInt("hipMm", 0), scale instanceof String ? (String) scale : "",
-                        o.optInt("rawOhm", 0)));
+                        o.optInt("rawOhm", 0), miss instanceof String ? (String) miss : "", o.optInt("missOhm", 0)));
             } catch (JSONException e) {
                 skipped++;
             }
@@ -197,7 +250,10 @@ final class Weighings {
         return new Parsed(rows, skipped, false);
     }
 
-    /** The text {@link #parse} reads back; "waistMm" / "hipMm" / "scale" / "rawOhm" only in rows that have them. */
+    /**
+     * The text {@link #parse} reads back; "waistMm" / "hipMm" / "scale" / "rawOhm" / "miss" / "missOhm" only in rows
+     * that have them.
+     */
     static String format(List<Weighing> rows) throws JSONException {
         JSONArray a = new JSONArray();
         for (Weighing w : rows) {
@@ -206,6 +262,8 @@ final class Weighings {
             if (w.hasHip()) o.put("hipMm", w.hipMm);
             if (w.hasScale()) o.put("scale", w.scale);
             if (w.hasRawOhm()) o.put("rawOhm", w.rawOhm);
+            if (w.hasMiss()) o.put("miss", w.miss);
+            if (w.missOhm > 0) o.put("missOhm", w.missOhm);
             a.put(o);
         }
         return a.toString();
@@ -224,11 +282,18 @@ final class Weighings {
      * The newest weigh-in {@code last} completed by {@code next}, or null: a repeat that brings the resistance the
      * newest one was missing (also when an old row holds the scale's 65535 instead of 0). It keeps the scale of the
      * newest one, or takes that of {@code next} where the newest one has none; the resistance comes with its raw value.
+     * A repeat without a resistance completes it only with the reason there is none (Weighing.miss), when that is new:
+     * the end of a weigh-in whose weight was saved at once (ScaleSession.takeWeight).
      */
     static Weighing completion(Weighing last, Weighing next) {
-        return isRepeat(last, next) && !last.hasResistance() && next.hasResistance()
-                ? new Weighing(last.time, last.centiKg, next.ohm, last.waistMm, last.hipMm,
-                last.hasScale() ? last.scale : next.scale, next.rawOhm) : null;
+        if (!isRepeat(last, next) || last.hasResistance()) return null;
+        if (next.hasResistance()) {
+            return new Weighing(last.time, last.centiKg, next.ohm, last.waistMm, last.hipMm,
+                    last.hasScale() ? last.scale : next.scale, next.rawOhm);
+        }
+        if (!next.hasMiss() || next.miss.equals(last.miss) && next.missOhm == last.missOhm) return null;
+        Weighing w = last.withMiss(next.miss, next.missOhm);
+        return last.hasScale() || !next.hasScale() ? w : w.withScale(next.scale);
     }
 
     /**

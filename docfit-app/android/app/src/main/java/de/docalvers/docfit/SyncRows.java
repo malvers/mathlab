@@ -479,7 +479,8 @@ final class SyncRows {
      * The scale a weigh-in came from (its Bluetooth address) and what it measured before its factor (rawOhm) come
      * from the row where the server has them (20261224_docfit_weighing_scale.sql); a row without them put in for a
      * weigh-in the phone has (girths typed on the web, moved to the other person) keeps the phone's address, and the
-     * phone's raw resistance as long as the row's corrected one is still the phone's.
+     * phone's raw resistance as long as the row's corrected one is still the phone's. Why a weigh-in has no
+     * resistance (Weighing.miss, missOhm) is never sent; the phone's is kept as long as the row still has none.
      */
     static String[] applyWeighings(String[] perSlot, Map<String, Row> put, Set<String> remove) throws JSONException {
         List<List<Weighings.Weighing>> lists = new ArrayList<>();
@@ -503,8 +504,11 @@ final class SyncRows {
             String scale = r.str("scale") != null ? r.str("scale") : mine != null ? mine.scale : "";
             int raw = r.num("raw_ohm") > 0 ? (int) r.num("raw_ohm")
                     : mine != null && mine.hasRawOhm() && mine.ohm == ohm ? mine.rawOhm : 0;
+            // why the phone's weigh-in has no resistance lives on the phone only: kept while the row still has none
+            boolean keepMiss = mine != null && !BodyComposition.isMeasured(ohm);
             Weighings.Weighing w = new Weighings.Weighing(r.num("measured_at"), (int) r.num("centi_kg"),
-                    ohm, (int) r.num("waist_mm"), (int) r.num("hip_mm"), scale, raw);
+                    ohm, (int) r.num("waist_mm"), (int) r.num("hip_mm"), scale, raw,
+                    keepMiss ? mine.miss : Weighings.MISS_NONE, keepMiss ? mine.missOhm : 0);
             List<Weighings.Weighing> l = lists.get(person);
             l.add(Weighings.indexFor(l, w.time), w);
         }

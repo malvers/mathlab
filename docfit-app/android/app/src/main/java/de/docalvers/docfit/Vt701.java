@@ -24,8 +24,10 @@ import java.util.UUID;
  *   between the feet and sends it in a type 0x11 frame (ohms, big-endian in bytes 9 and 10), which the phone confirms
  *   with a type 0x11 frame carrying 0x00. When the scale could not measure (no skin contact: socks, feet off the
  *   electrodes, stepped off early) the resistance is 0xFFFF ({@link #NO_IMPEDANCE}, seen on Doc's scale 19.11.2026);
- *   it wants that frame confirmed all the same. The scale itself sends nothing else - fat, water and muscle are
- *   computed on the phone (BodyComposition).
+ *   it wants that frame confirmed all the same. A 0xFFFF can also come right after the confirmation, before the
+ *   scale has measured (29.12.2026: 0.2 s after it, the display showed the body fat afterwards) - so it does not end
+ *   the weigh-in (ScaleSession). The scale itself sends nothing else - fat, water and muscle are computed on the phone
+ *   (BodyComposition).
  * - Right after subscribing the phone greets the scale with three fixed frames (types 0x33, 0x44, 0x17).
  */
 final class Vt701 {
@@ -140,6 +142,17 @@ final class Vt701 {
 
     static int type(byte[] f) {
         return u8(f, 3);
+    }
+
+    /** The bytes as lower-case hex pairs with a space between ("5a 0a 26 ..."), for the log; "" for none. */
+    static String hex(byte[] b) {
+        if (b == null) return "";
+        StringBuilder s = new StringBuilder(b.length * 3);
+        for (int i = 0; i < b.length; i++) {
+            if (i > 0) s.append(' ');
+            s.append(Character.forDigit((b[i] >> 4) & 0xF, 16)).append(Character.forDigit(b[i] & 0xF, 16));
+        }
+        return s.toString();
     }
 
     /** A weight frame (stable or still settling): the weight in units of 10 g, or -1. */
