@@ -149,6 +149,14 @@
         return percent ? v / 100 : v;
     }
     function matches(raw, expected, tol) {
+        if (matchOne(raw, expected, tol)) return true;
+        // the comma languages write thousands with a dot ("1.000", "4.026.599" - German, Dutch, Turkish pages): that
+        // reading counts too, but only as a second try, so "1.5" for 1,5 still works. Not for a leading 0 ("0.125")
+        const t = String(raw == null ? '' : raw).trim();
+        return !DOT && /(?:^|[^\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])/.test(t) &&
+            matchOne(t.replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1'), expected, tol);
+    }
+    function matchOne(raw, expected, tol) {
         const v = parseAnswer(raw), e = parseAnswer(expected);
         if (isNaN(v) || isNaN(e)) return false;
         if (tol == null) tol = (Number.isInteger(e) && !String(expected).includes('/')) ? 0 : 0.005;
