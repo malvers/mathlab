@@ -11,7 +11,10 @@ window.svpPlanParts.push(function (P) {
     // Formulas in PLAN strings use $...$ (KaTeX inline math). KaTeX is loaded
     // on demand, only when a page actually contains math. Edit mode always
     // shows and saves the raw $...$ source (see setEditable).
-    const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min';
+    // KaTeX 0.16.9 from the site itself (vendor/ next to svp/, no request to jsDelivr - DSGVO, 30.12.2026). This part
+    // runs after the page has loaded (svp-plan-run.js), so its own address comes from its tag, not document.currentScript
+    const KATEX = new URL('../vendor/katex-0.16.9/katex.min', (document.querySelector('script[src*="svp-plan-text.js"]') || {}).src
+        || new URL('/svp/', location.href).href).href;
     const mathEls = new Set();
 
     /* --- Inline marks in the Inhalt bullets -------------------------------

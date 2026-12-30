@@ -621,7 +621,8 @@
        20.09.2026: "alles was Math ist bitte LaTeX (e und Pi zB)"). Auf einer
        Planseite macht das svpMath - dieselbe Funktion, die auch die Planzeilen
        setzt. Ohne Plan (Startseite, Notizen) springt der kurze Weg hier ein. */
-    const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min';
+    // KaTeX 0.16.9 from the site itself (vendor/ next to svp/, no request to jsDelivr - DSGVO, 30.12.2026)
+    const KATEX = new URL('../vendor/katex-0.16.9/katex.min', new URL(base, location.href)).href;
 
     function mathText(ziel, text) {
         if (!text.includes('$')) { ziel.appendChild(document.createTextNode(text)); return; }

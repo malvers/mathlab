@@ -1,5 +1,5 @@
 /* buch-gy7.js — widgets of the book Mathematik · Gymnasium 7 (js/buch.js; SVG helpers B.geo from js/buch-geometrie.js,
- * which must be loaded first; Three.js from the CDN for the bodies in 3D).
+ * which must be loaded first; Three.js through Buch.three, js/buch.js, for the bodies in 3D).
  *   titelbildgy7    the cover: Thales circle with its right triangle, a pyramid in the oblique view, an icosahedron, a pie chart, a number line
  *   kreisgerade7    a circle and a draggable line: passant, tangent or secant by comparing the distance d with the radius r (data-hero: all three)
  *   dreieckkreise7  a triangle with draggable corners: circumcircle from the perpendicular bisectors, incircle from the angle bisectors (data-mode="um|in")
@@ -173,9 +173,7 @@
         return { V, names: null, kind: 'platon', n: f0.v.length };
     }
 
-    const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    let threeP = null;
-    const three = () => threeP || (threeP = import(THREE_URL));
+    const three = () => B.three();   // three.js 0.160.0, from the site itself (js/buch.js)
     const col3 = c => window.Farbschema && Farbschema.map ? Farbschema.map(c, 'line') : c;
     // a 3D stage without axes: drag to turn, optional slow spin; maths (x, y, z) becomes three (x, z, −y)
     class Stage7 {

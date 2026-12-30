@@ -809,6 +809,13 @@
     // widgets that load something first (Three.js for the vector chapters) hand in a promise; the print edition
     // waits for all of them before it freezes the canvases (js/buch-druck.js)
     const pending = [];
+    // three.js 0.160.0 for the 3D widgets (js/buch-vektoren.js, buch-gy7.js, buch-gy12lk.js): from the site itself, in
+    // vendor/ beside js/ (no request to jsDelivr - DSGVO, 30.12.2026), found from this file's own address so that it is
+    // right on every page depth; loaded once, and only when a widget asks for it
+    let threeP = null;
+    function three() {
+        return threeP || (threeP = import(new URL('../vendor/three-0.160.0/three.module.js', ME || new URL('/js/', location.href)).href));
+    }
     function later(p) { pending.push(Promise.resolve(p).catch(e => dbg('later: ' + e.message))); return p; }
     function settled() { return Promise.all(pending.splice(0)); }
     function render(root, opt = {}) {
@@ -840,5 +847,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 
-    window.Buch = { en: EN, lang: LANG, dot: DOT, t, widget, math, Frac, gcd, fmt, texNum, pct, parseAnswer, matches, dbg, icon: ICON, range, seg, div, render, ziele, later, settled, printing: () => PRINT, sg, co, sgx, compile, fotos, fotoInfo, fotosReady, book: BOOK, media: MEDIA, gruss, grussHtml, grussTitel };
+    window.Buch = { en: EN, lang: LANG, dot: DOT, t, widget, math, Frac, gcd, fmt, texNum, pct, parseAnswer, matches, dbg, icon: ICON, range, seg, div, render, ziele, later, settled, three, printing: () => PRINT, sg, co, sgx, compile, fotos, fotoInfo, fotosReady, book: BOOK, media: MEDIA, gruss, grussHtml, grussTitel };
 })();

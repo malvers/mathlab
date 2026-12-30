@@ -186,9 +186,7 @@
     });
 
     /* ---------- solids of revolution in real 3D ---------- */
-    const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    let threeP = null;
-    const three = () => threeP || (threeP = import(THREE_URL));
+    const three = () => B.three();   // three.js 0.160.0, from the site itself (js/buch.js)
     const PAL = { lambda: 'rgb(245,194,66)', cyan: '#7fd8ee', phi: 'rgb(160,200,90)', red: '#e2665a', violet: '#b8a4f2', axis: '#8fa3bd', pink: '#e682be' };
     const col3 = c => { const v = PAL[c] || c; return window.Farbschema && Farbschema.map ? Farbschema.map(v, 'line') : v; };
     const BODIES = {

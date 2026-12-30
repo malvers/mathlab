@@ -1,5 +1,5 @@
 /* buch-vektoren.js — widgets for the vector chapters (Lernbereich 5, Klasse 12) of the textbook (js/buch.js):
- * real 3D with Three.js (WebGL), loaded on demand from the CDN; drag to turn the coordinate system.
+ * real 3D with Three.js (WebGL), loaded on demand from the site itself (Buch.three, js/buch.js); drag to turn the coordinate system.
  *   raum-hero     a slowly turning coordinate system with a point and its vector (chapter opener)
  *   raum3d        points and vectors: position and connecting vector, length, midpoint · sum and difference · multiple
  *   skalarprodukt two vectors from the origin: scalar product, lengths, angle, orthogonal or not
@@ -21,9 +21,7 @@
     const B = window.Buch;
     const { fmt, texNum, math, div } = B;
     const W = B.widget;
-    const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    let threeP = null;
-    const three = () => threeP || (threeP = import(THREE_URL));
+    const three = () => B.three();   // three.js 0.160.0, from the site itself (js/buch.js)
     const PAL = { lambda: 'rgb(245,194,66)', cyan: '#7fd8ee', phi: 'rgb(160,200,90)', red: '#e2665a', violet: '#b8a4f2', white: '#e8edf5', dim: '#6d8199', pink: '#e682be', axis: '#8fa3bd' };
     const col = c => { const v = PAL[c] || c; return window.Farbschema && Farbschema.map ? Farbschema.map(v, 'line') : v; };
 
