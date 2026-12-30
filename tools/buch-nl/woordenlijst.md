@@ -7,7 +7,7 @@ den Niederlanden schreiben (Getal & Ruimte, Moderne Wiskunde); die Schülerin, d
 
 | Was | Niederländisch | Deutsch im Buch |
 |---|---|---|
-| Dezimalzahl, Tausender | `1,5` · `10.000` (wie Deutsch) | dieselben |
+| Dezimalzahl, Tausender | `1,5` · `10.000` mit Punkt, auch in Formeln (`10.000`, nie Leerzeichen oder `10\,000`; Doc/Marie 30.12.2026, Mega-Check: so überall angeglichen, die Widgets über die POST-Regel in `js/buch-nl.js`) | `1,5` · `10 000` |
 | Prozent | `30%` ohne Leerzeichen, TeX `30\%` | `30 %` |
 | Geld | `€ 4`, `€ 2,20` (Zeichen vorn, geschütztes Leerzeichen); hinter einer Formel „euro“ | `4 €` |
 | Punkt | `P(2, 3)`, mit Dezimalkomma `P(1,5; 2)` | `P(2 \mid 3)` |
@@ -543,7 +543,7 @@ write it. German school grades stay in lb4 (said once: 1 is the best). Revenue `
 ## mathe5-nl (OS 5, block nl-14)
 
 Set by Dijkstra (nl-14, 13.12.2026). Lowest level (groep 7/8, said on the start page), notation and terms as mathegy5-nl (× for the
-product in the pages and the widgets, ":" for division, points `P(3, 5)`, percent `25%`, money `€ 4,99`, big numbers with spaces).
+product in the pages and the widgets, ":" for division, points `P(3, 5)`, percent `25%`, money `€ 4,99`, big numbers with spaces - since 30.12.2026 with a dot like every nl book, see the table at the top).
 "Oberschule" stays German, explained once on the start page (klas 5 tot en met 10, Realschulabschluss / Hauptschulabschluss, compared
 with vmbo/mavo). nl0 owner of **os5** and **os6** (13.12.2026).
 

@@ -8,6 +8,8 @@ The German book stays the single source. An English edition lives next to it in 
 - **Widgets:** the widget modules (`js/buch-funktionen.js`, …) stay German. `js/buch-en.js` translates what they write when they write it (innerHTML, textContent, attributes, canvas text). It holds the engine, the shared labels, the number rules and the header (Solita, "Fehler melden").
 - **One dictionary per module:** `js/buch-en/<module>.js` for `js/buch-<module>.js`, loaded right after the module, registers itself with `BuchEN.add(name, { word, phrase, rule })`. A word that more than one module needs goes into `js/buch-en.js`.
 - `js/buch.js` has its own few words inline (`Buch.t(de, en)`, `Buch.en`), numbers with a decimal point (`Buch.fmt`).
+- Money: the euro sign before the amount, in the text and in TeX alike: €5, €12.50, `\text{€}45` (Doc/Marie 30.12.2026, all
+  pages aligned); the widgets get it from the money rules in `js/buch-en/os8.js` and `finanz.js`.
 
 ## Translating another book
 

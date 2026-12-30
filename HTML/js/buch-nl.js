@@ -95,7 +95,8 @@
         [/^Es antwortet (.+)$/, (m, w) => (/ und /.test(w) ? 'Er antwoorden ' : 'Er antwoordt ') + w.replace(/ und /g, ' en ')]
     ];
     // after the pieces: Dutch keeps the decimal comma, but writes percent without a space ("30 %" → "30%", "30\,\%" → "30\%")
-    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%']];
+    // and thousands with a dot (Doc/Marie 30.12.2026, as the pages): "4\,700\,000" in TeX and the narrow space → 4.700.000
+    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d)(?:\\,|\u202f)(?=\d{3}(?!\d))/g, '$1.']];
 
     // ---------- the module files ----------
     const DICTS = [];
