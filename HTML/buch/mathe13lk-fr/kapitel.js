@@ -10,7 +10,7 @@ window.BUCH = {
     title: 'Mathématiques · Berufliches Gymnasium 13 · Leistungskurs',
     short: 'Mathématiques 13 LK',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 13e année, Leistungskurs (cours approfondi), Saxe : calcul intégral avec le théorème fondamental et les solides de révolution, variables aléatoires de loi normale, statistique inférentielle, les deux domaines au choix – droites et plans dans l’espace ou matrices avec le modèle de Leontief et des modèles de population –, d’autres applications et un chapitre de préparation à l’Abitur, avec des laboratoires, des simulations, des graphiques 3D et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 13e année, Leistungskurs (cours approfondi), Saxe : calcul intégral avec le théorème fondamental et les solides de révolution, variables aléatoires de loi normale, statistique inférentielle, les deux domaines au choix – droites et plans dans l’espace ou matrices avec le modèle de Leontief et des modèles de population –, d’autres applications et un chapitre de préparation à l’Abitur, avec des laboratoires, des simulations, des graphiques 3D et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb3-1.html', lb: 'Domaine d’apprentissage 3', k: '3.1', title: 'Primitives',
           sub: 'Dériver à l’envers, vérification, règles de calcul des primitives, 1/x et ln|x|, CAS', when: 'Août · septembre', ustd: 10 },
@@ -29,7 +29,7 @@ window.BUCH = {
         { file: 'wp1-1.html', lb: 'Domaine au choix 1', k: 'OP1.1', title: 'Droites et plans',
           sub: 'Représentations paramétriques, produit vectoriel, équation cartésienne, forme normale de Hesse', when: 'Janvier', ustd: 9 },
         { file: 'wp1-2.html', lb: 'Domaine au choix 1', k: 'OP1.2', title: 'Positions relatives et angles d’intersection',
-          sub: 'Point, droite, plan : intersections, points de percée, traces, angles d’intersection', when: 'Janvier · février', ustd: 9 },
+          sub: 'Point, droite, plan : intersections, points de percée, traces, angles d’intersection', when: 'Janvier · février', ustd: 9 },
         { file: 'wp1-3.html', lb: 'Domaine au choix 1', k: 'OP1.3', title: 'Distances, prismes et pyramides',
           sub: 'Distance point–plan, droite–plan, plan–plan, aire totale et volume', when: 'Février', ustd: 7 },
         { file: 'wp2-1.html', lb: 'Domaine au choix 2', k: 'OP2.1', title: 'Multiplier et inverser des matrices',

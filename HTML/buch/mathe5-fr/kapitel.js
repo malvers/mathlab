@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Oberschule 5',
     short: 'Mathématiques OS 5',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 5e année : grands nombres, calcul posé, propriétés des opérations et priorités de calcul, carrés parfaits, équations et divisibilité, fractions, nombres décimaux, pourcentages et grandeurs, repérage et angles, rectangle et cube, symétrie et translation, et les chiffres des Babyloniens, des Égyptiens et des Romains, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 5e année : grands nombres, calcul posé, propriétés des opérations et priorités de calcul, carrés parfaits, équations et divisibilité, fractions, nombres décimaux, pourcentages et grandeurs, repérage et angles, rectangle et cube, symétrie et translation, et les chiffres des Babyloniens, des Égyptiens et des Romains, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Grands nombres',
           sub: 'Droite graduée, tableau de numération, millions et milliards, arrondir, estimer, comparer', when: 'Août · septembre', ustd: 7 },

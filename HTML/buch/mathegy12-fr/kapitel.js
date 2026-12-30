@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 12',
     short: 'Mathématiques GY 12',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 12e année, Grundkurs (cours de base), Saxe : le calcul intégral, de la recherche des primitives à l’aire entre deux courbes, l’intégration numérique, l’estimation et les tests d’hypothèse, les distances et les angles dans l’espace en vraie 3D, les distances minimales, les symétries, les familles de fonctions et de droites et la préparation à l’Abitur, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 12e année, Grundkurs (cours de base), Saxe : le calcul intégral, de la recherche des primitives à l’aire entre deux courbes, l’intégration numérique, l’estimation et les tests d’hypothèse, les distances et les angles dans l’espace en vraie 3D, les distances minimales, les symétries, les familles de fonctions et de droites et la préparation à l’Abitur, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb5-1.html', lb: 'Domaine d’apprentissage 5', k: '5.1', title: 'Primitives et intégration',
           sub: 'Dériver à l’envers, primitives usuelles, règles de calcul, composées affines, CAS', when: 'Août · septembre', ustd: 12 },

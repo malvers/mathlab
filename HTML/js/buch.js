@@ -225,7 +225,7 @@
                 lvl.title = (EN ? ['', 'Basic', 'Intermediate', 'Advanced'] : ES ? ['', 'Básico', 'Intermedio', 'Avanzado'] : IT ? ['', 'Base', 'Intermedio', 'Avanzato'] :
                     FR ? ['', 'Base', 'Intermédiaire', 'Avancé'] : SW ? ['', 'Msingi', 'Kati', 'Juu'] :
                     PT ? ['', 'Básico', 'Intermédio', 'Avançado'] : NL ? ['', 'Basis', 'Gemiddeld', 'Gevorderd'] : TR ? ['', 'Temel', 'Orta', 'İleri'] : UK ? ['', 'Базовий', 'Середній', 'Високий'] : ['', 'Grundlage', 'Mittel', 'Anspruchsvoll'])[+lvl.dataset.lvl] || '';
-                lvl.setAttribute('aria-label', t('Niveau: ', 'Level: ', 'Nivel: ', 'Livello: ', 'Niveau : ', 'Kiwango: ', 'Nível: ', 'Niveau: ', 'Seviye: ', 'Рівень: ', 'سطح: ') + lvl.title);
+                lvl.setAttribute('aria-label', t('Niveau: ', 'Level: ', 'Nivel: ', 'Livello: ', 'Niveau : ', 'Kiwango: ', 'Nível: ', 'Niveau: ', 'Seviye: ', 'Рівень: ', 'سطح: ') + lvl.title);
                 head.appendChild(lvl);
                 task.insertBefore(head, q);
                 if (q) head.appendChild(q);

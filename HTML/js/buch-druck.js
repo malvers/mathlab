@@ -21,7 +21,7 @@
     // the edition's language (js/buch.js): German, English, Spanish, Italian, French - the translations print too
     // (Doc, 27.10.2026: "für alle Bücher … das Grußwort und auch den PDF Download Button"); French sets a no-break space before a colon
     const tr = (de, en, es, it, fr) => Buch.t(de, en, es, it, fr);
-    const colon = Buch.lang === 'fr' ? '\u00a0: ' : ': ';
+    const colon = Buch.lang === 'fr' ? '\u202f: ' : ': ';
     // the page format: the book's own (kapitel.js format, default US Letter - Doc, 07.11.2026, after the first KDP book:
     // "nie wieder A4, sondern immer Letter"; KDP prints Standard Color only in Letter), or ?format=letter / ?format=a4.
     // KDP offers Standard Color only in US Letter, not in A4 (Doc, 28.10.2026: "Wir machen das Letter fertig")
@@ -427,7 +427,7 @@
         sec.appendChild(el('h1', 'd-ktitle', tr('Register', 'Index', 'Índice alfabético', 'Indice analitico', 'Index')));
         sec.appendChild(el('p', 'd-reg-intro', tr('Die Begriffe aus den Merkkästen, mit der Seite, auf der sie erklärt werden.',
             'The terms from the key-point boxes, with the page where each is explained.', 'Los términos de los recuadros «Recuerda», con la página donde se explican.',
-            'I termini dei riquadri «Ricorda», con la pagina in cui sono spiegati.', 'Les termes des encadrés « À retenir », avec la page où ils sont expliqués.')));
+            'I termini dei riquadri «Ricorda», con la pagina in cui sono spiegati.', 'Les termes des encadrés « À retenir », avec la page où ils sont expliqués.')));
         const cols = sec.appendChild(el('div', 'd-reg')), base = new Intl.Collator(LANG, { sensitivity: 'base' });
         let head = '', group = null;
         entries.forEach(e => {
@@ -482,7 +482,7 @@
     function impressum() {
         const book = (here.match(/\/buch\/([^/]+)\/$/) || [])[1] || '';
         const online = SITE + here;
-        const sep = Buch.lang === 'fr' ? ' ; ' : '; ';
+        const sep = Buch.lang === 'fr' ? ' ; ' : '; ';
         const row = (k, v) => '<dt>' + k + '</dt><dd>' + v + '</dd>';
         const sec = el('section', 'd-impressum');
         sec.innerHTML = '<h1>' + tr('Impressum', 'Imprint', 'Créditos', 'Colophon', 'Mentions légales') + '</h1>' +
@@ -526,13 +526,13 @@
                 '<b>There and back:</b> in the online book the O key or the “Pages” button shows all pages of this print edition, and a click on a page takes you to the same spot online. Every chapter ends with “More practice online”, and wherever there is room you will find squared paper for your notes.',
                 '<b>Ida y vuelta:</b> en el libro en línea, la tecla O o el botón «Páginas» muestran todas las páginas de esta edición impresa, y un clic en una página te lleva al mismo lugar en línea. Cada capítulo termina con «Más práctica en línea», y donde hay espacio encontrarás papel cuadriculado para tus notas.',
                 '<b>Andata e ritorno:</b> nel libro online il tasto O o il pulsante «Pagine» mostrano tutte le pagine di questa edizione a stampa, e un clic su una pagina ti porta allo stesso punto online. Ogni capitolo finisce con «Altri esercizi online», e dove c’è spazio trovi la carta a quadretti per i tuoi appunti.',
-                '<b>Aller-retour :</b> dans le livre en ligne, la touche O ou le bouton « Pages » affichent toutes les pages de cette édition imprimée, et un clic sur une page te mène au même endroit en ligne. Chaque chapitre se termine par « S’entraîner en ligne », et là où il reste de la place, tu trouves du papier quadrillé pour tes notes.')) + '</p>' +
+                '<b>Aller-retour :</b> dans le livre en ligne, la touche O ou le bouton « Pages » affichent toutes les pages de cette édition imprimée, et un clic sur une page te mène au même endroit en ligne. Chaque chapitre se termine par « S’entraîner en ligne », et là où il reste de la place, tu trouves du papier quadrillé pour tes notes.')) + '</p>' +
             '<p>' + q(tr(
                 '<b>Fehler gefunden?</b> Im Online-Buch gibt es den roten Knopf „Fehler melden“: einfach sagen oder tippen, was nicht stimmt. Die Meldung kommt direkt beim Autor an, online ist der Fehler meist schnell behoben – und die gedruckte Ausgabe zieht mit der nächsten Auflage nach.',
                 '<b>Found a mistake?</b> The online book has a red “Fehler melden” (report a mistake) button: just say or type what is wrong. The report goes straight to the author, the online book is usually fixed quickly – and the printed book catches up with its next edition.',
                 '<b>¿Has encontrado un error?</b> El libro en línea tiene un botón rojo «Fehler melden» (informar de un error): solo di o escribe qué está mal. El aviso llega directamente al autor, en línea suele corregirse enseguida, y el libro impreso se pone al día en su próxima edición.',
                 '<b>Hai trovato un errore?</b> Il libro online ha un pulsante rosso «Fehler melden» (segnala un errore): basta dire o scrivere che cosa non va. La segnalazione arriva direttamente all’autore, online di solito viene corretta in fretta, e il libro stampato si aggiorna con la prossima edizione.',
-                '<b>Tu as trouvé une erreur ?</b> Le livre en ligne a un bouton rouge « Fehler melden » (signaler une erreur) : dis ou écris simplement ce qui ne va pas. Le signalement arrive directement chez l’auteur, en ligne il est en général vite corrigé, et le livre imprimé suit à sa prochaine édition.')) + '</p></div>' +
+                '<b>Tu as trouvé une erreur ?</b> Le livre en ligne a un bouton rouge « Fehler melden » (signaler une erreur) : dis ou écris simplement ce qui ne va pas. Le signalement arrive directement chez l’auteur, en ligne il est en général vite corrigé, et le livre imprimé suit à sa prochaine édition.')) + '</p></div>' +
             '<a class="d-qr" href="' + online + '">' + qrSvg(online) + '<span>' + tr('Das Online-Buch', 'The online book', 'El libro en línea', 'Il libro online', 'Le livre en ligne') +
             colon.trimEnd() + '<br>' + online.replace('https://', '') + '</span></a>';
         return box;
@@ -765,7 +765,7 @@
         for (let y = 0; y <= rows; y++) lines += '<line x1="0" y1="' + y * 5 + '" x2="' + cols * 5 + '" y2="' + y * 5 + '"/>';
         box.innerHTML = '<p class="d-notiz-h">' + tr('Meine Notizen', 'My notes', 'Mis notas', 'I miei appunti', 'Mes notes') +
             (afterLabs ? '<span>' + tr('Was hast du beim Üben online herausgefunden?', 'What did you find out while practising online?',
-                '¿Qué has descubierto practicando en línea?', 'Che cosa hai scoperto esercitandoti online?', 'Qu’as-tu découvert en t’entraînant en ligne ?') + '</span>' : '') + '</p>' +
+                '¿Qué has descubierto practicando en línea?', 'Che cosa hai scoperto esercitandoti online?', 'Qu’as-tu découvert en t’entraînant en ligne ?') + '</span>' : '') + '</p>' +
             // 0.2 mm more all round: the outer lines sit on the edge and were cut in half - right and bottom vanished (Doc, p. 85)
             '<svg viewBox="-0.2 -0.2 ' + (cols * 5 + 0.4) + ' ' + (rows * 5 + 0.4) + '" style="width:' + (cols * 5 + 0.4) + 'mm;height:' + (rows * 5 + 0.4) + 'mm">' + lines + '</svg>';
     }
@@ -1058,7 +1058,7 @@
             pages + ' pages ready in ' + dauer + ' s. Print: Ctrl/Cmd + P → “Save as PDF”.',
             pages + ' páginas listas en ' + dauer + ' s. Imprimir: Ctrl/Cmd + P → «Guardar como PDF».',
             pages + ' pagine pronte in ' + dauer + ' s. Stampa: Ctrl/Cmd + P → «Salva come PDF».',
-            pages + ' pages prêtes en ' + dauer + ' s. Imprimer\u00a0: Ctrl/Cmd + P → «\u00a0Enregistrer au format PDF\u00a0».'));
+            pages + ' pages prêtes en ' + dauer + ' s. Imprimer\u202f: Ctrl/Cmd + P → «\u202fEnregistrer au format PDF\u202f».'));
         document.body.classList.add('d-ready');
         // the local server's LOCAL badge is fixed and would land on every printed page: it moves into the status bar,
         // which Paged.js keeps off the paper (our own @media print rules do not survive Paged.js)

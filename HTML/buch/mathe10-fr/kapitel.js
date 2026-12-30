@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Oberschule 10',
     short: 'Mathématiques OS 10',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 10e année, filière Realschule : triangles et polygones avec la loi des sinus et la loi des cosinus, fonctions puissances, exponentielles et sinus, variables aléatoires et espérance, salaire, épargne et crédit, solides avec le tronc de pyramide et le tronc de cône, résolution de problèmes pour l’examen final et mesures sur le terrain, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 10e année, filière Realschule : triangles et polygones avec la loi des sinus et la loi des cosinus, fonctions puissances, exponentielles et sinus, variables aléatoires et espérance, salaire, épargne et crédit, solides avec le tronc de pyramide et le tronc de cône, résolution de problèmes pour l’examen final et mesures sur le terrain, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Triangles, quadrilatères et trigonométrie',
           sub: 'La maison des quadrilatères, sommes des angles, sinus, cosinus et tangente dans les figures', when: 'Août · septembre', ustd: 8 },

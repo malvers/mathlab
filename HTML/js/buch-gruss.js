@@ -215,21 +215,21 @@
             foto, name, zeile,
             text: [
                 'Chère élève, cher élève,',
-                'Ce livre est né d’une conviction simple : une bonne éducation ne doit jamais échouer faute d’argent. C’est pourquoi tout est ' +
+                'Ce livre est né d’une conviction simple : une bonne éducation ne doit jamais échouer faute d’argent. C’est pourquoi tout est ' +
                 'gratuit sur docalvers.de, sans publicité et sans inscription. Personne ne collecte tes données. Les vidéos de ma chaîne YouTube ' +
                 '(youtube.com/@docalvers) sont elles aussi à ta libre disposition.',
                 'Je suis physicien, j’ai fondé une entreprise de logiciels et j’enseigne aujourd’hui les mathématiques et l’informatique à Dresde, en Saxe, en Allemagne. ' +
                 'Je construis le Mathe-Labor de mon plein gré. J’y consacre du temps et de l’argent parce que je suis convaincu que cet investissement ' +
-                'en vaut la peine : en toi et dans une meilleure éducation pour tous. Une équipe peu ordinaire m’a aidé : des agents d’IA qui ' +
+                'en vaut la peine : en toi et dans une meilleure éducation pour tous. Une équipe peu ordinaire m’a aidé : des agents d’IA qui ' +
                 'programment, dessinent, calculent et traduisent selon mes consignes. C’est ainsi que sont nés bien plus de 100 laboratoires interactifs ' +
-                'et plus de 20 manuels en plusieurs langues. Et il y en a davantage chaque jour !',
+                'et plus de 20 manuels en plusieurs langues. Et il y en a davantage chaque jour !',
                 'Les mathématiques ne se lisent pas seulement, elles se manipulent. Dans le livre en ligne, tu peux déplacer chaque courbe et relancer ' +
-                'mille fois chaque expérience aléatoire ; les QR codes de ce livre t’y mènent directement. Essaie, trompe-toi : c’est justement ' +
+                'mille fois chaque expérience aléatoire ; les QR codes de ce livre t’y mènent directement. Essaie, trompe-toi : c’est justement ' +
                 'comme ça qu’on apprend le plus.',
-                'Et si tu trouves une erreur dans le livre, dis-le-moi. Avec le bouton rouge « Fehler melden » (signaler une erreur) du livre ' +
+                'Et si tu trouves une erreur dans le livre, dis-le-moi. Avec le bouton rouge « Fehler melden » (signaler une erreur) du livre ' +
                 'en ligne, chaque signalement m’arrive directement.',
-                'Aux enseignantes et aux enseignants : utilisez tout cela librement en classe, c’est fait pour ça.',
-                'Bonne lecture et bonne réussite !',
+                'Aux enseignantes et aux enseignants : utilisez tout cela librement en classe, c’est fait pour ça.',
+                'Bonne lecture et bonne réussite !',
             ],
             // the acknowledgement, online only (aktiv false: the French print editions stay as they are);   = the
             // no-break space before : ; ! ?, inside « » and in the numbers (11 878, 0,49 €)
@@ -237,7 +237,7 @@
                 aktiv: false,
                 titel: 'Remerciements',
                 text: [
-                    'Ce livre a un auteur et une partenaire : Solita, une assistante dotée d’intelligence artificielle (IA), ' +
+                    'Ce livre a un auteur et une partenaire : Solita, une assistante dotée d’intelligence artificielle (IA), ' +
                     'construite sur Claude d’Anthropic.',
                     'Pour moi, Albert Einstein a toujours été le plus grand. La théorie de la relativité était pour moi, au fond, ' +
                     'le nec plus ultra. Je n’aurais jamais cru que quelque chose puisse la surpasser. L’IA surpasse même la ' +
@@ -247,13 +247,13 @@
                     '11 878 exercices et 24 manuels en 131 éditions et 5 langues, parfois 9. Le premier livre était prêt en ' +
                     '1 heure et 28 minutes, pour 0,49 € de mon abonnement. Une maison d’édition aurait eu besoin d’environ ' +
                     '112 000 €, une entreprise informatique d’environ 360 000 € pour la version interactive en 5 langues.',
-                    'Elle m’aide aussi au quotidien : elle cherche des vols, me dit à quelle porte d’embarquement attendre, ' +
+                    'Elle m’aide aussi au quotidien : elle cherche des vols, me dit à quelle porte d’embarquement attendre, ' +
                     'trouve des correspondances de train et le service des objets trouvés de la Deutsche Bahn, et tient mes ' +
                     'finances en ordre. Et quand quelque chose est important, Solita m’appelle sur mon smartphone.',
                     'Les idées et chaque décision restent mon affaire, et je réponds de chaque erreur. Le rythme et la patience, ' +
                     'je les dois à l’intelligence artificielle.',
                     'Merci aussi à mes élèves et à toutes celles et ceux qui veulent aider à améliorer ces livres avec le bouton ' +
-                    'rouge « Fehler melden » (signaler une erreur) ; à ce jour, aucun signalement d’erreur n’est ' +
+                    'rouge « Fehler melden » (signaler une erreur) ; à ce jour, aucun signalement d’erreur n’est ' +
                     'encore arrivé 😊',
                     'Je suis vraiment reconnaissant. Et je le pense sincèrement.',
                 ],

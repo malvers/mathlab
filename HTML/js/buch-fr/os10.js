@@ -17,40 +17,40 @@ window.BuchFR && BuchFR.add('os10', {
         // book fr-21 mathe10-fr:
         // titelbildos10
         'Titelbild: ein Dreieck mit den Winkeln α, β und γ, eine Sinuskurve, eine Exponentialkurve, ein Kegelstumpf und ein Würfel':
-            'Couverture : un triangle avec les angles α, β et γ, une sinusoïde, une courbe exponentielle, un tronc de cône et un dé',
+            'Couverture : un triangle avec les angles α, β et γ, une sinusoïde, une courbe exponentielle, un tronc de cône et un dé',
         // stumpfos10 (chapter 4.2): the frustum, the sliders, the materials (gy7 has 'Stahl' and 'Pyramidenstumpf' too, but
         // the pages of this book do not load it); the base areas are 𝓑₁, 𝓑₂ and the lateral area A_L, as the page text says
         'Kegelstumpf': 'Tronc de cône', 'Pyramidenstumpf': 'Tronc de pyramide', 'Material': 'Matériau',
         'Holz': 'Bois', 'Beton': 'Béton', 'Stahl': 'Acier',
         'Radius unten $R$': 'Rayon en bas $R$', 'Radius oben $r$': 'Rayon en haut $r$', 'Kante unten $a_1$': 'Arête en bas $a_1$', 'Kante oben $a_2$': 'Arête en haut $a_2$',
-        'Kegelstumpf im Achsenschnitt und als Körper': 'Tronc de cône : coupe axiale et vue du solide',
-        'Pyramidenstumpf im Achsenschnitt und als Körper': 'Tronc de pyramide : coupe axiale et vue du solide',
-        'Oben und unten gleich groß: das ist ein Zylinder, $V = G \\cdot h$.': 'En haut et en bas, la même taille : c’est un cylindre, $V = \\mathcal{B} \\times h$.',
+        'Kegelstumpf im Achsenschnitt und als Körper': 'Tronc de cône : coupe axiale et vue du solide',
+        'Pyramidenstumpf im Achsenschnitt und als Körper': 'Tronc de pyramide : coupe axiale et vue du solide',
+        'Oben und unten gleich groß: das ist ein Zylinder, $V = G \\cdot h$.': 'En haut et en bas, la même taille : c’est un cylindre, $V = \\mathcal{B} \\times h$.',
         'Oben und unten gleich groß: das ist ein Quader mit quadratischer Grundfläche, $V = G \\cdot h$.':
-            'En haut et en bas, la même taille : c’est un pavé droit à base carrée, $V = \\mathcal{B} \\times h$.',
+            'En haut et en bas, la même taille : c’est un pavé droit à base carrée, $V = \\mathcal{B} \\times h$.',
         // lohnos10 (chapter 4.1): the payslip; German "Lohnsteuer" is the income tax taken from the pay (prélèvement à la source)
         'Bruttolohn im Monat': 'Salaire brut mensuel', 'Lohnsteuer (angenommen)': 'Impôt sur le revenu (supposé)',
         'Rentenversicherung': 'Assurance retraite', 'Krankenversicherung': 'Assurance maladie', 'Pflegeversicherung': 'Assurance dépendance',
         'Arbeitslosen\u00adversicherung': 'Assurance chômage',
         'Bruttolohn aufgeteilt in Netto, Lohnsteuer und Sozialabgaben, rechts der gestrichelten Linie der Anteil des Arbeitgebers':
-            'Salaire brut réparti en net, impôt sur le revenu et cotisations sociales ; à droite de la ligne en pointillés, la part patronale',
+            'Salaire brut réparti en net, impôt sur le revenu et cotisations sociales ; à droite de la ligne en pointillés, la part patronale',
         'Posten': 'Poste', 'Prozentsatz': 'Taux', 'Betrag im Monat': 'Montant mensuel', 'Lohnsteuer': 'Impôt sur le revenu', 'Nettolohn': 'Salaire net',
     },
     phrase: [
         // book fr-21 mathe10-fr:
         // stumpfos10: the volume as a difference, the material with its density
-        ['Als Differenz: ', 'Par différence : '], ['ganzer Kegel', 'cône entier'], ['ganze Pyramide', 'pyramide entière'],
+        ['Als Differenz: ', 'Par différence : '], ['ganzer Kegel', 'cône entier'], ['ganze Pyramide', 'pyramide entière'],
         [' (Höhe $', ' (hauteur $'], [' minus abgeschnittene Spitze ', ' moins la pointe coupée '],
-        ['Holz (', 'Bois ('], ['Beton (', 'Béton ('], ['Stahl (', 'Acier ('], ['): Masse ', ') : masse '],
+        ['Holz (', 'Bois ('], ['Beton (', 'Béton ('], ['Stahl (', 'Acier ('], ['): Masse ', ') : masse '],
         // lohnos10: the legend under the bar
         ['Netto', 'Net'], ['Lohnsteuer', 'Impôt sur le revenu'], ['Sozialabgaben', 'Cotisations sociales'], ['Arbeitgeberanteil', 'Part patronale'],
         // lohnos10: the summary under the table, in the pieces the widget writes, with the French no-break spaces before € and %
-        ['Alle Sätze sind angenommen und vereinfacht. Abzüge zusammen ', 'Tous les taux sont supposés et simplifiés. Prélèvements au total : '],
+        ['Alle Sätze sind angenommen und vereinfacht. Abzüge zusammen ', 'Tous les taux sont supposés et simplifiés. Prélèvements au total : '],
         [' €, das sind ', ' €, soit '], [' % des Bruttolohns. ', ' % du salaire brut. '],
         ['Der Betrieb zahlt die Sozialabgaben noch einmal als Arbeitgeberanteil: Die Stelle kostet ihn ',
-            'L’entreprise paie les cotisations sociales une seconde fois, comme part patronale : le poste lui coûte '],
+            'L’entreprise paie les cotisations sociales une seconde fois, comme part patronale : le poste lui coûte '],
         [' € im Monat.', ' € par mois.'],
-        ['gestrichelt: Ende des Bruttolohns ', 'en pointillés : fin du salaire brut '],
+        ['gestrichelt: Ende des Bruttolohns ', 'en pointillés : fin du salaire brut '],
     ],
     rule: [
         // book fr-21 mathe10-fr:

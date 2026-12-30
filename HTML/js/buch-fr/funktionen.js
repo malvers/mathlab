@@ -22,7 +22,7 @@ window.BuchFR && BuchFR.add('funktionen', {
     word: {
         // fr0: the cover of the start page (BGY 11 mathe11)
         'Titelbild: Parabel, Sinuskurve, Exponentialfunktion und Gerade':
-            'Couverture : parabole, sinusoïde, fonction exponentielle et droite',
+            'Couverture : parabole, sinusoïde, fonction exponentielle et droite',
         // fr0: the helpers of the module (outside every widget; check.mjs funktionen/*), shared by all five books
         // the cases and the reasons of parabelschar and funktion are whole labels (a table cell, a paragraph), so they are words,
         // keyed by the German as the widget writes it (a word is looked up before the point rule turns \mid into \,;\,)
@@ -32,18 +32,18 @@ window.BuchFR && BuchFR.add('funktionen', {
         'Wurzel': 'Racine carrée',
         'Hyperbel': 'Hyperbole',
         'Betrag': 'Valeur absolue',
-        'Rechts von $x = -1$ trifft jede senkrechte Gerade die Kurve zweimal: Zu $x = 1$ gehören $y = 2$ und $y = -2$.': 'À droite de $x = -1$, chaque droite verticale coupe la courbe deux fois : à $x = 1$ correspondent $y = 2$ et $y = -2$.',
+        'Rechts von $x = -1$ trifft jede senkrechte Gerade die Kurve zweimal: Zu $x = 1$ gehören $y = 2$ und $y = -2$.': 'À droite de $x = -1$, chaque droite verticale coupe la courbe deux fois : à $x = 1$ correspondent $y = 2$ et $y = -2$.',
         'Zu $x = 2$ gehören $y = 2$ und $y = -2$. Eine Funktion ordnet jedem $x$ aber genau ein $y$ zu.': 'À $x = 2$ correspondent $y = 2$ et $y = -2$. Or une fonction associe à chaque $x$ exactement un $y$.',
         'zwei Nullstellen $x = 1 \\pm \\sqrt{1 - a}$': 'deux zéros $x = 1 \\pm \\sqrt{1 - a}$',
         'eine (doppelte) Nullstelle $x = 1$': 'un zéro (double) $x = 1$',
         'keine Nullstelle': 'aucun zéro',
-        'Diskriminante: $x^2 - 2x + a = 0$ hat $D = 1 - a$.': 'Discriminant : pour $x^2 - 2x + a = 0$, on a $D = 1 - a$.',
+        'Diskriminante: $x^2 - 2x + a = 0$ hat $D = 1 - a$.': 'Discriminant : pour $x^2 - 2x + a = 0$, on a $D = 1 - a$.',
         'zwei Nullstellen $x = 0$ und $x = -a$': 'deux zéros $x = 0$ et $x = -a$',
         'eine doppelte Nullstelle $x = 0$': 'un zéro double $x = 0$',
-        'Ausklammern: $x^2 + ax = x(x + a) = 0$. Die Scheitel $S\\left(-\\tfrac{a}{2} \\mid -\\tfrac{a^2}{4}\\right)$ liegen alle auf der Parabel $y = -x^2$ (gestrichelt).': 'Factoriser : $x^2 + ax = x(x + a) = 0$. Les sommets $S\\left(-\\tfrac{a}{2}\\,;\\,-\\tfrac{a^2}{4}\\right)$ sont tous sur la parabole $y = -x^2$ (en pointillés).',
+        'Ausklammern: $x^2 + ax = x(x + a) = 0$. Die Scheitel $S\\left(-\\tfrac{a}{2} \\mid -\\tfrac{a^2}{4}\\right)$ liegen alle auf der Parabel $y = -x^2$ (gestrichelt).': 'Factoriser : $x^2 + ax = x(x + a) = 0$. Les sommets $S\\left(-\\tfrac{a}{2}\\,;\\,-\\tfrac{a^2}{4}\\right)$ sont tous sur la parabole $y = -x^2$ (en pointillés).',
         'zwei Nullstellen $x = \\pm \\tfrac{2}{\\sqrt{k}}$': 'deux zéros $x = \\pm \\tfrac{2}{\\sqrt{k}}$',
-        'keine Parabel, sondern die Gerade $y = -4$: keine Nullstelle': 'pas une parabole, mais la droite $y = -4$ : aucun zéro',
-        'nach unten geöffnet mit dem Scheitel $(0 \\mid -4)$: keine Nullstelle': 'ouverte vers le bas, de sommet $(0\\,;\\,-4)$ : aucun zéro',
+        'keine Parabel, sondern die Gerade $y = -4$: keine Nullstelle': 'pas une parabole, mais la droite $y = -4$ : aucun zéro',
+        'nach unten geöffnet mit dem Scheitel $(0 \\mid -4)$: keine Nullstelle': 'ouverte vers le bas, de sommet $(0\\,;\\,-4)$ : aucun zéro',
         '$kx^2 = 4$ hat nur für $k > 0$ Lösungen. Der Fall $k = 0$ muss extra betrachtet werden, weil dann das $x^2$ verschwindet.': '$kx^2 = 4$ n’a de solutions que pour $k > 0$. Le cas $k = 0$ doit être étudié à part, car alors $x^2$ disparaît.',
         'Zaun an der Mauer': 'Clôture le long d’un mur',
         'Rechteck mit Umfang 24 cm': 'Rectangle de périmètre 24 cm',
@@ -53,11 +53,11 @@ window.BuchFR && BuchFR.add('funktionen', {
         // detektiv ("keine" stands for no zeros, no symmetry, no asymptotes: "il n’y en a pas" fits all three)
         'Graph der gewählten Funktion': 'Courbe de la fonction choisie', 'Alle aufdecken': 'Tout dévoiler', 'aufdecken': 'dévoiler',
         'Definitionsbereich': 'Ensemble de définition', 'Wertebereich': 'Ensemble des images', 'Nullstellen': 'Zéros', 'Monotonie': 'Sens de variation',
-        'Symmetrie': 'Symétrie', 'Periodisch?': 'Périodique ?', 'Asymptoten': 'Asymptotes', 'nein': 'non', 'keine': 'il n’y en a pas',
+        'Symmetrie': 'Symétrie', 'Periodisch?': 'Périodique ?', 'Asymptoten': 'Asymptotes', 'nein': 'non', 'keine': 'il n’y en a pas',
         // wachstum
         'Sparen': 'Épargne', 'Kernzerfall': 'Désintégration radioactive', 'Eigene Werte': 'Valeurs au choix',
         'Lineares und exponentielles Wachstum': 'Croissance linéaire et croissance exponentielle', 'Startwert $a$': 'Valeur initiale $a$',
-        'linear: Änderung $m$ pro Schritt': 'linéaire : variation $m$ par étape', 'exponentiell: Faktor $q$': 'exponentielle : facteur $q$',
+        'linear: Änderung $m$ pro Schritt': 'linéaire : variation $m$ par étape', 'exponentiell: Faktor $q$': 'exponentielle : facteur $q$',
         'Zeitraum': 'Durée',
         // gerade, parabel, wurf
         'Gerade durch zwei verschiebbare Punkte': 'Droite passant par deux points mobiles',
@@ -90,17 +90,17 @@ window.BuchFR && BuchFR.add('funktionen', {
         // book fr-3 mathe13-fr:
         // book fr-4 mathefos11-fr:
         // wachstum
-        'einfache Zinsen (30 € pro Jahr):': 'intérêts simples (30 € par an) :',
-        'Zinseszins (3 % pro Jahr):': 'intérêts composés (3 % par an) :',
-        'linear: jeden Tag 6,25 Prozentpunkte weniger:': 'linéaire : 6,25 points de pourcentage de moins chaque jour :',
-        'Jod-131: Halbwertszeit 8 Tage:': 'iode 131 : demi-vie de 8 jours :',
-        'linear:': 'linéaire :',
-        'exponentiell:': 'exponentielle :',
+        'einfache Zinsen (30 € pro Jahr):': 'intérêts simples (30 € par an) :',
+        'Zinseszins (3 % pro Jahr):': 'intérêts composés (3 % par an) :',
+        'linear: jeden Tag 6,25 Prozentpunkte weniger:': 'linéaire : 6,25 points de pourcentage de moins chaque jour :',
+        'Jod-131: Halbwertszeit 8 Tage:': 'iode 131 : demi-vie de 8 jours :',
+        'linear:': 'linéaire :',
+        'exponentiell:': 'exponentielle :',
         // funktion
         'Kurve': 'Courbe',
-        'Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?': 'Déplace le point turquoise en bas : la droite verticale le suit. Combien de fois coupe-t-elle la courbe ?',
+        'Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?': 'Déplace le point turquoise en bas : la droite verticale le suit. Combien de fois coupe-t-elle la courbe ?',
         'Kurve mit verschiebbarer senkrechter Gerade': 'Courbe avec une droite verticale déplaçable',
-        'Ist die Kurve der Graph einer Funktion?': 'Est-ce la courbe d’une fonction ?',
+        'Ist die Kurve der Graph einer Funktion?': 'Est-ce la courbe d’une fonction ?',
         'keine Funktion': 'pas une fonction',
         'Richtig.': 'Correct.',
         'Nicht ganz.': 'Pas tout à fait.',
@@ -111,10 +111,10 @@ window.BuchFR && BuchFR.add('funktionen', {
         'schneidend': 'sécantes',
         'parallel': 'parallèles',
         'identisch': 'confondues',
-        '$g$: Anstieg $m_1$': BuchFR.college ? '$g$ : coefficient directeur $a_1$' : '$g$ : coefficient directeur $m_1$',
-        '$g$: Achsenabschnitt $n_1$': BuchFR.college ? '$g$ : ordonnée à l’origine $b_1$' : '$g$ : ordonnée à l’origine $p_1$',
-        '$h$: Anstieg $m_2$': BuchFR.college ? '$h$ : coefficient directeur $a_2$' : '$h$ : coefficient directeur $m_2$',
-        '$h$: Achsenabschnitt $n_2$': BuchFR.college ? '$h$ : ordonnée à l’origine $b_2$' : '$h$ : ordonnée à l’origine $p_2$',
+        '$g$: Anstieg $m_1$': BuchFR.college ? '$g$ : coefficient directeur $a_1$' : '$g$ : coefficient directeur $m_1$',
+        '$g$: Achsenabschnitt $n_1$': BuchFR.college ? '$g$ : ordonnée à l’origine $b_1$' : '$g$ : ordonnée à l’origine $p_1$',
+        '$h$: Anstieg $m_2$': BuchFR.college ? '$h$ : coefficient directeur $a_2$' : '$h$ : coefficient directeur $m_2$',
+        '$h$: Achsenabschnitt $n_2$': BuchFR.college ? '$h$ : ordonnée à l’origine $b_2$' : '$h$ : ordonnée à l’origine $p_2$',
         'Zwei Geraden und ihre Lage zueinander': 'Deux droites et leur position relative',
         // parabelschar
         'Funktionenschar': 'Famille de fonctions',
@@ -155,14 +155,14 @@ window.BuchFR && BuchFR.add('funktionen', {
         'Rechteckiges Gehege an einer Mauer mit 40 m Zaun': 'Enclos rectangulaire le long d’un mur, avec 40 m de clôture',
         'Rechteck mit festem Umfang 24 cm': 'Rectangle de périmètre fixe 24 cm',
         'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.':
-            'Grandeur à optimiser $A = x \\times (40 - 2x)$, contrainte : longueur de clôture $x + (40 - 2x) + x = 40$.',
-        'Scheitelpunktform: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$': 'Forme canonique : $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$',
-        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'Maximum : $x = 10\\,\\text{m}$, largeur $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.',
+            'Grandeur à optimiser $A = x \\times (40 - 2x)$, contrainte : longueur de clôture $x + (40 - 2x) + x = 40$.',
+        'Scheitelpunktform: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$': 'Forme canonique : $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$',
+        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'Maximum : $x = 10\\,\\text{m}$, largeur $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.',
         'Such die größte Fläche. Sie liegt am Scheitel der Parabel.': 'Cherche la plus grande aire. Elle se trouve au sommet de la parabole.',
         'Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.': 'Grandeur à optimiser $A = x \\times y$, contrainte $2x + 2y = 24$, donc $y = 12 - x$.',
-        'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Forme canonique : $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
-        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Maximum : le carré de $6\\,\\text{cm}$ de côté, $A = 36\\,\\text{cm}^2$.',
-        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Quel rectangle de périmètre $24\\,\\text{cm}$ a la plus grande aire ?',
+        'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Forme canonique : $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
+        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Maximum : le carré de $6\\,\\text{cm}$ de côté, $A = 36\\,\\text{cm}^2$.',
+        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Quel rectangle de périmètre $24\\,\\text{cm}$ a la plus grande aire ?',
         // book fr-19 mathe8-fr:
         // book fr-20 mathe9-fr:
         // book fr-21 mathe10-fr:
@@ -181,14 +181,14 @@ window.BuchFR && BuchFR.add('funktionen', {
         ['$ für $x', '$ pour $x'], ['$ mit $k', '$ avec $k'],
         // wachstum
         ['einfache Zinsen (30 € pro Jahr)', 'intérêts simples (30 € par an)'], ['Zinseszins (3 % pro Jahr)', 'intérêts composés (3 % par an)'],
-        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'linéaire : chaque jour 6,25 points de pourcentage de moins'],
-        ['Jod-131: Halbwertszeit 8 Tage', 'iode 131 : demi-vie 8 jours'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'linéaire : chaque jour 6,25 points de pourcentage de moins'],
+        ['Jod-131: Halbwertszeit 8 Tage', 'iode 131 : demi-vie 8 jours'],
         [' — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', ' — à chaque étape, on multiplie par <b>le même facteur</b>'],
         [' — in jedem Schritt ', ' — à chaque étape, '], ['geht <b>gleich viel</b> weg', 'on enlève <b>la même quantité</b>'],
         [' wäre alles verbraucht.', ', tout serait épuisé.'], ['kommt <b>gleich viel</b> hinzu.', 'on ajoute <b>la même quantité</b>.'],
         ['. Nach $', '. Au bout de $'], [', das sind ', ', soit '], [' % pro Schritt. ', ' % par étape. '],
         ['linear', 'linéaire'], ['exponentiell', 'exponentielle'], ['Verdopplungszeit', 'Temps de doublement'], ['Halbwertszeit', 'Demi-vie'],
-        ['Verdopplungszeit: ', 'Temps de doublement : '], ['Halbwertszeit: ', 'Demi-vie : '],
+        ['Verdopplungszeit: ', 'Temps de doublement : '], ['Halbwertszeit: ', 'Demi-vie : '],
         ['Jahre', 'ans'], ['Tage', 'jours'], ['Schritte', 'étapes'], ['Jahren', 'ans'], ['Tagen', 'jours'], ['Schritten', 'étapes'],
         // gerade
         ['Beide Punkte liegen senkrecht übereinander. Die Gerade $x = ', 'Les deux points sont sur la même verticale. La droite $x = '],
@@ -198,8 +198,8 @@ window.BuchFR && BuchFR.add('funktionen', {
         [' · Nullstelle $x_0 = ', ' · zéro $x_0 = '], [' · waagerechte Gerade', ' · droite horizontale'],
         // parabel
         ['Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.', 'Pour $a = 0$, la courbe n’est pas une parabole mais une droite.'],
-        ['eine (doppelte) Nullstelle: $x = ', 'un zéro (double) : $x = '], ['Nullstellen: $x_1 = ', 'zéros : $x_1 = '],
-        ['Scheitelpunktform: $f(x) = ', 'Forme canonique : $f(x) = '], [' · Scheitel $S(', ' · sommet $S('], ['Normalform: $f(x) = ', 'Forme développée : $f(x) = '],
+        ['eine (doppelte) Nullstelle: $x = ', 'un zéro (double) : $x = '], ['Nullstellen: $x_1 = ', 'zéros : $x_1 = '],
+        ['Scheitelpunktform: $f(x) = ', 'Forme canonique : $f(x) = '], [' · Scheitel $S(', ' · sommet $S('], ['Normalform: $f(x) = ', 'Forme développée : $f(x) = '],
         // wurf
         ['Höchster Punkt nach $t_S = ', 'Point le plus haut au bout de $t_S = '], ['Aufprall nach $', 'Impact au bout de $'],
         // einheitskreis, sinus, tageslaenge
@@ -207,21 +207,21 @@ window.BuchFR && BuchFR.add('funktionen', {
         [' · Mittellinie $y = ', ' · axe médian $y = '], [' · Wertebereich $', ' · ensemble des images $'], ['$ · am ', '$ · le '],
         [' min</b> Tageslicht', ' min</b> de jour'],
         // regression, anscombe
-        ['Wann ist die Kerze abgebrannt?', 'Quand la bougie sera-t-elle consumée ?'], ['Bremsweg bei 150 km/h?', 'Distance de freinage à 150 km/h ?'],
-        ['Temperaturunterschied nach 45 min?', 'Écart de température au bout de 45 min ?'], ['Prognose für 2050?', 'Prévision pour 2050 ?'],
-        ['Regressionsfunktion: $', 'Fonction d’ajustement : $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;avec $x$ = années depuis 1950'],
+        ['Wann ist die Kerze abgebrannt?', 'Quand la bougie sera-t-elle consumée ?'], ['Bremsweg bei 150 km/h?', 'Distance de freinage à 150 km/h ?'],
+        ['Temperaturunterschied nach 45 min?', 'Écart de température au bout de 45 min ?'], ['Prognose für 2050?', 'Prévision pour 2050 ?'],
+        ['Regressionsfunktion: $', 'Fonction d’ajustement : $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;avec $x$ = années depuis 1950'],
         ['Bestimmtheitsmaß $R^2 = ', 'Coefficient de détermination $R^2 = '], ['(passt sehr gut)', '(très bon ajustement)'], ['(passt gut)', '(bon ajustement)'],
-        ['(passt mäßig)', '(ajustement moyen)'], [' Das Modell sagt: $f(', ' Le modèle donne : $f('], ['Regressionsgerade: $', 'Droite d’ajustement : $'],
+        ['(passt mäßig)', '(ajustement moyen)'], [' Das Modell sagt: $f(', ' Le modèle donne : $f('], ['Regressionsgerade: $', 'Droite d’ajustement : $'],
         ['Datensatz', 'Jeu de données'],
         // umkehr, expgleichung (the points have the French semicolon already: js/buch-fr.js)
         ['$ · Der Punkt $P(', '$ · Le point $P('], ['$ auf $f$ wird zum Punkt $P', '$ de $f$ devient le point $P'], ['$ auf $f^{-1}$.', '$ de $f^{-1}$.'],
-        ['Keine Lösung: $', 'Pas de solution : $'], ['Probe: $', 'Vérification : $'],
+        ['Keine Lösung: $', 'Pas de solution : $'], ['Probe: $', 'Vérification : $'],
         // parameter ("Der Graph ist …": la courbe, feminine)
         ['gespiegelt an der $x$-Achse', 'symétrisée par rapport à l’axe des $x$'], ['gespiegelt an der $y$-Achse', 'symétrisée par rapport à l’axe des $y$'],
         [', in $x$-Richtung mit Faktor ', ', étirée dans la direction $x$ avec le facteur '], ['Der Graph ist ', 'La courbe est '],
         // parameter: the slider labels "$c \cdot f(x)$: strecken in $y$-Richtung"
-        [': strecken in $y$-Richtung', ' : étirer dans la direction $y$'], [': verschieben in $y$-Richtung', ' : translater dans la direction $y$'],
-        [': stauchen in $x$-Richtung', ' : comprimer dans la direction $x$'], [': verschieben in $x$-Richtung', ' : translater dans la direction $x$'],
+        [': strecken in $y$-Richtung', ' : étirer dans la direction $y$'], [': verschieben in $y$-Richtung', ' : translater dans la direction $y$'],
+        [': stauchen in $x$-Richtung', ' : comprimer dans la direction $x$'], [': verschieben in $x$-Richtung', ' : translater dans la direction $x$'],
         // book fr-2 mathe12-fr:
         // book fr-3 mathe13-fr:
         // book fr-4 mathefos11-fr:
@@ -234,20 +234,20 @@ window.BuchFR && BuchFR.add('funktionen', {
         ['gar nicht', 'aucune fois'],
         ['genau einmal', 'exactement une fois'],
         ['$ und $y = ', '$ et $y = '],
-        ['Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion. ', 'Chaque droite verticale coupe la courbe au plus une fois : c’est une fonction. '],
+        ['Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion. ', 'Chaque droite verticale coupe la courbe au plus une fois : c’est une fonction. '],
         // lage
-        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.', 'Même coefficient directeur et même ordonnée à l’origine : <b>confondues</b>. Tous les points sont communs.'],
-        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.', (BuchFR.college ? 'Même coefficient directeur $a_1 = a_2$, ordonnées à l’origine différentes : <b>parallèles</b>. Il n’y a pas de point d’intersection.'
-            : 'Même coefficient directeur $m_1 = m_2$, ordonnées à l’origine différentes : <b>parallèles</b>. Il n’y a pas de point d’intersection.')],
-        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$ : les droites sont <b>perpendiculaires</b> (orthogonales).'],
-        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Coefficients directeurs différents : les droites sont <b>sécantes</b>.'],
-        ['Gleichsetzen: $', 'En égalant : $'],
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.', 'Même coefficient directeur et même ordonnée à l’origine : <b>confondues</b>. Tous les points sont communs.'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.', (BuchFR.college ? 'Même coefficient directeur $a_1 = a_2$, ordonnées à l’origine différentes : <b>parallèles</b>. Il n’y a pas de point d’intersection.'
+            : 'Même coefficient directeur $m_1 = m_2$, ordonnées à l’origine différentes : <b>parallèles</b>. Il n’y a pas de point d’intersection.')],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$ : les droites sont <b>perpendiculaires</b> (orthogonales).'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Coefficients directeurs différents : les droites sont <b>sécantes</b>.'],
+        ['Gleichsetzen: $', 'En égalant : $'],
         ['$ ergibt $x = ', '$ donne $x = '],
         ['$, also ', '$, donc '],
         [' · Schnittwinkel $', ' · angle d’intersection $'],
         ['parallel zur $x$-Achse', 'parallèle à l’axe des $x$'],
         // parabel
-        ['Nullstellen: $', 'zéros : $'],
+        ['Nullstellen: $', 'zéros : $'],
         ['keine Nullstelle', 'aucun zéro'],
         // wurf
         ['$ Höhe. ', '$ de hauteur. '],
@@ -255,23 +255,23 @@ window.BuchFR && BuchFR.add('funktionen', {
         ['$ für $', '$ pour $'],
         [' · Scheitel $(', ' · sommet $('],
         // ganzrational
-        [': einfach → ', ' : simple → '],
-        [': doppelt → ', ' : double → '],
-        [': dreifach → ', ' : triple → '],
-        [': vierfach → ', ' : quadruple → '],
-        [': fünffach → ', ' : quintuple → '],
-        [': sechsfach → ', ' : sextuple → '],
-        [': siebenfach → ', ' : septuple → '],
-        [': achtfach → ', ' : octuple → '],
-        [': neunfach → ', ' : nonuple → '],
+        [': einfach → ', ' : simple → '],
+        [': doppelt → ', ' : double → '],
+        [': dreifach → ', ' : triple → '],
+        [': vierfach → ', ' : quadruple → '],
+        [': fünffach → ', ' : quintuple → '],
+        [': sechsfach → ', ' : sextuple → '],
+        [': siebenfach → ', ' : septuple → '],
+        [': achtfach → ', ' : octuple → '],
+        [': neunfach → ', ' : nonuple → '],
         ['fünffach', 'quintuple'],
         ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'changement de signe, la courbe <b>coupe</b> l’axe des $x$'],
         ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'changement de signe, la courbe coupe l’axe des $x$ <b>en s’aplatissant</b> (point d’inflexion à tangente horizontale)'],
         ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'pas de changement de signe, la courbe <b>touche</b> l’axe des $x$'],
         ['$ · Grad $', '$ · degré $'],
         ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'Quand $x \\to +\\infty$, $f(x) \\to '],
-        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$ ; quand $x \\to -\\infty$, $f(x) \\to '],
-        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Seul le terme de plus haut degré décide : $'],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$ ; quand $x \\to -\\infty$, $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Seul le terme de plus haut degré décide : $'],
         // book fr-5 mathefos12-fr:
         // book fr-6 mathegy10-fr:
         // book fr-7 mathegy11-fr:
@@ -292,12 +292,12 @@ window.BuchFR && BuchFR.add('funktionen', {
         [/\$m_1 \\(?:cdot|times) m_2 = /g, () => BuchFR.college ? '$a_1 \\times a_2 = ' : '$m_1 \\times m_2 = '],
         // book fr-1 mathe11-fr:
         // tageslaenge: "21. Jun" → "21 juin", and the colon after the date gets its no-break space
-        [/(\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)(?![a-zä])(:?)/g, (m, d, mo, c) => d + ' ' + { Jan: 'janv.', Feb: 'févr.', 'Mär': 'mars', Apr: 'avr.', Mai: 'mai', Jun: 'juin', Jul: 'juil.', Aug: 'août', Sep: 'sept.', Okt: 'oct.', Nov: 'nov.', Dez: 'déc.' }[mo] + (c ? ' :' : '')],
+        [/(\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)(?![a-zä])(:?)/g, (m, d, mo, c) => d + ' ' + { Jan: 'janv.', Feb: 'févr.', 'Mär': 'mars', Apr: 'avr.', Mai: 'mai', Jun: 'juin', Jul: 'juil.', Aug: 'août', Sep: 'sept.', Okt: 'oct.', Nov: 'nov.', Dez: 'déc.' }[mo] + (c ? ' :' : '')],
         // wachstum: "einfache Zinsen (30 € pro Jahr):</span> $f(t) = …" - the French colon
-        [/:(<\/span> \$[fg]\(t\) = )/g, ' :$1'],
+        [/:(<\/span> \$[fg]\(t\) = )/g, ' :$1'],
         // parabel
         [/keine Nullstellen: Der Scheitel liegt (über|unter) der \$x\$-Achse und die Parabel ist nach (oben|unten) geöffnet\./g,
-            (m, a, b) => 'aucun zéro : le sommet est ' + (a === 'über' ? 'au-dessus' : 'au-dessous') + ' de l’axe des $x$ et la parabole est tournée vers le ' + (b === 'oben' ? 'haut' : 'bas') + '.'],
+            (m, a, b) => 'aucun zéro : le sommet est ' + (a === 'über' ? 'au-dessus' : 'au-dessous') + ' de l’axe des $x$ et la parabole est tournée vers le ' + (b === 'oben' ? 'haut' : 'bas') + '.'],
         // wurf: "… in $8{,}84\,\text{m}$ Höhe."
         [/\$ in \$([^$]*)\$ Höhe\. /g, (m, h) => '$, à une hauteur de $' + h + '$. '],
         // expgleichung
@@ -322,10 +322,10 @@ window.BuchFR && BuchFR.add('funktionen', {
         // funktion: "die Kurve <b>2-mal</b>"
         [/<b>(\d+)-mal<\/b>/g, '<b>$1 fois</b>'],
         // lage: "$g$</span>: $" gets its no-break space
-        [/(\$[gh]\$<\/span>): \$/g, '$1 : $'],
+        [/(\$[gh]\$<\/span>): \$/g, '$1 : $'],
         // wachstum: "Nach $16$ Tagen wäre alles verbraucht." and "Halbwertszeit: $8$ Tage."
         [/\. Nach \$([^$]*)\$ (Jahre|Tage|Schritte)n wäre alles verbraucht\./g, (m, x, u) => '. Au bout de $' + x + '$ ' + { Jahre: 'ans', Tage: 'jours', Schritte: 'pas' }[u] + ', tout serait épuisé.'],
-        [/(Verdopplungszeit|Halbwertszeit): \$/g, (m, w) => (w === 'Verdopplungszeit' ? 'Temps de doublement' : 'Demi-vie') + ' : $'],
+        [/(Verdopplungszeit|Halbwertszeit): \$/g, (m, w) => (w === 'Verdopplungszeit' ? 'Temps de doublement' : 'Demi-vie') + ' : $'],
         // book fr-5 mathefos12-fr:
         // book fr-6 mathegy10-fr:
         // book fr-7 mathegy11-fr:
@@ -335,7 +335,7 @@ window.BuchFR && BuchFR.add('funktionen', {
         // book fr-15 mathegy8-fr:
         // book fr-16 mathegy9-fr:
         // extremwert: "Jetzt: $A(6) = 6 \\cdot 28 = 168\\,\\text{m}^2$" - the French word and × (only this sentence of this widget)
-        [/Jetzt: \$A\(([^$]*?) \\cdot /g, (m, s) => 'Maintenant : $A(' + s + ' \\times '],
+        [/Jetzt: \$A\(([^$]*?) \\cdot /g, (m, s) => 'Maintenant : $A(' + s + ' \\times '],
         // book fr-19 mathe8-fr:
         // book fr-20 mathe9-fr:
         // book fr-21 mathe10-fr:

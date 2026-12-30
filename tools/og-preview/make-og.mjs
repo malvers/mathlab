@@ -124,8 +124,8 @@ const BOOK_WORDS = {
     // the French editions (package FR0, 22.10.2026); desc as tools/buch-en/wrap.py --lang fr writes it; colon: a no-break
     // space before the colon of the chapter card title ("Chapitre 2 : Équations, formules, figures")
     fr: { tagline: (n) => `Manuel interactif / ${n} chapitres`, coverAlt: 'couverture du manuel interactif', chapter: 'Chapitre',
-        chapterAlt: 'aperçu du manuel interactif', locale: 'fr_FR', colon: '\u00a0:',
-        desc: (c, B) => `${c.sub}. Chapitre ${c.k} du manuel interactif ${B.title}\u00a0: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.` },    // the Swahili editions for Kenya (package SW0, 03.11.2026); desc as tools/buch-en/wrap.py --lang sw writes it
+        chapterAlt: 'aperçu du manuel interactif', locale: 'fr_FR', colon: '\u202f:',
+        desc: (c, B) => `${c.sub}. Chapitre ${c.k} du manuel interactif ${B.title}\u202f: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.` },    // the Swahili editions for Kenya (package SW0, 03.11.2026); desc as tools/buch-en/wrap.py --lang sw writes it
     sw: { tagline: (n) => `Kitabu shirikishi cha kiada / sura ${n}`, coverAlt: 'jalada la kitabu shirikishi cha kiada', chapter: 'Sura',
         chapterAlt: 'onyesho kutoka kitabu shirikishi cha kiada', locale: 'sw_KE',
         desc: (c, B) => `${c.sub}. Sura ya ${c.k} ya kitabu shirikishi cha kiada ${B.title}: maelezo, mifano, mazoezi ya viwango vitatu, majaribio ya kujipima na maabara ya kujaribu.` },

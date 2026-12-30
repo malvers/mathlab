@@ -10,8 +10,9 @@ report.
 Columns: German · French · note. In headings (`b-band-tag`, `b-box-title`, kickers) the French goes in capitals with the
 accents kept (`CHAPITRE`, `LEÇON`, `À RETENIR`, `ŒIL`), as Orbitron draws them.
 
-**French typography** (pages and dictionaries): a no-break space U+00A0 — the character itself, not `&nbsp;` — before
-`: ; ! ?` and inside « ». Never inside `$…$`. Ellipsis without a space before: `Je t’écoute…`. Ordinals `11e`, `1re`, `2e`
+**French typography** (pages and dictionaries): the narrow no-break space U+202F — the character itself, not `&nbsp;` — before
+`: ; ! ?` and inside « » (since 30.12.2026, Doc/Marie, Mega-Check; until then U+00A0 - all pages, dictionaries and
+make-og/wrap.py were converted). Never inside `$…$`. Ellipsis without a space before: `Je t’écoute…`. Ordinals `11e`, `1re`, `2e`
 (plain letters, no `<sup>`: wrap.py compares the tags with the German chapter).
 
 ## 1. The book and its parts
@@ -112,8 +113,8 @@ l’accès à l’université, comme le baccalauréat.*
 ## 4. Numbers, notation, tools
 
 - **Numbers like German:** decimal comma `0,5` (TeX `0{,}5`); `data-ans` exactly as in the German book. Thousands in the
-  page text with a no-break space `10 000` (TeX `10\,000`), never a point. Percent with a no-break space: `30 %`
-  (TeX `30\,\%`). What a widget writes keeps its German form (`10.000`): no rule may touch digits around a point or a comma.
+  page text with the narrow no-break space U+202F `10 000` (TeX `10\,000`), never a point. Percent with U+202F: `30 %`
+  (TeX `30\,\%`) (Doc/Marie, 30.12.2026, Mega-Check). What a widget writes keeps its German form (`10.000`): no rule may touch digits around a point or a comma.
 - **Points and intervals, the French school way, always a semicolon:**
   - in TeX a thin space on both sides: `A(2\,;\,3)`, `P(1{,}5\,;\,2)`, `S(x\,;\,f(x))`, `A(1\,;\,2\,;\,3)`, intervals
     `[0\,;\,1]`, `]a\,;\,b[`, `[0\,;\,+\infty[`, `]-\infty\,;\,2]`; the German `S(1 \mid 2)` and `[1;\,2]` never stay;

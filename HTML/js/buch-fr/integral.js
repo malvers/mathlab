@@ -17,12 +17,12 @@ window.BuchFR && BuchFR.add('integral', {
     word: {
         // fr0: the cover of the start page (BGY 13 mathe13)
         'Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade':
-            'Couverture : courbe en cloche sur l’histogramme d’un test avec sa zone de rejet, un plan de l’espace avec son vecteur normal et une droite',
+            'Couverture : courbe en cloche sur l’histogramme d’un test avec sa zone de rejet, un plan de l’espace avec son vecteur normal et une droite',
         // book fr-1 mathe11-fr:
         // book fr-2 mathe12-fr:
         // book fr-3 mathe13-fr:
         'Konstante $C$': 'Constante $C$',
-        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).': 'En haut : des primitives F + C (celle choisie en clair). Fais glisser le point. En bas : f. Le coefficient directeur de la tangente à la courbe de F en ce point est exactement la valeur f(x₀).',
+        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).': 'En haut : des primitives F + C (celle choisie en clair). Fais glisser le point. En bas : f. Le coefficient directeur de la tangente à la courbe de F en ce point est exactement la valeur f(x₀).',
         'Schar von Stammfunktionen': 'Famille de primitives',
         'Die Funktion f': 'La fonction f',
         'Wassertank': 'Cuve d’eau',
@@ -58,15 +58,15 @@ window.BuchFR && BuchFR.add('integral', {
         ['$ · Stammfunktionen $F(x) = ', '$ · primitives $F(x) = '],
         [' + C$, denn $F\'(x) = f(x)$.', ' + C$, car $F\'(x) = f(x)$.'],
         ['Bei $x_0 = ', 'En $x_0 = '],
-        ['$: Steigung von $F$ $= f(', '$ : coefficient directeur de la tangente à la courbe de $F$ $= f('],
+        ['$: Steigung von $F$ $= f(', '$ : coefficient directeur de la tangente à la courbe de $F$ $= f('],
         ['$, egal welches $C$.', '$, quel que soit $C$.'],
         ['$ · Anfangsbestand $', '$ · quantité initiale $'],
         ['Bestand nach $t = ', 'Quantité après $t = '],
-        ['Teilstücke zwischen den Nullstellen: ', 'Morceaux entre les zéros : '],
-        ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Aire entre la courbe et l’axe des $x$ : $A \\approx '],
+        ['Teilstücke zwischen den Nullstellen: ', 'Morceaux entre les zéros : '],
+        ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Aire entre la courbe et l’axe des $x$ : $A \\approx '],
         [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · L’intégrale est plus petite, car les aires sous l’axe (en rouge) comptent négativement.'],
-        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Attention : $a > b$ change le signe.'],
-        ['$ · Schnittstellen: ', '$ · abscisses d’intersection : '],
+        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Attention : $a > b$ change le signe.'],
+        ['$ · Schnittstellen: ', '$ · abscisses d’intersection : '],
         // book fr-4 mathefos11-fr:
         // book fr-5 mathefos12-fr:
         // book fr-8 mathegy12-fr:
@@ -79,9 +79,9 @@ window.BuchFR && BuchFR.add('integral', {
         // book fr-2 mathe12-fr:
         // book fr-3 mathe13-fr:
         // bestand: a no-break space before the colon after "$t = …$" (the phrase below turns the words)
-        [/(Bestand nach \$t = [^$]*\$):/g, '$1 :'],
+        [/(Bestand nach \$t = [^$]*\$):/g, '$1 :'],
         // zwischenflaeche: the list of intersections ("0,785, 3,927") is separated by semicolons, as the numbers have a decimal comma
-        [/(Schnittstellen: [^<]*)/g, m => m.replace(/\$, \$/g, '$ ; $')],
+        [/(Schnittstellen: [^<]*)/g, m => m.replace(/\$, \$/g, '$ ; $')],
         // book fr-4 mathefos11-fr:
         // book fr-5 mathefos12-fr:
         // book fr-8 mathegy12-fr:

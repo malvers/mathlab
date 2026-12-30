@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 8',
     short: 'Mathématiques GY 8',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 8e année, Saxe : expressions et arbres de calcul, identités remarquables, équations et inéquations, expériences aléatoires, probabilités et arbres pondérés, fonctions et fonctions affines, systèmes d’équations linéaires, homothétie et figures semblables, stratégies de résolution de problèmes et simulation avec des nombres aléatoires, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 8e année, Saxe : expressions et arbres de calcul, identités remarquables, équations et inéquations, expériences aléatoires, probabilités et arbres pondérés, fonctions et fonctions affines, systèmes d’équations linéaires, homothétie et figures semblables, stratégies de résolution de problèmes et simulation avec des nombres aléatoires, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Variables et expressions',
           sub: 'Nom, valeur et signification, arbres de calcul, réduire, développer, factoriser', when: 'Août · septembre', ustd: 12 },

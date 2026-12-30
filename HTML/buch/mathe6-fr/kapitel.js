@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Oberschule 6',
     short: 'Mathématiques OS 6',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 6e année : représenter, convertir et comparer les fractions et les nombres décimaux, calculer avec les fractions et les décimaux, correspondances et règle de trois, angles et triangles, aire et périmètre, solides et patrons, les mathématiques au quotidien et des jeux mathématiques, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 6e année : représenter, convertir et comparer les fractions et les nombres décimaux, calculer avec les fractions et les décimaux, correspondances et règle de trois, angles et triangles, aire et périmètre, solides et patrons, les mathématiques au quotidien et des jeux mathématiques, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Représenter les fractions et les décimaux',
           sub: 'Ensembles, droite graduée, amplifier et simplifier, fraction et écriture décimale, comparer', when: 'Août · septembre', ustd: 20 },

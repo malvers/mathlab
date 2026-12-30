@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Oberschule 8',
     short: 'Mathématiques OS 8',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 8e année, filière Realschule : expressions et calcul littéral, équations du premier degré et formules, fonctions, fonctions affines et systèmes d’équations avec des comparaisons de tarifs, cercle et théorème du demi-cercle, cylindre de révolution, agrandissements, réductions et homothéties, expériences aléatoires et arbres pondérés, les maths au quotidien avec le loyer, l’électricité et les coûts de travaux, et le vélo, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 8e année, filière Realschule : expressions et calcul littéral, équations du premier degré et formules, fonctions, fonctions affines et systèmes d’équations avec des comparaisons de tarifs, cercle et théorème du demi-cercle, cylindre de révolution, agrandissements, réductions et homothéties, expériences aléatoires et arbres pondérés, les maths au quotidien avec le loyer, l’électricité et les coûts de travaux, et le vélo, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Expressions et calcul littéral',
           sub: 'Valeurs d’une expression et formules, réduire, supprimer des parenthèses, développer et factoriser', when: 'Août · septembre', ustd: 8 },

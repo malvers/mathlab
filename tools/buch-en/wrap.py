@@ -60,7 +60,7 @@ WORDS = {
            'langname': 'Italian'},
     'fr': {'Kapitel': 'Chapitre', 'Inhalt des Kapitels': 'Contenu du chapitre', 'CHAPTER': 'CHAPITRE %s · ',
            'title': '%s · Chapitre %s · %s | Doc Alvers Mathe-Labor',
-           'desc': '%s. Chapitre %s du manuel interactif %s\u00a0: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.',
+           'desc': '%s. Chapitre %s du manuel interactif %s\u202f: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.',
            'langname': 'French'},
     'sw': {'Kapitel': 'Sura', 'Inhalt des Kapitels': 'Yaliyomo katika sura', 'CHAPTER': 'SURA %s · ',
            'title': '%s · Sura %s · %s | Doc Alvers Mathe-Labor',

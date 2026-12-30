@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Fachoberschule 12',
     short: 'Mathématiques FOS 12',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour la Fachoberschule (lycée technique allemand), 12e année, Saxe : vecteurs, droites et plans dans l’espace en vraie 3D, calcul différentiel des limites aux problèmes d’optimisation, calcul intégral, fonctions rationnelles et exponentielles, entraînement à l’examen de la Fachhochschulreife et un domaine optionnel avec un CAS, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour la Fachoberschule (lycée technique allemand), 12e année, Saxe : vecteurs, droites et plans dans l’espace en vraie 3D, calcul différentiel des limites aux problèmes d’optimisation, calcul intégral, fonctions rationnelles et exponentielles, entraînement à l’examen de la Fachhochschulreife et un domaine optionnel avec un CAS, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Vecteurs et produit scalaire',
           sub: 'Flèches dans l’espace, norme, calculer avec des vecteurs, angle et orthogonalité', when: 'Août · septembre', ustd: 8 },

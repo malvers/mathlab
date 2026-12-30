@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 6',
     short: 'Mathématiques GY 6',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 6e année, Saxe : fractions, nombres décimaux et pourcentages, calcul avec les fractions, équations et problèmes, correspondances et règle de trois, triangles et quadrilatères avec la somme des angles, triangles égaux et aire, prismes, proportions et nombres premiers, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 6e année, Saxe : fractions, nombres décimaux et pourcentages, calcul avec les fractions, équations et problèmes, correspondances et règle de trois, triangles et quadrilatères avec la somme des angles, triangles égaux et aire, prismes, proportions et nombres premiers, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Fractions, décimaux et pourcentages',
           sub: 'Écrire un nombre de trois façons, écriture décimale finie ou périodique, ensembles de nombres', when: 'Août · septembre', ustd: 12 },
@@ -28,7 +28,7 @@ window.BUCH = {
           sub: 'Parallélogramme, triangle, trapèze et cerf-volant, figures composées, classer les quadrilatères', when: 'Mars · avril', ustd: 10 },
         { file: 'lb4.html', lb: 'Domaine d’apprentissage 4', k: '4', title: 'Prismes',
           sub: 'Propriétés, perspective cavalière et patron, aire totale et volume, projet déchets d’emballage', when: 'Avril · mai', ustd: 12 },
-        { file: 'lb5.html', lb: 'Domaine d’apprentissage 5', k: '5', title: 'Relier : les proportions',
+        { file: 'lb5.html', lb: 'Domaine d’apprentissage 5', k: '5', title: 'Relier : les proportions',
           sub: 'Fraction et pourcentage, diagrammes circulaires, proportions d’aires et de volumes', when: 'Mai', ustd: 4 },
         { file: 'wb.html', lb: 'Domaine optionnel', k: 'OP', title: 'Nombres premiers',
           sub: 'Crible d’Ératosthène, décomposition en facteurs premiers, une infinité de nombres premiers, cryptographie', when: 'Mai · juin', ustd: 8 }

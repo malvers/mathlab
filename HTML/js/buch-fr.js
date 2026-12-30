@@ -16,7 +16,8 @@
  *   PHRASE  German words and sentence pieces inside longer strings, exactly as the widget source writes them
  *   RULE    patterns that change the word order or the notation; order: the rules here, then the rules of the module
  *           files in load order, then the header rules here
- * French typography: the no-break space (U+00A0, the character itself) before : ; ! ? and inside « », the apostrophe ’.
+ * French typography: the narrow no-break space (U+202F, the character itself; until 30.12.2026 U+00A0) before : ; ! ? and
+ * inside « », the apostrophe ’.
  * Numbers are NOT converted: French writes them like German (0,5 · 10 000 · 30 %). Only points and intervals change
  * their notation, the French school way, always with a semicolon (tools/buch-fr/glossaire.md, section 4):
  *   every \mid of a widget becomes \,;\, - S(1 \mid 2) → S(1\,;\,2), (1{,}5 \mid 2 \mid 3) → (1{,}5\,;\,2\,;\,3),
@@ -40,14 +41,14 @@
         // growth curves and regression models: feminine, as croissance / régression linéaire, quadratique, exponentielle
         'linear': 'linéaire', 'exponentiell': 'exponentielle', 'quadratisch': 'quadratique', 'Modell': 'Modèle',
         // the header: "Fehler melden" (js/buch-feedback.js) and Solita (js/buch-solita.js, js/solita-frage.js)
-        'Fehler melden': 'Signaler une erreur', 'Fehler melden: einsprechen oder tippen': 'Signaler une erreur : parle ou écris',
+        'Fehler melden': 'Signaler une erreur', 'Fehler melden: einsprechen oder tippen': 'Signaler une erreur : parle ou écris',
         'Schließen (Esc)': 'Fermer (Échap)', 'Schließen': 'Fermer', 'Einsprechen': 'Parler', 'Zuhören beenden': 'Arrêter l’écoute',
-        'Was ist falsch oder unklar? Sprich einfach los oder tippe.': 'Qu’est-ce qui est faux ou pas clair ? Parle tout simplement, ou écris.',
-        'Zum Beispiel: In Aufgabe 3 muss es 12 heißen, nicht 21.': 'Par exemple : dans l’exercice 3, il faut lire 12 et non 21.',
+        'Was ist falsch oder unklar? Sprich einfach los oder tippe.': 'Qu’est-ce qui est faux ou pas clair ? Parle tout simplement, ou écris.',
+        'Zum Beispiel: In Aufgabe 3 muss es 12 heißen, nicht 21.': 'Par exemple : dans l’exercice 3, il faut lire 12 et non 21.',
         'Die Spracherkennung macht dein Browser. Gespeichert wird nur der Text mit der Stelle im Buch, keine Aufnahme und kein Name.':
-            'C’est ton navigateur qui reconnaît la voix. Seul le texte est enregistré, avec l’endroit du manuel : aucun enregistrement audio, aucun nom.',
+            'C’est ton navigateur qui reconnaît la voix. Seul le texte est enregistré, avec l’endroit du manuel : aucun enregistrement audio, aucun nom.',
         'Senden': 'Envoyer', 'Ich höre zu …': 'Je t’écoute…', 'Bitte erst etwas einsprechen oder tippen.': 'Dis ou écris d’abord quelque chose, s’il te plaît.',
-        'Wird gesendet …': 'Envoi en cours…', 'Danke! Deine Meldung ist angekommen.': 'Merci ! Ton signalement est bien arrivé.',
+        'Wird gesendet …': 'Envoi en cours…', 'Danke! Deine Meldung ist angekommen.': 'Merci ! Ton signalement est bien arrivé.',
         'Gerade sind es zu viele Meldungen. Bitte später noch einmal.': 'Il y a trop de signalements en ce moment. Réessaie plus tard.',
         'Das hat nicht geklappt. Bitte später noch einmal.': 'Cela n’a pas marché. Réessaie plus tard.',
         'Keine Verbindung. Bitte später noch einmal.': 'Pas de connexion. Réessaie plus tard.',
@@ -82,7 +83,7 @@
     // after the rules of the module files
     const RULE_LAST = [
         // header
-        [/^Zu (?=\S)/, 'Concernant '], [/\bFrag (Solita|Doc)\b/g, 'Demande à $1'], [/Klick: zu (Solita|Doc) wechseln/g, 'Clic : passer à $1'],
+        [/^Zu (?=\S)/, 'Concernant '], [/\bFrag (Solita|Doc)\b/g, 'Demande à $1'], [/Klick: zu (Solita|Doc) wechseln/g, 'Clic : passer à $1'],
         [/Einmal das Passwort, dann kann (Solita|Doc) antworten\./g, 'Saisis une fois le mot de passe, et $1 pourra répondre.'],
         // the AI marks in Solita's field (js/solita-frage.js): "Es antwortet Claude Haiku und DeepSeek"
         [/^Es antwortet (.+)$/, (m, w) => (/ und /.test(w) ? 'Réponses de ' : 'Réponse de ') + w.replace(/ und /g, ' et ')]
