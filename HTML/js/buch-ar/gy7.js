@@ -186,14 +186,14 @@ window.BuchAR && BuchAR.add('gy7', {
         ['Gemessen: $', 'بالقياس: $'],
         // schraegbild7 with data-calc: the height of a lateral face h_s, the frustum as a big minus a small pyramid (G, M, O, ϱ of the German book kept)
         ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ هو ارتفاع وجه جانبي، وهنا بالقياس: $h_s \\approx '],
-        ['$V = V_{\\text{groß}} - V_{\\text{klein}}$: Ergänze den Stumpf zur ganzen Pyramide (Höhe $', '$V = V_{\\text{كبير}} - V_{\\text{صغير}}$: أكمل الهرم الناقص إلى هرم كامل (ارتفاعه $'],
+        ['$V = V_{\\text{groß}} - V_{\\text{klein}}$: Ergänze den Stumpf zur ganzen Pyramide (Höhe $', 'حجم الهرم الناقص = حجم الهرم الكبير − حجم الهرم الصغير: أكمل الهرم الناقص إلى هرم كامل (ارتفاعه $'],
         ['$ cm) und ziehe die kleine Spitze ab.', '$ سم) ثم اطرح الهرم الصغير في الأعلى.'],
         ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'الأوجه الجانبية الأربعة أشباه منحرفات ارتفاعها $h_s \\approx '],
         // faltnetz7: Euler with the letters e, k, f of the German book
         ['Ecken $e = ', 'الرؤوس $e = '], ['$ · Kanten $k = ', '$ · الأحرف $k = '], ['$ · Flächen $f = ', '$ · الأوجه $f = '],
-        // drittel7
-        ['Drei gleiche Pyramiden füllen den Würfel: $3 \\cdot V_{\\text{Pyramide}} = a^3$, also ', 'ثلاثة أهرامات متطابقة تملأ المكعّب: $3 \\cdot V_{\\text{هرم}} = a^3$، إذن '],
-        ['$V_{\\text{Pyramide}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$', '$V_{\\text{هرم}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$'],
+        // drittel7 and the frustum: no Arabic inside a formula, not even in an index (it turns the formula round) - the volumes said in words
+        ['Drei gleiche Pyramiden füllen den Würfel: $3 \\cdot V_{\\text{Pyramide}} = a^3$, also ', 'ثلاثة أهرامات متطابقة تملأ المكعّب: ثلاثة أضعاف حجم الهرم $= a^3$، إذن '],
+        ['$V_{\\text{Pyramide}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$', 'حجم الهرم $= \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$'],
         // eckenwinkel7
         ['Jeder Innenwinkel: $', 'كل زاوية داخلية: $'], ['^\\circ$ · an der Ecke: $', '^\\circ$ · عند الرأس: $'],
         ['Weniger als $360^\\circ$: Klappt man die Lücke zu, entsteht eine räumliche Ecke. ', 'أقل من $360^\\circ$: إذا أغلقنا الفجوة نشأ رأس في الفضاء. '],
