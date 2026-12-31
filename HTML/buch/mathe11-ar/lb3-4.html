@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 11 · الفصل 3.4 · الظواهر الدورية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="دوال الجيب. الفصل 3.4 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 3.4 · مجال التعلّم 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 3.4 · مجال التعلّم 3 · ديسمبر</p>
+            <h1>الظواهر الدورية: دوال الجيب</h1>
+            <p class="b-hero-lead">المقصورة في دولاب الهواء، طول النهار على مدار السنة، المدّ والجزر، التيار من المقبس: كل ذلك يتكرّر على فترات ثابتة.
+                والدالة التي تصف مثل هذه الظواهر تنشأ على <b>دائرة الوحدة</b>: إنها <b>دالة الجيب</b>.</p>
+            <div class="b-chips"><span class="b-chip">10 حصص</span><span class="b-chip">درسان</span><span class="b-chip">3 مختبرات</span><span class="b-chip">تفاعلي</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["sin(x)","1.5*sin(2*(x-0.5))"]' data-labels='["sin x",""]' data-lat="[1.2]" data-x="-0.3,12.9" data-y="-2,2.2" data-pi data-h="230" data-aria="منحنيات جيبية"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تشرح دالة الجيب على <b>دائرة الوحدة</b> وأن تحسب بـ<b>القياس الدائري</b></li>
+                <li>أن تذكر خصائص $\sin x$: المدى، الأصفار، الدورة، التماثل</li>
+                <li>أن تصف تأثير <b>السعة</b> و<b>الدورة</b> و<b>الانسحابات</b></li>
+                <li>أن <b>تنمذج</b> الظواهر الدورية بالدالة $f(x) = a \cdot \sin(b(x - c)) + d$</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="0,5" data-tol="0.001"><p class="b-q-text">كم يساوي $\sin 30^\circ$؟</p><div class="b-sol"><p>$\sin 30^\circ = 0{,}5$، من نصف المثلث المتساوي الأضلاع.</p></div></div>
+            <div class="b-q" data-ans="31,42" data-tol="0.02"><p class="b-q-text">كم محيط دائرة فيها $r = 5$؟</p><div class="b-sol"><p>$2\pi \cdot 5 \approx 31{,}42$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="عدد"><p class="b-q-text">نقطة تقع على الدائرة التي مركزها نقطة الأصل ونصف قطرها 1. كم بُعدها عن نقطة الأصل؟</p><div class="b-sol"><p>1 تمامًا، وهو نصف القطر.</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="ثانية"><p class="b-q-text">كم ثانية يحتاج عقرب الثواني لدورة كاملة؟</p><div class="b-sol"><p>60 ثانية، وهذه دورته.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">دولاب الهواء</div>
+            <div class="b-text"><p>قطر دولاب هواء 50 م، ومحوره على ارتفاع 28 م، والدورة الواحدة تستغرق 20 دقيقة. تركبون من الأسفل.</p>
+                <ul><li>ارسموا رسمًا تقريبيًا لارتفاع مقصورتكم بدلالة الزمن لدورتين.</li><li>كم من الوقت تكونون أعلى من 40 م؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">طول النهار</div>
+            <div class="b-text"><p>ابحثوا عن طول النهار في دريسدن في اليوم الحادي والعشرين من كل شهر (مثلًا في تطبيق للطقس)، وعيّنوه في مخطط.</p>
+                <ul><li>ما شكل المنحنى؟ ما أطول يوم، وما أقصر يوم؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ظلّ العقرب</div>
+            <div class="b-text"><p>سلّطوا ضوء مصباح يدوي من الجانب على عقرب يدور. يتحرّك الظلّ صعودًا ونزولًا.</p>
+                <ul><li>متى يكون أسرع ما يكون، ومتى يكاد يتوقّف؟ الجزء التفاعلي في الدرس 1 يُظهر ذلك.</li></ul></div>
+            <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر حساب المثلثات</span><span class="b-lab-what">11 فصلًا: من دائرة الوحدة إلى النمذجة</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="دالة الجيب" data-toc-k="1" data-toc-short="1 الجيب">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">5 حصص</span></div>
+    <h2><span class="b-no">1</span>دالة الجيب على دائرة الوحدة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>نقطة تتحرّك عكس اتجاه عقارب الساعة على الدائرة التي نصف قطرها 1. كم ترتفع فوق محور $x$
+                بعد أن تدور بالزاوية $\alpha$؟ وكيف يتعلّق هذا الارتفاع بالزاوية؟</p></div></div>
+            <div class="b-text">
+                <p>في المثلث القائم الزاوية يكون $\sin\alpha$ خارج قسمة الضلع المقابل على الوتر. وعلى دائرة الوحدة طول الوتر 1، إذن $\sin\alpha$ هو تمامًا
+                    <b>ارتفاع</b> النقطة. وهذا التفسير يصلح لكل زاوية، حتى لما بعد 90° ولأكثر من دورة واحدة.</p>
+                <p>للدوال نقيس الزوايا بـ<b>القياس الدائري</b>: أي بطول القوس على دائرة الوحدة. طول الدورة الكاملة $2\pi$، إذن $360^\circ \mathrel{\hat{=}} 2\pi$.</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · دالة الجيب</div>
+                <div class="b-text">
+                    <p><b>القياس الدائري:</b> $x = \alpha \cdot \tfrac{\pi}{180^\circ}$، إذن $90^\circ = \tfrac{\pi}{2}$، $180^\circ = \pi$، $360^\circ = 2\pi$.</p>
+                    <p>$f(x) = \sin x$: $D = \mathbb{R}$، $W = [-1;\,1]$، <b>الدورة</b> $2\pi$، الأصفار $x = k \cdot \pi$ ($k \in \mathbb{Z}$)، القيم العظمى عند $\tfrac{\pi}{2} + k \cdot 2\pi$،
+                        متماثلة حول نقطة الأصل.</p>
+                    <p>دالة جيب التمام هي دالة الجيب منسحبة بمقدار $\tfrac{\pi}{2}$ إلى اليسار: $\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الآلة الحاسبة:</b> انتبه إلى الوضع. DEG يحسب بالدرجات، وRAD بالقياس الدائري. في وضع RAD يكون $\sin 1$ نحو $0{,}841$.</p>
+            <p class="b-note"><b>للتذكّر:</b> 1 بالقياس الدائري تساوي نحو $57{,}3^\circ$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · من الدائرة إلى المنحنى</div>
+        <p class="b-help" style="margin:0 0 12px">أدِر النقطة أو دعها تتحرّك. القطعة الصفراء هي $\sin\alpha$، والزرقاء $\cos\alpha$. وعلى اليمين ينشأ منحنى الجيب.</p>
+        <div data-widget="einheitskreis"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · التحويل</div>
+            <div class="b-text"><p>حوّل $60^\circ$ إلى القياس الدائري، و$\tfrac{3\pi}{2}$ إلى الدرجات.</p></div>
+            <div class="b-sol"><p>$60^\circ \cdot \tfrac{\pi}{180^\circ} = \tfrac{\pi}{3} \approx 1{,}047$؛ $\tfrac{3\pi}{2} \cdot \tfrac{180^\circ}{\pi} = 270^\circ$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · حلّان</div>
+            <div class="b-text"><p>لأي قيم $x$ بين $0$ و$2\pi$ يتحقّق $\sin x = 0{,}5$؟</p></div>
+            <div class="b-sol"><p>تعطي الآلة الحاسبة $x_1 = \tfrac{\pi}{6}$ ($30^\circ$). وبسبب تماثل المنحنى حول المستقيم $x = \tfrac{\pi}{2}$ يوجد حلّ ثانٍ:
+                $x_2 = \pi - \tfrac{\pi}{6} = \tfrac{5\pi}{6}$ ($150^\circ$). وبعد ذلك يتكرّر كل شيء كل $2\pi$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-text"><p><b>ظاهرة دورية من الطبيعة:</b> يتغيّر طول النهار في دريسدن على مدار السنة بشكل جيبي تقريبًا، بين نحو 8 ساعات في ديسمبر و16,5 ساعة في يونيو.</p></div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · طول النهار في دريسدن</div>
+        <div data-widget="tageslaenge"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حوّل إلى القياس الدائري: $45^\circ$، $120^\circ$، $270^\circ$. وحوّل إلى الدرجات: $\tfrac{\pi}{6}$، $\tfrac{2\pi}{3}$، $2$.</p></div>
+            <div class="b-sol"><p>$\tfrac{\pi}{4}$، $\tfrac{2\pi}{3}$، $\tfrac{3\pi}{2}$؛ $30^\circ$، $120^\circ$، $\approx 114{,}6^\circ$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب دون آلة حاسبة: $\sin\tfrac{\pi}{2}$، $\sin\pi$، $\sin\tfrac{3\pi}{2}$، $\sin 2\pi$، $\cos 0$، $\cos\pi$.</p></div>
+            <div class="b-sol"><p>$1$، $0$، $-1$، $0$، $1$، $-1$. اقرأ القيم على دائرة الوحدة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد كل قيم $x$ بين $0$ و$2\pi$ التي تحقّق أ) $\sin x = 1$ &nbsp; ب) $\sin x = 0$ &nbsp; ج) $\sin x = -0{,}5$</p></div>
+            <div class="b-sol"><p>أ) $\tfrac{\pi}{2}$ &nbsp; ب) $0$، $\pi$، $2\pi$ &nbsp; ج) $\tfrac{7\pi}{6}$ و$\tfrac{11\pi}{6}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اقرأ من الجزء التفاعلي لطول النهار: كم طول النهار في 1 مايو؟ وفي أي أيام يتساوى النهار والليل تقريبًا؟</p></div>
+            <div class="b-sol"><p>نحو 15 ساعة. يتساوى النهار والليل نحو 21 مارس و23 سبتمبر، فهناك يقطع المنحنى خط الوسط.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>علّل على دائرة الوحدة: $\sin(\pi - x) = \sin x$ و$\sin(-x) = -\sin x$.</p></div>
+            <div class="b-sol"><p>النقطة المقابلة للزاوية $\pi - x$ هي صورة النقطة المقابلة لـ$x$ بالانعكاس في محور $y$، ولها الارتفاع نفسه. والنقطة المقابلة لـ$-x$ هي صورتها بالانعكاس في محور $x$، وارتفاعها بالإشارة المعاكسة.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1,5708" data-tol="0.002"><p class="b-q-text">اكتب $90^\circ$ بالقياس الدائري عددًا عشريًا.</p><div class="b-sol"><p>$\tfrac{\pi}{2} \approx 1{,}5708$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="عدد"><p class="b-q-text">كم يساوي $\sin\pi$؟</p><div class="b-sol"><p>بعد نصف دورة تكون النقطة عند $(-1;\ 0)$، والارتفاع 0.</p></div></div>
+        <div class="b-q" data-ans="6,2832" data-tol="0.002"><p class="b-q-text">كم طول دورة $\sin x$ (عددًا عشريًا)؟</p><div class="b-sol"><p>$2\pi \approx 6{,}2832$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="السعة والدورة والانسحاب" data-toc-k="2" data-toc-short="2 المعلَمات">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص</span></div>
+    <h2><span class="b-no">2</span>السعة والدورة والانسحاب</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تتأرجح المقصورة في دولاب الهواء بين ارتفاع 3 م و53 م، ومتوسط الارتفاع 28 م، والدورة 20 دقيقة.
+                كيف يجب أن نغيّر $\sin x$ حتى يطابق المنحنى ذلك تمامًا؟</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · دالة الجيب العامة</div>
+                <div class="b-text">
+                    <p>$$f(x) = a \cdot \sin\big(b\,(x - c)\big) + d$$</p>
+                    <p>$|a|$ = <b>السعة</b> (أكبر ابتعاد عن خط الوسط)؛ $p = \tfrac{2\pi}{b}$ = <b>الدورة</b>؛
+                        $c$ = الانسحاب إلى اليمين؛ $d$ = الانسحاب إلى الأعلى، و<b>خط الوسط</b> هو $y = d$.</p>
+                    <p>المدى: $d - |a| \leq f(x) \leq d + |a|$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>من القيمة العظمى والصغرى:</b> $a = \tfrac{\text{Max} - \text{Min}}{2}$، $d = \tfrac{\text{Max} + \text{Min}}{2}$.</p>
+            <p class="b-note"><b>GeoGebra:</b> أنشئ منزلقات لـ$a$ و$b$ و$c$ و$d$، واكتب $f(x) = a \sin(b (x - c)) + d$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ورشة الجيب</div>
+        <p class="b-help" style="margin:0 0 12px">غيّر المعلَمات الأربع كلًّا على حدة، ولاحظ ما يحدث للمنحنى. المتقطّع: $\sin x$.</p>
+        <div data-widget="sinus"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">مثال 3 · دولاب الهواء</div>
+        <div class="b-text"><p>اكتب دالة لارتفاع المقصورة (الركوب من الأسفل عند $t = 0$، و$t$ بالدقائق). كم من الوقت يكون المرء أعلى من 40 م؟</p></div>
+        <div class="b-sol">
+            <p>العظمى 53، والصغرى 3: $a = 25$، $d = 28$. الدورة 20 دقيقة: $b = \tfrac{2\pi}{20} = \tfrac{\pi}{10}$. في الأسفل يكون الجيب عند $-\tfrac{\pi}{2}$، أي قبل المرور بالصفر بربع دورة: $c = 5$.</p>
+            <p>$$h(t) = 25 \cdot \sin\left(\tfrac{\pi}{10}(t - 5)\right) + 28$$ التحقق: $h(0) = 25 \cdot \sin\left(-\tfrac{\pi}{2}\right) + 28 = 3$</p>
+            <p>$h(t) = 40$ يعطي $t \approx 6{,}6$ دقيقة و$t \approx 13{,}4$ دقيقة. فيكون المرء أعلى من 40 م نحو <span class="b-res">6,8 دقيقة في كل دورة</span>.</p>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">للمثال 3</div>
+        <div data-widget="graph" data-fns='["25*sin(PI/10*(x-5))+28","40"]' data-labels='["h(t)",""]' data-lat="[16]" data-x="-1,41" data-y="-2,60" data-pts="[[6.59,40],[13.41,40]]" data-xl="الزمن (دقيقة)" data-yl="الارتفاع (م)" data-h="260" data-aria="ارتفاع المقصورة على مدى دورتين"></div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر حساب المثلثات</span><span class="b-lab-what">ألغاز المعلَمات، المدّ والجزر، النابض المخمَّد</span></span></a>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حدّد السعة والدورة وخط الوسط والمدى: أ) $f(x) = 3\sin x$ &nbsp; ب) $g(x) = \sin(2x) + 1$ &nbsp; ج) $h(x) = -2\sin\left(\tfrac{x}{2}\right) - 1$</p></div>
+            <div class="b-sol"><p>أ) 3، $2\pi$، $y = 0$، $[-3;\,3]$ &nbsp; ب) 1، $\pi$، $y = 1$، $[0;\,2]$ &nbsp; ج) 2، $4\pi$، $y = -1$، $[-3;\,1]$ (منعكسة في خط الوسط)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب دالة جيب سعتها 3، ودورتها $\pi$، وخط وسطها $y = 1$.</p></div>
+            <div class="b-sol"><p>$b = \tfrac{2\pi}{\pi} = 2$: $f(x) = 3\sin(2x) + 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>جهد الشبكة الكهربائية في ألمانيا $U(t) = 325 \cdot \sin(2\pi \cdot 50 \cdot t)$ (بالفولت، و$t$ بالثواني). كم السعة والدورة؟ وكم مرة في الثانية يغيّر الجهد إشارته؟</p></div>
+            <div class="b-sol"><p>السعة 325 فولت، والدورة $\tfrac{1}{50}$ ثانية $= 0{,}02$ ثانية. مرتان في كل دورة، أي 100 مرة في الثانية. والـ230 فولت هي القيمة الفعّالة: $325 \div \sqrt2 \approx 230$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>في ميناء يتراوح مستوى الماء بين 1 م (الجزر) و4 م (المدّ). ويمرّ من مدّ إلى مدّ نحو 12,4 ساعة. وفي الساعة 0 يكون المدّ. اكتب دالة.</p></div>
+            <div class="b-hint"><p>في الساعة 0 تكون أعلى نقطة. يبلغها الجيب بعد ربع دورة من مروره بالصفر، إذن $c = -\tfrac{12{,}4}{4} = -3{,}1$.</p></div>
+            <div class="b-sol"><p>$W(t) = 1{,}5 \cdot \sin\left(\tfrac{2\pi}{12{,}4}(t + 3{,}1)\right) + 2{,}5$. التحقق: $W(0) = 1{,}5 \cdot \sin\tfrac{\pi}{2} + 2{,}5 = 4$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>حلّ استكشاف دولاب الهواء بنفسك: أوجد بالآلة الحاسبة اللحظتين في الدورة الأولى اللتين يكون فيهما ارتفاع المقصورة 40 م تمامًا.</p></div>
+            <div class="b-sol"><p>$\sin\left(\tfrac{\pi}{10}(t - 5)\right) = 0{,}48 \Rightarrow \tfrac{\pi}{10}(t - 5) \approx 0{,}5007$ أو $\approx \pi - 0{,}5007$. إذن $t \approx 6{,}59$ دقيقة و$t \approx 13{,}41$ دقيقة.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="عدد"><p class="b-q-text">كم سعة $f(x) = -3\sin(2x) + 1$؟</p><div class="b-sol"><p>$|a| = 3$</p></div></div>
+        <div class="b-q" data-ans="1,5708" data-tol="0.002"><p class="b-q-text">كم طول دورة $\sin(4x)$ (عددًا عشريًا)؟</p><div class="b-sol"><p>$\tfrac{2\pi}{4} = \tfrac{\pi}{2} \approx 1{,}5708$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="عدد"><p class="b-q-text">ما أكبر قيمة تأخذها $f(x) = 2\sin x + 5$؟</p><div class="b-sol"><p>$5 + 2 = 7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ارسم دون أدوات مساعدة رسمًا تقريبيًا لـ$f(x) = \sin x$ و$g(x) = 2\sin x$ حيث $0 \leq x \leq 2\pi$ في نظام إحداثيات واحد.</p></div>
+            <div class="b-sol"><p>للدالتين الأصفار نفسها $0$، $\pi$، $2\pi$. تصل $g$ إلى $2$ و$-2$، و$f$ إلى $1$ و$-1$ فقط.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بندول يتأرجح ذهابًا وإيابًا كل ثانيتين، وأكبر إزاحة له 15 سم. عند $t = 0$ يكون في المنتصف ويتحرّك إلى اليمين. اكتب $s(t)$.</p></div>
+            <div class="b-sol"><p>$s(t) = 15 \cdot \sin(\pi t)$ (بالسنتيمتر). الدورة $\tfrac{2\pi}{\pi} = 2$ ثانية.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>ربط بالفصل 3.1:</b> ما خصائص $f(x) = \sin(2x)$؟ حدّد الدورة والأصفار والتماثل.</p></div>
+            <div class="b-sol"><p>الدورة $\pi$، والأصفار $x = k \cdot \tfrac{\pi}{2}$، ومتماثلة حول نقطة الأصل، لأن $\sin(-2x) = -\sin(2x)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: الأصوات جيوب" data-toc-k="ر" data-toc-short="الأصوات">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">الرياضيات والموسيقى</span></div>
+    <h2>الأصوات مجاميع من منحنيات الجيب</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>النغمة النقية اهتزاز جيبي للهواء. نغمة الضبط a′ (لا) تهتز 440 مرة في الثانية، فدورتها $\tfrac{1}{440}$ ثانية.
+                ومع ذلك يعزف الكمان والبوق والصوت البشري النغمة نفسها بأشكال مختلفة تمامًا. والسبب: مع كل نغمة تهتز نغمات توافقية بضعف الإيقاع وثلاثة أضعافه وأربعة أضعافه.</p>
+            <p>بيّن جوزيف فورييه أن كل اهتزاز دوري تقريبًا يمكن تركيبه من منحنيات جيبية. وعلى هذه الفكرة تقوم اليوم MP3 وJPEG والاتصالات المتنقلة وإلغاء الضجيج.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> جوزيف فورييه، «Théorie analytique de la chaleur» (1822).</p></aside>
+    </div>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fourier" href="../../fourier.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">فورييه</span><span class="b-lab-what">من الدوائر تنشأ المنحنيات</span></span></a>
+        <a class="b-lab" data-lab="lissajous" href="../../lissajous.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ليساجو</span><span class="b-lab-what">اهتزازان، وشكل واحد</span></span></a>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>القياس الدائري</h4><p>$x = \alpha \cdot \tfrac{\pi}{180^\circ}$؛ $360^\circ = 2\pi$</p></div><div><p>$60^\circ = \tfrac{\pi}{3}$؛ $\tfrac{3\pi}{2} = 270^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>الجيب على دائرة الوحدة</h4><p>$\sin x$ هو ارتفاع النقطة، و$\cos x$ بُعدها إلى اليمين.</p></div><div><p>$\sin\tfrac{\pi}{2} = 1$؛ $\sin\pi = 0$؛ $\cos 0 = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>الخصائص</h4><p>$W = [-1;\,1]$، الدورة $2\pi$، الأصفار $k\pi$، متماثلة حول نقطة الأصل</p></div><div><p>$\sin x = 0{,}5$: $x = \tfrac{\pi}{6}$ أو $\tfrac{5\pi}{6}$</p></div></div>
+    <div class="b-rueck"><div><h4>المعلَمات</h4><p>$a \sin(b(x - c)) + d$: السعة $|a|$، الدورة $\tfrac{2\pi}{b}$، $c$ إلى اليمين، $d$ إلى الأعلى</p></div><div><p>دولاب الهواء: $25 \sin\left(\tfrac{\pi}{10}(t - 5)\right) + 28$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="180" data-ph="درجة"><p class="b-q-text">كم درجة تساوي $\pi$ بالقياس الدائري؟</p><div class="b-sol"><p>$180^\circ$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="عدد"><p class="b-q-text">كم يساوي $\sin\tfrac{3\pi}{2}$؟</p><div class="b-sol"><p>$-1$، أدنى نقطة في الدائرة.</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">أيّ دالة دورتها $\pi$؟</p><div class="b-mc"><button>$\sin x$</button><button>$2\sin x$</button><button>$\sin(2x)$</button></div><div class="b-sol"><p>$\tfrac{2\pi}{2} = \pi$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="-1" data-ph="عدد"><p class="b-q-text">ما أصغر قيمة تأخذها $f(x) = 3\sin(x - 1) + 2$؟</p><div class="b-sol"><p>$2 - 3 = -1$</p></div></div>
+            <div class="b-q" data-ans="0,02" data-tol="0.0001" data-ph="ثانية"><p class="b-q-text">كم طول دورة جهد متناوب تردّده 50 هرتز؟</p><div class="b-sol"><p>$\tfrac{1}{50}$ ثانية $= 0{,}02$ ثانية</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="متر"><p class="b-q-text">كم ارتفاع المقصورة وفق $h(t) = 25\sin\left(\tfrac{\pi}{10}(t - 5)\right) + 28$ عند $t = 20$ دقيقة؟</p><div class="b-sol"><p>بعد دورة كاملة تعود إلى الأسفل: $25 \cdot \sin\tfrac{3\pi}{2} + 28 = 3$ م.</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-sinus1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الجيب 1</span><span class="b-lab-what">دائرة الوحدة، الظواهر الدورية</span></span></a>
+        <a class="b-lab" href="../../mathetest11-sinus2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الجيب 2</span><span class="b-lab-what">السعة، الدورة، الانسحاب</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 11 · مجال التعلّم 3 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>طول النهار نموذج تقريبي لخط العرض 51° شمالًا. جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+</body>
+</html>
