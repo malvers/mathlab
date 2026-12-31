@@ -41,6 +41,10 @@ PACKAGES = {
     'globe.gl-2.30.0': ('https://cdn.jsdelivr.net/npm/globe.gl@2.30.0/', 'dist/', 'LICENSE'),
     'satellite.js-5.0.0': ('https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/', 'dist/', 'LICENSE.md'),
     'pako-2.1.0': ('https://cdn.jsdelivr.net/npm/pako@2.1.0/', 'dist/', 'LICENSE'),
+    'camera-controls-3.1.2': ('https://cdn.jsdelivr.net/npm/camera-controls@3.1.2/', 'dist/', 'LICENSE'),
+    'tfjs-4.20.0': ('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/', 'dist/',
+                    'https://cdn.jsdelivr.net/gh/tensorflow/tfjs@tfjs-v4.20.0/LICENSE'),
+    'html2canvas-1.4.1': ('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/', 'dist/', 'LICENSE'),
 }
 
 

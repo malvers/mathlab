@@ -59,6 +59,12 @@ SOURCES = [
     (r'unpkg\.com/globe\.gl@2\.30\.0/dist/', 'globe.gl-2.30.0', False),
     (r'unpkg\.com/satellite\.js@5\.0\.0/dist/', 'satellite.js-5.0.0', False),
     (r'cdnjs\.cloudflare\.com/ajax/libs/pako/2\.1\.0/', 'pako-2.1.0', False),   # = npm dist/
+    (r'unpkg\.com/camera-controls@3\.1\.2/dist/', 'camera-controls-3.1.2', True),
+    # tfjs 4.20.0 and html2canvas 1.4.1 are in vendor/ as well, but only ann, gravitation and morpheus/equationocr
+    # point at them so far (by hand, 31.12.2026): numberrecognition.html and morpheus/morph.html were not part of
+    # that job. To switch those two too, add these rules and run this:
+    #   (r'cdn\.jsdelivr\.net/npm/@tensorflow/tfjs@4\.20\.0/dist/', 'tfjs-4.20.0', False),
+    #   (r'cdnjs\.cloudflare\.com/ajax/libs/html2canvas/1\.4\.1/', 'html2canvas-1.4.1', False),   # = npm dist/
 ]
 FILE = rb'([A-Za-z0-9_./-]*)'   # a file (no quote, space, bracket or query), or a folder ending in /
 RULES = [(re.compile(rb'(?:https?:)?//' + s.encode('ascii') + FILE), folder, module) for s, folder, module in SOURCES]
