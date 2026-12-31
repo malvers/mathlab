@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل W · الأعداد المركّبة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الوحدة التخيّلية، الحساب في ℂ، مستوى غاوس، القيمة المطلقة والسعة. الفصل W من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل W · المجال الاختياري</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل W · المجال الاختياري · مايو · يونيو</p>
+            <h1>الأعداد المركّبة</h1>
+            <p class="b-hero-lead">ليس للمعادلة $x^2 = -1$ حلّ حقيقي، لأن أي مربع لا يكون سالبًا. لكن من يسمح مع ذلك بعدد $\mathrm{i}$ يحقّق $\mathrm{i}^2 = -1$، يحصل على مجموعة
+                أعداد جديدة تكون فيها كل معادلة تربيعية قابلة للحل: <b>الأعداد المركّبة</b>. ستحسب بها، وترسمها نقاطًا وأسهمًا في
+                <b>مستوى غاوس</b>، وترى أن الضرب هناك يعني الدوران.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">3 مختبرات</span><span class="b-chip">مجموعات الأعداد</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2+1","x^2-1"]' data-labels='["x² + 1","x² − 1"]' data-lat="[1.35,1.6]" data-x="-3,3" data-y="-1.6,5" data-h="240" data-aria="القطع المكافئ x² − 1 يقطع محور x، والقطع المكافئ x² + 1 لا يقطعه"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تعليل لماذا تتطلّب المعادلة $x^2 = -1$ <b>توسيع مجموعة الأعداد</b></li>
+                <li>التعامل مع <b>الوحدة التخيّلية</b> $\mathrm{i}$ ومع الجزء الحقيقي والجزء التخيّلي</li>
+                <li><b>جمع الأعداد المركّبة وطرحها وضربها</b>، وإيجاد المرافق</li>
+                <li>تمثيل الأعداد المركّبة في <b>مستوى غاوس</b>، وإيجاد <b>القيمة المطلقة</b> و<b>العمدة</b>، وحلّ المعادلات التربيعية التي ليس لها حلّ حقيقي</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">أي عدد موجب يحلّ $x^2 = 9$؟</p><div class="b-sol"><p>$3$، والحلّ الآخر $-3$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">كم تبعد النقطة $(3;\ 4)$ عن نقطة الأصل؟</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما ناتج $(x + 3)(x - 3)$؟</p><div class="b-mc"><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button><button>$x^2 - 9$</button></div><div class="b-sol"><p>المتطابقة الثالثة.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">كم حلًّا حقيقيًا للمعادلة $x^2 + 2x + 5 = 0$؟</p><div class="b-mc"><button>حلّان</button><button>لا يوجد</button><button>حلّ واحد</button></div><div class="b-sol"><p>$D = 1 - 5 = -4 < 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">أعداد جديدة دائمًا</div>
+            <div class="b-text"><p>المعادلة $x + 5 = 2$ غير قابلة للحل في الأعداد الطبيعية، و$3x = 2$ في الأعداد الصحيحة، و$x^2 = 2$ في الأعداد النسبية. وفي كل مرة وُسِّعت مجموعة الأعداد.</p>
+                <ul><li>أي معادلة غير قابلة للحل في الأعداد الحقيقية؟ وماذا يجب أن يستطيع عدد جديد كي يحلّها؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">مسألة كاردانو</div>
+            <div class="b-text"><p>قسّم العدد 10 إلى جزأين حاصل ضربهما 40.</p>
+                <ul><li>اكتبوا معادلة وحاولوا حلّها. ما الذي يتعثّر؟</li><li>تابعوا الحساب مع ذلك بـ$\sqrt{-15}$ كأنه عدد. هل يصحّ التحقق؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">الدوران مع i</div>
+            <div class="b-text"><p>افترضوا أن هناك عددًا $\mathrm{i}$ يحقّق $\mathrm{i}^2 = -1$.</p>
+                <ul><li>احسبوا $\mathrm{i}^3$، $\mathrm{i}^4$، $\mathrm{i}^5$ … ماذا تلاحظون؟</li><li>ارسموا 1 و$\mathrm{i}$ و$-1$ و$-\mathrm{i}$ نقاطًا، إذا كان $\mathrm{i}$ يقع وحدة واحدة فوق 0. ماذا يفعل الضرب في $\mathrm{i}$؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الأعداد التخيّلية</span><span class="b-lab-what">استكشاف المستوى المركّب</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الحساب بالأعداد المركّبة" data-toc-k="1" data-toc-short="1 الحساب">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>الحساب بالأعداد المركّبة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مسألة كاردانو تؤدي إلى $x(10 - x) = 40$، أي $x^2 - 10x + 40 = 0$ مع $x = 5 \pm \sqrt{-15}$. فإذا تابعنا الحساب بجرأة، كان مجموع الجزأين 10
+                وحاصل ضربهما $25 - (-15) = 40$: التحقق صحيح. لا نحتاج إلا إلى عدد مربعه سالب. وعندئذٍ $\sqrt{-15} = \sqrt{15} \cdot \mathrm{i}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الأعداد المركّبة</div>
+                <div class="b-text">
+                    <p><b>الوحدة التخيّلية</b> $\mathrm{i}$ معرّفة بالعلاقة $\mathrm{i}^2 = -1$.</p>
+                    <p><b>العدد المركّب</b> على الصورة $z = a + b\,\mathrm{i}$ حيث $a$ و$b$ عددان حقيقيان. يُسمّى $a = \mathrm{Re}(z)$ الجزء الحقيقي، و$b = \mathrm{Im}(z)$ الجزء التخيّلي. وعندما $b = 0$ يكون $z$ حقيقيًا، لذلك $\mathbb{R} \subset \mathbb{C}$.</p>
+                    <p>نحسب كما مع المقادير الجبرية ونستبدل $\mathrm{i}^2$ بـ$-1$: $(a + b\mathrm{i}) \pm (c + d\mathrm{i}) = (a \pm c) + (b \pm d)\mathrm{i}$ و$(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\mathrm{i}$.</p>
+                    <p>العدد <b>المرافق</b> للعدد $z = a + b\mathrm{i}$ هو $\overline{z} = a - b\mathrm{i}$. ولدينا $z \cdot \overline{z} = a^2 + b^2$، وهو عدد حقيقي.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التخيّلي لا يعني غير الحقيقي:</b> نحتاج إلى الأعداد المركّبة في الهندسة الكهربائية للتيار المتردد، وفي الفيزياء للاهتزازات والأمواج، وفي ميكانيكا الكم.</p>
+            <p class="b-note"><b>لا أكبر ولا أصغر:</b> لا يمكن ترتيب الأعداد المركّبة حسب الكبر كما تُرتَّب الأعداد الحقيقية.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الحساب في مستوى الأعداد</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب رأسَي السهمين $z_1$ و$z_2$ واختر العملية. الجمع هو وضع السهمين أحدهما بعد الآخر.</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · الجمع والطرح</div>
+            <div class="b-text"><p>احسب $(3 + 2\mathrm{i}) + (1 - 5\mathrm{i})$ و$(3 + 2\mathrm{i}) - (1 - 5\mathrm{i})$.</p></div>
+            <div class="b-sol"><p>الأجزاء الحقيقية والأجزاء التخيّلية كلٌّ على حدة: $(3 + 1) + (2 - 5)\mathrm{i}$ و$(3 - 1) + (2 + 5)\mathrm{i}$.</p>
+                <p><span class="b-res">$4 - 3\mathrm{i}$ و$2 + 7\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · الضرب</div>
+            <div class="b-text"><p>احسب $(3 + 2\mathrm{i})(1 - 5\mathrm{i})$ و$(2 + \mathrm{i})(2 - \mathrm{i})$.</p></div>
+            <div class="b-sol"><p>$3 - 15\mathrm{i} + 2\mathrm{i} - 10\mathrm{i}^2 = 3 + 10 - 13\mathrm{i} = 13 - 13\mathrm{i}$.</p>
+                <p>المتطابقة الثالثة: $4 - \mathrm{i}^2 = 4 + 1 =$ <span class="b-res">$5$</span>، عدد حقيقي، لأن $2 - \mathrm{i}$ هو مرافق $2 + \mathrm{i}$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب الجزء الحقيقي والجزء التخيّلي: أ) $4 - 7\mathrm{i}$ &nbsp; ب) $5\mathrm{i}$ &nbsp; ج) $-2$ &nbsp; د) $\tfrac{1 + 3\mathrm{i}}{2}$</p></div>
+            <div class="b-sol"><p>أ) 4 و$-7$ &nbsp; ب) 0 و5 &nbsp; ج) $-2$ و0 &nbsp; د) $\tfrac12$ و$\tfrac32$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب: أ) $(2 + 3\mathrm{i}) + (4 - \mathrm{i})$ &nbsp; ب) $(5 - 2\mathrm{i}) - (3 - 6\mathrm{i})$ &nbsp; ج) $3 \cdot (1 - 2\mathrm{i})$ &nbsp; د) $\mathrm{i} \cdot (4 + \mathrm{i})$</p></div>
+            <div class="b-sol"><p>أ) $6 + 2\mathrm{i}$ &nbsp; ب) $2 + 4\mathrm{i}$ &nbsp; ج) $3 - 6\mathrm{i}$ &nbsp; د) $4\mathrm{i} + \mathrm{i}^2 = -1 + 4\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>احسب: أ) $(1 + \mathrm{i})^2$ &nbsp; ب) $(2 - 3\mathrm{i})(4 + \mathrm{i})$ &nbsp; ج) $(3 + 4\mathrm{i})(3 - 4\mathrm{i})$</p></div>
+            <div class="b-sol"><p>أ) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$ &nbsp; ب) $8 + 2\mathrm{i} - 12\mathrm{i} - 3\mathrm{i}^2 = 11 - 10\mathrm{i}$ &nbsp; ج) $9 + 16 = 25$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>احسب $\mathrm{i}^3$ و$\mathrm{i}^4$ و$\mathrm{i}^{10}$ و$\mathrm{i}^{2027}$.</p></div>
+            <div class="b-hint"><p>القوى تتكرّر كل أربع خطوات.</p></div>
+            <div class="b-sol"><p>$\mathrm{i}^3 = -\mathrm{i}$، $\mathrm{i}^4 = 1$، $\mathrm{i}^{10} = \mathrm{i}^2 = -1$، $\mathrm{i}^{2027} = \mathrm{i}^3 = -\mathrm{i}$ (لأن $2027 = 4 \cdot 506 + 3$)</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>القسمة: احسب $\dfrac{5 + 5\mathrm{i}}{1 + 2\mathrm{i}}$ بضرب البسط والمقام في مرافق المقام.</p></div>
+            <div class="b-sol"><p>$\dfrac{(5 + 5\mathrm{i})(1 - 2\mathrm{i})}{(1 + 2\mathrm{i})(1 - 2\mathrm{i})} = \dfrac{5 - 10\mathrm{i} + 5\mathrm{i} + 10}{5} = \dfrac{15 - 5\mathrm{i}}{5} = 3 - \mathrm{i}$. التحقق: $(3 - \mathrm{i})(1 + 2\mathrm{i}) = 5 + 5\mathrm{i}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="-7" data-ph="Im ="><p class="b-q-text">ما الجزء التخيّلي للعدد $4 - 7\mathrm{i}$؟</p><div class="b-sol"><p>$-7$ (دون $\mathrm{i}$)</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">احسب $(2 + \mathrm{i})(2 - \mathrm{i})$.</p><div class="b-sol"><p>$4 + 1 = 5$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">ما الذي يتحقّق للوحدة التخيّلية؟</p><div class="b-mc"><button>$\mathrm{i}^2 = -1$</button><button>$\mathrm{i} = -1$</button><button>$\mathrm{i}^2 = 1$</button></div><div class="b-sol"><p>هكذا عُرّفت $\mathrm{i}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="مستوى غاوس" data-toc-k="2" data-toc-short="2 مستوى غاوس">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>مستوى غاوس</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>الأعداد الحقيقية تملأ مستقيمًا. وللأعداد المركّبة نحتاج إلى اتجاه ثانٍ: $3 + 2\mathrm{i}$ يقع 3 إلى اليمين و2 إلى الأعلى.
+                وفي الاستكشاف قفز العدد 1 عند الضرب في $\mathrm{i}$ إلى $\mathrm{i}$، ثم إلى $-1$ و$-\mathrm{i}$، ثم إلى 1 مرة أخرى: في كل مرة ربع دورة.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · مستوى غاوس</div>
+                <div class="b-text">
+                    <p>يُمثَّل العدد $z = a + b\mathrm{i}$ بالنقطة $(a;\ b)$ أو بسهم من نقطة الأصل إليها. أفقيًا يقع <b>المحور الحقيقي</b>، ورأسيًا <b>المحور التخيّلي</b>.</p>
+                    <p><b>القيمة المطلقة:</b> $|z| = \sqrt{a^2 + b^2}$، أي طول السهم. <b>العمدة:</b> الزاوية $\varphi$ بين الاتجاه الموجب للمحور الحقيقي والسهم ($0^\circ \leq \varphi < 360^\circ$).</p>
+                    <p>$\overline{z}$ صورة $z$ بالانعكاس في المحور الحقيقي. والضرب في $\mathrm{i}$ يدير بزاوية $90^\circ$ عكس اتجاه عقارب الساعة.</p>
+                    <p><b>المعادلات التربيعية:</b> إذا كان المميّز في $x^2 + px + q = 0$ سالبًا، $D < 0$، فهناك الحلّان المركّبان المترافقان $x_{1,2} = -\tfrac{p}{2} \pm \sqrt{-D}\,\mathrm{i}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حساب العمدة:</b> $\tan\varphi = \tfrac{b}{a}$ يعطي زاوية، والربع هو الذي يحسم: $-1 + \mathrm{i}$ يقع في الأعلى إلى اليسار، إذن $135^\circ$ لا $-45^\circ$.</p>
+            <p class="b-note"><b>نظرة مسبقة:</b> عند ضرب عددين مركّبين تُضرب القيمتان المطلقتان وتُجمع العمدتان.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · العدد المركّب سهمًا</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب رأس السهم. اختر هل تريد أن ترى القيمة المطلقة والعمدة، أم حاصل الضرب في $\mathrm{i}$، أم المربع.</p>
+        <div data-widget="zeiger"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · القيمة المطلقة والعمدة</div>
+            <div class="b-text"><p>أوجد القيمة المطلقة والعمدة للعدد $3 + 4\mathrm{i}$ وللعدد $-1 + \mathrm{i}$.</p></div>
+            <div class="b-sol"><p>$|3 + 4\mathrm{i}| = \sqrt{9 + 16} = 5$، $\tan\varphi = \tfrac43$، $\varphi \approx 53{,}1^\circ$.</p>
+                <p>$|-1 + \mathrm{i}| = \sqrt2 \approx 1{,}41$، في الأعلى إلى اليسار: <span class="b-res">$\varphi = 135^\circ$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · معادلة تربيعية</div>
+            <div class="b-text"><p>حُلّ $x^2 + 2x + 5 = 0$ في $\mathbb{C}$.</p></div>
+            <div class="b-sol"><p>$D = 1 - 5 = -4$، إذن $x_{1,2} = -1 \pm \sqrt{4}\,\mathrm{i} = -1 \pm 2\mathrm{i}$.</p>
+                <p>التحقق: $(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$. <span class="b-res">$x = -1 \pm 2\mathrm{i}$</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · حين يرتفع القطع المكافئ</div>
+        <p class="b-help" style="margin:0 0 12px">غيّر $p$ و$q$. حالما لا يعود القطع المكافئ يلتقي بمحور $x$، يغادر الحلّان في الرسم الآخر المحور الحقيقي، متناظرين دائمًا.</p>
+        <div data-widget="quadkomplex"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ارسم في مستوى غاوس: $2 + \mathrm{i}$، $-3\mathrm{i}$، $-1 - 2\mathrm{i}$، $4$، ومرافق كل منها.</p></div>
+            <div class="b-sol"><p>النقاط $(2;\ 1)$، $(0;\ -3)$، $(-1;\ -2)$، $(4;\ 0)$. المرافقات: صورها بالانعكاس في المحور الحقيقي، و$4$ يبقى في مكانه.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب القيمة المطلقة: أ) $6 - 8\mathrm{i}$ &nbsp; ب) $-5$ &nbsp; ج) $2\mathrm{i}$ &nbsp; د) $1 + \mathrm{i}$</p></div>
+            <div class="b-sol"><p>أ) 10 &nbsp; ب) 5 &nbsp; ج) 2 &nbsp; د) $\sqrt2 \approx 1{,}41$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد العمدة: أ) $1 + \mathrm{i}$ &nbsp; ب) $-2$ &nbsp; ج) $-3\mathrm{i}$ &nbsp; د) $-1 - \sqrt3\,\mathrm{i}$</p></div>
+            <div class="b-sol"><p>أ) $45^\circ$ &nbsp; ب) $180^\circ$ &nbsp; ج) $270^\circ$ &nbsp; د) في الأسفل إلى اليسار، $\tan\varphi = \sqrt3$: $180^\circ + 60^\circ = 240^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حُلّ في $\mathbb{C}$: أ) $x^2 + 9 = 0$ &nbsp; ب) $x^2 - 4x + 13 = 0$ &nbsp; ج) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>أ) $\pm 3\mathrm{i}$ &nbsp; ب) $D = 4 - 13 = -9$: $2 \pm 3\mathrm{i}$ &nbsp; ج) $D = \tfrac14 - 1 = -\tfrac34$: $-\tfrac12 \pm \tfrac{\sqrt3}{2}\mathrm{i} \approx -0{,}5 \pm 0{,}866\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن أن مبرهنة فييتا صالحة للحلول المركّبة أيضًا: للمعادلة $x^2 - 4x + 13 = 0$ يكون $x_1 + x_2 = -p$ و$x_1 \cdot x_2 = q$. علّل بوجه عام لماذا يكون مجموع عددين مترافقين وحاصل ضربهما حقيقيين.</p></div>
+            <div class="b-sol"><p>$(2 + 3\mathrm{i}) + (2 - 3\mathrm{i}) = 4 = -p$ و$(2 + 3\mathrm{i})(2 - 3\mathrm{i}) = 4 + 9 = 13 = q$. وبوجه عام: $(a + b\mathrm{i}) + (a - b\mathrm{i}) = 2a$ و$(a + b\mathrm{i})(a - b\mathrm{i}) = a^2 + b^2$، وكلاهما حقيقي.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="5" data-ph="|z| ="><p class="b-q-text">احسب $|3 + 4\mathrm{i}|$.</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+        <div class="b-q" data-ans="135" data-ph="درجة"><p class="b-q-text">ما عمدة العدد $-1 + \mathrm{i}$؟</p><div class="b-sol"><p>في الأعلى إلى اليسار: $135^\circ$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Im ="><p class="b-q-text">$x^2 - 4x + 13 = 0$. ما الجزء التخيّلي الموجب للحلّين؟</p><div class="b-sol"><p>$x = 2 \pm 3\mathrm{i}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حُلّ مسألة كاردانو حلًّا كاملًا: قسّم 10 إلى جزأين حاصل ضربهما 40، وتحقّق من الحل.</p></div>
+            <div class="b-sol"><p>$x^2 - 10x + 40 = 0$، $D = 25 - 40 = -15$: $x = 5 \pm \sqrt{15}\,\mathrm{i}$. المجموع 10، وحاصل الضرب $25 + 15 = 40$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 3.1:</b> احسب $(1 + \mathrm{i})^2$، وقارن قيمته المطلقة وعمدته بنظيرتيهما للعدد $1 + \mathrm{i}$.</p></div>
+            <div class="b-sol"><p>$(1 + \mathrm{i})^2 = 2\mathrm{i}$. $|1 + \mathrm{i}| = \sqrt2$ و$|2\mathrm{i}| = 2 = (\sqrt2)^2$، والعمدة $45^\circ$ تصبح $90^\circ$: القيمة المطلقة تُربَّع، والزاوية تتضاعف.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.2:</b> ما القيم التي تأخذها $\mathrm{i}^n$ عندما $n = 1, 2, 3, \ldots$؟ وبأي معنى تكون هذه عملية دورية؟</p></div>
+            <div class="b-sol"><p>$\mathrm{i}$، $-1$، $-\mathrm{i}$، $1$، $\mathrm{i}$، … بدورة 4. وفي مستوى الأعداد تدور النقطة على دائرة الوحدة أرباعَ دورات.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>ربط بالفصل 4.5:</b> احسب الحدود الأولى للمتتالية $z_0 = 0$، $z_{n+1} = z_n^2 + c$ عندما $c = \mathrm{i}$ وعندما $c = 1$. أيّهما تبقى محدودة؟</p></div>
+            <div class="b-sol"><p>$c = \mathrm{i}$: $\mathrm{i}$، $-1 + \mathrm{i}$، $-\mathrm{i}$، $-1 + \mathrm{i}$، $-\mathrm{i}$، … محدودة. $c = 1$: 1، 2، 5، 26، 677، … غير محدودة. وكل قيم $c$ التي تبقى عندها المتتالية محدودة تكوّن مجموعة ماندلبرو.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: أعداد كاردانو السفسطائية" data-toc-k="ر" data-toc-short="كاردانو">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>أعداد كاردانو السفسطائية</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في عام 1545 نشر الطبيب والرياضي الإيطالي جيرولامو كاردانو كتاب «Ars Magna» (الفن العظيم)، وهو كتاب في حلّ المعادلات. وفيه يطرح المسألة:
+                قسمة 10 إلى جزأين حاصل ضربهما 40. ويصفها أولًا بأنها مستحيلة بوضوح، ثم يحسب مع ذلك: الجزآن
+                $5 + \sqrt{-15}$ و$5 - \sqrt{-15}$، وحاصل ضربهما $25 - (-15) = 40$.</p>
+            <p>سمّى كاردانو مثل هذه الحسابات «سفسطائية»، أي متحذلقة، ورأى أنها دقيقة بقدر ما هي عديمة النفع. واستغرق الأمر قرابة ثلاثمئة سنة أخرى حتى ساد تمثيلها
+                نقاطًا في مستوى، ومن ذلك عبر كارل فريدريش غاوس الذي يحمل مستوى الأعداد اسمه اليوم. واليوم يختبئ الحساب بالأعداد المركّبة في كل هاتف محمول
+                يعالج الإشارات اللاسلكية.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Gerolamo Cardano: „Artis magnae, sive de regulis algebraicis liber unus“ (Ars Magna), Nürnberg 1545, Kapitel 37.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الوحدة التخيّلية</h4><p>$\mathrm{i}^2 = -1$، والعدد المركّب $z = a + b\mathrm{i}$ جزؤه الحقيقي $a$ وجزؤه التخيّلي $b$.</p></div>
+        <div><p>$\sqrt{-9} = 3\mathrm{i}$؛ $\mathrm{i}^4 = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>الحساب</h4><p>كما مع المقادير الجبرية، مع استبدال $\mathrm{i}^2$ بـ$-1$.</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 5\mathrm{i}) = 13 - 13\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>المرافق</h4><p>$\overline{z} = a - b\mathrm{i}$، $z \cdot \overline{z} = a^2 + b^2$، انعكاس في المحور الحقيقي.</p></div>
+        <div><p>$(2 + \mathrm{i})(2 - \mathrm{i}) = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>مستوى الأعداد</h4><p>$z$ نقطةً $(a;\ b)$. القيمة المطلقة $|z| = \sqrt{a^2 + b^2}$، والعمدة: الزاوية مع الاتجاه الموجب للمحور الحقيقي.</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$؛ $-1 + \mathrm{i}$: $135^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>المعادلات التربيعية</h4><p>عندما $D < 0$: $x_{1,2} = -\tfrac{p}{2} \pm \sqrt{-D}\,\mathrm{i}$، حلّان مترافقان.</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$: $x = -1 \pm 2\mathrm{i}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="6" data-ph="Re ="><p class="b-q-text">ما الجزء الحقيقي للعدد $(2 + 3\mathrm{i}) + (4 - \mathrm{i})$؟</p><div class="b-sol"><p>$6 + 2\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="|z| ="><p class="b-q-text">احسب $|6 - 8\mathrm{i}|$.</p><div class="b-sol"><p>$\sqrt{36 + 64} = 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">أي عدد هو مرافق $3 + 2\mathrm{i}$؟</p><div class="b-mc"><button>$-3 + 2\mathrm{i}$</button><button>$3 - 2\mathrm{i}$</button><button>$-3 - 2\mathrm{i}$</button></div><div class="b-sol"><p>الجزء التخيّلي وحده يغيّر إشارته.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="11" data-ph="Re ="><p class="b-q-text">ما الجزء الحقيقي للعدد $(2 - 3\mathrm{i})(4 + \mathrm{i})$؟</p><div class="b-sol"><p>$11 - 10\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="240" data-tol="0.5" data-ph="درجة"><p class="b-q-text">ما عمدة العدد $-1 - \sqrt3\,\mathrm{i}$؟</p><div class="b-sol"><p>$240^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,866" data-tol="0.001" data-ph="Im ="><p class="b-q-text">$x^2 + x + 1 = 0$. ما الجزء التخيّلي الموجب للحلّين (ثلاث منازل عشرية)؟</p><div class="b-sol"><p>$\tfrac{\sqrt3}{2} \approx 0{,}866$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الأعداد التخيّلية</span><span class="b-lab-what">الجزء الحقيقي، الجزء التخيّلي، المستوى</span></span></a>
+        <a class="b-lab" data-lab="mandelbrot-deep" href="../../mandelbrot.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الكسوريات</span><span class="b-lab-what">مجموعتا ماندلبرو وجوليا</span></span></a>
+        <a class="b-lab" href="../mathefos11/exkurse.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كتاب FOS 11 · الأعداد المركّبة</span><span class="b-lab-what">نظرة أخرى في مستوى الأعداد</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · المجال الاختياري وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-ar/zahlen.js"></script>
+<script src="../../js/buch-komplex.js"></script>
+<script src="../../js/buch-ar/komplex.js"></script>
+</body>
+</html>

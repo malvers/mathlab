@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل 4.5 · المتتاليات العددية والنهايات | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="صريحة وتراجعية، الاطّراد، الحدود، النهاية، الدائرة بالصيغة الوسيطية. الفصل 4.5 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 4.5 · مجال التعلّم 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 4.5 · مجال التعلّم 4 · أبريل</p>
+            <h1>المتتاليات العددية والنهايات</h1>
+            <p class="b-hero-lead">أنماط أعواد الثقاب، والفائدة سنة بعد سنة، وطريق ينتصف عند كل خطوة: الأعداد التي تنشأ واحدًا بعد الآخر تكوّن <b>متتالية عددية</b>.
+                ستصف المتتاليات بصيغة صريحة وبصيغة تكرارية، وتدرس هل تتزايد أم تتناقص وهل هي محدودة، وتقترب كثيرًا من أهم مفهوم في التحليل
+                الرياضي: <b>النهاية</b>. وفي الختام يصف وسيط واحد $t$ دائرة كاملة.</p>
+            <div class="b-chips"><span class="b-chip">6 حصص</span><span class="b-chip">درسان</span><span class="b-chip">4 مختبرات</span><span class="b-chip">جسر إلى المرحلة العليا</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["1+1/x"]' data-labels='["aₙ = 1 + 1/n"]' data-lat="[4.2]" data-x="-0.3,10.5" data-y="-0.2,2.4" data-hl="1" data-pts="[[1,2],[2,1.5],[3,1.3333],[4,1.25],[5,1.2],[6,1.1667],[7,1.1429],[8,1.125],[9,1.1111],[10,1.1]]" data-xl="n" data-yl="aₙ" data-h="240" data-aria="حدود المتتالية 1 + 1/n تقترب من النهاية 1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>فهم <b>المتتاليات العددية</b> دوالَّ خاصة، وكتابتها بصيغة <b>صريحة</b> وبصيغة <b>تكرارية</b></li>
+                <li>التعرّف على المتتاليات الحسابية والهندسية</li>
+                <li>دراسة <b>اطّراد</b> المتتاليات و<b>محدوديتها</b>، وتوليد المتتاليات بجداول البيانات أو بنظام CAS</li>
+                <li>وصف <b>نهاية</b> متتالية وصفًا مرئيًا بشريط حول النهاية، والتعرّف على الدائرة <b>بالصيغة الوسيطية</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="19" data-ph="عدد"><p class="b-q-text">ما العدد التالي؟ 3، 7، 11، 15، …</p><div class="b-sol"><p>نضيف 4 دائمًا: 19</p></div></div>
+            <div class="b-q" data-ans="162" data-ph="عدد"><p class="b-q-text">ما العدد التالي؟ 2، 6، 18، 54، …</p><div class="b-sol"><p>نضرب في 3 دائمًا: 162</p></div></div>
+            <div class="b-q" data-ans="0,001" data-ph="عدد"><p class="b-q-text">اكتب $\tfrac{1}{1000}$ عددًا عشريًا.</p><div class="b-sol"><p>$0{,}001$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما العدد التالي؟ 1، 1، 2، 3، 5، 8، …</p><div class="b-mc"><button>11</button><button>12</button><button>13</button></div><div class="b-sol"><p>كل عدد هو مجموع العددين اللذين قبله: $5 + 8 = 13$.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">مربعات أعواد الثقاب</div>
+            <div class="b-text"><p>تُصفّ مربعات من أعواد الثقاب في صف واحد: المربع الواحد يحتاج إلى 4 أعواد، والمربعان إلى 7، والثلاثة إلى 10.</p>
+                <ul><li>كم عودًا نحتاج لـ10 مربعات، وكم لـ$n$ مربعًا؟</li><li>كيف ننتقل من عدد إلى العدد الذي يليه؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ثم 31؟</div>
+            <div class="b-text"><p>ضعوا $n$ نقطة على دائرة، وصِلوا كل نقطة بكل نقطة أخرى. إلى كم منطقة على الأكثر تنقسم مساحة الدائرة؟ عندما $n = 1, 2, 3, 4, 5$ يكون العدد 1، 2، 4، 8، 16.</p>
+                <ul><li>خمّنوا العدد عند 6 نقاط. ثم ارسموا وعدّوا بعناية.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+            <a class="b-lab" data-lab="kreisteilung" href="../../kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تقسيم الدائرة</span><span class="b-lab-what">1، 2، 4، 8، 16، 31</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">النصف دائمًا</div>
+            <div class="b-text"><p>تقفون على بُعد 2 م من جدار، وفي كل خطوة تقطعون نصف المسافة الباقية.</p>
+                <ul><li>كم تبعدون عن الجدار بعد 5 خطوات، وبعد 10 خطوات؟ هل تصلون أبدًا؟</li><li>كم طول طريقكم كله؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="المتتاليات العددية" data-toc-k="1" data-toc-short="1 المتتاليات">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>المتتاليات العددية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في أعواد الثقاب نضيف لكل مربع جديد 3 أعواد: <b>تكراريًا</b> $a_1 = 4$، $a_{n+1} = a_n + 3$. ولـ$n$ مربعًا نحتاج إلى
+                عود واحد للبداية و3 أعواد لكل مربع: <b>صريحًا</b> $a_n = 3n + 1$، أي 31 عودًا لـ10 مربعات. أما في تقسيم الدائرة فيأتي بعد
+                1، 2، 4، 8، 16 العدد 31 لا 32: لا يمكن تخمين متتالية بثقة من حدود قليلة.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المتتاليات العددية</div>
+                <div class="b-text">
+                    <p><b>المتتالية العددية</b> تقابل كل عدد طبيعي $n \geq 1$ بعدد $a_n$، هو <b>الحدّ</b> رقم $n$. إنها دالة مجالها $\{1, 2, 3, \ldots\}$.</p>
+                    <p><b>صريحة:</b> $a_n$ مقدار جبري بدلالة $n$. <b>تكرارية:</b> الحدّ الأول وقاعدة تبيّن كيف ينتج $a_{n+1}$ من $a_n$.</p>
+                    <p><b>حسابية:</b> $a_{n+1} = a_n + d$، إذن $a_n = a_1 + (n - 1)d$ · <b>هندسية:</b> $a_{n+1} = q \cdot a_n$، إذن $a_n = a_1 \cdot q^{n - 1}$</p>
+                    <p><b>متزايدة:</b> $a_{n+1} \geq a_n$ لكل $n$ (وتمامًا: $>$)، والمتناقصة بالمثل. <b>محدودة:</b> يوجد عددان $s$ و$S$ بحيث $s \leq a_n \leq S$ لكل $n$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>جداول البيانات:</b> في A1 العدد 1، وفي A2 <code>=A1+1</code>، وفي B1 الحدّ الأول، وفي B2 القاعدة التكرارية، مثلًا <code>=B1+3</code>، ثم اسحب إلى الأسفل.</p>
+            <p class="b-note"><b>فحص الاطّراد:</b> ادرس الفرق $a_{n+1} - a_n$. إذا كان موجبًا لكل $n$، فالمتتالية متزايدة تمامًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ست متتاليات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر متتالية وعدد الحدود. بالبنفسجي: النهاية، إن وُجدت.</p>
+        <div data-widget="folge"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · الاطّراد والمحدودية</div>
+            <div class="b-text"><p>ادرس $a_n = \tfrac{2n - 1}{n}$.</p></div>
+            <div class="b-sol"><p>الحدود: 1؛ 1,5؛ 1,67؛ 1,75 … بإعادة الكتابة: $a_n = 2 - \tfrac1n$. وبما أن $\tfrac1n$ يصغر كلما كبر $n$، فالمتتالية متزايدة تمامًا.</p>
+                <p><span class="b-res">$1 \leq a_n < 2$</span>: الحدّ الأدنى 1 (الحدّ الأول)، والحدّ الأعلى 2.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · من التكرارية إلى الصريحة</div>
+            <div class="b-text"><p>اكتب بصيغة صريحة واحسب $a_{10}$: أ) $a_1 = 5$، $a_{n+1} = a_n + 4$ &nbsp; ب) $a_1 = 3$، $a_{n+1} = 2a_n$</p></div>
+            <div class="b-sol"><p>أ) حسابية مع $d = 4$: $a_n = 5 + (n - 1) \cdot 4 = 4n + 1$، $a_{10} = 41$.</p>
+                <p>ب) هندسية مع $q = 2$: <span class="b-res">$a_n = 3 \cdot 2^{n - 1}$، $a_{10} = 1536$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب الحدود الخمسة الأولى: أ) $a_n = n^2 - 1$ &nbsp; ب) $a_n = (-1)^n \cdot n$ &nbsp; ج) $a_1 = 2$، $a_{n+1} = 3a_n - 1$</p></div>
+            <div class="b-sol"><p>أ) 0، 3، 8، 15، 24 &nbsp; ب) $-1;\ 2;\ -3;\ 4;\ -5$ &nbsp; ج) 2، 5، 14، 41، 122</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حسابية أم هندسية أم لا هذه ولا تلك؟ اكتب صيغة صريحة إن أمكن. أ) 7، 12، 17، 22 &nbsp; ب) 80، 40، 20، 10 &nbsp; ج) 1، 4، 9، 16</p></div>
+            <div class="b-sol"><p>أ) حسابية، $a_n = 5n + 2$ &nbsp; ب) هندسية، $a_n = 80 \cdot 0{,}5^{n - 1}$ &nbsp; ج) لا هذه ولا تلك، لكن صراحةً $a_n = n^2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس الاطّراد والمحدودية: أ) $a_n = 3 - \tfrac2n$ &nbsp; ب) $a_n = 0{,}8^n$ &nbsp; ج) $a_n = (-1)^n$</p></div>
+            <div class="b-sol"><p>أ) متزايدة تمامًا، $1 \leq a_n < 3$ &nbsp; ب) متناقصة تمامًا، $0 < a_n \leq 0{,}8$ &nbsp; ج) غير مطّردة، ومحدودة بـ$-1$ و$1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تُستثمر 1000 يورو بفائدة 3٪، وفي نهاية كل سنة تُضاف 100 يورو. اكتب متتالية الأرصدة بصيغة تكرارية، واحسب السنوات الثلاث الأولى بجداول البيانات.</p></div>
+            <div class="b-sol"><p>$K_0 = 1000$، $K_{n+1} = 1{,}03 \cdot K_n + 100$ (الخلية: <code>=B2*1,03+100</code>): 1130,00 يورو؛ 1263,90 يورو؛ 1401,82 يورو</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>تقسيم الدائرة: أكبر عدد ممكن من المناطق عند $n$ نقطة هو $a_n = 1 + \binom{n}{2} + \binom{n}{4}$. تحقّق من الصيغة عندما $n = 1$ حتى 6، واحسب $a_7$. ماذا نتعلّم من ذلك عن تخمين المتتاليات؟</p></div>
+            <div class="b-sol"><p>1، 2، 4، 8، 16، 31 و$a_7 = 1 + 21 + 35 = 57$. الحدود الخمسة الأولى تناسب أيضًا $2^{n - 1}$، لكن السادس لا. فالتخمين يجب أن يُبرهَن.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="41" data-ph="a₁₀ ="><p class="b-q-text">$a_n = 4n + 1$. احسب $a_{10}$.</p><div class="b-sol"><p>$41$</p></div></div>
+        <div class="b-q" data-ans="24" data-ph="a₄ ="><p class="b-q-text">$a_n = 3 \cdot 2^{n - 1}$. احسب $a_4$.</p><div class="b-sol"><p>$3 \cdot 8 = 24$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">كيف تسلك $a_n = 3 - \tfrac2n$؟</p><div class="b-mc"><button>متزايدة تمامًا</button><button>متناقصة تمامًا</button><button>غير مطّردة</button></div><div class="b-sol"><p>ما يُطرح يصغر باستمرار.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="النهاية والصيغة الوسيطية" data-toc-k="2" data-toc-short="2 النهاية">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">حصتان</span></div>
+    <h2><span class="b-no">2</span>النهاية والصيغة الوسيطية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بعد $n$ خطوة يبقى بينك وبين الجدار المسافة $d_n = 2 \cdot 0{,}5^n$ متر: بعد 5 خطوات 6,25 سم، وبعد 10 خطوات نحو 2 مم. لن تصل أبدًا،
+                لكنك تقترب من الجدار أكثر من أي مسافة تُعطى لك. وهذا بالضبط ما نعنيه حين نقول: للمتتالية <b>النهاية</b> 0.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · النهاية</div>
+                <div class="b-text">
+                    <p>للمتتالية <b>النهاية</b> $g$ إذا وقعت في كل شريط مهما كان ضيقًا $g - \varepsilon < y < g + \varepsilon$ <b>كل</b> الحدود التالية ابتداءً من دليل ما $n_0$.
+                        ونكتب $\lim\limits_{n \to \infty} a_n = g$، ونسمّي المتتالية <b>متقاربة</b>. والمتتاليات التي ليس لها نهاية تُسمّى متباعدة.</p>
+                    <p>نهايات مهمة: $\tfrac1n \to 0$ و$q^n \to 0$ عندما $-1 < q < 1$. والمتتالية التي نهايتها 0 تُسمّى <b>متتالية صفرية</b>.</p>
+                    <p><b>الصيغة الوسيطية للدائرة:</b> $x = r\cos t$، $y = r\sin t$ حيث $0 \leq t < 2\pi$. وكل قيمة للوسيط $t$ تعطي نقطة من الدائرة.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>النهاية والحدّ:</b> المتتالية التي لها نهاية محدودة دائمًا. لكن الحدّ ليس نهاية: للمتتالية $\tfrac1n$ الحدّ الأدنى $-7$ والنهاية 0، و$(-1)^n$ محدودة، لكن ليس لها نهاية أصلًا.</p>
+            <p class="b-note"><b>نظرة مسبقة:</b> في الصف 11 تصبح النهاية أداة نحسب بها ميل منحنى عند نقطة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الشريط حول النهاية</div>
+        <p class="b-help" style="margin:0 0 12px">ضيّق الشريط. الحدود الخضراء داخله، والحمراء خارجه. والخط البرتقالي يحدّد $n_0$.</p>
+        <div data-widget="epsilonschlauch"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · من أي حدّ؟</div>
+            <div class="b-text"><p>للمتتالية $a_n = \tfrac{n + 1}{n}$ النهاية 1. من أي $n$ تختلف الحدود عن 1 بأقل من $0{,}01$؟</p></div>
+            <div class="b-sol"><p>$\left|\tfrac{n + 1}{n} - 1\right| = \tfrac1n < 0{,}01 \iff n > 100$.</p>
+                <p><span class="b-res">ابتداءً من $n_0 = 101$</span>. وعندما $\varepsilon = 0{,}001$ يكون $n_0 = 1001$، ولكل $\varepsilon$ يوجد دليل كهذا.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · دائرة منسحبة</div>
+            <div class="b-text"><p>اكتب صيغة وسيطية للدائرة التي مركزها $M(2;\ 1)$ ونصف قطرها 3. أي نقطة تقابل $t = \tfrac{\pi}{2}$؟</p></div>
+            <div class="b-sol"><p>$x = 2 + 3\cos t$، $y = 1 + 3\sin t$.</p>
+                <p>$t = \tfrac{\pi}{2}$: <span class="b-res">$(2;\ 4)$</span>، أعلى نقطة في الدائرة.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الدائرة بالصيغة الوسيطية</div>
+        <div data-widget="kreisparameter"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>خمّن النهاية: أ) $\tfrac{1}{n^2}$ &nbsp; ب) $5 + \tfrac1n$ &nbsp; ج) $\tfrac{3n + 1}{n}$ &nbsp; د) $0{,}5^n$ &nbsp; هـ) $2^n$</p></div>
+            <div class="b-sol"><p>أ) 0 &nbsp; ب) 5 &nbsp; ج) $3 + \tfrac1n \to 3$ &nbsp; د) 0 &nbsp; هـ) ليس لها نهاية، فالمتتالية تكبر بلا حدّ</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>من أي $n$ يتحقّق $\left|\tfrac{n + 1}{n} - 1\right| < 0{,}001$؟</p></div>
+            <div class="b-sol"><p>$\tfrac1n < 0{,}001 \iff n > 1000$، أي ابتداءً من $n_0 = 1001$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a_n = 2 - 0{,}8^n$. من أي $n$ تختلف الحدود عن النهاية 2 بأقل من $0{,}01$؟</p></div>
+            <div class="b-hint"><p>حُلّ $0{,}8^n < 0{,}01$ باللوغاريتم من الفصل 4.2.</p></div>
+            <div class="b-sol"><p>$n > \tfrac{\lg 0{,}01}{\lg 0{,}8} \approx 20{,}6$، أي ابتداءً من $n_0 = 21$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اكتب صيغة وسيطية للدائرة التي مركزها نقطة الأصل ونصف قطرها 5، واحسب النقاط المقابلة لـ$t = 0$ و$t = \tfrac{\pi}{2}$ و$t = \tfrac{\pi}{3}$.</p></div>
+            <div class="b-sol"><p>$x = 5\cos t$، $y = 5\sin t$: $(5;\ 0)$، $(0;\ 5)$، $(2{,}5;\ 4{,}33)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>عدّاء (10 م/ث) ينطلق على بُعد 100 م خلف سلحفاة (1 م/ث). حين يصل إلى نقطة انطلاقها تكون قد تقدّمت 10 م، وحين يصل إلى هناك تكون قد تقدّمت 1 م، وهكذا. كم طول طريق العدّاء حتى يلحق بها؟ تحقّق بمعادلة.</p></div>
+            <div class="b-sol"><p>$100 + 10 + 1 + 0{,}1 + \ldots = 111{,}11\ldots$ م، أي $111\tfrac19$ م. المعادلة: $10t = 100 + t \Rightarrow t = \tfrac{100}{9} \approx 11{,}11$ ث، والطريق $\tfrac{1000}{9} \approx 111{,}11$ م. مسافات جزئية لا نهاية لعددها، لكن مجموعها منتهٍ.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="g ="><p class="b-q-text">ما نهاية $a_n = \tfrac{3n + 1}{n}$؟</p><div class="b-sol"><p>$3 + \tfrac1n \to 3$</p></div></div>
+        <div class="b-q" data-ans="101" data-ph="n₀ ="><p class="b-q-text">$a_n = \tfrac{n + 1}{n}$، $\varepsilon = 0{,}01$. من أي $n$ تقع كل الحدود داخل الشريط؟</p><div class="b-sol"><p>$n > 100$: $n_0 = 101$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">لأي $q$ تكون $q^n$ متتالية صفرية؟</p><div class="b-mc"><button>عندما $q > 1$</button><button>عندما $-1 < q < 1$</button><button>عندما $q = 0$ فقط</button></div><div class="b-sol"><p>عندئذٍ يصغر $|q|^n$ إلى أي حدّ نريده.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب متتالية فيبوناتشي ($a_1 = a_2 = 1$، $a_{n+2} = a_{n+1} + a_n$) حتى $a_{10}$، وخارج القسمة $\tfrac{a_{10}}{a_9}$.</p></div>
+            <div class="b-sol"><p>1، 1، 2، 3، 5، 8، 13، 21، 34، 55. $\tfrac{55}{34} \approx 1{,}618$، وهذا يكاد يكون النسبة الذهبية $\tfrac{1 + \sqrt5}{2} \approx 1{,}618$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> أي نوع من المتتاليات يصف النمو الأسّي؟ وما نهاية النمو المحدود $B_n = S - (S - B_0) \cdot (1 - k)^n$ حيث $0 < k < 1$؟</p></div>
+            <div class="b-sol"><p>متتالية هندسية. وفي النمو المحدود تكون $(1 - k)^n$ متتالية صفرية، إذن $B_n \to S$: الحدّ الأعلى هو النهاية.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>طريقة هيرون لحساب $\sqrt3$: $a_1 = 2$، $a_{n+1} = \tfrac12\left(a_n + \tfrac{3}{a_n}\right)$. احسب $a_2$ حتى $a_4$، وقارن بـ$\sqrt3$.</p></div>
+            <div class="b-sol"><p>$a_2 = 1{,}75$، $a_3 \approx 1{,}732143$، $a_4 \approx 1{,}7320508$. $\sqrt3 \approx 1{,}7320508$: الحدّ $a_4$ وحده صحيح حتى سبع منازل عشرية.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>متتالية المجاميع الجزئية $s_n = 1 + \tfrac12 + \tfrac14 + \ldots + \tfrac{1}{2^{n - 1}}$ يمكن كتابتها $s_n = 2 - \tfrac{1}{2^{n - 1}}$. ما نهايتها؟ ومن أي $n$ يكون $s_n > 1{,}999$؟</p></div>
+            <div class="b-sol"><p>النهاية 2. $\tfrac{1}{2^{n - 1}} < 0{,}001 \iff 2^{n - 1} > 1000 \iff n - 1 \geq 10$: ابتداءً من $n = 11$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: أخيل والسلحفاة" data-toc-k="ر" data-toc-short="زينون">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">الفلسفة والرياضيات</span></div>
+    <h2>أخيل والسلحفاة</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>ابتكر الفيلسوف اليوناني زينون الإيلي في القرن الخامس قبل الميلاد لغزًا نوقش أكثر من ألفي سنة: أخيل السريع
+                لا يستطيع أبدًا أن يلحق بسلحفاة بطيئة سبقته بمسافة. فحين يصل إلى حيث كانت، تكون قد تقدّمت قليلًا، وهكذا دائمًا،
+                مرات لا نهاية لها.</p>
+            <p>نقل أرسطو هذه الحجة واعترض عليها. وتشرح رياضيات المتتاليات والنهايات موضع المغالطة: مسافات جزئية لا نهاية لعددها
+                يمكن أن يكون طولها معًا <b>منتهيًا</b>. ففي التمرين 10 يكون المجموع $100 + 10 + 1 + \ldots = 111\tfrac19$ مترًا، ومجموع الأزمنة الجزئية $11\tfrac19$ ثانية.
+                وبعدها يصبح أخيل في المقدّمة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> أرسطو: «الطبيعة» (الفيزياء)، الكتاب السادس، الفصل 9 (239b)، حيث تُعرض حجة «أخيل» وتُدحَض.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>المتتاليات</h4><p>صريحة: $a_n$ مقدار جبري، وتكرارية: الحدّ الأول وقاعدة.</p></div>
+        <div><p>أعواد الثقاب: $a_n = 3n + 1$، $a_{n+1} = a_n + 3$</p></div></div>
+    <div class="b-rueck"><div><h4>الحسابية والهندسية</h4><p>$a_n = a_1 + (n - 1)d$؛ $a_n = a_1 \cdot q^{n - 1}$</p></div>
+        <div><p>$a_1 = 3$، $q = 2$: $a_{10} = 1536$</p></div></div>
+    <div class="b-rueck"><div><h4>الاطّراد والمحدودية</h4><p>ادرس الفرق $a_{n+1} - a_n$. والحدّان $s \leq a_n \leq S$.</p></div>
+        <div><p>$2 - \tfrac1n$: متزايدة، $1 \leq a_n < 2$</p></div></div>
+    <div class="b-rueck"><div><h4>النهاية</h4><p>ابتداءً من دليل ما $n_0$ تقع كل الحدود في الشريط $\varepsilon$ حول $g$، لكل $\varepsilon > 0$.</p></div>
+        <div><p>$\tfrac{n + 1}{n} \to 1$، وعندما $\varepsilon = 0{,}01$ ابتداءً من $n_0 = 101$</p></div></div>
+    <div class="b-rueck"><div><h4>الصيغة الوسيطية</h4><p>الدائرة: $x = r\cos t$، $y = r\sin t$، منسحبةً بالمركز.</p></div>
+        <div><p>$M(2;\ 1)$، $r = 3$: $x = 2 + 3\cos t$، $y = 1 + 3\sin t$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="102" data-ph="a₂₀ ="><p class="b-q-text">7، 12، 17، 22، … احسب $a_{20}$.</p><div class="b-sol"><p>$a_n = 5n + 2$، $a_{20} = 102$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="g ="><p class="b-q-text">ما نهاية $5 + \tfrac1n$؟</p><div class="b-sol"><p>$5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$a_1 = 3$، $a_{n+1} = 2a_n$. بأي صيغة كُتبت هذه المتتالية؟</p><div class="b-mc"><button>صريحة</button><button>تكرارية</button><button>نهاية</button></div><div class="b-sol"><p>كل حدّ ينتج من الحدّ الذي قبله.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="21" data-ph="n₀ ="><p class="b-q-text">$a_n = 2 - 0{,}8^n$، $\varepsilon = 0{,}01$. من أي $n$ تقع كل الحدود داخل الشريط؟</p><div class="b-sol"><p>$n > 20{,}6$: $n_0 = 21$</p></div></div>
+            <div class="b-q" data-ans="1401,82" data-tol="0.01" data-ph="يورو"><p class="b-q-text">$K_0 = 1000$، $K_{n+1} = 1{,}03 \cdot K_n + 100$. احسب $K_3$ (منزلتان عشريتان).</p><div class="b-sol"><p>1130,00 ← 1263,90 ← 1401,82</p></div></div>
+            <div class="b-q" data-ans="111,11" data-tol="0.01" data-ph="متر"><p class="b-q-text">$100 + 10 + 1 + 0{,}1 + \ldots$: ما قيمة هذا المجموع اللانهائي (منزلتان عشريتان)؟</p><div class="b-sol"><p>$111{,}11\ldots = \tfrac{1000}{9}$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر فيبوناتشي</span><span class="b-lab-what">التكرار والنسبة الذهبية</span></span></a>
+        <a class="b-lab" data-lab="collatz" href="../../collatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كولاتز</span><span class="b-lab-what">متتالية تكرارية غامضة</span></span></a>
+        <a class="b-lab" data-lab="kreisteilung" href="../../tours/kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">جولة: ثم 31</span><span class="b-lab-what">جولة حيّة في تقسيم الدائرة</span></span></a>
+        <a class="b-lab" data-lab="lissajous" href="../../lissajous.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ليساجو</span><span class="b-lab-what">منحنيات بالصيغة الوسيطية</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · مجال التعلّم 4 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-folgen.js"></script>
+<script src="../../js/buch-ar/folgen.js"></script>
+</body>
+</html>

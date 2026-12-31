@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل 4.2 · الدوال اللوغاريتمية والمعادلات الأسّية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التمثيل البياني والخصائص، المعادلات الأسّية، زمن التضاعف وعمر النصف. الفصل 4.2 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 4.2 · مجال التعلّم 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 4.2 · مجال التعلّم 4 · مارس</p>
+            <h1>الدوال اللوغاريتمية والمعادلات الأسّية</h1>
+            <p class="b-hero-lead">شدّة الصوت بالديسيبل، والزلازل على مقياس ريختر، وعمر قطعة أثرية: حيث تمتدّ الكميات عبر قوى كثيرة للعدد 10، يساعد اللوغاريتم.
+                ستتعرّف إلى <b>الدوال اللوغاريتمية</b> وخصائصها، وتحلّ <b>المعادلات الأسّية</b> التي تنشأ في النمو والاضمحلال،
+                أخيرًا دون تجربة.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">3 مختبرات</span><span class="b-chip">العلوم الطبيعية</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["log2(x)","log10(x)","log(x)/log(0.5)"]' data-labels='["log₂ x","lg x","log₀,₅ x"]' data-lat="[5.4,6.6,5.6]" data-x="-0.6,8" data-y="-3.2,3.4" data-h="240" data-aria="ثلاث دوال لوغاريتمية: للأساس 2 و10 و0,5"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>وصف التمثيل البياني <b>لالدوال اللوغاريتمية</b> وخصائصها: المجال، صفر الدالة، الخط المقارب، الاطّراد</li>
+                <li>استعمال العلاقة <b>بالدالة الأسّية</b> والتعرّف على تأثير الوسطاء</li>
+                <li>حلّ <b>المعادلات الأسّية</b> بأخذ اللوغاريتم</li>
+                <li>حساب <b>زمن التضاعف</b> و<b>عمر النصف</b>، وفحص الحلول في سياق المسألة</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="3" data-ph="عدد"><p class="b-q-text">احسب $\log_2 8$.</p><div class="b-sol"><p>$2^3 = 8$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="عدد"><p class="b-q-text">احسب $\lg 1$.</p><div class="b-sol"><p>$10^0 = 1$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">حُلّ $2^x = 16$.</p><div class="b-sol"><p>$x = 4$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">أي دالة هي الدالة العكسية للدالة $y = 2^x$؟</p><div class="b-mc"><button>$y = \log_2 x$</button><button>$y = x^2$</button><button>$y = \sqrt{x}$</button></div><div class="b-sol"><p>اللوغاريتم يعكس رفع العدد إلى قوة.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ما مدى ارتفاع الصوت العالي؟</div>
+            <div class="b-text"><p>للمحادثة نحو 60 ديسيبل، ولمطرقة الهواء المضغوط 90 ديسيبل. لكن شدّة صوت المطرقة ليست مرة ونصفًا، بل ألف مرة.</p>
+                <ul><li>اكتشفوا كيف بُني مقياس الديسيبل. ماذا تعني زيادة 10 ديسيبل؟</li><li>لماذا لا نستعمل مقياسًا عاديًا؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">التمثيل البياني المنعكس</div>
+            <div class="b-text"><p>ارسموا التمثيل البياني للدالة $y = 2^x$ عندما $-3 \leq x \leq 3$، واعكسوه في المستقيم $y = x$.</p>
+                <ul><li>اقرأوا نقاطًا من الصورة المنعكسة. أي دالة هذه؟ أين تقطع المحورين، وأين تنتهي؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">متى يصبح المبلغ ضعفين؟</div>
+            <div class="b-text"><p>يُستثمر رصيد بفائدة 2٪ أو 3٪ أو 6٪ في السنة.</p>
+                <ul><li>بعد كم سنة يتضاعف في كل حالة؟ جرّبوا بالآلة الحاسبة.</li><li>اقسموا 72 على معدل الفائدة. ماذا تلاحظون؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">النمو بالأسس</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الدوال اللوغاريتمية" data-toc-k="1" data-toc-short="1 الدوال">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>الدوال اللوغاريتمية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>عند عكس $y = 2^x$ في $y = x$ تصبح $(0;\ 1)$ النقطة $(1;\ 0)$، و$(1;\ 2)$ النقطة $(2;\ 1)$، و$(3;\ 8)$ النقطة $(8;\ 3)$.
+                والخط المقارب الأفقي $y = 0$ يصبح الخط المقارب الرأسي $x = 0$. والصورة المنعكسة هي التمثيل البياني للدالة $y = \log_2 x$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدوال اللوغاريتمية</div>
+                <div class="b-text">
+                    <p>الدالة $f(x) = \log_a x$ ($a > 0$، $a \neq 1$) هي الدالة العكسية للدالة $y = a^x$. وهي معرّفة فقط عندما $x > 0$، وتأخذ كل قيمة حقيقية.</p>
+                    <p>صفرها $x = 1$، والنقطة $(a;\ 1)$ عليها، ومحور $y$ <b>خط مقارب</b> رأسي. وعندما $a > 1$ تكون $f$ متزايدة تمامًا، وعندما $0 < a < 1$ متناقصة.</p>
+                    <p>$\log_{1/a} x = -\log_a x$: التمثيلان البيانيان للأساسين $a$ و$\tfrac1a$ متناظران حول محور $x$.</p>
+                    <p>في $f(x) = \log_a(x - d) + e$ يكون المجال $x > d$ والخط المقارب $x = d$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بطيئة، لكنها غير محدودة:</b> $\log_2 x$ لا تبلغ 20 إلا عند أكثر من مليون. ومع ذلك تصبح في وقت ما أكبر من أي عدد.</p>
+            <p class="b-note"><b>المقاييس اللوغاريتمية:</b> الديسيبل، ومقياس ريختر، والرقم الهيدروجيني pH، وسطوع النجوم. والخطوة الواحدة على المقياس تعني <b>عاملًا</b> ثابتًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الدالة اللوغاريتمية</div>
+        <p class="b-help" style="margin:0 0 12px">غيّر الأساس والانسحاب. ما دام لا انسحاب، ترى أيضًا بخط متقطّع الدالة الأسّية، أي الصورة المنعكسة في $y = x$.</p>
+        <div data-widget="logfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · تحديد الخصائص</div>
+            <div class="b-text"><p>ادرس الدالة $f(x) = \log_2(x + 3) - 1$.</p></div>
+            <div class="b-sol"><p>المجال $x > -3$، والخط المقارب $x = -3$. صفر الدالة: $\log_2(x + 3) = 1 \Rightarrow x + 3 = 2 \Rightarrow x = -1$.</p>
+                <p>محور $y$: $f(0) = \log_2 3 - 1 \approx 0{,}58$. <span class="b-res">متزايدة تمامًا، وصفرها $-1$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · الديسيبل</div>
+            <div class="b-text"><p>مستوى الصوت $L = 10 \cdot \lg\tfrac{I}{I_0}$ ديسيبل، حيث $I_0$ أضعف شدّة مسموعة. بكم يرتفع المستوى إذا تضاعفت الشدّة؟</p></div>
+            <div class="b-sol"><p>$10 \cdot \lg\tfrac{2I}{I_0} = 10 \cdot \lg 2 + 10 \cdot \lg\tfrac{I}{I_0}$.</p>
+                <p>يرتفع المستوى بمقدار <span class="b-res">$10 \cdot \lg 2 \approx 3$ ديسيبل</span>، أيًّا كان ارتفاع الصوت من قبل.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أنشئ جدول قيم للدالة $y = \log_2 x$ عندما $x = \tfrac14, \tfrac12, 1, 2, 4, 8$، وارسم التمثيل البياني.</p></div>
+            <div class="b-sol"><p>$-2$، $-1$، $0$، $1$، $2$، $3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب المجال وصفر الدالة والخط المقارب: أ) $\log_3 x$ &nbsp; ب) $\lg(x - 2)$ &nbsp; ج) $\log_2 x + 1$ &nbsp; د) $\log_{0{,}5} x$</p></div>
+            <div class="b-sol"><p>أ) $x > 0$، $1$، $x = 0$ &nbsp; ب) $x > 2$، $3$، $x = 2$ &nbsp; ج) $x > 0$، $\tfrac12$، $x = 0$ &nbsp; د) $x > 0$، $1$، $x = 0$، متناقصة</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بيّن بتغيير الأساس أن $\log_{0{,}5} x = -\log_2 x$. ماذا يعني ذلك للتمثيلين البيانيين؟</p></div>
+            <div class="b-sol"><p>$\log_{0{,}5} x = \tfrac{\lg x}{\lg 0{,}5} = \tfrac{\lg x}{-\lg 2} = -\log_2 x$. التمثيلان البيانيان متناظران حول محور $x$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>للمحادثة 60 ديسيبل، ولمطرقة الهواء المضغوط 90 ديسيبل. كم مرة تكبر الشدّة عند المطرقة؟ وتعمل جزّازتا عشب معًا، لكل منهما 70 ديسيبل. كم يكون مستوى الصوت؟</p></div>
+            <div class="b-sol"><p>أكثر بـ30 ديسيبل: $10^{30/10} = 10^3$، أي ألف مرة. الشدّة المضاعفة: $70 + 3 = 73$ ديسيبل، لا 140 ديسيبل.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لأي $x$ يكون $\log_2 x > 10$؟ ولأي $x$ يكون $\log_2 x = 20$؟ ماذا يقول ذلك عن نمو الدالة اللوغاريتمية؟</p></div>
+            <div class="b-sol"><p>$x > 2^{10} = 1024$. و$\log_2 x = 20$ عندما $x = 2^{20} = 1\,048\,576$. الدالة تنمو ببطء شديد، لكن بلا حدّ.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">أين صفر الدالة $f(x) = \lg(x - 2)$؟</p><div class="b-sol"><p>$x - 2 = 1$، إذن $x = 3$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">أين صفر الدالة $f(x) = \log_2(x + 3) - 1$؟</p><div class="b-sol"><p>$x + 3 = 2$، إذن $x = -1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">لأي $x$ تكون $f(x) = \log_a x$ معرّفة؟</p><div class="b-mc"><button>لكل $x$ حقيقي</button><button>عندما $x > 0$</button><button>عندما $x \geq 1$</button></div><div class="b-sol"><p>الأعداد الموجبة وحدها لها لوغاريتم.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="المعادلات الأسّية" data-toc-k="2" data-toc-short="2 المعادلات">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>المعادلات الأسّية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>2000 يورو مودعة بفائدة 3٪. متى تصبح 3000 يورو؟ من $2000 \cdot 1{,}03^t = 3000$ ينتج $1{,}03^t = 1{,}5$، إذن $t = \tfrac{\lg 1{,}5}{\lg 1{,}03} \approx 13{,}7$.
+                وبما أن الفائدة تُضاف سنويًا، يتحقّق الهدف بعد <b>14 سنة</b>. وما كان في الفصل 1.1 تجربةً أصبح الآن حسابًا.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · حلّ المعادلات الأسّية</div>
+                <div class="b-text">
+                    <p><b>1.</b> اجعل القوة وحدها في طرف: $b^x = c$. <b>2.</b> خذ اللوغاريتم: $x = \log_b c = \dfrac{\lg c}{\lg b}$. <b>3.</b> تحقّق من الحل ومن سياق المسألة.</p>
+                    <p>إذا كانت في الطرفين قوى، نأخذ لوغاريتم الطرفين ونحلّ بالنسبة إلى $x$ بقوانين اللوغاريتمات.</p>
+                    <p><b>زمن التضاعف</b> في $B(t) = B_0 \cdot q^t$: $T_D = \dfrac{\lg 2}{\lg q}$ · <b>عمر النصف</b>: $T_H = \dfrac{\lg 0{,}5}{\lg q}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>قاعدة الـ72:</b> عند نمو بنسبة $p\,\%$ تتضاعف الكمية بعد نحو $\tfrac{72}{p}$ خطوة. المزيد في الفصل 5.</p>
+            <p class="b-note"><b>التقريب المعقول:</b> إذا كانت الفائدة تُضاف سنويًا فقط، نقرّب إلى الأعلى. أما في الاضمحلال المستمر فيمكن أن يكون الجواب $9{,}3$ ساعة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · متى يتحقّق الهدف؟</div>
+        <p class="b-help" style="margin:0 0 12px">اختر موقفًا واسحب القيمة المستهدفة. تُحَلّ المعادلة خطوةً خطوة باللوغاريتم.</p>
+        <div data-widget="expanwendung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الترتيب أولًا</div>
+            <div class="b-text"><p>حُلّ $5 \cdot 2^x - 3 = 37$.</p></div>
+            <div class="b-sol"><p>$5 \cdot 2^x = 40 \Rightarrow 2^x = 8$.</p>
+                <p><span class="b-res">$x = \log_2 8 = 3$</span>. التحقق: $5 \cdot 8 - 3 = 37$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · طريقة الكربون المشع</div>
+            <div class="b-text"><p>في قطعة خشب أثرية بقي 30٪ فقط من الكربون-14 الأصلي. عمر النصف 5730 سنة. كم عمر الخشب؟</p></div>
+            <div class="b-sol"><p>$0{,}5^{t/5730} = 0{,}3 \Rightarrow \tfrac{t}{5730} = \tfrac{\lg 0{,}3}{\lg 0{,}5} \approx 1{,}737$.</p>
+                <p><span class="b-res">$t \approx 9950$ سنة</span>، أي نحو 10&nbsp;000 سنة.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حُلّ دون آلة حاسبة: أ) $3^x = 81$ &nbsp; ب) $10^x = 0{,}001$ &nbsp; ج) $2^{x - 1} = 32$ &nbsp; د) $4^x = 8$</p></div>
+            <div class="b-hint"><p>في د) اكتب الطرفين قوتين للعدد 2.</p></div>
+            <div class="b-sol"><p>أ) $4$ &nbsp; ب) $-3$ &nbsp; ج) $x - 1 = 5$، $x = 6$ &nbsp; د) $2^{2x} = 2^3$، $x = 1{,}5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حُلّ بالآلة الحاسبة: أ) $7^x = 100$ &nbsp; ب) $3 \cdot 1{,}2^x = 15$ &nbsp; ج) $500 \cdot 0{,}9^x = 100$</p></div>
+            <div class="b-sol"><p>أ) $x \approx 2{,}367$ &nbsp; ب) $1{,}2^x = 5$، $x \approx 8{,}827$ &nbsp; ج) $0{,}9^x = 0{,}2$، $x \approx 15{,}28$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>احسب زمن التضاعف عند نمو سنوي بنسبة 2٪ و5٪ و7٪، وقارن بالقاعدة التقريبية $\tfrac{72}{p}$.</p></div>
+            <div class="b-sol"><p>$\tfrac{\lg 2}{\lg 1{,}02} \approx 35{,}0$، $\;14{,}2$، $\;10{,}2$ سنة. القاعدة التقريبية: 36 و14,4 و10,3. وهي مناسبة جدًا عند معدلات الفائدة الصغيرة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يفكّك الجسم 20٪ من المادة الفعّالة لدواء (400 ملغ) كل ساعة. متى يبقى في الجسم أقل من 50 ملغ؟ وكم عمر النصف؟</p></div>
+            <div class="b-sol"><p>$400 \cdot 0{,}8^t = 50 \Rightarrow 0{,}8^t = 0{,}125 \Rightarrow t \approx 9{,}3$ ساعة. عمر النصف $\tfrac{\lg 0{,}5}{\lg 0{,}8} \approx 3{,}1$ ساعة.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>مزرعة البكتيريا A تنمو وفق $1000 \cdot 1{,}5^t$، والمزرعة B وفق $5000 \cdot 1{,}2^t$ ($t$ بالساعات). متى تتساويان؟</p></div>
+            <div class="b-sol"><p>$1000 \cdot 1{,}5^t = 5000 \cdot 1{,}2^t \Rightarrow \left(\tfrac{1{,}5}{1{,}2}\right)^t = 5 \Rightarrow 1{,}25^t = 5 \Rightarrow t = \tfrac{\lg 5}{\lg 1{,}25} \approx 7{,}2$ ساعة</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">حُلّ $2^{x - 1} = 32$.</p><div class="b-sol"><p>$x - 1 = 5$، $x = 6$</p></div></div>
+        <div class="b-q" data-ans="14,21" data-tol="0.01" data-ph="سنوات"><p class="b-q-text">كم زمن التضاعف عند 5٪ في السنة (منزلتان عشريتان)؟</p><div class="b-sol"><p>$\tfrac{\lg 2}{\lg 1{,}05} \approx 14{,}21$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">ما الخطوة الأولى في $3 \cdot 1{,}2^x = 15$؟</p><div class="b-mc"><button>أخذ اللوغاريتم فورًا</button><button>القسمة على 3</button><button>إخراج $x$ عاملًا مشتركًا</button></div><div class="b-sol"><p>اجعل القوة وحدها أولًا: $1{,}2^x = 5$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>الرقم الهيدروجيني $\text{pH} = -\lg c$، حيث $c$ تركيز أيونات الهيدروجين بوحدة مول/ل. كم مرة يكبر $c$ عند pH 3 عنه عند pH 5؟</p></div>
+            <div class="b-sol"><p>$10^{-3} \div 10^{-5} = 100$: أشدّ حموضة بمئة مرة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> افترض أن سكان العالم البالغ عددهم 7,8 مليار يزدادون بنسبة 1٪ في السنة. متى يصبحون 10 مليارات؟</p></div>
+            <div class="b-sol"><p>$7{,}8 \cdot 1{,}01^t = 10 \Rightarrow t = \tfrac{\lg(10/7{,}8)}{\lg 1{,}01} \approx 25$ سنة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حُلّ $2^x = 3^{x - 1}$.</p></div>
+            <div class="b-sol"><p>$x\lg 2 = (x - 1)\lg 3 \Rightarrow x(\lg 3 - \lg 2) = \lg 3 \Rightarrow x = \tfrac{\lg 3}{\lg 1{,}5} \approx 2{,}71$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بتبسيط، قوة الزلزال $M = \lg\tfrac{A}{A_0}$ حيث $A$ سعة انحراف مخطّط الزلازل. كم مرة تكبر سعة الانحراف عند القوة 7 عنها عند القوة 5؟ والطاقة المنطلقة تزداد عند كل درجة بنحو العامل $10^{1{,}5}$. كم مرة تكبر الطاقة إذن؟</p></div>
+            <div class="b-sol"><p>سعة الانحراف: $10^2 = 100$ مرة. الطاقة: $\left(10^{1{,}5}\right)^2 = 10^3$، أي نحو 1000 مرة.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: مقياس ريختر" data-toc-k="ر" data-toc-short="مقياس ريختر">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">الجيوفيزياء</span></div>
+    <h2>مقياس ريختر</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في بداية ثلاثينيات القرن العشرين كان على مختبر علم الزلازل في باسادينا أن يسجّل كل زلازل جنوب كاليفورنيا في فهرس. وحتى ذلك الحين كانت الزلازل توصف
+                بنتائجها فقط، مثل «النوافذ تهتزّ» أو «البيوت تنهار». وأراد عالم الزلازل تشارلز ريختر عددًا يمكن قراءته من منحنيات مخطّطات الزلازل.</p>
+            <p>المشكلة: سعات الانحراف تمتدّ من الصغيرة جدًا إلى الهائلة، عبر قوى كثيرة للعدد 10. لذلك أخذ ريختر <b>لوغاريتم</b> أكبر انحراف.
+                واقترح زميله هاري وود اسم «القوة» (Magnitude). ونشر ريختر المقياس عام 1935. واليوم يستعمل علماء الزلازل مقاييس محسَّنة للقوة،
+                لكن المبدأ بقي: درجة واحدة إضافية تعني انحرافًا أكبر بعشر مرات.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Charles F. Richter: „An Instrumental Earthquake Magnitude Scale“, Bulletin of the Seismological Society of America 25 (1935), Nr. 1, S. 1–32.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الدالة اللوغاريتمية</h4><p>$f(x) = \log_a x$: فقط عندما $x > 0$، وصفرها 1، وخطها المقارب $x = 0$.</p></div>
+        <div><p>$\log_2 x$: $(1;\ 0)$، $(2;\ 1)$، $(8;\ 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>الاطّراد والوسطاء</h4><p>$a > 1$ متزايدة، $0 < a < 1$ متناقصة. $\log_a(x - d) + e$: الخط المقارب $x = d$.</p></div>
+        <div><p>$\log_2(x + 3) - 1$: صفرها $-1$</p></div></div>
+    <div class="b-rueck"><div><h4>المعادلة الأسّية</h4><p>اعزل القوة، ثم خذ اللوغاريتم: $b^x = c \Rightarrow x = \tfrac{\lg c}{\lg b}$.</p></div>
+        <div><p>$3 \cdot 1{,}2^x = 15$: $x \approx 8{,}83$</p></div></div>
+    <div class="b-rueck"><div><h4>التضاعف والتنصيف</h4><p>$T_D = \tfrac{\lg 2}{\lg q}$، $T_H = \tfrac{\lg 0{,}5}{\lg q}$</p></div>
+        <div><p>5٪: $T_D \approx 14{,}2$ سنة</p></div></div>
+    <div class="b-rueck"><div><h4>المقاييس اللوغاريتمية</h4><p>الخطوة الواحدة على المقياس عامل ثابت.</p></div>
+        <div><p>$+3$ ديسيبل: شدّة مضاعفة؛ $+1$ درجة قوة: انحراف أكبر بعشر مرات</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">احسب $\log_2 \tfrac14$.</p><div class="b-sol"><p>$2^{-2} = \tfrac14$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما الخط المقارب للدالة $f(x) = \lg(x - 2)$؟</p><div class="b-mc"><button>$y = 0$</button><button>$x = 0$</button><button>$x = 2$</button></div><div class="b-sol"><p>منسحبة وحدتين إلى اليمين.</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="x ="><p class="b-q-text">حُلّ $4^x = 8$.</p><div class="b-sol"><p>$2^{2x} = 2^3$، $x = 1{,}5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="2,367" data-tol="0.001" data-ph="x ="><p class="b-q-text">حُلّ $7^x = 100$ (ثلاث منازل عشرية).</p><div class="b-sol"><p>$\tfrac{2}{\lg 7} \approx 2{,}367$</p></div></div>
+            <div class="b-q" data-ans="9953" data-tol="5" data-ph="سنوات"><p class="b-q-text">بقي 30٪ من الكربون-14، وعمر النصف 5730 سنة. كم عمر القطعة الأثرية (بالسنوات الكاملة)؟</p><div class="b-sol"><p>$5730 \cdot \tfrac{\lg 0{,}3}{\lg 0{,}5} \approx 9953$ سنة</p></div></div>
+            <div class="b-q" data-ans="7,21" data-tol="0.01" data-ph="ساعات"><p class="b-q-text">$1000 \cdot 1{,}5^t = 5000 \cdot 1{,}2^t$. احسب $t$ (منزلتان عشريتان).</p><div class="b-sol"><p>$\tfrac{\lg 5}{\lg 1{,}25} \approx 7{,}21$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">الأُسس والنمو</span></span></a>
+        <a class="b-lab" href="../mathe11/lb3-6.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كتاب BGY 11 · اللوغاريتم</span><span class="b-lab-what">مزيد من المعادلات الأسّية</span></span></a>
+        <a class="b-lab" href="../mathe11/lb3-2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كتاب BGY 11 · النمو</span><span class="b-lab-what">النمو والاضمحلال</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · مجال التعلّم 4 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-ar/exponential.js"></script>
+</body>
+</html>

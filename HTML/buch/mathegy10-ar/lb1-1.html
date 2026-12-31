@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل 1.1 · النمو والدوال الأسّية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="خطي، أسّي، محدود، تكراري وصريح، الوسطاء والانحدار. الفصل 1.1 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.1 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.1 · مجال التعلّم 1 · أغسطس · سبتمبر</p>
+            <h1>النمو والدوال الأسّية</h1>
+            <p class="b-hero-lead">حصّالة تمتلئ أسبوعًا بعد أسبوع بالمبلغ نفسه، ومزرعة بكتيريا تنمو ساعةً بعد ساعة <b>بالعامل</b> نفسه،
+                ومشروب بارد يقترب من درجة حرارة الغرفة دون أن يتجاوزها أبدًا. ستتعلّم أن تميّز بين هذه العمليات، وأن تصفها بصيغة <b>تكرارية</b>
+                وبصيغة <b>صريحة</b>، وأن تقرّب بيانات القياس <b>بدالة أسّية</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">3 دروس</span><span class="b-chip">3 مختبرات</span><span class="b-chip">الاستدامة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["50*1.25^x","50+25*x"]' data-labels='["أسّي","خطي"]' data-lat="[6.2,7.6]" data-x="-0.5,10.5" data-y="-20,520" data-xl="t" data-yl="B" data-h="240" data-aria="النمو الخطي والنمو الأسّي بالقيمة الابتدائية نفسها"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>التمييز بين النمو <b>الخطي</b> و<b>الأسّي</b> و<b>المحدود</b> و<b>اللوجستي</b> من الجداول والتمثيلات البيانية</li>
+                <li>وصف عمليات النمو والاضمحلال بصيغة <b>تكرارية</b> وبصيغة <b>صريحة</b>، وتحديد عامل النمو وتفسيره</li>
+                <li>الحساب <b>بعمر النصف</b> و<b>زمن التضاعف</b></li>
+                <li>وصف تأثير الوسطاء في $f(x) = a \cdot b^x$، وتقريب بيانات القياس <b>بالانحدار الأسّي</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="210" data-ph="عدد"><p class="b-q-text">احسب $1{,}05 \cdot 200$.</p><div class="b-sol"><p>$210$، أي $200$ زائد $5\,\%$.</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="يورو"><p class="b-q-text">ينخفض سعر كنزة ثمنها 80 يورو بنسبة 25٪. كم يصبح ثمنها؟</p><div class="b-sol"><p>$80 \cdot 0{,}75 = 60$ يورو</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="عدد"><p class="b-q-text">احسب $2^5$.</p><div class="b-sol"><p>$2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">في أي عامل نضرب عند زيادة بنسبة 4٪؟</p><div class="b-mc"><button>$0{,}04$</button><button>$1{,}04$</button><button>$1{,}4$</button></div><div class="b-sol"><p>$100\,\% + 4\,\% = 104\,\% = 1{,}04$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">كيف ينمو الشيء؟</div>
+            <div class="b-text"><p>أربع سلاسل قياسات، كلّ منها بالفاصل الزمني نفسه:</p>
+                <ul><li>A: 3، 7، 11، 15؛ B: 3، 6، 12، 24؛ C: 10، 15، 17,5، 18,75؛ D: 1، 4، 9، 16</li>
+                    <li>احسبوا الفروق وخوارج القسمة بين كل قيمتين متتاليتين. ماذا تلاحظون؟ كيف تستمر كل سلسلة؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+            <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">محاكاة العدوى</span><span class="b-lab-what">انتشار حتى حدّ معيّن</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">رقعة الشطرنج</div>
+            <div class="b-text"><p>نضع على المربع الأول من رقعة الشطرنج حبة قمح، وعلى كل مربع تالٍ ضعف ما على المربع الذي قبله.</p>
+                <ul><li>كم حبة على المربع العاشر، وكم على المربع الرابع والستين؟</li><li>تزن الحبة نحو 0,05 غ. بعد كم مربعًا يصبح على الرقعة طن واحد كله؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">الشاي يبرد</div>
+            <div class="b-text"><p>صبّوا ماءً ساخنًا في كوب، وقيسوا درجة الحرارة كل 5 دقائق مدة 30 دقيقة.</p>
+                <ul><li>هل تنخفض درجة الحرارة بانتظام؟ احسبوا أيضًا الفرق عن درجة حرارة الغرفة، ثم خوارج القسمة لهذه الفروق.</li><li>متى يصبح الشاي صالحًا للشرب (نحو 60 °س)؟</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="عمليات النمو والاضمحلال" data-toc-k="1" data-toc-short="1 العمليات">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>عمليات النمو والاضمحلال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>سلسلة القياسات A من الاستكشاف تزيد في كل خطوة بمقدار <b>4</b>، والسلسلة B <b>تتضاعف</b> في كل خطوة.
+                أما في C فتصغر الزيادة باستمرار: 5، ثم 2,5، ثم 1,25. البُعد عن 20 ينتصف في كل مرة، والقيم تقترب من 20 أكثر فأكثر.
+                وD هي الأعداد المربعة، فلا الفروق ثابتة ولا خوارج القسمة.</p></div></div>
+            <div class="b-text"><p>يمكن وصف كثير من العمليات خطوةً بعد خطوة: الكمية الجديدة $B_{n+1}$ تنتج من الكمية القديمة $B_n$.
+                والطريقة التي <b>تنتج</b> بها هي التي تحدّد نموذج النمو.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · نماذج النمو</div>
+                <div class="b-text">
+                    <p><b>خطي:</b> $B_{n+1} = B_n + d$. في كل خطوة يُضاف <b>المقدار نفسه</b>، والفروق ثابتة.</p>
+                    <p><b>أسّي:</b> $B_{n+1} = q \cdot B_n$. في كل خطوة نضرب في <b>العامل نفسه</b>، وخوارج القسمة ثابتة.
+                        $q > 1$ يعني نموًا، و$0 < q < 1$ يعني اضمحلالًا. عند زيادة بنسبة $p\,\%$ يكون $q = 1 + \tfrac{p}{100}$، وعند نقصان بنسبة $p\,\%$ يكون $q = 1 - \tfrac{p}{100}$.</p>
+                    <p><b>محدود:</b> $B_{n+1} = B_n + k \cdot (S - B_n)$. البُعد عن <b>الحدّ الأعلى</b> $S$ يتقلّص في كل خطوة بالنسبة $k$.</p>
+                    <p><b>لوجستي:</b> $B_{n+1} = B_n + k \cdot B_n \cdot (S - B_n)$. في البداية أسّي تقريبًا، ثم يكبحه الحدّ الأعلى.</p>
+                    <p>في النموذج الأسّي يكون <b>زمن التضاعف</b> (عند النمو) و<b>عمر النصف</b> (عند الاضمحلال) دائمًا بالطول نفسه، أيًّا كانت لحظة البدء.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>اختبار سريع:</b> إذا تساوت الفروق فالنمو خطي. وإذا تساوت خوارج القسمة فهو أسّي.</p>
+            <p class="b-note"><b>غير محدود أم محدود؟</b> النمو الخطي والنمو الأسّي يتجاوزان كل حدّ. أما في الطبيعة فيصطدم كل نمو تقريبًا بحدّ ما في وقت ما: المكان، الغذاء، المشترون والمشتريات.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · أربعة نماذج للنمو</div>
+        <p class="b-help" style="margin:0 0 12px">اختر نموذجًا وغيّر الكمية الابتدائية والوسيط والحدّ الأعلى. النقاط هي الكميات بعد كل خطوة.</p>
+        <div data-widget="wachstumsmodell"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · التعرّف على النموذج</div>
+            <div class="b-text"><p>تُقاس كمية كل ساعة: 400، 340، 289، 245,65. أي نموذج يناسبها؟ كم تكون الكمية بعد الساعة التالية؟</p></div>
+            <div class="b-sol"><p>الفروق: $-60$، $-51$، $-43{,}35$، ليست ثابتة. خوارج القسمة: $\tfrac{340}{400} = \tfrac{289}{340} = \tfrac{245{,}65}{289} = 0{,}85$.</p>
+                <p>نقصان أسّي بنسبة 15٪ في الساعة، أي <span class="b-res">$245{,}65 \cdot 0{,}85 \approx 208{,}80$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · النمو المحدود</div>
+            <div class="b-text"><p>يخرج مشروب من الثلاجة بدرجة 6 °س، ودرجة حرارة الغرفة 22 °س. في كل دقيقة يتقلّص البُعد عن درجة حرارة الغرفة بنسبة 15٪. كم تكون درجة حرارته بعد 1 و2 و10 دقائق؟</p></div>
+            <div class="b-sol"><p>$B_1 = 6 + 0{,}15 \cdot (22 - 6) = 8{,}4$، $\;B_2 = 8{,}4 + 0{,}15 \cdot 13{,}6 = 10{,}44$.</p>
+                <p>البُعد $16$ يُضرب كل دقيقة في $0{,}85$: $B_n = 22 - 16 \cdot 0{,}85^n$، أي <span class="b-res">$B_{10} \approx 18{,}85$ °س</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>خطي أم أسّي أم لا هذا ولا ذاك؟ أ) 5، 8، 11، 14 &nbsp; ب) 2، 6، 18، 54 &nbsp; ج) 100، 90، 81، 72,9 &nbsp; د) 1، 4، 9، 16</p></div>
+            <div class="b-sol"><p>أ) خطي، $d = 3$ &nbsp; ب) أسّي، $q = 3$ &nbsp; ج) أسّي، $q = 0{,}9$ &nbsp; د) لا هذا ولا ذاك: أعداد مربعة</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>800 بكتيريا تتكاثر بنسبة 25٪ في الساعة. كم يصبح عددها بعد ساعة وساعتين وثلاث ساعات؟</p></div>
+            <div class="b-sol"><p>$q = 1{,}25$: 1000 و1250 و1562,5، أي نحو 1563 بكتيريا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>عمر النصف لليود-131 هو 8 أيام. كم يبقى من 120 ملغ بعد 8 و16 و24 و40 يومًا؟</p></div>
+            <div class="b-hint"><p>40 يومًا تساوي خمس مرات عمر النصف.</p></div>
+            <div class="b-sol"><p>60 ملغ، 30 ملغ، 15 ملغ و$120 \cdot 0{,}5^5 = 3{,}75$ ملغ.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تتّسع بحيرة لـ1000 سمكة على الأكثر. يُطلق فيها 200 سمكة، ويتقلّص البُعد عن الحدّ الأعلى بنسبة 20٪ كل سنة. احسب العدد بعد سنة وبعد سنتين، واكتب صيغة صريحة. كم سمكة تكون بعد خمس سنوات؟</p></div>
+            <div class="b-sol"><p>$B_1 = 200 + 0{,}2 \cdot 800 = 360$، $\;B_2 = 360 + 0{,}2 \cdot 640 = 488$. $\;B_n = 1000 - 800 \cdot 0{,}8^n$، $\;B_5 \approx 738$ سمكة.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>زنبقة ماء تضاعف مساحتها كل يوم، وبعد 30 يومًا تغطي البركة كلها. متى كانت البركة مغطاة إلى النصف، ومتى إلى الربع؟ ومتى تقريبًا كانت مغطاة بنسبة 1٪ فقط؟</p></div>
+            <div class="b-sol"><p>النصف في اليوم 29، والربع في اليوم 28. في اليوم 23 تكون النسبة $2^{-7} \approx 0{,}8\,\%$، وفي اليوم 24 تكون $2^{-6} \approx 1{,}6\,\%$: <span class="b-res">بين اليوم 23 واليوم 24</span>. فمن 1٪ حتى التغطية الكاملة لا يمرّ حتى 7 أيام.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="q ="><p class="b-q-text">ما عامل النمو في المتتالية 2، 6، 18، 54؟</p><div class="b-sol"><p>$\tfrac62 = \tfrac{18}{6} = 3$</p></div></div>
+        <div class="b-q" data-ans="450" data-ph="عدد"><p class="b-q-text">كمية قدرها 500 تنقص في كل خطوة بنسبة 10٪. كم تصبح بعد خطوة واحدة؟</p><div class="b-sol"><p>$500 \cdot 0{,}9 = 450$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">البُعد عن حدّ معيّن ينتصف في كل خطوة. أي نموذج هذا؟</p><div class="b-mc"><button>خطي</button><button>أسّي</button><button>محدود</button></div><div class="b-sol"><p>نمو محدود مع $k = 0{,}5$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الدوال الأسّية والنمو" data-toc-k="2" data-toc-short="2 الأسّي">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>الدوال الأسّية والنمو</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>على رقعة الشطرنج لدينا بصيغة تكرارية $a_1 = 1$ و$a_{n+1} = 2 \cdot a_n$. ومن يريد أن يعرف المربع الرابع والستين، عليه أن يضاعف 63 مرة.
+                والأسرع هو الصيغة <b>الصريحة</b>: على المربع $n$ توجد $a_n = 2^{n-1}$ حبة، وعلى المربع الرابع والستين إذن $2^{63} \approx 9{,}2 \cdot 10^{18}$.</p></div></div>
+            <div class="b-text"><p>الصيغة الصريحة دالة في الزمن: الأُس هو المتغيّر. وتُسمّى هذه الدوال <b>دوالّ أسّية</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · النمو الأسّي</div>
+                <div class="b-text">
+                    <p>الدالة $f(x) = a \cdot b^x$ حيث $a \neq 0$ و$b > 0$ و$b \neq 1$ تُسمّى <b>دالة أسّية</b>.</p>
+                    <p>النمو الأسّي: <b>تكراريًا</b> $B_{n+1} = q \cdot B_n$ مع القيمة الابتدائية $B_0$ · <b>صريحًا</b> $B(t) = B_0 \cdot q^t$</p>
+                    <p>نحصل على <b>عامل النمو</b> من قيمتين متتاليتين، $q = \tfrac{B(t + 1)}{B(t)}$، أو عبر $n$ خطوة: $q = \sqrt[n]{\tfrac{B_n}{B_0}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>انتبه:</b> 3٪ في السنة لا تعطي بعد عشر سنوات 30٪، بل $1{,}03^{10} \approx 1{,}344$، أي أكثر من 34٪ بقليل. فالزيادات نفسها تُحتسب عليها الفائدة أيضًا.</p>
+            <p class="b-note"><b>تكرارية أم صريحة؟</b> الصيغة التكرارية مثالية لجداول البيانات (<code>=B2*1,03</code>)، والصريحة لقيمة واحدة بعيدة في المستقبل.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الخطي في مواجهة الأسّي</div>
+        <p class="b-help" style="margin:0 0 12px">في البداية يتقدّم المستقيم غالبًا. مدّد المدة الزمنية وشاهد من يفوز في النهاية.</p>
+        <div data-widget="wachstum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · كتابة الصيغة الصريحة</div>
+            <div class="b-text"><p>يسكن مدينةً 48&nbsp;000 نسمة، ويزداد عدد سكانها بنسبة 1,5٪ في السنة. كم يصبح العدد بعد 10 سنوات؟ ومتى يتضاعف؟</p></div>
+            <div class="b-sol"><p>$E(t) = 48\,000 \cdot 1{,}015^t$، أي $E(10) \approx 55\,706$.</p>
+                <p>بالتجربة: $1{,}015^{46} \approx 1{,}98$ و$1{,}015^{47} \approx 2{,}01$. يتضاعف العدد بعد <span class="b-res">نحو 47 سنة</span>. وفي الفصل 4.2 نحسب ذلك دون تجربة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · العامل من قيمتين</div>
+            <div class="b-text"><p>ينمو رصيد بالفائدة المركّبة في 5 سنوات من 2000 يورو إلى 2433,31 يورو. ما معدل الفائدة؟</p></div>
+            <div class="b-sol"><p>$q^5 = \tfrac{2433{,}31}{2000} \approx 1{,}2167$، إذن $q = \sqrt[5]{1{,}2167} \approx 1{,}04$.</p>
+                <p>معدل الفائدة <span class="b-res">4٪ في السنة</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب عامل النمو: أ) $+7\,\%$ &nbsp; ب) $-12\,\%$ &nbsp; ج) $+100\,\%$ &nbsp; د) $-0{,}5\,\%$</p></div>
+            <div class="b-sol"><p>أ) $1{,}07$ &nbsp; ب) $0{,}88$ &nbsp; ج) $2$ &nbsp; د) $0{,}995$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب بصيغة صريحة واحسب $B_4$: أ) $B_0 = 50$، $B_{n+1} = 1{,}2 \cdot B_n$ &nbsp; ب) $B_0 = 3000$، $B_{n+1} = 0{,}75 \cdot B_n$</p></div>
+            <div class="b-sol"><p>أ) $B_n = 50 \cdot 1{,}2^n$، $B_4 = 103{,}68$ &nbsp; ب) $B_n = 3000 \cdot 0{,}75^n$، $B_4 \approx 949{,}22$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>رقعة الشطرنج: كم حبة على المربع العاشر وعلى المربع العشرين؟ وكم حبة على الرقعة كلها؟</p></div>
+            <div class="b-hint"><p>$1 + 2 + 4 + \ldots + 2^{63}$ أصغر بمقدار 1 من قوة العدد 2 التالية.</p></div>
+            <div class="b-sol"><p>$2^9 = 512$، $2^{19} = 524\,288$. المجموع $2^{64} - 1 \approx 1{,}8 \cdot 10^{19}$ حبة، وبوزن 0,05 غ للحبة يكون ذلك نحو 1000 مليار طن.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>هاتف ذكي ثمنه 900 يورو يخسر 30٪ من قيمته كل سنة. كم تكون قيمته بعد 3 سنوات؟ وبعد كم سنة تصبح قيمته أقل من 100 يورو؟</p></div>
+            <div class="b-sol"><p>$900 \cdot 0{,}7^3 = 308{,}70$ يورو. $900 \cdot 0{,}7^6 \approx 105{,}88$ يورو و$900 \cdot 0{,}7^7 \approx 74{,}12$ يورو: بعد <span class="b-res">7 سنوات</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>التطوّر العالمي:</b> في عام 1960 عاش على الأرض نحو 3,0 مليار إنسان، وفي عام 2020 نحو 7,8 مليار. أوجد عامل النمو السنوي المتوسط. ماذا ينتج لعام 2050 إذا استمر النمو نفسه؟</p></div>
+            <div class="b-sol"><p>$q = \sqrt[60]{\tfrac{7{,}8}{3{,}0}} \approx 1{,}016$، أي نحو 1,6٪ في السنة. $7{,}8 \cdot 1{,}016^{30} \approx 12{,}6$ مليار.
+                أما الأمم المتحدة فتتوقّع لعام 2050 نحو 9,7 مليار (World Population Prospects 2022)، لأن معدلات الولادة تنخفض: فالنمو لم يعد أسّيًا منذ زمن طويل.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="0,88" data-ph="q ="><p class="b-q-text">ما العامل المقابل لنقصان بنسبة 12٪؟</p><div class="b-sol"><p>$1 - 0{,}12 = 0{,}88$</p></div></div>
+        <div class="b-q" data-ans="72" data-ph="عدد"><p class="b-q-text">$B(t) = 50 \cdot 1{,}2^t$. احسب $B(2)$.</p><div class="b-sol"><p>$50 \cdot 1{,}44 = 72$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$B_0 = 3000$ و$B_{n+1} = 0{,}75 \cdot B_n$. أي صيغة صريحة صحيحة؟</p><div class="b-mc"><button>$B_n = 3000 - 0{,}75n$</button><button>$B_n = 3000 \cdot 0{,}75^n$</button><button>$B_n = 0{,}75 \cdot 3000^n$</button></div><div class="b-sol"><p>القيمة الابتدائية تقف أمام القوة، والعامل في الأساس.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="الوسطاء والانحدار" data-toc-k="3" data-toc-short="3 الانحدار">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">بأدوات مساعدة · 4 حصص</span></div>
+    <h2><span class="b-no">3</span>الوسطاء والانحدار</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في تجربة الشاي من الاستكشاف تنخفض درجة الحرارة في البداية بسرعة، ثم ببطء. أما <b>الفرق</b> عن درجة حرارة الغرفة 20 °س
+                فيتقلّص كل 5 دقائق بالعامل نفسه تقريبًا، نحو $0{,}77$. هذا اضمحلال أسّي، والانحدار يعطي الدالة المناسبة.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · وسطاء الدالة f(x) = a · b<sup>x</sup></div>
+                <div class="b-text">
+                    <p>$a = f(0)$ هي <b>القيمة الابتدائية</b>، والتمثيل البياني يقطع محور $y$ في $(0;\ a)$. و$b$ هو العامل في كل خطوة: $b > 1$ متزايدة، $0 < b < 1$ متناقصة.</p>
+                    <p>محور $x$ <b>خط مقارب أفقي</b>. وفي $f(x) = a \cdot b^x + c$ يكون الخط المقارب هو المستقيم $y = c$. والتمثيلان البيانيان لـ$b^x$ و$\left(\tfrac1b\right)^x$ متناظران حول محور $y$.</p>
+                    <p>عبر نقطتين $(x_1;\ y_1)$ و$(x_2;\ y_2)$: $b^{x_2 - x_1} = \tfrac{y_2}{y_1}$، ثم $a = \tfrac{y_1}{b^{x_1}}$.</p>
+                    <p><b>الانحدار الأسّي</b> بالآلة الحاسبة البيانية (GTR) أو بنظام CAS: يجد $a$ و$b$ بحيث يناسب المنحنى جميع قيم القياس قدر الإمكان. تحقّق أولًا: هل خوارج القسمة ثابتة تقريبًا؟</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <div class="b-box b-widget" style="margin:0 0 12px; padding:10px">
+                <div data-widget="graph" data-fns='["2^x","0.5^x","3*2^x"]' data-labels='["2ˣ","0,5ˣ","3×2ˣ"]' data-lat="[1.75,-2.6,0.55]" data-x="-3.5,3.5" data-y="-0.5,7" data-h="200" data-aria="التمثيلات البيانية للدوال 2 أُس x و0,5 أُس x و3 في 2 أُس x"></div>
+            </div>
+            <p class="b-note"><b>حدود النموذج:</b> الانحدار يصف قيم القياس. أما بعيدًا عن قيم القياس (الاستقراء الخارجي) فقد يخطئ خطأً فادحًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الانحدار</div>
+        <p class="b-help" style="margin:0 0 12px">اختر «التبريد» أو «سكان العالم» وقارن بين النماذج. يمكن تحريك نقاط القياس.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · عبر نقطتين</div>
+            <div class="b-text"><p>التمثيل البياني للدالة $f(x) = a \cdot b^x$ يمرّ بالنقطتين $P(1;\ 6)$ و$Q(3;\ 24)$. أوجد $a$ و$b$.</p></div>
+            <div class="b-sol"><p>$\tfrac{a \cdot b^3}{a \cdot b^1} = b^2 = \tfrac{24}{6} = 4$، إذن $b = 2$ (الأساس موجب). $a = \tfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">$f(x) = 3 \cdot 2^x$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · الشاي بالآلة الحاسبة البيانية</div>
+            <div class="b-text"><p>الفرق عن درجة حرارة الغرفة (20 °س) كل 5 دقائق: 70، 55، 42، 33، 25، 19، 15 درجة. متى تصبح درجة حرارة الشاي 60 °س؟</p></div>
+            <div class="b-sol"><p>الانحدار الأسّي: $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$، أي $T(t) \approx 20 + 70{,}7 \cdot 0{,}949^t$.</p>
+                <p>60 °س تعني $\Delta T = 40$. بالتجربة أو من التمثيل البياني: <span class="b-res">بعد نحو 11 دقيقة</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب نقطة التقاطع مع محور $y$ والخط المقارب. هل التمثيل البياني متزايد أم متناقص؟ أ) $2^x$ &nbsp; ب) $0{,}5^x$ &nbsp; ج) $3 \cdot 2^x$ &nbsp; د) $2^x - 1$</p></div>
+            <div class="b-sol"><p>أ) $(0;\ 1)$، $y = 0$، متزايد &nbsp; ب) $(0;\ 1)$، $y = 0$، متناقص &nbsp; ج) $(0;\ 3)$، $y = 0$، متزايد &nbsp; د) $(0;\ 0)$، $y = -1$، متزايد</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تمثيل بياني أسّي يمرّ بالنقطتين $(0;\ 5)$ و$(1;\ 15)$. ما الدالة؟</p></div>
+            <div class="b-sol"><p>$a = 5$، $b = \tfrac{15}{5} = 3$: $f(x) = 5 \cdot 3^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد $f(x) = a \cdot b^x$ المارّة بالنقطتين أ) $(2;\ 12)$ و$(4;\ 48)$ &nbsp; ب) $(1;\ 80)$ و$(3;\ 20)$.</p></div>
+            <div class="b-sol"><p>أ) $b^2 = 4$، $b = 2$، $a = \tfrac{12}{4} = 3$: $f(x) = 3 \cdot 2^x$ &nbsp; ب) $b^2 = \tfrac14$، $b = 0{,}5$، $a = 160$: $f(x) = 160 \cdot 0{,}5^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لتطبيق ما في الأشهر الأولى 12 و18 و27 و41 و61 و91 ألف مستخدمة ومستخدم. تحقّق بخوارج القسمة هل يناسبه النمو الأسّي، وأوجد بالآلة الحاسبة البيانية دالة انحدار.</p></div>
+            <div class="b-sol"><p>خوارج القسمة: $1{,}5$، $1{,}5$، $1{,}52$، $1{,}49$، $1{,}49$، ثابتة تقريبًا. الانحدار: $f(t) \approx 12{,}0 \cdot 1{,}50^t$ (الأشهر منذ الإطلاق، بالآلاف).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>الانحدار الأسّي لسكان العالم من 1950 إلى 2020 (في الأداة التفاعلية: «سكان العالم») يتنبّأ لعام 2050 بنحو 13,7 مليار. قارن ذلك بتوقّع الأمم المتحدة البالغ نحو 9,7 مليار، واذكر أسباب الفرق.</p></div>
+            <div class="b-sol"><p>الانحدار يمدّ النمو بنحو 1,7٪ في السنة دون تغيير. لكن معدل النمو ينخفض في الواقع منذ ستينيات القرن العشرين (عدد أطفال أقل لكل امرأة). والنموذج المحدود أو اللوجستي يناسب أكثر على المدى الطويل. <b>الاستقراء الخارجي محفوف بالمخاطر.</b></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">$f(x) = a \cdot b^x$ تمرّ بالنقطتين $(0;\ 5)$ و$(1;\ 15)$. كم تساوي $b$؟</p><div class="b-sol"><p>$b = \tfrac{15}{5} = 3$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="f(3) ="><p class="b-q-text">احسب $f(3)$ للدالة $f(x) = 160 \cdot 0{,}5^x$.</p><div class="b-sol"><p>$160 \cdot \tfrac18 = 20$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">ما الخط المقارب الأفقي للدالة $f(x) = 2^x + 3$؟</p><div class="b-mc"><button>$y = 0$</button><button>$y = 2$</button><button>$y = 3$</button></div><div class="b-sol"><p>التمثيل البياني كله منسحب 3 وحدات إلى الأعلى.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>عمر النصف للكربون-14 هو 5730 سنة. كم بالمئة من الكربون-14 الأصلي يبقى بعد 11&nbsp;460 سنة وبعد 17&nbsp;190 سنة؟</p></div>
+            <div class="b-sol"><p>مرتان عمر النصف: 25٪. ثلاث مرات عمر النصف: 12,5٪.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالصف 9:</b> بيّن بقوانين القوى أن $0{,}5^x = 2^{-x}$. ماذا ينتج من ذلك للتمثيلين البيانيين لـ$2^x$ و$0{,}5^x$؟</p></div>
+            <div class="b-sol"><p>$0{,}5^x = \left(2^{-1}\right)^x = 2^{-x}$. التمثيل البياني لـ$0{,}5^x$ ينتج من التمثيل البياني لـ$2^x$ إذا استبدلنا $x$ بـ$-x$: انعكاس في محور $y$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لعبة جديدة للهاتف الذكي يمكن أن تصل في ألتيا، وهي بلدة صغيرة في إسبانيا، إلى 20&nbsp;000 شخص على الأكثر. في البداية لا يلعبها أحد، وكل أسبوع ينضمّ 30٪ ممن لم يلعبوها بعد. احسب الأسابيع الثلاثة الأولى. بعد كم أسبوعًا يلعبها 90٪ على الأقل؟</p></div>
+            <div class="b-sol"><p>6000، 10&nbsp;200، 13&nbsp;140. $B_n = 20\,000 - 20\,000 \cdot 0{,}7^n$. ‏90٪ تعني $0{,}7^n \leq 0{,}1$: $0{,}7^6 \approx 0{,}118$، $0{,}7^7 \approx 0{,}082$، أي بعد <span class="b-res">7 أسابيع</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>إشاعة في مدرسة فيها 800 طالبة وطالب: في البداية يعرفها 10، ونموذج لوجستي مع $k = 0{,}0008$. أنشئ جدولًا (جداول البيانات: <code>=B2+0,0008*B2*(800-B2)</code>). من أي يوم يعرفها أكثر من النصف؟</p></div>
+            <div class="b-sol"><p>16,32؛ 26,55؛ 42,98؛ 69,01؛ 109,37؛ 169,79؛ 255,40؛ 366,67؛ 493,78 … في <span class="b-res">اليوم التاسع</span> يكون العدد نحو 494، أي أكثر من 400. وبعد ذلك ينمو العدد ببطء متزايد نحو 800.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: حدود النمو" data-toc-k="ر" data-toc-short="الحدود">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">التنمية المستدامة</span></div>
+    <h2>حدود النمو</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في عام 1972 صدر بتكليف من نادي روما تقرير نوقش في العالم كله: «حدود النمو». كان فريق بقيادة دونيلا ودينيس ميدوز
+                في معهد ماساتشوستس للتقنية قد حسب بنموذج حاسوبي كيف ينمو السكان والإنتاج الصناعي والغذاء
+                والمواد الخام والتلوّث البيئي معًا.</p>
+            <p>الفكرة الأساسية رياضية: النمو الأسّي في عالم محدود يصطدم بحدّ، و<b>فجأةً</b>. ويشرح الكتاب ذلك
+                بزنبقة الماء من التمرين 5: من ينتظر حتى تتغطّى نصف البركة، لا يبقى له إلا يوم واحد. وهل يتحوّل النمو عندئذٍ بهدوء إلى نمو محدود،
+                أم يتجاوز الحدّ وينهار؟ هذا يتوقّف على مدى التبكير في التصدّي له.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Donella H. Meadows, Dennis L. Meadows, Jørgen Randers, William W. Behrens III: „The Limits to Growth“, Universe Books, New York 1972. بالألمانية: „Die Grenzen des Wachstums. Bericht des Club of Rome zur Lage der Menschheit“, Deutsche Verlags-Anstalt, Stuttgart 1972.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الخطي والأسّي</h4><p>خطي: فروق متساوية، $B_{n+1} = B_n + d$. أسّي: خوارج قسمة متساوية، $B_{n+1} = q \cdot B_n$.</p></div>
+        <div><p>5، 8، 11، 14: $d = 3$؛ 2، 6، 18، 54: $q = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>المحدود واللوجستي</h4><p>البُعد عن الحدّ الأعلى $S$ يتقلّص: $B_{n+1} = B_n + k(S - B_n)$. اللوجستي: $B_{n+1} = B_n + k B_n (S - B_n)$.</p></div>
+        <div><p>$B_n = 22 - 16 \cdot 0{,}85^n$: المشروب يقترب من 22 °س</p></div></div>
+    <div class="b-rueck"><div><h4>الصيغة الصريحة</h4><p>$B(t) = B_0 \cdot q^t$ حيث $q = 1 \pm \tfrac{p}{100}$. عمر النصف وزمن التضاعف ثابتان.</p></div>
+        <div><p>$48\,000 \cdot 1{,}015^{10} \approx 55\,706$</p></div></div>
+    <div class="b-rueck"><div><h4>الوسطاء</h4><p>$f(x) = a \cdot b^x$: $a = f(0)$، و$b$ العامل في كل خطوة، والخط المقارب $y = 0$ (ومع $+ c$: $y = c$).</p></div>
+        <div><p>عبر $(1;\ 6)$ و$(3;\ 24)$: $f(x) = 3 \cdot 2^x$</p></div></div>
+    <div class="b-rueck"><div><h4>الانحدار</h4><p>تحقّق من خوارج القسمة أولًا، ثم طابِق بالآلة الحاسبة البيانية. واحذر عند الاستقراء الخارجي.</p></div>
+        <div><p>الشاي: $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="1,07" data-ph="q ="><p class="b-q-text">ما عامل النمو المقابل لزيادة بنسبة 7٪؟</p><div class="b-sol"><p>$1 + 0{,}07 = 1{,}07$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="ملغ"><p class="b-q-text">120 ملغ، وعمر النصف 8 أيام. كم يبقى بعد 24 يومًا؟</p><div class="b-sol"><p>ثلاث مرات عمر النصف: $120 \cdot \tfrac18 = 15$ ملغ</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">أي متتالية تتغيّر أسّيًا؟</p><div class="b-mc"><button>100، 90، 81، 72,9</button><button>5، 8، 11، 14</button><button>1، 4، 9، 16</button></div><div class="b-sol"><p>خارج قسمة ثابت $0{,}9$ (نقصان أسّي).</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="308,70" data-tol="0.01" data-ph="يورو"><p class="b-q-text">900 يورو تخسر 30٪ من قيمتها كل سنة. كم يورو تبقى بعد 3 سنوات؟</p><div class="b-sol"><p>$900 \cdot 0{,}7^3 = 308{,}70$ يورو</p></div></div>
+            <div class="b-q" data-ans="738" data-tol="1" data-ph="عدد الأسماك"><p class="b-q-text">$B_n = 1000 - 800 \cdot 0{,}8^n$. كم سمكة تكون بعد 5 سنوات (مقرّبًا)؟</p><div class="b-sol"><p>$1000 - 800 \cdot 0{,}32768 \approx 738$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="بالمئة"><p class="b-q-text">2000 يورو تصبح بالفائدة المركّبة في 5 سنوات 2433,31 يورو. كم بالمئة الفائدة في السنة؟</p><div class="b-sol"><p>$\sqrt[5]{1{,}2167} \approx 1{,}04$: 4٪</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">الأُسس والنمو</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">محاكاة العدوى</span><span class="b-lab-what">الانتشار حتى الحدّ</span></span></a>
+        <a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر فيبوناتشي</span><span class="b-lab-what">النمو العضوي، النسبة الذهبية</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-ar/exponential.js"></script>
+</body>
+</html>
