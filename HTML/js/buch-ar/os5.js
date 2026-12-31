@@ -175,6 +175,8 @@ window.BuchAR && BuchAR.add('os5', {
         // book ar-1 mathe5-ar:
         // division: ÷ for a division between numbers (as the Arabic books write it); a scale or ratio "1 : n" stays
         [/(\d[\d\u202f]*(?:,\d+)?|\)) : (?=[\d(])/g, (m, a) => a === '1' ? m : a + ' ÷ '],
+        // the written division (buildDiv): the cell after the dividend's digits starts with the sign, ": 7 = 142" → "÷ 7 = 142"
+        [/(<td class="os5-r">): (?=\d)/g, '$1÷ '],
         // buildAdd … buildDiv (schriftlichos5): the bold place before every step, the steps, "(الباقي 2)" for the remainder
         ...(() => {
             const NOM = { Tausendstel: 'الأجزاء من ألف', Hundertstel: 'الأجزاء من مئة', Zehntel: 'الأجزاء من عشرة', Einer: 'الآحاد', Zehner: 'العشرات',
@@ -191,7 +193,9 @@ window.BuchAR && BuchAR.add('os5', {
             // "منزلة واحدة، منزلتان، 3 منازل، 12 منزلة"
             const places = n => +n === 1 ? 'منزلة واحدة' : +n === 2 ? 'منزلتين' : +n <= 10 ? n + ' منازل' : n + ' منزلة';
             return [
-                [new RegExp('<b>(' + alt(NOM) + '):</b>', 'g'), (m, p) => '<b>' + NOM[p] + ':</b>'],
+                // U+200F first: the bold place is an isolate (unicode-bidi: plaintext on b), the calculation after it as well,
+                // so without a strong letter outside them the line would run left to right ("الآلاف: 4 − 1 = 3" on the left)
+                [new RegExp('<b>(' + alt(NOM) + '):</b>', 'g'), (m, p) => '\u200f<b>' + NOM[p] + ':</b>'],
                 [new RegExp('(\\d+) ist kleiner als (\\d+)\\. Entbündle: (.*?)\\. (?=\\d)', 'g'), (m, x, y, ch) => x + ' أصغر من ' + y + '. استلف: ' +
                     ch.replace(new RegExp('1 (' + alt(ONE) + ') → 10 (' + alt(TEN) + ')', 'g'), (z, a, b) => '1 ' + ONE[a] + ' ← 10 ' + TEN[b])
                         .replace(/, dann /g, '، ثم ') + '. '],
