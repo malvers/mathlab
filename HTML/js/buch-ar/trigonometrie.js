@@ -130,8 +130,8 @@ window.BuchAR && BuchAR.add('trigonometrie', {
         // messkurve: the unit after the distance of the markers (h, min, s, Jahre) and after the amplitude (m, mV)
         [/\$ (h|min|s|Jahre)<\/b>/g, (m, u) => '$ ' + ({ h: 'ساعة', min: 'دقيقة', s: 'ثانية', Jahre: 'سنة' })[u] + '</b>'],
         [/\$ (m|mV)<\/p>/g, (m, u) => '$ ' + ({ m: 'م', mV: 'ملّي فولت' })[u] + '</p>'],
-        // dreieck-hero (motif vermessung): the canvas label "50 m"
-        [/^(\d+) m$/, '$1\u00a0م'],
+        // dreieck-hero (motif vermessung): the canvas label "50 m" (U+200F first: the canvas draws left to right, «م ٥٠» otherwise)
+        [/^(\d+) m$/, '\u200f$1\u00a0م'],
         // (end ar-11)
 
         // book ar-24b pruefung-ar:
