@@ -47,7 +47,8 @@ window.BuchAR && BuchAR.add('os6', {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-1 mathe5-ar:
         // wuerfelbauos6: "<b>7</b> مكعبات · الحجم $7$ سم³ · المساحة الكلية $30$ سم²"
-        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, '<b>$1</b> مكعبات · الحجم $$'],
+        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + (+n === 1 ? 'مكعب' : +n === 2 ? 'مكعبان' :
+            +n % 100 >= 3 && +n % 100 <= 10 ? 'مكعبات' : 'مكعبًا') + ' · الحجم $'],
         [/\$ · Oberfläche \$/g, '$$ · المساحة الكلية $$'],
         // a unit at the end of a formula goes behind it, outside TeX ("$7$ سم³"), so a right-to-left sentence reads
         // number, then unit; inside a formula it stays in \text{…}
