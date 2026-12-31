@@ -228,6 +228,8 @@ window.BuchAR && BuchAR.add('stochastik', {
             'نتيجة الاختبار إيجابية عند <b>$1</b> من 10\u00a0000 شخص – لكن <b>$2</b> منهم فقط مرضى فعلًا.'],
         // stichprobe: "250 Stichproben vom Umfang 50 · letzte: $h = 0,32$ (gold)" (no counted noun after a changing number)
         [/([\d\u202f\u00a0]+) Stichproben? vom Umfang (\d+) · letzte: (\$[^$]*\$) \(gold\)/g, 'عدد العيّنات: $1، حجم كل منها $2، الأخيرة: $3 (بالذهبي)'],
+        // signifikanztest: "$H_1\colon p > 0{,}5$ · $n = 50$" - a "·" after a digit reads like ٠, so the Arabic comma
+        [/\$ · \$n = /g, '$$، $$n = '],
         // signifikanztest: the Arabic comma between the two formulas "$n = 50$, $\alpha = 5\,\%$" (only after $n = …$)
         [/(\$n = \d+\$), (\$\\alpha = )/g, '$1، $2'],
         // signifikanztest: the rejection region "\{32, \ldots, 50\}" with semicolons (a comma between Arabic-Indic digits reads as a decimal comma)
