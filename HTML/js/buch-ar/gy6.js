@@ -421,7 +421,7 @@ window.BuchAR && BuchAR.add('gy6', {
                 n + ' ' + (+n >= 3 && +n <= 10 ? 'أعداد' : 'عددًا') + ' (' + list.replace(/, /g, '، ') + ').' + (more ? ' والمضاعفات الأصغر مثل $' + w + '$ شُطبت من قبل.' : '')],
         [/Schon \$([^$]*)\$ ist größer als 100\. Alles, was noch übrig ist, ist eine Primzahl\. <b>Fertig: 25 Primzahlen bis 100\.<\/b>/g,
             (m, x) => 'حتى $' + x + '$ أكبر من 100. كل ما بقي عدد أولي. <b>انتهى: 25 عددًا أوليًا حتى 100.</b>'],
-        [/Gefunden: (\d+) Primzahlen\. Gestrichen: /g, (m, n) => 'وجدنا ' + n + ' ' + (+n >= 3 && +n <= 10 ? 'أعداد أولية' : +n === 1 ? 'عددًا أوليًا واحدًا' : +n === 2 ? 'عددين أوليين' : 'عددًا أوليًا') + '. المشطوب: '],
+        [/Gefunden: (\d+) Primzahlen\. Gestrichen: /g, 'عدد الأعداد الأولية الموجودة: $1. المشطوب: '],
         // sieb6: the Arabic comma between the coloured labels ("مضاعفات 2، مضاعفات 3، …"; the labels are already words here)
         [/(\u0003\d+\u0004<\/span>), (?=<span)/g, '$1، '],
         // primfaktor6: the name of the tree, the pair of numbers with a semicolon (ق.م.أ(12; 18) = 6, notation.md)
