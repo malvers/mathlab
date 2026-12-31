@@ -78,8 +78,9 @@ window.BuchAR && BuchAR.add('geometrie', {
         ['$ und $c \\cdot p', '$ و$c \\cdot p'], ['$ und $c \\cdot q', '$ و$c \\cdot q'], ['$ und $p \\cdot q', '$ و$p \\cdot q'],
         // trigo (an Arabic word in \text of a widget formula: one term per \text, so its letters stay in order)
         ['\\text{Gegenkathete}', '\\text{الضلع المقابل}'], ['\\text{Ankathete}', '\\text{الضلع المجاور}'], ['\\text{Hypotenuse}', '\\text{الوتر}'],
-        // goldenerschnitt (the first line starts with a formula: U+200F gives it the right-to-left direction)
-        ['$\\overline{AB} = 10$ · größerer Teil $', '\u200f$\\overline{AB} = 10$ · الجزء الأكبر $'], ['$ · kleinerer Teil $', '$ · الجزء الأصغر $'],
+        // goldenerschnitt (the first line starts with a formula: U+200F gives it the right-to-left direction; the Arabic comma
+        // instead of " · ": right to left the dot stands beside the digits of a formula and reads like the Arabic zero ٠)
+        ['$\\overline{AB} = 10$ · größerer Teil $', '\u200f$\\overline{AB} = 10$، الجزء الأكبر $'], ['$ · kleinerer Teil $', '$، الجزء الأصغر $'],
         // the two ratios with «و» between them: an Arabic letter outside the formulas makes the line right to left, so the first ratio stands on the right
         ['$ &nbsp; $\\tfrac{\\text{größerer Teil}}{\\text{kleinerer Teil}} \\approx ', '$ &nbsp;و&nbsp; $\\tfrac{\\text{الجزء الأكبر}}{\\text{الجزء الأصغر}} \\approx '],
         ['\\text{Ganzes}', '\\text{الكل}'], ['\\text{größerer Teil}', '\\text{الجزء الأكبر}'], ['\\text{kleinerer Teil}', '\\text{الجزء الأصغر}'],

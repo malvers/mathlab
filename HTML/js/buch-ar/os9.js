@@ -127,6 +127,8 @@ window.BuchAR && BuchAR.add('os9', {
         [/^Dreieck mit den Seiten (\d+), (\d+) und (\d+)$/, (m, a, b, c) => 'مثلث أطوال أضلاعه ' + a + '، ' + b + ' و' + c],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
             (m, k, w) => 'غير متساويين: الزاوية عند $C$ ' + (k === 'kleiner' ? 'أصغر' : 'أكبر') + ' من $90^\\circ$، فهي تقريبًا $' + w + '$.'],
+        // fibonaccios9: the list of the numbers with the Arabic comma (the rules run before the phrases, so on the German line)
+        [/Fibonacci-Zahlen: ((?:\d+, )+\d+)/, (m, l) => 'Fibonacci-Zahlen: ' + l.replace(/, /g, '، ')],
         // turmos9 and spannweiteos9: the bold cells of the tables (a word cannot start with <b>)
         [/<td><b>(Volumen|Oberfläche|Spannweite)<\/b><\/td>/g, (m, w) => '<td><b>' + ({ 'Volumen': 'الحجم', 'Oberfläche': 'المساحة الكلية', 'Spannweite': 'المدى' })[w] + '</b></td>'],
         // parabelos9: opening and width, minimum or maximum (نقطة صغرى / نقطة عظمى), the range (المدى) and the monotony
