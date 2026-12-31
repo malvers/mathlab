@@ -118,8 +118,9 @@ window.BuchAR && BuchAR.add('gy6', {
             'الزاوية الثالثة معروفة على أي حال: $\\gamma = 180^\\circ - \\alpha - \\beta$. ينقصنا طول.',
         // seitenwinkel6: ثلاثة أعواد
         'Dreieck aus drei Stäben': 'مثلث من ثلاثة أعواد', 'Die Stäbe ergeben kein Dreieck': 'الأعواد لا تكوّن مثلثًا',
-        // flaeche6: شبه المنحرف، شكل الطائرة الورقية، القاعدة g، الارتفاع h (the letters as the picture draws them)
-        'Trapez': 'شبه منحرف', 'Drachenviereck': 'شكل الطائرة الورقية',
+        // flaeche6: شبه المنحرف، الطائرة الورقية (short for شكل الطائرة الورقية: the node of vierecke6 is sized for the label and the
+        // picture is only 340 wide), القاعدة g، الارتفاع h (the letters as the picture draws them)
+        'Trapez': 'شبه منحرف', 'Drachenviereck': 'الطائرة الورقية',
         'Grundseite $g$': 'القاعدة $g$', 'Höhe $h$': 'الارتفاع $h$', 'Diagonale $e$': 'القطر $e$', 'Diagonale $f$': 'القطر $f$',
         'Zerlegen und verschieben': 'قصّ وانقل',
         // prisma6: منشور، الرسم المائل (ar-2)، الشبكة؛ the letters G, M, O, u of the German book stay (ar-3)
@@ -242,7 +243,7 @@ window.BuchAR && BuchAR.add('gy6', {
         [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>متباينة المثلث:</b> مجموع طولي ضلعين يجب أن يكون دائمًا أكبر من طول الضلع الثالث.'],
         // flaeche6: the picture's name and the four explanations
         ['Parallelogramm: zerlegen und verschieben', 'متوازي أضلاع: قصّ وانقل'], ['Dreieck: zerlegen und verschieben', 'مثلث: قصّ وانقل'],
-        ['Trapez: zerlegen und verschieben', 'شبه منحرف: قصّ وانقل'], ['Drachenviereck: zerlegen und verschieben', 'شكل الطائرة الورقية: قصّ وانقل'],
+        ['Trapez: zerlegen und verschieben', 'شبه منحرف: قصّ وانقل'], ['Drachenviereck: zerlegen und verschieben', 'الطائرة الورقية: قصّ وانقل'],
         ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.',
             'المثلث المقصوص ينتقل إلى اليمين. فيصبح متوازي الأضلاع مستطيلًا له القاعدة نفسها والارتفاع نفسه.'],
         ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.',
