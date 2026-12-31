@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 12 المقرّر المتقدّم · الفصل 2.6 · دراسة التمثيلات البيانية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التماثل، الخطوط المقاربة، المماسات والأعمدة، المسائل في سياق تطبيقي. الفصل 2.6 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 12 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 12 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.6 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.6 · مجال التعلّم 2 · مارس · أبريل</p>
+            <h1>دراسة التمثيلات البيانية</h1>
+            <p class="b-hero-lead">منحنيات متناظرة كصورة في مرآة، وتمثيلات بيانية تقترب من مستقيمات، ومماسات على طريق جبلي: هنا تجمع كل ما تعرفه عن الدوال. لكن ليس على شكل خطوات جامدة. في المركز دائمًا <b>سؤال</b>: أين يكون الانحدار أشدّ ما يمكن؟ متى يكون الارتفاع أعلى ما يمكن؟ ماذا يحدث على المدى البعيد؟ وأنت تدرس بالضبط ما يجيب عن هذا السؤال.</p>
+            <div class="b-chips"><span class="b-chip">14 حصة دراسية</span><span class="b-chip">4 دروس</span><span class="b-chip">المسألة لا الخطوات الجامدة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-4*x","-4*x"]' data-labels='["f","مماس الانعطاف"]' data-lat="[2.35,0.35]" data-pts="[[0,0],[2,0],[-2,0]]" data-x="-3.2,3.2" data-y="-4,4" data-h="240" data-aria="تمثيل بياني متماثل حول نقطة الأصل مع أصفاره"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>إثبات <b>التماثل</b> حول محور $y$ وحول نقطة الأصل</li>
+                <li>الاستفادة من <b>الخطوط المقاربة</b> ومن السلوك عند أطراف المجال</li>
+                <li>إيجاد معادلات <b>المماسات</b> و<b>النواظم</b>، ومنها مماسات الانعطاف</li>
+                <li>دراسة الدوال <b>في سياق تطبيقي</b> دراسة موجّهة، وتفسير النتائج</li>
+                <li>دراسة دوال فيها $\mathrm{e}^x$ و$\ln x$ و$\sin x$، أيضًا مع معلَمة، و<b>إثبات</b> خصائصها</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="-2" data-ph="n ="><p class="b-q-text">مستقيم ميله 3 ويمرّ بالنقطة $(1;\ 1)$. ما مقطعه $n$؟</p><div class="b-sol"><p>$1 = 3 + n \Rightarrow n = -2$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="m ="><p class="b-q-text">ما ميل مستقيم عمودي على مستقيم ميله 2؟</p><div class="b-sol"><p>$-\tfrac12$، لأن $m_1 \cdot m_2 = -1$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="عدد"><p class="b-q-text">كم يساوي $(-2)^4$؟</p><div class="b-sol"><p>16، فالقوى الزوجية «تبتلع» الإشارة السالبة.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="f'(2) ="><p class="b-q-text">$f(x) = x^2$. ما $f'(2)$؟</p><div class="b-sol"><p>$2 \cdot 2 = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">صور في المرآة</div>
+            <div class="b-text"><p>ارسموا بأداة رقمية $x^2$ و$x^3$ و$x^4$ و$x^5$ و$x^4 - 3x^2 + 1$ و$x^3 - 4x$ و$x^3 + x^2$.</p>
+                <ul><li>أي التمثيلات البيانية متماثل حول محور $y$، وأيّها حول نقطة الأصل، وأيّها غير متماثل أصلًا؟</li><li>ما علاقة الأُسس بذلك؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">جولة الدراجة</div>
+            <div class="b-text"><p>مقطع الارتفاع لجولة هو $h(x) = -0{,}2x^3 + 3x^2 + 200$ (الارتفاع بالمتر، و$x$ بالكيلومتر، $0 \le x \le 15$).</p>
+                <ul><li>أين تقع أعلى نقطة؟ وأين يكون الصعود أشدّ انحدارًا؟</li><li>كم يبلغ هذا الانحدار بالنسبة المئوية؟</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">منصّة القفز</div>
+            <div class="b-text"><p>تنتهي منصّة قفز تزلّج عند النقطة $P$ من المقطع. يطير القافز هناك أولًا في خط مستقيم.</p>
+                <ul><li>في أي اتجاه ينطلق؟ أي مستقيم رياضي يصف ذلك؟</li><li>أي مستقيم يكون عموديًا على المسار؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="التماثل والسلوك" data-toc-k="1" data-toc-short="1 التماثل">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>التماثل والسلوك عند الأطراف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>الدالة $f(x) = x^4 - 3x^2 + 1$ تعطي عند $x = 2$ وعند $x = -2$ القيمة نفسها 5. أما $g(x) = x^3 - 4x$ فيكون $g(1) = -3$، لكن $g(-1) = 3$.</p></div></div>
+            <div class="b-text"><p>في $f$ لا توجد إلا قوى <b>زوجية</b>، فإشارة $x$ لا دور لها: التمثيل البياني متماثل حول محور $y$. وفي $g$ لا توجد إلا قوى <b>فردية</b>، وتغيير إشارة $x$ يقلب إشارة قيمة الدالة: التمثيل البياني متماثل حول نقطة الأصل.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · التماثل والسلوك عند الأطراف</div>
+                <div class="b-text">
+                    <p><b>التماثل حول محور $y$:</b> $f(-x) = f(x)$ لكل $x$. <b>التماثل حول نقطة الأصل:</b> $f(-x) = -f(x)$ لكل $x$.</p>
+                    <p>كثيرات الحدود التي أُسسها كلها زوجية (ومنها $x^0$) متماثلة حول محور $y$، والتي أُسسها كلها فردية متماثلة حول نقطة الأصل.</p>
+                    <p><b>السلوك عند الأطراف</b> (الفصل 2.1): $x \to \pm\infty$ والاقتراب من الثغرات في المجال. والخطوط المقاربة الأفقية والرأسية تنتمي إلى كل رسم تقريبي.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>توفير الجهد:</b> في التمثيلات البيانية المتماثلة يكفي أن ندرس نصفها. فالنقطة العظمى عند $x = 2$ تعني عند التماثل حول محور $y$ نقطة عظمى ثانية عند $x = -2$.</p>
+            <p class="b-note"><b>مختلطة:</b> $x^3 + x^2$ لها أُسس زوجية وفردية، فلا تماثل لها من النوعين.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · إثبات التماثل</div>
+            <div class="b-text"><p>أثبت أن $g(x) = x^3 - 4x$ متماثلة حول نقطة الأصل.</p></div>
+            <div class="b-sol"><p>$g(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -g(x)$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · دالة نسبية</div>
+            <div class="b-text"><p>ادرس تماثل $f(x) = \dfrac{2x^2}{x^2 - 4}$ وخطوطها المقاربة.</p></div>
+            <div class="b-sol"><p>$f(-x) = f(x)$: متماثلة حول محور $y$. المقام 0 عند $x = \pm 2$، والبسط هناك 8: خطّان مقاربان رأسيان $x = \pm 2$. الدرجتان متساويتان: خط مقارب أفقي $y = 2$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">شكل · الدالة من المثال 2</div>
+        <div data-widget="graph" data-fns='["2*x^2/(x^2-4)"]' data-labels='["f"]' data-lat="[5]" data-hl="2" data-x="-7,7" data-y="-6,8" data-h="280" data-aria="دالة نسبية مع خطين مقاربين رأسيين وخط مقارب أفقي"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>قرّر دون حساب: أ) $x^6 - 2x^2$ &nbsp; ب) $3x^5 + x$ &nbsp; ج) $x^3 + 1$ &nbsp; د) $\cos x$</p></div>
+            <div class="b-sol"><p>أ) متماثلة حول محور $y$ &nbsp; ب) متماثلة حول نقطة الأصل &nbsp; ج) لا تماثل (العدد 1 هو $x^0$، أُسّه زوجي) &nbsp; د) متماثلة حول محور $y$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>أثبت بالحساب أن $f(x) = x^4 - 3x^2 + 1$ متماثلة حول محور $y$. واكتب دون حساب إضافي النقطة الصغرى الثانية، إذا كانت إحداهما عند $x \approx 1{,}22$.</p></div>
+            <div class="b-sol"><p>$f(-x) = x^4 - 3x^2 + 1 = f(x)$. النقطة الصغرى الثانية عند $x \approx -1{,}22$ بالإحداثي $y$ نفسه.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>بيّن: إذا كانت $f$ متماثلة حول نقطة الأصل ومعرّفة عند 0، فإن $f(0) = 0$.</p></div>
+            <div class="b-sol"><p>$f(-0) = -f(0)$، أي $f(0) = -f(0)$، وبالتالي $f(0) = 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">الدالة $f(x) = x^5 - 2x^3$ …</p>
+            <div class="b-mc"><button>متماثلة حول محور $y$</button><button>متماثلة حول نقطة الأصل</button><button>غير متماثلة</button></div>
+            <div class="b-sol"><p>أُسس فردية فقط.</p></div></div>
+        <div class="b-q" data-ans="-7" data-ph="f(-2) ="><p class="b-q-text">$f$ متماثلة حول نقطة الأصل، و$f(2) = 7$. ما $f(-2)$؟</p><div class="b-sol"><p>$-7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="المماسات والنواظم" data-toc-k="2" data-toc-short="2 المماسات">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>المماسات والنواظم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>المماس للدالة $f(x) = x^2$ عند النقطة $P(1;\ 1)$ ميله $f'(1) = 2$. ما معادلته؟</p></div></div>
+            <div class="b-text"><p>المطلوب مستقيم $t(x) = mx + n$ حيث $m = 2$ يمرّ بالنقطة $(1;\ 1)$: $1 = 2 \cdot 1 + n$، إذن $n = -1$ و$t(x) = 2x - 1$. و<b>الناظم</b> عمودي على المماس عند $P$. ميله $-\tfrac12$، ومعادلته $n(x) = -\tfrac12 x + \tfrac32$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المماس والناظم</div>
+                <div class="b-text">
+                    <p><b>المماس</b> عند النقطة $P(x_0;\ f(x_0))$: $$t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$$</p>
+                    <p><b>الناظم</b> (عندما $f'(x_0) \neq 0$): ميله $m_n = -\dfrac{1}{f'(x_0)}$، ويمرّ هو أيضًا بالنقطة $P$. وإذا كان $f'(x_0) = 0$، فالناظم هو المستقيم الرأسي $x = x_0$.</p>
+                    <p>المماس عند نقطة انعطاف يُسمّى <b>مماس الانعطاف</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>متعامدان:</b> يكون مستقيمان متعامدين إذا تحقّق $m_1 \cdot m_2 = -1$.</p>
+            <p class="b-note"><b>الفيزياء:</b> يبيّن الناظم اتجاه القوة التي يضغط بها مسار أملس على جسم.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · المماس والناظم</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب نقطة التماس. السماوي: المماس، والبنفسجي المتقطّع: الناظم. للمحورين المقياس نفسه، حتى يبدو «العمودي» عموديًا فعلًا.</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · المماس والناظم</div>
+            <div class="b-text"><p>أوجد المماس والناظم للدالة $f(x) = x^3 - 2x$ عند النقطة التي فيها $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = -1$، $f'(x) = 3x^2 - 2$، $f'(1) = 1$. المماس: $t(x) = 1 \cdot (x - 1) - 1 = x - 2$. الناظم: ميله $-1$، $n(x) = -x$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · مماس الانعطاف</div>
+            <div class="b-text"><p>أوجد مماس الانعطاف للدالة $f(x) = x^3 - 3x^2 + 2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6 = 0$ عند $x = 1$، $W(1;\ 0)$. $f'(1) = 3 - 6 = -3$. <span class="b-res">$t(x) = -3x + 3$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>أوجد المماس للدالة $f(x) = \tfrac12 x^2$ عند النقطة التي فيها $x_0 = 2$.</p></div>
+            <div class="b-sol"><p>$f(2) = 2$، $f'(2) = 2$: $t(x) = 2(x - 2) + 2 = 2x - 2$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>أوجد المماس والناظم للدالة $f(x) = \sqrt{x}$ عند النقطة $(4;\ 2)$.</p></div>
+            <div class="b-sol"><p>$f'(4) = \tfrac14$: $t(x) = \tfrac14 x + 1$. الناظم: ميله $-4$، $n(x) = -4x + 18$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>عند أي نقطة يكون للتمثيل البياني للدالة $f(x) = x^2 - 3x$ مماس يوازي المستقيم $y = x + 5$؟</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 3 = 1 \Rightarrow x = 2$، النقطة $(2;\ -2)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>أوجد المماس للدالة $f(x) = \mathrm{e}^x$ عند النقطة $(0;\ 1)$ وصفره.</p></div>
+            <div class="b-sol"><p>$t(x) = x + 1$، صفره $x = -1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>من النقطة $Q(0;\ -1)$ تُرسم مماسات للقطع المكافئ الأساسي $f(x) = x^2$. أوجد نقاط التماس ومعادلات المماسات.</p></div>
+            <div class="b-hint"><p>المماس عند النقطة المجهولة $(u;\ u^2)$: $t(x) = 2u(x - u) + u^2$. ويجب أن يمرّ بالنقطة $Q$.</p></div>
+            <div class="b-sol"><p>$t(0) = -2u^2 + u^2 = -u^2 = -1 \Rightarrow u = \pm 1$. نقطتا التماس $(1;\ 1)$ و$(-1;\ 1)$، والمماسان $t(x) = 2x - 1$ و$t(x) = -2x - 1$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="-4" data-ph="n ="><p class="b-q-text">المماس للدالة $f(x) = x^2$ عند $x_0 = 2$ هو $t(x) = 4x + n$. ما $n$؟</p><div class="b-sol"><p>$4 = 8 + n \Rightarrow n = -4$</p></div></div>
+        <div class="b-q" data-ans="-0,25" data-tol="0.0001" data-ph="m ="><p class="b-q-text">المماس عند $P$ ميله 4. ما ميل الناظم؟</p><div class="b-sol"><p>$-\tfrac14$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="الدوال في سياق تطبيقي" data-toc-k="3" data-toc-short="3 السياق">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">3</span>دراسة الدوال في سياق تطبيقي</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لجولة الدراجة مقطع الارتفاع $h(x) = -0{,}2x^3 + 3x^2 + 200$. والمطلوب ليس «كل الخصائص»، بل: أين أعلى نقطة؟ وأين يكون الصعود أشدّ انحدارًا؟</p></div></div>
+            <div class="b-text"><p>أعلى نقطة: $h'(x) = -0{,}6x^2 + 6x = -0{,}6x(x - 10) = 0$ عند $x = 0$ و$x = 10$. ومع الطرفين $h(0) = 200$، $h(10) = 300$، $h(15) = 200$: القمّة بعد 10 كم على ارتفاع 300 م. أشدّ صعود: نقطة الانعطاف عندما $h''(x) = -1{,}2x + 6 = 0$، أي بعد 5 كم، حيث $h'(5) = 15$ مترًا لكل كيلومتر، أي انحدار 1,5٪.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدراسة الموجّهة نحو هدف</div>
+                <div class="b-text">
+                    <p><b>1. الترجمة:</b> أي خاصية للدالة تجيب عن السؤال؟ أكبر قيمة ← قيمة قصوى (وعند الطرف أيضًا). أقوى زيادة ← نقطة انعطاف. على المدى البعيد ← نهاية.</p>
+                    <p><b>2. الحساب:</b> ما يلزم فقط، بأدوات رقمية مساعدة أو دونها.</p>
+                    <p><b>3. التفسير والتحقّق:</b> الجواب في السياق مع الوحدة. هل النتيجة معقولة؟ هل النموذج صالح في المجال كله؟</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الوحدات:</b> وحدة المشتقة «وحدة $y$ لكل وحدة $x$»، وهنا متر لكل كيلومتر. 10 م لكل كم تعني انحدارًا قدره 1٪.</p>
+            <p class="b-note"><b>المجال:</b> في السياق التطبيقي يكون مقيّدًا في الغالب، وقد تكون الأطراف هي الحل.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">شكل · مقطع الارتفاع لجولة الدراجة</div>
+        <div data-widget="graph" data-fns='["-0.2*x^3+3*x^2+200"]' data-labels='["h"]' data-lat="[12.5]" data-pts="[[10,300],[5,250]]" data-x="-0.5,16" data-y="150,330" data-xl="كم" data-yl="m" data-h="260" data-aria="مقطع الارتفاع مع القمّة وأشدّ صعود"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · النافورة</div>
+            <div class="b-text"><p>لنافورة ماء شكل $y = -0{,}5x^2 + 2x + 1$ (م). إلى أي ارتفاع يصعد الماء؟ وبأي زاوية يصطدم بالأرض عند $y = 0$؟</p></div>
+            <div class="b-sol"><p>$y' = -x + 2 = 0$ عند $x = 2$: الارتفاع $3$ م. الاصطدام: $-0{,}5x^2 + 2x + 1 = 0 \Rightarrow x = 2 + \sqrt6 \approx 4{,}45$، $y'(4{,}45) \approx -2{,}45$. الزاوية مع الأفقي $\arctan 2{,}45 \approx 67{,}8°$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · الماء في الحوض</div>
+            <div class="b-text"><p>معدل التدفّق إلى حوض هو $r(t) = -t^2 + 6t$ (م³/سا، $0 \le t \le 6$). متى يكون التدفّق أكبر ما يمكن؟ ماذا يعني $r(t) > 0$؟</p></div>
+            <div class="b-sol"><p>$r'(t) = -2t + 6 = 0$ عند $t = 3$: أكبر تدفّق 9 م³/سا. وما دام $r(t) > 0$ تزداد كمية الماء. أما كم يتدفّق إجمالًا فيوضّحه حساب التكامل في الصف 13.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>تُرمى كرة، وارتفاعها $h(t) = -5t^2 + 10t + 1{,}5$ (م، ث). متى تكون في أعلى نقطة، وعلى أي ارتفاع؟ ما سرعتها بعد 0,5 ث؟</p></div>
+            <div class="b-sol"><p>$h'(t) = -10t + 10 = 0$ عند $t = 1$، $h(1) = 6{,}5$ م. $h'(0{,}5) = 5$ م/ث نحو الأعلى.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>يُوصف عدد الزوّار في مدينة ملاهٍ بين الساعة 9 والساعة 19 بالدالة $B(t) = -2t^3 + 30t^2$ ($t$ بالساعات بعد الساعة 9، $0 \le t \le 10$). متى يكون عدد الحاضرين أكبر ما يمكن؟ ومتى يتدفّقون إلى الداخل أسرع ما يمكن؟</p></div>
+            <div class="b-sol"><p>$B'(t) = -6t^2 + 60t = -6t(t - 10)$: القيمة العظمى عند الطرف $t = 10$ (الساعة 19)، $B = 1000$. $B''(t) = -12t + 60 = 0$ عند $t = 5$: في الساعة 14 بمعدل $B'(5) = 150$ شخصًا في الساعة. نقد: في الساعة 19 يندر أن يكون أكبر عدد من الزوّار حاضرًا. فالنموذج يعدّ بالأحرى مجموع الداخلين.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حُلّ الاستكشاف «جولة الدراجة» حتى النهاية: كم الانحدار عند الكيلومتر 2؟ أين يبدأ النزول، وكم الانحدار في النهاية عند الكيلومتر 15؟</p></div>
+            <div class="b-sol"><p>$h'(2) = 9{,}6$ م/كم (0,96٪). النزول ابتداءً من الكيلومتر 10. $h'(15) = -0{,}6 \cdot 225 + 90 = -45$ م/كم، أي انحدار نزولي قدره 4,5٪.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لشركة التكاليف $K(x) = x^3 - 6x^2 + 15x + 10$ (بآلاف اليورو، و$x$ بآلاف القطع). أين تزداد التكاليف أبطأ ما يمكن؟ ماذا يعني ذلك اقتصاديًا؟</p></div>
+            <div class="b-sol"><p>$K'(x) = 3x^2 - 12x + 15$، وقيمتها الصغرى عندما $K''(x) = 6x - 12 = 0$، أي $x = 2$: $K'(2) = 3$. عند 2&nbsp;000 قطعة تكلّف كل قطعة إضافية أقل ما يمكن (التكلفة الحدّية أصغر ما يمكن). بعد ذلك يصبح الإنتاج أغلى، مثلًا بسبب العمل الإضافي.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6,5" data-tol="0.0001" data-ph="متر"><p class="b-q-text">$h(t) = -5t^2 + 10t + 1{,}5$. أكبر ارتفاع بالمتر؟</p><div class="b-sol"><p>$h(1) = 6{,}5$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="كم"><p class="b-q-text">عند أي كيلومتر يكون صعود جولة الدراجة $h(x) = -0{,}2x^3 + 3x^2 + 200$ أشدّ انحدارًا؟</p><div class="b-sol"><p>$h''(x) = 0$ عند $x = 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="دوال فيها e وln وsin" data-toc-k="4" data-toc-short="4 e وln وsin">
+    <div class="b-band"><span class="b-band-tag">الدرس 4</span><span class="b-band-sub">حصتان دراسيتان</span></div>
+    <h2><span class="b-no">4</span>دراسة دوال فيها e وln وsin</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بقاعدة الضرب وقاعدة السلسلة تستطيع الآن أن تشتق أيضًا دوال مثل $(2 - x)\,\mathrm{e}^x$ أو $\ln(x^2 + 1)$ أو $x + 2\sin x$. وطريقة العمل تبقى كما في كثيرات الحدود. الجديد هو الأطراف: أيّهما ينمو أسرع، $x^n$ أم $\mathrm{e}^x$؟ وأين تكون $\ln$ معرّفة أصلًا؟</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · ما المهمّ عند e وln وsin</div>
+                <div class="b-text">
+                    <p><b>مجال التعريف:</b> $\ln(v(x))$ معرّفة فقط عندما $v(x) > 0$.</p>
+                    <p><b>الأطراف:</b> $\mathrm{e}^x$ تنمو أسرع من أي قوة لـ$x$. ولذلك $x^n \mathrm{e}^{-x} \to 0$ عندما $x \to \infty$، و$\mathrm{e}^x \to 0$ عندما $x \to -\infty$ يعطي الخط المقارب الأفقي $y = 0$.</p>
+                    <p><b>أصفار $f$ و$f'$ و$f''$:</b> أخرج العامل $\mathrm{e}^{\ldots}$، فهو لا يساوي 0 أبدًا. وعند الجيب وجيب التمام توجد حلول لا نهائية العدد: نبحث عنها في فترة معطاة.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بالأدوات المساعدة:</b> المشتقات العليا للمقادير الطويلة تطلبها من برنامج CAS. أما قرار ما يجب أن تدرسه وما تعنيه النتائج فيبقى لك.</p>
+            <p class="b-note"><b>لا مخطط جاهز:</b> لا يطلب المنهاج صراحةً دراسة روتينية كاملة للمنحنى، بل الخصائص المسؤول عنها وتعليلها.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">شكل · الدالة من المثال 7</div>
+        <p class="b-help" style="margin:0 0 12px">بالذهبي: $f(x) = (2 - x)\,\mathrm{e}^x$ مع النقطة العظمى $(1;\ \mathrm{e})$ ونقطة الانعطاف $(0;\ 2)$. وبالسماوي: مماس الانعطاف $y = x + 2$. وعندما $x \to -\infty$ يقترب التمثيل البياني من المحور $x$.</p>
+        <div data-widget="graph" data-fns='["(2-x)*exp(x)","x+2"]' data-labels='["f","مماس الانعطاف"]' data-lat="[-3.5,0.6]" data-pts="[[1,2.718],[0,2],[2,0]]" data-x="-6,3" data-y="-3,4" data-h="280" data-aria="التمثيل البياني لـ(2 ناقص x) ضرب e أُس x مع نقطة عظمى ونقطة انعطاف ومماس الانعطاف"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 7 · حاصل ضرب مع eˣ</div>
+            <div class="b-text"><p>ادرس $f(x) = (2 - x)\,\mathrm{e}^x$: الصفر، والسلوك عند الأطراف، والنقطة القصوى ونقطة الانعطاف، ومماس الانعطاف.</p></div>
+            <div class="b-sol"><p>الصفر عند $x = 2$. عندما $x \to -\infty$ يكون $f(x) \to 0$ (الخط المقارب $y = 0$)، وعندما $x \to \infty$ يكون $f(x) \to -\infty$.</p>
+                <p>$f'(x) = (1 - x)\,\mathrm{e}^x$: النقطة العظمى $(1;\ \mathrm{e})$. $f''(x) = -x\,\mathrm{e}^x$ تغيّر إشارتها عند 0: نقطة الانعطاف $(0;\ 2)$ مع $f'(0) = 1$،
+                    <span class="b-res">مماس الانعطاف $y = x + 2$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 8 · دالة لوغاريتمية</div>
+            <div class="b-text"><p>ادرس $f(x) = \ln(x^2 + 1)$ من حيث التماثل والقيم القصوى ونقاط الانعطاف.</p></div>
+            <div class="b-sol"><p>$x^2 + 1 > 0$، إذن $D = \mathbb{R}$. $f(-x) = f(x)$: متماثلة حول المحور $y$. $f'(x) = \dfrac{2x}{x^2 + 1}$: النقطة الصغرى $(0;\ 0)$.</p>
+                <p>بقاعدة الضرب وقاعدة السلسلة لـ$2x \cdot (x^2 + 1)^{-1}$: $f''(x) = \dfrac{2(1 - x^2)}{(x^2 + 1)^2}$. <span class="b-res">نقطتا الانعطاف $(\pm 1;\ \ln 2) \approx (\pm 1;\ 0{,}693)$.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="13">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>ادرس $f(x) = x\,\mathrm{e}^{-x}$: الصفر، والسلوك عندما $x \to \pm\infty$، والنقطة العظمى، ونقطة الانعطاف.</p></div>
+            <div class="b-sol"><p>الصفر 0. عندما $x \to \infty$: $f(x) \to 0$، وعندما $x \to -\infty$: $f(x) \to -\infty$. $f'(x) = (1 - x)\,\mathrm{e}^{-x}$: النقطة العظمى $\left(1;\ \tfrac1{\mathrm{e}}\right)$. $f''(x) = (x - 2)\,\mathrm{e}^{-x}$: نقطة الانعطاف $\left(2;\ \tfrac{2}{\mathrm{e}^2}\right) \approx (2;\ 0{,}271)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>أوجد النقاط القصوى ونقاط الانعطاف للدالة $f(x) = x + 2\sin x$ في الفترة $]0;\, 2\pi[$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 + 2\cos x = 0 \iff \cos x = -\tfrac12$: $x = \tfrac{2\pi}{3}$ و$x = \tfrac{4\pi}{3}$. $f''(x) = -2\sin x$: النقطة العظمى $\left(\tfrac{2\pi}{3};\ \tfrac{2\pi}{3} + \sqrt3\right) \approx (2{,}09;\ 3{,}83)$، والنقطة الصغرى $\left(\tfrac{4\pi}{3};\ \tfrac{4\pi}{3} - \sqrt3\right) \approx (4{,}19;\ 2{,}46)$، ونقطة الانعطاف $(\pi;\ \pi)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>بيّن أن للدالة $f(x) = x^2 \mathrm{e}^{-x}$ نقطتي انعطاف بالضبط، واكتبهما. استعمل $f''(x) = (x^2 - 4x + 2)\,\mathrm{e}^{-x}$ (من برنامج CAS أو بقاعدة الضرب مرتين).</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 2 = 0 \iff x = 2 \pm \sqrt2$. كلاهما صفر بسيط، فتغيّر $f''$ إشارتها هناك: موضعا الانعطاف $x \approx 0{,}586$ و$x \approx 3{,}414$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>مبيعات منتج جديد هي $A(t) = 50t \cdot \mathrm{e}^{-0{,}1t}$ (قطعة في الأسبوع، و$t$ بالأسابيع). متى تكون المبيعات أكبر ما يمكن؟ ومتى تتراجع بأشدّ ما يمكن؟</p></div>
+            <div class="b-sol"><p>$A'(t) = 50\,\mathrm{e}^{-0{,}1t}(1 - 0{,}1t) = 0$ عند $t = 10$: على الأكثر $A(10) = 500\,\mathrm{e}^{-1} \approx 184$ قطعة في الأسبوع. $A''(t) = 0{,}5\,\mathrm{e}^{-0{,}1t}(t - 20)$: موضع الانعطاف $t = 20$، وهناك $A'(20) = -50\,\mathrm{e}^{-2} \approx -6{,}8$. <span class="b-res">في الأسبوع 20 تنخفض المبيعات بأسرع ما يمكن، بنحو 7 قطع في الأسبوع.</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لكل $k > 0$ لتكن $f_k(x) = x\,\mathrm{e}^{-kx}$. أوجد النقطة العظمى بدلالة $k$، وبيّن: كل النقاط العظمى تقع على مستقيم يمر بنقطة الأصل.</p></div>
+            <div class="b-sol"><p>$f_k'(x) = (1 - kx)\,\mathrm{e}^{-kx} = 0 \iff x = \tfrac1k$، وتتغيّر الإشارة من $+$ إلى $-$: النقطة العظمى $\left(\tfrac1k;\ \tfrac{1}{k\mathrm{e}}\right)$.</p>
+                <p>مع $x = \tfrac1k$ يكون $y = \tfrac{x}{\mathrm{e}}$: <span class="b-res">كل النقاط العظمى تقع على $y = \tfrac1{\mathrm{e}}\,x$.</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">عند أي موضع تقع نقطة الانعطاف للدالة $f(x) = x\,\mathrm{e}^{-x}$؟</p><div class="b-sol"><p>$f''(x) = (x - 2)\,\mathrm{e}^{-x}$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.001" data-ph="y ="><p class="b-q-text">ما الإحداثي $y$ للنقطة العظمى للدالة $f(x) = (2 - x)\,\mathrm{e}^x$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$f(1) = \mathrm{e} \approx 2{,}718$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f'(1) ="><p class="b-q-text">$f(x) = \ln(x^2 + 1)$. كم تساوي $f'(1)$؟</p><div class="b-sol"><p>$\tfrac{2 \cdot 1}{1 + 1} = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="18">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>ادرس $f(x) = x^3 - 4x$ من حيث التماثل والأصفار والنقاط القصوى ونقاط الانعطاف، وارسم التمثيل البياني رسمًا تقريبيًا.</p></div>
+            <div class="b-sol"><p>متماثلة حول نقطة الأصل. الأصفار $0$ و$\pm 2$. $f'(x) = 3x^2 - 4 = 0 \Rightarrow x = \pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$: $H(-1{,}15;\ 3{,}08)$، $T(1{,}15;\ -3{,}08)$. $W(0;\ 0)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>أوجد مماس الانعطاف للدالة $f(x) = x^3 - 4x$. بأي زاوية يقطع التمثيل البياني محور $x$ عند نقطة الأصل؟</p></div>
+            <div class="b-sol"><p>$t(x) = -4x$. الزاوية: $\arctan 4 \approx 76°$ مع محور $x$ (مقيسة نحو الأسفل).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط مع الفصل 2.1:</b> ارسم رسمًا تقريبيًا للدالة $f(x) = \dfrac{2x^2}{x^2 - 4}$ مع كل خطوطها المقاربة. أين يكون للتمثيل البياني نقطة قصوى؟</p></div>
+            <div class="b-sol"><p>من التماثل ومن شكل المنحنى: نقطة عظمى $H(0;\ 0)$ بين القطبين (القيم هناك $\le 0$). ويُؤكَّد ذلك بالحساب في الصف 13 بقاعدة القسمة.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>بيّن: المماسان للدالة $f(x) = x^2$ عند النقطتين $(a;\ a^2)$ و$\left(-\tfrac{1}{4a};\ \tfrac{1}{16a^2}\right)$ متعامدان.</p></div>
+            <div class="b-sol"><p>الميلان $2a$ و$2 \cdot \left(-\tfrac{1}{4a}\right) = -\tfrac{1}{2a}$. حاصل ضربهما $-1$. ✓</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: من أين جاءت كلمة الخط المقارب" data-toc-k="X" data-toc-short="الخط المقارب">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">كلمة من العصور القديمة</span></div>
+    <h2>من أين جاءت كلمة الخط المقارب</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>نحو عام 200 قبل الميلاد كتب أبولونيوس البرغاوي ثمانية كتب عن القطوع المخروطية، وهي المنحنيات التي تنشأ عندما يُقطع مخروط بمستوى: الدائرة والقطع الناقص والقطع المكافئ والقطع الزائد. والأسماء اليونانية للقطع الناقص والقطع المكافئ والقطع الزائد (Ellipse وParabel وHyperbel) جاءت منه.</p>
+            <p>في الكتاب الثاني يدرس مستقيمين يقترب منهما فرعا القطع الزائد أكثر فأكثر دون أن يبلغاهما أبدًا. وسمّاهما <i>asymptotos</i>، أي «غير المنطبق». والتمثيل البياني للدالة $\tfrac1x$ قطع زائد من هذا النوع، وخطّاه المقاربان هما محورا الإحداثيات.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> أبولونيوس البرغاوي: Konika (القطوع المخروطية)، الكتاب الثاني.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>التماثل</h4><p>$f(-x) = f(x)$: حول محور $y$؛ $f(-x) = -f(x)$: حول نقطة الأصل.</p></div>
+        <div><p>$x^4 - 3x^2 + 1$ · $x^3 - 4x$</p></div></div>
+    <div class="b-rueck"><div><h4>المماس</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ عند 1: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>الناظم</h4><p>ميله $-\dfrac{1}{f'(x_0)}$، ويمرّ بالنقطة نفسها.</p></div>
+        <div><p>$x^2$ عند 1: $n(x) = -\tfrac12 x + \tfrac32$</p></div></div>
+    <div class="b-rueck"><div><h4>e وln وsin</h4><p>تحقّق من مجال التعريف، وأخرج $\mathrm{e}^{\ldots}$، و$\mathrm{e}^x$ تتفوّق على كل قوة.</p></div>
+        <div><p>$(2 - x)\,\mathrm{e}^x$: النقطة العظمى $(1;\ \mathrm{e})$، ومماس الانعطاف $y = x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>في السياق</h4><p>ترجم السؤال، احسب بشكل موجّه، فسّر مع الوحدة، تحقّق من النموذج.</p></div>
+        <div><p>جولة الدراجة: القمّة عند الكيلومتر 10، وأشدّ صعود عند الكيلومتر 5</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">الدالة $f(x) = 2x^4 - x^2 + 5$ …</p>
+                <div class="b-mc"><button>متماثلة حول محور $y$</button><button>متماثلة حول نقطة الأصل</button><button>غير متماثلة</button></div>
+                <div class="b-sol"><p>أسس زوجية فقط.</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="n ="><p class="b-q-text">المماس للدالة $f(x) = x^2$ عند $(1;\ 1)$: $t(x) = 2x + n$. ما $n$؟</p><div class="b-sol"><p>$1 = 2 + n$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="m ="><p class="b-q-text">ما ميل الناظم للدالة $f(x) = x^2$ عند $(1;\ 1)$؟</p><div class="b-sol"><p>$-\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="3" data-ph="n ="><p class="b-q-text">مماس الانعطاف للدالة $f(x) = x^3 - 3x^2 + 2$: $t(x) = -3x + n$. ما $n$؟</p><div class="b-sol"><p>$W(1;\ 0)$: $0 = -3 + n$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">أين يكون للدالة $f(x) = x^2 - 3x$ مماس ميله 1؟</p><div class="b-sol"><p>$2x - 3 = 1$</p></div></div>
+            <div class="b-q" data-ans="300" data-ph="متر"><p class="b-q-text">على أي ارتفاع تقع قمّة جولة الدراجة $h(x) = -0{,}2x^3 + 3x^2 + 200$ في المجال $0 \le x \le 15$؟</p><div class="b-sol"><p>$h(10) = 300$ m</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">دراسة الدوال 2</span><span class="b-lab-what">التماثل، المماسات، التطبيقات</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-uebung-differenzial.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تمارين في حساب التفاضل</span><span class="b-lab-what">تمارين متنوعة</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 12، المقرّر المتقدّم · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا (2026).</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>
