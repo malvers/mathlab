@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 13 المقرّر المتقدّم · الفصل 5.1 · المجتمع الإحصائي والعيّنة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التقدير والاختبار، وسط العيّنة وتباين العيّنة. الفصل 5.1 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 13 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 13 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 5.1 · مجال التعلّم 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 5.1 · مجال التعلّم 5 · ديسمبر</p>
+            <h1>المجتمع الإحصائي والعيّنة</h1>
+            <p class="b-hero-lead">لا أحد يسأل كل من يحق لهم التصويت قبل أن يعلن توقّعًا. ولا أحد يفتح كل عبوة ليتحقّق من كمية التعبئة. بل نأخذ <b>عيّنة</b> ونستنتج منها شيئًا عن الكل. ومدى نجاح ذلك يتوقّف على طريقة سحب العيّنة وعلى حجمها. هنا يبدأ <b>الإحصاء الاستدلالي</b>: التقدير والاختبار بالاحتمالات.</p>
+            <div class="b-chips"><span class="b-chip">5 حصص</span><span class="b-chip">درسان</span><span class="b-chip">من العيّنة إلى الكل</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.4" data-lo="6" data-hi="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تميّز بين <b>المجتمع الإحصائي</b> و<b>العيّنة</b> وأن تتحقّق من أن العيّنة ممثِّلة</li>
+                <li>أن تفرّق في الأمثلة بين <b>مسائل التقدير</b> و<b>مسائل الاختبار</b></li>
+                <li>أن تحسب <b>وسط العيّنة</b> و<b>تباين العيّنة</b></li>
+                <li>أن تفهم مدى <b>تذبذب</b> نتائج العيّنات وكيف يغيّر الحجم ذلك</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">استعداد: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="20" data-ph="μ ="><p class="b-q-text">$X$ يتبع توزيع ذي الحدين حيث $n = 50$ و$p = 0{,}4$. ما قيمة $\mu$؟</p><div class="b-sol"><p>$50 \cdot 0{,}4 = 20$</p></div></div>
+            <div class="b-q" data-ans="0,42" data-tol="0.0001" data-ph="النسبة"><p class="b-q-text">420 من 1&nbsp;000 مشارك في الاستطلاع يوافقون. ما النسبة على صورة عدد عشري؟</p><div class="b-sol"><p>0,42</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="القيمة المتوسطة"><p class="b-q-text">ما الوسط الحسابي للأعداد 2، 3، 5، 6؟</p><div class="b-sol"><p>$\tfrac{16}{4} = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">استطلاع المدرسة</div>
+            <div class="b-text"><p>تريدون أن تعرفوا كم من طالبات مدرستكم وطلابها يأتون بالدرّاجة.</p>
+                <ul><li>هل يكفي أن تسألوا صفّكم؟ أو كل من يقف صباحًا عند موقف الدرّاجات؟</li><li>كيف تسحبون عيّنة جيدة؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">عشر عبوات</div>
+            <div class="b-text"><p>عشر عبوات، كل منها 500 غ حسب الملصق، أوزانها 498، 502، 500، 497، 503، 501، 499، 500، 504، 496 غ.</p>
+                <ul><li>ما متوسط الوزن؟ وما مدى تشتّت القيم؟</li><li>هل تثقون بآلة التعبئة؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">تقدير أم قرار؟</div>
+            <div class="b-text"><p>أ) كم بالمئة من الناخبات والناخبين يصوّتون للحزب X؟ ب) هل حجر النرد مغشوش؟ ج) هل الدواء الجديد أفضل مفعولًا؟</p>
+                <ul><li>أيّ سؤال يتطلّب عددًا، وأيّها يتطلّب قرارًا بنعم أو لا؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="المجتمع الإحصائي والعيّنة والتقدير" data-toc-k="1" data-toc-short="1 العيّنة">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">حصتان</span></div>
+    <h2><span class="b-no">1</span>المجتمع الإحصائي والعيّنة والتقدير والاختبار</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في استطلاع شمل 1&nbsp;000 ناخب اختيروا عشوائيًا، قال 420 إنهم سيصوّتون للحزب X. فكم بالمئة تكون النسبة بين السكان كلهم؟</p></div></div>
+            <div class="b-text"><p>أفضل تقدير هو نسبة العيّنة $h = 0{,}42$. لكن عيّنة أخرى كانت ستعطي نتيجة مختلفة قليلًا. ومدى تذبذب هذه النتائج يمكن حسابه. فعند $n = 1000$ يبلغ الانحراف المعتاد $\sqrt{\tfrac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}016$، أي نحو 1,6 نقطة مئوية.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المفاهيم الأساسية</div>
+                <div class="b-text">
+                    <p><b>المجتمع الإحصائي</b> هو مجموعة كل العناصر التي نريد أن نعرف عنها شيئًا. و<b>العيّنة</b> اختيار منها، وحجمها $n$.</p>
+                    <p>تكون العيّنة <b>ممثِّلة</b> إذا عكست المجتمع الإحصائي جيدًا. وأضمن طريقة هي الاختيار <b>العشوائي</b>، الذي يكون فيه لكل عنصر الفرصة نفسها.</p>
+                    <p><b>مسألة تقدير:</b> إيجاد قيمة مجهولة (مثل نسبة $p$) من العيّنة. <b>مسألة اختبار:</b> التحقّق من فرضية حول $p$ بالعيّنة واتخاذ قرار.</p>
+                    <p>تتشتّت نسب العيّنات حول $p$ بالانحراف المعياري $\sqrt{\tfrac{p(1-p)}{n}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التحيّز:</b> من يسأل المتطوّعين فقط، أو في ساعة واحدة فقط، لا يصل إلى فئات معيّنة. والحجم الكبير لا يعالج ذلك.</p>
+            <p class="b-note"><b>جذر n:</b> أربعة أضعاف عدد المشاركين تنصّف التشتّت، تمامًا كما في توزيع ذي الحدين في الصف 12.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · عيّنات كثيرة من مجتمع إحصائي واحد</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط $p$ و$n$ واسحب عيّنات كثيرة. كل عيّنة تعطي نسبة $h$. لاحظ مدى اتساع توزيع قيم $h$، ثم كبّر $n$.</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · ممثِّلة؟</div>
+            <div class="b-text"><p>تريد صحيفة أن تعرف رأي المدينة في مسار الدرّاجات الجديد، فتدع قرّاءها يصوّتون على الإنترنت. 2&nbsp;400 صوت، 70٪ منها ضدّه. هل لهذا دلالة؟</p></div>
+            <div class="b-sol"><p>لا. لا يجيب إلا من يقرأ الصحيفة ويشعر بأن الموضوع يعنيه، وكثيرًا ما يكونون من الغاضبين خاصة. العيّنة <b>ليست عشوائية</b>، رغم حجمها.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · كم يجب أن يكون n؟</div>
+            <div class="b-text"><p>ما التذبذب المعتاد لنسبة العيّنة عند $p = 0{,}5$ من أجل $n = 100$ و$n = 400$؟</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{100}} = 0{,}05$ و$\sqrt{\tfrac{0{,}25}{400}} = 0{,}025$. <span class="b-res">أربعة أضعاف الحجم، نصف التشتّت.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>اذكر المجتمع الإحصائي والعيّنة: أ) في مصنع تُقاس 20 برغيًا كل ساعة. ب) قبل الانتخابات يُتّصَل بـ 1&nbsp;200 ناخب.</p></div>
+            <div class="b-sol"><p>أ) كل براغي الإنتاج / البراغي العشرون المقيسة &nbsp; ب) كل من يحق لهم التصويت / الأشخاص الـ 1&nbsp;200 المسؤولون</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>مسألة تقدير أم مسألة اختبار؟ أ) هل حجر النرد عادل؟ ب) ما نسبة القطع المعيبة؟ ج) هل يفيد السماد الجديد؟</p></div>
+            <div class="b-sol"><p>أ) اختبار &nbsp; ب) تقدير &nbsp; ج) اختبار</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>في استطلاع شمل 1&nbsp;000 شخص ذكر 42٪ الحزب X. اكتب مجالًا تقع فيه النسبة الحقيقية بثقة كبيرة (ضعف الانحراف المعياري).</p></div>
+            <div class="b-sol"><p>$0{,}42 \pm 2 \cdot 0{,}016 = [0{,}389;\, 0{,}451]$، أي من نحو 39٪ إلى 45٪.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>كم شخصًا يجب أن نسأل حتى لا يتجاوز الانحراف المعياري للنسبة عند $p = 0{,}5$ نقطة مئوية واحدة؟</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \Rightarrow n \ge 2500$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">ما التذبذب المعتاد للنسبة عند $p = 0{,}5$ و$n = 100$؟</p><div class="b-sol"><p>0,05</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">تصويت على الإنترنت شارك فيه 10&nbsp;000 شخص هو …</p>
+            <div class="b-mc"><button>ممثِّل بالتأكيد، لأنه كبير</button><button>غير ممثِّل في الغالب، لأن المشاركين يختارون أنفسهم</button><button>أدقّ دائمًا من عيّنة عشوائية</button></div>
+            <div class="b-sol"><p>الاختيار الذاتي يُحدث تحيّزًا، مهما كان الحجم.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="وسط العيّنة وتباين العيّنة" data-toc-k="2" data-toc-short="2 الوسط">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>وسط العيّنة وتباين العيّنة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>متوسط وزن العبوات العشر 500 غ تمامًا. لكن آلة تعبّئ بالتناوب 480 غ و520 غ سيكون لها الوسط نفسه. فكيف نقيس التشتّت؟</p></div></div>
+            <div class="b-text"><p>كما في المتغيّرات العشوائية في الصف 12: بمربعات الانحرافات عن الوسط. وفي العيّنات نقسم على $n - 1$ بدلًا من $n$، لأن الوسط نفسه قُدِّر من البيانات.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · مقاييس العيّنة</div>
+                <div class="b-text">
+                    <p><b>وسط العيّنة:</b> $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$</p>
+                    <p><b>تباين العيّنة:</b> $s^2 = \dfrac{1}{n - 1} \left((x_1 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2\right)$ &nbsp; · &nbsp; <b>الانحراف المعياري</b> $s = \sqrt{s^2}$</p>
+                    <p>$\bar{x}$ و$s$ يقدّران الوسط $\mu$ والانحراف المعياري $\sigma$ للمجتمع الإحصائي.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الآلة الحاسبة:</b> كثير من الآلات الحاسبة تعرض القيمتين، $s_{n-1}$ (للعيّنة) و$\sigma_n$ (بالقسمة على $n$). وللعيّنات نأخذ $s_{n-1}$.</p>
+            <p class="b-note"><b>جدول البيانات</b> (بأسماء النسخة الألمانية من البرنامج): <code>MITTELWERT(…)</code> و<code>VAR.S(…)</code> و<code>STABW.S(…)</code> تحسب مع $n - 1$، و<code>VAR.P</code> مع $n$.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · تقدير الوسط والتباين</div>
+        <p class="b-help" style="margin:0 0 12px">آلة تعبّئ زجاجات. اسحب عيّنات وقارن $\bar x$ بالقيمة المستهدفة. ومع «+1000» ترى أن $s^2$ مع $\tfrac{1}{n-1}$ يصيب التباين الحقيقي في المتوسط، أما مع $\tfrac1n$ فيأتي أصغر من اللازم.</p>
+        <div data-widget="schaetzen"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · عشر عبوات</div>
+            <div class="b-text"><p>احسب $\bar{x}$ و$s$ للقيم 498، 502، 500، 497، 503، 501، 499، 500، 504، 496 غ.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ غ. الانحرافات $-2, 2, 0, -3, 3, 1, -1, 0, 4, -4$، ومجموع مربعاتها 60. $s^2 = \tfrac{60}{9} \approx 6{,}67$، <span class="b-res">$s \approx 2{,}58$ غ</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · آلتان</div>
+            <div class="b-text"><p>الآلة B تعطي 480، 520، 490، 510، 500 غ. قارن بالمثال 3.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ غ، ومجموع المربعات $400 + 400 + 100 + 100 + 0 = 1000$، $s^2 = 250$، $s \approx 15{,}8$ غ. الوسط نفسه، لكن تشتّت B أكبر بست مرات.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب $\bar{x}$ و$s$ للقيم المقيسة 12، 15، 11، 14، 13.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 13$، ومجموع المربعات $1 + 4 + 4 + 1 + 0 = 10$، $s^2 = 2{,}5$، $s \approx 1{,}58$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>في 40 رمية لحجر نرد كان وسط الأعداد الظاهرة 3,9. هل هذا غير مألوف لحجر نرد عادل؟ (للرمية الواحدة $\sigma \approx 1{,}71$، ولوسط 40 رمية $\tfrac{1{,}71}{\sqrt{40}}$.)</p></div>
+            <div class="b-sol"><p>الانحراف المعياري للوسط $\approx 0{,}27$. القيمة 3,9 تزيد على 3,5 بمقدار 0,4، أي بنحو 1,5 انحراف معياري: لافتة للنظر، لكنها ليست غير مألوفة بما يكفي للشكّ.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لماذا نقسم في $s^2$ على $n - 1$؟ فكّر في عيّنة فيها قيمة واحدة فقط.</p></div>
+            <div class="b-sol"><p>عند $n = 1$ يكون $\bar{x} = x_1$ وكل انحراف 0. لو قسمنا على $n$ لخرج التباين 0، وكأنه لا يوجد تشتّت. ومع $n - 1 = 0$ لا يكون $s^2$ معرّفًا أصلًا: فمن قيمة واحدة لا يمكن قول شيء عن التشتّت. وبشكل عام يعوّض $n - 1$ عن أن $\bar{x}$ أقرب إلى البيانات من $\mu$ الحقيقي.</p></div>
+        </div>
+    </div>
+
+    <h3>للمقرّر المتقدّم · براهين</h3>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>بيّن أن الانحرافات عن وسط العيّنة تُلغي بعضها بعضًا دائمًا: $\sum\limits_{i=1}^{n} (x_i - \bar{x}) = 0$. لماذا لا يمكن لذلك قياس التشتّت ببساطة على أنه متوسط الانحراف؟</p></div>
+            <div class="b-sol"><p>$\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$. الانحرافات الموجبة والسالبة تتعادل، ولذلك نربّعها (أو نأخذ قيمها المطلقة).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>برهن <b>مبرهنة الإزاحة</b> $\sum\limits_{i=1}^{n} (x_i - \bar{x})^2 = \sum\limits_{i=1}^{n} x_i^2 - n\,\bar{x}^2$، واحسب بها $s^2$ للقيم 12، 15، 11، 14، 13 مرة ثانية.</p></div>
+            <div class="b-hint"><p>طبّق متطابقة شهيرة تحت رمز المجموع، ثم استعمل $\sum x_i = n\bar{x}$.</p></div>
+            <div class="b-sol"><p>$\sum (x_i^2 - 2\bar{x}x_i + \bar{x}^2) = \sum x_i^2 - 2\bar{x} \cdot n\bar{x} + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2$. $\square$</p>
+                <p>$\sum x_i^2 = 144 + 225 + 121 + 196 + 169 = 855$، $n\bar{x}^2 = 5 \cdot 169 = 845$: مجموع المربعات 10، <span class="b-res">$s^2 = \tfrac{10}{4} = 2{,}5$</span> كما في الأعلى.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="13" data-ph="x̄ ="><p class="b-q-text">ما وسط القيم 12، 15، 11، 14، 13؟</p><div class="b-sol"><p>13</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="s² ="><p class="b-q-text">ما تباين العيّنة للقيم 12، 15، 11، 14، 13؟</p><div class="b-sol"><p>$\tfrac{10}{4} = 2{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>تريد مدرسة أن تعرف مدى رضا طلابها عن المقصف. صِف طريقة جيدة وطريقة سيئة لسحب العيّنة.</p></div>
+            <div class="b-sol"><p>جيدة: الاختيار العشوائي من قائمة الطلاب، في كل الصفوف. سيئة: سؤال من يجلسون ظهرًا في المقصف فقط؛ فغير الراضين ربما يأكلون في مكان آخر.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط بالصف 12:</b> نسبة العُسر (من يكتبون باليد اليسرى) نحو 10٪. في عيّنة من 50 شخصًا: كم تتوقّع منهم، وما قيمة $\sigma$؟ وما احتمال أن يكونوا 10 أو أكثر؟</p></div>
+            <div class="b-sol"><p>$\mu = 5$، $\sigma = \sqrt{4{,}5} \approx 2{,}12$. $P(X \ge 10) \approx 0{,}025$: نادر، لكنه ممكن.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>تمرين مفتوح:</b> من 500 قطعة مفحوصة من إنتاج يوم واحد قدره 20&nbsp;000 قطعة، 12 قطعة معيبة. قدّر عدد القطع المعيبة، وبيّن مدى دقّة هذا التقدير. كم قطعة يجب فحصها لكي لا يتذبذب التعميم على المجتمع إلا بنحو 50 قطعة؟</p></div>
+            <div class="b-hint"><p>التعميم على المجتمع هو $N \cdot h$، وتشتّته $N \cdot \sqrt{\tfrac{h(1-h)}{n}}$.</p></div>
+            <div class="b-sol"><p>$h = 0{,}024$: نحو 480 قطعة، والتشتّت $20\,000 \cdot \sqrt{\tfrac{0{,}024 \cdot 0{,}976}{500}} \approx 137$ قطعة.</p>
+                <p>$20\,000 \cdot \sqrt{\tfrac{0{,}0234}{n}} \le 50$ يعطي $n \ge 0{,}0234 \cdot 400^2 \approx 3750$. <span class="b-res">يجب فحص نحو 3750 قطعة.</span> ومع نسبة كبيرة كهذه من إنتاج اليوم لا يستحق ذلك العناء إلا إذا كانت الأخطاء مكلفة.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: أكبر استطلاع أخطأ على الإطلاق" data-toc-k="X" data-toc-short="1936">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">الحجم لا يغني عن الاختيار العشوائي</span></div>
+    <h2>انتخابات 1936</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>قبل الانتخابات الرئاسية الأمريكية سنة 1936 أرسلت مجلة Literary Digest نحو عشرة ملايين استبانة، عاد منها أكثر من مليونين. وكان توقّعها: المنافس ألف لاندون يفوز بفارق واضح على الرئيس فرانكلين د. روزفلت. لكن روزفلت هو الذي فاز في الواقع بفارق كبير.</p>
+            <p>جاءت العناوين من دفاتر الهاتف وسجلّات السيارات وغيرها، وكان أصحابها آنذاك من الميسورين في الغالب. ثم إن أكثر من أجابوا كانوا من غير الراضين عن الحكومة. أما خبير استطلاعات الرأي الشاب جورج غالوب فأصاب بعيّنة أصغر بكثير لكنها مختارة بعناية أكبر، واشتهر بذلك.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Peverill Squire: Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly 52 (1)، 1988.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>المجتمع الإحصائي والعيّنة</h4><p>تُختار عشوائيًا لتكون ممثِّلة.</p></div>
+        <div><p>Literary Digest 1936: كبيرة لكنها متحيّزة</p></div></div>
+    <div class="b-rueck"><div><h4>التقدير والاختبار</h4><p>التقدير: عدد. الاختبار: قرار بشأن فرضية.</p></div>
+        <div><p>توقّع الانتخابات · حجر نرد عادل؟</p></div></div>
+    <div class="b-rueck"><div><h4>تشتّت النسبة</h4><p>$\sqrt{\tfrac{p(1-p)}{n}}$، وأربعة أضعاف $n$ تنصّفه.</p></div>
+        <div><p>$n = 1000$، $p = 0{,}42$: 1,6 نقطة مئوية</p></div></div>
+    <div class="b-rueck"><div><h4>المقاييس</h4><p>$\bar{x}$ و$s^2 = \tfrac{1}{n-1} \sum (x_i - \bar{x})^2$</p></div>
+        <div><p>العبوات: $\bar{x} = 500$ غ، $s \approx 2{,}58$ غ</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="2500" data-ph="n ="><p class="b-q-text">ما أصغر قيمة لـ $n$ عند $p = 0{,}5$ حتى لا يتجاوز تشتّت النسبة 0,01؟</p><div class="b-sol"><p>2500</p></div></div>
+            <div class="b-q" data-ans="500" data-ph="x̄ ="><p class="b-q-text">ما وسط القيم 480، 520، 490، 510، 500؟</p><div class="b-sol"><p>500</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="250" data-ph="s² ="><p class="b-q-text">ما تباين العيّنة للقيم 480، 520، 490، 510، 500؟</p><div class="b-sol"><p>$\tfrac{1000}{4} = 250$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">«هل طريقة التعلّم الجديدة أفضل؟» هي …</p>
+                <div class="b-mc"><button>مسألة اختبار</button><button>مسألة تقدير</button><button>ليست مسألة إحصائية أصلًا</button></div>
+                <div class="b-sol"><p>نتحقّق من فرضية.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 13، المقرّر المتقدّم · مجال التعلّم 5 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-ar/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-ar/gy12.js"></script>
+</body>
+</html>
