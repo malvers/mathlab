@@ -53,6 +53,8 @@
         'Stimme anhalten': '停止朗读', 'Frage senden': '发送问题', 'Passwort': '密码',
         'Passwort – wird auf diesem Gerät gemerkt': '密码——会保存在这台设备上', 'Passwort bestätigen': '确认密码',
         'Das Passwort gilt nicht mehr.': '这个密码已经失效。',
+        // Solita's right-click menu (js/solita-frage.js), as js/buch-uk.js; "Brain" and "Model" stay as in every edition
+        'Vorlesen': '朗读', 'Kopieren': '复制', 'Leeren': '清空', 'Solitas Stimme': 'Solita 的声音', 'Docs Stimme': 'Doc 的声音',
         // the colour scheme button in the header (js/farbschema.js): its label names the next scheme
         'Blau': '蓝色', 'Grau': '灰色', 'Hell': '浅色', 'Farbschema Blau einschalten': '切换到蓝色配色',
         'Farbschema Grau einschalten': '切换到灰色配色', 'Farbschema Hell einschalten': '切换到浅色配色'
