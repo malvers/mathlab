@@ -26,7 +26,7 @@ window.BuchAR && BuchAR.add('os9', {
         // umkehros9 (Umkehrung = العكس, pythagoreische Zahlentripel = ثلاثيات فيثاغورس; a triple is no product: «3، 4، 5»)
         'Seite $a$': 'الضلع $a$', 'Seite $b$': 'الضلع $b$', 'Seite $c$': 'الضلع $c$',
         '3 · 4 · 5': '3، 4، 5', '5 · 12 · 13': '5، 12، 13', '6 · 8 · 10': '6، 8، 10', '8 · 15 · 17': '8، 15، 17', '4 · 5 · 6': '4، 5، 6',
-        'Kein Dreieck möglich': 'لا يمكن إنشاء مثلث', 'Aus diesen Seiten entsteht kein Dreieck.': '\u2067لا يمكن إنشاء مثلث من هذه الأضلاع.\u2069',
+        'Kein Dreieck möglich': 'لا يمكن إنشاء مثلث', 'Aus diesen Seiten entsteht kein Dreieck.': 'لا يمكن إنشاء مثلث من هذه الأضلاع.',
         'Zwei Seiten zusammen müssen länger sein als die dritte.': 'يجب أن يكون مجموع طولي أي ضلعين أكبر من طول الضلع الثالث.',
         'Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.':
             'متساويان: حسب عكس مبرهنة فيثاغورس، للمثلث زاوية قائمة عند $C$.',
@@ -38,8 +38,9 @@ window.BuchAR && BuchAR.add('os9', {
         'Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.':
             'الضلع المقابل للزاوية $\\alpha$ هو $a$، والضلع المجاور هو $b$، والوتر هو $c$. الآلة الحاسبة مضبوطة على DEG (الدرجات).',
         // steigungos9 (Steigung = الميل, Steigungswinkel = زاوية الميل, Straße = الطريق)
-        // SVG text runs left to right: a label with a number and an Arabic word sits in a right-to-left isolate (U+2067 … U+2069)
-        'Steigung in Prozent': 'الميل بالنسبة المئوية', '100 m waagerecht': '\u2067100 م أفقيًا\u2069',
+        // SVG text: a label that starts with a number gets U+200F in front, so that it runs right to left («100 م» from the right);
+        // no isolates U+2067 … U+2069 there - Chrome draws the first digit after them apart («٠٠ م أفقيًا١»)
+        'Steigung in Prozent': 'الميل بالنسبة المئوية', '100 m waagerecht': '\u200f100 م أفقيًا',
         '100 % sind genau $45^\\circ$: Es geht so weit hoch wie nach vorn.': 'الميل 100٪ يساوي تمامًا $45^\\circ$: يصعد الطريق بقدر ما يتقدّم أفقيًا.',
         'Mehr als 100 % ist steiler als $45^\\circ$, das gibt es nur bei Treppen und Bergbahnen.':
             'الميل الأكبر من 100٪ أشدّ انحدارًا من $45^\\circ$، وهذا لا يوجد إلا في الأدراج وقطارات الجبال.',
@@ -78,7 +79,7 @@ window.BuchAR && BuchAR.add('os9', {
             'كل عدد هو مجموع العددين اللذين قبله. تقفز خوارج القسمة بالتناوب فوق الخط الأخضر $\\Phi \\approx 1{,}618$ وتحته، وتقترب منه أكثر فأكثر.',
         // spannweiteos9 (Mittelwert = الوسط الحسابي, Zentralwert = الوسيط, Spannweite = المدى, Ausreißer = القيمة الشاذة)
         'Ausreißer zu A (5,8 m)': 'قيمة شاذة في A (5,8 م)', 'Ausreißer weg': 'حذف القيمة الشاذة', 'Streuung von B': 'تشتّت B',
-        'GRUPPE A': '\u2067المجموعة A\u2069', 'GRUPPE B': '\u2067المجموعة B\u2069', 'kleinster Wert': 'أصغر قيمة', 'größter Wert': 'أكبر قيمة',
+        'GRUPPE A': 'المجموعة A', 'GRUPPE B': 'المجموعة B', 'kleinster Wert': 'أصغر قيمة', 'größter Wert': 'أكبر قيمة',
         'Mittelwert': 'الوسط الحسابي', 'Zentralwert': 'الوسيط', 'Spannweite': 'المدى',
         'Weitsprungweiten zweier Gruppen mit Mittelwert und Spannweite': 'مسافات الوثب الطويل لمجموعتين مع الوسط الحسابي والمدى',
         'Weiße Linie: Mittelwert. Die Klammer unter den Punkten reicht vom kleinsten bis zum größten Wert, ihre Länge ist die Spannweite. Ausgedachte Werte.':
@@ -144,9 +145,9 @@ window.BuchAR && BuchAR.add('os9', {
             const U = { 'mm': 'مم', 'cm': 'سم', 'dm': 'دسم', 'km': 'كم', 'm': 'م' };
             const pw = p => p === '²' || p === '^2' ? '²' : p === '³' || p === '^3' ? '³' : '';
             return [
-                // a length in an SVG label (steigungos9, dachos9 "b = 9,0 m", the axis of spannweiteos9): SVG text runs left to right,
-                // so the label sits in a right-to-left isolate and reads «12 م» from the right
-                [/(<text\b[^>]*>)([^<]*?\d) (mm|cm|dm|km|m)([²³]?)(<\/text>)/g, (m, t, a, u, p, e) => t + '\u2067' + a + ' ' + U[u] + pw(p) + '\u2069' + e],
+                // a length in an SVG label (steigungos9, dachos9 "b = 9,0 m", the axis of spannweiteos9): U+200F in front makes the
+                // label right to left, so it reads «12 م» from the right (an isolate U+2067 breaks the first digit in Chrome's SVG text)
+                [/(<text\b[^>]*>)([^<]*?\d) (mm|cm|dm|km|m)([²³]?)(<\/text>)/g, (m, t, a, u, p, e) => t + '\u200f' + a + ' ' + U[u] + pw(p) + e],
                 [/^([\d.,]+) (mm|cm|dm|km|m)([²³]?)$/, (m, n, u, p) => n.replace(/\.(?=\d{3}(?!\d))/g, '\u00a0') + '\u00a0' + U[u] + pw(p)],
                 [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
                     let last = null;
