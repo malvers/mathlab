@@ -748,3 +748,26 @@ German is the same, so §5–§7 and the ar-14 block hold for the shared chapter
 | unbegrenzte Fläche · uneigentliches Integral (als Grenzwert) | منطقة / مساحة غير محدودة · نهاية تكاملات عادية | |
 | Ebenenschar · Trägergerade · Ebenenbüschel · Hüllkurve | عائلة مستويات · المستقيم الحامل · حزمة مستويات · المنحنى الغلافي | |
 | Zentralprojektion · Fluchtpunkt · Bildebene · Horizont | الإسقاط المركزي · نقطة التلاشي · مستوى الصورة · الأفق | vektoren.js (zentralprojektion of mathe12, mathefos12) |
+
+### ar-19 mathe12-ar
+
+Decided in mathe12-ar (31.12.2026, Berufliches Gymnasium 12, Grundkurs); widget words in js/buch-ar/analysis.js (ar-19: efunktion,
+gewinn of FOS 12, titelbild12). The chapters take the words of ar-13 / ar-14 and §5–§7; only what is new or chosen here.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Berufliches Gymnasium · Grundkurs | stays German, explained on the start page (ثانوية مهنية، الصف 11–13، Abitur) · المقرّر الأساسي | round 3 decision |
+| Steckbrief(aufgabe) · Funktion aus Bedingungen | تحديد الدالة من شروطها · دالة من شروط | ar-13 / ar-15; not بطاقة التعريف (a TM hit, replaced) |
+| Differenzenquotient (beside mittlere Änderungsrate in one sentence) · Differenzialquotient | حاصل قسمة الفروق · حاصل القسمة التفاضلي | otherwise معدل التغيّر المتوسط / اللحظي (round 3) |
+| Hoch-/Tief-/Wendepunkt with the letters H, T, W | نقطة عظمى / صغرى / انعطاف; the letters stay, explained once in 2.4 (H من Hochpunkt …) | as GY 11 |
+| Knick (graph) · Momentangeschwindigkeit · Tacho | انكسار (زاوية حادّة) · السرعة اللحظية · عدّاد السرعة | |
+| Randextremum · Randwert | القيمة القصوى عند الطرف · قيمة الطرف | |
+| Zielfunktion · Nebenbedingung · Grenzkosten | دالة الهدف · الشرط الجانبي · التكلفة الحدّية | ar-13 |
+| stetige Ergänzung · Definitionslücke | التمديد بالاتصال · الثغرة في المجال | |
+| Linkskurve / Rechtskurve | منعطف إلى اليسار / إلى اليمين (= مقعّر إلى الأعلى / الأسفل) | |
+| Wappen / Zahl (coin) with the letters W, Z | الصورة / الكتابة; WWW … ZZZ kept, explained (W: صورة، Z: كتابة) | ar-14 |
+| Stabdiagramm · Streuung · diskret | مخطط الأعمدة · التشتّت · متقطّع | |
+| Seitenhalbierende · Raumdiagonale · Quader | القطعة المتوسّطة · القطر الفراغي · متوازي المستطيلات | |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Erlös · Stück (widget gewinn) | عتبة الربح · حدّ الربح · الربح الأقصى · الإيراد · قطعة | |
+| verzinsen (widget efunktion) · jährlich … minütlich | حساب الفائدة · سنويًا، كل نصف سنة، كل ربع سنة، شهريًا، أسبوعيًا، يوميًا، كل ساعة، كل دقيقة | |
+| First · Traufe · Sparren (roof) | السنام (الحافة العليا) · الطنف (الحافة السفلى) · العارضة المائلة | lb5-2 |
