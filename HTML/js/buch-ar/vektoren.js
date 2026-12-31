@@ -175,6 +175,10 @@ window.BuchAR && BuchAR.add('vektoren', {
         // (end ar-18)
 
         // book ar-21 mathe13-ar:
+        // a number times a vector in the widget TeX: \mathbin{\cdotp}, because the Arabic pages draw a \cdot after a digit as ×
+        // (KaTeX preProcess in js/buch.js), which reads as a cross product (gerade3d, geradenlage, ebene3d …); only after a
+        // number – after t, r, s the \cdot stays a dot, so the phrases of ar-14 (lot3d "2t \cdot \vec{n}") keep matching
+        [/((?:[$=+] |\$)-?[\d{},]+) \\cdot (?=\\begin\{pmatrix\}|\\vec)/g, '$1 \\mathbin{\\cdotp} '],
         // (end ar-21)
 
         // book ar-23b mathe13lk-ar:
