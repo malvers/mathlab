@@ -463,3 +463,30 @@ Decided in mathe9-ar (31.12.2026); the reason in brackets where it is not obviou
 | Gegeben (widget label) | المعطيات | rwdreieckos9 |
 | German school marks 1–6 | العلامة (explained once in lb4: 1 أفضل علامة و6 أسوؤها) | |
 | °C · Zoll | °س · بوصة | notation.md |
+
+### ar-14 mathegy12-ar
+
+Decided in mathegy12-ar (31.12.2026, Gymnasium 12 Grundkurs); §5–§7 above where they have the term. Chapter parts as the
+merged books (تمهيد، استعداد، استكشاف، الدرس، ملخّص، اختبار، «تمارين إضافية على الإنترنت (باللغة الألمانية)»).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Stammfunktion · unbestimmtes / bestimmtes Integral · Integrationskonstante | الدالة الأصلية · التكامل غير المحدّد / المحدّد · ثابت التكامل | §5 |
+| Grundintegrale · Potenz-, Faktor-, Summenregel · summandenweise | التكاملات الأساسية · قاعدة القوة، قاعدة العامل الثابت، قاعدة المجموع · حدًّا حدًّا | |
+| lineare Verkettung · innere / äußere Funktion · innere Ableitung | التركيب مع دالة خطية · الدالة الداخلية / الخارجية · مشتقة الدالة الداخلية | widget label «تركيب مع دالة خطية» |
+| Bestand · Anfangsbestand · Änderungsrate · Zuflussrate | الكمية المتراكمة · الكمية الابتدائية · معدل التغيّر · معدل التدفّق | not الكمية alone (= Größe) |
+| Ober- / Untersumme · Streifen · orientierter Flächeninhalt · Flächenbilanz | المجموع العلوي / السفلي · شريط (شرائط) · المساحة الموجّهة · المساحة الجبرية | letters O, U kept |
+| Hauptsatz der Differential- und Integralrechnung · Integralfunktion · Integrand · Integrationsgrenze | المبرهنة الأساسية في حساب التفاضل والتكامل · دالة التكامل · الدالة المكامَلة · حدّ التكامل | |
+| Rechteck- / Trapezverfahren · Mittelpunktsregel · Stützstelle · Keplersche Fassregel | طريقة المستطيلات / طريقة أشباه المنحرف · قاعدة نقطة المنتصف · نقطة التقسيم · قاعدة البرميل لكبلر | |
+| links- / rechtsgekrümmt | مقعّر إلى الأعلى / مقعّر إلى الأسفل | |
+| Grundgesamtheit · Stichprobe · Stichprobenumfang · Stichprobenmittel / -varianz · Hochrechnung | المجتمع الإحصائي · العيّنة · حجم العيّنة · وسط العيّنة / تباين العيّنة · التعميم على المجتمع | |
+| Nullhypothese · Testgröße · Ablehnungsbereich · kritischer Wert · Entscheidungsregel · signifikant | فرضية العدم · متغيّر الاختبار · منطقة الرفض · القيمة الحرجة · قاعدة القرار · دالّ إحصائيًا | §7 for Signifikanzniveau, Fehler 1./2. Art |
+| ein- / zweiseitig · rechts- / linksseitig | أحادي الطرف / ثنائي الطرف · من اليمين / من اليسار | |
+| Zahl / Wappen (coin) · Sollwert · Abfüllanlage | الكتابة / الصورة · القيمة المستهدفة · آلة التعبئة | |
+| Normalenform · Hessesche Normalform · Spurpunkt · Spurdreieck · Achsenabschnittsform | الصيغة العمودية · صيغة هسه العمودية · نقطة الأثر · مثلث الأثر · صيغة المقاطع | §6 |
+| Stützvektor · Spannvektor · Lotgerade · Spiegelpunkt · Nullvektor | متّجه الارتكاز · متّجه الاتجاه (of a plane) · المستقيم العمودي · النقطة المنعكسة · المتّجه الصفري | Ortsvektor stays متّجه الموضع |
+| Projektion · Nebenwinkel (180° − α) · Innenwinkel · Neigung | الإسقاط · الزاوية المكمّلة · الزاوية الداخلية · الميل | |
+| Abstandsfunktion · extremale Entfernung · Abstand (Punkt–Ebene) | دالة المسافة · المسافة القصوى · البُعد | distance between two points: المسافة |
+| Funktionenschar · Geradenschar · Parameter · Ortskurve · Geradenbüschel · Parallelenschar · Hüllkurve | عائلة دوال · عائلة مستقيمات · الوسيط · منحنى المحل الهندسي · حزمة مستقيمات · عائلة متوازيات · المنحنى الغلافي | Parameter = الوسيط as in الصيغة الوسيطية |
+| Diskriminante · berühren | المميّز · يمسّ | |
+| Prüfungsaufgabe · ohne / mit Hilfsmitteln · Klausur | سؤال امتحان · دون أدوات مساعدة / بأدوات مساعدة · الامتحان الكتابي | |
