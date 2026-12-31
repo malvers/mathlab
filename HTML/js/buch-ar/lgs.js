@@ -19,6 +19,11 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // gauss (lb2): LGS = نظام معادلات خطية (ar-8), Zeilenumformung = عملية على الصفوف, Zeile / Spalte = صف / عمود,
+        // Stufenform = الشكل الدرجي, Pivot = العنصر المحوري; the rows I, II, III stay
+        'Ausführen': 'تنفيذ', 'Nächster Schritt': 'الخطوة التالية', 'Neues LGS': 'نظام جديد',
+        'Zeile + k · Zeile': 'صف + k × صف', 'Zeile · k': 'صف × k', 'tauschen': 'تبديل', 'Zielzeile': 'الصف الهدف', 'zweite Zeile': 'الصف الثاني', 'Faktor k': 'العامل k',
+        'Ziel I': 'الهدف I', 'Ziel II': 'الهدف II', 'Ziel III': 'الهدف III', 'mit I': 'مع I', 'mit II': 'مع II', 'mit III': 'مع III',
         // (end ar-13)
 
         // book ar-16 mathe11-ar:
@@ -43,6 +48,14 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // gauss (lb2)
+        ['Fertig: $x = ', 'انتهى: $x = '], ['$, $y = ', '$، $y = '], ['$, $z = ', '$، $z = '],
+        ['Stufenform erreicht. Jetzt kannst du von unten nach oben einsetzen oder mit „Nächster Schritt“ weiter umformen (Gauß-Jordan).',
+            'تمّ الوصول إلى الشكل الدرجي. يمكنك الآن التعويض من الأسفل إلى الأعلى، أو متابعة التحويل بـ«الخطوة التالية» (غاوس–جوردان).'],
+        ['Wähle eine Umformung und führe sie aus, oder lass dir mit „Nächster Schritt“ helfen.', 'اختر عملية ونفّذها، أو استعن بـ«الخطوة التالية».'],
+        ['Wähle zwei verschiedene Zeilen.', 'اختر صفّين مختلفين.'], ['Gib für $k$ eine Zahl ein, z. B. -2 oder 1/3.', 'اكتب عددًا مكان $k$، مثلًا $-2$ أو $1/3$.'],
+        ['Mit $0$ multiplizieren ist keine Äquivalenzumformung.', 'الضرب في $0$ ليس تحويلًا متكافئًا.'],
+        ['Eine Zeile zu sich selbst zu addieren ändert die Lösungsmenge. Wähle eine andere Zeile.', 'إضافة صف إلى نفسه تغيّر مجموعة الحل. اختر صفًّا آخر.'],
         // (end ar-13)
 
         // book ar-16 mathe11-ar:
@@ -65,6 +78,9 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // gauss (lb2): "In Spalte 2 gibt es keinen Pivot mehr: …"
+        [/In Spalte (\d) gibt es keinen Pivot mehr: Das LGS hat keine oder unendlich viele Lösungen\./g,
+            'في العمود $1 لم يعد هناك عنصر محوري: النظام إما بلا حل وإما له عدد لا نهائي من الحلول.'],
         // (end ar-13)
 
         // book ar-16 mathe11-ar:

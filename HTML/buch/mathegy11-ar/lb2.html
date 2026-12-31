@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 · الفصل 2 · المصفوفات | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="كتابة المصفوفات، الضرب، طريقة غاوس–جوردان، الدورانات. الفصل 2 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2 · مجال التعلّم 2 · نوفمبر · ديسمبر</p>
+            <h1>المصفوفات</h1>
+            <p class="b-hero-lead">حلّ نظام معادلات بثلاثة مجاهيل يدويًا معرّض للأخطاء. لكن إذا كتبنا الأعداد وحدها في جدول مستطيل، أي في <b>مصفوفة</b>،
+                صار الحل طريقة يستطيع أي حاسوب تنفيذها: <b>طريقة غاوس–جوردان</b>. والمصفوفات تفعل أكثر من ذلك: يمكن ضربها، وتدوير الأشكال بها،
+                وتتبّع تدفّق المواد في مصنع. وستحتاجها مباشرة في الفصل التالي لبناء دوال حسب الطلب.</p>
+            <div class="b-chips"><span class="b-chip">6 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبر واحد</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(5-x)/2","3*x-1"]' data-labels='["x + 2y = 5","3x − y = 1"]' data-lat="[-2.5,2.1]" data-x="-3.5,4" data-y="-2,5" data-pts="[[1,2]]" data-h="240" data-aria="مستقيمان يتقاطعان في نقطة الحل (1; 2) لنظام المعادلات"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>كتابة أنظمة المعادلات الخطية <b>بصيغة المصفوفات</b> $A \cdot \vec{x} = \vec{b}$</li>
+                <li>تحديد <b>رتبة</b> المصفوفة وضرب <b>المصفوفات القابلة للضرب</b></li>
+                <li>إثبات بالأمثلة أن <b>خاصية الإبدال</b> لا تنطبق على المصفوفات</li>
+                <li>حلّ أنظمة المعادلات بـ<b>طريقة غاوس–جوردان</b> والتعرّف على قابلية الحل</li>
+                <li>اكتساب لمحة عن <b>الدورانات</b> و<b>تشابك المواد</b> باستخدام المصفوفات</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">حلّ $x + y = 5$، $x - y = 1$. كم تساوي $x$؟</p><div class="b-sol"><p>بالجمع: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">وكم تساوي $y$؟</p><div class="b-sol"><p>$y = 5 - 3 = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">ماذا يعني هندسيًا حلّ معادلتين خطيتين بمجهولين؟</p><div class="b-mc"><button>نقطة تقاطع مستقيمين</button><button>ميل مستقيم</button><button>البعد بين نقطتين</button></div><div class="b-sol"><p>كل معادلة تمثّل مستقيمًا.</p></div></div>
+            <div class="b-q" data-ans="11" data-ph="عدد"><p class="b-q-text">احسب $1 \cdot 3 + 2 \cdot 4$.</p><div class="b-sol"><p>11</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">مصنع الموسلي</div>
+            <div class="b-text"><p>تخلط شركة نوعين من الموسلي (رقائق الشوفان مع المكسرات). لعلبة «رياضة» تحتاج 2 كغ من رقائق الشوفان و1 كغ من المكسرات، ولعلبة «فواكه» 1 كغ من رقائق الشوفان و3 كغ من المكسرات.</p>
+                <ul><li>كم تحتاج من الشوفان والمكسرات لـ 10 علب «رياضة» و20 علبة «فواكه»؟</li><li>كيف يمكن حساب ذلك على أنه «جدول في عمود»؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">الأعداد وحدها هي المهمة</div>
+            <div class="b-text"><p>لدينا $x + y + z = 6$، $2x - y + z = 3$، $x + 2y - z = 2$.</p>
+                <ul><li>حلّوا النظام. واكتبوا في كل خطوة الأعداد وحدها. ما الذي يتغيّر، وما الذي يبقى كما هو؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">أنظمة المعادلات في المختبر</div>
+            <div class="b-text"><p>جرّبوا في المختبر متى يكون لمعادلتين حلّ واحد أو لا حل أو عدد لا نهائي من الحلول.</p></div>
+            <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">أنظمة المعادلات</span><span class="b-lab-what">الحل وقابلية الحل (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="المصفوفات وضربها" data-toc-k="1" data-toc-short="1 الضرب">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">3 حصص</span></div>
+    <h2><span class="b-no">1</span>المصفوفات وضربها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لـ 10 علب «رياضة» و20 علبة «فواكه» يحتاج مصنع الموسلي $2 \cdot 10 + 1 \cdot 20 = 40$ كغ من الشوفان و$1 \cdot 10 + 3 \cdot 20 = 70$ كغ من المكسرات.
+                كل صف في جدول الاحتياجات «يُضرب» في عمود أعداد العلب:
+                $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 10 \\ 20 \end{pmatrix} = \begin{pmatrix} 40 \\ 70 \end{pmatrix}$$
+                وبالطريقة نفسها يمكن كتابة أي نظام معادلات خطية: $2x + y = 40$، $x + 3y = 70$ هو $A \cdot \vec{x} = \vec{b}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المصفوفات</div>
+                <div class="b-text">
+                    <p><b>المصفوفة</b> من <b>الرتبة</b> $m \times n$ لها $m$ صفًّا و$n$ عمودًا؛ والعنصر $a_{ij}$ يقع في الصف $i$ والعمود $j$.</p>
+                    <p>نكتب نظام المعادلات الخطية على الشكل $A \cdot \vec{x} = \vec{b}$ حيث $A$ <b>مصفوفة المعاملات</b>؛ و<b>مصفوفة المعاملات الموسّعة</b> هي $(A \mid \vec{b})$.</p>
+                    <p><b>حاصل الضرب:</b> $A \cdot B$ معرّف فقط إذا كان عدد أعمدة $A$ يساوي عدد صفوف $B$ (مصفوفتان قابلتان للضرب). $(m \times n) \mathbin{\cdotp} (n \times k)$ يعطي $m \times k$.
+                        والعنصر $c_{ij}$ هو «الصف $i$ من $A$ في العمود $j$ من $B$».</p>
+                    <p>عمومًا $A \cdot B \neq B \cdot A$. و<b>مصفوفة الوحدة</b> $E$ تحقّق $E \cdot \vec{x} = \vec{x}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>صف في عمود:</b> بإصبع اليد اليسرى على طول الصف، وبإصبع اليد اليمنى نزولًا على العمود، اضرب الأزواج واجمع.</p>
+            <p class="b-note"><b>متغيّر ناقص:</b> في $2x - z = 1$ لا يوجد $y$، فنكتب في المصفوفة مكانه 0.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · صف في عمود</div>
+        <p class="b-help" style="margin:0 0 12px">انقر على خانة من خانات النتيجة: يضيء الصف والعمود، وتظهر الحسابات تحتهما. قارن $A \cdot B$ بـ $B \cdot A$ وجرّب رتبًا مختلفة.</p>
+        <div data-widget="matrixprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · مصفوفة في متّجه</div>
+            <div class="b-text"><p>احسب $\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$2 \cdot 1 + 0 \cdot 2 + 1 \cdot 3 = 5$؛ $1 \cdot 1 + 3 \cdot 2 + (-1) \cdot 3 = 4$.</p>
+                <p><span class="b-res">$\begin{pmatrix} 5 \\ 4 \end{pmatrix}$</span>، والرتب: $(2 \times 3) \mathbin{\cdotp} (3 \times 1) = 2 \times 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · ليس إبداليًا</div>
+            <div class="b-text"><p>$A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$، $B = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. احسب $A \cdot B$ و$B \cdot A$.</p></div>
+            <div class="b-sol"><p>$A \cdot B = \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix}$، $B \cdot A = \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}$.</p>
+                <p><span class="b-res">$A \cdot B \neq B \cdot A$</span>: مثال مضاد واحد ينقض خاصية الإبدال.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب بصيغة المصفوفات: أ) $x + 2y = 5$، $3x - y = 1$ &nbsp; ب) $x + y + z = 6$، $2x - z = 1$، $y + 3z = 4$</p></div>
+            <div class="b-sol"><p>أ) $\begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \vec{x} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$ &nbsp; ب) $\begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & -1 \\ 0 & 1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 6 \\ 1 \\ 4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ما رتبة حاصل الضرب، أم أنه غير معرّف؟ أ) $(2 \times 3) \mathbin{\cdotp} (3 \times 4)$ &nbsp; ب) $(3 \times 2) \mathbin{\cdotp} (3 \times 2)$ &nbsp; ج) $(1 \times 3) \mathbin{\cdotp} (3 \times 1)$</p></div>
+            <div class="b-sol"><p>أ) $2 \times 4$ &nbsp; ب) غير معرّف &nbsp; ج) $1 \times 1$، أي عدد واحد</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>احسب $A^2 = A \cdot A$ للمصفوفة $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ وخمّن $A^n$.</p></div>
+            <div class="b-sol"><p>$A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$؛ وعلى الأرجح $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تحقّق مما إذا كان $(1;\,2;\,-1)$ حلًّا للنظام $\begin{pmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$1 + 2 - 1 = 2$ و$2 - 2 - 3 = -3$: نعم.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أوجد مصفوفتين $A$ و$B$ من الرتبة $2 \times 2$، كلتاهما غير المصفوفة الصفرية، بحيث $A \cdot B = 0$. ماذا يعني ذلك مقارنة بالحساب بالأعداد؟</p></div>
+            <div class="b-sol"><p>مثلًا $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$، $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$. في المصفوفات لا تنطبق خاصية الضرب الصفري.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="70" data-ph="كغ مكسرات"><p class="b-q-text">كم كيلوغرامًا من المكسرات يحتاج مصنع الموسلي لـ 10 علب «رياضة» و20 علبة «فواكه»؟</p><div class="b-sol"><p>$1 \cdot 10 + 3 \cdot 20 = 70$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="c₂₂ ="><p class="b-q-text">ما العنصر في الزاوية السفلى اليمنى من $B \cdot A$ في المثال 2؟</p><div class="b-sol"><p>$3 \cdot 2 + 1 \cdot 1 = 7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">ما رتبة $(2 \times 3) \mathbin{\cdotp} (3 \times 2)$؟</p><div class="b-mc"><button>$3 \times 3$</button><button>$2 \times 2$</button><button>غير معرّف</button></div><div class="b-sol"><p>العددان الخارجيان: $2 \times 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="غاوس–جوردان، الدورانات، التشابك" data-toc-k="2" data-toc-short="2 غاوس–جوردان">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص</span></div>
+    <h2><span class="b-no">2</span>طريقة غاوس–جوردان وتطبيقاتها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>عند حلّ $x + y + z = 6$، $2x - y + z = 3$، $x + 2y - z = 2$ لا تتغيّر إلا الأعداد. باستخدام مصفوفة المعاملات الموسّعة:
+                $$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right)$$
+                في النهاية تقف مصفوفة الوحدة على اليسار، وعلى اليمين الحل $x = 1$، $y = 2$، $z = 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · طريقة غاوس–جوردان</div>
+                <div class="b-text">
+                    <p><b>عمليات الصفوف المسموحة:</b> تبديل صفّين · ضرب صف في عدد لا يساوي 0 · إضافة مضاعف صف إلى صف آخر.</p>
+                    <p><b>غاوس:</b> تكوين أصفار تحت القطر (الشكل الدرجي). <b>جوردان:</b> أصفار فوق القطر أيضًا، وجعل عناصر القطر 1 (مصفوفة الوحدة على اليسار).</p>
+                    <p><b>قابلية الحل:</b> صف $(0 \; 0 \; 0 \mid c)$ حيث $c \neq 0$: لا حل · صف $(0 \; 0 \; 0 \mid 0)$ ولا تناقض في غيره: عدد لا نهائي من الحلول · يمكن الوصول إلى مصفوفة الوحدة: حلّ واحد فقط.</p>
+                    <p><b>مصفوفة الدوران</b> حول نقطة الأصل: $D = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$، ونقطة الصورة $P' = D \cdot P$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>دون أدوات مساعدة</b> تحلّ أنظمة حتى ثلاثة مجاهيل بأعداد بسيطة. وباستخدام CAS يعطي أمر الشكل الدرجي المختزل (rref) المصفوفة النهائية مباشرة.</p>
+            <p class="b-note"><b>التحقق:</b> عوّض الحل في كل المعادلات الأصلية. هكذا تنكشف أخطاء الحساب التي وقعت في الطريق.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · غاوس–جوردان خطوة بعد خطوة</div>
+        <p class="b-help" style="margin:0 0 12px">نفّذ عمليات الصفوف بنفسك، أو اطلب عرض الخطوة التالية، حتى تقف مصفوفة الوحدة على اليسار.</p>
+        <div data-widget="gauss"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · أسعار الدخول</div>
+            <div class="b-text"><p>شخصان بالغان و3 أطفال يدفعون 31 يورو، وبالغ واحد وطفلان 18 يورو. كم ثمن التذاكر؟</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cc|c} 2 & 3 & 31 \\ 1 & 2 & 18 \end{array}\right)$؛ $Z_1 - 2Z_2$: $(0 \; -1 \mid -5)$، إذن $K = 5$ (الحرف $K$ للأطفال و$E$ للبالغين، من الكلمتين الألمانيتين Kinder وErwachsene).</p>
+                <p>ثم $E = 18 - 10 = 8$: <span class="b-res">البالغ 8 يورو، والطفل 5 يورو</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · دوران بزاوية 90°</div>
+            <div class="b-text"><p>أدِر $Q(2;\ 1)$ حول نقطة الأصل باستخدام $D = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$D \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 2 + 0 \cdot 1 \end{pmatrix}$</p>
+                <p><span class="b-res">$Q'(-1;\ 2)$</span>: ربع دورة عكس اتجاه عقارب الساعة ($\cos 90° = 0$، $\sin 90° = 1$).</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الدوران بمصفوفة</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط زاوية الدوران. يُدار الشكل بـ $D(\varphi)$ حول نقطة الأصل، وتظهر الحسابات للنقطة $P(3;\ 1)$ في الأسفل.</p>
+        <div data-widget="drehmatrix"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حلّ بطريقة غاوس–جوردان: أ) $2x + 3y = 12$، $4x - y = 10$ &nbsp; ب) $x + y + z = 6$، $y + z = 5$، $z = 3$</p></div>
+            <div class="b-sol"><p>أ) $x = 3$، $y = 2$ &nbsp; ب) $x = 1$، $y = 2$، $z = 3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>كم حلًّا للنظام؟ أ) $x + y = 2$، $2x + 2y = 4$ &nbsp; ب) $x + y = 2$، $2x + 2y = 5$ &nbsp; ج) مصفوفة نهائية فيها الصف $(0 \; 0 \; 0 \mid 5)$</p></div>
+            <div class="b-sol"><p>أ) عدد لا نهائي &nbsp; ب) لا حل &nbsp; ج) لا حل</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ثلاثة أعداد مجموعها 14. الأول ضعف الثاني، والثالث أكبر من الثاني بـ 2. اكتب النظام على شكل مصفوفة وحلّه.</p></div>
+            <div class="b-sol"><p>$x - 2y = 0$، $-y + z = 2$، $x + y + z = 14$: $x = 6$، $y = 3$، $z = 5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لدى مصنع الموسلي 40 كغ من الشوفان و70 كغ من المكسرات. كم علبة من كل نوع يستطيع أن ينتج إذا استُهلك كل شيء؟</p></div>
+            <div class="b-sol"><p>$2x + y = 40$، $x + 3y = 70$: 10 علب «رياضة» و20 علبة «فواكه». وهذا عكس ما في الدرس 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن: الدوران مرتين بزاوية 90° هو نفسه الدوران مرة واحدة بزاوية 180°. احسب لذلك $D_{90°} \cdot D_{90°}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = D_{180°}$: كل نقطة تنعكس في نقطة الأصل.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="5" data-ph="يورو"><p class="b-q-text">كم ثمن تذكرة الطفل في المثال 3؟</p><div class="b-sol"><p>5 يورو</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">حلّ $x + y + z = 6$، $2x - y + z = 3$، $x + 2y - z = 2$. كم تساوي $z$؟</p><div class="b-sol"><p>$z = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">ماذا يعني الصف $(0 \; 0 \; 0 \mid 5)$؟</p><div class="b-mc"><button>لا حل</button><button>عدد لا نهائي من الحلول</button><button>$z = 5$</button></div><div class="b-sol"><p>$0 = 5$ تناقض.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب $2 \cdot \begin{pmatrix} 1 & -1 \\ 0 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & -1 \\ -1 & 8 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.5:</b> قطع مكافئ $y = ax^2 + bx + c$ يمرّ بالنقاط $(0;\ 1)$ و$(1;\ 2)$ و$(2;\ 5)$. اكتب نظام المعادلات وحلّه.</p></div>
+            <div class="b-sol"><p>$c = 1$، $a + b + c = 2$، $4a + 2b + c = 5$: $a = 1$، $b = 0$، $c = 1$، إذن $y = x^2 + 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يبيّن CAS المصفوفة النهائية $\left(\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\ 0 & 1 & -1 & 1 \end{array}\right)$. اكتب مجموعة الحل.</p></div>
+            <div class="b-sol"><p>$z$ حرّ: $x = 3 - 2z$، $y = 1 + z$، أي عدد لا نهائي من الحلول $(3 - 2t;\,1 + t;\,t)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>تنتج شركة من المواد الخام $R_1$ و$R_2$ منتجين وسيطين $Z_1$ و$Z_2$، ومنهما منتجًا نهائيًا. لـ $Z_1$ تحتاج 2 من $R_1$ و1 من $R_2$، ولـ $Z_2$ تحتاج 1 من $R_1$ و2 من $R_2$؛ والمنتج النهائي يحتاج 3 من $Z_1$ و1 من $Z_2$. كم من المواد الخام يحتاج منتج نهائي واحد؟</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}$: 7 وحدات من $R_1$ و5 وحدات من $R_2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: عيدان الحساب في الصين القديمة" data-toc-k="ر" data-toc-short="فانغ تشنغ">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>عيدان الحساب في الصين القديمة</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>الطريقة التي نسمّيها باسم غاوس أقدم بكثير من غاوس. ففي الكتاب الصيني الكلاسيكي «الفصول التسعة في فن الحساب» (Jiuzhang suanshu) يحمل الفصل الثامن اسم
+                «فانغ تشنغ» (Fangcheng)، أي الترتيب المستطيل. وفيه 18 مسألة عن أنظمة المعادلات الخطية. كان الحاسبون يضعون المعاملات بعيدان من الخيزران في أعمدة على لوح حساب،
+                ويطرحون مضاعفات الأعمدة بعضها من بعض حتى يحصلوا على شكل درجي: وهذا في جوهره طريقة الحذف.</p>
+            <p>أما كلمة «Matrix» (وتعني باللاتينية الرحِم، «الذي ينشأ فيه شيء») فلم يُدخلها إلا عام 1850 الرياضي الإنجليزي جيمس جوزيف سيلفستر.
+                وبعد ذلك بقليل درس صديقه آرثر كيلي كيف نحسب بالمصفوفات، وبيّن أن ضربها ليس إبداليًا.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> تاريخ «الفصول التسعة» غير مؤكّد، وأقدم نسخة محفوظة هي شرح ليو هوي من عام 263. R. Hart، «The Chinese Roots of Linear Algebra»، Johns Hopkins University Press 2011. عن سيلفستر: MacTutor History of Mathematics، St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>صيغة المصفوفات</h4><p>$A \cdot \vec{x} = \vec{b}$، والمصفوفة الموسّعة $(A \mid \vec{b})$.</p></div>
+        <div><p>$2x + y = 40$، $x + 3y = 70$</p></div></div>
+    <div class="b-rueck"><div><h4>حاصل الضرب</h4><p>صف في عمود؛ $(m \times n) \mathbin{\cdotp} (n \times k) = m \times k$.</p></div>
+        <div><p>$(2 \times 3) \mathbin{\cdotp} (3 \times 1) = 2 \times 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ليس إبداليًا</h4><p>عمومًا $A \cdot B \neq B \cdot A$.</p></div>
+        <div><p>المثال 2</p></div></div>
+    <div class="b-rueck"><div><h4>غاوس–جوردان</h4><p>عمليات الصفوف حتى مصفوفة الوحدة؛ صف التناقض: لا حل.</p></div>
+        <div><p>$(1;\,2;\,3)$</p></div></div>
+    <div class="b-rueck"><div><h4>تطبيقات</h4><p>مصفوفة الدوران $D(\varphi)$، الاحتياجات عبر المنتجات الوسيطة (التشابك).</p></div>
+        <div><p>$D_{90°}$: $(2;\ 1) \to (-1;\ 2)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="7" data-ph="العنصر"><p class="b-q-text">احسب العنصر العلوي من $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$.</p><div class="b-sol"><p>$1 + 6 = 7$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">حلّ $2x + 3y = 12$، $4x - y = 10$. كم تساوي $x$؟</p><div class="b-sol"><p>$x = 3$، $y = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">أي عملية غير مسموحة؟</p><div class="b-mc"><button>تبديل الصفوف</button><button>إضافة مضاعف صف</button><button>ضرب صف في 0</button></div><div class="b-sol"><p>بذلك تضيع معادلة.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="20" data-ph="علب"><p class="b-q-text">40 كغ من الشوفان و70 كغ من المكسرات: كم علبة «فواكه»؟</p><div class="b-sol"><p>20</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="R₁"><p class="b-q-text">كم وحدة من $R_1$ يحتاج منتج نهائي واحد في مسألة التشابك؟</p><div class="b-sol"><p>7</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x′ ="><p class="b-q-text">النقطة $(2;\ 1)$ تُدار بزاوية 90°. ما الإحداثي $x$ لنقطة الصورة؟</p><div class="b-sol"><p>$(-1;\ 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">المصفوفات</span><span class="b-lab-what">الكتابة، الرتبة، الضرب، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-gauss-jordan.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">طريقة غاوس–جوردان</span><span class="b-lab-what">الحل وقابلية الحل، 20 تمرينًا</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المقرّر الأساسي · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-lgs.js"></script>
+<script src="../../js/buch-ar/lgs.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-ar/gy11.js"></script>
+</body>
+</html>
