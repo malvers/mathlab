@@ -738,7 +738,8 @@
         if (key === 'box') {
             const k = 7, W = 30 * k, H = 20 * k, c = x * k, ox = 20, oy = 16;
             const cut = (cx, cy) => '<rect x="' + cx + '" y="' + cy + '" width="' + c + '" height="' + c + '" style="fill:rgba(226,102,90,0.35);stroke:#e2665a;stroke-width:1.2"/>';
-            return '<svg viewBox="0 0 ' + (W + 40) + ' ' + (H + 44) + '" role="img" aria-label="Karton mit ausgeschnittenen Ecken">' +
+            // room on the right for the label "20 cm" beside the card (it was cut off with W + 40; Marie, 31.12.2026)
+            return '<svg viewBox="0 0 ' + (W + 70) + ' ' + (H + 44) + '" role="img" aria-label="Karton mit ausgeschnittenen Ecken">' +
                 '<rect x="' + ox + '" y="' + oy + '" width="' + W + '" height="' + H + '" ' + L + '/>' +
                 '<rect x="' + (ox + c) + '" y="' + (oy + c) + '" width="' + (W - 2 * c) + '" height="' + (H - 2 * c) + '" ' + G + '/>' +
                 cut(ox, oy) + cut(ox + W - c, oy) + cut(ox, oy + H - c) + cut(ox + W - c, oy + H - c) +
@@ -752,10 +753,11 @@
                 T(cx, top + e + hh + e + 22, 'r = ' + fmt(r, 2) + ' cm, h = ' + fmt(h, 2) + ' cm') + '</svg>';
         }
         const k = 6, a = x * k, b = (60 - 2 * x) * k, ox = 16, oy = 26;
-        return '<svg viewBox="0 0 ' + (60 * k + 40) + ' ' + (30 * k + 70) + '" role="img" aria-label="Gehege an einer Mauer">' +
+        // room on the right for "x = 0,5 m" beside the narrowest pen (the slider's minimum), and the label below the wall
+        return '<svg viewBox="0 0 ' + (60 * k + 80) + ' ' + (30 * k + 70) + '" role="img" aria-label="Gehege an einer Mauer">' +
             '<line x1="6" y1="' + oy + '" x2="' + (60 * k + 34) + '" y2="' + oy + '" style="stroke:#e2665a;stroke-width:5"/>' + T(60 * k / 2 + 20, oy - 8, 'Mauer') +
             '<rect x="' + ox + '" y="' + oy + '" width="' + b + '" height="' + a + '" ' + G + '/>' +
-            T(ox + b / 2, oy + a + 18, fmt(60 - 2 * x, 1) + ' m') + T(ox + b + 6, oy + a / 2 + 4, 'x = ' + fmt(x, 1) + ' m', 'start') + '</svg>';
+            T(ox + b / 2, oy + a + 18, fmt(60 - 2 * x, 1) + ' m') + T(ox + b + 6, Math.max(oy + a / 2 + 4, oy + 18), 'x = ' + fmt(x, 1) + ' m', 'start') + '</svg>';
     }
     /* =========================== Klasse 13, Lernbereich 6: families of functions, costs and profit =========================== */
     /* ---------- a family of functions f_a with the locus of its extreme points ---------- */
