@@ -24,7 +24,7 @@ window.BuchAR && BuchAR.add('os7', {
         // tageszinsos7: K رأس المال، Z الفائدة، p معدل الفائدة; the days are rules below
         'Kapital $K$': 'رأس المال $K$', 'Zinssatz $p\\,\\%$': 'معدل الفائدة $p\\,\\%$', 'Tage $t$': 'الأيام $t$', 'Jahr': 'سنة',
         // dichteos7
-        'Stoff': 'المادة', 'Länge $a$': 'الطول $a$ (سم)', 'Breite $b$': 'العرض $b$ (سم)', 'Höhe $c$': 'الارتفاع $c$ (سم)',
+        'Stoff': 'المادة', 'Länge $a$': 'الطول $a$', 'Breite $b$': 'العرض $b$', 'Höhe $c$': 'الارتفاع $c$',
         // quadrantos7 (Quadrant = الربع)
         'nur P': 'P فقط', 'an der x-Achse': 'في محور x', 'an der y-Achse': 'في محور y', 'am Ursprung': 'في نقطة الأصل',
         'Spiegeln': 'الانعكاس',
