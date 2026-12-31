@@ -14,9 +14,10 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   the font draws them. The answer check reads ٠–٩, ۰–۹, 0-9, ٫ ٬ ٪ alike (`Buch.parseAnswer`, the `input.value` hook).
   Decimal mark: the comma, as in the German book (a pupil may type ٫). Thousands: U+00A0.
 - **Font: Vazirmatn** (already self-hosted for Dari, OFL 1.1 without a Reserved Font Name), in a new cut
-  **"Vazirmatn AD NL"** (`HTML/fonts/vazirmatn-ad-nl-*.woff2`): the Farsi-digit cut with 0-9 mapped to Vazirmatn's own
-  Arabic-Indic glyphs (٤ ٥ ٦ in their Arabic shapes, `make_ad_fonts.py`) and ¹ ² ³ as small raised ١ ٢ ٣ (`add_sup.py`,
-  for «سم²»). Why not Noto Naskh/Sans Arabic: Vazirmatn draws Arabic fully (ي ك ة ى، hamza forms, marks), matches the sans
+  **"Vazirmatn AD NL"** (`HTML/fonts/vazirmatn-ad-nl-*.woff2`): static instances (400/500/600/700) of the variable
+  non-Latin cut with 0-9 mapped to Vazirmatn's own Arabic-Indic glyphs (٤ ٥ ٦ in their Arabic shapes – the Farsi-digit cut
+  draws even U+0664-0666 the Persian way, so it is not the source) and ¹ ² ³ as small raised ١ ٢ ٣ for «سم²»
+  (`make_ad_fonts.py`). Why not Noto Naskh/Sans Arabic: Vazirmatn draws Arabic fully (ي ك ة ى، hamza forms, marks), matches the sans
   look of Raleway/Orbitron, is ~22 KB per weight, and every right-to-left rule of the books is already tested with it. A
   Naskh face would look more like a printed school book but needs new line metrics everywhere – not clearly better on screen.
 - **Formulas left to right with Latin letters** as in the German book (the Mashreq books write some right to left with
@@ -65,6 +66,12 @@ The second right-to-left language of the books after Dari: package AR0 builds on
 `known.json` started as a copy of `tools/buch-prs/known.json` (the helper strings Dari accepted as untranslated).
 `wrap.py <book> <chapter> /dev/null` OVERWRITES the page (no test mode) – never call it as a test. "Latin digits:" lists
 every digit drawn by a face that is not Vazirmatn AD NL (a Persian ۴ from a Dari face counts too).
+
+What the pilot taught (31.12.2026): a number with groups needs U+00A0 between them (a plain space swaps the groups in a
+right-to-left line); an Arabic sentence written by a widget should start with an Arabic word (or U+200F) – a line that
+starts with a `<b>` label and then only has numbers runs left to right (the widget's inline elements are isolates); a
+unit in `\text{…}` with digits after it turns a formula round – write the unit outside or the line as a sentence; links
+of a chapter to a sister book go to its Arabic edition once it exists (the orchestrator rewrites them at the merge).
 
 ## Rules for every translator (as `tools/buch-prs/README.md`)
 

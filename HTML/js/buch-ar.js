@@ -103,8 +103,8 @@
     // sign in a right-to-left line jumps to the other side of the number
     const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d)[ \u00a0\u202f]?%/g, '$1\u066a']];
 
-    // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □) joined by operators
-    const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□])';
+    // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □, ☐) joined by operators
+    const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□☐])';
     const CALC = new RegExp('(?<![\\d\\u2066])' + OPND + '(?:[ \\u00a0]?[-+−×÷=<>≈≤≥·:][ \\u00a0]?' + OPND + ')+', 'g');
     const ARABIC = /[\u0600-\u06FF]/;
     function isolate(s) {

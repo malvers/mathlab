@@ -26,7 +26,7 @@ window.BuchAR && BuchAR.add('os5', {
         'Hier teilst du durch eine einstellige Zahl von 1 bis 9.': 'هنا تقسم على عدد من رقم واحد، من 1 إلى 9.',
         'Bitte höchstens acht Ziffern.': 'من فضلك: ثمانية أرقام على الأكثر.',
         'Durch 0 kann man nicht teilen.': 'لا يمكن القسمة على 0.', 'Ergebnis': 'النتيجة',
-        'Zehner': 'العشرات', 'Hunderter': 'المئات', 'Tausender': 'الآلاف', 'Zehntausender': 'عشرات الألوف', 'Hunderttausender': 'مئات الألوف',
+        'Zehner': 'العشرات', 'Hunderter': 'المئات', 'Tausender': 'الآلاف', 'Zehntausender': 'عشرات الآلاف', 'Hunderttausender': 'مئات الآلاف',
         'Millionen': 'الملايين',
         // stepper (bruchteilos5, halbesos5): البسط، المقام، الكل (the whole)
         'Zähler': 'البسط', 'Nenner': 'المقام', 'Ganzes': 'الكل',
@@ -37,7 +37,7 @@ window.BuchAR && BuchAR.add('os5', {
             'صورة الغلاف: مكعب في رسم منظوري وشبكته، ودائرة فيها ثلثان ملوّنان، وفراشة منعكسة، وأعداد بابلية بالخط المسماري، ومستقيم أعداد',
         // zahlenstrahlos5: مستقيم الأعداد، التدريج (the step from mark to mark)، العدد السابق / العدد التالي
         'Erkunden': 'استكشاف', 'Ablesen': 'القراءة', 'Modus': 'الوضع', 'Einteilung': 'التدريج',
-        'Welche Zahl ist markiert?': 'ما العدد المحدَّد؟', 'Zahl': 'عدد', 'Neue Aufgabe': 'تمرين جديد',
+        'Welche Zahl ist markiert?': 'ما العدد المحدَّد؟', 'Zahl': 'العدد', 'Neue Aufgabe': 'تمرين جديد',
         'Zähle die Striche ab der linken Zahl. Wie groß ist ein Schritt von Strich zu Strich?':
             'عُدّ العلامات بدءًا من العدد الذي على اليسار. كم طول الخطوة من علامة إلى العلامة التالية؟',
         'Zieh den Punkt über den Zahlenstrahl. Je weiter rechts, desto größer die Zahl.':
@@ -56,7 +56,7 @@ window.BuchAR && BuchAR.add('os5', {
         'Das ist kein vollständiger Term. Prüfe Zahlen, Rechenzeichen und Klammern.': 'هذه ليست عبارة كاملة. افحص الأعداد وإشارات العمليات والأقواس.',
         'Unterstrichen ist, was als Nächstes gerechnet wird.': 'ما تحته خط هو ما يُحسب في الخطوة التالية.',
         // zehnerpotenzos5: قوى العدد 10، الأس، فصل الأصفار; the screen of a calculator
-        'Zehnerpotenzen': 'قوى العدد 10', 'Nullen abtrennen': 'فصل الأصفار', 'Ansicht': 'العرض', 'Hochzahl': 'الأس',
+        'Zehnerpotenzen': 'قوى العدد 10', 'Nullen abtrennen': 'فصل الأصفار', 'Ansicht': 'المنظر', 'Hochzahl': 'الأس',
         'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.':
             'من فضلك أدخل عددًا طبيعيًا من 15 منزلة على الأكثر، مثلًا 4\u00a0700\u00a0000.',
         'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.': 'لا ينتهي هذا العدد بصفر. لا يمكن هنا فصل أي قوة للعدد 10.',
@@ -150,8 +150,8 @@ window.BuchAR && BuchAR.add('os5', {
         ['Durch 2, aber nicht durch 3 teilbar.', 'يقبل القسمة على 2، ولكن ليس على 3.'], ['Durch 3, aber nicht durch 2 teilbar.', 'يقبل القسمة على 3، ولكن ليس على 2.'],
         ['Weder durch 2 noch durch 3 teilbar.', 'لا يقبل القسمة على 2 ولا على 3.'], ['<b>Alle Teiler</b> (', '<b>كل القواسم</b> ('],
         // rundenos5 (the same pieces as zahlenstrahl5 in gy5.js)
-        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'عند 5 أو 6 أو 7 أو 8 أو 9 نقرّب <b>إلى الأعلى</b>.'],
-        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'عند 0 أو 1 أو 2 أو 3 أو 4 نقرّب <b>إلى الأدنى</b>.'],
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'إذا كان 5 أو 6 أو 7 أو 8 أو 9، <b>نقرّب إلى الأعلى</b>.'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'إذا كان 0 أو 1 أو 2 أو 3 أو 4، <b>نقرّب إلى الأدنى</b>.'],
         // wuerfelnetzos5
         ['<b>Kein Würfelnetz.</b>', '<b>ليست شبكة مكعب.</b>'], ['<b>Ein Würfelnetz!</b>', '<b>إنها شبكة مكعب!</b>'],
         // bandos5
