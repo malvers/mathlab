@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 المساق المتقدّم · الفصل اختياري · الطرق العددية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الحل البياني، طريقة التنصيف، طريقة نيوتن، تكرار النقطة الثابتة، مبرهنة باناخ. الفصل اختياري من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11 · المساق المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11 · المساق المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل اختياري · المجال الاختياري 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل اختياري · المجال الاختياري 2 · يناير</p>
+            <h1>الطرق العددية</h1>
+            <p class="b-hero-lead">للمعادلة $\cos x = x$ حل واحد فقط، لكن لا صيغة تعطيه. لا يمكننا إلا <b>تقريبه</b>، وبالدقة التي نريدها: بتنصيف فترة، أو بالمماسات على طريقة نيوتن، أو بالضغط على $\cos$ مرة بعد مرة. في المساق المتقدّم تسأل <b>لماذا</b> تتقارب طريقة ما، وبأي سرعة، ومتى تفشل، حتى مبرهنة برهنها ستيفان باناخ عام 1922.</p>
+            <div class="b-chips"><span class="b-chip">10 حصص دراسية</span><span class="b-chip">3 دروس</span><span class="b-chip">3 صفحات تمارين</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["cos(x)","x"]' data-labels='["cos x","y = x"]' data-lat="[2.2,1.25]" data-x="-0.5,2.6" data-y="-0.6,1.5" data-pts="[[0.739,0.739]]" data-h="240" data-aria="التمثيلان البيانيان لـcos x وy = x يتقاطعان عند 0,739 تقريبًا"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ماذا تتعلّم في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>حلّ المعادلات <b>بيانيًا</b> وإيجاد القيم الابتدائية</li>
+                <li>تطبيق <b>طريقة التنصيف</b> و<b>طريقة نيوتن</b> بثقة، أيضًا بالعلاقة التراجعية أو بقوائم CAS</li>
+                <li>معرفة <b>طريقة التكرار</b> العامة $x_{n+1} = \varphi(x_n)$ وشرط تقاربها $|\varphi'| < 1$</li>
+                <li>تقدير متى تكون الطريقة الجبرية أو البيانية أو العددية مناسبة</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="1" data-ph="عدد"><p class="b-q-text">$f(x) = x^3 + x - 1$. كم تساوي $f(1)$؟</p><div class="b-sol"><p>$1 + 1 - 1 = 1$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f$ متصلة، و$f(0) < 0$ و$f(1) > 0$. ماذا ينتج؟</p><div class="b-mc"><button>للدالة $f$ صفر في $]0;\, 1[$.</button><button>للدالة $f$ هناك صفران بالضبط.</button><button>لا شيء.</button></div><div class="b-sol"><p>يجب أن يقطع التمثيل البياني محور $x$ (الفصل 1.1، الاتصال).</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="m ="><p class="b-q-text">ما ميل المماس للمنحنى $y = x^2 - 3$ عند $x = -1$؟</p><div class="b-sol"><p>$f'(x) = 2x$، إذن $-2$.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">أين يقطع المستقيم $y = 2x - 1$ محور $x$؟</p><div class="b-sol"><p>$2x - 1 = 0$, $x = \tfrac12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">تخمين عدد</div>
+            <div class="b-text"><p>يفكّر أحدهم في عدد بين 1 و1000 ولا يقول إلا «أكبر» أو «أصغر».</p>
+                <ul><li>بأي استراتيجية تجدونه أسرع ما يمكن؟ كم سؤالًا تحتاجون على الأكثر؟</li><li>كيف تساعد الفكرة نفسها في $x^3 + x - 1 = 0$؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">حيلة الآلة الحاسبة</div>
+            <div class="b-text"><p>اضبطوا الآلة الحاسبة على الراديان، واكتبوا أي عدد، واضغطوا <code>cos</code> مرة بعد مرة.</p>
+                <ul><li>ماذا يحدث؟ هل تتوقّف النتيجة على البداية؟</li><li>جرّبوا الشيء نفسه بـ<code>x²</code> بدلًا من <code>cos</code>، مرة ببداية 0,9 ومرة ببداية 1,1.</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">المماسات دليلًا للطريق</div>
+            <div class="b-text"><p>ارسموا $y = x^2 - 2$ رسمًا كبيرًا. ارسموا المماس عند $x = 2$ وحدّدوا أين يقطع محور $x$.</p>
+                <ul><li>كرّروا ذلك عند الموضع الجديد. ما مدى قربكم من $\sqrt2$؟</li><li>متى يمكن أن يفشل هذا الأسلوب؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الحل البياني وطريقة التنصيف" data-toc-k="1" data-toc-short="1 التنصيف">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">3 حصص دراسية</span></div>
+    <h2><span class="b-no">1</span>الحل البياني وطريقة التنصيف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في تخمين العدد ينصّف كل سؤال المجال: بعد 10 أسئلة لا يبقى من 1000 عدد إلا عدد واحد، لأن $2^{10} = 1024$. وكذلك مع $f(x) = x^3 + x - 1$: $f(0) = -1 < 0$ و$f(1) = 1 > 0$، وبينهما صفر. نختبر المنتصف ونحتفظ بالنصف الذي تختلف عند طرفيه إشارتا $f$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الحل البياني وطريقة التنصيف</div>
+                <div class="b-text">
+                    <p><b>بيانيًا:</b> حلول $g(x) = h(x)$ هي قيم $x$ لنقاط تقاطع التمثيلين البيانيين لـ$g$ و$h$، أو أصفار $f = g - h$. وهذا يعطي عدد الحلول والقيم الابتدائية.</p>
+                    <p><b>مبرهنة القيمة الوسطى:</b> إذا كانت $f$ متصلة على $[a;\, b]$ وكانت إشارتا $f(a)$ و$f(b)$ مختلفتين، فإن لـ$f$ صفرًا في $]a;\, b[$.</p>
+                    <p><b>طريقة التنصيف:</b> احسب $m = \tfrac{a + b}{2}$. إذا كانت إشارتا $f(a)$ و$f(m)$ مختلفتين فإن $[a;\, m]$ هي الفترة الجديدة، وإلا فـ$[m;\, b]$. بعد $n$ خطوة يكون طول الفترة $\tfrac{b - a}{2^n}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بطيئة لكنها أكيدة:</b> طريقة التنصيف تتقارب دائمًا إذا تحققت الشروط. لكنها لا تكسب في كل خطوة إلا منزلة ثنائية واحدة، فلثلاث منازل عشرية تلزم نحو عشر خطوات.</p>
+            <p class="b-note"><b>في CAS:</b> في جدول تقف $a$ و$b$ و$m$ و$f(m)$ متجاورة. وبالشروط (<code>when</code>) نبني الصف التالي.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · تنصيف الفترات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة ونصّف خطوة بعد خطوة. يبيّن الجدول كيف تنكمش الفترة حول الصفر.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · ثلاث خطوات</div>
+            <div class="b-text"><p>نفّذ ثلاث خطوات من طريقة التنصيف للدالة $f(x) = x^3 + x - 1$ على $[0;\, 1]$.</p></div>
+            <div class="b-sol"><p>$m = 0{,}5$: $f(0{,}5) = -0{,}375 < 0$، والفترة الجديدة $[0{,}5;\, 1]$.</p>
+                <p>$m = 0{,}75$: $f(0{,}75) \approx 0{,}172 > 0$، والفترة الجديدة $[0{,}5;\, 0{,}75]$.</p>
+                <p>$m = 0{,}625$: $f(0{,}625) \approx -0{,}131 < 0$، <span class="b-res">والفترة الجديدة $[0{,}625;\, 0{,}75]$</span>. والصفر هو $0{,}6823\ldots$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · حين تفشل طريقة التنصيف</div>
+            <div class="b-text"><p>طبّق طريقة التنصيف: أ) $f(x) = (x - 1)^2$ على $[0;\, 3]$ &nbsp; ب) $g(x) = \tfrac{1}{x - 1}$ على $[0;\, 3]$. ما الخطأ؟</p></div>
+            <div class="b-sol"><p>أ) $f(0) = 1 > 0$ و$f(3) = 4 > 0$: لا تغيّر في الإشارة، فلا تبدأ الطريقة أصلًا، مع أن عند 1 صفرًا (مضاعفًا).</p>
+                <p>ب) $g(0) = -1 < 0$، $g(3) = \tfrac12 > 0$. تعمل طريقة التنصيف وتصل إلى 1، لكن هناك <b>قطبًا</b> لا صفرًا. <span class="b-res">شرط «متصلة على $[a;\, b]$» غير متحقق.</span> فكّر أولًا، ثم دع الآلة تحسب.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حلّ $e^x = 3 - x$ بيانيًا. كم حلًا يوجد، وفي أي فترة طولها 1 يقع؟ أعطه بـCAS بثلاث منازل.</p></div>
+            <div class="b-sol"><p>$e^x$ تتزايد، و$3 - x$ تتناقص: نقطة تقاطع واحدة فقط. $f(x) = e^x + x - 3$: $f(0) = -2$، $f(1) \approx 0{,}72$. الحل $x \approx 0{,}792$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>نفّذ ثلاث خطوات من طريقة التنصيف للدالة $f(x) = x^3 - 2x - 5$ على $[2;\, 3]$.</p></div>
+            <div class="b-sol"><p>$f(2) = -1$، $f(3) = 16$. $f(2{,}5) = 5{,}625$: $[2;\, 2{,}5]$. $f(2{,}25) \approx 1{,}89$: $[2;\, 2{,}25]$. $f(2{,}125) \approx 0{,}35$: $[2;\, 2{,}125]$. والصفر هو $2{,}0946\ldots$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>كم خطوة من طريقة التنصيف نحتاج على الأقل على $[1;\, 2]$ حتى يصبح طول الفترة أقل من 0,001؟ وماذا عن $10^{-6}$؟</p></div>
+            <div class="b-sol"><p>$2^{-n} < 0{,}001 \iff 2^n > 1000$: $n = 10$. ولـ$10^{-6}$: $2^n > 10^6$، $n > \tfrac{6}{\lg 2} \approx 19{,}9$، إذن 20 خطوة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3 - 3x + 1$. حدّد بيانيًا كم صفرًا للدالة $f$، وأعطِ لكل صفر فترة بداية طولها 1 مع تغيّر في الإشارة.</p></div>
+            <div class="b-sol"><p>ثلاثة أصفار. $f(-2) = -1$، $f(-1) = 3$، $f(0) = 1$، $f(1) = -1$، $f(2) = 3$: الفترات $[-2;\, -1]$ و$[0;\, 1]$ و$[1;\, 2]$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برهن: إذا أخذنا بعد $n$ خطوة من طريقة التنصيف منتصف الفترة تقريبًا، فإن الخطأ على الأكثر $\tfrac{b - a}{2^{n + 1}}$.</p></div>
+            <div class="b-sol"><p>حسب مبرهنة القيمة الوسطى يقع في كل فترة $[a_n;\, b_n]$ صفر $x^*$، و$b_n - a_n = \tfrac{b - a}{2^n}$. والمنتصف يبعد عن كل نقطة من الفترة نصف الطول على الأكثر: $|m_n - x^*| \le \tfrac{b - a}{2^{n + 1}}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1,5" data-ph="a ="><p class="b-q-text">طريقة التنصيف لـ$x^2 - 3$ على $[1;\, 2]$: أين تبدأ الفترة بعد الخطوة الأولى؟</p><div class="b-sol"><p>$f(1{,}5) = -0{,}75 < 0$، إذن $[1{,}5;\, 2]$.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="الخطوات"><p class="b-q-text">كم خطوة نحتاج لتصغير فترة طولها 1 إلى أقل من 0,01؟</p><div class="b-sol"><p>$2^7 = 128 > 100$، و$2^6 = 64$ لا تكفي.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">ماذا تحتاج طريقة التنصيف على $[a;\, b]$؟</p><div class="b-mc"><button>تغيّرًا في الإشارة فقط</button><button>الاتصال فقط</button><button>الاتصال وتغيّرًا في الإشارة</button></div><div class="b-sol"><p>كليهما، وإلا وصلنا كما في المثال 2 إلى قطب أو لم نبدأ أصلًا.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="طريقة نيوتن" data-toc-k="2" data-toc-short="2 نيوتن">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>طريقة نيوتن</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>قرب الصفر يبدو التمثيل البياني مثل مماسه (الفصل 1.2). فبدلًا من المنحنى نأخذ المماس ونحسب صفره، وهذا ممكن بصيغة. المماس عند $x_n$ هو $y = f(x_n) + f'(x_n)(x - x_n)$. ويقطع محور $x$ عند $x = x_n - \tfrac{f(x_n)}{f'(x_n)}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · طريقة نيوتن</div>
+                <div class="b-text">
+                    <p>من قيمة ابتدائية $x_0$: $\displaystyle x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.</p>
+                    <p>إذا بدأنا قريبًا بما يكفي من صفر بسيط تتقارب بسرعة كبيرة: عدد الأرقام الصحيحة <b>يتضاعف</b> تقريبًا في كل خطوة (تقارب تربيعي).</p>
+                    <p><b>قد تفشل:</b> عندما $f'(x_n) = 0$ (مماس أفقي)، أو مع قيمة ابتدائية سيئة (تقفز المتتالية إلى صفر آخر، أو تبتعد، أو تدخل في دورة).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>في CAS:</b> أدخل العلاقة التراجعية $x_{n+1} = x_n - f(x_n)/f'(x_n)$ مع القيمة الابتدائية، واعرض المتتالية جدولًا.</p>
+            <p class="b-note"><b>التوقّف:</b> نتوقّف حين لا يعود تقريبان متتاليان يختلفان في المنازل المطلوبة، ونتحقّق من $f(x_n) \approx 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مماسات نحو الصفر</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب القيمة الابتدائية وتقدّم خطوة بعد خطوة. جرّب مع $x^3 - 2x + 2$ البداية 0.</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · المنازل تتضاعف</div>
+            <div class="b-text"><p>احسب $\sqrt2$ بطريقة نيوتن للدالة $f(x) = x^2 - 2$، والبداية $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^2 - 2}{2x_n} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$، وهي طريقة هيرون القديمة.</p>
+                <p>$x_1 = 1{,}5$; $x_2 = 1{,}41\underline{6}\,667$; $x_3 = 1{,}41421\underline{5}\,686$; $x_4 = 1{,}41421356237\underline{4}\,69$.</p>
+                <p><span class="b-res">المنازل الصحيحة: 1، 3، 6، 12</span>. بالمقارنة مع $\sqrt2 = 1{,}414\,213\,562\,373\,095\ldots$ تتضاعف في كل خطوة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · دورة</div>
+            <div class="b-text"><p>طبّق طريقة نيوتن على $f(x) = x^3 - 2x + 2$، مرة مع $x_0 = 0$، ومرة مع $x_0 = -2$.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^3 - 2x_n + 2}{3x_n^2 - 2}$. البداية 0: $x_1 = 0 - \tfrac{2}{-2} = 1$، $x_2 = 1 - \tfrac{1}{1} = 0$، وهكذا: <b>دورة</b> $0, 1, 0, 1, \ldots$</p>
+                <p>البداية $-2$: $x_1 = -1{,}8$، $x_2 \approx -1{,}76995$، $x_3 \approx -1{,}769293$. <span class="b-res">الصفر هو $-1{,}7693$.</span> القيمة الابتدائية هي التي تحسم.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب بطريقة نيوتن تقريبين لـ$\sqrt5$ مع $f(x) = x^2 - 5$ و$x_0 = 2$، دون أدوات مساعدة وعلى شكل كسر.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{4} = \tfrac94 = 2{,}25$؛ $x_2 = \tfrac94 - \tfrac{1/16}{9/2} = \tfrac94 - \tfrac{1}{72} = \tfrac{161}{72} \approx 2{,}23611$. القيمة الدقيقة: 2,23607.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حلّ $x^3 - 2x - 5 = 0$ بطريقة نيوتن، والبداية $x_0 = 2$. قارن بالتمرين 2.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{10} = 2{,}1$؛ $x_2 \approx 2{,}094568$؛ $x_3 \approx 2{,}094551$. بعد خطوتين تكون طريقة نيوتن أدق من ثلاث خطوات من طريقة التنصيف.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حلّ $\cos x = x$ بطريقة نيوتن، والبداية $x_0 = 1$. كم خطوة تحتاج لست منازل بعد الفاصلة؟</p></div>
+            <div class="b-sol"><p>$f(x) = \cos x - x$، $f'(x) = -\sin x - 1$. $x_1 \approx 0{,}750364$، $x_2 \approx 0{,}739113$، $x_3 \approx 0{,}739085$: ثلاث خطوات.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لأي قيم ابتدائية تتوقّف طريقة نيوتن فورًا للدالة $f(x) = x^3 - 3x$؟ ماذا يحدث مع $x_0 = 1$؟</p></div>
+            <div class="b-sol"><p>عندما $f'(x_0) = 3x_0^2 - 3 = 0$، أي $x_0 = \pm 1$: المماس أفقي ولا يقطع محور $x$. و$x_0 = 1$ هي بالضبط قيمة ابتدائية كهذه.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن: طريقة نيوتن للدالة $f(x) = \tfrac1x - a$ ($a > 0$) هي $x_{n+1} = x_n(2 - a x_n)$. لماذا هذا عملي للحاسوب؟ احسب بها $\tfrac17$ مع $x_0 = 0{,}1$.</p></div>
+            <div class="b-sol"><p>$f'(x) = -\tfrac{1}{x^2}$: $x - \tfrac{1/x - a}{-1/x^2} = x + x^2\left(\tfrac1x - a\right) = 2x - ax^2$. لا قسمة فيها، بل عمليات ضرب فقط: هكذا تقسم بعض المعالجات. $x_1 = 0{,}13$، $x_2 = 0{,}1417$، $x_3 \approx 0{,}142848$، $\tfrac17 = 0{,}142857\ldots$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1,75" data-ph="x₁ ="><p class="b-q-text">نيوتن للدالة $x^2 - 3$ مع $x_0 = 2$: كم تساوي $x_1$؟</p><div class="b-sol"><p>$2 - \tfrac14 = 1{,}75$</p></div></div>
+        <div class="b-q" data-ans="10/3" data-ph="x₁ ="><p class="b-q-text">نيوتن للدالة $x^3 - 8$ مع $x_0 = 1$: كم تساوي $x_1$؟</p><div class="b-sol"><p>$1 - \tfrac{-7}{3} = \tfrac{10}{3}$. بعيدة جدًا: البداية غير مناسبة، ومع ذلك تصل المتتالية إلى 2.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">متى تتوقّف طريقة نيوتن؟</p><div class="b-mc"><button>عندما $f(x_n) = 1$</button><button>عندما $f'(x_n) = 0$</button><button>عندما تكون $x_n$ سالبة</button></div><div class="b-sol"><p>عندئذ يكون المماس أفقيًا، وسيكون علينا القسمة على 0.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="النقاط الثابتة ومبرهنة باناخ" data-toc-k="3" data-toc-short="3 النقاط الثابتة">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">4 حصص دراسية</span></div>
+    <h2><span class="b-no">3</span>النقاط الثابتة ومبرهنة باناخ</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>من يضغط <code>cos</code> مرة بعد مرة يصل إلى $0{,}739085\ldots$، أيًّا كان العدد الذي بدأ به. هذا العدد لا يتغيّر بعد ذلك: $\cos(0{,}739085) = 0{,}739085$. إنه <b>نقطة ثابتة</b> لـ$\cos$ وحلّ $\cos x = x$. أما مع $x^2$ فيصبح 0,9 بعد قليل 0، ويصبح 1,1 شيئًا هائل الكبر، مع أن 1 نقطة ثابتة. ما السبب؟</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · تكرار النقطة الثابتة</div>
+                <div class="b-text">
+                    <p>نكتب المعادلة على الشكل $x = \varphi(x)$ ونحسب $x_{n+1} = \varphi(x_n)$. إذا تقاربت المتتالية فإنها تتقارب نحو <b>نقطة ثابتة</b> $x^* = \varphi(x^*)$.</p>
+                    <p><b>شرط التقارب:</b> إذا نقلت $\varphi$ الفترة $I = [a;\, b]$ إلى نفسها، وكان $|\varphi'(x)| \le L < 1$ لكل $x \in I$، فإن لـ$\varphi$ في $I$ نقطة ثابتة واحدة فقط، وتتقارب المتتالية نحوها من أي قيمة ابتدائية في $I$. ويتحقق $|x_n - x^*| \le \tfrac{L^n}{1 - L}\,|x_1 - x_0|$.</p>
+                    <p>إذا كان $|\varphi'(x^*)| > 1$ فالنقطة الثابتة <b>طاردة</b>، ولا يجدها التكرار.</p>
+                    <p>هذه حالة خاصة من <b>مبرهنة النقطة الثابتة لباناخ</b> (1922) عن التطبيقات الانكماشية.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>لماذا $|\varphi'| < 1$؟</b> قرب $x^*$ يكون $x_{n+1} - x^* = \varphi(x_n) - \varphi(x^*) \approx \varphi'(x^*)\,(x_n - x^*)$. يُضرَب الخطأ في كل خطوة بـ$\varphi'(x^*)$ تقريبًا.</p>
+            <p class="b-note"><b>طريقة نيوتن أيضًا تكرار نقطة ثابتة:</b> $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$. وعند صفر بسيط يكون $\varphi'(x^*) = 0$، ولذلك هي سريعة جدًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · شبكة العنكبوت</div>
+        <p class="b-help" style="margin:0 0 12px">صعودًا إلى التمثيل البياني لـ$\varphi$، ثم أفقيًا إلى المستقيم $y = x$، ثم رأسيًا من جديد إلى التمثيل البياني: هكذا يبدو $x_{n+1} = \varphi(x_n)$. اسحب القيمة الابتدائية وقارن الدوال الست.</p>
+        <div data-widget="fixpunkt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · cos x = x</div>
+            <div class="b-text"><p>بيّن بشرط التقارب أن $x_{n+1} = \cos x_n$ تتقارب لكل بداية في $[0;\, 1]$. كم خطوة يضمنها تقدير الخطأ لثلاث منازل؟</p></div>
+            <div class="b-sol"><p>$\cos$ تتناقص على $[0;\, 1]$ من 1 إلى $\cos 1 \approx 0{,}540$: تُنقَل $[0;\, 1]$ إلى نفسها. $|\varphi'(x)| = \sin x \le \sin 1 \approx 0{,}841 = L < 1$.</p>
+                <p>مع $x_0 = 1$، $x_1 \approx 0{,}540$: $\tfrac{0{,}841^n}{0{,}159} \cdot 0{,}460 \le 0{,}001$ ابتداءً من <span class="b-res">$n = 47$</span>. وفي الواقع تكفي 15 خطوة: التقدير حذر لأنه يحسب في كل مكان بأسوأ $L$، أما قرب $x^*$ فـ$|\varphi'| \approx 0{,}67$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · ثلاث طرق إلى √2</div>
+            <div class="b-text"><p>يمكن كتابة المعادلة $x^2 = 2$ على الشكل $x = \varphi(x)$ بطرق مختلفة. قارن $\varphi_1(x) = \tfrac2x$ و$\varphi_2(x) = x - \tfrac{x^2 - 2}{4}$ و$\varphi_3(x) = \tfrac12\left(x + \tfrac2x\right)$.</p></div>
+            <div class="b-sol"><p>$\varphi_1'(\sqrt2) = -\tfrac{2}{2} = -1$: لا حكم، وفي الواقع الدورة $1, 2, 1, 2, \ldots$</p>
+                <p>$\varphi_2'(\sqrt2) = 1 - \tfrac{\sqrt2}{2} \approx 0{,}29$: تقارب، يصغر الخطأ في كل خطوة إلى الثلث تقريبًا (1,25؛ 1,359؛ 1,397؛ 1,409؛ …).</p>
+                <p>$\varphi_3'(\sqrt2) = \tfrac12 - \tfrac{1}{2} = 0$: <span class="b-res">طريقة نيوتن، وهي الأسرع بفارق كبير.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>كرّر $\varphi(x) = \sqrt{x + 2}$ مع $x_0 = 0$ أربع مرات. نحو أي نقطة ثابتة تتّجه المتتالية؟ أكّدها جبريًا.</p></div>
+            <div class="b-sol"><p>1,414؛ 1,848؛ 1,962؛ 1,990. $x = \sqrt{x + 2} \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = 2$ (الحل $-1$ مرفوض، لأن الجذر ليس سالبًا).</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد النقاط الثابتة للدالة $\varphi(x) = x^2 - 2$ وقرّر هل هي جاذبة أم طاردة.</p></div>
+            <div class="b-sol"><p>$x^2 - x - 2 = 0$: $x = 2$ و$x = -1$. $\varphi'(2) = 4$، $\varphi'(-1) = -2$: كلتاهما طاردة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>المعادلة $x^3 + x - 1 = 0$ (حلّها 0,6823) يمكن كتابتها على الشكل $x = \tfrac{1}{1 + x^2}$ أو على الشكل $x = 1 - x^3$. أي شكل يصلح للتكرار؟ علّل بـ$\varphi'$.</p></div>
+            <div class="b-sol"><p>$\varphi_1(x) = \tfrac{1}{1 + x^2}$: $\varphi_1'(x^*) = -\tfrac{2x^*}{(1 + x^{*2})^2} \approx -0{,}64$، جاذبة. $\varphi_2(x) = 1 - x^3$: $\varphi_2'(x^*) = -3x^{*2} \approx -1{,}40$، طاردة. إذن الشكل الأول.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>قدّر أي طريقة تختار، وعلّل: أ) $x^2 - 5x + 6 = 0$ &nbsp; ب) $x^5 - x - 1 = 0$ &nbsp; ج) $e^{-x} = x$ &nbsp; د) $\sin x = \tfrac{x}{2}$، كل الحلول</p></div>
+            <div class="b-sol"><p>أ) جبريًا، بالقانون العام (صيغة $p$-$q$): 2 و3 بالضبط. &nbsp; ب) لا صيغة، عدديًا (نيوتن). &nbsp; ج) تكرار النقطة الثابتة مع $\varphi(x) = e^{-x}$، لأن $|\varphi'| < 1$ قرب الحل 0,567. &nbsp; د) بيانيًا أولًا: ثلاثة حلول، 0 و$\pm 1{,}8955$؛ ثم نيوتن بقيم ابتدائية من الصورة.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برهن: إذا تحقق $|\varphi(x) - \varphi(y)| \le L\,|x - y|$ مع $L < 1$ لكل $x, y \in I$، فإن لـ$\varphi$ في $I$ نقطة ثابتة واحدة على الأكثر. (من $|\varphi'| \le L$ تنتج هذه المتباينة حسب مبرهنة القيمة المتوسطة.)</p></div>
+            <div class="b-sol"><p>إذا كانت $x^*$ و$y^*$ نقطتين ثابتتين فإن $|x^* - y^*| = |\varphi(x^*) - \varphi(y^*)| \le L\,|x^* - y^*|$. ولو كان $x^* \neq y^*$ لأمكن القسمة على $|x^* - y^*| > 0$ ولحصلنا على $1 \le L$، وهذا تناقض. إذن $x^* = y^*$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="x* ="><p class="b-q-text">ما النقطة الثابتة للدالة $\varphi(x) = \tfrac12 x + 3$؟</p><div class="b-sol"><p>$x = \tfrac12 x + 3 \iff x = 6$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="φ′(2) ="><p class="b-q-text">كم تساوي $\varphi'(x^*)$ للدالة $\varphi(x) = \sqrt{x + 2}$ عند النقطة الثابتة $x^* = 2$؟</p><div class="b-sol"><p>$\tfrac{1}{2\sqrt{4}} = \tfrac14$، جاذبة.</p></div></div>
+        <div class="b-q" data-ans="0,540" data-tol="0.001" data-ph="x₂ ="><p class="b-q-text">$x_{n+1} = \cos x_n$ مع $x_0 = 0$. كم تساوي $x_2$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$x_1 = \cos 0 = 1$, $x_2 = \cos 1 \approx 0{,}540$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.5:</b> يجب على المنقذة أن تحلّ $T'(x) = 0$. أوجد الحل بطريقة نيوتن في CAS، والبداية $x_0 = 40$.</p></div>
+            <div class="b-sol"><p>مع $T'(x) = \tfrac{x}{6\sqrt{900 + x^2}} - \tfrac{50 - x}{2\sqrt{400 + (50 - x)^2}}$ والمشتقة $T''$ من CAS تتقارب المتتالية في خطوات قليلة نحو $x \approx 44{,}26$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لطريقة نيوتن $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$. بيّن بقاعدة القسمة $\left(\tfrac uv\right)' = \tfrac{u'v - uv'}{v^2}$ أن $\varphi'(x) = \tfrac{f(x)\,f''(x)}{f'(x)^2}$، واستنتج أن $\varphi'(x^*) = 0$ عند صفر بسيط.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac{f}{f'}\right)' = \tfrac{f'^2 - f f''}{f'^2} = 1 - \tfrac{f f''}{f'^2}$، إذن $\varphi' = 1 - 1 + \tfrac{f f''}{f'^2}$. وعند صفر بسيط يكون $f(x^*) = 0$ و$f'(x^*) \neq 0$، إذن $\varphi'(x^*) = 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حلّ $e^{-x} = x$ بثلاث طرق: بيانيًا، وبثلاث خطوات من طريقة التنصيف على $[0;\, 1]$، وبتكرار النقطة الثابتة $x_{n+1} = e^{-x_n}$ ابتداءً من $x_0 = 0{,}5$. قارن الجهد.</p></div>
+            <div class="b-sol"><p>نقطة التقاطع عند 0,57 تقريبًا. التنصيف مع $f(x) = e^{-x} - x$: $[0{,}5;\, 1]$، $[0{,}5;\, 0{,}75]$، $[0{,}5;\, 0{,}625]$. التكرار: 0,607؛ 0,545؛ 0,580؛ 0,560؛ … نحو 0,5671، وهي جاذبة لأن $|\varphi'(x^*)| = e^{-x^*} = x^* \approx 0{,}57$. الطريقتان تكسبان بسرعة متقاربة، وطريقة نيوتن ستكون أسرع بكثير.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لأي قيم $c > 0$ تتقارب $x_{n+1} = x_n - c\,(x_n^2 - 2)$ نحو $\sqrt2$ إذا بدأنا قريبًا بما يكفي؟ ولأي $c$ يكون ذلك أسرع ما يمكن؟</p></div>
+            <div class="b-sol"><p>$\varphi'(x) = 1 - 2cx$، $\varphi'(\sqrt2) = 1 - 2\sqrt2\,c$. الشرط $|1 - 2\sqrt2\,c| < 1 \iff 0 < c < \tfrac{1}{\sqrt2} \approx 0{,}707$. الأسرع عندما $\varphi'(\sqrt2) = 0$: $c = \tfrac{1}{2\sqrt2} \approx 0{,}354$. وفي المثال 6 كان $c = 0{,}25$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: ستيفان باناخ والمقهى الإسكتلندي" data-toc-k="ر" data-toc-short="باناخ">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>ستيفان باناخ والمقهى الإسكتلندي</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>تعلّم ستيفان باناخ، المولود عام 1892 في كراكوف، الرياضيات في معظمها وحده. وفي عام 1916 سمع الرياضي هوغو شتاينهاوس مصادفةً في حديقة عامة شابّين يتحدّثان عن تكامل لوبيغ، فكلّمهما. وكان أحدهما باناخ. فدعمه شتاينهاوس، وفي عام 1920 قدّم باناخ في لمبرغ (اليوم لفيف) أطروحة الدكتوراه، دون أن يكون قد أنهى دراسة جامعية قط.</p>
+            <p>ومن هذه الأطروحة جاءت المبرهنة التي تعرّفت إليها في الدرس 3، بصيغة أعم بكثير: التطبيق الذي يصغّر كل المسافات بعامل ثابت $L < 1$ له نقطة ثابتة واحدة فقط، ويجدها التكرار من أي بداية. وبها نبيّن اليوم أن للمعادلات التفاضلية حلًا، وأن محركات البحث تستطيع حساب ترتيب النتائج، وأمورًا أخرى كثيرة.</p>
+            <p>كان باناخ وزملاؤه يحبّون العمل في المقهى الإسكتلندي في لمبرغ. وكتبوا مسائلهم المفتوحة في دفتر سميك، «الكتاب الإسكتلندي»، ورصدوا لها جوائز، من زجاجة نبيذ حتى إوزّة حيّة. ونجا باناخ من الاحتلال الألماني بعمله مُطعِمًا للقمل في معهد للقاح التيفوس، وتوفي في أغسطس 1945.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Stefan Banach: «Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales»، Fundamenta Mathematicae 3 (1922)، ص 133–181.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>بيانيًا</h4><p>نقاط تقاطع $g$ و$h$ أو أصفار $g - h$: العدد والقيم الابتدائية.</p></div>
+        <div><p>$e^x = 3 - x$: حل واحد عند 0,79</p></div></div>
+    <div class="b-rueck"><div><h4>طريقة التنصيف</h4><p>الاتصال وتغيّر الإشارة؛ بعد $n$ خطوة يكون الطول $\tfrac{b - a}{2^n}$. أكيدة لكنها بطيئة.</p></div>
+        <div><p>الدقة $10^{-6}$ على $[1;\, 2]$: 20 خطوة</p></div></div>
+    <div class="b-rueck"><div><h4>نيوتن</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$؛ المنازل تتضاعف؛ تفشل عند $f' = 0$، وفي الدورات، ومع بداية سيئة.</p></div>
+        <div><p>$\sqrt2$: 1، 3، 6، 12 منزلة صحيحة</p></div></div>
+    <div class="b-rueck"><div><h4>تكرار النقطة الثابتة</h4><p>$x_{n+1} = \varphi(x_n)$؛ $I$ إلى نفسها و$|\varphi'| \le L < 1$: نقطة ثابتة واحدة فقط، وتقارب من أي بداية (باناخ).</p></div>
+        <div><p>$\cos$ على $[0;\, 1]$: $L = \sin 1 \approx 0{,}84$، $x^* = 0{,}739$</p></div></div>
+    <div class="b-rueck"><div><h4>اختيار الطريقة</h4><p>بدقة إذا وُجدت صيغة؛ وإلا فنظرة عامة بيانية، ثم عدديًا.</p></div>
+        <div><p>$|\varphi'(x^*)| > 1$: طاردة، غيّر شكل المعادلة</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · النتيجة فورًا</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="0,125" data-ph="الطول"><p class="b-q-text">فترة طولها 4 تُنصَّف خمس مرات. كم يصبح طولها؟</p><div class="b-sol"><p>$\tfrac{4}{32} = 0{,}125$</p></div></div>
+            <div class="b-q" data-ans="19/6" data-ph="x₁ ="><p class="b-q-text">نيوتن للدالة $x^2 - 10$ مع $x_0 = 3$: كم تساوي $x_1$ (على شكل كسر)؟</p><div class="b-sol"><p>$3 - \tfrac{-1}{6} = \tfrac{19}{6}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x* ="><p class="b-q-text">ما النقطة الثابتة للدالة $\varphi(x) = \tfrac14 x + 3$؟</p><div class="b-sol"><p>$\tfrac34 x = 3$, $x = 4$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · مع أدوات مساعدة</div>
+            <div class="b-q" data-ans="0,682" data-tol="0.001" data-ph="x ="><p class="b-q-text">حلّ $x^3 + x - 1 = 0$ (بثلاثة أرقام بعد الفاصلة).</p><div class="b-sol"><p>$x \approx 0{,}682$</p></div></div>
+            <div class="b-q" data-ans="0,567" data-tol="0.001" data-ph="x ="><p class="b-q-text">حلّ $e^{-x} = x$ (بثلاثة أرقام بعد الفاصلة).</p><div class="b-sol"><p>$x \approx 0{,}567$</p></div></div>
+            <div class="b-q" data-ans="1,895" data-tol="0.001" data-ph="x ="><p class="b-q-text">ما الحل الموجب للمعادلة $\sin x = \tfrac{x}{2}$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>نيوتن ببداية 2: $x \approx 1{,}895$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-bisektion-newton.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">التنصيف ونيوتن</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" href="../../mathetestgy11lk-iterationsverfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">طرق التكرار</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المساق المتقدّم · المجال الاختياري 2 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-ar/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-ar/gy11.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-ar/gy11lk.js"></script>
+</body>
+</html>

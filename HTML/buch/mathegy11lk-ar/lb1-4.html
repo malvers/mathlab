@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 المساق المتقدّم · الفصل 1.4 · دراسة الدوال | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الاطّراد، القيم القصوى، التقعّر ونقاط الانعطاف، التماثل، الأقطاب، الخطوط المقاربة المائلة. الفصل 1.4 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11 · المساق المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11 · المساق المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.4 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.4 · مجال التعلّم 1 · نوفمبر</p>
+            <h1>دراسة الدوال</h1>
+            <p class="b-hero-lead">بالمشتقة الأولى والثانية تقرأ التمثيل البياني للدالة دون أن ترسمه: أين يتزايد وأين يتناقص، وأين نقاطه العظمى والصغرى، وكيف ينحني وأين يغيّر انحناءه. في المساق المتقدّم تميّز بدقة بين الشروط <b>اللازمة</b> والشروط <b>الكافية</b>، وتجد القيم القصوى <b>المطلقة</b> عند الأطراف أيضًا، وتدرس الدوال الكسرية ذات الأقطاب و<b>الخطوط المقاربة المائلة</b>.</p>
+            <div class="b-chips"><span class="b-chip">14 حصة دراسية</span><span class="b-chip">3 دروس</span><span class="b-chip">3 صفحات تمارين</span><span class="b-chip">دراسة المنحنى</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-3*x^2+4","-3*x+5"]' data-labels='["f","Wendetangente"]' data-lat="[3.05,-0.7]" data-x="-1.6,3.4" data-y="-1.2,5.8" data-pts="[[0,4],[2,0],[1,2],[-1,0]]" data-h="240" data-aria="التمثيل البياني لدالة من الدرجة الثالثة مع نقطة عظمى ونقطة صغرى ونقطة انعطاف ومماس الانعطاف"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ماذا تتعلّم في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تعليل <b>الاطّراد</b> بالمشتقة الأولى وكتابته بصيغة الفترات أو المجموعات</li>
+                <li>إيجاد القيم القصوى المحلية و<b>القيم القصوى المطلقة</b>، أيضًا عند طرف فترة، والتمييز بين الشروط اللازمة والكافية</li>
+                <li>دراسة <b>التقعّر</b> ونقاط الانعطاف والأصفار والتماثل، وبرهان التماثل</li>
+                <li>إيجاد الأقطاب والثغرات و<b>الخطوط المقاربة</b> للدوال الكسرية، والخطوط المقاربة المائلة بقسمة كثيرات الحدود</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="-2" data-ph="f'(1) ="><p class="b-q-text">$f(x) = x^2 - 4x$. كم تساوي $f'(1)$؟</p><div class="b-sol"><p>$f'(x) = 2x - 4$، إذن $f'(1) = -2$ (الفصل 1.3)</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">المشتقة موجبة في كل نقاط فترة ما. ماذا يفعل التمثيل البياني هناك؟</p><div class="b-mc"><button>يتزايد.</button><button>يتناقص.</button><button>يكون أفقيًا.</button></div><div class="b-sol"><p>ميل المماسات موجب: التمثيل البياني يتزايد.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">حلّ $3x^2 - 12 = 0$. أعطِ الحل الموجب.</p><div class="b-sol"><p>$x^2 = 4$، إذن $x = \pm 2$.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">مع أي مقدار تتطابق $\tfrac{x^2 - 1}{x - 1}$ عندما $x \neq 1$؟</p><div class="b-mc"><button>$x + 1$</button><button>$x - 1$</button><button>$x$</button></div><div class="b-sol"><p>$x^2 - 1 = (x - 1)(x + 1)$، ثم الاختصار.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">أعلى نقطة، ولكن أين؟</div>
+            <div class="b-text"><p>ارسموا $f(x) = x^3 - 3x$ عندما $-2 \le x \le 3$ بـCAS.</p>
+                <ul><li>أين يكون للتمثيل البياني مماس أفقي؟ هل هناك أعلى نقطة في الصورة؟</li><li>ماذا يتغيّر إذا نظرتم فقط إلى $-2 \le x \le 1{,}5$؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">أين ينقلب المنحنى؟</div>
+            <div class="b-text"><p>تقودون الدراجة في منعطف على شكل S. أولًا تميلون بالمقود إلى اليسار، ثم إلى اليمين.</p>
+                <ul><li>عند أي موضع يكون المقود مستقيمًا للحظة؟</li><li>ما علاقة ذلك بتغيّر الميل، أي بـ$f''$؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">مستقيم تقريبًا</div>
+            <div class="b-text"><p>$f(x) = \tfrac{x^2 + 1}{x}$.</p>
+                <ul><li>احسبوا $f(10)$ و$f(100)$ و$f(1000)$. من أي مستقيم يقترب التمثيل البياني أكثر فأكثر؟</li><li>اكتبوا $f(x)$ مجموعًا لكسرين. لماذا ليس هذا صدفة؟ ماذا يحدث عند $x = 0$؟</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الاطّراد والقيم القصوى" data-toc-k="1" data-toc-short="1 القيم القصوى">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">1</span>الاطّراد والقيم القصوى</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للتمثيل البياني للدالة $f(x) = x^3 - 3x$ مماس أفقي عند $x = -1$، وهناك نقطة عظمى مع $f(-1) = 2$. وفي <b>جوارها</b> هذه هي أعلى نقطة. لكن على الفترة كلها $[-2;\, 3]$ يكون الطرف الأيمن مع $f(3) = 18$ أعلى بكثير. لذلك يجب التمييز بين القيم القصوى <b>المحلية</b> و<b>المطلقة</b>، وعند الطرف لا يلزم أن يكون المماس أفقيًا أصلًا.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الاطّراد والقيم القصوى</div>
+                <div class="b-text">
+                    <p><b>مبرهنة الاطّراد:</b> إذا كانت $f'(x) > 0$ لكل $x$ من فترة $I$، فإن $f$ <b>متزايدة تمامًا</b> على $I$. وإذا كانت $f'(x) < 0$ فإن $f$ <b>متناقصة تمامًا</b>.</p>
+                    <p><b>الشرط اللازم:</b> إذا كان للدالة القابلة للاشتقاق $f$ عند نقطة داخلية $x_E$ قيمة قصوى محلية، فإن $f'(x_E) = 0$.</p>
+                    <p><b>الشروط الكافية:</b> $f'(x_E) = 0$ و$f'$ تغيّر إشارتها عند $x_E$، من $+$ إلى $-$: نقطة عظمى، ومن $-$ إلى $+$: نقطة صغرى. أو: $f'(x_E) = 0$ و$f''(x_E) < 0$: نقطة عظمى؛ $f''(x_E) > 0$: نقطة صغرى.</p>
+                    <p><b>القيم القصوى المطلقة</b> على $[a;\, b]$: قارن قيم الدالة عند كل مواضع القيم القصوى المحلية <b>وعند الطرفين</b> $a$ و$b$. وعلى $\mathbb{R}$ تدرس بدلًا من الطرفين السلوك عندما $x \to \pm\infty$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>لماذا لازم؟</b> عند نقطة عظمى يكون $f(x_E + h) - f(x_E) \le 0$. فخارج قسمة الفروق يكون $\le 0$ عندما $h > 0$، و$\ge 0$ عندما $h < 0$. والنهايتان كلتاهما تساويان $f'(x_E)$، إذن $f'(x_E) = 0$.</p>
+            <p class="b-note"><b>غير كافٍ:</b> للدالة $f(x) = x^3$ لدينا $f'(0) = 0$، لكن لا قيمة قصوى، لأن $f'$ لا تغيّر إشارتها. هذه <b>نقطة سرج</b>.</p>
+            <p class="b-note"><b>طرق الكتابة:</b> $]-\infty;\, 1]$ هي نفسها $\{x \in \mathbb{R} \mid x \le 1\}$. القوس المعكوس نحو الخارج يعني أن الطرف لا ينتمي إلى الفترة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · محلية أم مطلقة؟</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة وحرّك طرفي الفترة. يقارن الجدول كل النقاط المرشّحة: مواضع القيم القصوى المحلية والطرفين.</p>
+        <div data-widget="randextrema"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · محلية ومطلقة</div>
+            <div class="b-text"><p>أوجد القيم القصوى المحلية والمطلقة للدالة $f(x) = x^3 - 3x$ على الفترة $[-2;\, 3]$، واذكر سلوك الاطّراد.</p></div>
+            <div class="b-sol"><p>للمشتقة $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$ الصفران $-1$ و1. ومع $f''(x) = 6x$: $f''(-1) = -6 < 0$، إذن نقطة عظمى $H(-1;\ 2)$؛ $f''(1) = 6 > 0$، إذن نقطة صغرى $T(1;\ -2)$.</p>
+                <p>$f$ تتزايد على $[-2;\, -1]$، وتتناقص على $[-1;\, 1]$، وتتزايد على $[1;\, 3]$.</p>
+                <p>الطرفان: $f(-2) = -2$، $f(3) = 18$. <span class="b-res">القيمة العظمى المطلقة 18 عند $x = 3$، والقيمة الصغرى المطلقة $-2$ عند $x = -2$ و$x = 1$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · الاطّراد مع الدالة الأسّية</div>
+            <div class="b-text"><p>ادرس اطّراد $f(x) = x \cdot e^{-x}$ وقيمها القصوى المطلقة في $\mathbb{R}$.</p></div>
+            <div class="b-sol"><p>قاعدة الضرب وقاعدة السلسلة: $f'(x) = e^{-x} - x e^{-x} = (1 - x)\,e^{-x}$. لأن $e^{-x} > 0$ فإن لـ$f'$ إشارة $1 - x$ نفسها.</p>
+                <p>$f$ متزايدة تمامًا على $]-\infty;\, 1]$ ومتناقصة تمامًا على $[1;\, \infty[$. تغيّر الإشارة من $+$ إلى $-$: نقطة عظمى $H\left(1;\ \tfrac1e\right)$.</p>
+                <p><span class="b-res">$\tfrac1e \approx 0{,}368$ هي القيمة العظمى المطلقة.</span> ولا توجد قيمة صغرى مطلقة، لأن $f(x) \to -\infty$ عندما $x \to -\infty$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اذكر سلوك الاطّراد والنقاط القصوى للدالة $f(x) = x^3 - 12x$، بصيغة الفترات.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12 = 0$ عند $x = \pm 2$. $f$ تتزايد على $]-\infty;\, -2]$، وتتناقص على $[-2;\, 2]$، وتتزايد على $[2;\, \infty[$. $H(-2;\ 16)$، $T(2;\ -16)$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>للدالتين $f(x) = x^4$ و$g(x) = x^3$ لدينا $f'(0) = g'(0) = 0$ و$f''(0) = g''(0) = 0$. قرّر بتغيّر الإشارة أيهما لها قيمة قصوى عند 0.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x^3$ تتغيّر إشارتها عند 0 من $-$ إلى $+$: نقطة صغرى $(0;\ 0)$. أما $g'(x) = 3x^2 \ge 0$ فلا تتغيّر: لا قيمة قصوى، نقطة سرج. ومع $f'' = 0$ لا يحسم معيار $f''$ شيئًا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد القيم القصوى المطلقة للدالة $f(x) = x^3 - 3x^2$ على $[-1;\, 4]$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x(x - 2)$: المرشّحان 0 و2 في الداخل، ومعهما الطرفان. $f(-1) = -4$، $f(0) = 0$، $f(2) = -4$، $f(4) = 16$. القيمة العظمى المطلقة 16 عند $x = 4$، والقيمة الصغرى المطلقة $-4$ عند $x = -1$ وعند $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس الدالة $f(x) = x^2 e^{-x}$ من حيث الاطّراد والقيم القصوى المحلية والمطلقة في $\mathbb{R}$.</p></div>
+            <div class="b-sol"><p>$f'(x) = (2x - x^2)\,e^{-x} = x(2 - x)\,e^{-x}$. $f$ تتناقص على $]-\infty;\, 0]$، وتتزايد على $[0;\, 2]$، وتتناقص على $[2;\, \infty[$. $T(0;\ 0)$، $H(2;\ 4e^{-2}) \approx (2;\ 0{,}541)$. ولأن $f(x) \ge 0$ فإن 0 هي القيمة الصغرى المطلقة. ولا توجد قيمة عظمى مطلقة: $f(x) \to \infty$ عندما $x \to -\infty$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لدينا عائلة الدوال $f_a(x) = x^3 - a x$ مع $a \in \mathbb{R}$. لأي قيم لـ$a$ يكون للدالة $f_a$ نقاط قصوى؟ احسبها وبيّن أن كل النقاط القصوى تقع على التمثيل البياني لـ$y = -2x^3$.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x^2 - a = 0 \iff x^2 = \tfrac a3$. فقط عندما $a > 0$ يوجد حلّان مع تغيّر الإشارة؛ وعندما $a = 0$ تكون $(0;\ 0)$ نقطة سرج، وعندما $a < 0$ تكون $f_a$ متزايدة تمامًا.</p>
+                <p>$x_E = \pm\sqrt{a/3}$، $f_a(x_E) = x_E^3 - a x_E$. ومع $a = 3x_E^2$ تصبح $f_a(x_E) = x_E^3 - 3x_E^3 = -2x_E^3$. هذا هو <b>المحل الهندسي</b> للنقاط القصوى.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 27x$. عند أي موضع تقع النقطة الصغرى؟</p><div class="b-sol"><p>$f'(x) = 3x^2 - 27 = 0$ عند $\pm 3$؛ $f''(3) = 18 > 0$.</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="القيمة"><p class="b-q-text">$f(x) = x^2 - 4x$ على $[0;\, 5]$. كم تساوي القيمة العظمى المطلقة؟</p><div class="b-sol"><p>$f(0) = 0$، $f(2) = -4$ (نقطة صغرى)، $f(5) = 5$: قيمة عظمى عند الطرف 5.</p></div></div>
+        <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">عند أي موضع تقع النقطة العظمى للدالة $f(x) = x\,e^{-2x}$؟</p><div class="b-sol"><p>$f'(x) = (1 - 2x)\,e^{-2x} = 0$ عند $x = \tfrac12$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="التقعّر ونقاط الانعطاف والتماثل" data-toc-k="2" data-toc-short="2 التقعّر">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>التقعّر ونقاط الانعطاف والتماثل</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في المنعطف على شكل S تميل بالمقود أولًا إلى اليسار، ثم إلى اليمين. في المنعطف إلى اليسار يزداد ميل المماس، فـ$f'$ تتزايد، إذن $f'' > 0$. وفي المنعطف إلى اليمين يتناقص، $f'' < 0$. واللحظة التي يكون فيها المقود مستقيمًا هي <b>نقطة الانعطاف</b>: هناك تغيّر $f''$ إشارتها، ويكون المماس في أشد انحدار أو أقلّه.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · التقعّر، نقاط الانعطاف، التماثل</div>
+                <div class="b-text">
+                    <p><b>التقعّر:</b> إذا كانت $f''(x) > 0$ على $I$ فإن التمثيل البياني هناك <b>مقعّر نحو الأعلى</b> (منعطف إلى اليسار)؛ وعندما $f''(x) < 0$ يكون <b>مقعّرًا نحو الأسفل</b> (منعطف إلى اليمين).</p>
+                    <p><b>موضع الانعطاف</b> $x_W$: هناك يتغيّر التقعّر. الشرط اللازم $f''(x_W) = 0$. والكافي $f''(x_W) = 0$ مع تغيّر إشارة $f''$، أو $f''(x_W) = 0$ و$f'''(x_W) \neq 0$. ونقطة الانعطاف ذات المماس الأفقي تُسمّى <b>نقطة سرج</b>.</p>
+                    <p><b>التماثل:</b> إذا تحقق $f(-x) = f(x)$ لكل $x$ فالتمثيل البياني متماثل حول محور $y$؛ وإذا تحقق $f(-x) = -f(x)$ فهو متماثل حول نقطة الأصل. ويكون متماثلًا حول $P(a;\ b)$ إذا تحقق $f(a + h) + f(a - h) = 2b$ لكل $h$.</p>
+                    <p><b>الأصفار:</b> إخراج العامل المشترك، التعويض بمتغيّر جديد، تخمين صفر وفصله بقسمة كثيرات الحدود، أو بـCAS.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>كثيرات الحدود:</b> أسس زوجية فقط: متماثلة حول محور $y$. أسس فردية فقط: متماثلة حول نقطة الأصل.</p>
+            <p class="b-note"><b>انتبه:</b> للدالة $f(x) = x^4$ لدينا $f''(0) = 0$، لكن لا نقطة انعطاف، لأن $f''(x) = 12x^2$ لا تغيّر إشارتها.</p>
+            <p class="b-note"><b>تكرار الصفر:</b> عند صفر مضاعف يمسّ التمثيل البياني محور $x$، وعند صفر بسيط أو ثلاثي يقطعه.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · دراسة المنحنى</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط معاملات الدالة من الدرجة الثالثة وأظهر $f'$ و$f''$. انظر أين يكون لـ$f'$ صفر وأين يكون لـ$f''$.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · دراسة كاملة</div>
+            <div class="b-text"><p>ادرس $f(x) = x^3 - 3x^2 + 4$: التماثل، الأصفار، القيم القصوى، نقطة الانعطاف، التقعّر ومماس الانعطاف.</p></div>
+            <div class="b-sol"><p><b>التماثل:</b> أسس زوجية وفردية، إذن لا تماثل حول محور $y$ ولا حول نقطة الأصل.</p>
+                <p><b>الأصفار:</b> $f(-1) = 0$. قسمة كثيرات الحدود: $f(x) = (x + 1)(x^2 - 4x + 4) = (x + 1)(x - 2)^2$. صفر بسيط $-1$، وصفر مضاعف 2.</p>
+                <p><b>القيم القصوى:</b> $f'(x) = 3x^2 - 6x = 3x(x - 2)$، $f''(x) = 6x - 6$. $f''(0) = -6$: $H(0;\ 4)$؛ $f''(2) = 6$: $T(2;\ 0)$.</p>
+                <p><b>نقطة الانعطاف:</b> $f''(x) = 0$ عند $x = 1$، $f'''(x) = 6 \neq 0$: $W(1;\ 2)$. مقعّر نحو الأسفل على $]-\infty;\, 1]$، ومقعّر نحو الأعلى على $[1;\, \infty[$.</p>
+                <p><b>مماس الانعطاف:</b> $f'(1) = -3$، إذن <span class="b-res">$y = -3(x - 1) + 2 = -3x + 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · برهان: التماثل حول نقطة الانعطاف</div>
+            <div class="b-text"><p>برهن: لكل دالة $f(x) = ax^3 + bx^2 + cx + d$ مع $a \neq 0$ نقطة انعطاف واحدة فقط، وتمثيلها البياني متماثل حولها.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6ax + 2b = 0$ فقط عند $x_W = -\tfrac{b}{3a}$، و$f'''(x) = 6a \neq 0$. إذن توجد نقطة انعطاف واحدة فقط.</p>
+                <p>لكل $x$ و$h$ يتحقق حسب المتطابقات الشهيرة:</p>
+                <p>$f(x + h) + f(x - h)$<br>$= a(2x^3 + 6xh^2) + b(2x^2 + 2h^2) + 2cx + 2d$<br>$= 2f(x) + h^2\,(6ax + 2b) = 2f(x) + h^2 f''(x)$.</p>
+                <p>عند الموضع $x_W$ لدينا $f''(x_W) = 0$، إذن <span class="b-res">$f(x_W + h) + f(x_W - h) = 2f(x_W)$</span>: تماثل حول $W$. وفي المثال 3: $f(1 + h) + f(1 - h) = 4$.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الأصفار وتكرارها</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب الأصفار وغيّر تكرارها. أين يمسّ التمثيل البياني المحور، وأين يقطعه؟</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد نقطة انعطاف الدالة $f(x) = x^3 + 3x^2 - 1$ ومعادلة مماس الانعطاف.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x + 6 = 0$ عند $x = -1$، $f'''(x) = 6 \neq 0$. $W(-1;\ 1)$. $f'(-1) = 3 - 6 = -3$: $y = -3(x + 1) + 1 = -3x - 2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ما التماثل في التمثيل البياني؟ علّل بـ$f(-x)$. أ) $x^4 - 3x^2 + 1$ &nbsp; ب) $x^3 - 2x$ &nbsp; ج) $x^3 + x^2$ &nbsp; د) $x \sin x$ &nbsp; هـ) $\tfrac{x}{x^2 + 1}$</p></div>
+            <div class="b-sol"><p>أ) $f(-x) = f(x)$: متماثل حول المحور &nbsp; ب) $f(-x) = -f(x)$: متماثل حول نقطة الأصل &nbsp; ج) $f(-x) = -x^3 + x^2$، لا هذا ولا ذاك &nbsp; د) $(-x)\sin(-x) = x \sin x$: متماثل حول المحور &nbsp; هـ) $\tfrac{-x}{x^2 + 1} = -f(x)$: متماثل حول نقطة الأصل</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أين يكون التمثيل البياني للدالة $f(x) = x^4 - 6x^2$ مقعّرًا نحو الأعلى، وأين نحو الأسفل؟ أعطِ نقاط الانعطاف.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$. مقعّر نحو الأسفل على $[-1;\, 1]$، ومقعّر نحو الأعلى على $]-\infty;\, -1]$ و$[1;\, \infty[$. نقطتا الانعطاف $(-1;\ -5)$ و$(1;\ -5)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد كل أصفار الدالة $f(x) = x^3 - 2x^2 - 5x + 6$ دون أدوات مساعدة.</p></div>
+            <div class="b-sol"><p>التخمين بين قواسم 6: $f(1) = 0$. قسمة كثيرات الحدود: $f(x) = (x - 1)(x^2 - x - 6) = (x - 1)(x - 3)(x + 2)$. الأصفار $-2$ و1 و3.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f_a(x) = x^4 + a x^3$ مع $a \neq 0$. بيّن أن للتمثيل البياني نقطة سرج عند نقطة الأصل ونقطة انعطاف أخرى واحدة فقط. على أي منحنى تقع نقاط الانعطاف الأخرى هذه؟</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 4x^3 + 3ax^2$، $f_a''(x) = 12x^2 + 6ax = 6x(2x + a)$. عند 0 تكون $f_a' = 0$ و$f_a''$ تغيّر إشارتها (صفر بسيط): نقطة سرج. موضع الانعطاف الثاني $x_W = -\tfrac a2$. ومع $a = -2x_W$: $f_a(x_W) = x_W^4 - 2x_W^4 = -x_W^4$. المحل الهندسي $y = -x^4$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 6x^2 + 1$. عند أي موضع تقع نقطة الانعطاف؟</p><div class="b-sol"><p>$f''(x) = 6x - 12 = 0$ عند 2.</p></div></div>
+        <div class="b-q" data-ans="-12" data-ph="m ="><p class="b-q-text">ما ميل مماس الانعطاف هناك؟</p><div class="b-sol"><p>$f'(x) = 3x^2 - 12x$, $f'(2) = 12 - 24 = -12$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="العدد"><p class="b-q-text">كم نقطة انعطاف للدالة $f(x) = x^4$؟</p><div class="b-sol"><p>لا توجد: $f''(x) = 12x^2 \ge 0$ لا تغيّر إشارتها أبدًا.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="الأقطاب والخطوط المقاربة" data-toc-k="3" data-toc-short="3 الخطوط المقاربة">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">4 حصص دراسية</span></div>
+    <h2><span class="b-no">3</span>الأقطاب والخطوط المقاربة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \tfrac{x^2 + 1}{x} = x + \tfrac1x$. عندما تكون $|x|$ كبيرة تصبح $\tfrac1x$ صغيرة جدًا، ويلتصق التمثيل البياني بالمستقيم $y = x$، وهو <b>خط مقارب مائل</b>. وعند $x = 0$ يصبح المقام صفرًا لكن البسط لا: تكبر قيم الدالة بلا حدود، وهناك <b>قطب</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الأقطاب والخطوط المقاربة</div>
+                <div class="b-text">
+                    <p>للدالة $f(x) = \tfrac{p(x)}{q(x)}$ حيث $p$ و$q$ كثيرتا حدود يكون $D = \{x \in \mathbb{R} \mid q(x) \neq 0\}$.</p>
+                    <p><b>القطب:</b> $q(x_0) = 0$ و$p(x_0) \neq 0$ (بعد الاختصار). للتمثيل البياني الخط المقارب الرأسي $x = x_0$. إذا كان $x_0$ صفرًا للمقام بتكرار فردي تغيّر $f$ إشارتها هناك، وبتكرار زوجي لا تغيّرها.</p>
+                    <p><b>الثغرة القابلة للإزالة:</b> $p(x_0) = q(x_0) = 0$، وبعد الاختصار لا يعود $x_0$ صفرًا للمقام.</p>
+                    <p><b>السلوك عندما $x \to \pm\infty$:</b> درجة البسط أصغر من درجة المقام: الخط المقارب $y = 0$. الدرجتان متساويتان: $y = \tfrac{a_n}{b_n}$ (خارج قسمة المعاملين الأعليين). درجة البسط أكبر بـ1: <b>قسمة كثيرات الحدود</b> $f(x) = mx + n + \tfrac{r(x)}{q(x)}$ تعطي الخط المقارب المائل $y = mx + n$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بـCAS:</b> قسمة كثيرات الحدود مع الباقي يعطيها مثلًا الأمر <code>propFrac</code> (TI-Nspire). والاختصار يقوم به <code>factor</code>.</p>
+            <p class="b-note"><b>الوضع بالنسبة إلى الخط المقارب:</b> إشارة كسر الباقي $\tfrac{r(x)}{q(x)}$ تبيّن هل يقع التمثيل البياني فوق الخط المقارب أم تحته.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الدوال الكسرية</div>
+        <p class="b-help" style="margin:0 0 12px">اختر مثالًا وغيّر أصفار البسط والمقام. تُرسَم الخطوط المقاربة متقطّعة، وفي مثال «الخط المقارب المائل» يُرسَم المائل أيضًا.</p>
+        <div data-widget="bruchfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · الخط المقارب المائل</div>
+            <div class="b-text"><p>ادرس $f(x) = \tfrac{x^2 - x - 2}{x - 3}$: المجال، الأصفار، القطب، الخطوط المقاربة والقيم القصوى.</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R} \setminus \{3\}$. البسط $(x - 2)(x + 1)$: الصفران $-1$ و2. البسط عند 3 يساوي $4 \neq 0$: قطب مع تغيّر الإشارة، والخط المقارب $x = 3$.</p>
+                <p>قسمة كثيرات الحدود: $(x^2 - x - 2) \div (x - 3) = x + 2$ والباقي 4، إذن $f(x) = x + 2 + \tfrac{4}{x - 3}$. <span class="b-res">الخط المقارب المائل $y = x + 2$</span>، وعندما $x > 3$ يقع التمثيل البياني فوقه، وعندما $x < 3$ تحته.</p>
+                <p>$f'(x) = 1 - \tfrac{4}{(x - 3)^2} = 0 \iff (x - 3)^2 = 4$: $H(1;\ 1)$ و$T(5;\ 9)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · ثغرة أم قطب؟</div>
+            <div class="b-text"><p>ادرس $g(x) = \tfrac{x^2 - 1}{x^2 - 3x + 2}$ عند أصفار المقام وعندما $x \to \pm\infty$.</p></div>
+            <div class="b-sol"><p>التحليل: $g(x) = \tfrac{(x - 1)(x + 1)}{(x - 1)(x - 2)}$، $D = \mathbb{R} \setminus \{1;\, 2\}$. وعندما $x \neq 1$ تكون $g(x) = \tfrac{x + 1}{x - 2}$.</p>
+                <p>عند $x = 1$: <span class="b-res">ثغرة قابلة للإزالة</span>، وفي التمثيل البياني ثقب عند $\left(1;\ \tfrac{2}{-1}\right) = (1;\ -2)$. وعند $x = 2$: قطب مع تغيّر الإشارة.</p>
+                <p>الدرجتان متساويتان، والمعاملان الأعليان 1 و1: الخط المقارب الأفقي $y = 1$. الصفر: $x = -1$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = \tfrac{x + 1}{x^2 - 4}$. أعطِ $D$ والأصفار والأقطاب والخطوط المقاربة.</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R} \setminus \{-2;\, 2\}$. الصفر $-1$. القطبان $\pm 2$، كلاهما مع تغيّر الإشارة. درجة البسط 1 &lt; درجة المقام 2: الخط المقارب $y = 0$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أجرِ قسمة كثيرات الحدود $(2x^2 + 3x - 1) \div (x + 2)$ وأعطِ الخط المقارب المائل للدالة $f(x) = \tfrac{2x^2 + 3x - 1}{x + 2}$.</p></div>
+            <div class="b-sol"><p>$2x^2 + 3x - 1 = (2x - 1)(x + 2) + 1$، إذن $f(x) = 2x - 1 + \tfrac{1}{x + 2}$. الخط المقارب المائل $y = 2x - 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \tfrac{x^2 - 9}{x^2 - x - 6}$. أين توجد ثغرة، وأين قطب؟ بأي قيمة يمكن سدّ الثغرة؟</p></div>
+            <div class="b-sol"><p>$f(x) = \tfrac{(x - 3)(x + 3)}{(x - 3)(x + 2)}$. ثغرة عند 3، والقيمة $\tfrac{6}{5} = 1{,}2$. قطب عند $-2$ مع تغيّر الإشارة، والخط المقارب $y = 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بيّن أن للدالة $f(x) = \tfrac{x + 1}{(x - 1)^2}$ عند 1 قطبًا دون تغيّر في الإشارة. كيف تسلك $f$ على يساره ويمينه؟</p></div>
+            <div class="b-sol"><p>صفر مضاعف للمقام، والبسط عند 1 يساوي $2 > 0$. المقام موجب على اليسار واليمين: $f(x) \to +\infty$ عندما $x \to 1$ من الجهتين.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>المطلوب دالة $f(x) = x + \tfrac{c}{x - 2}$ صفرها $-1$. أوجد $c$، واكتب $f$ كسرًا واحدًا، وأعطِ كل الأصفار والقطب والخطوط المقاربة.</p></div>
+            <div class="b-sol"><p>$f(-1) = -1 + \tfrac{c}{-3} = 0$، إذن $c = -3$. $f(x) = \tfrac{x(x - 2) - 3}{x - 2} = \tfrac{x^2 - 2x - 3}{x - 2} = \tfrac{(x - 3)(x + 1)}{x - 2}$. الصفران $-1$ و3، والقطب 2 مع تغيّر الإشارة، والخطان المقاربان $x = 2$ و$y = x$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1" data-ph="n ="><p class="b-q-text">للدالة $h(x) = \tfrac{x^2 + 1}{x - 1}$ الخط المقارب المائل $y = x + n$. كم تساوي $n$؟</p><div class="b-sol"><p>$x^2 + 1 = (x - 1)(x + 1) + 2$، إذن $h(x) = x + 1 + \tfrac{2}{x - 1}$.</p></div></div>
+        <div class="b-q" data-ans="0,8" data-ph="القيمة"><p class="b-q-text">$k(x) = \tfrac{x^2 - 4}{x^2 + x - 6}$. بأي قيمة نسدّ الثغرة عند 2؟</p><div class="b-sol"><p>$\tfrac{(x - 2)(x + 2)}{(x - 2)(x + 3)} = \tfrac{x + 2}{x + 3}$، وعند 2: $\tfrac45 = 0{,}8$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="العدد"><p class="b-q-text">كم خطًا مقاربًا رأسيًا للدالة $\tfrac{x + 3}{x^3 - x}$؟</p><div class="b-sol"><p>$x^3 - x = x(x - 1)(x + 1)$، والبسط لا يساوي صفرًا عند أي من هذه المواضع: ثلاثة أقطاب.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس $f(x) = \tfrac14 x^4 - 2x^2$ دراسة كاملة: التماثل، الأصفار، القيم القصوى، نقاط الانعطاف. ارسم التمثيل البياني رسمًا تقريبيًا.</p></div>
+            <div class="b-sol"><p>أسس زوجية فقط: متماثل حول المحور. $f(x) = x^2\left(\tfrac14 x^2 - 2\right)$: صفر مضاعف 0، ومعه $\pm 2\sqrt2 \approx \pm 2{,}83$. $f'(x) = x^3 - 4x = x(x - 2)(x + 2)$: $H(0;\ 0)$، $T(\pm 2;\ -4)$. $f''(x) = 3x^2 - 4 = 0$ عند $\pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$: نقطتا الانعطاف $\left(\pm\tfrac{2}{\sqrt3};\ -\tfrac{20}{9}\right)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>ربط بالاقتصاد:</b> تكاليف شركة هي $K(x) = x^3 - 6x^2 + 15x + 10$ (بالألف يورو، $x$ بالأطنان). بيّن أن $K$ متزايدة تمامًا. عند أي كمية تنمو التكاليف بأبطأ سرعة؟ ماذا تعني نقطة الانعطاف؟</p></div>
+            <div class="b-sol"><p>$K'(x) = 3x^2 - 12x + 15 = 3\left((x - 2)^2 + 1\right) > 0$: متزايدة تمامًا. $K''(x) = 6x - 12 = 0$ عند $x = 2$، ونقطة الانعطاف $(2;\ 24)$. هناك تكون التكلفة الحدّية $K'(2) = 3$ أصغر ما يمكن: حتى 2 طن يصبح كل طن إضافي أرخص، وبعد ذلك أغلى.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد القيم القصوى المطلقة للدالة $f(x) = \tfrac{x}{x^2 + 1}$ في $\mathbb{R}$. استعمل التماثل والسلوك عندما $x \to \pm\infty$.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{(x^2 + 1) - 2x^2}{(x^2 + 1)^2} = \tfrac{1 - x^2}{(x^2 + 1)^2}$: $H\left(1;\ \tfrac12\right)$، $T\left(-1;\ -\tfrac12\right)$ (تماثل حول نقطة الأصل). عندما $x \to \pm\infty$ تقترب $f(x) \to 0$. إذن $\tfrac12$ هي القيمة العظمى المطلقة و$-\tfrac12$ هي القيمة الصغرى المطلقة.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>برهن: للدالة $f(x) = ax^3 + bx^2 + cx + d$ مع $a \neq 0$ نقطتان قصويان إذا كان $b^2 > 3ac$، ونقطة سرج إذا كان $b^2 = 3ac$، وفي غير ذلك لا مماس أفقيًا لها.</p></div>
+            <div class="b-sol"><p>مميّز $f'(x) = 3ax^2 + 2bx + c$ هو $4b^2 - 12ac = 4(b^2 - 3ac)$. موجب: صفران بسيطان لـ$f'$ مع تغيّر الإشارة، إذن قيمتان قصويان. صفر: صفر مضاعف، و$f'$ لا تغيّر إشارتها، وهناك $f'' = 0$: نقطة سرج. سالب: لا أصفار لـ$f'$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: براميل النبيذ عند كبلر" data-toc-k="ر" data-toc-short="براميل النبيذ">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>براميل النبيذ عند كبلر</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>اشترى يوهانس كبلر في خريف 1613 نبيذًا في مدينة لينتس لزواجه الثاني. وكان التاجر يحدّد سعة كل برميل بقياس واحد: يُدخل عصًا مائلة من فتحة السدّادة في الوسط حتى الحافة السفلى المقابلة، ويقرأ الطول $d$. أما كيف صُنع البرميل في غير ذلك فلم يكن له دور في السعر. وجد كبلر ذلك مريبًا، وكتب عنه كتابًا كاملًا.</p>
+            <p>لنحسب ببرميل أسطواني ارتفاعه $h$ ونصف قطره $r$. حسب فيثاغورس $d^2 = \left(\tfrac h2\right)^2 + (2r)^2$، إذن $r^2 = \tfrac14\left(d^2 - \tfrac{h^2}{4}\right)$ و$V(h) = \pi r^2 h = \tfrac{\pi}{4}\left(d^2 h - \tfrac{h^3}{4}\right)$. ومن $V'(h) = \tfrac{\pi}{4}\left(d^2 - \tfrac{3h^2}{4}\right) = 0$ ينتج $h = \tfrac{2d}{\sqrt3}$: عند $d$ ثابت يتّسع البرميل لأكبر كمية إذا كان الارتفاع $\sqrt2$ ضعف القطر.</p>
+            <p>لاحظ كبلر أن البراميل النمساوية كانت مصنوعة تقريبًا على هذا النحو، والأهم: <b>قرب القيمة العظمى لا يتغيّر الحجم تقريبًا.</b> إذا كان البرميل أعلى أو أخفض من المثالي بـ10٪، فإنه يفقد نحو 1,5٪ فقط من سعته. هذا بالضبط هو المماس الأفقي $V'(h) = 0$، قبل أكثر من 50 سنة من اختراع نيوتن ولايبنتس للمشتقة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Johannes Kepler: «Nova stereometria doliorum vinariorum» (الهندسة الفراغية الجديدة لبراميل النبيذ)، لينتس 1615.</p>
+            <p class="b-note"><b>تحقّق بالحساب:</b> مع $d = 1$ يكون $V(h_{\max}) \approx 0{,}605$ و$V(1{,}1\,h_{\max}) \approx 0{,}595$.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الاطّراد</h4><p>$f' > 0$ على $I$: متزايدة تمامًا؛ $f' < 0$: متناقصة تمامًا.</p></div>
+        <div><p>$x\,e^{-x}$ تتزايد على $]-\infty;\, 1]$، وتتناقص على $[1;\, \infty[$</p></div></div>
+    <div class="b-rueck"><div><h4>القيم القصوى</h4><p>لازم $f'(x_E) = 0$؛ كافٍ تغيّر إشارة $f'$ أو $f''(x_E) \neq 0$. المطلقة: قارن الأطراف أيضًا.</p></div>
+        <div><p>$x^3 - 3x$ على $[-2;\, 3]$: قيمة عظمى عند الطرف $f(3) = 18$</p></div></div>
+    <div class="b-rueck"><div><h4>التقعّر ونقطة الانعطاف</h4><p>$f'' > 0$: مقعّر نحو الأعلى؛ موضع الانعطاف: $f''(x_W) = 0$ مع تغيّر الإشارة أو $f'''(x_W) \neq 0$.</p></div>
+        <div><p>$x^3 - 3x^2 + 4$: $W(1;\ 2)$، ومماس الانعطاف $y = -3x + 5$</p></div></div>
+    <div class="b-rueck"><div><h4>التماثل والأصفار</h4><p>$f(-x) = f(x)$: متماثل حول المحور؛ $f(-x) = -f(x)$: متماثل حول نقطة الأصل. التخمين وقسمة كثيرات الحدود.</p></div>
+        <div><p>كل دالة من الدرجة الثالثة متماثلة حول نقطة انعطافها.</p></div></div>
+    <div class="b-rueck"><div><h4>الأقطاب والخطوط المقاربة</h4><p>قطب، ثغرة قابلة للإزالة؛ الخط المقارب من الدرجات، والمائل بقسمة كثيرات الحدود.</p></div>
+        <div><p>$\tfrac{x^2 - x - 2}{x - 3} = x + 2 + \tfrac{4}{x - 3}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · النتيجة فورًا</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">$f(x) = x^3 - 3x + 1$. ما قيمة $y$ للنقطة العظمى؟</p><div class="b-sol"><p>$f'(x) = 3x^2 - 3$، والنقطة العظمى عند $-1$: $f(-1) = -1 + 3 + 1 = 3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">عند أي موضع تقع نقطة انعطاف الدالة $f(x) = x^3 - 9x^2 + 2$؟</p><div class="b-sol"><p>$f''(x) = 6x - 18 = 0$ عند 3.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="n ="><p class="b-q-text">للدالة $f(x) = \tfrac{x^2 + 3x}{x - 1}$ الخط المقارب المائل $y = x + n$. كم تساوي $n$؟</p><div class="b-sol"><p>$x^2 + 3x = (x - 1)(x + 4) + 4$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · مع أدوات مساعدة</div>
+            <div class="b-q" data-ans="-0,184" data-tol="0.001" data-ph="القيمة"><p class="b-q-text">كم تساوي القيمة الصغرى المطلقة للدالة $f(x) = x^2 \ln x$ عندما $x > 0$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$f'(x) = x(2\ln x + 1) = 0$ عند $x = e^{-1/2}$، $f = -\tfrac{1}{2e} \approx -0{,}184$</p></div></div>
+            <div class="b-q" data-ans="0,707" data-tol="0.001" data-ph="x ="><p class="b-q-text">عند أي موضع موجب يكون للدالة $e^{-x^2}$ نقطة انعطاف (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$f''(x) = (4x^2 - 2)\,e^{-x^2} = 0$ عند $x = \tfrac{1}{\sqrt2} \approx 0{,}707$</p></div></div>
+            <div class="b-q" data-ans="1,732" data-tol="0.001" data-ph="x ="><p class="b-q-text">عند أي موضع تقع النقطة الصغرى للدالة $f(x) = \tfrac{x^3}{x^2 - 1}$ عندما $x > 1$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$f'(x) = \tfrac{x^2(x^2 - 3)}{(x^2 - 1)^2} = 0$ عند $x = \sqrt3 \approx 1{,}732$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-monotonie-extrema.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الاطّراد والقيم القصوى</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" href="../../mathetestgy11lk-wendepunkte-symmetrie.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">نقاط الانعطاف والتماثل</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" href="../../mathetestgy11lk-polstellen-asymptoten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الأقطاب والخطوط المقاربة</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التفاضل</span><span class="b-lab-what">المشتقات والمماسات</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المساق المتقدّم · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-ar/gy11lk.js"></script>
+</body>
+</html>

@@ -620,3 +620,48 @@ merged books (تمهيد، استعداد، استكشاف، الدرس، ملخ
 | Funktionenschar · Geradenschar · Parameter · Ortskurve · Geradenbüschel · Parallelenschar · Hüllkurve | عائلة دوال · عائلة مستقيمات · الوسيط · منحنى المحل الهندسي · حزمة مستقيمات · عائلة متوازيات · المنحنى الغلافي | Parameter = الوسيط as in الصيغة الوسيطية |
 | Diskriminante · berühren | المميّز · يمسّ | |
 | Prüfungsaufgabe · ohne / mit Hilfsmitteln · Klausur | سؤال امتحان · دون أدوات مساعدة / بأدوات مساعدة · الامتحان الكتابي | |
+
+### ar-15 mathegy11lk-ar
+
+Decided in mathegy11lk-ar (31.12.2026); widget words in js/buch-ar/{gy11lk,gy11lk-vek,gy11lk-stoch,numerik}.js (ar-15). The colleague
+of mathegy11-ar (ar-13) translates the same gy11 words – where both books meet, the words of §5–7 are used.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Leistungskurs · Grundkurs | المساق المتقدّم (Leistungskurs) · المساق الأساسي (Grundkurs) | explained on the start page |
+| Grenzwert · einseitiger (links-/rechtsseitiger) Grenzwert · Grenzwertsätze | النهاية · النهاية من جهة واحدة (من اليسار / من اليمين) · مبرهنات النهايات | §5 |
+| stetig · Stetigkeit · Unstetigkeitsstelle · hebbare Unstetigkeit/Lücke · Sprungstelle · Polstelle | متصلة · الاتصال · نقطة عدم اتصال · عدم اتصال (ثغرة) قابل للإزالة · نقطة قفز · قطب | |
+| abschnittsweise definiert · Übergangs-/Nahtstelle | معرّفة على فترات · نقطة الانتقال / نقطة الالتقاء | |
+| ganzrationale · gebrochenrationale Funktion · Polynomdivision · Zähler-/Nennergrad | كثيرة الحدود · دالة كسرية · قسمة كثيرات الحدود · درجة البسط / المقام | |
+| waagerechte · senkrechte · schiefe Asymptote | خط مقارب أفقي · رأسي · مائل | §5 خط مقارب |
+| bestimmt divergent · Zwischenwertsatz · Einschließung | متباعدة تباعدًا محددًا · مبرهنة القيمة الوسطى · الحصر | |
+| Differenzenquotient · Differentialquotient · mittlere / lokale Änderungsrate | خارج قسمة الفروق · خارج القسمة التفاضلي · معدل التغيّر المتوسط / اللحظي | §5 equates Differenzenquotient with معدل التغيّر المتوسط (GY 8); LK names both in one sentence, so the quotient gets its own word |
+| differenzierbar · Ableitungsfunktion · lineare Approximation · Momentangeschwindigkeit | قابلة للاشتقاق · الدالة المشتقة · التقريب الخطي · السرعة اللحظية | |
+| Potenz-, Faktor-, Summen-, Produkt-, Ketten-, Quotientenregel | قاعدة القوة · العامل الثابت · المجموع · الضرب · السلسلة · القسمة | |
+| Stammfunktion · Umkehrfunktion · innere / äußere Funktion · Normale | الدالة الأصلية · الدالة العكسية · الدالة الداخلية / الخارجية · الناظم | |
+| streng monoton steigend/fallend · notwendig / hinreichend · Sattelpunkt | متزايدة / متناقصة تمامًا · لازم / كافٍ · نقطة سرج | |
+| lokales / globales Extremum · Rand (eines Intervalls) | قيمة قصوى محلية / مطلقة · الطرف | widget words 'Rand', 'lokales Maximum' … |
+| Krümmung · links-/rechtsgekrümmt · Wendestelle · Wendetangente · Ortskurve · Schar | التقعّر · مقعّر نحو الأعلى / الأسفل · موضع الانعطاف · مماس الانعطاف · المحل الهندسي · عائلة دوال | |
+| Vielfachheit · doppelte Nullstelle | تكرار الصفر · صفر مضاعف | |
+| Matrix · Typ (m,n) · Zeile · Spalte · Einheitsmatrix · erweiterte Matrix | مصفوفة · الرتبة · صف · عمود · مصفوفة الوحدة · المصفوفة الموسّعة | |
+| verkettete Matrizen · elementare Zeilenumformungen · Stufenform · Gauß-Jordan-Verfahren | مصفوفات متوافقة · العمليات الأولية على الصفوف · الشكل الدرجي · طريقة غاوس–جوردان | |
+| Drehmatrix · Drehachse · Verflechtung · Gozinto-Graph · Rohstoff / Zwischen- / Endprodukt · ME | مصفوفة الدوران · محور الدوران · التشابك الإنتاجي · مخطط غوزينتو · مادة خام / منتج وسيط / منتج نهائي · وحدة | |
+| Steckbrief(aufgabe) · knickfrei · krümmungsruckfrei · Übergangsbogen | تحديد الدالة من شروطها · دون انكسار · دون قفزة في الانحناء · قوس انتقالي | |
+| Extremwertproblem · Zielgröße · Zielfunktion · Nebenbedingung · Randwerte | مسألة قيم قصوى · الكمية المستهدفة · دالة الهدف · الشرط الإضافي · قيم الأطراف | |
+| Regression · Methode der kleinsten Quadrate · Bestimmtheitsmaß · Extrapolation | الانحدار · طريقة المربعات الصغرى · معامل التحديد · الاستقراء الخارجي | as ar-8 |
+| Bisektion · Newton-Verfahren · Fixpunkt(iteration) · anziehend / abstoßend · Spinnennetz · Startwert | طريقة التنصيف · طريقة نيوتن · (تكرار) النقطة الثابتة · جاذبة / طاردة · شبكة العنكبوت · القيمة الابتدائية | |
+| räumliches Koordinatensystem · Koordinatenebene · Oktant · Raumdiagonale | نظام الإحداثيات في الفضاء · المستوى الإحداثي · الثُّمن · القطر الفراغي | |
+| Polar-, Zylinder-, Kugelkoordinaten · Länge / Breite | الإحداثيات القطبية / الأسطوانية / الكروية · خط الطول / خط العرض | |
+| Ortsvektor · Verbindungsvektor · Betrag · Gegen-, Null-, Einheitsvektor | متّجه الموضع · متّجه الوصل · الطول · المتّجه المعاكس / الصفري / متّجه الوحدة | §6 |
+| Linearkombination · Basis · geschlossener Vektorzug · Koeffizientenvergleich · Teilpunkt · Schwerpunkt | تركيب خطي · أساس · مسار المتّجهات المغلق · مقارنة المعاملات · نقطة التقسيم · مركز الثقل | |
+| Parameterform · Koordinatenform · Stützvektor · Richtungsvektor · Spannvektoren | الصيغة الوسيطية · الصيغة الإحداثية · متّجه الارتكاز · متّجه الاتجاه · متّجها الامتداد | §6 |
+| Punktprobe · Spurpunkt · Spurgerade · Spurdreieck · Durchstoßpunkt · Schnittgerade | التحقق من وقوع النقطة · نقطة الأثر · مستقيم الأثر · مثلث الأثر · نقطة الاختراق · مستقيم التقاطع | |
+| identisch · parallel · schneidend · windschief (zwei Geraden) | منطبقان · متوازيان · متقاطعان · متخالفان | as ar-8 / funktionen.js |
+| Achsenabschnittsform · Normalenvektor | صيغة المقاطع · المتّجه العمودي (الناظم) | |
+| Laplace- / statistische / axiomatische Wahrscheinlichkeit · Additionssatz · unvereinbar | احتمال لابلاس / الإحصائي / البديهي · مبرهنة الجمع · متنافيان | |
+| Fakultät · Binomialkoeffizient · Pfadregeln · Vierfeldertafel | المضروب · معامل ذي الحدين · قاعدتا المسار · الجدول الرباعي | §7 |
+| bedingte Wahrscheinlichkeit · Multiplikationssatz · totale Wahrscheinlichkeit · Satz von Bayes | الاحتمال الشرطي · مبرهنة الضرب · الاحتمال الكلي · مبرهنة بايز | |
+| stochastisch unabhängig · natürliche Häufigkeiten · Basisrate | مستقلان احتماليًا · التكرارات الطبيعية · المعدّل الأساسي | |
+| Bernoulli-Experiment / -Kette · Treffer / Niete · kumuliert · Summenzeichen | تجربة / سلسلة برنولي · نجاح / إخفاق · تراكمي · رمز المجموع | |
+| Galtonbrett · Nagelreihe · Fach | لوح غالتون · صف المسامير · خانة | ar-7 |
+| P(\text{…}) with German words in the chapter TeX | written in words outside the formula («احتمال أن …») or with a letter ($P(R)$, R: …) | Arabic inside KaTeX turns it round |
