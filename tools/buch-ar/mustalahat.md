@@ -463,3 +463,34 @@ Decided in mathe9-ar (31.12.2026); the reason in brackets where it is not obviou
 | Gegeben (widget label) | المعطيات | rwdreieckos9 |
 | German school marks 1–6 | العلامة (explained once in lb4: 1 أفضل علامة و6 أسوؤها) | |
 | °C · Zoll | °س · بوصة | notation.md |
+
+### ar-10 mathegy9-ar
+
+Decided in mathegy9-ar (31.12.2026); chapter parts and chips as mathegy8-ar (الدرس، ملخّص، «اختبار البداية: هل تعرف هذا؟»). Widget words in js/buch-ar/{daten,geometrie,gleichungen,zahlen}.js (ar-10).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Potenzieren · Radizieren (Wurzelziehen) · Potenzwert · n-te Wurzel · dritte Wurzel | الرفع إلى قوة · استخراج الجذر · قيمة القوة · الجذر النوني · الجذر التكعيبي | §2 Potenz = القوة, Exponent = الأُس |
+| Potenzgesetze · rationale / negative Exponenten · Permanenzprinzip | قوانين القوى · الأسس النسبية / السالبة · مبدأ الاستمرارية | Permanenzprinzip explained once with the German word |
+| irrational · reelle Zahlen · Zahlenbereich | عدد غير نسبي · الأعداد الحقيقية · مجموعة الأعداد | §2 |
+| Wurzelgleichung · Scheinlösung · Definitionsmenge | معادلة جذرية · حلّ دخيل (pl. حلول دخيلة) · مجموعة التعريف | |
+| Potenzfunktion · Hyperbel · Polynom · Grad | دالة القوة · القطع الزائد · كثيرة حدود · الدرجة | ganzrationale Funktion = الدالة الصحيحة النسبية (once) |
+| Polstelle (mit / ohne Vorzeichenwechsel) · Asymptote (senkrecht / waagerecht) | القطب (مع تغيّر الإشارة / بلا تغيّر الإشارة) · خط مقارب (رأسي / أفقي) | Polstelle named once with the German word; Asymptoten = الخطوط المقاربة as the widget word |
+| achsensymmetrisch zur y-Achse · punktsymmetrisch zum Ursprung | متماثل حول محور y · متماثل حول نقطة الأصل | as ar-8 |
+| Parameter | المعلَمة (pl. المعلَمات) | not الوسيط (= Median, §7) and not المعامل (= Koeffizient / Faktor); open for Doc. The widget words of parameter are block ar-12 |
+| strecken · stauchen · verschieben · spiegeln (graph) | التمديد · الضغط · الانسحاب · الانعكاس | ar-9: معامل التمدّد، ممدَّد، مضغوط |
+| Normalform x² + px + q · allgemeine Form ax² + bx + c · Scheitelpunktform | الصيغة العامة · الصيغة القياسية · صيغة الرأس | Normalform = الصيغة العامة as ar-9; allgemeine Form = الصيغة القياسية (Saudi/Jordan books «الصورة القياسية») so the two never collide |
+| Lösungsformel · Diskriminante · Fallunterscheidung · Satz von Vieta · Nullproduktsatz | القانون العام · المميّز · دراسة الحالات · مبرهنة فييت · خاصية حاصل الضرب الصفري | فييت as the toc of mathegy8-ar (François Viète) |
+| Extremwertaufgabe · Zielgröße · Nebenbedingung · Zielfunktion | مسألة قيم قصوى · الكمية المستهدفة · الشرط الإضافي · الدالة الهدف | |
+| Kreisbogen · Kreisausschnitt · Kreisring · Mittelpunktswinkel | القوس الدائري · القطاع الدائري · الحلقة الدائرية · الزاوية المركزية | widget words (kreisteil) |
+| Satzgruppe des Pythagoras · Hypotenusenabschnitte · indirekter Beweis · Annahme · Widerspruch | مجموعة مبرهنات فيثاغورس · جزءا الوتر · البرهان غير المباشر · الافتراض · تناقض | Kathetensatz / Höhensatz as ar-9 |
+| Raumdiagonale · Umkreisradius · regelmäßiges n-Eck · Grenzwert | القطر الفضائي · نصف قطر الدائرة المحيطة · المضلّع المنتظم ذو n ضلعًا · النهاية | |
+| Gegenkathete / Ankathete / Hypotenuse in a ratio | \text{المقابل} / \text{المجاور} / \text{الوتر} (short, as mathe9-ar) | inline $\dfrac{…}{…}$, not a display formula: in $$…$$ the Arabic numerator is clipped at the top |
+| Streuung · Spannweite · Varianz · Standardabweichung | التشتّت · المدى · التباين · الانحراف المعياري | §7 |
+| Histogramm · Klasse · Klassenbreite | المدرّج التكراري · الفئة · طول الفئة | |
+| Nominal- · Ordinal- · metrische Skala · Mittelwerte (Modalwert, Median, Mittel) | المقياس الاسمي · الترتيبي · الكمّي · مقاييس النزعة المركزية | as ar-9 «ثلاثة مقاييس للنزعة المركزية» |
+| Prozentpunkte · Bezugsgröße | نقاط مئوية · الكمية المرجعية | |
+| K (Kelvin, temperature difference) | كلفن (K once in brackets) | widget table «3,5 كلفن» |
+| Goldener Schnitt · goldene Zahl Φ · goldenes Rechteck / Dreieck · äußere Teilung | النسبة الذهبية · العدد الذهبي · المستطيل / المثلث الذهبي · التقسيم الخارجي | ar-9; Euclid's name: «بنسبة الطرف والوسط» |
+| Tabellenkalkulation (formulas) | جدول البيانات; the formulas stay in German Excel names (=MITTELWERT, =STABW.N) in `<code>`, said once | the pupils use the German program |
+| Mietspiegel · Mietpreisbremse · Kaltmiete | جدول الإيجارات المرجعي · كابح الإيجارات · الإيجار الصافي | German word once in the text |
