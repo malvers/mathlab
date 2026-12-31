@@ -423,3 +423,33 @@ Decided in mathegy8-ar (31.12.2026); widget words in js/buch-ar/{gy8,funktionen,
 | DGS (Geometriesoftware) · Tabellenkalkulation | برمجيات الهندسة · جداول البيانات | |
 | Rückblick (section) | ملخّص | as the brief (the pilot books differ: mathegy5-ar/mathe6-ar say مراجعة) |
 | Mia · Lena · Tom · Tim · Lisa · Jonas · Ben · Max | ميا · لينا · توم · تيم · ليزا · يوناس · بن · ماكس | |
+
+### ar-9 mathe9-ar
+
+Decided in mathe9-ar (31.12.2026); the reason in brackets where it is not obvious. Chapter parts and chips as mathe6-ar (الدرس، ملخّص، «اختبار قصير: هل تعرف هذا من قبل؟»).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Hypotenuse · Kathete(n) · Gegenkathete · Ankathete | الوتر · الضلع القائم (الضلعان القائمان) · الضلع المقابل · الضلع المجاور | §4; in a ratio short «المقابل على الوتر» (G durch H) |
+| Kathetensatz · Höhensatz · Thaleskreis | مبرهنة الضلع القائم · مبرهنة الارتفاع · دائرة طاليس | the two theorems of Euclid, named after their squares |
+| Umkehrung (des Satzes) · pythagoreisches Zahlentripel · Zwölfknotenschnur | عكس المبرهنة · ثلاثية فيثاغورس · حبل العُقد الاثنتي عشرة | |
+| Stützdreieck | مثلث مساعد | the same word as Hilfsdreieck of the widgets |
+| Sinus · Kosinus · Tangens · Umkehrtaste | الجيب · جيب التمام · الظل · المفتاح العكسي | §4; sin, cos, tan and DEG stay Latin |
+| Steigung (in Prozent) · Steigungswinkel · Höhenwinkel · Tiefenwinkel | الميل (بالنسبة المئوية) · زاوية الميل · زاوية الارتفاع · زاوية الانخفاض | |
+| Satteldach · Giebel · First · Sparren | سقف جملوني · الجملون (explained once: الواجهة المثلثة تحت السقف) · قمة السقف · العارضة | |
+| Pyramide (quadratische) · Körperhöhe · Seitenhöhe · Seitenkante · Grundkante | هرم (مربع القاعدة) · ارتفاع الهرم · الارتفاع الجانبي · الحرف الجانبي · حرف القاعدة | Kante = حرف as ar-1/ar-3 |
+| Zweitafelbild · Grundriss · Aufriss | الإسقاط على مستويين · المسقط الأفقي · المسقط الأمامي | as ar-3 (Vorderansicht = المسقط الأمامي) |
+| Mantel · Oberfläche · Masse · Dichte | المساحة الجانبية (السطح الجانبي) · المساحة الكلية · الكتلة · الكثافة | |
+| Kreiskegel · Mantellinie · Öffnungswinkel · Mittelpunktswinkel · Kubikwurzel | مخروط دائري · الراسم · زاوية الرأس · الزاوية المركزية · الجذر التكعيبي | |
+| Halbkugel · Silo · zerlegen · ergänzen · Bohrung | نصف كرة · صومعة · التجزئة · الإكمال · ثقب | |
+| Normalparabel · Scheitelpunkt · Scheitelpunktform · Normalform | القطع المكافئ الأساسي · الرأس · صيغة الرأس · الصيغة العامة | |
+| quadratische Ergänzung · Streckfaktor · gestreckt · gestaucht | إكمال المربع · معامل التمدّد · ممدَّد · مضغوط | |
+| Definitionsbereich · Wertebereich · Monotonie · Hochpunkt · Tiefpunkt | المجال · المدى · الاطّراد · نقطة عظمى · نقطة صغرى | §5 (Wertebereich and Spannweite are both المدى, as in the Arab books; never on the same page) |
+| Lösungsformel · Diskriminante · Fallunterscheidung · inhaltlich lösen | القانون العام · المميّز · دراسة الحالات · الحل بالتفكير | |
+| Goldener Schnitt · goldene Zahl · goldenes Rechteck · Pentagramm · Spirale | النسبة الذهبية · العدد الذهبي · المستطيل الذهبي · النجمة الخماسية · الحلزون | |
+| Fibonacci-Zahlen · Quotient (pl.) | أعداد فيبوناتشي · خارج القسمة (خوارج القسمة) | |
+| Mittelwert · Zentralwert · Modalwert · Spannweite · Ausreißer | الوسط الحسابي · الوسيط · المنوال · المدى · قيمة شاذة | §7; "drei Mittelwerte" = «ثلاثة مقاييس للنزعة المركزية» |
+| Säulen-, Linien-, Kreisdiagramm · Umfrage · Fragebogen · Suggestivfrage | الأعمدة البيانية · الخط البياني · القطاعات الدائرية · استطلاع · استبانة · سؤال إيحائي | §7 |
+| Gegeben (widget label) | المعطيات | rwdreieckos9 |
+| German school marks 1–6 | العلامة (explained once in lb4: 1 أفضل علامة و6 أسوؤها) | |
+| °C · Zoll | °س · بوصة | notation.md |
