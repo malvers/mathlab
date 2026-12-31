@@ -19,6 +19,44 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-2)
 
         // book ar-9 mathe9-ar:
+        // pythagoras (Hypotenuse = الوتر, Kathete = الضلع القائم as mustalahat.md §4; Kathetensatz / Höhensatz = مبرهنة الضلع
+        // القائم / مبرهنة الارتفاع, the two theorems of Euclid; Thaleskreis = دائرة طاليس)
+        'Pythagoras': 'فيثاغورس', 'Kathetensatz': 'مبرهنة الضلع القائم', 'Höhensatz': 'مبرهنة الارتفاع', 'Satz': 'المبرهنة',
+        'gleichschenklig': 'متساوي الساقين', '3 · 4 · 5': '3، 4، 5',
+        'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'مثلث قائم الزاوية مع مربعات على أضلاعه',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            'اسحب النقطة $C$. إنها تبقى على دائرة طاليس المرسومة على $\\overline{AB}$، لذلك تكون الزاوية عند $C$ قائمة دائمًا.',
+        'Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.':
+            'مساحة المربعين المرسومين على الضلعين القائمين معًا تساوي تمامًا مساحة المربع المرسوم على الوتر.',
+        'Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.': 'مساحة كل مربع مرسوم على ضلع قائم تساوي مساحة المستطيل الذي تحته.',
+        'Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.':
+            'مساحة المربع المرسوم على الارتفاع تساوي مساحة المستطيل المكوَّن من جزأي الوتر.',
+        // trigo (Sinus, Kosinus, Tangens = الجيب، جيب التمام، الظل; Gegenkathete / Ankathete = الضلع المقابل / الضلع المجاور, mustalahat.md §4)
+        'Sinus': 'الجيب', 'Kosinus': 'جيب التمام', 'Tangens': 'الظل', 'Verhältnis': 'النسبة',
+        'Winkel $\\alpha$': 'الزاوية $\\alpha$', 'Hypotenuse $c$': 'الوتر $c$',
+        // SVG text runs left to right: the letter first, so that an Arabic reader meets the word first («الضلع المقابل a» from the right)
+        'Gegenkathete a': 'a الضلع المقابل', 'Ankathete b': 'b الضلع المجاور', 'Hypotenuse c': 'c الوتر',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'مثلث قائم الزاوية مع الزاوية ألفا',
+        'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
+            'غيّر $c$: يكبر المثلث أو يصغر، لكن النسب الثلاث تبقى كما هي. إنها تتعلّق بالزاوية فقط.',
+        // spitzkoerper (Pyramide = هرم, Kreiskegel = مخروط دائري, Seitenhöhe = الارتفاع الجانبي, Seitenkante = الحرف الجانبي,
+        // Hilfsdreieck = مثلث مساعد; the letters G, M, O, V of the German book stay)
+        'Quadratische Pyramide': 'هرم مربع القاعدة', 'Kreiskegel': 'مخروط دائري', 'Körper': 'المجسّم',
+        'Seitenhöhe': 'الارتفاع الجانبي', 'Seitenkante': 'الحرف الجانبي', 'Hilfsdreieck': 'المثلث المساعد',
+        'Grundkante $a$': 'حرف القاعدة $a$', 'Höhe $h$': 'الارتفاع $h$', 'Radius $r$': 'نصف القطر $r$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'رسم منظوري لهرم مربع القاعدة مع المثلث المساعد',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'رسم منظوري لمخروط دائري مع المثلث المساعد',
+        // goldenerschnitt (Goldener Schnitt = النسبة الذهبية, Pentagramm = النجمة الخماسية, Spirale = الحلزون; buttons as verbal nouns)
+        'Strecke teilen': 'تقسيم القطعة', 'Goldenes Rechteck': 'المستطيل الذهبي', 'Pentagramm': 'النجمة الخماسية', 'Ansicht': 'المنظر',
+        'Golden teilen': 'التقسيم الذهبي', 'Quadrate abschneiden': 'قطع المربعات', 'Seite': 'الضلع',
+        'Strecke AB mit Teilungspunkt T': 'القطعة المستقيمة AB مع نقطة التقسيم T', 'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'مستطيل ذهبي مجزّأ إلى مربعات، مع حلزون',
+        'Regelmäßiges Fünfeck mit Pentagramm': 'خماسي منتظم مع نجمة خماسية',
+        'Ganzes : größerer Teil': 'الكل : الجزء الأكبر', 'größerer : kleinerer Teil': 'الجزء الأكبر : الجزء الأصغر',
+        'größerer Teil': 'الجزء الأكبر', 'kleinerer Teil': 'الجزء الأصغر',
+        'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'اسحب النقطة $T$ حتى تتساوى النسبتان.',
+        // vieleck (mathe8: Archimedes' polygons inside and outside the circle; مضلّع مرسوم داخل الدائرة / خارجها)
+        'Ecken verdoppeln': 'مضاعفة عدد الرؤوس', 'Zurück auf 6': 'العودة إلى 6', 'Anzahl der Ecken $n$': 'عدد الرؤوس $n$',
+        'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'دائرة مع مضلّع مرسوم داخلها ومضلّع مرسوم خارجها', 'innen': 'في الداخل', 'außen': 'في الخارج',
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
@@ -36,6 +74,21 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-2)
 
         // book ar-9 mathe9-ar:
+        // pythagoras («و» joined to the formula, as the pilot books)
+        ['$ und $c \\cdot p', '$ و$c \\cdot p'], ['$ und $c \\cdot q', '$ و$c \\cdot q'], ['$ und $p \\cdot q', '$ و$p \\cdot q'],
+        // trigo (an Arabic word in \text of a widget formula: one term per \text, so its letters stay in order)
+        ['\\text{Gegenkathete}', '\\text{الضلع المقابل}'], ['\\text{Ankathete}', '\\text{الضلع المجاور}'], ['\\text{Hypotenuse}', '\\text{الوتر}'],
+        // goldenerschnitt (the first line starts with a formula: U+200F gives it the right-to-left direction)
+        ['$\\overline{AB} = 10$ · größerer Teil $', '\u200f$\\overline{AB} = 10$ · الجزء الأكبر $'], ['$ · kleinerer Teil $', '$ · الجزء الأصغر $'],
+        // the two ratios with «و» between them: an Arabic letter outside the formulas makes the line right to left, so the first ratio stands on the right
+        ['$ &nbsp; $\\tfrac{\\text{größerer Teil}}{\\text{kleinerer Teil}} \\approx ', '$ &nbsp;و&nbsp; $\\tfrac{\\text{الجزء الأكبر}}{\\text{الجزء الأصغر}} \\approx '],
+        ['\\text{Ganzes}', '\\text{الكل}'], ['\\text{größerer Teil}', '\\text{الجزء الأكبر}'], ['\\text{kleinerer Teil}', '\\text{الجزء الأصغر}'],
+        ['Beide Verhältnisse sind gleich: goldener Schnitt, $', 'النسبتان متساويتان: هذه هي النسبة الذهبية، $'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ والقطر $d$ للخماسي المنتظم: $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'كل قطر يقسمه قطر آخر بالنسبة الذهبية: '],
+        [' $= \\Phi$, und der größere Teil ist genau so lang wie die Seite.', ' $= \\Phi$، والجزء الأكبر طوله يساوي تمامًا طول الضلع.'],
+        // vieleck
+        ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', 'دائرة فيها $r = 1$، إذن $u = 2\\pi$. المحيط مقسومًا على $2$:'],
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
@@ -55,6 +108,14 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-2)
 
         // book ar-9 mathe9-ar:
+        // goldenerschnitt: the golden rectangle and the number of cuts (1 مرة واحدة · 2 مرتين · 3–10 مرات · 11+ مرة)
+        [/Seiten \$([^$]*) : 1\$\. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor \$\\Phi\$ verkleinert\./,
+            (m, x) => 'نسبة الضلعين $' + x + ' : 1$. إذا قطعنا المربع المرسوم على الضلع القصير، يبقى مستطيل ذهبي من جديد، مصغَّر بالعامل $\\Phi$.'],
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch (\$[^$]*\$) so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./,
+            (m, n, v) => 'بعد القطع ' + (n === '1' ? 'مرة واحدة' : n === '2' ? 'مرتين' : +n <= 10 ? n + ' مرات' : n + ' مرة') +
+                ' لا يبقى من طول الضلع الطويل إلا ' + v + '. وأرباع الدوائر تكوّن <b>الحلزون الذهبي</b>.'],
+        // vieleck: "Also $3{,}10583 < \pi < 3{,}21539$, Abstand $0{,}10956$." (the same as the ar0 rule above)
+        [/Also \$([^$]*)\$, Abstand \$([^$]*)\$\./g, (m, a, b) => 'إذن $' + a + '$، والفرق $' + b + '$.'],
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
