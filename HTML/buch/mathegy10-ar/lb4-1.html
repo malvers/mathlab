@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل 4.1 · الدالة العكسية واللوغاريتم | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="قابلية الانعكاس، الانعكاس في y = x، اللوغاريتم، قوانين اللوغاريتمات. الفصل 4.1 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 4.1 · مجال التعلّم 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 4.1 · مجال التعلّم 4 · يناير · فبراير</p>
+            <h1>الدالة العكسية واللوغاريتم</h1>
+            <p class="b-hero-lead">كم سنة يحتاج رصيد حتى يتضاعف؟ كم مرة يجب أن نضاعف العدد 1 لنتجاوز مليارًا؟ مثل هذه الأسئلة تعكس
+                الدالة: نعرف قيمة الدالة ونبحث عن المتغيّر المستقل. ستتعلّم أن <b>تعكس</b> الدوال، وستتعرّف إلى <b>اللوغاريتم</b>،
+                الدالة العكسية للدالة الأسّية، التي تحوّل الضرب إلى جمع.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">3 دروس</span><span class="b-chip">مختبران</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["2^x","log2(x)","x"]' data-labels='["2ˣ","log₂ x","y = x"]' data-lat="[1.6,3.1,-2.6]" data-x="-3.5,4.5" data-y="-3,4.5" data-equal data-h="240" data-aria="الدالة الأسّية 2 أُس x ودالتها العكسية، اللوغاريتم للأساس 2، منعكسة في المستقيم y = x"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>فحص هل الدالة <b>قابلة للعكس</b>، وتبديل المجال والمدى</li>
+                <li>رسم التمثيل البياني <b>لالدالة العكسية</b> صورةً منعكسة في منصّف الربع الأول، وإيجاد قاعدتها بالحل</li>
+                <li>فهم <b>اللوغاريتم</b> عمليةً عكسية لرفع العدد إلى قوة، ونطقه وكتابته، وكذلك $\lg$ و$\ln$</li>
+                <li>استنتاج <b>قوانين اللوغاريتمات</b> من قوانين القوى وتحويل المقادير الجبرية بها، وتغيير الأساس</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">لأي $x$ يكون $2^x = 32$؟</p><div class="b-sol"><p>$2^5 = 32$، إذن $x = 5$</p></div></div>
+            <div class="b-q" data-ans="0,01" data-ph="عدد"><p class="b-q-text">احسب $10^{-2}$.</p><div class="b-sol"><p>$\tfrac{1}{100} = 0{,}01$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">لأي $x$ يكون $2x + 1 = 7$؟</p><div class="b-sol"><p>$x = \tfrac{7 - 1}{2} = 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">أي قانون من قوانين القوى صحيح؟</p><div class="b-mc"><button>$a^m \cdot a^n = a^{m + n}$</button><button>$a^m \cdot a^n = a^{m \cdot n}$</button><button>$a^m \cdot a^n = a^{m - n}$</button></div><div class="b-sol"><p>الأساس نفسه: نجمع الأسس.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ذهابًا وإيابًا</div>
+            <div class="b-text"><p>في الولايات المتحدة تُقاس درجات الحرارة بالفهرنهايت: $F = 1{,}8 \cdot C + 32$، حيث $C$ درجة الحرارة بالدرجات المئوية (سلسيوس).</p>
+                <ul><li>كيف نحوّل 98,6 °ف إلى درجات مئوية؟ اكتبوا صيغة لطريق العودة.</li><li>هل يمكن دائمًا حساب ضلع المربع من مساحته؟ وهل يمكن دائمًا حساب $x$ من $y = x^2$؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">كم مرة نضاعف؟</div>
+            <div class="b-text"><p>ابدأوا بالعدد 1 وضاعفوا مرة بعد مرة.</p>
+                <ul><li>بعد كم خطوة تتجاوزون 1000، ومليونًا، ومليارًا؟ ماذا تلاحظون؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">فهم الأسس</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">الضرب بالجمع</div>
+            <div class="b-text"><p>اكتبوا جدولًا لقوى العدد 2 من $2^1$ حتى $2^{20}$.</p>
+                <ul><li>احسبوا $32 \cdot 1024$ و$65\,536 \div 256$ دون ضرب أو قسمة. بالجدول فقط!</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="عكس الدوال" data-toc-k="1" data-toc-short="1 العكس">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>عكس الدوال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>من $F = 1{,}8\,C + 32$ نحصل بالحل على $C = \tfrac{F - 32}{1{,}8}$، و98,6 °ف تساوي بالضبط 37 °س، أي حرارة الجسم.
+                أما في المربع فطريق العودة ينجح فقط لأن أطوال الأضلاع موجبة: للمعادلة $y = x^2 = 9$ حلّان هما $3$ و$-3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدالة العكسية</div>
+                <div class="b-text">
+                    <p>تُسمّى الدالة $f$ <b>قابلة للعكس</b> إذا أُخذت كل قيمة من قيمها عند <b>موضع واحد</b> فقط. وهذا يتحقّق مثلًا عندما تكون $f$ متزايدة تمامًا أو متناقصة تمامًا.</p>
+                    <p><b>الدالة العكسية</b> $f^{-1}$ تقابل كل $y$ بالعدد $x$ الذي يحقّق $f(x) = y$. ويتبادل المجال والمدى الدورين.</p>
+                    <p><b>القاعدة:</b> نحلّ $y = f(x)$ بالنسبة إلى $x$، ثم نبدّل $x$ و$y$. <b>التمثيل البياني:</b> انعكاس في منصّف الربع الأول $y = x$.</p>
+                    <p>الدوال غير القابلة للعكس تصبح قابلة للعكس بتضييق المجال: الدالة $y = x^2$ مع $x \geq 0$ دالتها العكسية $y = \sqrt{x}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>اختبار المستقيم الأفقي:</b> إذا قطع كل مستقيم أفقي التمثيل البياني مرة واحدة على الأكثر، فالدالة قابلة للعكس.</p>
+            <p class="b-note"><b>بنظام CAS:</b> الأمر <code>solve(y=2x-4, x)</code> يحلّ بالنسبة إلى $x$، ثم نبدّل $x$ و$y$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الدالة والدالة العكسية</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة واسحب النقطة على $f$. صورتها المنعكسة في $y = x$ تقع على $f^{-1}$.</p>
+        <div data-widget="umkehr"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · دالة خطية</div>
+            <div class="b-text"><p>أوجد الدالة العكسية للدالة $f(x) = 2x - 4$.</p></div>
+            <div class="b-sol"><p>$y = 2x - 4 \;\Rightarrow\; x = \tfrac{y + 4}{2} = 0{,}5y + 2$. بالتبديل: $f^{-1}(x) = 0{,}5x + 2$.</p>
+                <p>التحقق: $f(5) = 6$ و<span class="b-res">$f^{-1}(6) = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · مجال مقيَّد</div>
+            <div class="b-text"><p>أوجد الدالة العكسية للدالة $f(x) = (x - 1)^2 + 2$ حيث $x \geq 1$.</p></div>
+            <div class="b-sol"><p>عندما $x \geq 1$ تكون $f$ متزايدة تمامًا، وقيمها $y \geq 2$. $(x - 1)^2 = y - 2 \Rightarrow x = 1 + \sqrt{y - 2}$ (الموجب فقط، لأن $x \geq 1$).</p>
+                <p><span class="b-res">$f^{-1}(x) = 1 + \sqrt{x - 2}$ حيث $x \geq 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد الدالة العكسية: أ) $f(x) = 3x + 6$ &nbsp; ب) $f(x) = -x + 5$ &nbsp; ج) $f(x) = \tfrac{x}{4}$</p></div>
+            <div class="b-sol"><p>أ) $f^{-1}(x) = \tfrac{x - 6}{3}$ &nbsp; ب) $f^{-1}(x) = -x + 5$، فالدالة هي دالتها العكسية نفسها &nbsp; ج) $f^{-1}(x) = 4x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>هل الدالة قابلة للعكس على كامل $\mathbb{R}$ (أو عندما $x \neq 0$)؟ أ) $x^3$ &nbsp; ب) $x^2$ &nbsp; ج) $2^x$ &nbsp; د) $\sin x$ &nbsp; هـ) $\tfrac1x$</p></div>
+            <div class="b-sol"><p>أ) نعم &nbsp; ب) لا &nbsp; ج) نعم &nbsp; د) لا، فهي دورية &nbsp; هـ) نعم، وهي دالتها العكسية نفسها</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اكتب المجال والمدى للدالة $f(x) = \sqrt{x + 3}$، وأوجد دالتها العكسية.</p></div>
+            <div class="b-sol"><p>$D: x \geq -3$، $W: y \geq 0$. $x = y^2 - 3$، إذن $f^{-1}(x) = x^2 - 3$ حيث $x \geq 0$ (تبادل المجالان).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حوّل 98,6 °ف إلى درجات مئوية. عند أي درجة حرارة يعرض المقياسان العدد نفسه؟</p></div>
+            <div class="b-sol"><p>$C = \tfrac{98{,}6 - 32}{1{,}8} = 37$ °س. التساوي: $C = 1{,}8\,C + 32 \Rightarrow C = -40$. عند $-40$ درجة يتساوى المقياسان المئوي والفهرنهايتي.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>علّل: إذا تقاطع التمثيلان البيانيان لدالة متزايدة تمامًا ودالتها العكسية، فإن نقطة التقاطع تقع على $y = x$. أوجدها للدالة $f(x) = 2x - 4$.</p></div>
+            <div class="b-sol"><p>صورة نقطة تقاطع بالانعكاس هي أيضًا نقطة تقاطع. وفي الدوال المتزايدة لا يبقى إلا نقطة لا تتحرّك بالانعكاس، أي نقطة على $y = x$. $2x - 4 = x \Rightarrow x = 4$: نقطة التقاطع $(4;\ 4)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$f(x) = 2x - 4$. احسب $f^{-1}(6)$.</p><div class="b-sol"><p>$0{,}5 \cdot 6 + 2 = 5$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="عدد"><p class="b-q-text">$f(x) = \sqrt{x + 3}$. احسب $f^{-1}(2)$.</p><div class="b-sol"><p>$2^2 - 3 = 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">كيف ينشأ التمثيل البياني للدالة العكسية؟</p><div class="b-mc"><button>بالانعكاس في محور $x$</button><button>بالانعكاس في محور $y$</button><button>بالانعكاس في المستقيم $y = x$</button></div><div class="b-sol"><p>يتبادل $x$ و$y$ الدورين.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="اللوغاريتم" data-toc-k="2" data-toc-short="2 اللوغاريتم">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>اللوغاريتم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بعد 10 مضاعفات نصل إلى 1024، أي أكثر من 1000 بقليل. والعدد 1000 بالضبط نحصل عليه بأُس بين 9 و10: حلّ المعادلة $2^x = 1000$.
+                ولهذا العدد اسم: <b>لوغاريتم</b> 1000 للأساس 2، $\log_2 1000 \approx 9{,}97$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · اللوغاريتم</div>
+                <div class="b-text">
+                    <p>عندما $a > 0$ و$a \neq 1$ و$b > 0$ يكون $\log_a b$ هو العدد $x$ الذي يحقّق $a^x = b$: $$\log_a b = x \iff a^x = b$$ ويُقرأ: «لوغاريتم $b$ للأساس $a$». إنه الأُس الذي يجب أن نرفع إليه $a$ لنحصل على $b$.</p>
+                    <p>دائمًا $\log_a 1 = 0$، $\log_a a = 1$، $\log_a a^x = x$ و$a^{\log_a b} = b$.</p>
+                    <p>أساسات خاصة: $\lg b = \log_{10} b$ (اللوغاريتم العشري) و$\ln b = \log_e b$، أي <b>اللوغاريتم الطبيعي</b> للأساس عدد أويلر $e \approx 2{,}718$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الأعداد الموجبة فقط:</b> $a^x$ موجب دائمًا، لذلك لا يوجد $\log_a 0$ ولا $\log_a(-5)$.</p>
+            <p class="b-note"><b>الآلة الحاسبة:</b> المفتاحان LOG وLN يحسبان $\lg$ و$\ln$. وللأساسات الأخرى: $\log_a b = \tfrac{\lg b}{\lg a}$ (الدرس 3).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · a أُس x يساوي b</div>
+        <p class="b-help" style="margin:0 0 12px">أدخل الأساس والطرف الأيمن. تحلّ الحاسبة باللوغاريتم وتتحقّق من الحل.</p>
+        <div data-widget="expgleichung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · دون آلة حاسبة</div>
+            <div class="b-text"><p>احسب $\log_2 32$، $\log_3 81$، $\lg 0{,}001$، $\log_5 \sqrt5$ و$\log_2 1$.</p></div>
+            <div class="b-sol"><p>$2^5 = 32$، $3^4 = 81$، $10^{-3} = 0{,}001$، $5^{1/2} = \sqrt5$، $2^0 = 1$.</p>
+                <p><span class="b-res">$5$، $4$، $-3$، $\tfrac12$، $0$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · معادلة أسّية</div>
+            <div class="b-text"><p>حُلّ $2^x = 1000$.</p></div>
+            <div class="b-sol"><p>$x = \log_2 1000 = \tfrac{\lg 1000}{\lg 2} = \tfrac{3}{0{,}30103} \approx 9{,}966$.</p>
+                <p>التحقق: $2^{9{,}966} \approx 1000$. كان الاستكشاف محقًّا بقوله «أقل من 10 بقليل»: <span class="b-res">$x \approx 9{,}97$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب دون آلة حاسبة: $\log_2 64$، $\log_2 \tfrac18$، $\lg 100\,000$، $\log_3 1$، $\log_7 7$، $\log_4 2$.</p></div>
+            <div class="b-sol"><p>$6$، $-3$، $5$، $0$، $1$، $\tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب في صورة لوغاريتم: $3^4 = 81$، $10^{-2} = 0{,}01$. واكتب في صورة قوة: $\log_2 16 = 4$، $\log_{10} 1000 = 3$.</p></div>
+            <div class="b-sol"><p>$\log_3 81 = 4$، $\lg 0{,}01 = -2$؛ $2^4 = 16$، $10^3 = 1000$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حُلّ بالآلة الحاسبة: أ) $3^x = 50$ &nbsp; ب) $1{,}05^x = 2$ &nbsp; ج) $0{,}8^x = 0{,}1$</p></div>
+            <div class="b-sol"><p>أ) $x = \tfrac{\lg 50}{\lg 3} \approx 3{,}561$ &nbsp; ب) $x \approx 14{,}21$ &nbsp; ج) $x \approx 10{,}32$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بين أي عددين صحيحين يقع أ) $\log_2 100$ &nbsp; ب) $\lg 3500$ &nbsp; ج) $\log_3 0{,}5$؟ علّل دون آلة حاسبة.</p></div>
+            <div class="b-sol"><p>أ) بين 6 و7، لأن $64 < 100 < 128$ &nbsp; ب) بين 3 و4 &nbsp; ج) بين $-1$ و$0$، لأن $\tfrac13 < 0{,}5 < 1$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>اشرح نتيجة الاستكشاف: لتجاوز 1000 ومليون ومليار نحتاج إلى 10 و20 و30 مضاعفة.</p></div>
+            <div class="b-sol"><p>$2^{10} = 1024 \approx 10^3$، إذن $\log_2 10 \approx \tfrac{10}{3} \approx 3{,}33$ (بدقة أكبر: $3{,}32$). وكل درجة من مضاعفات الألف تكلّف نحو 10 مضاعفات: $\log_2 10^6 \approx 19{,}9$، $\log_2 10^9 \approx 29{,}9$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="عدد"><p class="b-q-text">احسب $\log_2 64$.</p><div class="b-sol"><p>$2^6 = 64$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">احسب $\lg 0{,}01$.</p><div class="b-sol"><p>$10^{-2} = 0{,}01$</p></div></div>
+        <div class="b-q" data-ans="14,21" data-tol="0.01" data-ph="x ="><p class="b-q-text">حُلّ $1{,}05^x = 2$ (منزلتان عشريتان).</p><div class="b-sol"><p>$\tfrac{\lg 2}{\lg 1{,}05} \approx 14{,}21$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="قوانين اللوغاريتمات" data-toc-k="3" data-toc-short="3 القوانين">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">3</span>قوانين اللوغاريتمات</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$32 \cdot 1024 = 2^5 \cdot 2^{10} = 2^{15} = 32\,768$: بدل الضرب نجمع الأسس، والأسس هي اللوغاريتمات للأساس 2.
+                وبالطريقة نفسها تتحوّل القسمة إلى طرح: $65\,536 \div 256 = 2^{16 - 8} = 256$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قوانين اللوغاريتمات</div>
+                <div class="b-text">
+                    <p>عندما $u, v > 0$ ولكل عدد حقيقي $r$:</p>
+                    <p>$\log_a(u \cdot v) = \log_a u + \log_a v$؛ $\log_a \tfrac{u}{v} = \log_a u - \log_a v$؛ $\log_a\left(u^r\right) = r \cdot \log_a u$</p>
+                    <p><b>تغيير الأساس:</b> $\log_a b = \dfrac{\log_c b}{\log_c a}$، مثلًا $\log_a b = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>خطأ شائع:</b> $\lg(u + v)$ <b>لا</b> يمكن تفكيكه. القوانين صالحة لحواصل الضرب وخوارج القسمة والقوى.</p>
+            <p class="b-note"><b>للتذكّر:</b> إنها قوانين القوى مقروءة من الجهة الأخرى: $a^m \cdot a^n = a^{m + n}$ تصبح $\log(u v) = \log u + \log v$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مسطرة الحساب</div>
+        <p class="b-help" style="margin:0 0 12px">حتى سبعينيات القرن العشرين كانت المهندسات والمهندسون يحسبون هكذا. الأبعاد على التدريجات لوغاريتمات: وضع قطعتين متتاليتين يعني الضرب.</p>
+        <div data-widget="rechenschieber"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · استنتاج قانون الضرب</div>
+            <div class="b-text"><p>بيّن أن $\log_a(u \cdot v) = \log_a u + \log_a v$.</p></div>
+            <div class="b-sol"><p>ضع $m = \log_a u$ و$n = \log_a v$، أي $u = a^m$ و$v = a^n$. عندئذٍ $u \cdot v = a^m \cdot a^n = a^{m + n}$.</p>
+                <p>بأخذ اللوغاريتم: <span class="b-res">$\log_a(u \cdot v) = m + n = \log_a u + \log_a v$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · تحويل المقادير الجبرية</div>
+            <div class="b-text"><p>فكّك $\lg(1000x^2)$ و$\log_2 \tfrac{8}{x}$. واجمع $2\lg 5 + \lg 4$ في لوغاريتم واحد.</p></div>
+            <div class="b-sol"><p>$\lg(1000x^2) = \lg 1000 + 2\lg x = 3 + 2\lg x$؛ $\log_2 \tfrac8x = 3 - \log_2 x$ (عندما $x > 0$)</p>
+                <p><span class="b-res">$2\lg 5 + \lg 4 = \lg(25 \cdot 4) = \lg 100 = 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب بالقوانين: أ) $\log_6 4 + \log_6 9$ &nbsp; ب) $\log_2 40 - \log_2 5$ &nbsp; ج) $\lg 5 + \lg 20$ &nbsp; د) $\log_3 9^5$</p></div>
+            <div class="b-sol"><p>أ) $\log_6 36 = 2$ &nbsp; ب) $\log_2 8 = 3$ &nbsp; ج) $\lg 100 = 2$ &nbsp; د) $5 \cdot 2 = 10$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>فكّك (كل المتغيّرات موجبة): أ) $\lg(x^3 y)$ &nbsp; ب) $\log_2 \tfrac{4x}{y}$ &nbsp; ج) $\ln\sqrt{x}$</p></div>
+            <div class="b-sol"><p>أ) $3\lg x + \lg y$ &nbsp; ب) $2 + \log_2 x - \log_2 y$ &nbsp; ج) $\tfrac12 \ln x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>احسب بتغيير الأساس: أ) $\log_2 10$ &nbsp; ب) $\log_5 200$ &nbsp; ج) $\log_{0{,}5} 8$</p></div>
+            <div class="b-sol"><p>أ) $\tfrac{1}{\lg 2} \approx 3{,}322$ &nbsp; ب) $\tfrac{\lg 200}{\lg 5} \approx 3{,}292$ &nbsp; ج) $-3$، لأن $0{,}5^{-3} = 8$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>صحيح أم خطأ (للأعداد الموجبة $a$ و$b$ و$u$)؟ أ) $\lg(a + b) = \lg a + \lg b$ &nbsp; ب) $\lg(a^2) = 2\lg a$ &nbsp; ج) $(\lg a)^2 = 2\lg a$ &nbsp; د) $\log_a \tfrac1u = -\log_a u$</p></div>
+            <div class="b-sol"><p>أ) خطأ، مثلًا $\lg 2 \neq \lg 1 + \lg 1 = 0$ &nbsp; ب) صحيح &nbsp; ج) خطأ، فعندما $a = 10$ يكون $(\lg 10)^2 = 1$، لكن $2\lg 10 = 2$ &nbsp; د) صحيح</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>كم رقمًا في العدد $2^{100}$؟ وفي $3^{200}$؟</p></div>
+            <div class="b-hint"><p>العدد الذي يقع $\lg z$ له بين 30 و31 يقع بين $10^{30}$ و$10^{31}$.</p></div>
+            <div class="b-sol"><p>$\lg 2^{100} = 100 \cdot \lg 2 \approx 30{,}1$: <span class="b-res">31 رقمًا</span>. $\lg 3^{200} = 200 \cdot \lg 3 \approx 95{,}4$: 96 رقمًا.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2" data-ph="عدد"><p class="b-q-text">احسب $\log_6 4 + \log_6 9$.</p><div class="b-sol"><p>$\log_6 36 = 2$</p></div></div>
+        <div class="b-q" data-ans="31" data-ph="عدد الأرقام"><p class="b-q-text">كم رقمًا في $2^{100}$؟</p><div class="b-sol"><p>$100 \cdot \lg 2 \approx 30{,}1$: 31 رقمًا</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">أي تحويل صحيح؟</p><div class="b-mc"><button>$\lg(u + v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u \cdot \lg v$</button></div><div class="b-sol"><p>قانون الضرب.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب الدالتين العكسيتين للدالتين $f(x) = 10^x$ و$g(x) = 2^x$. وارسم رسمًا تقريبيًا لكل دالة مع عكسيتها في مستوى إحداثي واحد.</p></div>
+            <div class="b-sol"><p>$f^{-1}(x) = \lg x$، $g^{-1}(x) = \log_2 x$. كل منهما منعكسة في $y = x$، ومنحنيا اللوغاريتم يمرّان بالنقطة $(1;\ 0)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> عمر النصف لليود-131 هو 8 أيام. بعد كم يومًا يبقى 10٪ فقط؟</p></div>
+            <div class="b-sol"><p>$0{,}5^{t/8} = 0{,}1 \Rightarrow \tfrac{t}{8} = \tfrac{\lg 0{,}1}{\lg 0{,}5} \approx 3{,}32 \Rightarrow t \approx 26{,}6$ يومًا</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لدينا $\lg 2 \approx 0{,}301$ و$\lg 3 \approx 0{,}477$. احسب دون آلة حاسبة $\lg 6$ و$\lg 12$ و$\lg 1{,}5$ و$\lg 0{,}5$.</p></div>
+            <div class="b-sol"><p>$\lg 6 = 0{,}778$، $\lg 12 = \lg 4 + \lg 3 = 1{,}079$، $\lg 1{,}5 = \lg 3 - \lg 2 = 0{,}176$، $\lg 0{,}5 = -0{,}301$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>حُلّ $2^{x + 1} = 5^x$.</p></div>
+            <div class="b-sol"><p>بأخذ اللوغاريتم: $(x + 1)\lg 2 = x \lg 5 \Rightarrow x(\lg 5 - \lg 2) = \lg 2 \Rightarrow x = \tfrac{\lg 2}{\lg 2{,}5} \approx 0{,}756$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: جداول نابير العجيبة" data-toc-k="ر" data-toc-short="نابير">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>جداول نابير العجيبة</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>نحو عام 1600 كان الفلكيون والبحّارة يحسبون بأعداد مليئة بالأرقام، وكانت كل عملية ضرب تكلّف وقتًا وتجلب أخطاء. فعمل مالك الأراضي الإسكتلندي جون نابير
+                عشرين سنة على حلّ لذلك. وفي عام 1614 نشر «وصف الجدول العجيب للوغاريتمات»: جداول يمكن بها استبدال الضرب
+                بالجمع. وكان صانع الساعات السويسري يوست بورغي قد توصّل مستقلًّا إلى فكرة مشابهة.</p>
+            <p>سافر هنري بريغز إلى إدنبرة ليلتقي نابير، واقترح الأساس 10. وفي عام 1624 صدرت جداوله للوغاريتمات العشرية. وحسب يوهانس كبلر
+                باللوغاريتمات الجداول الرودولفية لمدارات الكواكب (1627). وحتى ظهور الآلة الحاسبة كانت اللوغاريتمات مختبئة في كل مسطرة حساب.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> John Napier: „Mirifici Logarithmorum Canonis Descriptio“, Edinburgh 1614؛ Henry Briggs: „Arithmetica Logarithmica“, London 1624.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الدالة العكسية</h4><p>قابلة للعكس إذا ظهرت كل قيمة مرة واحدة فقط. نحلّ، ونبدّل $x$ و$y$، ونعكس التمثيل البياني في $y = x$.</p></div>
+        <div><p>$f(x) = 2x - 4$: $f^{-1}(x) = 0{,}5x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>اللوغاريتم</h4><p>$\log_a b = x \iff a^x = b$، فقط عندما $b > 0$.</p></div>
+        <div><p>$\log_2 32 = 5$، $\lg 0{,}001 = -3$</p></div></div>
+    <div class="b-rueck"><div><h4>lg وln</h4><p>$\lg = \log_{10}$، $\ln = \log_e$ حيث $e \approx 2{,}718$.</p></div>
+        <div><p>$\lg 1000 = 3$، $\ln e = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>القوانين</h4><p>$\log(uv) = \log u + \log v$، $\log\tfrac{u}{v} = \log u - \log v$، $\log u^r = r\log u$</p></div>
+        <div><p>$2\lg 5 + \lg 4 = \lg 100 = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>تغيير الأساس</h4><p>$\log_a b = \tfrac{\lg b}{\lg a}$، وهكذا نحلّ $a^x = b$ بالآلة الحاسبة.</p></div>
+        <div><p>$2^x = 1000$: $x \approx 9{,}97$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">احسب $\log_2 32$.</p><div class="b-sol"><p>$2^5 = 32$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">$f(x) = 3x + 6$. احسب $f^{-1}(0)$.</p><div class="b-sol"><p>$\tfrac{0 - 6}{3} = -2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">كم يساوي $\log_a 1$ لكل أساس مسموح $a$؟</p><div class="b-mc"><button>$0$</button><button>$1$</button><button>$a$</button></div><div class="b-sol"><p>$a^0 = 1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="3,561" data-tol="0.001" data-ph="x ="><p class="b-q-text">حُلّ $3^x = 50$ (ثلاث منازل عشرية).</p><div class="b-sol"><p>$\tfrac{\lg 50}{\lg 3} \approx 3{,}561$</p></div></div>
+            <div class="b-q" data-ans="3,292" data-tol="0.001" data-ph="عدد"><p class="b-q-text">احسب $\log_5 200$ (ثلاث منازل عشرية).</p><div class="b-sol"><p>$\tfrac{\lg 200}{\lg 5} \approx 3{,}292$</p></div></div>
+            <div class="b-q" data-ans="96" data-ph="عدد الأرقام"><p class="b-q-text">كم رقمًا في $3^{200}$؟</p><div class="b-sol"><p>$200 \cdot \lg 3 \approx 95{,}4$: 96 رقمًا</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">الأُسس والنمو</span></span></a>
+        <a class="b-lab" href="../mathe11/lb3-6.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كتاب BGY 11 · اللوغاريتم</span><span class="b-lab-what">الدوال العكسية واللوغاريتم</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · مجال التعلّم 4 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-ar/exponential.js"></script>
+</body>
+</html>
