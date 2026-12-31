@@ -27,7 +27,7 @@ window.BUCH = {
         { file: 'lb5-2.html', lb: 'مجال التعلّم 5', k: '5.2', title: 'اختبارات الدلالة',
           sub: 'الاختبارات أحادية الطرف وثنائية الطرف، منطقة الرفض، الخطأ من النوع الأول والثاني، الثقة الإحصائية', when: 'ديسمبر · يناير', ustd: 10 },
         { file: 'wp1-1.html', lb: 'الاختياري الإلزامي 1', k: 'W1.1', title: 'المستقيمات والمستويات',
-          sub: 'المعادلات الوسيطية، الضرب المتّجهي، المعادلة الإحداثية، صيغة هسه العمودية', when: 'يناير', ustd: 9 },
+          sub: 'المعادلات الوسيطية، الضرب المتّجهي، الصيغة الإحداثية، صيغة هسه العمودية', when: 'يناير', ustd: 9 },
         { file: 'wp1-2.html', lb: 'Wahlpflicht 1', k: 'W1.2', title: 'Lagebeziehungen und Schnittwinkel',
           sub: 'Punkt, Gerade, Ebene: Schnittmengen, Spurpunkte, Spurgeraden, Schnittwinkel', when: 'Januar · Februar', ustd: 9 },
         { file: 'wp1-3.html', lb: 'Wahlpflicht 1', k: 'W1.3', title: 'Abstände, Prismen und Pyramiden',
