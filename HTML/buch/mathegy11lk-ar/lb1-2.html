@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 المساق المتقدّم · الفصل 1.2 · معدلات التغيّر ومفهوم المشتقة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التقريب الخطي، خارج قسمة الفروق وخارج القسمة التفاضلي، المشتقة من التعريف، قابلية الاشتقاق. الفصل 1.2 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11 · المساق المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11 · المساق المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.2 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.2 · مجال التعلّم 1 · سبتمبر</p>
+            <h1>معدلات التغيّر ومفهوم المشتقة</h1>
+            <p class="b-hero-lead">ما سرعة سقوط حجر في هذه اللحظة بالذات؟ وبأي قوة تنمو مزرعة بكتيريا الآن تمامًا؟ الجواب هو <b>معدل التغيّر اللحظي</b>: نهاية معدلات التغيّر المتوسطة. وعلى التمثيل البياني هو ميل <b>المماس</b>، والمماس هو أفضل مستقيم يمكن أن يلتصق بالمنحنى. في المساق المتقدّم تستنتج المشتقات مباشرة <b>من التعريف</b>، حتى مشتقة $a^x$، وتصادف في الطريق العدد $e$.</p>
+            <div class="b-chips"><span class="b-chip">10 حصص دراسية</span><span class="b-chip">درسان</span><span class="b-chip">4 مختبرات وتمارين</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x+1","2*x-3"]' data-labels='["f","Tangente"]' data-lat="[2.2,-2.6]" data-x="-3,3.5" data-y="-3,4" data-pts="[[2,1]]" data-h="240" data-aria="تمثيل بياني مع مماسه عند النقطة (2; 1)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ماذا تتعلّم في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تفسير <b>خارج قسمة الفروق</b> ميلًا للقاطع ومعدلًا متوسطًا للتغيّر</li>
+                <li>فهم <b>خارج القسمة التفاضلي</b> ميلًا للمماس ومعدلًا لحظيًا للتغيّر</li>
+                <li><b>التقريب الخطي</b> لدالة قرب نقطة بواسطة مماسها</li>
+                <li>إيجاد المشتقات <b>من التعريف</b> للدالة $x^2$ وللدالة $a^x$، ورسم تقريبي للدالة المشتقة وتمثيلها البياني، والتحقق من <b>قابلية الاشتقاق</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">ما ميل المستقيم المار بالنقطتين $(1;\ 2)$ و$(3;\ 8)$؟</p><div class="b-sol"><p>$\tfrac{8 - 2}{3 - 1} = 3$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{h \to 0} (6 + h)$.</p><div class="b-sol"><p>6</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما ناتج $(2 + h)^2$؟</p><div class="b-mc"><button>$4 + h^2$</button><button>$4 + 2h + h^2$</button><button>$4 + 4h + h^2$</button></div><div class="b-sol"><p>المتطابقة الشهيرة الأولى.</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3} + 1$.</p><div class="b-sol"><p>$6 + 1 = 7$ (الفصل 1.1)</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">الحجر الساقط</div>
+            <div class="b-text"><p>يسقط حجر في $t$ ثانية مسافة $s(t) = 5t^2$ مترًا تقريبًا.</p>
+                <ul><li>ما متوسط سرعته بين الثانية 1 والثانية 2، وبين 1,9 و2، وبين 1,99 و2؟</li><li>ما سرعته بعد ثانيتين بالضبط؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">تكبير التمثيل البياني</div>
+            <div class="b-text"><p>ارسموا $y = x^2$ بالآلة الحاسبة البيانية، وكبّروا مرة بعد مرة حول النقطة $(1;\ 1)$.</p>
+                <ul><li>ماذا ترون بعد بضع خطوات تكبير؟ ما ميل ما ترونه؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span> <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر الميل</span><span class="b-lab-what">الميل والمماس</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">ما مدى انحدار 2ˣ عند 0؟</div>
+            <div class="b-text"><p>احسبوا $\tfrac{2^h - 1}{h}$ عندما $h = 0{,}1$؛ 0,01؛ 0,001، والشيء نفسه لـ$3^h$.</p>
+                <ul><li>من أي أعداد تقترب خوارج القسمة؟ هل يوجد أساس يعطي 1 بالضبط؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="من القاطع إلى المماس" data-toc-k="1" data-toc-short="1 المماس">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">1</span>من القاطع إلى المماس</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بين الثانية 1 والثانية 2 يسقط الحجر $s(2) - s(1) = 15$ م، أي 15 م/ث في المتوسط. وبين 2 و$2 + h$ تكون السرعة $\tfrac{5(2 + h)^2 - 20}{h} = 20 + 5h$ مترًا في الثانية. وكلما قصرت الفترة الزمنية اقترب هذا العدد من <b>السرعة اللحظية</b> 20 م/ث.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · خارج قسمة الفروق وخارج القسمة التفاضلي</div>
+                <div class="b-text">
+                    <p><b>خارج قسمة الفروق</b> $\dfrac{f(x_0 + h) - f(x_0)}{h}$ هو ميل القاطع المار بالنقطتين $(x_0;\ f(x_0))$ و$(x_0 + h;\ f(x_0 + h))$، أي <b>معدل التغيّر المتوسط</b>.</p>
+                    <p>إذا وُجدت نهايته عندما $h \to 0$ تُسمّى $f$ <b>قابلة للاشتقاق</b> عند النقطة $x_0$، و$$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$ هو <b>خارج القسمة التفاضلي</b>: ميل المماس و<b>معدل التغيّر اللحظي</b>.</p>
+                    <p>المماس $t(x) = f(x_0) + f'(x_0)(x - x_0)$ هو أفضل <b>تقريب خطي</b>: $f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$، والخطأ يصغر أسرع من $h$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>طرق الكتابة:</b> $f'(x_0)$ (لاغرانج) و$\tfrac{\mathrm{d}f}{\mathrm{d}x}$ (لايبنتس). ويكتب الفيزيائيون للمشتقة بالنسبة إلى الزمن نقطة: $\dot{s}$ (نيوتن).</p>
+            <p class="b-note"><b>الوحدات:</b> وحدة معدل التغيّر هي «وحدة $y$ لكل وحدة $x$»: متر في الثانية، درجة في الدقيقة، يورو للقطعة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · القاطع يصبح مماسًا</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة الثانية نحو الأولى. يقترب خارج قسمة الفروق من ميل المماس.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · السرعة اللحظية</div>
+            <div class="b-text"><p>أوجد سرعة الحجر مع $s(t) = 5t^2$ بعد ثانيتين.</p></div>
+            <div class="b-sol"><p>$\dfrac{s(2 + h) - s(2)}{h} = \dfrac{20 + 20h + 5h^2 - 20}{h} = 20 + 5h$.</p>
+                <p>النهاية عندما $h \to 0$: <span class="b-res">$s'(2) = 20$ م/ث</span>، أي 72 كم/ساعة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · التقريب الخطي</div>
+            <div class="b-text"><p>احسب $\sqrt{4{,}1}$ تقريبيًا بالمماس للدالة $f(x) = \sqrt{x}$ عند $x_0 = 4$. لدينا $f'(4) = \tfrac14$.</p></div>
+            <div class="b-sol"><p>$\sqrt{4 + h} \approx 2 + \tfrac14 h$، ومع $h = 0{,}1$: $\sqrt{4{,}1} \approx 2{,}025$.</p>
+                <p>القيمة الدقيقة $2{,}024\,846$: <span class="b-res">الخطأ نحو $0{,}000\,15$ فقط</span>.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · كل منحنى مستقيم عن قرب</div>
+        <p class="b-help" style="margin:0 0 12px">صغّر النافذة. يصبح المنحنى والمماس غير قابلين للتمييز، والخطأ يصغر أسرع من $h$.</p>
+        <div data-widget="linapprox"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب معدل التغيّر المتوسط للدالة $f(x) = x^3$ على $[1;\, 3]$ وعلى $[1;\, 2]$.</p></div>
+            <div class="b-sol"><p>$\tfrac{27 - 1}{2} = 13$ و$\tfrac{8 - 1}{1} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>يُملأ حوض: بعد 0 و2 و5 و10 دقائق يكون فيه 0 و120 و270 و420 لترًا. احسب معدلات التدفق المتوسطة في الفترات الثلاث. ماذا تلاحظ؟</p></div>
+            <div class="b-sol"><p>60 ل/دقيقة، 50 ل/دقيقة، 30 ل/دقيقة. التدفق يضعف.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد معدل التغيّر اللحظي للدالة $f(x) = \tfrac1x$ عند النقطة $x_0 = 2$ بنهاية خارج قسمة الفروق.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)h} = \dfrac{-1}{2(2 + h)} \to -\dfrac14$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>قرّب خطيًا وقارن بالآلة الحاسبة: أ) $e^{0{,}1}$ بالمماس للدالة $e^x$ عند 0 &nbsp; ب) $\sin 0{,}2$ بالمماس للدالة $\sin x$ عند 0. أعطِ الأخطاء النسبية.</p></div>
+            <div class="b-sol"><p>أ) 1,1 بدلًا من $1{,}105\,17$، والخطأ النسبي نحو 0,47٪ &nbsp; ب) 0,2 بدلًا من $0{,}198\,67$، والخطأ النسبي نحو 0,67٪</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن للدالة $f(x) = x^2$ عند $x_0 = 1$: خطأ المماس $f(1 + h) - t(1 + h)$ يساوي $h^2$. ماذا تعني $\lim\limits_{h \to 0} \tfrac{h^2}{h} = 0$ لجودة التقريب؟</p></div>
+            <div class="b-sol"><p>$t(x) = 1 + 2(x - 1)$، إذن $f(1 + h) - t(1 + h) = 1 + 2h + h^2 - 1 - 2h = h^2$. الخطأ صغير كما نشاء بالنسبة إلى $h$: لا يملك أي مستقيم آخر يمر بالنقطة $(1;\ 1)$ هذه الخاصية، فالمماس هو أفضل تقريب خطي.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="4" data-ph="m ="><p class="b-q-text">ما ميل القاطع للدالة $f(x) = x^2$ المار بالنقطتين عند $x = 1$ و$x = 3$؟</p><div class="b-sol"><p>$\tfrac{9 - 1}{2} = 4$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="m/s"><p class="b-q-text">$s(t) = 5t^2$. كم تساوي $s'(2)$ بالمتر في الثانية؟</p><div class="b-sol"><p>$20 + 5h \to 20$</p></div></div>
+        <div class="b-q" data-ans="2,025" data-tol="0.0005" data-ph="عدد"><p class="b-q-text">ما القيمة التقريبية لـ$\sqrt{4{,}1}$ التي يعطيها المماس عند $x_0 = 4$؟</p><div class="b-sol"><p>$2 + \tfrac14 \cdot 0{,}1 = 2{,}025$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="المشتقة من التعريف" data-toc-k="2" data-toc-short="2 التعريف">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>المشتقة من التعريف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تقترب خوارج القسمة في الاستكشاف من 0,693 تقريبًا للأساس 2 ومن 1,099 للأساس 3. وبينهما لا بدّ أن يوجد أساس تكون النهاية عنده 1 بالضبط: عدد أويلر $e \approx 2{,}718$. والعددان 0,693 و1,099 هما $\ln 2$ و$\ln 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدالة المشتقة من التعريف</div>
+                <div class="b-text">
+                    <p>إذا ربطنا كل نقطة $x$ تكون $f$ عندها قابلة للاشتقاق بالعدد $f'(x)$ حصلنا على <b>الدالة المشتقة</b> $f'$ مع $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+                    <p>$f(x) = x^2$: $\dfrac{(x + h)^2 - x^2}{h} = 2x + h \to 2x$، إذن $f'(x) = 2x$.</p>
+                    <p>$f(x) = a^x$: $\dfrac{a^{x + h} - a^x}{h} = a^x \cdot \dfrac{a^h - 1}{h} \to a^x \cdot \ln a$، إذن $\left(a^x\right)' = \ln a \cdot a^x$ و$\left(e^x\right)' = e^x$.</p>
+                    <p><b>قابلة للاشتقاق ⇐ متصلة</b>، والعكس غير صحيح: $|x|$ متصلة عند 0، لكن خارج قسمة الفروق هناك $-1$ من اليسار و1 من اليمين.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>رسم تقريبي للتمثيل البياني لـ$f'$:</b> حيث تتزايد $f$ تكون $f' > 0$، وحيث تتناقص $f$ تكون $f' < 0$. النقاط العظمى والصغرى لـ$f$ تصبح أصفارًا لـ$f'$، والنقاط الأشد انحدارًا تصبح نقاطًا قصوى لـ$f'$.</p>
+            <p class="b-note"><b>لماذا $e$؟</b> للأساس $e$ وحده تكون الدالة الأسّية مشتقة نفسها. لذلك فإن $e^x$ هي الاختيار الطبيعي في العلوم والتقنية.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مشتقة aˣ</div>
+        <p class="b-help" style="margin:0 0 12px">غيّر الأساس وصغّر $h$. الأخضر هو القاطع المار بـ$(0;\ 1)$، والمتقطّع هو المماس.</p>
+        <div data-widget="ablnachdef"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · من التعريف</div>
+            <div class="b-text"><p>أوجد الدالة المشتقة للدالة $f(x) = \tfrac1x$ من التعريف.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac1x}{h} = \dfrac{x - (x + h)}{x(x + h)h} = \dfrac{-1}{x(x + h)}$</p>
+                <p>النهاية عندما $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span> لكل $x \neq 0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · غير قابلة للاشتقاق</div>
+            <div class="b-text"><p>هل الدالة $f(x) = |x|$ قابلة للاشتقاق عند النقطة 0؟</p></div>
+            <div class="b-sol"><p>من اليمين: $\tfrac{|h|}{h} = 1$ عندما $h > 0$. من اليسار: $\tfrac{|h|}{h} = -1$ عندما $h < 0$.</p>
+                <p>النهايتان من جهة واحدة مختلفتان: <span class="b-res">غير قابلة للاشتقاق</span>. للتمثيل البياني عند 0 انكسار، لكن لا قفزة فيه.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ينشأ التمثيل البياني للمشتقة</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة على المنحنى. ميل المماس عندها يرسم التمثيل البياني لـ$f'$ نقطة بعد نقطة.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد الدالة المشتقة من التعريف: أ) $f(x) = 3x^2$ &nbsp; ب) $f(x) = x^3$ &nbsp; ج) $f(x) = 5x - 2$</p></div>
+            <div class="b-sol"><p>a) $\tfrac{3(2xh + h^2)}{h} = 6x + 3h \to 6x$ &nbsp; b) $\tfrac{3x^2 h + 3xh^2 + h^3}{h} \to 3x^2$ &nbsp; c) $\tfrac{5h}{h} = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب $\tfrac{10^h - 1}{h}$ عندما $h = 0{,}001$ وقارن بـ$\ln 10$. أعطِ مشتقة $10^x$.</p></div>
+            <div class="b-sol"><p>$\approx 2{,}3052$, $\ln 10 \approx 2{,}3026$. $\left(10^x\right)' = \ln 10 \cdot 10^x$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اشتقّ $f(x) = \sqrt{x}$ من التعريف.</p></div>
+            <div class="b-hint"><p>اضرب في $\sqrt{x + h} + \sqrt{x}$ كما في الفصل 1.1.</p></div>
+            <div class="b-sol"><p>$\dfrac{\sqrt{x + h} - \sqrt{x}}{h} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}} \to \dfrac{1}{2\sqrt{x}}$ عندما $x > 0$. عند 0 لا تكون $\sqrt{x}$ قابلة للاشتقاق.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ارسم تقريبيًا للدالة $f(x) = x^3 - 3x$ التمثيل البياني لـ$f'$ دون أن تحسب $f'$. ثم تحقّق بـ$f'(x) = 3x^2 - 3$.</p></div>
+            <div class="b-sol"><p>لـ$f$ نقطة عظمى عند $x = -1$ ونقطة صغرى عند $x = 1$: لـ$f'$ هناك صفران، وهي موجبة في الخارج وسالبة بينهما، ونقطتها الصغرى عند 0. هذا هو القطع المكافئ $3x^2 - 3$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>الدالتان $f(x) = x^2$ عندما $x \leq 1$ و$g(x) = 3x - 2$ عندما $x > 1$ تكوّنان معًا دالة $F$. هل $F$ متصلة عند النقطة 1؟ هل هي قابلة للاشتقاق؟ ماذا يتغيّر إذا أخذنا $g(x) = 2x - 1$؟</p></div>
+            <div class="b-sol"><p>متصلة: القطعتان كلتاهما تعطيان 1. الميل من اليسار $2 \cdot 1 = 2$، ومن اليمين 3: انكسار، إذن غير قابلة للاشتقاق. ومع $2x - 1$ تتوافق القيمة والميل: متصلة وقابلة للاشتقاق، والمستقيم هو المماس للقطع المكافئ.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="f'(3) ="><p class="b-q-text">$f(x) = x^2$. احسب $f'(3)$.</p><div class="b-sol"><p>$2 \cdot 3 = 6$</p></div></div>
+        <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="عدد"><p class="b-q-text">من أي عدد تقترب $\tfrac{2^h - 1}{h}$ عندما $h \to 0$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$\ln 2 \approx 0{,}693$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">أي عبارة صحيحة؟</p><div class="b-mc"><button>كل دالة متصلة قابلة للاشتقاق.</button><button>كل دالة قابلة للاشتقاق متصلة.</button><button>$|x|$ قابلة للاشتقاق عند 0.</button></div><div class="b-sol"><p>مثال مضاد للعبارة الأولى: $|x|$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد معادلة المماس للدالة $f(x) = x^2$ عند النقطة $(3;\ 9)$.</p></div>
+            <div class="b-sol"><p>$f'(3) = 6$: $t(x) = 9 + 6(x - 3) = 6x - 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> علّل: إذا كانت $f$ قابلة للاشتقاق عند النقطة $x_0$ فإن $f$ متصلة هناك.</p></div>
+            <div class="b-hint"><p>اكتب $f(x_0 + h) - f(x_0) = \dfrac{f(x_0 + h) - f(x_0)}{h} \cdot h$ واستعمل مبرهنات النهايات.</p></div>
+            <div class="b-sol"><p>عندما $h \to 0$ يقترب العامل الأول من $f'(x_0)$، والثاني من 0. وحسب مبرهنة حاصل الضرب $f(x_0 + h) - f(x_0) \to f'(x_0) \cdot 0 = 0$، إذن $f(x_0 + h) \to f(x_0)$: متصلة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تنمو مزرعة بكتيريا وفق $N(t) = 1000 \cdot 2^t$ ($t$ بالساعات). ما سرعة نموها بعد 3 ساعات؟ أعطِ النتيجة بدلالة $\ln 2$ وعددًا عشريًا.</p></div>
+            <div class="b-sol"><p>$N'(t) = 1000 \cdot \ln 2 \cdot 2^t$، $N'(3) = 8000 \ln 2 \approx 5545$ بكتيريا في الساعة.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لأي قيمتين لـ$a$ و$b$ تكون الدالة $F(x) = ax^2$ عندما $x \leq 1$ و$F(x) = 2x + b$ عندما $x > 1$ متصلة وقابلة للاشتقاق عند النقطة 1؟</p></div>
+            <div class="b-sol"><p>الميل: $2a = 2$، إذن $a = 1$. القيمة: $a = 2 + b$، إذن $b = -1$. عندئذ $F(x) = x^2$ أو $2x - 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: من اخترع حساب التفاضل؟" data-toc-k="ر" data-toc-short="نيوتن ولايبنتس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>من اخترع حساب التفاضل؟</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>طوّر إسحاق نيوتن «حساب التدفقات» في ستينيات القرن السابع عشر. وكانت رسالته «طريقة التدفقات» جاهزة عام 1671، لكنه لم ينشرها. ووجد غوتفريد فيلهلم لايبنتس حساب التفاضل مستقلًا عنه، ونشره عام 1684 في مجلة «Acta Eruditorum» في لايبزيغ، بالرمزين $\mathrm{d}x$ و$\tfrac{\mathrm{d}y}{\mathrm{d}x}$ اللذين نستعملهما حتى اليوم.</p>
+            <p>ومن ذلك نشأ أحد أشد النزاعات على الأسبقية في تاريخ العلم. ففي عام 1712 بحثت الجمعية الملكية (Royal Society)، التي كان نيوتن رئيسها، في المسألة. ونسب تقريرها «Commercium epistolicum» الاختراع إلى نيوتن واتّهم لايبنتس بالنقل؛ وكان نيوتن نفسه قد شارك في كتابته. واليوم يُعتبَر أن نيوتن سبق، وأن لايبنتس توصّل إليه مستقلًا ونشره أولًا. ولم تُنشَر «التدفقات» لنيوتن إلا عام 1736، بعد تسع سنوات من وفاته.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> G. W. Leibniz: «Nova methodus pro maximis et minimis»، Acta Eruditorum، أكتوبر 1684، ص 467–473 · I. Newton: «The Method of Fluxions and Infinite Series»، لندن 1736 (كُتب عام 1671) · Royal Society: «Commercium epistolicum D. Johannis Collins et aliorum de analysi promota»، لندن 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>خارج قسمة الفروق</h4><p>$\tfrac{f(x_0 + h) - f(x_0)}{h}$: ميل القاطع، معدل التغيّر المتوسط.</p></div>
+        <div><p>$x^3$ على $[1;\, 3]$: 13</p></div></div>
+    <div class="b-rueck"><div><h4>خارج القسمة التفاضلي</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$: ميل المماس، معدل التغيّر اللحظي.</p></div>
+        <div><p>$s(t) = 5t^2$: $s'(2) = 20$ m/s</p></div></div>
+    <div class="b-rueck"><div><h4>التقريب الخطي</h4><p>$f(x_0 + h) \approx f(x_0) + f'(x_0) h$، والخطأ يصغر أسرع من $h$.</p></div>
+        <div><p>$\sqrt{4{,}1} \approx 2{,}025$</p></div></div>
+    <div class="b-rueck"><div><h4>من التعريف</h4><p>$(x^2)' = 2x$, $\left(\tfrac1x\right)' = -\tfrac{1}{x^2}$, $(a^x)' = \ln a \cdot a^x$, $(e^x)' = e^x$</p></div>
+        <div><p>$\tfrac{2^h - 1}{h} \to \ln 2 \approx 0{,}693$</p></div></div>
+    <div class="b-rueck"><div><h4>قابلية الاشتقاق</h4><p>النهايتان من جهة واحدة لخارج قسمة الفروق متساويتان. قابلة للاشتقاق ⇐ متصلة، والعكس غير صحيح.</p></div>
+        <div><p>$|x|$ عند 0: انكسار، غير قابلة للاشتقاق</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · النتيجة فورًا</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="7" data-ph="m ="><p class="b-q-text">معدل التغيّر المتوسط للدالة $x^3$ على $[1;\, 2]$؟</p><div class="b-sol"><p>$8 - 1 = 7$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2$. احسب $f'(2)$.</p><div class="b-sol"><p>$6 \cdot 2 = 12$</p></div></div>
+            <div class="b-q" data-ans="-1/4" data-ph="كسر"><p class="b-q-text">$f(x) = \tfrac1x$. احسب $f'(2)$.</p><div class="b-sol"><p>$-\tfrac{1}{4}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · مع أدوات مساعدة</div>
+            <div class="b-q" data-ans="2,303" data-tol="0.001" data-ph="عدد"><p class="b-q-text">من أي عدد تقترب $\tfrac{10^h - 1}{h}$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$\ln 10 \approx 2{,}303$</p></div></div>
+            <div class="b-q" data-ans="5545" data-tol="1" data-ph="في الساعة"><p class="b-q-text">$N(t) = 1000 \cdot 2^t$. احسب $N'(3)$ (عددًا صحيحًا).</p><div class="b-sol"><p>$8000 \ln 2 \approx 5545$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="b ="><p class="b-q-text">$ax^2$ عندما $x \leq 1$، $2x + b$ عندما $x > 1$، متصلة وقابلة للاشتقاق. كم تساوي $b$؟</p><div class="b-sol"><p>$a = 1$, $b = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">معدلات التغيّر</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" href="../../mathetestgy11lk-ableitung-definition.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">المشتقة من التعريف</span><span class="b-lab-what">20 تمرينًا مع الحلول</span></span></a> <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التفاضل</span><span class="b-lab-what">المشتقات والمماسات</span></span></a> <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر الميل</span><span class="b-lab-what">الميل والمماس</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المساق المتقدّم · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-ar/gy11lk.js"></script>
+</body>
+</html>
