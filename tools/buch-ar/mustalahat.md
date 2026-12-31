@@ -665,3 +665,27 @@ of mathegy11-ar (ar-13) translates the same gy11 words – where both books meet
 | Bernoulli-Experiment / -Kette · Treffer / Niete · kumuliert · Summenzeichen | تجربة / سلسلة برنولي · نجاح / إخفاق · تراكمي · رمز المجموع | |
 | Galtonbrett · Nagelreihe · Fach | لوح غالتون · صف المسامير · خانة | ar-7 |
 | P(\text{…}) with German words in the chapter TeX | written in words outside the formula («احتمال أن …») or with a letter ($P(R)$, R: …) | Arabic inside KaTeX turns it round |
+
+### ar-21 mathe13-ar
+
+Decided in mathe13-ar (31.12.2026, Berufliches Gymnasium 13, Grundkurs); §5–§7 and ar-13/ar-14 above where they have the term (Parameter =
+المعلَمة, Grundkurs = المقرّر الأساسي as decided in round 3). Widget words: js/buch-ar/{integral,vektoren}.js (ar-21).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Berufliches Gymnasium · Abiturjahr · Wahlpflicht 1 | stays German, explained: «ثانوية مهنية في ألمانيا … من الصف 11 إلى الصف 13» · سنة Abitur · الاختياري الإلزامي 1 | chapter numbers W.1–W.3 kept as in German |
+| rekonstruierter Bestand · Gesamtänderung · Intervalladditivität · Linearität | الكمية المتراكمة المستعادة · التغيّر الكلي · الجمع على الفترات · الخطّية | Bestand = الكمية المتراكمة (ar-14) |
+| Mittelwert einer Funktion · mittlere Zuflussrate | القيمة المتوسطة (للدالة) · متوسط معدل التدفّق | Mittelwert of data stays الوسط الحسابي (§7) |
+| Schätzproblem · Testproblem · repräsentativ · Verzerrung · Prozentpunkt | مسألة تقدير · مسألة اختبار · ممثِّلة · التحيّز · نقطة مئوية | |
+| Gegenhypothese · Irrtumswahrscheinlichkeit · Studie | الفرضية البديلة · احتمال الخطأ · دراسة | |
+| Parametergleichung · Stützpunkt · Spannvektoren | المعادلة الوسيطية · نقطة الارتكاز · متّجها الاتجاه | as ar-14 |
+| Koordinatengleichung · Lagebeziehungen · echt parallel | الصيغة الإحداثية · الأوضاع النسبية · متوازيان غير منطبقين | |
+| Mantel · Oberfläche · Deckfläche · Pyramidenstumpf · Elle | المساحة الجانبية · المساحة الكلية · القاعدة العليا · الهرم الناقص · ذراع | |
+| Funktionenschar · Ortskurve · Normalparabel | عائلة دوال · منحنى المحل الهندسي · القطع المكافئ الأساسي | Ortskurve as ar-14 |
+| Kosten · Erlös · Gewinn · Fixkosten · Grenzkosten · Grenzerlös | التكاليف · الإيراد · الربح · التكاليف الثابتة · التكلفة الحدّية · الإيراد الحدّي | Gewinn = الربح as spiele.js |
+| Gewinnschwelle · Gewinngrenze · Gewinnzone · Gewinnmaximum | عتبة الربح · حدّ الربح · منطقة الربح · أقصى ربح | |
+| Stückkosten · Betriebsoptimum · Preisuntergrenze · ertragsgesetzlich | تكلفة الوحدة · الحدّ الأمثل للتشغيل · الحدّ الأدنى للسعر · وفق قانون الغلّة | |
+| Gebiet (Abitur chapter) · Abituraufgabe · Checkliste | المجال · سؤال امتحان · قائمة تحقّق | as mathegy12-ar/abi |
+| units | ل/د، م/ث، كم/سا، كيلوواط، كيلوواط ساعة، نيوتن/م، جول، °س | |
+| row vectors and points in the chapter TeX | $(1;\ -1;\ 2)$, $P(1;\ 2;\ 3)$ | a comma between Arabic-Indic digits reads like the decimal comma ($(10;\ 5;\ 0{,}5)$) |
+| German words in TeX ($P_{H_0}(\text{Ablehnung})$) | a letter and the word before it: $P_{H_0}(R)$ (R: رفض $H_0$) | |
