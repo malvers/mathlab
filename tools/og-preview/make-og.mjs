@@ -218,12 +218,16 @@ function forCard(s) {
 }
 
 function shorten(s, max) {
-    const t = String(s || '').replace(/\s+/g, ' ').trim();
+    // only ASCII white space is folded: the no-break spaces of a description stay (French U+202F before ":" and in « »,
+    // thousands in uk/fr/es/it/pt) - \s would turn them into a normal space in the head (Mega-Check fix, 31.12.2026)
+    const t = String(s || '').replace(/[ \t\n\r\f\v]+/g, ' ').trim();
     if (t.length <= max) return t;
     const cut = t.slice(0, max);
     const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
     if (stop > max * 0.5) return cut.slice(0, stop + 1);
-    return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\u2014-]$/, '') + '\u2026';
+    // cut at the last space of any kind (a no-break one too, so "Vergleichsarbeit\u202f:" loses the colon, not the word)
+    const sp = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('\u00a0'), cut.lastIndexOf('\u202f'));
+    return cut.slice(0, sp).replace(/[,;:\u2014-]$/, '') + '\u2026';
 }
 
 function esc(s) {

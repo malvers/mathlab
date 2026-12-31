@@ -1153,11 +1153,11 @@ INTERFACE :
 Labo interactif alliant jeu et logique.`,
 
         "differentiallabor": `CONTEXTE MATHÉMATIQUE :
-Visualisation du passage de la sécante à la tangente et du concept de dérivée f'(x) comme pente locale.
+Visualisation du passage de la sécante à la tangente et du concept de dérivée f'(x) comme coefficient directeur de la tangente.
 
 FONCTIONNALITÉS & COMMANDES :
 - Bibliothèque de fonctions : choix de fonctions de base (quadratiques, trigonométriques, etc.).
-- Tangente interactive : déplacez le point de tangence pour observer la pente.
+- Tangente interactive : déplacez le point de tangence pour observer son coefficient directeur.
 - Graphes des dérivées : visualisation des dérivées première et seconde.
 
 INTERFACE :
@@ -1175,10 +1175,10 @@ INTERFACE :
 Design axé sur la précision numérique et la clarté graphique.`,
 
         "steigung": `CONTEXTE MATHÉMATIQUE :
-Visualisation des paramètres m (pente) et n (ordonnée à l'origine) de y = mx + n.
+Visualisation des paramètres m (coefficient directeur) et n (ordonnée à l'origine) de y = mx + n.
 
 FONCTIONNALITÉS & COMMANDES :
-- Poignées : déplacez les points pour modifier la pente.
+- Poignées : déplacez les points pour modifier le coefficient directeur.
 - Triangle de pente : Δx et Δy en bleu néon.
 - Synchronisation KaTeX : équation mise à jour en temps réel.
 

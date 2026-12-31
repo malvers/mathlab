@@ -71,7 +71,7 @@ window.BuchIT && BuchIT.add('os5', {
         // zehnerpotenzos5
         'Zehnerpotenzen': 'Potenze di dieci', 'Nullen abtrennen': 'Separa gli zeri', 'Hochzahl': 'Esponente',
         'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.':
-            'Scrivi un numero naturale con al massimo 15 cifre, per esempio 4 700 000.',
+            'Scrivi un numero naturale con al massimo 15 cifre, per esempio 4 700 000.',
         'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.':
             'Il numero non finisce con uno zero. Qui non si può separare nessuna potenza di dieci.',
         'Vor dem Malpunkt steht keine Endnull mehr: Das ist die kürzeste Schreibweise.':

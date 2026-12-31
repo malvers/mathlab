@@ -9,7 +9,8 @@ is the single source. The terms are in `glossario.md`.
 
 - European Portuguese as schools in Portugal write it (Acordo Ortográfico 1990: "ação", "direção", "ótimo"). The pupil is
   addressed with "tu" ("Calcula", "Resolve", "Desenha"), the teachers in the foreword with "vocês". Real accents, never ASCII.
-- **Portuguese school notation** (Doc: "lokal bitte immer"): decimal comma as in German (0,5 · 10 000 · 30 %); points
+- **Portuguese school notation** (Doc: "lokal bitte immer"): decimal comma as in German (0,5 · 10 000 with the narrow no-break space U+202F, TeX `10\,000` – Doc/Marie 31.12.2026,
+  Mega-Check · 30 %); points
   `A(2, 3)`, with a decimal comma a semicolon `A(1,5; 2)`; intervals with outward brackets `[1, 2]`, `]1, 2[`, `[0,5; 3[`;
   set-builder with a colon `{x ∈ ℝ : x ≥ 0}`; lines `y = mx + b` (declive, ordenada na origem); the vertex form
   `a(x − h)² + k` with the vertex `V(h, k)`; the quadratic formula (fórmula resolvente) with `a, b, c` instead of the

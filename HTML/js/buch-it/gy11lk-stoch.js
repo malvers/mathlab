@@ -18,7 +18,7 @@ window.BuchIT && BuchIT.add('gy11lk-stoch', {
         'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen':
             'Probabilità che almeno due persone compiano gli anni lo stesso giorno, in funzione del numero di persone',
         // umkehrbaum
-        'Schnelltest': 'Test rapido', 'Spamfilter': 'Filtro antispam', 'Zwei Maschinen': 'Due macchine', 'von 10 000': 'su 10 000',
+        'Schnelltest': 'Test rapido', 'Spamfilter': 'Filtro antispam', 'Zwei Maschinen': 'Due macchine', 'von 10 000': 'su 10 000',
         'Baumdiagramm: erst A, dann B': 'Diagramma ad albero: prima A, poi B', 'Umgekehrtes Baumdiagramm: erst B, dann A': 'Diagramma ad albero inverso: prima B, poi A',
         'Dieses Bild braucht js/buch-stochastik.js.': 'Questa figura richiede js/buch-stochastik.js.',
         // galton

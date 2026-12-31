@@ -779,7 +779,8 @@ Heyting (nl-20, 13.12.2026). Level havo/vwo 4, notation of BGY 11 (mathe11-nl): 
 
 Set by Kapteyn (nl-21, 13.12.2026). Lowest level (groep 7/8 of the Dutch basisschool, said on the start page), notation as in
 mathegy6-nl: × for the product in the pages and the widgets, ":" for division, points `A(2, 1)` / `(1,5; 2)`, percent `30%`,
-money `€ 4,99`, big numbers grouped with spaces as in the German book (`4 738 216`), times `19:45 uur`. nl0 owner of **gy5**
+money `€ 4,99`, big numbers with a dot (`4.738.216`; until 30.12.2026 grouped with spaces as in the German book – the
+widgets get the dot from the POST rule in `js/buch-nl.js`, also for the normal space of the German widgets, 31.12.2026), times `19:45 uur`. nl0 owner of **gy5**
 (13.12.2026): the nl0 rules write the Dutch number words of stellenwert5, × in the plain text of the widgets (`2 · 3`, `4 · (`,
 `5 cm · 4`, the label `· 1000`) and the plain-text points `(2 | 1)` → `(2, 1)`; they reach OS 5 and OS 6 (mathe5-nl, mathe6-nl).
 
