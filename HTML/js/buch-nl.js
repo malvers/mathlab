@@ -95,7 +95,8 @@
         [/^Es antwortet (.+)$/, (m, w) => (/ und /.test(w) ? 'Er antwoorden ' : 'Er antwoordt ') + w.replace(/ und /g, ' en ')]
     ];
     // after the pieces: Dutch keeps the decimal comma, but writes percent without a space ("30 %" → "30%", "30\,\%" → "30\%")
-    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%']];
+    // and thousands with a dot (Doc/Marie 30.12.2026, as the pages): "4\,700\,000" in TeX and the narrow space → 4.700.000
+    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d)(?:\\,|\u202f)(?=\d{3}(?!\d))/g, '$1.']];
 
     // ---------- the module files ----------
     const DICTS = [];
@@ -168,8 +169,11 @@
     function tr(s, kind) {
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its comma
         // and the euro and percent signs (as in js/buch-sw.js): a slider value "2400 €" or "3 %" gets the Dutch notation too
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß {\\€%]/.test(s)) return s;
+        if (typeof s !== 'string' || !s || !/[A-Za-zÄÖÜäöüß {\\€%]/.test(s)) return s;
         if (dirty) compile();
+        // a very long string (OS 5 1.3: the picture of 12 by 12 tiles is longer than 20 000 characters): only the labels
+        // in its tags - title, aria-label, placeholder, alt - go through the words, the full pass would cost too much
+        if (s.length > 20000) return kind === 'h' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
         const m = memo[kind];
         let r = m.get(s);
         if (r === undefined) {

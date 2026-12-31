@@ -28,7 +28,7 @@ window.BuchFR && BuchFR.add('gleichungen', {
         'Relationszeichen': 'Signe d’inégalité',
         '$a$ (Zahl vor dem $x$)': '$a$ (nombre devant $x$)',
         '$c$ (rechte Seite)': '$c$ (membre de droite)',
-        'durch eine negative Zahl: Das Zeichen dreht sich um!': 'par un nombre négatif : le sens de l’inégalité change !',
+        'durch eine negative Zahl: Das Zeichen dreht sich um!': 'par un nombre négatif : le sens de l’inégalité change !',
         'Zahlenstrahl mit der Lösungsmenge': 'Droite graduée avec l’ensemble des solutions',
         'Probe': 'Test',
         'wahr': 'vrai',
@@ -44,30 +44,30 @@ window.BuchFR && BuchFR.add('gleichungen', {
     phrase: [
         // book fr-1 mathe11-fr:
         // waage
-        ['Gelöst: $x = ', 'Résolu : $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. Fais la vérification : remplace $x$ par cette valeur dans la première ligne.'],
-        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, ', 'Les deux membres sont égaux : tout nombre est solution, '],
-        ['Widerspruch: Es gibt keine Lösung, ', 'Contradiction : il n’y a aucune solution, '],
+        ['Gelöst: $x = ', 'Résolu : $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. Fais la vérification : remplace $x$ par cette valeur dans la première ligne.'],
+        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, ', 'Les deux membres sont égaux : tout nombre est solution, '],
+        ['Widerspruch: Es gibt keine Lösung, ', 'Contradiction : il n’y a aucune solution, '],
         ['Schreib die Umformung, die du auf <b>beide</b> Seiten anwenden willst.', 'Écris la transformation que tu veux appliquer aux <b>deux</b> membres.'],
-        ['Das verstehe ich nicht. Beispiele: ', 'Je ne comprends pas. Exemples : '], ['Hinter dem Rechenzeichen fehlt eine Zahl.', 'Il manque un nombre après le signe d’opération.'],
-        ['Mit $x$ multiplizieren oder durch $x$ teilen ist keine sichere Umformung, $x$ könnte $0$ sein.', 'Multiplier ou diviser par $x$ n’est pas une transformation sûre : $x$ pourrait valoir $0$.'],
+        ['Das verstehe ich nicht. Beispiele: ', 'Je ne comprends pas. Exemples : '], ['Hinter dem Rechenzeichen fehlt eine Zahl.', 'Il manque un nombre après le signe d’opération.'],
+        ['Mit $x$ multiplizieren oder durch $x$ teilen ist keine sichere Umformung, $x$ könnte $0$ sein.', 'Multiplier ou diviser par $x$ n’est pas une transformation sûre : $x$ pourrait valoir $0$.'],
         ['Durch $0$ darf man nicht teilen.', 'On ne peut pas diviser par $0$.'],
         ['Mit $0$ multiplizieren macht aus jeder Gleichung $0 = 0$, dabei geht die Information verloren.', 'Multiplier par $0$ transforme toute équation en $0 = 0$, et l’information est perdue.'],
-        ['Bring alle $x$ auf eine Seite: ', 'Mets tous les $x$ du même côté : '], ['Bring die Zahl auf die andere Seite: ', 'Fais passer le nombre de l’autre côté : '],
-        ['Teile durch die Zahl vor dem $x$: ', 'Divise par le nombre devant le $x$ : '],
+        ['Bring alle $x$ auf eine Seite: ', 'Mets tous les $x$ du même côté : '], ['Bring die Zahl auf die andere Seite: ', 'Fais passer le nombre de l’autre côté : '],
+        ['Teile durch die Zahl vor dem $x$: ', 'Divise par le nombre devant le $x$ : '],
         // binom, koerper ($M$ and $O$ stay as in the chapter text of lb2)
-        ['Der häufigste Fehler: ', 'L’erreur la plus fréquente : '], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. Sur la figure, il manque alors les deux rectangles bleus, ici '],
+        ['Der häufigste Fehler: ', 'L’erreur la plus fréquente : '], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. Sur la figure, il manque alors les deux rectangles bleus, ici '],
         ['Mantellinie $s = ', 'Génératrice $s = '],
         // book fr-2 mathe12-fr:
         // book fr-3 mathe13-fr:
         // book fr-4 mathefos11-fr:
         // ungleichung
         ['heißt $', 'signifie $'],
-        ['Das stimmt für jede Zahl: ', 'C’est vrai pour tout nombre : '],
-        ['Das stimmt für keine Zahl: ', 'Ce n’est vrai pour aucun nombre : '],
+        ['Das stimmt für jede Zahl: ', 'C’est vrai pour tout nombre : '],
+        ['Das stimmt für keine Zahl: ', 'Ce n’est vrai pour aucun nombre : '],
         ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', 'Fais glisser le <b>test</b> le long de la droite graduée. $x = '],
         ['$ ist ', '$ est '],
-        [': Die Zahl gehört zur Lösungsmenge.', ' : le nombre appartient à l’ensemble des solutions.'],
-        [': Die Zahl gehört nicht dazu.', ' : le nombre n’en fait pas partie.'],
+        [': Die Zahl gehört zur Lösungsmenge.', ' : le nombre appartient à l’ensemble des solutions.'],
+        [': Die Zahl gehört nicht dazu.', ' : le nombre n’en fait pas partie.'],
         // book fr-5 mathefos12-fr:
         // book fr-14 mathegy7-fr:
         // book fr-15 mathegy8-fr:
@@ -85,7 +85,7 @@ window.BuchFR && BuchFR.add('gleichungen', {
         // book fr-3 mathe13-fr:
         // book fr-4 mathefos11-fr:
         // ungleichung: "… Zahlenstrahl. $x = 1$: $…" gets its no-break space (before the pieces)
-        [/(Zahlenstrahl\. \$x = [^$]*\$): \$/g, '$1 : $'],
+        [/(Zahlenstrahl\. \$x = [^$]*\$): \$/g, '$1 : $'],
         // book fr-5 mathefos12-fr:
         // book fr-14 mathegy7-fr:
         // book fr-15 mathegy8-fr:

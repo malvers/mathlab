@@ -1,6 +1,7 @@
 package de.docalvers.docfit;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -205,5 +206,49 @@ public class HistoryTest {
         String day = History.tipDay(pts.get(1).time, T, false, z);
         assertEquals(day + " · Altea", History.tipHead(pts.get(1), T, false, z));
         assertEquals(History.tipDay(pts.get(0).time, T, false, z), History.tipHead(pts.get(0), T, false, z));
+    }
+
+    private static long at(int month, int day, int hour) {
+        return java.time.ZonedDateTime.of(2026, month, day, hour, 0, 0, 0, BERLIN).toInstant().toEpochMilli();
+    }
+
+    @Test
+    public void noLineAcrossADayWithoutAMeasurement() {
+        assertTrue(History.joined(at(12, 24, 7), at(12, 24, 21), BERLIN));    // twice on one day
+        assertTrue(History.joined(at(12, 23, 1), at(12, 24, 23), BERLIN));    // two days in a row, 46 hours
+        assertFalse(History.joined(at(12, 22, 23), at(12, 24, 1), BERLIN));   // the 23rd is missing, only 26 hours
+        assertTrue(History.joined(at(10, 25, 0), at(10, 26, 0), BERLIN));     // the change to winter time
+    }
+
+    @Test
+    public void theSmoothLineNeverSwingsBeyondItsPoints() {
+        // two points: the straight line between them
+        double[] m = History.tangents(new double[]{0, 2}, new double[]{1, 5});
+        assertEquals(2, m[0], 1e-12);
+        assertEquals(2, m[1], 1e-12);
+        // rising all the way: every slope rising too, at most twice the gentler stretch beside it
+        double[] x = {0, 1, 2, 3, 4}, up = {0, 1, 3, 4, 8};
+        m = History.tangents(x, up);
+        assertEquals(1, m[0], 1e-12);    // the end: the slope of its stretch
+        assertEquals(1.5, m[1], 1e-12);  // stretches 1 and 2: their mean 1.5, under 2 x 1
+        assertEquals(1.5, m[2], 1e-12);  // 2 and 1
+        assertEquals(2, m[3], 1e-12);    // 1 and 4: the mean 2.5 is more than 2 x 1 - held at 2
+        assertEquals(4, m[4], 1e-12);
+        for (double v : m) assertTrue(v >= 0);
+        // a highest point and a flat stretch: slope 0 there, so the curve does not rise above or dip below
+        m = History.tangents(new double[]{0, 1, 2, 3, 4}, new double[]{0, 4, 1, 1, 3});
+        assertEquals(0, m[1], 0);   // the top
+        assertEquals(0, m[2], 0);   // into the flat
+        assertEquals(0, m[3], 0);   // out of the flat
+        // uneven spacing (a day missing): the stretches weighed by their lengths, (2 x 1 + 0.5 x 2) / 3 = 1
+        m = History.tangents(new double[]{0, 2, 3}, new double[]{0, 4, 4.5});
+        assertEquals(0.5 * 2, m[1], 1e-12);   // 2 x min(2, 0.5, 1/2 x 1) = 1
+        // the same curve on drawn coordinates: scaling both axes keeps the shape (slopes scale by ky / kx)
+        double[] big = History.tangents(new double[]{0, 10, 20, 30, 40}, new double[]{0, -3, -9, -12, -24});
+        double[] small = History.tangents(x, up);
+        for (int i = 0; i < 5; i++) assertEquals(small[i] * -3 / 10, big[i], 1e-12);
+        // one point or none: nothing to bend
+        assertEquals(1, History.tangents(new double[]{5}, new double[]{5}).length);
+        assertEquals(0, History.tangents(new double[0], new double[0]).length);
     }
 }

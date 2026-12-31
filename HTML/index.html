@@ -23,8 +23,8 @@
     <meta name="twitter:description" content="Interaktive Labore fuer Mathematik, Physik und Informatik — von der Grundrechenart bis zum Quantenschluesselaustausch. Alles im Browser, ohne Installation, kostenlos.">
     <meta name="twitter:image" content="https://docalvers.de/resources/og/index.jpg">
     <!-- OG:END -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="fonts/orbitron.css">
+    <link rel="stylesheet" href="fonts/inter.css">
     <script src="js/i18n.js"></script>
     <script src="js/i18n-index.js"></script>
     <script src="js/apple-emoji.js"></script>
@@ -84,6 +84,16 @@
                     const el = document.getElementById(id);
                     const t = CyberI18n.get(key);
                     if (el && t && t !== key) el.textContent = t;
+                });
+                // Further static texts and tooltips are marked in the markup: data-i18n (text), data-i18n-title (title),
+                // data-i18n-aria (aria-label). A language without the key keeps the German text of the markup.
+                document.querySelectorAll('[data-i18n], [data-i18n-title], [data-i18n-aria]').forEach((el) => {
+                    [['i18n', null], ['i18nTitle', 'title'], ['i18nAria', 'aria-label']].forEach(([data, attr]) => {
+                        const key = el.dataset[data];
+                        const t = key && CyberI18n.get(key);
+                        if (!t || t === key) return;
+                        if (attr) el.setAttribute(attr, t); else el.textContent = t;
+                    });
                 });
             });
         })();
@@ -346,6 +356,43 @@
             color: #f5f3ff;
             /* Ultra Bright Lavender */
             text-transform: uppercase;
+        }
+
+        /* The lab count after the tagline ("mit 136 Mathe-Laboren") stays in one piece; on wide screens it sits on the
+           tagline's line or moves to the next one as a whole. */
+        .subtitle .subtitle-count {
+            white-space: nowrap;
+        }
+
+        /* The author's name never splits: if the line has to wrap on a narrow phone it breaks before "Dr."
+           ("GOOD VIBES von" / "Dr. Michael R. Alvers") instead of leaving "Alvers" alone on a second line. */
+        .author-attribution .author-name {
+            white-space: nowrap;
+        }
+
+        /* Phones (Doc, 21.12.2026: in Ukrainian at 390px the subtitle was cut off on the right after
+           "... ЛАБОРАТОРІЙ: 1"): the unbreakable count was wider than the screen in es, fr, it, pt, tr and uk.
+           Up to 720px the count gets a line of its own under the tagline and may wrap between words, but never next
+           to the number (.subtitle-num); a leading separator ("· " in uk) would then open that line, so it is hidden
+           here. Balanced lines keep the wrapped tagline and count looking even instead of ragged. Wider screens are
+           unchanged. */
+        @media (max-width: 720px) {
+            body.cyber-hub > header .subtitle {
+                text-wrap: balance;
+            }
+
+            .subtitle .subtitle-count {
+                display: block;
+                white-space: normal;
+            }
+
+            .subtitle .subtitle-num {
+                white-space: nowrap;
+            }
+
+            .subtitle .subtitle-sep {
+                display: none;
+            }
         }
 
         /* --- PLANET FLYBY EFFECT (ULTRA CRAZY) --- */
@@ -1901,6 +1948,43 @@
             }
         }
 
+        /* Phones and tablets: below ~900px the centred flag bar ran into the round buttons at the top (A, music, clock,
+           QR, mail, fullscreen) and its flags got tiny (Doc, 21.12.2026: "mach die Flaggen auf dem Smartphone sichtbar").
+           Here the flags get their own full-width row right under the buttons: one centred line, each flag a 40px-high
+           touch target up to 44px wide that shrinks evenly when the screen is narrow (about 38px at 360px), and the masthead
+           starts below that row. Wide screens keep the layout above unchanged. Declared after the flag rules on purpose:
+           their padding and font-size are !important, so these overrides must come later. */
+        @media (max-width: 959px) {
+            .index-lang-switcher {
+                /* button row: safe-area top + 40px buttons (38px + border), then a 6px gap */
+                top: calc(max(10px, env(safe-area-inset-top, 0px)) + 46px);
+                left: 0;
+                transform: none;
+                width: 100%;
+                max-width: 100%;
+                min-height: 0;
+                justify-content: center;
+                gap: 0;
+                padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+                /* all flags fit in the row, so no scroll container: the active flag's glow may spill over freely */
+                overflow: visible;
+            }
+
+            .index-lang-switcher .lang-flag {
+                flex: 0 1 44px;
+                min-width: 0;
+                height: 40px;
+                padding: 0 !important;
+                font-size: 1.4rem !important;
+            }
+
+            /* masthead below the flag row: button row (46px) + flag row (40px) + the 10vh the hero is pulled up by
+               (translateY(-10vh) above), so title and sub-pages never slide under the flags, whatever the screen height */
+            body.cyber-hub.index-mission {
+                padding-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 86px + 10vh);
+            }
+        }
+
         .contact-modal-legal {
             margin: 18px 0 0;
             padding-top: 14px;
@@ -2024,7 +2108,7 @@
                     <path d="M12 8h.01"></path>
                 </svg>
                 <span class="intro-about-mark intro-about-mark--narrow" aria-hidden="true">A</span>
-                <span class="intro-about-mark intro-about-mark--wide" id="txt-about">ABOUT</span>
+                <span class="intro-about-mark intro-about-mark--wide" id="txt-about" data-i18n="index.ui.about">ABOUT</span>
             </a>
             <button type="button" id="sound-toggle" class="sound-toggle" title="Ambient Sound"
                 aria-label="Ambient Sound">
@@ -2038,7 +2122,7 @@
         </div>
     </div>
 
-    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space -->
+    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space. No Kenyan flag: Swahili is not offered for now (Doc, 20.12.2026) -->
     <div class="index-lang-switcher" role="toolbar" aria-label="Sprache / Language">
         <span role="button" tabindex="0" data-lang="de" onclick="setLanguage('de')" class="lang-flag" title="Deutsch">🇩🇪</span>
         <span role="button" tabindex="0" data-lang="es" onclick="setLanguage('es')" class="lang-flag" title="Español">🇪🇸</span>
@@ -2047,8 +2131,8 @@
         <span role="button" tabindex="0" data-lang="fr" onclick="setLanguage('fr')" class="lang-flag" title="Français">🇫🇷</span>
         <span role="button" tabindex="0" data-lang="pt" onclick="setLanguage('pt')" class="lang-flag" title="Português">🇵🇹</span>
         <span role="button" tabindex="0" data-lang="nl" onclick="setLanguage('nl')" class="lang-flag" title="Nederlands">🇳🇱</span>
-        <span role="button" tabindex="0" data-lang="sw" onclick="setLanguage('sw')" class="lang-flag" title="Kiswahili">🇰🇪</span>
         <span role="button" tabindex="0" data-lang="tr" onclick="setLanguage('tr')" class="lang-flag" title="Türkçe">🇹🇷</span>
+        <span role="button" tabindex="0" data-lang="uk" onclick="setLanguage('uk')" class="lang-flag" title="Українська">🇺🇦</span>
     </div>
 
     <!-- Top Action Buttons -->
@@ -2080,7 +2164,7 @@
             </svg>
         </div>
         <!-- Fullscreen toggle -->
-        <div class="contact-btn" onclick="toggleFullscreen()" title="Vollbildmodus (F)"
+        <div class="contact-btn" onclick="toggleFullscreen()" title="Vollbildmodus (F)" data-i18n-title="index.ui.tip_fullscreen"
             style="position: static; padding: 0; width: 38px; justify-content: center;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2101,7 +2185,7 @@
                 <span aria-hidden="true"> · </span>
                 <a href="impressum.html" id="contact-link-impressum">IMPRESSUM</a>
                 <span aria-hidden="true"> · </span>
-                <a href="datenschutz.html" id="contact-link-datenschutz">DATENSCHUTZ</a>
+                <a href="datenschutz.html" id="contact-link-datenschutz" data-i18n="index.ui.datenschutz">DATENSCHUTZ</a>
             </div>
             <button class="contact-close" id="contact-close"
                 onclick="document.getElementById('contact-overlay').classList.remove('open')">SCHLIESSEN</button>
@@ -2143,7 +2227,7 @@
             <h1 id="header-title">Doc <span onclick="toggleAdminMode(event)" style="cursor: default; user-select: none;">A</span>lvers
                 Mathe-Labor</h1>
             <div class="subtitle" id="dynamic-subtitle">DAS INTERAKTIVE MATHEMATIK-UNIVERSUM</div>
-            <div class="author-attribution" id="header-author">GOOD VIBES von Dr. Michael R. Alvers</div>
+            <div class="author-attribution" id="header-author">GOOD VIBES von <span class="author-name">Dr. Michael R. Alvers</span></div>
         </div>
     </header>
 
@@ -2166,7 +2250,7 @@
     <div class="search-scan-row">
         <div id="search-mount"></div>
         <button type="button" class="solita-hello-btn" id="btn-solita-hello" title="Solita begrüßt dich"
-            aria-label="Willkommens-Video von Solita abspielen">
+            aria-label="Willkommens-Video von Solita abspielen" data-i18n-title="index.ui.tip_solita" data-i18n-aria="index.ui.aria_solita">
             <img src="resources/solita-avatar.png" alt="" width="200" height="200" loading="lazy" decoding="async">
         </button>
         <a href="universe.html" class="universe-galaxy-btn" id="btn-universe" title="Universe · Labor-Galerie im Weltraum"
@@ -2176,7 +2260,7 @@
         </a>
         <a href="https://www.youtube.com/@docalvers" target="_blank" rel="noopener"
             class="universe-galaxy-btn yt-btn" id="btn-youtube" title="YouTube-Kanal Doc Alvers Mathe-Labor"
-            aria-label="YouTube-Kanal öffnen">
+            aria-label="YouTube-Kanal öffnen" data-i18n-title="index.ui.tip_youtube">
             <svg viewBox="0 0 28.57 20" aria-hidden="true"><path d="M27.973 3.123A3.578 3.578 0 0 0 25.447.597C23.22 0 14.285 0 14.285 0S5.35 0 3.123.597A3.578 3.578 0 0 0 .597 3.123C0 5.35 0 10 0 10s0 4.65.597 6.877a3.578 3.578 0 0 0 2.526 2.526C5.35 20 14.285 20 14.285 20s8.935 0 11.162-.597a3.578 3.578 0 0 0 2.526-2.526C28.57 14.65 28.57 10 28.57 10s-.002-4.65-.597-6.877z" fill="#FF0000"/><path d="M11.425 14.285 18.848 10l-7.423-4.285v8.57z" fill="#fff"/></svg>
         </a>
     </div>
@@ -2244,13 +2328,13 @@
             </a>
             <a href="javascript:void(0)" onclick="showFilter('neu')" class="card grade-card category-card active"
                 id="themes-tile-neu"
-                title="Frisch aus dem Labor — die neuesten Tools" aria-label="Neu: die neuesten Labs anzeigen">
+                title="Frisch aus dem Labor — die neuesten Tools" data-i18n-title="index.ui.tip_neu" aria-label="Neu: die neuesten Labs anzeigen">
                 <div class="card-icon">💡</div>
                 <h3 id="txt-neu">Neu</h3>
             </a>
             <a href="javascript:void(0)" onclick="showFilter('unterricht')" class="card grade-card category-card active"
                 id="themes-tile-unterricht"
-                title="Vorrechnen · Buzzer — Werkzeuge für die Stunde" aria-label="Unterricht: Werkzeuge für die Stunde anzeigen">
+                title="Vorrechnen · Buzzer — Werkzeuge für die Stunde" data-i18n-title="index.ui.tip_unterricht" aria-label="Unterricht: Werkzeuge für die Stunde anzeigen">
                 <div class="card-icon" aria-hidden="true">
                     <svg width="78" height="78" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                         <!-- an interactive flat panel (Promethean-style) on its rolling stand -->
@@ -2279,22 +2363,22 @@
                         <path d="M71.5 36.75 L75.5 40.75 L68 44.25 Z" fill="#ffffff" />
                     </svg>
                 </div>
-                <h3 id="txt-unterricht">Unterricht</h3>
+                <h3 id="txt-unterricht" data-i18n="index.ui.unterricht">Unterricht</h3>
             </a>
             <a href="javascript:void(0)" onclick="showFilter('touren')" class="card grade-card category-card active"
                 id="themes-tile-touren"
-                title="Live-Touren: Solita führt mit Stimme durch Labs und Werkzeuge" aria-label="Touren: alle Live-Touren anzeigen">
+                title="Live-Touren: Solita führt mit Stimme durch Labs und Werkzeuge" data-i18n-title="index.ui.tip_touren" aria-label="Touren: alle Live-Touren anzeigen">
                 <div class="card-icon">🧭</div>
                 <h3 id="txt-touren">Touren</h3>
             </a>
             <a href="javascript:void(0)" onclick="showFilter('top5')" class="card grade-card category-card active"
                 id="themes-tile-top5"
-                title="Kovarianz · Conway's Iris · Fourier · Fraktale · Atomorbitale · Galton Board · Linsenoptimierung"
+                title="Kovarianz · Conway's Iris · Fourier · Fraktale · Atomorbitale · Galton Board · Linsenoptimierung" data-i18n-title="index.ui.tip_top5"
                 aria-label="TOP LABS: Auswahl Lieblings-Labs">
                 <div class="card-icon card-icon--top5" aria-hidden="true">
                     <img src="resources/toplabs-badge-nostar.png" alt="" style="width: 92px; height: 92px;" loading="lazy" decoding="async">
                 </div>
-                <h3>TOP LABS</h3>
+                <h3 data-i18n="index.ui.top_labs">TOP LABS</h3>
             </a>
             <a href="javascript:void(0)" onclick="showFilter('highlight')" class="card grade-card category-card active">
                 <div class="card-icon">💎</div>
@@ -2315,11 +2399,11 @@
                 id="themes-tile-sonst"
                 title="Highlights Costa Blanca" aria-label="Sonst noch: weitere Karten anzeigen">
                 <div class="card-icon">✨</div>
-                <h3 id="txt-sonst">Sonst noch …</h3>
+                <h3 id="txt-sonst" data-i18n="index.ui.sonst">Sonst noch …</h3>
             </a>
             <a href="javascript:void(0)" onclick="showEducationJahrgang()" class="card grade-card category-card active"
                 id="themes-tile-education"
-                title="Jahrgänge · EDUCATION" aria-label="EDUCATION: Jahrgangs-Kacheln anzeigen">
+                title="Jahrgänge · EDUCATION" data-i18n-title="index.ui.tip_education" aria-label="EDUCATION: Jahrgangs-Kacheln anzeigen">
                 <div class="card-icon">🎓</div>
                 <h3 id="txt-education">EDUCATION</h3>
             </a>
@@ -2348,7 +2432,7 @@
             </a>
             <a href="javascript:void(0)" onclick="showFilter('zahlensysteme')" class="card grade-card category-card active"
                 id="themes-tile-zahlensysteme"
-                title="Maya-Zahlen — wie andere Kulturen Zahlen aufgeschrieben haben"
+                title="Maya-Zahlen — wie andere Kulturen Zahlen aufgeschrieben haben" data-i18n-title="index.ui.tip_zahlensysteme"
                 aria-label="Zahlensysteme: Labs zu Stellenwertsystemen anzeigen">
                 <div class="card-icon" aria-hidden="true">
                     <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -2360,7 +2444,7 @@
                         </g>
                     </svg>
                 </div>
-                <h3 id="txt-zahlensysteme">Zahlensysteme</h3>
+                <h3 id="txt-zahlensysteme" data-i18n="index.ui.zahlensysteme">Zahlensysteme</h3>
             </a>
             <a href="javascript:void(0)" onclick="showFilter('hot')" class="card grade-card category-card active">
                 <div class="card-icon">🔥</div>
@@ -2422,14 +2506,14 @@
         </div>
     </div>
 
-    <footer role="contentinfo" aria-label="Fußzeile">
+    <footer role="contentinfo" aria-label="Fußzeile" data-i18n-aria="index.ui.tools_footer_aria">
         &copy; 2026 DR. MICHAEL R. ALVERS
         <a href="credits.html" id="footer-credits">CREDITS</a>
         <a href="impressum.html" id="footer-impressum">IMPRESSUM</a>
-        <a href="datenschutz.html" id="footer-datenschutz">DATENSCHUTZ</a>
-        <a href="nutzungsbedingungen.html" id="footer-nutzung">NUTZUNGSBEDINGUNGEN</a>
-        <a href="https://www.youtube.com/@docalvers" target="_blank" rel="noopener" id="footer-youtube" title="YouTube-Kanal Doc Alvers Mathe-Labor" aria-label="YouTube-Kanal"><svg style="width:29px;height:20px;vertical-align:-5px" viewBox="0 0 28.57 20" aria-hidden="true"><path d="M27.973 3.123A3.578 3.578 0 0 0 25.447.597C23.22 0 14.285 0 14.285 0S5.35 0 3.123.597A3.578 3.578 0 0 0 .597 3.123C0 5.35 0 10 0 10s0 4.65.597 6.877a3.578 3.578 0 0 0 2.526 2.526C5.35 20 14.285 20 14.285 20s8.935 0 11.162-.597a3.578 3.578 0 0 0 2.526-2.526C28.57 14.65 28.57 10 28.57 10s-.002-4.65-.597-6.877z" fill="#FF0000"/><path d="M11.425 14.285 18.848 10l-7.423-4.285v8.57z" fill="#fff"/></svg> YouTube</a>
-        <a href="svp/" target="_blank" rel="noopener" id="footer-ibb" title="Stoffverteilungspläne · IBB Dresden">SVP</a>
+        <a href="datenschutz.html" id="footer-datenschutz" data-i18n="index.ui.datenschutz">DATENSCHUTZ</a>
+        <a href="nutzungsbedingungen.html" id="footer-nutzung" data-i18n="index.ui.nutzung">NUTZUNGSBEDINGUNGEN</a>
+        <a href="https://www.youtube.com/@docalvers" target="_blank" rel="noopener" id="footer-youtube" title="YouTube-Kanal Doc Alvers Mathe-Labor" data-i18n-title="index.ui.tip_youtube" aria-label="YouTube-Kanal"><svg style="width:29px;height:20px;vertical-align:-5px" viewBox="0 0 28.57 20" aria-hidden="true"><path d="M27.973 3.123A3.578 3.578 0 0 0 25.447.597C23.22 0 14.285 0 14.285 0S5.35 0 3.123.597A3.578 3.578 0 0 0 .597 3.123C0 5.35 0 10 0 10s0 4.65.597 6.877a3.578 3.578 0 0 0 2.526 2.526C5.35 20 14.285 20 14.285 20s8.935 0 11.162-.597a3.578 3.578 0 0 0 2.526-2.526C28.57 14.65 28.57 10 28.57 10s-.002-4.65-.597-6.877z" fill="#FF0000"/><path d="M11.425 14.285 18.848 10l-7.423-4.285v8.57z" fill="#fff"/></svg> YouTube</a>
+        <a href="svp/" target="_blank" rel="noopener" id="footer-ibb" title="Stoffverteilungspläne · IBB Dresden" data-i18n-title="index.ui.tip_ibb">SVP</a>
     </footer>
 
     <div class="admin-controls" id="admin-panel">
@@ -2641,14 +2725,17 @@
             const a = document.createElement('a');
             a.className = 'card book-kino';
             a.href = 'decks/mathe11-lehrbuch.html';
+            // the banner's words in the display language (index.ui.kino_*), German where a language has none
+            const kw = (key, de) => CyberI18n.getOr('index.ui.' + key, de);
             a.innerHTML = '<div class="card-icon"><span class="b-kino" aria-hidden="true">'
                 + '<span class="b-kino-strip"></span><span class="b-kino-frame">'
                 + '<span class="b-kino-beam"></span>'
-                + '<span class="b-kino-pre">DOC ALVERS MATHE-LABOR PRÄSENTIERT</span>'
+                + '<span class="b-kino-pre">' + kw('kino_pre', 'DOC ALVERS MATHE-LABOR PRÄSENTIERT') + '</span>'
                 + '<span class="b-kino-title">THE MAKING OF</span>'
-                + '<span class="b-kino-tag">Ein ganzes Lehrbuch, gebaut für <b>0,49 €</b></span>'
-                // 183 pages: the print edition of BGY 11 as set on 01.11.2026 (seitenbilder.mjs, seiten.json)
-                + '<span class="b-kino-credits"><span>183 SEITEN · 11 KAPITEL</span><span>179 AUFGABEN · 192 SELBSTTESTS</span><span>24 WIDGETS · 1.682 ÜBUNGEN ONLINE</span></span>'
+                + '<span class="b-kino-tag">' + kw('kino_tag', 'Ein ganzes Lehrbuch, gebaut für <b>0,49 €</b>') + '</span>'
+                // 183 pages: the print edition of BGY 11 as set on 01.11.2026 (seitenbilder.mjs, seiten.json); one line per "|"
+                + '<span class="b-kino-credits">' + kw('kino_credits', '183 SEITEN · 11 KAPITEL|179 AUFGABEN · 192 SELBSTTESTS|24 WIDGETS · 1.682 ÜBUNGEN ONLINE')
+                    .split('|').map((line) => '<span>' + line + '</span>').join('') + '</span>'
                 + '<span class="b-kino-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></span>'
                 + '</span><span class="b-kino-strip"></span></span></div>';   // no text below (Doc, 02.11.2026: "text raus")
             return a;
@@ -2701,35 +2788,38 @@
         }
 
         /* The editions of every book by language: folder HTML/buch/<book>[-<lang>]/, cover resources/og/buch-<book>[-<lang>]-cover.jpg
-           (German without a suffix). Add the language here when an edition goes live. */
+           (German without a suffix). Add the language here when an edition goes live.
+           The Swahili editions of BGY 11 - 13 and LK (buch/<book>-sw/) stay online under their URLs but are no longer offered
+           (Doc, 20.12.2026: "Swahili lassen wir erstmal weg ... die kenianische Flagge oben raus, überall") - put 'sw' back
+           here, in the flag row above and in js/i18n.js to offer them again. */
         const BOOK_LANGS = {
-            mathe11: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe12: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe13: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathefos11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathefos12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathe10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy11lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            mathegy12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
-            pruefung: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr']
+            mathe11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe13: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathefos11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathefos12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathe10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy11lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            mathegy12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
+            pruefung: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']
         };
         const BOOK_SOON = { de: 'kommt noch', en: 'coming soon', es: 'próximamente', fr: 'bientôt', it: 'in arrivo',
-            pt: 'em breve', nl: 'binnenkort', sw: 'inakuja', tr: 'yakında' };
+            pt: 'em breve', nl: 'binnenkort', sw: 'inakuja', tr: 'yakında', uk: 'незабаром' };
 
         /* In the books view a book card shows ONE cover, the edition in the language of the flag chosen above, and opens it; a
            book without that edition shows its German cover grey with "kommt noch" and opens the English edition, else the German
@@ -2762,7 +2852,7 @@
                     h3.textContent = lk[1];
                     const sub = document.createElement('span');
                     sub.className = 'book-sub';
-                    sub.textContent = 'Leistungskurs';
+                    sub.textContent = CyberI18n.getOr('index.ui.book_lk', 'Leistungskurs');
                     h3.appendChild(sub);
                 }
             }
@@ -2814,8 +2904,9 @@
                 tour.classList.add('book-one-tour');
                 frag.appendChild(tour);
             }
-            // the Swahili tile (bookSw) is no longer shown: the Kenyan flag above switches the book cards to the Swahili editions
-            // like every other language (Doc, 08.11.2026: "Swahili machen wir das genauso. Da ist ja noch oben jetzt die Sonderkachel")
+            // the Swahili tile (bookSw) is no longer shown: the Kenyan flag above switched the book cards to the Swahili editions
+            // like every other language (Doc, 08.11.2026: "Swahili machen wir das genauso. Da ist ja noch oben jetzt die Sonderkachel");
+            // since 20.12.2026 neither the flag nor the Swahili editions are offered (see BOOK_LANGS)
             const ref = box.querySelector('.card[data-lab-id="lehrbuch-mathe11"]');   // the Making of is as high as a book card
             if (bookKinoFit) bookKinoFit.disconnect();
             if (ref && window.ResizeObserver) {
@@ -2886,14 +2977,14 @@
                 'pythagoras': CyberI18n.get('index.ui.pythagoras'),
                 'dreiecke': CyberI18n.get('index.ui.triangles'),
                 'arithmetik': CyberI18n.get('index.ui.arithmetic'),
-                'zahlensysteme': 'Zahlensysteme',
-                'unterricht': 'Unterricht',
+                'zahlensysteme': CyberI18n.getOr('index.ui.zahlensysteme', 'Zahlensysteme'),
+                'unterricht': CyberI18n.getOr('index.ui.unterricht', 'Unterricht'),
                 'hot': CyberI18n.get('index.ui.hot_stuff'),
                 'funktionen': CyberI18n.get('index.ui.functions'),
                 'highlight': CyberI18n.get('index.ui.highlights'),
-                'top5': 'TOP LABS',
-                'sonst': 'Sonst noch …',
-                'neu': 'Die neuen Werkzeuge',
+                'top5': CyberI18n.getOr('index.ui.top_labs', 'TOP LABS'),
+                'sonst': CyberI18n.getOr('index.ui.sonst', 'Sonst noch …'),
+                'neu': CyberI18n.getOr('index.ui.neu_view_title', 'Die neuen Werkzeuge'),
                 'touren': CyberI18n.getOr('index.ui.touren', 'Touren'),
                 /* "24 LEHRBÜCHER IN (FAST) 9 SPRACHEN" in the active language, n = number of book cards (Doc, 11.11.2026) */
                 'buecher': CyberI18n.getOr('index.ui.buecher_title', '{n} Lehrbücher in (fast) 9 Sprachen').replace('{n}', countLabsInCategory('buecher')),
@@ -2904,7 +2995,7 @@
 
             const titleEl = document.getElementById('view-title');
             if (titleEl) {
-                const rawTitle = titles[filter] || titles[categoryToken] || 'LABOR-ANSICHT';
+                const rawTitle = titles[filter] || titles[categoryToken] || CyberI18n.getOr('index.view.title', 'LABOR-ANSICHT');
                 // locale-aware: Turkish i -> İ (DİLDE, not DILDE)
                 titleEl.innerText = rawTitle.toLocaleUpperCase(CyberI18n.current || 'de');
             }
@@ -2977,14 +3068,35 @@
                     : 'DAS INTERAKTIVE MATHEMATIK-UNIVERSUM';
             /* the number is back (Doc, 26.10.2026: "schreibt man dann noch dahinter mit wie viel Mathe-Laboren",
                books, apps and tours counted - it was dropped on 26.08.2026); always LABS_DATA.length, so it stays right */
-            const more = (typeof CyberI18n !== 'undefined' && typeof CyberI18n.getOr === 'function'
+            let more = typeof CyberI18n !== 'undefined' && typeof CyberI18n.getOr === 'function'
                 ? CyberI18n.getOr('index.header.subtitle_count', 'MIT {n} MATHE-LABOREN')
-                : 'MIT {n} MATHE-LABOREN').replace('{n}', count);
-            /* "mit 126 Mathe-Laboren" stays in one piece - on a phone it gets a line of its own */
+                : 'MIT {n} MATHE-LABOREN';
+            /* "mit 126 Mathe-Laboren" stays in one piece - on a phone it gets a line of its own (.subtitle-count) */
             subtitle.textContent = tagline + ' ';
             const countSpan = document.createElement('span');
-            countSpan.style.whiteSpace = 'nowrap';
-            countSpan.textContent = more;
+            countSpan.className = 'subtitle-count';
+            /* a leading separator ("· " in uk) gets its own span, so phones can hide it when the count opens a line */
+            const sep = more.match(/^\s*·\s*/);
+            if (sep) {
+                const sepSpan = document.createElement('span');
+                sepSpan.className = 'subtitle-sep';
+                sepSpan.textContent = sep[0];
+                countSpan.appendChild(sepSpan);
+                more = more.slice(sep[0].length);
+            }
+            /* where the count may wrap (phones), the number never stands alone on a line: it is glued to the word
+               before and after it (.subtitle-num), e.g. "MIT 136 MATHE-LABOREN", "ЛАБОРАТОРІЙ: 136" */
+            const num = more.match(/(\S+\s+)?\{n\}(\s+\S+)?/);
+            if (num) {
+                const numSpan = document.createElement('span');
+                numSpan.className = 'subtitle-num';
+                numSpan.textContent = num[0].replace('{n}', count);
+                countSpan.appendChild(document.createTextNode(more.slice(0, num.index)));
+                countSpan.appendChild(numSpan);
+                countSpan.appendChild(document.createTextNode(more.slice(num.index + num[0].length)));
+            } else {
+                countSpan.appendChild(document.createTextNode(more));
+            }
             subtitle.appendChild(countSpan);
             fitSubtitle();
         }
@@ -3375,7 +3487,9 @@
              h1.childNodes[0].nodeValue = (CyberI18n.getOr('index.header.title', "Doc Alvers ")).replace("Mathe-Labor", "");
         } */
         updateToolCount();
-        if (document.getElementById('header-author')) document.getElementById('header-author').innerHTML = CyberI18n.get('index.header.author');
+        /* the name in its own span (.author-name), so a narrow phone breaks the line before "Dr.", never inside the name */
+        if (document.getElementById('header-author')) document.getElementById('header-author').innerHTML = CyberI18n.get('index.header.author')
+            .replace('Dr. Michael R. Alvers', '<span class="author-name">Dr. Michael R. Alvers</span>');
         
         // Views
         if (document.getElementById('view-btn-back')) document.getElementById('view-btn-back').title = CyberI18n.get('index.view.back_title');

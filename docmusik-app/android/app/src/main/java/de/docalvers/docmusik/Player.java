@@ -28,7 +28,8 @@ import java.nio.charset.StandardCharsets;
  * with loadDataWithBaseURL("https://" + app id), which YouTube requires as Referer for embeds in apps (without it:
  * error 152/153), and the same value goes in as the player's origin.
  * Terms: the player stays visible (at least 200 x 200 dp, nothing over it), plays only while the app is in front
- * (MainActivity pauses it in onStop), YouTube's own controls and logo stay, nothing is downloaded or split off.
+ * (MainActivity pauses it in onStop - Developer Policies III.I.9, no background player, see YouTube.handover; the
+ * background is YouTube Music's job), YouTube's own controls and logo stay, nothing is downloaded or split off.
  */
 final class Player {
     /** what the page reports; numbers as in the IFrame API (state: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued) */

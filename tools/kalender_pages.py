@@ -25,7 +25,11 @@ PROJECT = 'doc-kalender'
 FILES = {
     'kalender/index.html': 'index.html',
     'kalender/kalender-core.js': 'kalender-core.js',  # occurrences, import, quick entry (shared with the Mac's watcher)
+    'kalender/kalender-wetter.js': 'kalender-wetter.js',  # the weather bubbles on the days
+    'js/wetter-daten.js': 'js/wetter-daten.js',      # forecast, icons, the sentence per day (shared with DocWetter)
     'kalender/manifest.webmanifest': 'manifest.webmanifest',
+    'kalender/sw.js': 'sw.js',                        # offline shell; its "../" paths end at the mirror's root
+    'js/fast-offline-worker.js': 'js/fast-offline-worker.js',  # the strategy of sw.js (shared helper, importScripts)
     'svp/svp-auth.js': 'svp/svp-auth.js',
     'svp/svp-gate.js': 'svp/svp-gate.js',
     'svp/svp-tokens.css': 'svp/svp-tokens.css',      # the colours of Hell and Grau
@@ -49,9 +53,21 @@ for _f in sorted(os.listdir(os.path.join(ROOT, 'decks', 'natur'))):
     if _f.endswith('.webp'):
         FILES['decks/natur/' + _f] = 'decks/natur/' + _f
 
+# the weather icons (Meteocons, MIT) - js/wetter-daten.js takes them from ../img/meteocons/ beside its own folder
+for _sub in ('', 'anim/'):
+    for _f in sorted(os.listdir(os.path.join(ROOT, 'img', 'meteocons', _sub))):
+        if _f.endswith('.svg') or (not _sub and _f in ('LICENSE', 'README.md')):
+            FILES['img/meteocons/' + _sub + _f] = 'img/meteocons/' + _sub + _f
+
+# the page's fonts from the site itself (HTML/fonts/, no request to Google since 25.12.2026): each family's CSS,
+# its woff2 files and licence, in fonts/ beside the page - the page's "../fonts/" becomes "fonts/" (REWRITE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'))
+from fontfiles import font_files  # noqa: E402
+FILES.update(font_files(ROOT, ['orbitron', 'raleway']))
+
 # the page sits one level deeper in forloop (HTML/kalender/) than in the mirror (its root)
 REWRITE = {
-    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/')],
+    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/'), ('../fonts/', 'fonts/')],
 }
 
 README = """# Kalender

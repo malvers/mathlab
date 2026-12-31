@@ -165,8 +165,11 @@
     function tr(s, kind) {
         // one difference to js/buch-en.js (as in js/buch-fr.js): a backslash counts too (and the euro sign, so a bare "2 €" reaches
         // the euro rule of js/buch-sw/stochastik.js and becomes "€2"), so a bare interval "$[1;\,2]$" turns
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß {\\€]/.test(s)) return s;
+        if (typeof s !== 'string' || !s || !/[A-Za-zÄÖÜäöüß {\\€]/.test(s)) return s;
         if (dirty) compile();
+        // a very long string (OS 5 1.3: the picture of 12 by 12 tiles is longer than 20 000 characters): only the labels
+        // in its tags - title, aria-label, placeholder, alt - go through the words, the full pass would cost too much
+        if (s.length > 20000) return kind === 'h' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
         const m = memo[kind];
         let r = m.get(s);
         if (r === undefined) {

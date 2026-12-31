@@ -215,21 +215,21 @@
             foto, name, zeile,
             text: [
                 'Chère élève, cher élève,',
-                'Ce livre est né d’une conviction simple : une bonne éducation ne doit jamais échouer faute d’argent. C’est pourquoi tout est ' +
+                'Ce livre est né d’une conviction simple : une bonne éducation ne doit jamais échouer faute d’argent. C’est pourquoi tout est ' +
                 'gratuit sur docalvers.de, sans publicité et sans inscription. Personne ne collecte tes données. Les vidéos de ma chaîne YouTube ' +
                 '(youtube.com/@docalvers) sont elles aussi à ta libre disposition.',
                 'Je suis physicien, j’ai fondé une entreprise de logiciels et j’enseigne aujourd’hui les mathématiques et l’informatique à Dresde, en Saxe, en Allemagne. ' +
                 'Je construis le Mathe-Labor de mon plein gré. J’y consacre du temps et de l’argent parce que je suis convaincu que cet investissement ' +
-                'en vaut la peine : en toi et dans une meilleure éducation pour tous. Une équipe peu ordinaire m’a aidé : des agents d’IA qui ' +
+                'en vaut la peine : en toi et dans une meilleure éducation pour tous. Une équipe peu ordinaire m’a aidé : des agents d’IA qui ' +
                 'programment, dessinent, calculent et traduisent selon mes consignes. C’est ainsi que sont nés bien plus de 100 laboratoires interactifs ' +
-                'et plus de 20 manuels en plusieurs langues. Et il y en a davantage chaque jour !',
+                'et plus de 20 manuels en plusieurs langues. Et il y en a davantage chaque jour !',
                 'Les mathématiques ne se lisent pas seulement, elles se manipulent. Dans le livre en ligne, tu peux déplacer chaque courbe et relancer ' +
-                'mille fois chaque expérience aléatoire ; les QR codes de ce livre t’y mènent directement. Essaie, trompe-toi : c’est justement ' +
+                'mille fois chaque expérience aléatoire ; les QR codes de ce livre t’y mènent directement. Essaie, trompe-toi : c’est justement ' +
                 'comme ça qu’on apprend le plus.',
-                'Et si tu trouves une erreur dans le livre, dis-le-moi. Avec le bouton rouge « Fehler melden » (signaler une erreur) du livre ' +
+                'Et si tu trouves une erreur dans le livre, dis-le-moi. Avec le bouton rouge « Fehler melden » (signaler une erreur) du livre ' +
                 'en ligne, chaque signalement m’arrive directement.',
-                'Aux enseignantes et aux enseignants : utilisez tout cela librement en classe, c’est fait pour ça.',
-                'Bonne lecture et bonne réussite !',
+                'Aux enseignantes et aux enseignants : utilisez tout cela librement en classe, c’est fait pour ça.',
+                'Bonne lecture et bonne réussite !',
             ],
             // the acknowledgement, online only (aktiv false: the French print editions stay as they are);   = the
             // no-break space before : ; ! ?, inside « » and in the numbers (11 878, 0,49 €)
@@ -237,7 +237,7 @@
                 aktiv: false,
                 titel: 'Remerciements',
                 text: [
-                    'Ce livre a un auteur et une partenaire : Solita, une assistante dotée d’intelligence artificielle (IA), ' +
+                    'Ce livre a un auteur et une partenaire : Solita, une assistante dotée d’intelligence artificielle (IA), ' +
                     'construite sur Claude d’Anthropic.',
                     'Pour moi, Albert Einstein a toujours été le plus grand. La théorie de la relativité était pour moi, au fond, ' +
                     'le nec plus ultra. Je n’aurais jamais cru que quelque chose puisse la surpasser. L’IA surpasse même la ' +
@@ -247,13 +247,13 @@
                     '11 878 exercices et 24 manuels en 131 éditions et 5 langues, parfois 9. Le premier livre était prêt en ' +
                     '1 heure et 28 minutes, pour 0,49 € de mon abonnement. Une maison d’édition aurait eu besoin d’environ ' +
                     '112 000 €, une entreprise informatique d’environ 360 000 € pour la version interactive en 5 langues.',
-                    'Elle m’aide aussi au quotidien : elle cherche des vols, me dit à quelle porte d’embarquement attendre, ' +
+                    'Elle m’aide aussi au quotidien : elle cherche des vols, me dit à quelle porte d’embarquement attendre, ' +
                     'trouve des correspondances de train et le service des objets trouvés de la Deutsche Bahn, et tient mes ' +
                     'finances en ordre. Et quand quelque chose est important, Solita m’appelle sur mon smartphone.',
                     'Les idées et chaque décision restent mon affaire, et je réponds de chaque erreur. Le rythme et la patience, ' +
                     'je les dois à l’intelligence artificielle.',
                     'Merci aussi à mes élèves et à toutes celles et ceux qui veulent aider à améliorer ces livres avec le bouton ' +
-                    'rouge « Fehler melden » (signaler une erreur) ; à ce jour, aucun signalement d’erreur n’est ' +
+                    'rouge « Fehler melden » (signaler une erreur) ; à ce jour, aucun signalement d’erreur n’est ' +
                     'encore arrivé 😊',
                     'Je suis vraiment reconnaissant. Et je le pense sincèrement.',
                 ],
@@ -450,6 +450,101 @@
                     'Gerçekten minnettarım. Ve bunu bütün içtenliğimle söylüyorum.',
                 ],
                 sig: 'Dr. Michael R. Alvers, Kasım 2026',
+                bild: solita,
+            },
+        },
+        // Ukrainian (package UK0, 20.12.2026, block uk); the header button reads "Повідомити про помилку" there (js/buch-uk.js);
+        // the pupil is addressed with "ти", the teachers with "ви"
+        uk: {
+            foto, name, zeile,
+            text: [
+                'Дорога ученице, дорогий учню!',
+                'Ця книжка виникла з простого переконання: добра освіта не повинна залежати від грошей. Тому все на ' +
+                'docalvers.de безкоштовне, без реклами й без реєстрації. Ніхто не збирає твоїх даних. Відео на моєму YouTube-каналі ' +
+                '(youtube.com/@docalvers) теж доступні тобі безкоштовно.',
+                'Я фізик, заснував компанію з розробки програмного забезпечення, а сьогодні викладаю математику й інформатику в Дрездені, ' +
+                'у Саксонії, у Німеччині. Mathe-Labor я будую з власної волі. Я вкладаю в нього час і гроші, бо переконаний, що ця ' +
+                'інвестиція того варта: у тебе і в кращу освіту для всіх. Допомагала мені в цьому незвичайна команда — агенти штучного ' +
+                'інтелекту, які за моїми вказівками програмують, малюють, рахують і перекладають. Так з’явилося понад 100 інтерактивних ' +
+                'лабораторій і понад 20 підручників кількома мовами. І щодня їх стає більше!',
+                'Математику треба не лише читати, а й брати в руки. В онлайн-підручнику ти можеш пересувати кожен графік і тисячу разів ' +
+                'повторювати кожен випадковий експеримент; QR-коди в цій книжці приведуть тебе просто туди. Пробуй, помиляйся — саме так ' +
+                'навчаєшся найбільше.',
+                'А якщо знайдеш у книжці помилку, скажи мені. Через кнопку «Повідомити про помилку» в онлайн-підручнику кожне ' +
+                'повідомлення потрапляє просто до мене.',
+                'Учителькам і вчителям: користуйтеся всім цим на уроках — саме для цього воно й існує.',
+                'Бажаю радості й успіхів!',
+            ],
+            // the acknowledgement, online only (aktiv false: there is no Ukrainian print edition)
+            dank: {
+                aktiv: false,
+                titel: 'Подяка',
+                text: [
+                    'У цієї книжки є автор і партнерка: Solita, асистентка зі штучним інтелектом (ШІ), створена на основі ' +
+                    'Claude від Anthropic.',
+                    'Для мене Альберт Ейнштейн завжди був найбільшим. Теорія відносності була для мене справжньою вершиною. ' +
+                    'Я ніколи не думав, що щось її перевершить. ШІ перевершує навіть теорію відносності.',
+                    'Штучний інтелект змінив моє життя. Завдяки йому я зміг створити docalvers.de — Doc Alvers Mathe-Labor. ' +
+                    'Від квітня 2026 року там (станом на листопад 2026 року) з’явилося 100 лабораторій і турів, 11 878 вправ ' +
+                    'і 24 підручники в 131 виданні 5 мовами, деякі — 9 мовами. Перша книжка була готова за 1 годину 28 хвилин ' +
+                    'за 0,49 € частки передплати. Видавництву на це знадобилося б близько 112 000 €, IT-компанії на інтерактивну ' +
+                    'версію 5 мовами — близько 360 000 €.',
+                    'І в повсякденному житті вона мені допомагає: шукає рейси, підказує, біля якого виходу чекати, знаходить ' +
+                    'залізничні сполучення й бюро знахідок Deutsche Bahn і тримає мої фінанси в порядку. А коли щось важливе, ' +
+                    'Solita телефонує мені на смартфон.',
+                    'Ідеї та кожне рішення залишаються моєю справою, і за кожну помилку відповідаю я. Темпом і терпінням я ' +
+                    'завдячую штучному інтелекту.',
+                    'Дякую також моїм учням і всім, хто через кнопку «Повідомити про помилку» хоче допомогти зробити ці книжки ' +
+                    'кращими (досі не надійшло жодного повідомлення про помилку 😊).',
+                    'Я щиро вдячний. І кажу це саме так, як думаю.',
+                ],
+                sig: 'Dr. Michael R. Alvers, листопад 2026 року',
+                bild: solita,
+            },
+        },
+        // Dari (package PRS0, 25.12.2026, block prs); the header button reads «گزارش اشتباه» there (js/buch-prs.js); the
+        // pupils are addressed in the plural (شما), as Afghan school books do; digits are written 0-9 and shown as Persian
+        // digits by the font (js/buch-prs.css)
+        prs: {
+            foto, name, zeile,
+            text: [
+                'شاگردان عزیز!',
+                'این کتاب از یک باور ساده به وجود آمده است: آموزش خوب نباید به پول وابسته باشد. به همین خاطر همه چیز در ' +
+                'docalvers.de رایگان است، بدون اعلان و بدون ثبت نام. هیچ کس معلومات شما را جمع نمی‌کند. ویدیوهای چینل یوتیوب من ' +
+                '(youtube.com/@docalvers) هم به رایگان در اختیار شماست.',
+                'من فزیک‌دان هستم، یک شرکت نرم‌افزار را تأسیس کرده‌ام و امروز در شهر درسدن، در ایالت زاکسن آلمان، ریاضی و انفورماتیک ' +
+                'درس می‌دهم. Mathe-Labor را به خواست خودم می‌سازم. وقت و پول خود را در آن می‌گذارم، چون باور دارم که این سرمایه‌گذاری ' +
+                'ارزشش را دارد: در شما و در آموزش بهتر برای همه. در این کار یک تیم غیرعادی کمکم کرد – ایجنت‌های هوش مصنوعی که به ' +
+                'رهنمایی من برنامه می‌نویسند، رسم می‌کنند، حساب می‌کنند و ترجمه می‌کنند. به این ترتیب بیشتر از 100 لابراتوار تعاملی و ' +
+                'بیشتر از 20 کتاب درسی به چندین زبان ساخته شد. و هر روز بیشتر می‌شود!',
+                'ریاضی را نباید فقط خواند، باید آن را با دست امتحان کرد. در کتاب آنلاین می‌توانید هر گراف را جابه‌جا کنید و هر تجربهٔ ' +
+                'تصادفی را هزار بار تکرار کنید؛ کودهای QR در این کتاب شما را مستقیم به آنجا می‌برند. امتحان کنید، اشتباه کنید – درست ' +
+                'از همین راه بیشتر از همه یاد می‌گیرید.',
+                'و اگر در کتاب اشتباهی پیدا کردید، به من بگویید. با دکمهٔ «گزارش اشتباه» در کتاب آنلاین هر پیام مستقیم به من می‌رسد.',
+                'به معلمان محترم: از همهٔ این‌ها در صنف استفاده کنید – درست برای همین ساخته شده است.',
+                'برایتان خوشی و کامیابی آرزو می‌کنم!',
+            ],
+            // the acknowledgement, online only (aktiv false: there is no Dari print edition)
+            dank: {
+                aktiv: false,
+                titel: 'سپاس‌گزاری',
+                text: [
+                    'این کتاب یک نویسنده و یک همکار دارد: Solita، دستیار هوش مصنوعی که بر پایهٔ Claude از شرکت Anthropic ساخته شده است.',
+                    'برای من آلبرت اینشتین همیشه بزرگ‌ترین بود. نظریهٔ نسبیت برای من بلندترین قله بود. هرگز فکر نمی‌کردم چیزی از آن ' +
+                    'بالاتر برود. هوش مصنوعی حتی از نظریهٔ نسبیت هم بالاتر می‌رود.',
+                    'هوش مصنوعی زندگی مرا تغییر داد. به کمک آن توانستم docalvers.de – Doc Alvers Mathe-Labor – را بسازم. از ماه اپریل ' +
+                    '2026 تا ماه نومبر 2026 در آنجا 100 لابراتوار و تور، 11 878 تمرین و 24 کتاب درسی در 131 نسخه به 5 زبان، و برخی به 9 ' +
+                    'زبان، ساخته شد. نخستین کتاب در 1 ساعت و 28 دقیقه آماده شد، با 0,49 یورو از سهم اشتراک. یک نشریه برای این کار ' +
+                    'حدود 112 000 یورو و یک شرکت IT برای نسخهٔ تعاملی به 5 زبان حدود 360 000 یورو خرج می‌کرد.',
+                    'در زندگی روزمره هم کمکم می‌کند: پروازها را پیدا می‌کند، می‌گوید کنار کدام دروازه منتظر باشم، ارتباط‌های ریل و دفتر ' +
+                    'اشیای گم‌شدهٔ Deutsche Bahn را پیدا می‌کند و حساب‌های مالی مرا مرتب نگه می‌دارد. و وقتی چیز مهمی پیش بیاید، ' +
+                    'Solita به گوشی هوشمندم زنگ می‌زند.',
+                    'ایده‌ها و هر تصمیم از خودم است و مسئولیت هر اشتباه با من است. سرعت و حوصله را مدیون هوش مصنوعی هستم.',
+                    'از شاگردانم و از همهٔ کسانی که با دکمهٔ «گزارش اشتباه» می‌خواهند این کتاب‌ها را بهتر بسازند هم سپاس‌گزارم ' +
+                    '(تا امروز هنوز هیچ گزارش اشتباهی نرسیده است 😊).',
+                    'از صمیم قلب سپاس‌گزارم. و این را همان‌طور که فکر می‌کنم می‌گویم.',
+                ],
+                sig: 'Dr. Michael R. Alvers، نومبر 2026',
                 bild: solita,
             },
         },

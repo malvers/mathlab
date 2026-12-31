@@ -7,7 +7,8 @@
     <title>DOC ALVERS MATHE-LABORE | Cyber-Labor</title>
     <link rel="icon" type="image/svg+xml" href="resources/favicon.svg">
     <link rel="icon" type="image/png" sizes="256x256" href="resources/favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts/orbitron.css">
+    <link rel="stylesheet" href="fonts/outfit.css">
     <link rel="stylesheet" href="js/branding.styles.extracted.css">
     <link rel="stylesheet" href="js/labor-scan-search.css">
     <script src="js/i18n.js"></script>
@@ -699,7 +700,7 @@
         const qLang = urlParams.get('lang');
         if (qLang) {
             const L = String(qLang).toLowerCase();
-            if (CyberI18n && ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'sw', 'tr'].includes(L) && CyberI18n.translations[L]) {
+            if (CyberI18n && (CyberI18n.LANGS || ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']).includes(L) && CyberI18n.translations[L]) {
                 CyberI18n.current = L;
                 try {
                     localStorage.setItem('cyber-lab-lang', L);
@@ -716,7 +717,7 @@
             }
             if (!href || /^https?:\/\//i.test(href)) return href;
             const L = typeof CyberI18n !== 'undefined' ? CyberI18n.current : '';
-            if (!L || !['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'sw', 'tr'].includes(L)) return href;
+            if (!L || !(CyberI18n.LANGS || ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']).includes(L)) return href;
             return href + (href.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(L);
         }
 

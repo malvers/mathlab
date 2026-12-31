@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Oberschule 7',
     short: 'Mathématiques OS 7',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 7e année, filière Realschule : pourcentages et intérêts, hasard et fréquences, nombres rationnels, expressions et équations, quadrilatères, polygones et prismes avec masse et masse volumique, pavages à la manière d’Escher, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour l’Oberschule (école secondaire de Saxe), 7e année, filière Realschule : pourcentages et intérêts, hasard et fréquences, nombres rationnels, expressions et équations, quadrilatères, polygones et prismes avec masse et masse volumique, pavages à la manière d’Escher, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Pourcentages',
           sub: 'Le pourcentage comme centième, valeur de référence, part et taux, les trois problèmes types, diagrammes circulaires', when: 'Août · septembre', ustd: 16 },

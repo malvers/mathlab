@@ -149,11 +149,23 @@ Doc, 19.11.2026: "ja, bau das in DocFit ein". The scale: "Vitafit Smart Body Fat
   from the scale have one; rows from before, or synced in from the web, stay without and unlabelled - no guessing).
   The first result from an address DocFit has not seen asks once "Welche Waage ist das?" - tap "Dresden" / "Altea"
   (those not given to another scale yet) or type a name; "Später" asks again with the next weigh-in. The names live in
-  the preferences (`scaleNames`, address -> name, `Scales`), never in the code, and are not synced: on the server a row
-  stays as before (no column, `SyncRows.applyWeighings` keeps the phone's address when a row comes back). The name
+  the preferences (`scaleNames`, address -> name, `Scales`), never in the code, and are not synced; the address goes
+  to the server only with the factor's columns (below), until then `SyncRows.applyWeighings` keeps the phone's
+  address when a row comes back. The name
   stands small in each row of MESSUNGEN, in the weight's pill ("… 07:12 UHR · ALTEA") and in a chart's readout
   ("Do 17.12. · Altea"); Einstellungen › WAAGEN lists the scales with their weigh-ins, a tap names one anew. No
   location is used. Tested in `ScalesTest`, `WeighingsTest`, `SyncPlanTest`, `ScaleTest`, `HistoryTest`.
+- **Factor per scale** (Doc, 24.12.2026: a second scale measures reproducibly but ~20 % higher than the Dresden one,
+  and "die Dresdner Waage haben wir gegen das 4-Pol-System im Fitnessstudio gecheckt und das stimmt jetzt sehr
+  genau"): Einstellungen › WAAGEN shows "Faktor 1,00" next to each scale; a tap types another (0,50 - 1,50, e.g.
+  0,80 = reference 400 Ω ÷ this scale 500 Ω). The reference keeps 1,00, a new scale starts with 1,00 and asks
+  nothing. A weigh-in from a scale with a factor stores the corrected resistance as `ohm` (everything, the web
+  included, computes from it) and what the scale measured as `rawOhm`; a changed factor is applied anew to every
+  weigh-in from that scale, from the measured value, and 1,00 restores it. Factors live in the preferences
+  (`scaleFactors`, address -> factor), never in the code. On the server `ohm` is the corrected value; once
+  `supabase/migrations/20261224_docfit_weighing_scale.sql` has run, `raw_ohm` (null = no factor) and `scale` (the
+  address) go along - until then the app sends neither (Sync asks the server every 15 minutes). Tested in
+  `ScaleFactorTest`.
 - "Profil" (next to MESSUNGEN): height, birth year, sex. Empty until Doc types them, stored only in the app's
   preferences - no personal value in this repository. Without a profile the app shows the weight alone.
 - Android 12+: "Geräte in der Nähe" (`BLUETOOTH_SCAN` with `neverForLocation`, `BLUETOOTH_CONNECT`), asked with a German

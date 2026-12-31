@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Berufliches Gymnasium 12',
     short: 'Mathématiques 12',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 12e année, Saxe : variables aléatoires discrètes et loi binomiale, calcul différentiel des limites aux problèmes d’optimisation, et vecteurs de l’espace, avec des laboratoires, des simulations, des graphiques 3D et des autoévaluations à correction immédiate.',
+    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 12e année, Saxe : variables aléatoires discrètes et loi binomiale, calcul différentiel des limites aux problèmes d’optimisation, et vecteurs de l’espace, avec des laboratoires, des simulations, des graphiques 3D et des autoévaluations à correction immédiate.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Probabilités conditionnelles',
           sub: 'Arbres pondérés, tableaux croisés, indépendance', when: 'Août · septembre', ustd: 8 },

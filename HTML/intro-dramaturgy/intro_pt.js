@@ -29,9 +29,9 @@ espanhol 🇪🇸
 francês 🇫🇷
 italiano 🇮🇹
 português 🇵🇹
-suaíli 🇰🇪
 holandês 🇳🇱
 turco 🇹🇷
+ucraniano 🇺🇦
 
 #
 // todas as capturas de ecrã são mostradas

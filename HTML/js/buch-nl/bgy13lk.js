@@ -47,6 +47,8 @@ window.BuchNL && BuchNL.add('bgy13lk', {
             '$. Voor grote $n$ worden de kolommen van $P^n$ gelijk: ze naderen de <b>limietmatrix</b>, waarvan alle kolommen de <b>evenwichtsvector</b> zijn.'],
         ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Evenwichtsvector uit $P \\cdot \\vec{v} = \\vec{v}$ en $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
         ['$. Langfristig: ', '$. Op lange termijn: '], [' der Kundschaft, egal wie es anfing.', ' van de klanten, hoe het ook begon.'],
+        // uebergang: the class names inside the lists "(Eier 800, Larven 200, Käfer 50)" and "Anbieter A 42,1 %" (megacheck 30.12.2026)
+        ['(Eier ', '(eieren '], [', Larven ', ', larven '], [', Käfer ', ', kevers '], ['Anbieter A ', 'Leverancier A '], ['Anbieter B ', 'Leverancier B '], ['Anbieter C ', 'Leverancier C '],
         // leontief (wp2-2): Endnachfrage = eindvraag, Markt = consumptie as in the table of the page, ME = eh
         ['Endnachfrage ', 'Eindvraag '], ['<th>Markt</th>', '<th>Consumptie</th>'],
         ['Zeile: liefernder Sektor, Spalte: empfangender Sektor. ', 'Rij: leverende sector, kolom: ontvangende sector. '],

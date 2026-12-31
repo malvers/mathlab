@@ -21,7 +21,7 @@ window.BuchFR && BuchFR.add('geometrie', {
         // book fr-16 mathegy9-fr:
         // titelbildgy9 (the cover of GY 9)
         'Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel':
-            'Couverture : triangle rectangle avec les carrés construits sur ses côtés, rectangle d’or avec sa spirale, cercle entre deux hexagones et parabole',
+            'Couverture : triangle rectangle avec les carrés construits sur ses côtés, rectangle d’or avec sa spirale, cercle entre deux hexagones et parabole',
         // kreisteil (chapter 2): arc length ℓ and perimeter P, the French letters (rules below)
         'Radius $r$': 'Rayon $r$', 'Mittelpunktswinkel $\\alpha$': 'Angle au centre $\\alpha$', 'Kreis mit Kreisausschnitt und Kreisbogen': 'Cercle avec un secteur circulaire et un arc',
         'Kreisbogen': 'Arc', 'Kreisausschnitt': 'Secteur',
@@ -39,11 +39,11 @@ window.BuchFR && BuchFR.add('geometrie', {
         'Gegenkathete a': 'côté opposé a', 'Ankathete b': 'côté adjacent b', 'Hypotenuse c': 'hypoténuse c',
         'Rechtwinkliges Dreieck mit Winkel alpha': 'Triangle rectangle avec l’angle alpha',
         'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
-            'Modifie $c$ : le triangle devient plus grand ou plus petit, mais les trois rapports restent les mêmes. Ils ne dépendent que de l’angle.',
+            'Modifie $c$ : le triangle devient plus grand ou plus petit, mais les trois rapports restent les mêmes. Ils ne dépendent que de l’angle.',
         // vieleck (chapter 3.2): the perimeter is P
         'Ecken verdoppeln': 'Doubler les sommets', 'Zurück auf 6': 'Revenir à 6', 'Anzahl der Ecken $n$': 'Nombre de sommets $n$',
         'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'Cercle avec un polygone inscrit et un polygone circonscrit', 'innen': 'inscrit', 'außen': 'circonscrit',
-        'Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:': 'Cercle de rayon $r = 1$, donc $P = 2\\pi$. Périmètre divisé par $2$ :',
+        'Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:': 'Cercle de rayon $r = 1$, donc $P = 2\\pi$. Périmètre divisé par $2$ :',
         // spitzkoerper (chapter 3.3): apothème h_a, arête latérale ℓ, génératrice g (rules below)
         'Quadratische Pyramide': 'Pyramide à base carrée', 'Kreiskegel': 'Cône de révolution', 'Körper': 'Solide', 'Seitenhöhe': 'Apothème',
         'Seitenkante': 'Arête latérale', 'Hilfsdreieck': 'Triangle auxiliaire', 'Grundkante $a$': 'Arête de base $a$', 'Höhe $h$': 'Hauteur $h$',
@@ -52,10 +52,10 @@ window.BuchFR && BuchFR.add('geometrie', {
         // goldenerschnitt (chapter OP): section dorée, nombre d’or, the side of the pentagon is c (côté) as in chapter 3.2
         'Ansicht': 'Vue', 'Strecke teilen': 'Partager un segment', 'Goldenes Rechteck': 'Rectangle d’or', 'Pentagramm': 'Pentagramme',
         'Golden teilen': 'Partage doré', 'Quadrate abschneiden': 'Retirer des carrés',
-        'Ganzes : größerer Teil': 'tout : grande partie', 'größerer : kleinerer Teil': 'grande : petite partie',
+        'Ganzes : größerer Teil': 'tout : grande partie', 'größerer : kleinerer Teil': 'grande : petite partie',
         'Strecke AB mit Teilungspunkt T': 'Segment [AB] avec le point de partage T',
         'Beide Verhältnisse sind gleich: goldener Schnitt, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.':
-            'Les deux rapports sont égaux : c’est la section dorée, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.',
+            'Les deux rapports sont égaux : c’est la section dorée, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.',
         'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'Déplace le point $T$ jusqu’à ce que les deux rapports soient égaux.',
         'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'Rectangle d’or découpé en carrés, avec sa spirale',
         'Regelmäßiges Fünfeck mit Pentagramm': 'Pentagone régulier avec son pentagramme', 'Seite': 'Côté',
@@ -75,8 +75,8 @@ window.BuchFR && BuchFR.add('geometrie', {
         // book fr-15 mathegy8-fr:
         // book fr-16 mathegy9-fr:
         // kreisteil (u, the German perimeter, is P in French)
-        ['Anteil am Vollkreis: $', 'Part du cercle entier : $'],
-        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Fais glisser l’extrémité de l’arc. Pour comparer, le cercle entier : $P \\approx '],
+        ['Anteil am Vollkreis: $', 'Part du cercle entier : $'],
+        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Fais glisser l’extrémité de l’arc. Pour comparer, le cercle entier : $P \\approx '],
         // pythagoras: "$a^2 \\approx 9$ und $c \\times p \\approx …" (the products are \\times already: the rule below runs first)
         ['$ und $c \\times p \\approx ', '$ et $c \\times p \\approx '], ['$ und $c \\times q \\approx ', '$ et $c \\times q \\approx '], ['$ und $p \\times q \\approx ', '$ et $p \\times q \\approx '],
         // trigo: the words in the fractions
@@ -84,8 +84,8 @@ window.BuchFR && BuchFR.add('geometrie', {
         // goldenerschnitt
         ['$\\overline{AB} = 10$ · größerer Teil $', '$AB = 10$ · grande partie $'], ['$ · kleinerer Teil $', '$ · petite partie $'],
         ['\\text{Ganzes}', '\\text{tout}'], ['\\text{größerer Teil}', '\\text{grande partie}'], ['\\text{kleinerer Teil}', '\\text{petite partie}'],
-        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $\\tfrac{d}{s} = \\Phi', ' $c$ et diagonale $d$ du pentagone régulier : $\\tfrac{d}{c} = \\Phi'],
-        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Chaque diagonale est partagée par une autre selon la section dorée : '],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $\\tfrac{d}{s} = \\Phi', ' $c$ et diagonale $d$ du pentagone régulier : $\\tfrac{d}{c} = \\Phi'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Chaque diagonale est partagée par une autre selon la section dorée : '],
         ['$= \\Phi$, und der größere Teil ist genau so lang wie die Seite.', '$= \\Phi$, et la grande partie est exactement aussi longue que le côté.'],
         // book fr-17 mathe6-fr:
         // book fr-18 mathe7-fr:
@@ -131,7 +131,7 @@ window.BuchFR && BuchFR.add('geometrie', {
         [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch \$([^$]*)\$ so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./g,
             (m, n, f) => 'Après ' + n + (n === '1' ? ' carré retiré' : ' carrés retirés') + ', le grand côté ne mesure plus que $' + f + '$ de sa longueur. Les quarts de cercle forment la <b>spirale d’or</b>.'],
         // goldenerschnitt, the pentagram: "grande partie</span> : <span …>petite partie" gets its no-break space
-        [/(<\/span>) : (<span class="g-phi">)/g, '$1 : $2'],
+        [/(<\/span>) : (<span class="g-phi">)/g, '$1 : $2'],
         // book fr-17 mathe6-fr:
         // book fr-18 mathe7-fr:
         // book fr-19 mathe8-fr:

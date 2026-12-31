@@ -112,7 +112,8 @@ try {
     const SPINE = +(pages * PER_PAGE).toFixed(6), BACK = BLEED + TW;
     const W = 2 * BACK + SPINE, H = TH + 2 * BLEED;
     const html = `<!DOCTYPE html><html lang="${T.lang}"><head><meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../fonts/orbitron.css">
+<link rel="stylesheet" href="../../fonts/raleway.css">
 <link rel="stylesheet" href="../../js/buch.css">
 <link rel="stylesheet" href="../../js/buch-titel.css">
 <style>

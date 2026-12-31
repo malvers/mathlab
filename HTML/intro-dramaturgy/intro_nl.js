@@ -29,9 +29,9 @@ Spaans 🇪🇸
 Frans 🇫🇷
 Italiaans 🇮🇹
 Portugees 🇵🇹
-Swahili 🇰🇪
 Nederlands 🇳🇱
 Turks 🇹🇷
+Oekraïens 🇺🇦
 
 #
 // alle screenshots worden getoond

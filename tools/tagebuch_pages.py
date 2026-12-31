@@ -39,6 +39,8 @@ PROJECT = 'doc-tagebuch'
 # forloop path (relative to HTML/) -> path in the mirror
 FILES = {
     'tagebuch/index.html': 'index.html',
+    'tagebuch/sw.js': 'sw.js',                            # offline shell (fast fallback to the cache, see the file)
+    'js/fast-offline-worker.js': 'js/fast-offline-worker.js',   # the strategy of sw.js (shared helper, importScripts)
     'tagebuch/sprueche.json': 'sprueche.json',            # thought of the day, the sheets with an author
     'tagebuch/sprueche-tag.json': 'sprueche-tag.json',    # thought of the day, one for every day of the year
     'tagebuch/sondertage.js': 'sondertage.js',            # the fixed special days (Oct 31, Dec 31), imported only then
@@ -51,6 +53,7 @@ FILES = {
     'svp/gdw-weisheiten.json': 'svp/gdw-weisheiten.json',
     'js/natur-bild.js': 'js/natur-bild.js',              # svp-gate.js loads it from ../js/
     'js/solita-listen.js': 'js/solita-listen.js',        # dictation
+    'js/docdo-data.js': 'js/docdo-data.js',              # DocDo's to-dos on the day pages (the tab "To-Dos")
 }
 
 # whole folders (relative to HTML/) -> folder in the mirror; hidden files are skipped
@@ -63,11 +66,18 @@ DIRS = {
     'svp/gdw': 'svp/gdw',             # thumbnails of the thought of the week - fallback when R2 does not answer
 }
 
+# the page's fonts from the site itself (HTML/fonts/, no request to Google since 25.12.2026): each family's CSS,
+# its woff2 files and licence, in fonts/ beside the page - the page's "../fonts/" becomes "fonts/" (REWRITE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'))
+from fontfiles import font_files  # noqa: E402
+FILES.update(font_files(ROOT, ['orbitron', 'im-fell-english', 'caveat', 'caveat-brush', 'pinyon-script', 'great-vibes', 'petit-formal-script', 'cinzel']))
+
 # the page sits one level deeper in forloop (HTML/tagebuch/) than in the mirror (its root);
 # (old, new, required): a required pair that no longer matches stops the script
 REWRITE = {
-    'index.html': [('../svp/', 'svp/', True), ('../js/', 'js/', True),
+    'index.html': [('../svp/', 'svp/', True), ('../js/', 'js/', True), ('../fonts/', 'fonts/', True),
                    ('../resources/favicon.svg', 'icons/grateful-favicon.svg', False)],   # the house lambda -> the app's own tab icon
+    'sw.js': [('../svp/', 'svp/', True), ('../js/', 'js/', True), ('../fonts/', 'fonts/', True)],
 }
 
 THEME = '#08142a'      # --bg of svp/svp-tokens.css, like the other Doc apps

@@ -178,12 +178,10 @@ PAGE = """<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prüfungstraining · Kapitel __K__ · __TITLE__ | Doc Alvers Mathe-Labor</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
     <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
     <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
     <link rel="stylesheet" href="../../js/buch.css">
     <script src="../../js/farbschema.js"></script>
 </head>
@@ -216,8 +214,8 @@ __BODY__
 
 <script src="../../js/labs-icons.js"></script>
 <script src="../../js/apple-emoji.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
 <script src="kapitel.js"></script>
 <script src="../../js/buch.js"></script>
 __SCRIPTS__

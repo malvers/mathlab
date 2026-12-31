@@ -67,6 +67,59 @@ final class ScaleTexts {
         return newest == null ? n : n + " · zuletzt " + Times.day(newest.time);
     }
 
+    /** The scale's factor in the settings row: "Faktor 0,80" (Scales, Doc 24.12.2026); 1,00 for the reference. */
+    static String factorChip(double factor) {
+        return "Faktor " + Scales.formatFactor(factor);
+    }
+
+    /** The one line under "WAAGEN" that says what the factor is for. */
+    static final String FACTOR_HINT = "Faktor: gleicht diese Waage an die Referenzwaage an (Widerstand × Faktor; "
+            + "Referenz = 1,00).";
+    static final String FACTOR_LABEL = "FAKTOR";
+
+    /** The dialog's title: "Faktor · <name>" or "Faktor · Ohne Namen …:E5:F6". */
+    static String factorTitle(String name, String address) {
+        return "Faktor · " + scaleTitle(name, address);
+    }
+
+    /**
+     * The dialog's text: what the factor does, how to get it, and that it applies to every weigh-in of this scale,
+     * the earlier ones too ({@code meanOhm} 0 = none measured on it yet, else the mean of its measured resistances).
+     */
+    static String factorText(int meanOhm) {
+        String mean = meanOhm > 0 ? "Diese Waage misst im Schnitt " + meanOhm + " Ω.\n\n" : "";
+        return "Gleicht diese Waage an die Referenzwaage an: DocFit rechnet mit Widerstand × Faktor. Die "
+                + "Referenzwaage behält 1,00. Faktor = Widerstand der Referenz ÷ Widerstand dieser Waage, kurz "
+                + "nacheinander gemessen (z. B. 400 Ω ÷ 500 Ω = 0,80).\n\n" + mean
+                + "Gilt für alle Messungen dieser Waage, auch die bisherigen. Der gemessene Wert bleibt gespeichert – "
+                + "1,00 stellt alles wieder her.";
+    }
+
+    static final String FACTOR_ERROR = "0,50 bis 1,50, z. B. 0,80";
+
+    /** The note after a new factor: how many weigh-ins were computed again. */
+    static String factorDone(double factor, int changed) {
+        String f = "Faktor " + Scales.formatFactor(factor);
+        if (changed == 0) return f + " gespeichert";
+        return f + " – " + (changed == 1 ? "1 Messung" : changed + " Messungen") + " neu berechnet";
+    }
+
+    /** The mean of the resistances this scale measured itself (before any factor), 0 = none. */
+    static int meanMeasuredOhm(java.util.List<java.util.List<Weighings.Weighing>> lists, String address) {
+        String a = Scales.address(address);
+        long sum = 0;
+        int n = 0;
+        if (a.isEmpty()) return 0;
+        for (java.util.List<Weighings.Weighing> l : lists) {
+            for (Weighings.Weighing w : l) {
+                if (!a.equals(w.scale) || !BodyComposition.isMeasured(w.measuredOhm())) continue;
+                sum += w.measuredOhm();
+                n++;
+            }
+        }
+        return n == 0 ? 0 : (int) Math.round((double) sum / n);
+    }
+
     /** A weigh-in that has a weight but nothing fat, water and muscle could be computed from. */
     static boolean weightOnly(Weighings.Weighing w) {
         return w != null && w.centiKg > 0 && !w.hasResistance();
@@ -155,8 +208,9 @@ final class ScaleTexts {
      */
     static String method(Weighings.Weighing measured) {
         String last = measured == null ? "Noch keine Messung mit Widerstand."
-                : "Letzter Widerstand: " + measured.ohm + " Ω (" + Times.day(measured.time) + ", "
-                + Times.clock(measured.time) + " Uhr).";
+                : "Letzter Widerstand: " + measured.ohm + " Ω" + (measured.hasRawOhm()
+                ? " – gemessen " + measured.rawOhm + " Ω, mit dem Faktor der Waage angeglichen" : "")
+                + " (" + Times.day(measured.time) + ", " + Times.clock(measured.time) + " Uhr).";
         return last + "\n\n"
                 + "Die Waage misst Gewicht und den Widerstand zwischen den Füßen. Daraus geschätzt: Körperfett nach "
                 + "Jebb 2000 (eine Formel für Fuß-zu-Fuß-Waagen), Wasser als 73 % der fettfreien Masse, Muskel nach "

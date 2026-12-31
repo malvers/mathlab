@@ -22,7 +22,8 @@ import java.util.Locale;
 /**
  * The course of a value in its detail sheet (Doc, 20.11.2026: "natürlich der Verlauf ... so wie beim Fasten"): the
  * zones of its scale as faint bands behind (φ green, λ orange, Υ red, as in the tiles), solid goal lines with their
- * labels (the waist), the points joined by a line over time, the newest one ringed, below as many dates as fit without
+ * labels (the waist), the points joined by a line over time (not across days without a measurement, History.joined),
+ * the newest one ringed, below as many dates as fit without
  * touching (History.ticks - Doc, 02.12.2026: "ein paar mehr Daten unten") and a few values at the left; from two
  * points on a row under it with lowest, highest, mean and change of the stretch. Drawn on a Canvas in Orbitron and the
  * scheme's colours - no library, no WebView. History works out the data.
@@ -153,16 +154,18 @@ final class HistoryChart extends View {
     }
 
     /**
-     * ... and its name for the readout ({@code word}, e.g. "Ø 7 Tage": a line of its own); null - the two series are
-     * one reading, written as a pair ("128/82").
+     * ... and its name for the readout ({@code word}, e.g. "⌀ 7 Tage": a line of its own); null - the two series are
+     * one reading, written as a pair ("128/82"). A named one is an average (the steps' 7-day moving average): a
+     * stronger, smooth line over the first series, without dots.
      */
     void setSecond(List<History.Point> points, int color, String word) {
         second = points == null || points.isEmpty() ? null : points;
         secondWord = word;
         float d = getResources().getDisplayMetrics().density;
         line2.setStyle(Paint.Style.STROKE);
-        line2.setStrokeWidth(2 * d);
+        line2.setStrokeWidth((word == null ? 2 : 3) * d);
         line2.setStrokeJoin(Paint.Join.ROUND);
+        line2.setStrokeCap(Paint.Cap.ROUND);
         line2.setColor(color);
         dot2.setColor(color);
         requestLayout();
@@ -309,9 +312,10 @@ final class HistoryChart extends View {
         int most = Math.max(points.size(), second == null ? 0 : second.size());
         float r = 3.5f * d;
         if (most > 1) r = Math.max(1.5f * d, Math.min(r, 0.35f * w / (most - 1)));
-        if (second != null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r);
+        if (second != null && secondWord == null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r, true);
         float[] last = tint != null ? tinted(c, points, t0, t1, lo, hi, left, top, w, h, r)
-                : series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r);
+                : series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r, true);
+        if (second != null && secondWord != null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r, false);
         c.drawCircle(last[0], last[1], r + 2 * d, ring);   // the newest
         xs = new float[points.size()];
         for (int i = 0; i < xs.length; i++) xs[i] = x(points.get(i).time, t0, t1, left, w, r);
@@ -520,23 +524,49 @@ final class HistoryChart extends View {
         return t1 == t0 ? left + w / 2 : left + r + (w - 2 * r) * (t - t0) / (float) (t1 - t0);
     }
 
-    /** One series: the line, then its points; returns where its newest point stands. */
+    /**
+     * One series: the line - broken where a day has no measurement -, then its points ({@code dots} false: an
+     * average - the line a smooth curve through its points (History.tangents) and only the points that no line
+     * touches); returns where its newest point stands.
+     */
     private float[] series(Canvas c, List<History.Point> pts, Paint ln, Paint dt, long t0, long t1, double lo, double hi,
-                           float left, float top, float w, float h, float r) {
+                           float left, float top, float w, float h, float r, boolean dots) {
         path.reset();
-        float lx = 0, ly = 0;
-        for (int i = 0; i < pts.size(); i++) {
-            History.Point p = pts.get(i);
-            float x = x(p.time, t0, t1, left, w, r);
-            float y = y(p.value, lo, hi, top, h);
-            if (i == 0) path.moveTo(x, y);
-            else path.lineTo(x, y);
-            lx = x;
-            ly = y;
+        int n = pts.size();
+        double[] px = new double[n], py = new double[n];
+        for (int i = 0; i < n; i++) {
+            px[i] = x(pts.get(i).time, t0, t1, left, w, r);
+            py[i] = y(pts.get(i).value, lo, hi, top, h);
         }
+        // each run of joined points on its own: a straight line from point to point, or the smooth curve
+        for (int a = 0, b; a < n; a = b) {
+            for (b = a + 1; b < n && joinedToPrev(pts, b); ) b++;
+            path.moveTo((float) px[a], (float) py[a]);
+            double[] m = dots ? null : History.tangents(java.util.Arrays.copyOfRange(px, a, b),
+                    java.util.Arrays.copyOfRange(py, a, b));
+            for (int i = a + 1; i < b; i++) {
+                if (m == null) {
+                    path.lineTo((float) px[i], (float) py[i]);
+                    continue;
+                }
+                double k = (px[i] - px[i - 1]) / 3;
+                path.cubicTo((float) (px[i - 1] + k), (float) (py[i - 1] + m[i - 1 - a] * k),
+                        (float) (px[i] - k), (float) (py[i] - m[i - a] * k), (float) px[i], (float) py[i]);
+            }
+        }
+        float lx = n == 0 ? 0 : (float) px[n - 1], ly = n == 0 ? 0 : (float) py[n - 1];
         c.drawPath(path, ln);
-        for (History.Point p : pts) c.drawCircle(x(p.time, t0, t1, left, w, r), y(p.value, lo, hi, top, h), r, dt);
+        for (int i = 0; i < pts.size(); i++) {
+            if (!dots && (joinedToPrev(pts, i) || joinedToPrev(pts, i + 1))) continue;
+            History.Point p = pts.get(i);
+            c.drawCircle(x(p.time, t0, t1, left, w, r), y(p.value, lo, hi, top, h), r, dt);
+        }
         return new float[]{lx, ly};
+    }
+
+    /** Whether a line leads from the point before to point {@code i}. */
+    private boolean joinedToPrev(List<History.Point> pts, int i) {
+        return i > 0 && i < pts.size() && History.joined(pts.get(i - 1).time, pts.get(i).time, tz);
     }
 
     /**
@@ -551,7 +581,7 @@ final class HistoryChart extends View {
             History.Point p = pts.get(i);
             float x = x(p.time, t0, t1, left, w, r), y = y(p.value, lo, hi, top, h);
             int col = tint.color(p.value);
-            if (i > 0) {
+            if (joinedToPrev(pts, i)) {
                 tintLine.setShader(lc == col ? null : new LinearGradient(lx, ly, x, y, lc, col, Shader.TileMode.CLAMP));
                 tintLine.setColor(col);
                 c.drawLine(lx, ly, x, y, tintLine);

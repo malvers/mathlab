@@ -29,9 +29,9 @@ Almanca 🇩🇪
 Fransızca 🇫🇷
 İtalyanca 🇮🇹
 Portekizce 🇵🇹
-Kiswahili 🇰🇪
 Hollandaca 🇳🇱
 Türkçe 🇹🇷
+Ukraynaca 🇺🇦
 
 #
 // tüm ekran görüntüleri gösterilir

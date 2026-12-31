@@ -124,8 +124,8 @@ const BOOK_WORDS = {
     // the French editions (package FR0, 22.10.2026); desc as tools/buch-en/wrap.py --lang fr writes it; colon: a no-break
     // space before the colon of the chapter card title ("Chapitre 2 : Équations, formules, figures")
     fr: { tagline: (n) => `Manuel interactif / ${n} chapitres`, coverAlt: 'couverture du manuel interactif', chapter: 'Chapitre',
-        chapterAlt: 'aperçu du manuel interactif', locale: 'fr_FR', colon: '\u00a0:',
-        desc: (c, B) => `${c.sub}. Chapitre ${c.k} du manuel interactif ${B.title}\u00a0: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.` },    // the Swahili editions for Kenya (package SW0, 03.11.2026); desc as tools/buch-en/wrap.py --lang sw writes it
+        chapterAlt: 'aperçu du manuel interactif', locale: 'fr_FR', colon: '\u202f:',
+        desc: (c, B) => `${c.sub}. Chapitre ${c.k} du manuel interactif ${B.title}\u202f: explications, exemples, exercices sur trois niveaux, autoévaluations et laboratoires à essayer.` },    // the Swahili editions for Kenya (package SW0, 03.11.2026); desc as tools/buch-en/wrap.py --lang sw writes it
     sw: { tagline: (n) => `Kitabu shirikishi cha kiada / sura ${n}`, coverAlt: 'jalada la kitabu shirikishi cha kiada', chapter: 'Sura',
         chapterAlt: 'onyesho kutoka kitabu shirikishi cha kiada', locale: 'sw_KE',
         desc: (c, B) => `${c.sub}. Sura ya ${c.k} ya kitabu shirikishi cha kiada ${B.title}: maelezo, mifano, mazoezi ya viwango vitatu, majaribio ya kujipima na maabara ya kujaribu.` },
@@ -139,7 +139,14 @@ const BOOK_WORDS = {
         desc: (c, B) => `${c.sub}. Hoofdstuk ${c.k} van het interactieve leerboek ${B.title}: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.` },
     tr: { tagline: (n) => `Etkileşimli ders kitabı / ${n} bölüm`, coverAlt: 'etkileşimli ders kitabının kapağı', chapter: 'Bölüm',
         chapterAlt: 'etkileşimli ders kitabından önizleme', locale: 'tr_TR',
-        desc: (c, B) => `${c.sub}. Bölüm ${c.k}, etkileşimli ders kitabı ${B.title}: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.` },
+        desc: (c, B) => `${c.sub}. Bölüm ${c.k}, etkileşimli ders kitabı ${B.title}: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.` },    // the Ukrainian editions (package UK0, 20.12.2026); desc as tools/buch-en/wrap.py --lang uk writes it
+    uk: { tagline: (n) => `Інтерактивний підручник / розділів: ${n}`, coverAlt: 'обкладинка інтерактивного підручника', chapter: 'Розділ',
+        chapterAlt: 'фрагмент інтерактивного підручника', locale: 'uk_UA',
+        desc: (c, B) => `${c.sub}. Розділ ${c.k} інтерактивного підручника ${B.title}: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.` },
+    // the Dari editions (package PRS0, 25.12.2026, Afghan Persian, right to left); desc as tools/buch-en/wrap.py --lang prs
+    prs: { tagline: (n) => `کتاب درسی تعاملی / ${n} فصل`, coverAlt: 'جلد کتاب درسی تعاملی', chapter: 'فصل',
+        chapterAlt: 'نمایی از کتاب درسی تعاملی', locale: 'fa_AF',
+        desc: (c, B) => `${c.sub}. فصل ${c.k} کتاب درسی تعاملی ${B.title}: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.` },
     // the Chinese pilot edition (package ZH0, 20.12.2026, Mainland China); desc as tools/buch-en/wrap.py --lang zh writes it;
     // no cards made yet (pilot, not public); the card title "第 3.3 章：二次函数与一元二次方程" (chapterSuffix, a full-width colon without a space)
     zh: { tagline: (n) => `互动教科书 / 共 ${n} 章`, coverAlt: '互动教科书的封面', chapter: '第', chapterSuffix: ' 章',
@@ -160,7 +167,7 @@ function readBooks() {
         const B = win.BUCH;
         if (!B || !B.chapters) continue;
         // the English, Spanish, Italian, French, Swahili, Portuguese, Dutch and Turkish editions (kapitel.js lang: 'en' / 'es' / 'it' / 'fr' /
-        // 'sw' / 'pt' / 'nl' / 'tr') get their card texts
+        // 'sw' / 'pt' / 'nl' / 'tr' / 'uk') get their card texts
         // in their own language
         // (Doc, 12.10.2026: "Bitte stell sicher, dass alle Bücher auch eine Vorschau haben")
         const lang = B.lang || 'de';
@@ -409,6 +416,7 @@ async function renderCard(browser, lab, shotFile) {
             shot: shotFile ? dataUri(shotFile, 'image/png') : null,
             full: !!(lab.deck || lab.hero),       // the title slide carries its own title: no text panel
             bare: !!lab.hero,                     // a page that is no lab: not even the wordmark
+            rtl: lab.lang === 'prs',              // Dari editions (package PRS0): the card text right to left
             // favicon-live.png: in the repo favicon.png is the red local icon (27.10.2026)
             logo: dataUri(path.join(HTML, 'resources', 'favicon-live.png'), 'image/png'),
         });

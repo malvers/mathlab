@@ -9,7 +9,7 @@ window.BUCH = {
     title: 'Mathématiques · Berufliches Gymnasium 12 · Leistungskurs',
     short: 'Mathématiques 12 LK',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 12e année, Leistungskurs (cours approfondi), Saxe : variables aléatoires discrètes avec fonction de répartition et loi binomiale, calcul différentiel des limites et de la continuité aux règles du produit et de la chaîne, jusqu’à la régression et aux problèmes d’optimisation, géométrie vectorielle dans l’espace, avec des démonstrations, des laboratoires, des graphiques 3D et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Berufliches Gymnasium (lycée allemand à orientation professionnelle), 12e année, Leistungskurs (cours approfondi), Saxe : variables aléatoires discrètes avec fonction de répartition et loi binomiale, calcul différentiel des limites et de la continuité aux règles du produit et de la chaîne, jusqu’à la régression et aux problèmes d’optimisation, géométrie vectorielle dans l’espace, avec des démonstrations, des laboratoires, des graphiques 3D et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Probabilités conditionnelles',
           sub: 'Arbres pondérés, tableaux croisés, formule de Bayes, indépendance', when: 'Août · septembre', ustd: 8 },

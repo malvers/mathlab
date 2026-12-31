@@ -9,7 +9,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 5',
     short: 'Mathématiques GY 5',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 5e année, Saxe : grands nombres, arrondir, propriétés des opérations, puissances, diviseurs et nombres premiers, fractions, nombres décimaux et pourcentages, coordonnées, angles, symétries, rectangles et pavés droits, grandeurs de la vie quotidienne et nombres des Égyptiens, des Romains et des Mayas, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand qui mène à l’Abitur), 5e année, Saxe : grands nombres, arrondir, propriétés des opérations, puissances, diviseurs et nombres premiers, fractions, nombres décimaux et pourcentages, coordonnées, angles, symétries, rectangles et pavés droits, grandeurs de la vie quotidienne et nombres des Égyptiens, des Romains et des Mayas, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Grands nombres',
           sub: 'Tableau de numération, droite graduée, estimer, arrondir, comparer et ranger', when: 'Août · septembre', ustd: 8 },

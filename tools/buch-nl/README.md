@@ -13,7 +13,8 @@ single source. The terms are in `woordenlijst.md`.
   project (P), samenvatting (S), toets (T).
 - **Dutch school notation** (Doc: "lokal bitte immer"), in the pages and, through `js/buch-nl.js` and the module files,
   in the widgets:
-  - numbers with a decimal comma as in German (`data-ans` keep their values), percent without a space (`30%`), money
+  - numbers with a decimal comma as in German (`data-ans` keep their values), percent without a space (`30%`), thousands with a dot `10.000`
+    also in TeX (Doc/Marie 30.12.2026), money
     `€ 4` with the sign in front (after a formula: "euro");
   - points `P(2, 3)`, with a decimal comma `P(1,5; 2)`; intervals `[1, 2]`, open ends with angle brackets `⟨1, 2⟩`,
     `[0, →⟩` (TeX `\langle`, `\rightarrow`); domain `D_f`, range `B_f`; the solution set `V` (oplossingsverzameling);

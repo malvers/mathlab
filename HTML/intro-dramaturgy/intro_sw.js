@@ -29,9 +29,9 @@ Kihispania 🇪🇸
 Kifaransa 🇫🇷
 Kiitaliano 🇮🇹
 Kireno 🇵🇹
-Kiswahili 🇰🇪
 Kiholanzi 🇳🇱
 Kituruki 🇹🇷
+Kiukreni 🇺🇦
 
 #
 // picha zote za skrini zinaonyeshwa

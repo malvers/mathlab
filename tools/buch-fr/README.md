@@ -18,7 +18,8 @@ English or Spanish edition of the same book only to see which German strings the
 
 - Standard French of France, the pupil is addressed with **tu**. Real accents and ligatures (é è ê à â ç ô û î ï œ), the
   typographic apostrophe ’ in the pages and in the dictionaries.
-- French punctuation: a no-break space (U+00A0, the character itself) before `: ; ! ?` and inside « ». Never inside `$…$`.
+- French punctuation: the narrow no-break space (U+202F, the character itself) before `: ; ! ?`, inside « », before `%` and
+  between the groups of thousands (Doc/Marie 30.12.2026; until then U+00A0). Never inside `$…$`.
 - Numbers like German: decimal comma, `data-ans` exactly as in the German book. Points and intervals the French school
   way, always a semicolon: `A(2\,;\,3)`, `P(1{,}5\,;\,2)`, `[0\,;\,1]`, `]a\,;\,b[` in TeX, `A(2 ; 3)` in plain text. The
   exact rule and what the engine does with `\mid`: `glossaire.md`, section 4.
@@ -47,7 +48,7 @@ English or Spanish edition of the same book only to see which German strings the
 - **`js/buch.js`:** `Buch.lang` = `'de' | 'en' | 'es' | 'it' | 'fr'`, `Buch.t(de, en, es, it, fr)` (a missing French falls
   back to German), `Buch.en` is true only for English, so every `B.en` in the widget modules keeps the German number style.
 - **Speech:** "Signaler une erreur" dictates in `fr-FR`, the finish word is "j'ai fini". Solita stays German.
-- **Link previews:** `tools/og-preview/make-og.mjs` has the French card words (`fr_FR`, a no-break space before the colon
+- **Link previews:** `tools/og-preview/make-og.mjs` has the French card words (`fr_FR`, a narrow no-break space U+202F before the colon
   of the chapter card title).
 
 ## Tools (the English ones with a language switch)

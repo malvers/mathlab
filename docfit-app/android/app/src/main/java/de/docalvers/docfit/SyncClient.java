@@ -148,6 +148,18 @@ final class SyncClient {
         if (r.status / 100 != 2) throw failure(r);
     }
 
+    /**
+     * Whether the table has these columns ("raw_ohm,scale"): a select naming them answers 200 when they are there and
+     * 400 (PostgREST: column does not exist) or 404 (no table) when not. Anything else - no network, a server error -
+     * throws: then it is not known this time.
+     */
+    static boolean hasColumns(Session s, String table, String columns) throws Failure {
+        Response r = call("GET", "/rest/v1/" + table + "?select=" + columns + "&limit=1", s.access, null, null);
+        if (r.status / 100 == 2) return true;
+        if (r.status == 400 || r.status == 404) return false;
+        throw failure(r);
+    }
+
     /** Every row of a table changed after the given moment (ms; 0 = all), oldest change first, page by page. */
     static List<JSONObject> changedSince(Session s, String table, long afterMs) throws Failure {
         List<JSONObject> out = new ArrayList<>();

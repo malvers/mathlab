@@ -12,14 +12,14 @@
 .b-titel-art { position: absolute; inset: 0; }
 .b-titel-art svg { width: 100%; height: 100%; display: block; }
 .b-titel-top {
-    position: absolute; left: 9%; right: 8%; top: 5.5%; display: flex; align-items: center; gap: 10px;
+    position: absolute; inset-inline: 9% 8%; top: 5.5%; display: flex; align-items: center; gap: 10px;
     font-family: 'Orbitron', sans-serif; font-size: clamp(0.5rem, 1.6vw, 0.72rem); letter-spacing: 2px; color: rgba(255, 255, 255, 0.82);
 }
 .b-titel-top .b-logo { width: 26px; height: 26px; }
 /* the flag of an edition in another language, top right in the cover's head (Doc, 10.10.2026: "mach auf das cover oben
  * rechts die british flag") - <span class="b-titel-flag b-titel-flag-gb" role="img" aria-label="English edition"> */
 .b-titel-flag {
-    margin-left: auto; flex: none; width: 13%; min-width: 30px; aspect-ratio: 2 / 1; border-radius: 2px;
+    margin-inline-start: auto; flex: none; width: 13%; min-width: 30px; aspect-ratio: 2 / 1; border-radius: 2px;
     background: center / 100% 100% no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.45);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -46,11 +46,21 @@
 /* Turkey (package arch3, 08.11.2026): red with the white crescent and star in the proportions of the flag law (G = 30),
  * the field a little longer to fill the 2 : 1 box; <span class="b-titel-flag b-titel-flag-tr" role="img" aria-label="Türkçe baskı"> */
 .b-titel-flag-tr { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2060%2030%22%3E%3Cpath%20d=%22M0,0h60v30H0z%22%20fill=%22%23E30A17%22/%3E%3Ccircle%20cx=%2215%22%20cy=%2215%22%20r=%227.5%22%20fill=%22%23FFFFFF%22/%3E%3Ccircle%20cx=%2216.875%22%20cy=%2215%22%20r=%226%22%20fill=%22%23E30A17%22/%3E%3Cpath%20d=%22M18.12,15L20.72,14.16L20.72,11.43L22.32,13.64L24.91,12.8L23.31,15L24.91,17.2L22.32,16.36L20.72,18.57L20.72,15.84Z%22%20fill=%22%23FFFFFF%22/%3E%3C/svg%3E"); }
+/* Ukraine (package UK0, 20.12.2026): blue over yellow in two horizontal bands (#0057B7, #FFD700), stretched to the 2 : 1 box;
+ * <span class="b-titel-flag b-titel-flag-uk" role="img" aria-label="Українське видання"> */
+.b-titel-flag-uk { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2060%2030%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0,0h60v15H0z%22%20fill=%22%230057B7%22/%3E%3Cpath%20d=%22M0,15h60v15H0z%22%20fill=%22%23FFD700%22/%3E%3C/svg%3E"); }
+/* Dari (package PRS0, 25.12.2026): no flag - a flag of Afghanistan is a political statement today, so the edition is named
+ * in words in the place of the flag, a small gold-rimmed label: <span class="b-titel-ed">نسخهٔ دری</span> */
+.b-titel-ed {
+    margin-inline-start: auto; flex: none; padding: 0.15em 0.7em 0.2em; border-radius: 3px; white-space: nowrap;
+    font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.25em; letter-spacing: 0; color: rgb(245, 194, 66);
+    box-shadow: 0 0 0 1px rgba(245, 194, 66, 0.6), 0 4px 14px rgba(0, 0, 0, 0.45);
+}
 /* China (package ZH0, 20.12.2026): red with the five yellow stars on the grid of the flag law (30 × 20, scaled 1.5),
  * each small star pointing at the big one, the field a little longer to fill the 2 : 1 box;
  * <span class="b-titel-flag b-titel-flag-cn" role="img" aria-label="中文版"> */
 .b-titel-flag-cn { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2060%2030%22%3E%3Cpath%20d=%22M0,0h60v30H0z%22%20fill=%22%23EE1C25%22/%3E%3Cpath%20d=%22M7.50,3.00L8.51,6.11L11.78,6.11L9.13,8.03L10.15,11.14L7.50,9.22L4.85,11.14L5.87,8.03L3.22,6.11L6.49,6.11ZM13.71,3.77L14.43,2.95L13.87,2.02L14.87,2.44L15.59,1.62L15.49,2.71L16.49,3.13L15.43,3.38L15.34,4.46L14.78,3.53ZM16.52,6.21L17.49,5.73L17.34,4.65L18.10,5.44L19.08,4.96L18.57,5.92L19.33,6.70L18.25,6.51L17.74,7.48L17.59,6.40ZM16.56,10.09L17.65,10.05L17.95,9.00L18.32,10.02L19.41,9.99L18.55,10.66L18.92,11.68L18.02,11.07L17.16,11.74L17.46,10.70ZM13.83,12.56L14.85,12.95L15.53,12.10L15.48,13.19L16.50,13.57L15.45,13.86L15.40,14.95L14.80,14.04L13.75,14.32L14.43,13.47Z%22%20fill=%22%23FFFF00%22/%3E%3C/svg%3E"); }
-.b-titel-main { position: absolute; left: 9%; right: 8%; top: 15%; }
+.b-titel-main { position: absolute; inset-inline: 9% 8%; top: 15%; }
 .b-titel-kicker { margin: 0 0 6px; font-family: 'Orbitron', sans-serif; font-size: clamp(0.5rem, 1.5vw, 0.7rem); letter-spacing: 3px; color: rgb(245, 194, 66); }
 .b-titel h1 {
     margin: 0; font-family: 'Orbitron', sans-serif; font-weight: 700; line-height: 1.02; letter-spacing: 1px;
@@ -66,7 +76,7 @@
  * KDP wants the name exactly as in the title data: "Dr. Michael R. Alvers". */
 .b-titel-sub::after { content: "Dr. Michael R. Alvers"; display: block; margin-top: 1.6em; font-size: 0.82em; letter-spacing: 2px; color: #fff; }
 .b-titel-foot {
-    position: absolute; left: 9%; right: 8%; bottom: 4.5%; display: flex; justify-content: space-between; gap: 10px;
+    position: absolute; inset-inline: 9% 8%; bottom: 4.5%; display: flex; justify-content: space-between; gap: 10px;
     padding-top: 10px; border-top: 1px solid rgba(245, 194, 66, 0.45);
     font-family: 'Orbitron', sans-serif; font-size: clamp(0.45rem, 1.3vw, 0.6rem); letter-spacing: 1.4px; color: rgba(255, 255, 255, 0.72);
 }

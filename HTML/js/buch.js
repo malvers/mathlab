@@ -25,9 +25,18 @@
  * arch3, 08.11.2026): t(de, en, es, it, fr, sw, pt, nl, tr) picks the seventh, eighth or ninth word (a missing one falls
  * back to German); all three keep the decimal comma (Buch.dot stays false), the widget modules are translated by
  * js/buch-pt.js, js/buch-nl.js, js/buch-tr.js. Turkish capitals go through toLocaleUpperCase('tr-TR') (i → İ).
- * Chinese editions (buch/<book>-zh/, <html lang="zh-CN">, package ZH0, 20.12.2026, Mainland China, simplified characters):
- * t(de, en, es, it, fr, sw, pt, nl, tr, zh) picks the tenth word (a missing one falls back to German); numbers get a
- * decimal point as Chinese schools write it (Buch.dot), the widget modules are translated by js/buch-zh.js.
+ * Ukrainian editions (buch/<book>-uk/, <html lang="uk">, package UK0, 20.12.2026): t(de, en, es, it, fr, sw, pt, nl, tr, uk)
+ * picks the tenth word (a missing one falls back to German); the decimal comma stays (Buch.dot false), tg/ctg/arctg in the
+ * formulas through KaTeX macros (MATH_OPTS), the widget modules are translated by js/buch-uk.js (tools/buch-uk/README.md).
+ * Dari editions (Afghan Persian, ISO 639-3 prs; buch/<book>-prs/, <html lang="fa-AF" dir="rtl">, package PRS0, 25.12.2026):
+ * t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs) picks the eleventh word (a missing one falls back to German); the decimal
+ * comma stays (Buch.dot false), × for every \cdot through a KaTeX macro, the digits are written 0-9 and shown as Persian
+ * digits by the font (js/buch-prs.css), the page runs right to left while formulas and widgets stay left to right; the
+ * widget modules are translated by js/buch-prs.js (tools/buch-prs/README.md).
+ * Chinese editions (buch/<book>-zh/, <html lang="zh-CN">, package ZH0, 20.12.2026, Mainland China, simplified
+ * characters; a pilot, not public): t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs, zh) picks the twelfth word (a missing one falls
+ * back to German); numbers get a decimal point as Chinese schools write it (Buch.dot), a short formula and the full-width
+ * sign after it are glued together (glue), the widget modules are translated by js/buch-zh.js (tools/buch-zh/README.md).
  */
 (function () {
     'use strict';
@@ -38,17 +47,23 @@
     // and French editions (Doc, 22.10.2026: "mach die Übersetzung der Bücher in Französisch"): Buch.lang = … | 'fr'
     // and Swahili editions for Kenya (Doc, 03.11.2026: "übersetz mal bitte BGY11 in Suaheli (Kenia)"): Buch.lang = … | 'sw'
     // and Portuguese (Portugal), Dutch and Turkish editions (package arch3, 08.11.2026): Buch.lang = … | 'pt' | 'nl' | 'tr'
+    // and Ukrainian editions (package UK0, 20.12.2026: "starte mit Ukrainisch … es geht ja um die Kinder"): Buch.lang = … | 'uk'
+    // and Dari editions for the girls of Afghanistan (package PRS0, 25.12.2026: "als Symbol würde ich das auf jeden Fall machen"):
+    // Buch.lang = … | 'prs' - the page says lang="fa-AF" (Dari has no two-letter code of its own; prs is the ISO 639-3 code)
     // and a Chinese pilot edition (package ZH0, 20.12.2026, Mainland China, <html lang="zh-CN">): Buch.lang = … | 'zh'
     const LANG = /^en/i.test(document.documentElement.lang || '') ? 'en' : /^es/i.test(document.documentElement.lang || '') ? 'es' : /^it/i.test(document.documentElement.lang || '') ? 'it' :
         /^fr/i.test(document.documentElement.lang || '') ? 'fr' : /^sw/i.test(document.documentElement.lang || '') ? 'sw' :
         /^pt/i.test(document.documentElement.lang || '') ? 'pt' : /^nl/i.test(document.documentElement.lang || '') ? 'nl' : /^tr/i.test(document.documentElement.lang || '') ? 'tr' :
-        /^zh/i.test(document.documentElement.lang || '') ? 'zh' : 'de';
-    const EN = LANG === 'en', ES = LANG === 'es', IT = LANG === 'it', FR = LANG === 'fr', SW = LANG === 'sw', PT = LANG === 'pt', NL = LANG === 'nl', TR = LANG === 'tr', ZH = LANG === 'zh';
+        /^uk/i.test(document.documentElement.lang || '') ? 'uk' : /^(fa-AF|prs)\b/i.test(document.documentElement.lang || '') ? 'prs' : /^zh/i.test(document.documentElement.lang || '') ? 'zh' : 'de';
+    const EN = LANG === 'en', ES = LANG === 'es', IT = LANG === 'it', FR = LANG === 'fr', SW = LANG === 'sw', PT = LANG === 'pt', NL = LANG === 'nl', TR = LANG === 'tr', UK = LANG === 'uk', PRS = LANG === 'prs', ZH = LANG === 'zh';
     // the decimal point: English, Swahili as Kenyan schools write it (0.5 · 10,000 · 30%), and Chinese (0.5 · 10 000 · 30%)
     const DOT = EN || SW || ZH;
-    // a word without its Spanish (Italian, French, Swahili, Portuguese, Dutch, Turkish, Chinese) falls back to German, never to English
-    const t = (de, en, es, it, fr, sw, pt, nl, tr, zh) => EN ? en : ES && es !== undefined ? es : IT && it !== undefined ? it : FR && fr !== undefined ? fr : SW && sw !== undefined ? sw :
-        PT && pt !== undefined ? pt : NL && nl !== undefined ? nl : TR && tr !== undefined ? tr : ZH && zh !== undefined ? zh : de;
+    // a word without its Spanish (Italian, French, Swahili, Portuguese, Dutch, Turkish) falls back to German, never to English
+    const t = (de, en, es, it, fr, sw, pt, nl, tr, uk, prs, zh) => EN ? en : ES && es !== undefined ? es : IT && it !== undefined ? it : FR && fr !== undefined ? fr : SW && sw !== undefined ? sw :
+        PT && pt !== undefined ? pt : NL && nl !== undefined ? nl : TR && tr !== undefined ? tr : UK && uk !== undefined ? uk : PRS && prs !== undefined ? prs : ZH && zh !== undefined ? zh : de;
+    // right to left (Dari): "back" points to the right, "next" to the left - arrows are not mirrored by the browser
+    const RTL = document.documentElement.dir === 'rtl';
+    const BACK = RTL ? '→' : '←', NEXT = RTL ? '←' : '→';
     // capitals: Turkish has a dotted capital İ for i and a dotless I for ı ("Bölüm" → "BÖLÜM", "içindekiler" → "İÇİNDEKİLER")
     const upper = s => TR ? String(s).toLocaleUpperCase('tr-TR') : String(s).toUpperCase();
 
@@ -117,6 +132,9 @@
     function parseAnswer(raw) {
         if (raw == null) return NaN;
         let s = String(raw).trim().replace(/[≈~\s]/g, '').replace(/−/g, '-');
+        // a Dari (Persian or Arabic) keyboard types its own digits ۰–۹ / ٠–٩, the decimal mark ٫, the thousands mark ٬ and ٪
+        s = s.replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x0660)
+            .replace(/\u066B/g, ',').replace(/[\u066C\u200E\u200F]/g, '').replace(/\u066A/g, '%');
         if (!s) return NaN;
         // what pupils write around the number: "x = 5", "+24", "€40", "60°", "40 €", "12 cm²", "80 km/h" - the number
         // counts, not its unit (second check of 12.10.2026, note X1: correct answers with a unit were marked wrong)
@@ -124,7 +142,7 @@
         let percent = false;
         if (s.endsWith('%')) { percent = true; s = s.slice(0, -1); }
         else if (s.startsWith('%')) { percent = true; s = s.slice(1); }   // Turkish writes the sign first: "%30" (Arf, 08.11.2026)
-        const unit = s.match(/^(.*\d)([a-zA-ZäöüÄÖÜß°€²³µ\/.]{1,12})$/);
+        const unit = s.match(/^(.*\d)([a-zA-ZäöüÄÖÜß°€²³µ\/.\u0621-\u064A\u067E-\u06D5\u200C]{1,16})$/);   // also a Dari unit (۵ متر)
         if (unit && !/^e-?\d/i.test(unit[2])) s = unit[1];
         if (DOT && /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');  // English (and Kenyan) "1,500" is fifteen hundred
         s = s.replace(/,/g, '.');
@@ -136,6 +154,14 @@
         return percent ? v / 100 : v;
     }
     function matches(raw, expected, tol) {
+        if (matchOne(raw, expected, tol)) return true;
+        // the comma languages write thousands with a dot ("1.000", "4.026.599" - German, Dutch, Turkish pages): that
+        // reading counts too, but only as a second try, so "1.5" for 1,5 still works. Not for a leading 0 ("0.125")
+        const t = String(raw == null ? '' : raw).trim();
+        return !DOT && /(?:^|[^\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])/.test(t) &&
+            matchOne(t.replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1'), expected, tol);
+    }
+    function matchOne(raw, expected, tol) {
         const v = parseAnswer(raw), e = parseAnswer(expected);
         if (isNaN(v) || isNaN(e)) return false;
         if (tol == null) tol = (Number.isInteger(e) && !String(expected).includes('/')) ? 0 : 0.005;
@@ -170,6 +196,12 @@
         ],
         throwOnError: false
     };
+    // Ukrainian editions (package UK0): the trigonometric functions as Ukrainian schools write them - tg, ctg, arctg - so a
+    // German \tan in a chapter or a widget shows "tg" without anyone changing the TeX (tools/buch-uk/notatsiya.md)
+    // Dari editions (package PRS0): Afghan school books multiply with × (and divide with ÷, written in the chapters)
+    if (PRS) MATH_OPTS.macros = { '\\cdot': '\\times' };
+    if (UK) MATH_OPTS.macros = { '\\tan': '\\operatorname{tg}', '\\cot': '\\operatorname{ctg}', '\\arctan': '\\operatorname{arctg}',
+        '\\arccot': '\\operatorname{arcctg}' };
     function math(el) {
         if (!el) return;
         if (typeof window.renderMathInElement === 'function') {
@@ -216,8 +248,8 @@
                 lvl.className = 'b-lvl'; lvl.dataset.lvl = task.dataset.lvl || '1';
                 lvl.title = (EN ? ['', 'Basic', 'Intermediate', 'Advanced'] : ES ? ['', 'Básico', 'Intermedio', 'Avanzado'] : IT ? ['', 'Base', 'Intermedio', 'Avanzato'] :
                     FR ? ['', 'Base', 'Intermédiaire', 'Avancé'] : SW ? ['', 'Msingi', 'Kati', 'Juu'] :
-                    PT ? ['', 'Básico', 'Intermédio', 'Avançado'] : NL ? ['', 'Basis', 'Gemiddeld', 'Gevorderd'] : TR ? ['', 'Temel', 'Orta', 'İleri'] : ZH ? ['', '基础', '中等', '拓展'] : ['', 'Grundlage', 'Mittel', 'Anspruchsvoll'])[+lvl.dataset.lvl] || '';
-                lvl.setAttribute('aria-label', t('Niveau: ', 'Level: ', 'Nivel: ', 'Livello: ', 'Niveau : ', 'Kiwango: ', 'Nível: ', 'Niveau: ', 'Seviye: ', '难度：') + lvl.title);
+                    PT ? ['', 'Básico', 'Intermédio', 'Avançado'] : NL ? ['', 'Basis', 'Gemiddeld', 'Gevorderd'] : TR ? ['', 'Temel', 'Orta', 'İleri'] : UK ? ['', 'Базовий', 'Середній', 'Високий'] : ZH ? ['', '基础', '中等', '拓展'] : ['', 'Grundlage', 'Mittel', 'Anspruchsvoll'])[+lvl.dataset.lvl] || '';
+                lvl.setAttribute('aria-label', t('Niveau: ', 'Level: ', 'Nivel: ', 'Livello: ', 'Niveau : ', 'Kiwango: ', 'Nível: ', 'Niveau: ', 'Seviye: ', 'Рівень: ', 'سطح: ', '难度：') + lvl.title);
                 head.appendChild(lvl);
                 task.insertBefore(head, q);
                 if (q) head.appendChild(q);
@@ -225,7 +257,7 @@
                 const acts = document.createElement('div');
                 acts.className = 'b-acts';
                 task.insertBefore(acts, hint || sol);
-                [[hint, t('Tipp', 'Hint', 'Pista', 'Suggerimento', 'Indice', 'Dokezo', 'Dica', 'Tip', 'İpucu', '提示'), 'b-hintbtn'], [sol, t('Lösung', 'Solution', 'Solución', 'Soluzione', 'Solution', 'Suluhisho', 'Solução', 'Oplossing', 'Çözüm', '解答'), '']].forEach(([box, label, cls]) => {
+                [[hint, t('Tipp', 'Hint', 'Pista', 'Suggerimento', 'Indice', 'Dokezo', 'Dica', 'Tip', 'İpucu', 'Підказка', 'رهنمایی', '提示'), 'b-hintbtn'], [sol, t('Lösung', 'Solution', 'Solución', 'Soluzione', 'Solution', 'Suluhisho', 'Solução', 'Oplossing', 'Çözüm', 'Розв’язання', 'حل', '解答'), '']].forEach(([box, label, cls]) => {
                     if (!box) return;
                     box.classList.add('b-reveal');
                     const b = document.createElement('button');
@@ -260,7 +292,7 @@
             const isHint = box.classList.contains('b-hint');
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'b-btn' + (isHint ? ' b-hintbtn' : '');
-            b.textContent = isHint ? t('Tipp', 'Hint', 'Pista', 'Suggerimento', 'Indice', 'Dokezo', 'Dica', 'Tip', 'İpucu', '提示') : t('Lösung zeigen', 'Show solution', 'Ver solución', 'Mostra la soluzione', 'Voir la solution', 'Onyesha suluhisho', 'Ver solução', 'Oplossing tonen', 'Çözümü göster', '查看解答');
+            b.textContent = isHint ? t('Tipp', 'Hint', 'Pista', 'Suggerimento', 'Indice', 'Dokezo', 'Dica', 'Tip', 'İpucu', 'Підказка', 'رهنمایی', '提示') : t('Lösung zeigen', 'Show solution', 'Ver solución', 'Mostra la soluzione', 'Voir la solution', 'Onyesha suluhisho', 'Ver solução', 'Oplossing tonen', 'Çözümü göster', 'Показати розв’язання', 'نمایش حل', '查看解答');
             b.addEventListener('click', () => b.classList.toggle('open', box.classList.toggle('open')));
             acts.appendChild(b);
         });
@@ -314,7 +346,7 @@
                 if (q.dataset.ans == null) return;
                 if (PRINT) {                                                       // paper: a line to write on
                     const line = document.createElement('div');
-                    line.className = 'b-answer'; line.textContent = (q.dataset.label || t('Ergebnis', 'Answer', 'Resultado', 'Risultato', 'Résultat', 'Jibu', 'Resultado', 'Antwoord', 'Sonuç', '答案')) + ':';
+                    line.className = 'b-answer'; line.textContent = (q.dataset.label || t('Ergebnis', 'Answer', 'Resultado', 'Risultato', 'Résultat', 'Jibu', 'Resultado', 'Antwoord', 'Sonuç', 'Відповідь', 'جواب', '答案')) + ':';
                     q.insertBefore(line, sol || null);
                     return;
                 }
@@ -322,9 +354,9 @@
                 row.className = 'b-ask';
                 const inId = 'b-in-' + id + '-' + i;
                 row.innerHTML =
-                    '<label for="' + inId + '">' + (q.dataset.label || t('Ergebnis', 'Answer', 'Resultado', 'Risultato', 'Résultat', 'Jibu', 'Resultado', 'Antwoord', 'Sonuç', '答案')) + '</label>' +
-                    '<input class="b-in" id="' + inId + '" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + (q.dataset.ph || t('z. B. 3/10', 'e.g. 3/10', 'p. ej. 3/10', 'per es. 3/10', 'p. ex. 3/10', 'k.m. 3/10', 'p. ex. 3/10', 'bijv. 3/10', 'örn. 3/10', '例如 3/10')) + '">' +
-                    '<button type="button" class="b-btn">' + t('Prüfen', 'Check', 'Comprobar', 'Verifica', 'Vérifier', 'Kagua', 'Verificar', 'Controleren', 'Kontrol et', '检查') + '</button>' +
+                    '<label for="' + inId + '">' + (q.dataset.label || t('Ergebnis', 'Answer', 'Resultado', 'Risultato', 'Résultat', 'Jibu', 'Resultado', 'Antwoord', 'Sonuç', 'Відповідь', 'جواب', '答案')) + '</label>' +
+                    '<input class="b-in" id="' + inId + '" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + (q.dataset.ph || t('z. B. 3/10', 'e.g. 3/10', 'p. ej. 3/10', 'per es. 3/10', 'p. ex. 3/10', 'k.m. 3/10', 'p. ex. 3/10', 'bijv. 3/10', 'örn. 3/10', 'напр. 3/10', 'مثلاً 3/10', '例如 3/10')) + '">' +
+                    '<button type="button" class="b-btn">' + t('Prüfen', 'Check', 'Comprobar', 'Verifica', 'Vérifier', 'Kagua', 'Verificar', 'Controleren', 'Kontrol et', 'Перевірити', 'بررسی', '检查') + '</button>' +
                     '<span class="b-fb" aria-live="polite"></span>';
                 q.insertBefore(row, sol || null);
                 const input = row.querySelector('input'), btn = row.querySelector('button'), fb = row.querySelector('.b-fb');
@@ -333,16 +365,16 @@
                     const ok = matches(input.value, q.dataset.ans, q.dataset.tol != null ? parseFloat(q.dataset.tol) : null);
                     input.classList.toggle('ok', ok); input.classList.toggle('bad', !ok);
                     fb.className = 'b-fb ' + (ok ? 'ok' : 'bad');
-                    if (ok) { fb.innerHTML = ICON.ok + t(' richtig', ' correct', ' correcto', ' corretto', ' correct', ' sahihi', ' certo', ' goed', ' doğru', ' 正确'); solved(input.value); dbg('check ' + sk + ' ok'); return; }
+                    if (ok) { fb.innerHTML = ICON.ok + t(' richtig', ' correct', ' correcto', ' corretto', ' correct', ' sahihi', ' certo', ' goed', ' doğru', ' правильно', ' درست است', ' 正确'); solved(input.value); dbg('check ' + sk + ' ok'); return; }
                     tries++;
-                    fb.innerHTML = ICON.bad + (tries >= 2 && sol ? t(' noch nicht – schau dir die Lösung an', ' not yet – have a look at the solution', ' todavía no – mira la solución', ' non ancora – guarda la soluzione', ' pas encore – regarde la solution', ' bado – angalia suluhisho', ' ainda não – vê a solução', ' nog niet – bekijk de oplossing', ' henüz değil – çözüme bak', ' 还不对——看看解答吧') : t(' noch nicht – versuch es noch einmal', ' not yet – try again', ' todavía no – inténtalo otra vez', ' non ancora – riprova', ' pas encore – réessaie', ' bado – jaribu tena', ' ainda não – tenta outra vez', ' nog niet – probeer het nog eens', ' henüz değil – bir daha dene', ' 还不对——再试一次'));
+                    fb.innerHTML = ICON.bad + (tries >= 2 && sol ? t(' noch nicht – schau dir die Lösung an', ' not yet – have a look at the solution', ' todavía no – mira la solución', ' non ancora – guarda la soluzione', ' pas encore – regarde la solution', ' bado – angalia suluhisho', ' ainda não – vê a solução', ' nog niet – bekijk de oplossing', ' henüz değil – çözüme bak', ' ще ні — подивися розв’язання', ' هنوز نه – حل را ببینید', ' 还不对——看看解答吧') : t(' noch nicht – versuch es noch einmal', ' not yet – try again', ' todavía no – inténtalo otra vez', ' non ancora – riprova', ' pas encore – réessaie', ' bado – jaribu tena', ' ainda não – tenta outra vez', ' nog niet – probeer het nog eens', ' henüz değil – bir daha dene', ' ще ні — спробуй ще раз', ' هنوز نه – یک بار دیگر کوشش کنید', ' 还不对——再试一次'));
                     if (tries >= 2) showSol();
                 }
                 btn.addEventListener('click', check);
                 input.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
                 if (state[sk]) {
                     input.value = typeof state[sk] === 'string' ? state[sk] : '';
-                    input.classList.add('ok'); fb.className = 'b-fb ok'; fb.innerHTML = ICON.ok + t(' richtig', ' correct', ' correcto', ' corretto', ' correct', ' sahihi', ' certo', ' goed', ' doğru', ' 正确'); showSol();
+                    input.classList.add('ok'); fb.className = 'b-fb ok'; fb.innerHTML = ICON.ok + t(' richtig', ' correct', ' correcto', ' corretto', ' correct', ' sahihi', ' certo', ' goed', ' doğru', ' правильно', ' درست است', ' 正确'); showSol();
                 }
             });
             updateScore();
@@ -364,7 +396,7 @@
     // ---------- photos (js/buch-fotos.js): one list for every book and every language ----------
     // Doc, 24.10.2026: "Bilder aus der Lebensrealität … das wünsche ich mir wirklich sehr"; 25.10.: the translations
     // get them too, so the photos are placed by this code, not written into each chapter file.
-    const BOOK = ((location.pathname.match(/\/buch\/([^/]+)\//) || [])[1] || '').replace(/-(en|es|it|fr|sw|pt|nl|tr|zh)$/, '');
+    const BOOK = ((location.pathname.match(/\/buch\/([^/]+)\//) || [])[1] || '').replace(/-(en|es|it|fr|sw|pt|nl|tr|uk|prs|zh)$/, '');
     // the photos live in Cloudflare R2 (bucket "media", folder buch/fotos/), not in git: free delivery, 10 GB
     // (Doc, 25.10.2026: "warum nicht R2?" - "ja! Toll!"); upload: node tools/media_publish.mjs <file> buch/fotos/<name>.jpg
     // The pictures of the print pages for the overview sit beside them (buch/seiten/, js/buch-druck.js).
@@ -381,10 +413,10 @@
     function fotoInfo(name) {
         const F = window.BUCH_FOTOS, f = F && F.fotos[name];
         if (!f) return null;
-        const lic = f.license === 'public domain' ? t('gemeinfrei', 'public domain', 'dominio público', 'pubblico dominio', 'domaine public', 'milki ya umma', 'domínio público', 'publiek domein', 'kamu malı', '公有领域') : f.license;
+        const lic = f.license === 'public domain' ? t('gemeinfrei', 'public domain', 'dominio público', 'pubblico dominio', 'domaine public', 'milki ya umma', 'domínio público', 'publiek domein', 'kamu malı', 'суспільне надбання', 'مالکیت عمومی', '公有领域') : f.license;
         // "Bild", not "Foto": photos, paintings and engravings alike; an unknown artist is left out
         return { src: FOTO_DIR + name + '.jpg', alt: (f.alt && (f.alt[LANG] || f.alt.de)) || '',
-            credit: t('Bild: ', 'Image: ', 'Imagen: ', 'Immagine: ', 'Image : ', 'Picha: ', 'Imagem: ', 'Afbeelding: ', 'Görsel: ', '图片：') + (f.artist ? f.artist + ' · ' : '') + lic +
+            credit: t('Bild: ', 'Image: ', 'Imagen: ', 'Immagine: ', 'Image : ', 'Picha: ', 'Imagem: ', 'Afbeelding: ', 'Görsel: ', 'Зображення: ', 'تصویر: ', '图片：') + (f.artist ? f.artist + ' · ' : '') + lic +
                 ' · <a href="' + f.page + '" target="_blank" rel="noopener">Wikimedia Commons</a>' };
     }
     function fotos(root, file, print) {
@@ -497,18 +529,18 @@
         if (top && top.tagName !== 'A') {
             const a = document.createElement('a');
             a.className = 'b-top-book'; a.href = 'index.html'; a.textContent = top.textContent;
-            a.title = t('Inhaltsverzeichnis des Buches', 'Contents of the book', 'Índice del libro', 'Indice del libro', 'Sommaire du manuel', 'Yaliyomo katika kitabu', 'Índice do livro', 'Inhoudsopgave van het boek', 'Kitabın içindekiler', '本书目录');
+            a.title = t('Inhaltsverzeichnis des Buches', 'Contents of the book', 'Índice del libro', 'Indice del libro', 'Sommaire du manuel', 'Yaliyomo katika kitabu', 'Índice do livro', 'Inhoudsopgave van het boek', 'Kitabın içindekiler', 'Зміст підручника', 'فهرست کتاب', '本书目录');
             top.replaceWith(a);
         }
         if (i < 0) return;
         const prev = B.chapters[i - 1], next = B.chapters[i + 1];
         const nav = document.createElement('nav');
-        nav.className = 'b-chapnav'; nav.setAttribute('aria-label', t('Blättern', 'Turn the page', 'Pasar página', 'Sfoglia le pagine', 'Changer de chapitre', 'Kurasa', 'Mudar de capítulo', 'Bladeren', 'Bölümler arasında gezin', '翻页'));
+        nav.className = 'b-chapnav'; nav.setAttribute('aria-label', t('Blättern', 'Turn the page', 'Pasar página', 'Sfoglia le pagine', 'Changer de chapitre', 'Kurasa', 'Mudar de capítulo', 'Bladeren', 'Bölümler arasında gezin', 'Гортати розділи', 'ورق زدن فصل‌ها', '翻页'));
         const card = (c, dir) => c
-            ? '<a class="b-chapcard ' + dir + '" href="' + c.file + '"><span class="b-chapcard-k">' + (dir === 'prev' ? t('← ZURÜCK', '← BACK', '← ATRÁS', '← INDIETRO', '← PRÉCÉDENT', '← NYUMA', '← ANTERIOR', '← TERUG', '← GERİ', '← 上一章') : t('WEITER →', 'NEXT →', 'SIGUIENTE →', 'AVANTI →', 'SUIVANT →', 'MBELE →', 'SEGUINTE →', 'VERDER →', 'İLERİ →', '下一章 →')) +
-              t(' · KAPITEL ', ' · CHAPTER ', ' · CAPÍTULO ', ' · CAPITOLO ', ' · CHAPITRE ', ' · SURA ', ' · CAPÍTULO ', ' · HOOFDSTUK ', ' · BÖLÜM ', ' · 第 ') + c.k + (ZH ? ' 章' : '') + '</span><span class="b-chapcard-t">' + c.title + '</span></a>'
-            : '<a class="b-chapcard ' + dir + '" href="index.html"><span class="b-chapcard-k">' + (dir === 'prev' ? '← ' : '') + t('INHALT', 'CONTENTS', 'ÍNDICE', 'INDICE', 'SOMMAIRE', 'YALIYOMO', 'ÍNDICE', 'INHOUD', 'İÇİNDEKİLER', '目录') + (dir === 'next' ? ' →' : '') +
-              '</span><span class="b-chapcard-t">' + t('Alle Kapitel', 'All chapters', 'Todos los capítulos', 'Tutti i capitoli', 'Tous les chapitres', 'Sura zote', 'Todos os capítulos', 'Alle hoofdstukken', 'Tüm bölümler', '全部章节') + '</span></a>';
+            ? '<a class="b-chapcard ' + dir + '" href="' + c.file + '"><span class="b-chapcard-k">' + (dir === 'prev' ? t('← ZURÜCK', '← BACK', '← ATRÁS', '← INDIETRO', '← PRÉCÉDENT', '← NYUMA', '← ANTERIOR', '← TERUG', '← GERİ', '← НАЗАД', '→ قبلی', '← 上一章') : t('WEITER →', 'NEXT →', 'SIGUIENTE →', 'AVANTI →', 'SUIVANT →', 'MBELE →', 'SEGUINTE →', 'VERDER →', 'İLERİ →', 'ДАЛІ →', 'بعدی ←', '下一章 →')) +
+              t(' · KAPITEL ', ' · CHAPTER ', ' · CAPÍTULO ', ' · CAPITOLO ', ' · CHAPITRE ', ' · SURA ', ' · CAPÍTULO ', ' · HOOFDSTUK ', ' · BÖLÜM ', ' · РОЗДІЛ ', ' · فصل ', ' · 第 ') + c.k + (ZH ? ' 章' : '') + '</span><span class="b-chapcard-t">' + c.title + '</span></a>'
+            : '<a class="b-chapcard ' + dir + '" href="index.html"><span class="b-chapcard-k">' + (dir === 'prev' ? BACK + ' ' : '') + t('INHALT', 'CONTENTS', 'ÍNDICE', 'INDICE', 'SOMMAIRE', 'YALIYOMO', 'ÍNDICE', 'INHOUD', 'İÇİNDEKİLER', 'ЗМІСТ', 'فهرست', '目录') + (dir === 'next' ? ' ' + NEXT : '') +
+              '</span><span class="b-chapcard-t">' + t('Alle Kapitel', 'All chapters', 'Todos los capítulos', 'Tutti i capitoli', 'Tous les chapitres', 'Sura zote', 'Todos os capítulos', 'Alle hoofdstukken', 'Tüm bölümler', 'Усі розділи', 'همه فصل‌ها', '全部章节') + '</span></a>';
         nav.innerHTML = card(prev, 'prev') + card(next, 'next');
         const foot = document.querySelector('.b-foot');
         if (foot) foot.parentNode.insertBefore(nav, foot); else document.querySelector('.b-main').appendChild(nav);
@@ -524,10 +556,10 @@
             if (c.lb !== last) { html += '<p class="b-lbhead">' + upper(c.lb) + '</p>'; last = c.lb; }
             let solved = 0;
             try { solved = Object.keys(JSON.parse(localStorage.getItem('buch:' + folder + c.file) || '{}')).length; } catch (_) { }
-            html += '<a class="b-chap" href="' + c.file + '"><span class="b-chap-k">' + c.k + '<small>' + t('KAPITEL', 'CHAPTER', 'CAPÍTULO', 'CAPITOLO', 'CHAPITRE', 'SURA', 'CAPÍTULO', 'HOOFDSTUK', 'BÖLÜM', '章') + '</small></span>' +
+            html += '<a class="b-chap" href="' + c.file + '"><span class="b-chap-k">' + c.k + '<small>' + t('KAPITEL', 'CHAPTER', 'CAPÍTULO', 'CAPITOLO', 'CHAPITRE', 'SURA', 'CAPÍTULO', 'HOOFDSTUK', 'BÖLÜM', 'РОЗДІЛ', 'فصل', '章') + '</small></span>' +
                 '<span><span class="b-chap-t">' + c.title + '</span><span class="b-chap-s">' + c.sub + '</span></span>' +
-                '<span class="b-chap-m">' + upper(c.when) + (c.ustd ? '<br>' + c.ustd + t(' USTD.', ' LESSONS', ' SESIONES', ' ORE', ' HEURES', ' VIPINDI', ' AULAS', ' LESUREN', ' DERS SAATİ', ' 课时') : '') +
-                (solved ? '<br><span class="b-done">' + solved + t(' GELÖST', ' SOLVED', ' RESUELTOS', ' RISOLTI', ' RÉSOLUS', ' YAMETATULIWA', ' RESOLVIDOS', ' OPGELOST', ' ÇÖZÜLDÜ', ' 题已做对') + '</span>' : '') + '</span></a>';
+                '<span class="b-chap-m">' + upper(c.when) + (c.ustd ? '<br>' + c.ustd + t(' USTD.', ' LESSONS', ' SESIONES', ' ORE', ' HEURES', ' VIPINDI', ' AULAS', ' LESUREN', ' DERS SAATİ', ' ГОД.', ' ساعت درسی', ' 课时') : '') +
+                (solved ? '<br><span class="b-done">' + solved + t(' GELÖST', ' SOLVED', ' RESUELTOS', ' RISOLTI', ' RÉSOLUS', ' YAMETATULIWA', ' RESOLVIDOS', ' OPGELOST', ' ÇÖZÜLDÜ', ' РОЗВ’ЯЗАНО', ' حل شده', ' 题已做对') + '</span>' : '') + '</span></a>';
         });
         box.innerHTML = html;
     }
@@ -573,7 +605,7 @@
             ov = document.createElement('div');
             ov.className = 'b-ov';
             frame = document.createElement('iframe');
-            frame.title = t('Alle Seiten der Druckausgabe', 'All pages of the print edition', 'Todas las páginas de la edición impresa', 'Tutte le pagine dell’edizione a stampa', 'Toutes les pages de l’édition imprimée', 'Kurasa zote za toleo la kuchapishwa', 'Todas as páginas da edição impressa', 'Alle pagina’s van de gedrukte editie', 'Basılı baskının tüm sayfaları', '印刷版的全部页面');
+            frame.title = t('Alle Seiten der Druckausgabe', 'All pages of the print edition', 'Todas las páginas de la edición impresa', 'Tutte le pagine dell’edizione a stampa', 'Toutes les pages de l’édition imprimée', 'Kurasa zote za toleo la kuchapishwa', 'Todas as páginas da edição impressa', 'Alle pagina’s van de gedrukte editie', 'Basılı baskının tüm sayfaları', 'Усі сторінки друкованого видання', 'همه صفحه‌های نسخهٔ چاپی', '印刷版的全部页面');
             frame.src = 'druck.html?uebersicht';
             frame.allow = 'fullscreen';                                  // the overview's full-screen button (js/buch-druck.js)
             ov.appendChild(frame);
@@ -597,11 +629,11 @@
         if (!top || !window.BUCH || window.BUCH.druck === false) return;
         ovBtn = document.createElement('button');
         ovBtn.type = 'button'; ovBtn.className = 'b-ovbtn';
-        ovBtn.title = t('Alle Seiten der Druckausgabe (O)', 'All pages of the print edition (O)', 'Todas las páginas de la edición impresa (O)', 'Tutte le pagine dell’edizione a stampa (O)', 'Toutes les pages de l’édition imprimée (O)', 'Kurasa zote za toleo la kuchapishwa (O)', 'Todas as páginas da edição impressa (O)', 'Alle pagina’s van de gedrukte editie (O)', 'Basılı baskının tüm sayfaları (O)', '印刷版的全部页面 (O)');
-        ovBtn.setAttribute('aria-label', t('Alle Seiten der Druckausgabe', 'All pages of the print edition', 'Todas las páginas de la edición impresa', 'Tutte le pagine dell’edizione a stampa', 'Toutes les pages de l’édition imprimée', 'Kurasa zote za toleo la kuchapishwa', 'Todas as páginas da edição impressa', 'Alle pagina’s van de gedrukte editie', 'Basılı baskının tüm sayfaları', '印刷版的全部页面'));
+        ovBtn.title = t('Alle Seiten der Druckausgabe (O)', 'All pages of the print edition (O)', 'Todas las páginas de la edición impresa (O)', 'Tutte le pagine dell’edizione a stampa (O)', 'Toutes les pages de l’édition imprimée (O)', 'Kurasa zote za toleo la kuchapishwa (O)', 'Todas as páginas da edição impressa (O)', 'Alle pagina’s van de gedrukte editie (O)', 'Basılı baskının tüm sayfaları (O)', 'Усі сторінки друкованого видання (O)', 'همه صفحه‌های نسخهٔ چاپی (O)', '印刷版的全部页面 (O)');
+        ovBtn.setAttribute('aria-label', t('Alle Seiten der Druckausgabe', 'All pages of the print edition', 'Todas las páginas de la edición impresa', 'Tutte le pagine dell’edizione a stampa', 'Toutes les pages de l’édition imprimée', 'Kurasa zote za toleo la kuchapishwa', 'Todas as páginas da edição impressa', 'Alle pagina’s van de gedrukte editie', 'Basılı baskının tüm sayfaları', 'Усі сторінки друкованого видання', 'همه صفحه‌های نسخهٔ چاپی', '印刷版的全部页面'));
         ovBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
             '<rect x="2.5" y="2.5" width="8.5" height="8.5" rx="1.2"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="1.2"/>' +
-            '<rect x="2.5" y="13" width="8.5" height="8.5" rx="1.2"/><rect x="13" y="13" width="8.5" height="8.5" rx="1.2"/></svg><span class="b-ovbtn-l">' + t('Seiten', 'Pages', 'Páginas', 'Pagine', 'Pages', 'Kurasa', 'Páginas', 'Pagina’s', 'Sayfalar', '页面') + '</span>';
+            '<rect x="2.5" y="13" width="8.5" height="8.5" rx="1.2"/><rect x="13" y="13" width="8.5" height="8.5" rx="1.2"/></svg><span class="b-ovbtn-l">' + t('Seiten', 'Pages', 'Páginas', 'Pagine', 'Pages', 'Kurasa', 'Páginas', 'Pagina’s', 'Sayfalar', 'Сторінки', 'صفحه‌ها', '页面') + '</span>';
         const book = top.querySelector('.b-top-book');
         if (book) book.after(ovBtn); else top.appendChild(ovBtn);
         ovBtn.addEventListener('click', () => { if (ov && !ov.hidden) zu(); else auf(); });
@@ -645,7 +677,7 @@
     }
     // the section goes in at once, so the chapter list has it above "Titelseite"; the letter follows when its file is there
     // the title stands in the chapter list before the letter has loaded, so it lives here, not in js/buch-gruss.js
-    const grussTitel = () => t('Grußwort', 'Foreword', 'Prólogo', 'Prefazione', 'Avant-propos', 'Dibaji', 'Prefácio', 'Voorwoord', 'Önsöz', '序言');
+    const grussTitel = () => t('Grußwort', 'Foreword', 'Prólogo', 'Prefazione', 'Avant-propos', 'Dibaji', 'Prefácio', 'Voorwoord', 'Önsöz', 'Передмова', 'پیشگفتار', '序言');
     function buildGruss() {
         const start = FILE === 'index.html' && ME && document.getElementById('start');
         if (!start) return;
@@ -699,10 +731,10 @@
             a.className = 'b-ovbtn b-pdfbtn';
             a.href = base + m.pdf.datei + '?v=' + encodeURIComponent(m.v);
             a.target = '_blank'; a.rel = 'noopener';
-            a.title = t('PDF herunterladen', 'Download PDF', 'Descargar PDF', 'Scarica PDF', 'Télécharger le PDF', 'Pakua PDF', 'Descarregar PDF', 'PDF downloaden', 'PDF indir', '下载 PDF') + ' · ' +
-                m.seiten.length + ' ' + t('Seiten', 'pages', 'páginas', 'pagine', 'pages', 'kurasa', 'páginas', 'pagina’s', 'sayfa', '页') + ' · ' + Math.max(1, Math.round(m.pdf.bytes / 1048576)) + ' MB · ' +
-                t('Stand', 'as of', 'versión del', 'aggiornato al', 'version du', 'toleo la', 'versão de', 'stand van', 'son güncelleme', '更新于') + ' ' + new Date(m.erstellt).toLocaleDateString(t('de-DE', 'en-GB', 'es-ES', 'it-IT', 'fr-FR', 'sw-KE', 'pt-PT', 'nl-NL', 'tr-TR', 'zh-CN'));
-            a.setAttribute('aria-label', t('PDF herunterladen', 'Download PDF', 'Descargar PDF', 'Scarica PDF', 'Télécharger le PDF', 'Pakua PDF', 'Descarregar PDF', 'PDF downloaden', 'PDF indir', '下载 PDF'));
+            a.title = t('PDF herunterladen', 'Download PDF', 'Descargar PDF', 'Scarica PDF', 'Télécharger le PDF', 'Pakua PDF', 'Descarregar PDF', 'PDF downloaden', 'PDF indir', 'Завантажити PDF', 'دانلود PDF', '下载 PDF') + ' · ' +
+                m.seiten.length + ' ' + t('Seiten', 'pages', 'páginas', 'pagine', 'pages', 'kurasa', 'páginas', 'pagina’s', 'sayfa', 'с.', 'صفحه', '页') + ' · ' + Math.max(1, Math.round(m.pdf.bytes / 1048576)) + ' MB · ' +
+                t('Stand', 'as of', 'versión del', 'aggiornato al', 'version du', 'toleo la', 'versão de', 'stand van', 'son güncelleme', 'станом на', 'تاریخ', '更新于') + ' ' + new Date(m.erstellt).toLocaleDateString(t('de-DE', 'en-GB', 'es-ES', 'it-IT', 'fr-FR', 'sw-KE', 'pt-PT', 'nl-NL', 'tr-TR', 'uk-UA', 'fa-AF', 'zh-CN'));
+            a.setAttribute('aria-label', t('PDF herunterladen', 'Download PDF', 'Descargar PDF', 'Scarica PDF', 'Télécharger le PDF', 'Pakua PDF', 'Descarregar PDF', 'PDF downloaden', 'PDF indir', 'Завантажити PDF', 'دانلود PDF', '下载 PDF'));
             a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<path d="M12 3.5v11.5"/><path d="M7 10.5l5 5 5-5"/><path d="M4 16.5v3.5h16v-3.5"/></svg><span class="b-ovbtn-l">PDF</span>';
             // left of "Seiten", right of the book's name
@@ -801,6 +833,13 @@
     // widgets that load something first (Three.js for the vector chapters) hand in a promise; the print edition
     // waits for all of them before it freezes the canvases (js/buch-druck.js)
     const pending = [];
+    // three.js 0.160.0 for the 3D widgets (js/buch-vektoren.js, buch-gy7.js, buch-gy12lk.js): from the site itself, in
+    // vendor/ beside js/ (no request to jsDelivr - DSGVO, 30.12.2026), found from this file's own address so that it is
+    // right on every page depth; loaded once, and only when a widget asks for it
+    let threeP = null;
+    function three() {
+        return threeP || (threeP = import(new URL('../vendor/three-0.160.0/three.module.js', ME || new URL('/js/', location.href)).href));
+    }
     function later(p) { pending.push(Promise.resolve(p).catch(e => dbg('later: ' + e.message))); return p; }
     function settled() { return Promise.all(pending.splice(0)); }
     function render(root, opt = {}) {
@@ -832,5 +871,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 
-    window.Buch = { en: EN, lang: LANG, dot: DOT, t, widget, math, Frac, gcd, fmt, texNum, pct, parseAnswer, matches, dbg, icon: ICON, range, seg, div, render, ziele, later, settled, printing: () => PRINT, sg, co, sgx, compile, fotos, fotoInfo, fotosReady, book: BOOK, media: MEDIA, gruss, grussHtml, grussTitel };
+    window.Buch = { en: EN, lang: LANG, dot: DOT, t, widget, math, Frac, gcd, fmt, texNum, pct, parseAnswer, matches, dbg, icon: ICON, range, seg, div, render, ziele, later, settled, three, printing: () => PRINT, sg, co, sgx, compile, fotos, fotoInfo, fotosReady, book: BOOK, media: MEDIA, gruss, grussHtml, grussTitel };
 })();

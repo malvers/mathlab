@@ -330,7 +330,8 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" sizes="256x256" href="../resources/favicon.png">
 <link rel="stylesheet" href="__KATEX__/katex.min.css">
 <script defer src="__KATEX__/katex.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/orbitron.css">
+<link rel="stylesheet" href="../fonts/raleway.css">
 <style>__CSS__</style>
 </head>
 <body>

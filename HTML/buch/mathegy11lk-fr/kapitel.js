@@ -9,7 +9,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 11 · Leistungskurs',
     short: 'Mathématiques GY 11 LK',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 11e année, Leistungskurs (cours approfondi), Saxe : limites et continuité, dérivée par la définition et approximation affine, règles de dérivation démontrées, propriétés des fonctions, matrices avec rotations et production en plusieurs étapes, fonctions à partir de conditions, optimisation et régression, méthodes numériques jusqu’au théorème du point fixe, vecteurs, droites et plans dans toutes leurs positions, notion de probabilité, formule de Bayes et loi binomiale, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 11e année, Leistungskurs (cours approfondi), Saxe : limites et continuité, dérivée par la définition et approximation affine, règles de dérivation démontrées, propriétés des fonctions, matrices avec rotations et production en plusieurs étapes, fonctions à partir de conditions, optimisation et régression, méthodes numériques jusqu’au théorème du point fixe, vecteurs, droites et plans dans toutes leurs positions, notion de probabilité, formule de Bayes et loi binomiale, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Limites et continuité',
           sub: 'Comportement à l’infini, limite en un point, théorèmes sur les limites, fonctions définies par morceaux, continuité', when: 'Août · septembre', ustd: 15 },

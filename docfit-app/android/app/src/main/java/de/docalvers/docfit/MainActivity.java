@@ -228,6 +228,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (LiveSteps),
     // the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
+    private View stepsMeanRow;
+    private DigitsView stepsMean;
+    private TextView stepsMeanDays;   // "· 41 Tage": how many days the mean is over
     private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
     private Button stepsAskBtn;
     private DigitsView stepsBig;
@@ -796,6 +799,23 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             words.addView(text(ScaleTexts.scaleTitle(scales.name(a), a), 15, TEXT, true));
             words.addView(text(ScaleTexts.scaleLine(Scales.count(every, a), Scales.newest(every, a)), 12, MUTED, false));
             r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // the scale's factor (Doc, 24.12.2026): a chip of its own, the row itself still names the scale
+            double f = scales.factor(a);
+            TextView factor = text(ScaleTexts.factorChip(f), 13, f == Scales.NO_FACTOR ? MUTED : LAMBDA, true);
+            factor.setGravity(Gravity.CENTER);
+            factor.setMaxLines(1);
+            factor.setPadding(dp(10), 0, dp(10), 0);
+            GradientDrawable fgd = round(0x00000000, 10);
+            fgd.setStroke(Math.max(1, dp(1)), f == Scales.NO_FACTOR ? MUTED : LAMBDA);
+            factor.setBackground(fgd);
+            factor.setContentDescription("Faktor der Waage ändern");
+            factor.setOnClickListener(v -> {
+                if (settingsDialog[0] != null) settingsDialog[0].dismiss();
+                askScaleFactor(a, every);
+            });
+            LinearLayout.LayoutParams fcp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40));
+            fcp.setMargins(dp(8), 0, dp(10), 0);
+            r.addView(factor, fcp);
             ImageView pen = new ImageView(this);
             pen.setImageResource(R.drawable.ic_edit);
             pen.setColorFilter(pal.iconIdle);
@@ -810,6 +830,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             r.setMinimumHeight(dp(48));
             box.addView(r, sl);
         }
+        if (!known.isEmpty()) box.addView(text(ScaleTexts.FACTOR_HINT, 12, MUTED, false), topParams(6));
 
         TextView methodLabel = smallLabel("MESSMETHODE");
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1426,10 +1447,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * A result from the scale goes to the person whose newest weight is near (Weighings.whose); near neither, DocFit
      * asks "Doc oder …?" first and stores nothing until then (Doc, 20.11.2026: another person's weigh-in had landed in
-     * his list).
+     * his list). The scale's factor (Scales, Doc 24.12.2026) is applied first, so everything after works with the
+     * corrected resistance and the measured one is kept in the weigh-in.
      */
     @Override
-    public void onScaleResult(Weighings.Weighing w) {
+    public void onScaleResult(Weighings.Weighing measured) {
+        Weighings.Weighing w = scales.corrected(measured);
         if (rejectedWeigh != null && Weighings.isRepeat(rejectedWeigh, w)) {   // the rest of a weigh-in dropped
             doneText = ScaleTexts.DISCARDED;
             refreshScale();
@@ -1711,6 +1734,57 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 .create();
         scaleNameDialog = d;
         show(d);
+    }
+
+    /**
+     * The factor of a scale (Doc, 24.12.2026: a second scale reads ~20 % higher than the Dresden one, the reference):
+     * typed with a decimal comma, 0,50 to 1,50; 1,00 = none. Saved, it is applied anew to every weigh-in from that
+     * scale in every person's list (from what the scale measured), and Sync sends the changed rows by itself.
+     */
+    private void askScaleFactor(String address, List<List<Weighings.Weighing>> every) {
+        String a = Scales.address(address);
+        if (a.isEmpty()) return;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(24), dp(4), dp(24), dp(8));
+        // the field first, the explanation below it in a scroll view: with a big system font and the keyboard up the
+        // text alone is taller than the dialog (on the Pixel, 24.12.2026, it pushed the field out of sight)
+        EditText e = numberField(box, ScaleTexts.FACTOR_LABEL, Scales.formatFactor(scales.factor(a)), 6);
+        e.setKeyListener(DigitsKeyListener.getInstance("0123456789,."));
+        e.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);   // number pad, with ","
+        e.setHint("z. B. 0,80");
+        e.setHintTextColor(MUTED);
+        e.setSelectAllOnFocus(true);
+        TextView msg = text(ScaleTexts.factorText(ScaleTexts.meanMeasuredOhm(every, a)), 14, TEXT, false);
+        msg.setLineSpacing(0, 1.2f);
+        box.addView(msg, topParams(12));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        AlertDialog d = dialog(ScaleTexts.factorTitle(scales.name(a), a)).setView(scroll)
+                .setPositiveButton("Speichern", null)
+                .setNegativeButton("Abbrechen", null).create();
+        e.requestFocus();
+        Window win = d.getWindow();
+        if (win != null) win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        show(d);
+        Button ok = d.getButton(DialogInterface.BUTTON_POSITIVE);
+        e.setOnEditorActionListener((v, id, ev) -> ok.performClick());
+        ok.setOnClickListener(v -> {
+            double f = Scales.parseFactor(e.getText().toString());
+            if (Double.isNaN(f) || !scales.setFactor(a, f)) {
+                e.setError(ScaleTexts.FACTOR_ERROR);
+                return;
+            }
+            int changed = 0;
+            for (int i = 0; i < lists.length; i++) {   // a member's phone only touches her own list (Doc's is read-only)
+                if (!member() || i == sync.memberPerson()) changed += lists[i].applyFactor(a, f);
+            }
+            d.dismiss();
+            if (scaleAdapter != null) scaleAdapter.notifyDataSetChanged();
+            refreshScale();
+            if (tab == TAB_HIST) refreshHist();
+            Toast.makeText(this, ScaleTexts.factorDone(f, changed), Toast.LENGTH_LONG).show();
+        });
     }
 
     /** A scale got (or lost) its name: the labels in the list, on the card and in the course follow. */
@@ -3424,14 +3498,21 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"),
                 null, "mg/dL");
 
-        // the steps per day with the mean of the seven days before and the goal line (Doc, 30.11.2026: "mit in die
-        // Statistik natürlich aufnehmen") - the phone's steps are Doc's, like the stopwatch
+        // the steps per day with their 7-day moving average as a smooth line (Trends.stepMeans - Doc, 25.12.2026:
+        // "In der Grafik 7 Tage gleitend") and the goal line (Doc, 30.11.2026: "mit in die Statistik natürlich
+        // aufnehmen") - the phone's steps are Doc's, like the stopwatch
         if (person == 0 && Steps.supported() && (Steps.allowed(this) || stepDays.size() > 0)) {
             ZoneId zone = ZoneId.systemDefault();
             LocalDate today = LocalDate.now(zone);
             List<StepDays.Day> days = stepDays.oldestFirst();
             List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
             List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
+            // a finished day with 0 (Health Connect gave nothing for it) is a day without a measurement: a gap
+            long midnight = today.atStartOfDay(zone).toInstant().toEpochMilli();
+            pts.removeIf(p -> p.value <= 0 && p.time < midnight);
+            java.util.Set<Long> measured = new java.util.HashSet<>();
+            for (History.Point p : pts) measured.add(p.time);
+            means.removeIf(p -> !measured.contains(p.time));
             // under the head the newest day's walking kcal, at the weight of that day (or what is missing for them)
             String kcal = "";
             if (!pts.isEmpty()) {
@@ -3443,7 +3524,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             }
             histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
                     pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
-                    kcal, new String[]{"Tage", "Ø 7 Tage"}, v -> Steps.number(Math.round(v)), "", false);
+                    kcal, new String[]{"Tage", Trends.STEP_MEAN_LEGEND, Trends.STEP_MEAN_WORD},
+                    v -> Steps.number(Math.round(v)), "", false);
         }
 
         if (person == 0) {   // the stopwatch is Doc's
@@ -3479,7 +3561,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * ... with a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
      * where the head is full; none when null or empty), the words of the legend under a chart of two series
-     * ({@code words}: first line, second line) and whether the two are one reading ({@code pair}: systolic and
+     * ({@code words}: first line, second line[, the second's name in the readout of a picked point - else the
+     * legend's]) and whether the two are one reading ({@code pair}: systolic and
      * diastolic, "128/82") or two things (the steps and their mean: the readout names the second by its word).
      */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
@@ -3527,7 +3610,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(pts, scale, goals, decimals);
-            if (second != null) chart.setSecond(second, PHI, pair ? null : words[1]);
+            if (second != null) chart.setSecond(second, PHI, pair ? null : words[words.length > 2 ? 2 : 1]);
             chart.setFormat(fmt, unit);
             chart.setTipColor(BG);
             if (setup != null) setup.accept(chart);
@@ -4611,7 +4694,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
-     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Only the sums per day leave
+     * today's steps and the days before (the mean per day comes from them, Steps.allMean). Only the sums per day leave
      * the phone - Sync sends them to the private storage (StepDays).
      */
     private void refreshSteps() {
@@ -4943,33 +5026,63 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(6);
         page.addView(stepsBig, lp);
-        // the distance under it, from the step length of the profile ("≈ 5,3 km"); gone without a height
+        // right under it the mean per day over all days, clearly readable (Doc, 25.12.2026: "den Durchschnitt deutlich
+        // besser sichtbar", "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind"):
+        // "⌀ 7.420 · 41 Tage" - the number in the ink its steps have in the list. The sign is the round diameter sign
+        // (Doc, 25.12.2026: "das Durchschnittszeichen sieht irgendwie doof aus" - Roboto's oval "Ø" beside Orbitron's
+        // square digits), muted like the days. Orbitron has no "⌀": Android draws it from Noto Sans Symbols, 0.116 to
+        // 0.586 em over the baseline - its middle (0.351 em) where a DigitsView puts the digits' middle (0.36 em), so
+        // in a DigitsView of its own the sign stands centred on the number; 34 sp makes it about 4/5 of the digits'
+        // height (0.47 · 34 ≈ 16 sp beside 0.72 · 28 ≈ 20 sp)
+        LinearLayout meanRow = new LinearLayout(this);
+        meanRow.setGravity(Gravity.CENTER);
+        DigitsView avg = new DigitsView(this, orbitron, 34, MUTED);
+        avg.setTight(true);
+        avg.setText("⌀");
+        meanRow.addView(avg);
+        stepsMean = new DigitsView(this, orbitron, 28, TEXT);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(6);
+        meanRow.addView(stepsMean, lp);
+        stepsMeanDays = text("", 17, MUTED, false);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(10);
+        meanRow.addView(stepsMeanDays, lp);
+        meanRow.setVisibility(View.GONE);
+        stepsMeanRow = meanRow;
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(meanRow, lp);
+        // the distance, from the step length of the profile, and the walking's kcal (Steps.kcal) in one line:
+        // "≈ 5,3 km · ≈ 261 kcal (Gehen)"; gone without a height
         stepsKm = text("", 16, TEXT, false);
         stepsKm.setGravity(Gravity.CENTER);
-        stepsKm.setMaxLines(1);
+        stepsKm.setMaxLines(2);   // one line, unless the phone's font is set very large
         stepsKm.setVisibility(View.GONE);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(2);
         page.addView(stepsKm, lp);
-        // the walking's kcal under the distance ("≈ 261 kcal (Gehen)", Steps.kcal), or what is missing for them
-        stepsKcal = text("", 16, TEXT, false);
+        // only when the kcal cannot be worked out: what is missing for them
+        stepsKcal = text("", 14, MUTED, false);
         stepsKcal.setGravity(Gravity.CENTER);
         stepsKcal.setMaxLines(2);
         stepsKcal.setVisibility(View.GONE);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(2);
         page.addView(stepsKcal, lp);
+        // a muted line only when there is something to say (a problem, a member's "Docs Schritte"); no goal any more
+        // (Doc, 25.12.2026: "Da steht Ziel 8000, das kann man weglassen") - the days' "Ziel erreicht" stays
         stepsLine = text("", 14, MUTED, false);
         stepsLine.setGravity(Gravity.CENTER);
         stepsLine.setMaxLines(2);
+        stepsLine.setVisibility(View.GONE);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(4);
         page.addView(stepsLine, lp);
         stepsBig.setOnClickListener(v -> onStepsTapped());   // read again (or ask)
 
-        page.addView(sectionHead("TAGE", null, null), headParams());
-
-        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway
+        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway; no
+        // "TAGE" heading over them (Doc, 25.12.2026: "steht als Überschrift Tage ... Können wir weglassen")
         stepsAdapter = new StepsAdapter();
         RecyclerView rv = new RecyclerView(this);
         rv.setLayoutManager(new LinearLayoutManager(this));
@@ -4977,7 +5090,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         rv.setPadding(0, 0, 0, dp(64));
         rv.setClipToPadding(false);
         stepsDaysEmpty = emptyText("Noch keine Tage gesammelt.");
-        page.addView(listBox(rv, stepsDaysEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        lp.topMargin = dp(24);
+        page.addView(listBox(rv, stepsDaysEmpty), lp);
         relistStepDays();
         paintStepsHead();
         paintStepsAsk();
@@ -4987,47 +5102,57 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** The big number of the "Schritte" tab and the line under it, from LiveSteps (or the kept day). */
     private void paintStepsHead() {
         if (stepsBig == null) return;
-        String goal = "Ziel " + Steps.number(Steps.GOAL);
         stepsKm.setVisibility(View.GONE);
         stepsKcal.setVisibility(View.GONE);
+        stepsMeanRow.setVisibility(View.GONE);
         boolean look = member();   // Doc's steps from the sync: no Health Connect needed on her phone
         if (!look && !Steps.supported()) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
-            stepsLine.setText("Schritte erst ab Android 14");
+            sayStepsLine("Schritte erst ab Android 14");
             return;
         }
         if (!look && !Steps.allowed(this)) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
-            stepsLine.setText(goal);
+            sayStepsLine(null);   // the request card above says what is missing
             return;
         }
         long n = stepsShown >= 0 && !look ? stepsShown : stepDays.get(LocalDate.now());
         String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
-        stepsKm.setText(km);
-        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
-        if (n >= 0) {   // the kcal, or - without a weight or a height - a muted word on what is missing
+        if (n >= 0) {   // the kcal beside the km, or - without a weight or a height - a muted word on what is missing
             double kg = stepKg(LocalDate.now());
             String kcal = Steps.kcalLabelled(n, stepLength(), kg);
-            boolean hint = kcal.isEmpty();
-            stepsKcal.setText(hint ? Steps.kcalHint(stepLength(), kg) : kcal);
-            stepsKcal.setTextColor(hint ? MUTED : TEXT);
-            stepsKcal.setTextSize(TypedValue.COMPLEX_UNIT_SP, hint ? 14 : 16);
-            stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+            if (kcal.isEmpty()) {
+                stepsKcal.setText(Steps.kcalHint(stepLength(), kg));
+                stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+            } else {
+                km = km.isEmpty() ? kcal : km + " · " + kcal;
+            }
         }
+        stepsKm.setText(km);
+        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
-        // the mean per day of the last seven days, today with them (Doc, 02.12.2026: "Ne, macht er
-        // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
-        // the goal. Two lines at most, never cut (stepsLine)
-        long mean = stepDays.weekMean(LocalDate.now());
-        stepsLine.setText(look ? "Docs Schritte · " + (mean < 0 ? goal : "Tagesdurchschnitt " + Steps.number(mean))
-                : stepsProblem != null ? stepsProblem
-                : mean < 0 ? goal : goal + " · Tagesdurchschnitt " + Steps.number(mean));
+        // the mean per day of all days of the list, today with them (Doc, 25.12.2026: "den Tagesdurchschnitt über
+        // alle"), only those with steps (Steps.allMean), and how many they are (Steps.allDays); none yet: no row
+        long mean = stepDays.allMean();
+        if (mean >= 0) {
+            stepsMean.setText(Steps.number(mean));
+            stepsMean.setTextColor(pal.stepInk(mean));
+            stepsMeanDays.setText("· " + Steps.daysText(stepDays.allDays()));
+            stepsMeanRow.setVisibility(View.VISIBLE);
+        }
+        sayStepsLine(look ? "Docs Schritte" : stepsProblem);
+    }
+
+    /** The muted line under today's steps: shown only with something to say (null or empty: gone). */
+    private void sayStepsLine(String s) {
+        stepsLine.setText(s == null ? "" : s);
+        stepsLine.setVisibility(s == null || s.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     /**

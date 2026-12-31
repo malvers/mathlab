@@ -9,7 +9,7 @@ window.BUCH = {
     title: 'Mathématiques · Gymnasium 11',
     short: 'Mathématiques GY 11',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 11e année, Grundkurs (cours de base), Saxe : limites, la dérivée et les règles de dérivation, étude de fonction, fonctions à partir de conditions, problèmes d’optimisation et régression, matrices et méthode de Gauss-Jordan, méthodes numériques, vecteurs, droites et plans de l’espace, expériences aléatoires à plusieurs épreuves et la loi binomiale, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour le Gymnasium (lycée allemand d’enseignement général), 11e année, Grundkurs (cours de base), Saxe : limites, la dérivée et les règles de dérivation, étude de fonction, fonctions à partir de conditions, problèmes d’optimisation et régression, matrices et méthode de Gauss-Jordan, méthodes numériques, vecteurs, droites et plans de l’espace, expériences aléatoires à plusieurs épreuves et la loi binomiale, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Limites et continuité',
           sub: 'Comportement à l’infini, limite en un point, théorèmes sur les limites, continuité', when: 'Août · septembre', ustd: 8 },

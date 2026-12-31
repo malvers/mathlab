@@ -42,6 +42,12 @@ import java.util.TreeMap;
  * today's row included while it grows. Only the phone counts steps, so a day is never deleted from here - a day
  * missing on the phone (a list that could not be read) sends no tombstone (phoneDeletes); what the server has comes
  * back with the next full pull.
+ *
+ * A weigh-in from a scale with a factor (Scales, 24.12.2026) goes with the corrected resistance in "ohm" - the web
+ * and every other reader compute from it as before - and, once the server has the columns
+ * (20261224_docfit_weighing_scale.sql), with what the scale measured ("raw_ohm"; null = no factor, ohm as measured)
+ * and the scale's Bluetooth address ("scale"). Until then those two are neither sent nor part of a row (the flag
+ * {@code scaleCols}, which Sync learns by asking the server): PostgREST refuses a batch with an unknown column.
  */
 final class SyncRows {
     static final String PROFILE = "docfit_profile", WEIGHING = "docfit_weighing", RUN = "docfit_run", BP = "docfit_bp";
@@ -59,7 +65,8 @@ final class SyncRows {
 
     static {
         COLUMNS.put(PROFILE, new String[]{"person", "name", "height_cm", "birth_year", "sex", "active"});
-        COLUMNS.put(WEIGHING, new String[]{"measured_at", "person", "centi_kg", "ohm", "waist_mm", "hip_mm"});
+        COLUMNS.put(WEIGHING, new String[]{"measured_at", "person", "centi_kg", "ohm", "waist_mm", "hip_mm", "raw_ohm",
+                "scale"});
         COLUMNS.put(RUN, new String[]{"started_at", "duration_ms", "kind", "reps", "weight_kg", "move"});
         COLUMNS.put(BP, new String[]{"measured_at", "person", "sys", "dia", "pulse", "source", "note"});
         COLUMNS.put(GLUCOSE, new String[]{"measured_at", "person", "mg_dl", "context", "source", "note"});
@@ -68,7 +75,13 @@ final class SyncRows {
     }
 
     /** Columns added after rows were synced (26.11.2026): out of the canonical text while null, see the class comment. */
-    private static final Set<String> LATE = new HashSet<>(Arrays.asList("reps", "weight_kg", "move"));
+    private static final Set<String> LATE = new HashSet<>(Arrays.asList("reps", "weight_kg", "move", "raw_ohm",
+            "scale"));
+    /**
+     * Weigh-in columns of 20261224_docfit_weighing_scale.sql: sent only once the server has them (scaleCols) - a
+     * batch naming a column the table does not have is refused as a whole.
+     */
+    static final Set<String> SCALE_COLS = new HashSet<>(Arrays.asList("raw_ohm", "scale"));
     /** Columns sent as kg with decimals but held as hundredths (Long). */
     private static final Set<String> CENTI = new HashSet<>(Arrays.asList("weight_kg"));
 
@@ -156,9 +169,15 @@ final class SyncRows {
          * Doc's household, so it names it; null = left out, the database takes the signed-in account (Doc's phone).
          */
         JSONObject wire(Long deletedAtMs, String userId) throws JSONException {
+            return wire(deletedAtMs, userId, false);
+        }
+
+        /** The same; {@code scaleCols}: the server has raw_ohm and scale (SCALE_COLS) - else they are left out. */
+        JSONObject wire(Long deletedAtMs, String userId, boolean scaleCols) throws JSONException {
             JSONObject o = new JSONObject();
             if (userId != null) o.put("user_id", userId);
             for (String c : columns(table)) {
+                if (!scaleCols && SCALE_COLS.contains(c)) continue;
                 Object v = f.get(c);
                 if (v != null && isTime(c)) v = iso((Long) v);
                 else if (v != null && CENTI.contains(c)) v = (Long) v / 100.0;   // 250 -> 2.5 (kg)
@@ -251,13 +270,23 @@ final class SyncRows {
         }
     }
 
-    /** One person's weigh-ins (Weighings' stored text) as rows of docfit_weighing. */
+    /** One person's weigh-ins (Weighings' stored text) as rows of docfit_weighing, without raw_ohm and scale. */
     static void weighings(String json, int person, Map<String, Row> into) {
+        weighings(json, person, into, false);
+    }
+
+    /**
+     * The same; {@code scaleCols}: the server has raw_ohm and scale, so a row carries what the scale measured (only
+     * where a factor was applied) and the scale's address (where known). "ohm" is always the corrected resistance.
+     */
+    static void weighings(String json, int person, Map<String, Row> into, boolean scaleCols) {
         for (Weighings.Weighing w : Weighings.parse(json).rows) {
             Row r = row(WEIGHING, false, "measured_at", w.time, "person", person, "centi_kg", w.centiKg,
                     "ohm", BodyComposition.isMeasured(w.ohm) ? w.ohm : 0,
                     "waist_mm", w.waistMm > 0 ? (Object) (long) w.waistMm : null,
-                    "hip_mm", w.hipMm > 0 ? (Object) (long) w.hipMm : null);
+                    "hip_mm", w.hipMm > 0 ? (Object) (long) w.hipMm : null,
+                    "raw_ohm", scaleCols && w.hasRawOhm() ? (Object) (long) w.rawOhm : null,
+                    "scale", scaleCols && w.hasScale() ? w.scale : null);
             into.put(r.key, r);
         }
     }
@@ -369,7 +398,9 @@ final class SyncRows {
             case WEIGHING:
                 return r.num("measured_at") > 0 && in(r, "person", 0, 9, false) && in(r, "centi_kg", 2000, 30000, false)
                         && (r.num("ohm") == 0 || in(r, "ohm", 150, 1500, false))
-                        && in(r, "waist_mm", 500, 2000, true) && in(r, "hip_mm", 500, 2000, true);
+                        && in(r, "waist_mm", 500, 2000, true) && in(r, "hip_mm", 500, 2000, true)
+                        && in(r, "raw_ohm", 150, 1500, true)
+                        && (r.str("scale") == null || !Scales.address(r.str("scale")).isEmpty());
             case RUN:
                 return r.num("started_at") > 0 && in(r, "duration_ms", 0, 86_400_000L, false)
                         && r.str("kind") != null && r.str("kind").length() <= 30
@@ -445,19 +476,21 @@ final class SyncRows {
      * Both people's weigh-ins with rows put in (each into the list of its person - a weigh-in moved to the other person
      * changes lists) and keys removed. Returns null when a list could not be read completely: then nothing is written
      * over it (the app keeps such a text aside; it must never be cut short by a sync).
-     * The scale a weigh-in came from (Weighings: its Bluetooth address) stays on the phone and is no column: a row put
-     * in for a weigh-in the phone has (girths typed on the web, moved to the other person) keeps the phone's address.
+     * The scale a weigh-in came from (its Bluetooth address) and what it measured before its factor (rawOhm) come
+     * from the row where the server has them (20261224_docfit_weighing_scale.sql); a row without them put in for a
+     * weigh-in the phone has (girths typed on the web, moved to the other person) keeps the phone's address, and the
+     * phone's raw resistance as long as the row's corrected one is still the phone's.
      */
     static String[] applyWeighings(String[] perSlot, Map<String, Row> put, Set<String> remove) throws JSONException {
         List<List<Weighings.Weighing>> lists = new ArrayList<>();
-        Map<String, String> scales = new HashMap<>();   // moment -> address, from every person's list
+        Map<String, Weighings.Weighing> phone = new HashMap<>();   // moment -> the phone's weigh-in, every person's
         for (String json : perSlot) {
             Weighings.Parsed p = Weighings.parse(json);
             if (!p.complete()) return null;
             List<Weighings.Weighing> l = new ArrayList<>();
             for (Weighings.Weighing w : p.rows) {
                 String k = String.valueOf(w.time);
-                if (w.hasScale()) scales.put(k, w.scale);
+                phone.put(k, w);
                 if (!put.containsKey(k) && !remove.contains(k)) l.add(w);
             }
             lists.add(l);
@@ -465,9 +498,13 @@ final class SyncRows {
         for (Row r : put.values()) {
             int person = (int) r.num("person");
             if (person < 0 || person >= lists.size()) continue;   // a person this phone does not know
-            String scale = scales.get(String.valueOf(r.num("measured_at")));
+            Weighings.Weighing mine = phone.get(String.valueOf(r.num("measured_at")));
+            int ohm = (int) r.num("ohm");
+            String scale = r.str("scale") != null ? r.str("scale") : mine != null ? mine.scale : "";
+            int raw = r.num("raw_ohm") > 0 ? (int) r.num("raw_ohm")
+                    : mine != null && mine.hasRawOhm() && mine.ohm == ohm ? mine.rawOhm : 0;
             Weighings.Weighing w = new Weighings.Weighing(r.num("measured_at"), (int) r.num("centi_kg"),
-                    (int) r.num("ohm"), (int) r.num("waist_mm"), (int) r.num("hip_mm"), scale == null ? "" : scale);
+                    ohm, (int) r.num("waist_mm"), (int) r.num("hip_mm"), scale, raw);
             List<Weighings.Weighing> l = lists.get(person);
             l.add(Weighings.indexFor(l, w.time), w);
         }

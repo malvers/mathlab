@@ -11,7 +11,8 @@
     <link rel="icon" href="icons/tab-icon-32.png" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="icons/tab-icon.svg">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../fonts/orbitron.css">
+    <link rel="stylesheet" href="../fonts/raleway.css">
     <!-- Doc's own Supabase account (shared SVP login): only that uid may read or write table todo (RLS) -->
     <script src="../svp/svp-gate.js"></script>
     <script src="../svp/svp-auth.js"></script>
@@ -55,8 +56,11 @@
             --btn-a: .75;
             --btn-rim-a: 1;
             --pill-a: .75;
+            --kid-tint: .13;   /* the sub-items' background: the card with this much of the priority's colour */
+            --sel-a: .22;      /* an item selected for moving several at once: its row this much of the scheme's tint ... */
+            --sel-rim-a: .9;   /* ... the frame of the bar "n ausgewählt" */
         }
-        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; }   /* Hell stays as Doc approved it */
+        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; --kid-tint: .09; --sel-a: .17; }   /* Hell stays as Doc approved it */
         html.svp-light .prio button:not([aria-pressed="true"]),
         html.svp-light .prio button.pd,
         html.svp-light .pill { color: var(--text); }
@@ -236,11 +240,17 @@
         .grip-gap { width: 44px; }
         /* the date of a WV item: a small violet tag under its text - in the group and once it is due at the top */
         .mid { min-width: 0; }
-        .mid > .txt { display: block; }
-        /* one line under the text, wrapping on a narrow phone: the WV tag, "von ...", and the item's dates */
+        /* one line under the text, only for tags, wrapping on a narrow phone: the WV tag, "von ..." */
         .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: -5px 0 8px 2px; }
-        /* when an item was added / checked (Doc 16.12.2026: "dass jedes Item ein kleines Datum kriegt"): small, quiet, Arial */
-        .when { min-width: 0; font: 12px/16px Arial, sans-serif; letter-spacing: .01em; color: var(--muted); }
+        /* when an item was added / checked (Doc 16.12.2026: "dass jedes Item ein kleines Datum kriegt"): small, quiet, Arial,
+           right after the text on its baseline (Doc 23.12.2026: "das Datum in die gleiche Zeile") - it takes no width of
+           its own, so on a phone a text wraps no sooner than without it; a long text carries it along to its last line.
+           Hidden while the text is edited */
+        .when {
+            display: inline-block;
+            font: 12px/16px Arial, sans-serif; letter-spacing: .01em; color: var(--muted); white-space: nowrap;
+        }
+        .line:has(.txt.editing) > .when { display: none; }
         .wv-tag {
             display: inline-block; padding: 0 6px; height: 20px; border-radius: 5px;
             border: 1px solid rgba(var(--wv), var(--btn-rim-a)); background: rgba(var(--wv), var(--pill-a));
@@ -300,7 +310,8 @@
         ul.list.done:empty::before { content: 'leer'; display: block; padding: 11px 4px; font: 15px Raleway, sans-serif; color: var(--muted); }
         ul.list li {
             display: grid; grid-template-columns: 44px 1fr auto; align-items: start; gap: 6px;
-            padding: 4px 0; border-top: 1px solid var(--line); background: var(--card);
+            padding: 2px 0;   /* with the date beside the text a row is about 2/3 as high (Doc 23.12.2026), taps stay 44 px */
+            border-top: 1px solid var(--line); background: var(--card);
             font: 18px/1.45 Raleway, sans-serif; font-variant-numeric: lining-nums;
         }
         ul.list li:first-child { border-top: 0; }
@@ -324,6 +335,14 @@
         button.mail:hover { color: var(--text); }
         button.mail:disabled { opacity: .45; cursor: progress; }
         button.mail.sent { color: var(--phi); }
+        /* a phone: the buttons a little narrower (still 44 px high, 32 px wide at the least), so a short text and its
+           date stay in one line */
+        @media (max-width: 480px) {
+            ul.list li { grid-template-columns: 38px 1fr auto; gap: 4px; }
+            button.chk { width: 38px; }
+            button.grip, .grip-gap { width: 36px; }
+            button.mail { width: 32px; }
+        }
         ul.list li.drag-gap { opacity: .3; }                 /* where the item will land */
         ul.list li.drag-fly {                                /* the item under the finger */
             background: var(--card); border: 1px solid var(--line); border-radius: 10px;
@@ -331,40 +350,110 @@
         }
         button.chk:hover { color: var(--lambda); }
         li.done > button.chk { color: rgb(var(--tint)); }   /* light grey, not green: the green stood out too much (Doc 06.11.) */
-        .txt { padding: 9px 2px; min-height: 44px; cursor: text; white-space: pre-wrap; overflow-wrap: anywhere; }
+        /* the item's line: its text, (n) + chevron for one with sub-items, its date - all in one flow; a tap on it edits
+           the text (44 px high at the least, the tap target of before) */
+        .line { padding: 9px 0 9px 2px; min-height: 44px; cursor: text; overflow-wrap: anywhere; word-spacing: 3px; }
+        .line > * { word-spacing: normal; }   /* the wider space only between the parts: none at the start of a wrapped line */
+        .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
         li.done > .mid .txt {   /* a thin, faint strike-through, so the text under it stays readable (Doc 05.11.) */
             color: var(--muted); text-decoration: line-through 1px rgba(var(--tint), .4);
         }
-        .txt.editing { outline: 2px solid var(--lambda); border-radius: 8px; padding: 9px 8px; color: var(--text); text-decoration: none; }
+        /* while edited a box of its own (an empty inline text would lose the caret) */
+        .txt.editing {
+            display: inline-block; min-width: 3em; max-width: 100%; vertical-align: top; margin: -3px 0 -3px -6px;
+            outline: 2px solid var(--lambda); border-radius: 8px; padding: 3px 6px; color: var(--text); text-decoration: none;
+        }
 
         /* sub-items (20261219_todo_parent.sql, Doc 19.12.2026: "das Ginger Ale ... unter Lidl schieben ... eine kleine
            Hierarchie", "Einklappen und aufklappen ... mit Anzahl dahinter"): an item with sub-items carries "(n)" = its open
            ones and a chevron after its text (a tap folds them in or out); they stand indented under it, open ones first,
            behind a rule in the priority's colour */
-        .mid > .head { display: flex; align-items: flex-start; min-width: 0; }
-        .mid > .head > .txt { flex: 0 1 auto; min-width: 0; }
+        /* "(n)" + chevron in the text's line, on its baseline; the tap target reaches 44 px high and a bit to both sides */
         button.fold {
-            flex: 0 0 auto; height: 44px; min-width: 44px; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
-            display: inline-flex; align-items: center; color: var(--muted);
+            position: relative; height: 26px; margin-left: 4px; padding: 0; border: 0; background: transparent; cursor: pointer;
+            display: inline-flex; align-items: center; vertical-align: baseline; color: var(--muted);
             font: 18px/1.45 Raleway, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap;
         }
+        button.fold::before { content: ''; position: absolute; inset: -9px -8px; }
         button.fold svg { width: 24px; height: 24px; fill: currentColor; transition: transform .2s ease; }
         button.fold[aria-expanded="false"] svg { transform: rotate(-90deg); }
         button.fold:hover { color: var(--text); }
         ul.list.kids { grid-column: 1 / -1; margin: -4px 0 4px 28px; border-left: 2px solid rgba(var(--c-rgb), .55); }
         ul.list.kids > li:first-child { border-top: 1px solid var(--line); }
+        /* the sub-items on a background of their own: the card, lightly tinted with the priority's colour
+           (Doc 20.12.2026: "die Unterordner noch ein bisschen in einer anderen Hintergrundfarbe") */
+        ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
+            background: linear-gradient(rgba(var(--c-rgb), var(--kid-tint)), rgba(var(--c-rgb), var(--kid-tint))), var(--card);
+        }
+        /* the third level (20261222_todo_three_levels.sql: Montag -> Einkaufen -> Milch): indented once more, a little more
+           of the colour */
+        ul.list.kids ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
+            background: linear-gradient(rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6)), rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6))), var(--card);
+        }
         @media (max-width: 480px) { ul.list.kids { margin-left: 20px; } }
         /* held over the middle of an item for a moment: it lights up gold with "unter ..." - letting go puts the item there */
         ul.list li.nest-target {
             position: relative; border-radius: 10px; background: rgba(var(--prio2), .14);
             box-shadow: inset 0 0 0 2px rgb(var(--prio2));
         }
-        ul.list li.nest-target::after {
+        ul.list li.nest-target::after, ul.list li.nest-no::after {
             content: attr(data-nest); position: absolute; top: -11px; right: 8px; z-index: 1; max-width: calc(100% - 64px);
             height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(var(--prio2)); color: var(--ink-navy);
             font: 700 12px/22px Orbitron, sans-serif; letter-spacing: .04em;
             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
         }
+        /* held over an item it may not go under (three levels at most, or a surprise into the other one's list): red with
+           "höchstens 3 Ebenen" / "geht nicht" - letting go there changes nothing; the status line only speaks after letting
+           go, so nothing shifts under the finger */
+        ul.list li.nest-no {
+            position: relative; border-radius: 10px; background: rgba(var(--prio1), .12);
+            box-shadow: inset 0 0 0 2px rgb(var(--prio1));
+        }
+        ul.list li.nest-no::after { background: rgb(var(--prio1)); color: var(--ink-light); }
+
+        /* several items at once (Doc 31.12.2026: "länger [drücken], dass es dann selektiert wird ... mehrere selektieren
+           ... wenn ich dann eins verschiebe, kann ich die allesamt verschieben"): a long press on an item selects it, then
+           a tap each adds or drops one. A selected item, "Ruhig" (Doc chose it from four, 31.12.2026: "Nimm bitte die
+           ruhige Variante"): no box - only its own row (never its sub-items) becomes a band edge to edge between its
+           rules, the scheme's own tint with a bar of it on the left. The bar stands in for the owner's bar while the row
+           is selected (gold is Doc's own bar and the edit frame); apart from the gold or red of "unter ..." too.
+           The band lies in the row's first grid row, behind circle, text and buttons */
+        ul.list li.sel > .chk { grid-area: 1 / 1; }
+        ul.list li.sel > .mid { grid-area: 1 / 2; }
+        ul.list li.sel > .acts, ul.list li.sel > .del { grid-area: 1 / 3; }
+        ul.list li.sel > ul.kids { grid-row: 2; }
+        ul.list li.sel::before {
+            content: ''; grid-area: 1 / 1 / 2 / -1; align-self: stretch; margin: -2px 0; pointer-events: none;
+            background: rgba(var(--tint), var(--sel-a)); box-shadow: inset 4px 0 0 rgb(var(--tint));
+        }
+        /* while one of them is dragged the others wait faded - they come along on letting go; the dragged one says how many */
+        ul.list li.sel-along { opacity: .45; }
+        ul.list li.drag-fly[data-more]::after {
+            content: attr(data-more); position: absolute; top: -11px; right: 8px; z-index: 1;
+            height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(var(--tint)); color: var(--ink-navy);
+            font: 700 12px/22px Orbitron, sans-serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none;
+        }
+        /* a long press on a text never selects words or opens the phone's menu (while edited the text is selectable) */
+        ul.list .line { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        ul.list .txt.editing { -webkit-user-select: text; user-select: text; }
+        #lists.selecting .line { cursor: pointer; }
+        /* while selecting, the bar "3 ausgewählt | Fertig" stands in the place of mic, field and gear - as high, so
+           nothing below moves */
+        #entry.selecting .row > :not(.selbar) { display: none; }
+        .selbar {
+            flex: 1 1 auto; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 5px 0 14px;
+            border-radius: 10px; border: 1px solid rgba(var(--tint), var(--sel-rim-a)); background: rgba(var(--tint), var(--sel-a));
+        }
+        .sel-n {
+            flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            font: 700 14px Orbitron, sans-serif; letter-spacing: .04em; color: var(--text);
+        }
+        button.sel-done {
+            flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 8px; cursor: pointer;
+            background: rgba(var(--tint), var(--btn-a)); border: 1px solid rgba(var(--tint), var(--btn-rim-a)); color: var(--bg);
+            font: 700 13px Orbitron, sans-serif; letter-spacing: .04em;
+        }
+        html.svp-light button.sel-done { color: var(--text); }
 
         .gate { text-align: center; padding: 30px 16px; }
         .gate p { font: 15px/1.5 Raleway, sans-serif; color: var(--muted); margin: 0 0 18px; }
@@ -432,6 +521,11 @@
                     <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen" aria-expanded="false" aria-controls="settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                     </button>
+                    <!-- several items selected (a long press on one, then a tap each): how many, and the way out -->
+                    <div class="selbar" id="selBar" hidden>
+                        <span class="sel-n" id="selCount" role="status"></span>
+                        <button class="sel-done" id="selDone" type="button">Fertig</button>
+                    </div>
                 </div>
                 <div class="settings" id="settings" role="dialog" aria-label="Einstellungen" hidden>
                     <p class="set-title">Einstellungen</p>
@@ -445,8 +539,12 @@
                     <div id="kidsSec" hidden>
                         <hr class="set-sep">
                         <span class="set-label">Unterpunkte</span>
-                        <p class="set-text">Am Griff ziehen und kurz mitten auf einem Eintrag halten, bis „unter …“ leuchtet – loslassen. Wieder raus: herausziehen, oder antippen und 1, 2, 3 oder WV.</p>
+                        <p class="set-text">Am Griff ziehen und kurz mitten auf einem Eintrag halten, bis „unter …“ leuchtet – loslassen. Bis zu drei Ebenen, z. B. Montag → Einkaufen → Milch. Wieder raus: herausziehen, oder antippen und 1, 2, 3 oder WV.</p>
                     </div>
+                    <!-- several at once: always there -->
+                    <hr class="set-sep">
+                    <span class="set-label">Mehrere auf einmal</span>
+                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
                         <hr class="set-sep">
@@ -623,11 +721,15 @@
             let privOk = false;      // the database knows private items (the SQL ran) - from the last load
             let surprise = false;    // surprise mode chosen on this device: new items private (works only with privOk)
             /* Sub-items (20261219_todo_parent.sql): parent_id = the item this one stands under (Lidl <- Ginger Ale, Montag <- the
-               day's errands). One level, always in the parent's list; a sub-item has its parent's priority, no WV of its own,
-               and is a surprise whenever its parent is one - the database holds to that, tidy() shows it at once. */
+               day's errands), always in the parent's list; a sub-item has its parent's priority, no WV of its own, and is a
+               surprise whenever its parent is one - the database holds to that, tidy() shows it at once.
+               Three levels (20261222_todo_three_levels.sql, Doc 22.12.2026: "Montag einkaufen und dann unter Einkaufen noch
+               die einzelnen Punkte"): Montag -> Einkaufen -> Milch, never deeper. */
+            const LEVELS = 3;
             let parentCol = true;    // Doc's page: ask for parent_id until a 400 says the column is not there yet (once per page load)
             let nestOk = false;      // the database knows sub-items (the SQL ran) - from the last load
             let folded = new Set();  // keys of the items shown with their sub-items folded in (default: unfolded)
+            let sel = new Set();     // keys of the items selected to move them together (several at once, below) - open ones only
 
             const byId = key => items.find(x => x.key === key);
             const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -657,25 +759,69 @@
             const byPos = (a, b) => a.pos - b.pos || ms(b.created_at) - ms(a.created_at) || b.id - a.id;
 
             /* the item x stands under: only while it is there - and open, or x checked too (an open sub-item of a checked
-               item shows as a plain one; checking an item sends its open ones back into the list anyway) */
+               item shows as a plain one; checking an item sends its open ones up a level anyway) - and only within the
+               three levels (a row that would stand deeper, or in a loop, shows as a plain one) */
             const keyIn = (list, id) => (list === 'own' ? 'o' : 'd') + id;
-            function parentOf(x) {
+            function shownUnder(x) {
                 if (x.parent_id === null) return null;
                 const p = byId(keyIn(x.list, x.parent_id));
-                return p && p !== x && p.parent_id === null && (!p.done || x.done) ? p : null;
+                return p && p !== x && (!p.done || x.done) ? p : null;
+            }
+            function parentOf(x) {
+                const p = shownUnder(x);
+                let up = p, n = 1;
+                while (up && n <= LEVELS) { if (up === x) return null; up = shownUnder(up); n++; }
+                return n > LEVELS ? null : p;
             }
             const kidsOf = p => items.filter(y => y.list === p.list && y.parent_id === p.id && parentOf(y) === p);
-            // any row under it, also one shown elsewhere: such an item never goes under another one (one level)
+            // any row under it, also one shown elsewhere (a fold is kept for it)
             const hasKids = p => items.some(y => y.list === p.list && y.parent_id === p.id);
-            /* what the database does to a sub-item, at once on the page: its parent's priority, no WV, a surprise with it */
+            /* As the database counts (its guard): p's level by parent_id (1 = a plain item), also through a checked one or
+               one not loaded here; and the levels x brings along - itself 1, with sub-items 2, with sub-items of those 3 */
+            function dbLevel(p) {
+                let n = 1;
+                for (let y = p; y && y.parent_id !== null && n <= LEVELS; n++) y = byId(keyIn(y.list, y.parent_id));
+                return n;
+            }
+            function levelsIn(x, seen = [x]) {
+                let n = 1;
+                for (const k of items) if (k.list === x.list && k.parent_id === x.id && !seen.includes(k) && seen.length <= LEVELS)
+                    n = Math.max(n, 1 + levelsIn(k, seen.concat(k)));
+                return n;
+            }
+            // is p x itself or one of the rows under x?
+            function within(p, x) {
+                for (let y = p, n = 0; y && n <= LEVELS; y = y.parent_id === null ? null : byId(keyIn(y.list, y.parent_id)), n++)
+                    if (y === x) return true;
+                return false;
+            }
+            /* may x go under p? null = yes, else why not (said in the status line). Into the other one's list x leaves its
+               own, so only p's levels count there as well */
+            function nestBlock(x, p) {
+                if (x.list === p.list && within(p, x)) return '„' + x.text + '“ kann nicht unter sich selbst.';
+                if (dbLevel(p) + levelsIn(x) > LEVELS)
+                    return 'Höchstens drei Ebenen – „' + x.text + '“ passt nicht unter „' + p.text + '“.';
+                return null;
+            }
+            /* what the database does to a sub-item, at once on the page: its parent's priority, no WV, a surprise with it
+               (top down: a second pass for the third level) */
             function tidy() {
-                for (const x of items) {
+                for (let pass = 1; pass < LEVELS; pass++) for (const x of items) {
                     const p = parentOf(x);
                     if (!p) continue;
                     x.prio = p.prio;
                     x.wv_date = null;
                     if (p.private) x.private = true;
                 }
+            }
+            /* every row under x (any level), and with what is under them */
+            function rowsUnder(x) {
+                const out = [];
+                for (let i = -1; i < out.length; i++) {
+                    const y = i < 0 ? x : out[i];
+                    for (const k of items) if (k.list === x.list && k.parent_id === y.id && k !== x && !out.includes(k)) out.push(k);
+                }
+                return out;
             }
 
             /* Wiedervorlage (resubmission, Doc 19.11.): wv_date = the day an item comes back, as 'YYYY-MM-DD' in local time.
@@ -862,46 +1008,52 @@
                 $('guestGate').hidden = false;
             }
 
-            /* when an item was added and when it was checked, as days in local time - "angelegt Mo 14.12. · erledigt Mi 16.12.",
-               both on one day "angelegt und erledigt Mi 16.12." (the year only when it is not this one). Every row of both
+            /* when an item was added and when it was checked, as days in local time, just the dates (Doc 23.12.2026: "dieses
+               angelegt kann weg ... ist ja eigentlich logisch"): open "Mi 23.12.", checked "Mo 14.12. → Mi 16.12.", both on
+               one day only "Mi 16.12." - the tick says the rest (the year only when it is not this one). Every row of both
                tables has created_at (not null default now() since 20261102_todo.sql), every checked one done_at, so the
-               old items show their real dates too. A part never breaks inside, a narrow phone breaks between the two */
+               old items show their real dates too. The label never breaks inside */
             const stampDay = s => (ms(s) ? isoDay(new Date(ms(s))) : '');
             const keep = s => s.replace(/ /g, '\u00a0');
             function whenLabel(x) {
                 const made = stampDay(x.created_at), done = x.done ? stampDay(x.done_at) : '';
-                if (done && done === made) return keep('angelegt und erledigt ' + dayLabel(done, true));
-                return [made && keep('angelegt ' + dayLabel(made, true)), done && keep('erledigt ' + dayLabel(done, true))]
-                    .filter(Boolean).join('\u00a0· ');
+                return keep([made, done !== made && done].filter(Boolean).map(d => dayLabel(d, true)).join(' → '));
             }
-            /* the line under the text: "🎁 nur du" for a surprise (only its owner ever has it), an open WV item's date tag,
-               "von ..." for one she added to Doc's list, the dates */
+            /* the date right after the text, in its line (Doc 23.12.2026: "das Datum in die gleiche Zeile") */
+            function when(x) {
+                const s = whenLabel(x);
+                return s ? `<span class="when">${s}</span>` : '';
+            }
+            /* the line under the text, only when there is something for it: "🎁 nur du" for a surprise (only its owner ever
+               has it), an open WV item's date tag, "von ..." for one she added to Doc's list */
             function meta(x) {
-                const when = whenLabel(x);
                 const tags = (x.private ? '<span class="gift-tag" title="Überraschung – nur du siehst sie">🎁 nur du</span>' : '') +
                     (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
                     (x.list === 'doc' && x.shared_by && twoLists() ? `<span class="who-tag">von ${GUEST ? 'dir' : esc(guestName())}</span>` : '');
-                return tags || when ? `<div class="meta">${tags}${when ? `<span class="when">${when}</span>` : ''}</div>` : '';
+                return tags ? `<div class="meta">${tags}</div>` : '';
             }
-            /* every item shows its dates under the text, an open WV item its WV date; one still waiting has no grip (its
+            /* every item shows its dates right of its text, an open WV item its WV date under it; one still waiting has no grip (its
                group is ordered by date). The mail button only on Doc's page and Doc's items (todo-mail mails him the row of
                table todo with that id); with two lists every item carries its owner's bar (who-d / who-g).
-               An item with sub-items (`kids`, already in order) gets "(n)" = its open ones and the fold chevron after its text,
+               An item with sub-items (`under`: key -> its sub-items, already in order) gets "(n)" = its open ones directly
+               under it (what unfolding shows; a sub-item with sub-items counts its own) and the fold chevron after its text,
                and their list under it (folded in: hidden) - a drop target of its own while it is unfolded */
-            function row(x, t, kids) {
+            function row(x, t, under) {
+                const kids = under && under.get(x.key);
                 const box = !!(kids && kids.length);
                 const shut = box && folded.has(x.key);
                 const open = box ? kids.filter(k => !k.done).length : 0;
-                const txt = `<span class="txt">${esc(x.text)}</span>`;
-                return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}">` +
+                const txt = `<span class="txt">${esc(x.text)}</span>`, date = when(x);
+                return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}${sel.has(x.key) ? ' sel' : ''}">` +
                     `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
-                    '<div class="mid">' + (box ? `<div class="head">${txt}<button class="fold" type="button" aria-expanded="${!shut}" ` +
-                        `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button></div>` : txt) + meta(x) + '</div>' +
+                    '<div class="mid"><div class="line">' + txt + (box ? `<button class="fold" type="button" aria-expanded="${!shut}" ` +
+                        `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button>` : '') + (date && ' ' + date) + '</div>' +
+                        meta(x) + '</div>' +
                     (x.done ? `<button class="del" type="button" aria-label="Löschen">${ICON_DEL}</button>`
                         : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
                           (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
                     (box ? `<ul class="list kids" data-parent="${x.key}" aria-label="Unter ${esc(x.text)}"${shut ? ' hidden' : ''}>` +
-                        kids.map(k => row(k, t)).join('') + '</ul>' : '') +
+                        kids.map(k => row(k, t, under)).join('') + '</ul>' : '') +
                     '</li>';
             }
 
@@ -941,6 +1093,8 @@
             function render(flip = true) {
                 if (editingId || dragging) return;
                 tidy();
+                // a selected item that is gone, checked or no longer shown leaves the selection
+                for (const k of sel) { const x = byId(k); if (!x || x.done || !shows(x)) sel.delete(k); }
                 const box = $('lists');
                 const before = new Map();
                 for (const li of box.querySelectorAll('li[data-id]')) {
@@ -961,7 +1115,7 @@
                     if (p) (kids.get(p.key) || kids.set(p.key, []).get(p.key)).push(x);
                 }
                 for (const k of kids.values()) k.sort((a, b) => a.done - b.done || byPos(a, b));
-                const rows = list => list.map(x => row(x, t, kids.get(x.key))).join('');
+                const rows = list => list.map(x => row(x, t, kids)).join('');
                 const plain = vis.filter(x => !parentOf(x));
                 const open = plain.filter(x => !x.done && !waiting(x, t));
                 for (const p of PRIOS) {
@@ -980,6 +1134,7 @@
                 kidSorts();
                 $('doneSec').hidden = !done.length && filter !== 'done';
                 $('doneSec').querySelector('.grp-note').hidden = filter !== 'done';
+                paintSel();
 
                 if (!flip) return;
                 const moved = [];
@@ -1031,36 +1186,55 @@
             }
 
             /* Checking an item with open sub-items sends them back into the normal list (Doc 19.12.2026: "zurück in die normale
-               Liste"), in its priority where it stood, in their order; the checked ones stay with it. Unchecking reopens only
-               the item. A checked sub-item of a checked item, opened again, becomes a plain item on top of its priority */
+               Liste") - one level up, to where the item stood: a plain item's into its priority, a sub-item's under its own
+               item (Einkaufen checked: the forgotten Milch stays on Montag's list) - in their order, right after it; the
+               checked ones stay with it. Unchecking reopens only the item. A checked sub-item of a checked item, opened again,
+               goes under the next open item above (on top of its open sub-items), or else is a plain item on top of its
+               priority */
             function toggle(id) {
                 const x = byId(id);
                 if (!x) return;
                 const changes = [[x, { done: !x.done, done_at: x.done ? null : new Date().toISOString() }]];
                 const p = parentOf(x);
-                if (x.done && p && p.done) Object.assign(changes[0][1], { parent_id: null, pos: topPos(x.prio, x) });
+                if (x.done && p && p.done) {
+                    let home = parentOf(p);
+                    while (home && home.done) home = parentOf(home);
+                    const first = home && kidsOf(home).filter(k => !k.done).sort(byPos)[0];
+                    Object.assign(changes[0][1], home ? { parent_id: home.id, pos: first ? first.pos - 1 : 0 } : { parent_id: null, pos: topPos(x.prio, x) });
+                }
+                const up = parentOf(x);
                 if (!x.done) {
                     const open = kidsOf(x).filter(k => !k.done).sort(byPos);
                     if (open.length) {
-                        const after = items.filter(y => y !== x && !y.done && y.prio === x.prio && !parentOf(y) && y.pos > x.pos).map(y => y.pos);
+                        const sibs = up ? kidsOf(up).filter(y => !y.done) : items.filter(y => !y.done && y.prio === x.prio && !parentOf(y));
+                        const after = sibs.filter(y => y !== x && y.pos > x.pos).map(y => y.pos);
                         const gap = (after.length ? Math.min(...after) : x.pos + open.length + 1) - x.pos;
-                        open.forEach((k, i) => changes.push([k, { parent_id: null, pos: x.pos + gap * (i + 1) / (open.length + 1) }]));
+                        open.forEach((k, i) => changes.push([k, { parent_id: up ? up.id : null, pos: x.pos + gap * (i + 1) / (open.length + 1) }]));
                     }
                 }
                 writeAll(changes).then(ok => {
-                    if (ok && changes.length > 1) status(changes.length === 2 ? 'Der offene Unterpunkt steht wieder in der Liste.'
-                        : `Die ${changes.length - 1} offenen Unterpunkte stehen wieder in der Liste.`);
+                    if (!ok || changes.length < 2) return;
+                    const n = changes.length - 1;
+                    status(up ? (n === 1 ? 'Der offene Unterpunkt steht jetzt unter „' + up.text + '“.' : `Die ${n} offenen Unterpunkte stehen jetzt unter „${up.text}“.`)
+                        : n === 1 ? 'Der offene Unterpunkt steht wieder in der Liste.' : `Die ${n} offenen Unterpunkte stehen wieder in der Liste.`);
                 });
             }
 
-            /* a checked item goes with its checked sub-items; open ones stay as plain items (the database does the same) */
+            /* a checked item goes with its checked sub-items and theirs; an open one stays as a plain item, with what is under
+               it (the database does the same: its foreign key) */
+            function goneWith(tops) {
+                const gone = [...tops], freed = [];
+                for (let i = 0; i < gone.length; i++)
+                    for (const k of items) if (k.list === gone[i].list && k.parent_id === gone[i].id && !gone.includes(k) && !freed.includes(k))
+                        (k.done ? gone : freed).push(k);
+                return { gone, freed, was: freed.map(k => k.parent_id) };
+            }
             function remove(id) {
                 const x = byId(id);
                 if (!x) return;
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
-                const gone = [x, ...under.filter(k => k.done)], freed = under.filter(k => !k.done);
+                const { gone, freed, was } = goneWith([x]);
                 write(() => { items = items.filter(y => !gone.includes(y)); freed.forEach(k => { k.parent_id = null; }); },
-                    () => { items.push(...gone); freed.forEach(k => { k.parent_id = x.id; }); },
+                    () => { items.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); },
                     () => store.remove(x.list, gone.map(y => y.id), gone.length === 1));
             }
 
@@ -1097,13 +1271,11 @@
             async function removeDone() {
                 // what the "Done" box shows: the checked plain items with their checked sub-items (those under an open item stay)
                 const tops = items.filter(x => shows(x) && x.done && !parentOf(x) && (!filter || filter === 'done' || x.prio === filter));
-                const under = items.filter(y => y.parent_id !== null && tops.some(p => p.list === y.list && p.id === y.parent_id));
-                const gone = tops.concat(under.filter(k => k.done)), freed = under.filter(k => !k.done);
+                const { gone, freed, was } = goneWith(tops);
                 if (!gone.length) return;
                 const n = gone.length;
                 if (!(await confirmBox(n === 1 ? 'Die erledigte Aufgabe löschen?' : `Alle ${n} erledigten Aufgaben löschen?`, 'Löschen'))) return;
                 const lists = [...new Set(gone.map(x => x.list))];
-                const was = freed.map(k => k.parent_id);
                 write(() => { items = items.filter(x => !gone.includes(x)); freed.forEach(k => { k.parent_id = null; }); },
                     () => { items.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); },
                     async () => (await Promise.all(lists.map(l => store.remove(l, gone.filter(x => x.list === l).map(x => x.id))))).flat());
@@ -1111,14 +1283,20 @@
 
             /* An item was dropped: it takes the priority of the group it landed in and a pos between its
                new neighbours. If two neighbours have no room left between them, the group is numbered anew.
-               Among the sub-items of an item it goes under that item (its priority, no WV), into a group it is a plain item
-               again; among the sub-items of the other one's item ("Beide") it moves into that list, under that item. */
-            function dropped(evt) {
+               Among the sub-items of an item it goes under that item (its priority, no WV) - if it fits into the three levels -,
+               into a group it is a plain item again; among the sub-items of the other one's item ("Beide") it moves into that
+               list, under that item. With `ms` (several selected) they all go there together (dropAll). */
+            function dropped(evt, ms) {
                 const x = byId(evt.item.dataset.id);
                 // nothing moved, or the item is gone meanwhile: just show the current list
                 if (!x || (evt.from === evt.to && evt.oldIndex === evt.newIndex)) { setTimeout(render, 0); return; }
+                if (ms && ms.length) { dropAll(evt, x, ms); return; }
                 const p = evt.to.dataset.parent ? byId(evt.to.dataset.parent) : null;
-                if (evt.to.dataset.parent && (!p || !nestOk || hasKids(x))) { setTimeout(render, 0); return; }
+                if (evt.to.dataset.parent && (!p || !nestOk || nestBlock(x, p))) {
+                    if (p && nestOk) status(nestBlock(x, p), 'err');
+                    setTimeout(render, 0);
+                    return;
+                }
                 const prio = p ? p.prio : Number(evt.to.dataset.prio);
                 // keys (in "Beide" items of both lists); among sub-items only the open ones count, the checked stay below
                 const ids = [...evt.to.children].map(li => li.dataset.id).filter(k => k === x.key || (byId(k) && !byId(k).done));
@@ -1162,31 +1340,49 @@
             }
 
             /* ---------- putting an item under another one while dragging it ----------
-               Held for NEST_MS over the middle 40 % of another plain item's own row (not its sub-items), that row lights up
-               gold with "unter <Text>"; letting go puts the dragged item under it. Meanwhile Sortable does not move anything
-               (onMove), and its inverted swap zone leaves the middle of a row alone - reordering happens near the edges. */
+               Held for NEST_MS over the middle 40 % of another open item's own row (not its sub-items) - a plain one or a
+               sub-item, never one under the dragged item - that row lights up gold with "unter <Text>"; letting go puts the
+               dragged item under it. Where it would not fit into the three levels, the row lights up red instead, and
+               letting go right there puts nothing anywhere (not beside it either: it goes back where it was) - the status
+               line says why.
+               Meanwhile Sortable does not move anything (onMove), and its inverted swap zone leaves the middle of a row
+               alone - reordering happens near the edges. */
             const NEST_MS = 350;
-            let nest = null;      // { key, li, timer, armed }: the row the dragged item is held over
+            let nest = null;      // { key, li, timer, armed, blocked }: the row the dragged item is held over
             let dragKey = null, dragAt = null, dragTick = 0;
+            let along = [];       // several at once: the selected items that go with the dragged one (in page order), else []
             function dragStart(evt) {
                 dragging = true;
                 dragKey = evt.item.dataset.id;
+                selUp();
+                along = groupFor(byId(dragKey));
+                // the others wait faded, the dragged one says how many come along
+                for (const m of along) { const li = rowEl(m.key); if (li && li !== evt.item) li.classList.add('sel-along'); }
+                const more = along.filter(m => m.key !== dragKey).length, fly = window.Sortable && window.Sortable.ghost;
+                if (more && fly) fly.dataset.more = '+' + more;
                 dragTick = setInterval(() => { if (dragAt) nestOver(dragAt[0], dragAt[1]); }, 120);   // rows also move under a still finger (autoscroll)
             }
             function dragEnd(evt) {
                 dragging = false;
                 clearInterval(dragTick);
-                const n = nest && nest.armed ? nest : null;
+                const n = nest && nest.armed ? nest : null, no = nest && nest.blocked;
                 clearNest();
+                // the ones that come along, as they are now (a reload meanwhile makes new objects)
+                const ms = along.map(m => byId(m.key)).filter(Boolean), one = !along.length && sel.has(dragKey);
+                along = [];
+                for (const li of $('lists').querySelectorAll('li.sel-along')) li.classList.remove('sel-along');
                 dragKey = dragAt = null;
-                if (!n) { dropped(evt); return; }
+                if (no) { status(no, 'err'); setTimeout(render, 0); return; }   // held over a row that said no: back where it was
+                // the only selected item was moved: the selection has done its job
+                if (one && (n || evt.from !== evt.to || evt.oldIndex !== evt.newIndex)) clearSel();
+                if (!n) { dropped(evt, ms); return; }
                 const x = byId(evt.item.dataset.id), p = byId(n.key);
-                setTimeout(() => (x && p ? putUnder(x, p) : render()), 0);
+                setTimeout(() => (x && p ? (ms.length ? putAllUnder(ms, p) : putUnder(x, p)) : render()), 0);
             }
             function clearNest() {
                 if (!nest) return;
                 clearTimeout(nest.timer);
-                nest.li.classList.remove('nest-target');
+                nest.li.classList.remove('nest-target', 'nest-no');
                 nest.li.removeAttribute('data-nest');
                 nest = null;
             }
@@ -1195,8 +1391,9 @@
                 dragAt = [cx, cy];
                 const el = document.elementFromPoint(cx, cy);
                 let li = el && el.closest('#lists li[data-id]');
-                // a plain item of a priority or of Wiedervorlage, not the dragged one; only over the middle of its own row
-                if (li && (li.dataset.id === dragKey || !li.parentElement.matches('#p1, #p2, #p3, #wv'))) li = null;
+                // an item of a priority or of Wiedervorlage (also a sub-item there), not the dragged one nor one under it;
+                // only over the middle of its own row; never over one that comes along (several at once)
+                if (li && (!holdable(li) || li.closest(`li[data-id="${dragKey}"]`) || li.closest('li.sel-along'))) li = null;
                 if (li && !inMiddle(li, cy)) li = null;
                 const key = li ? li.dataset.id : null;
                 if (nest && nest.key === key) return;
@@ -1213,11 +1410,14 @@
                 const o = ownRow(li), h = o.bottom - o.top;
                 return y > o.top + h * .3 && y < o.bottom - h * .3;
             }
-            /* may Sortable put the dragged item beside this plain item now? Not over the middle of its row; and Sortable
+            /* a row one may hold another item over: in the open groups or Wiedervorlage, at any level */
+            const holdable = li => !!li.parentElement && (li.parentElement.matches('#p1, #p2, #p3, #wv') ||
+                (li.parentElement.matches('ul.kids') && !!li.parentElement.closest('#p1, #p2, #p3, #wv')));
+            /* may Sortable put the dragged item beside this item now? Not over the middle of its row; and Sortable
                measures an item with sub-items as a whole, so below the upper 30 % of its own row (where "unter ..." and its
                sub-items begin) it would count as its upper edge - there nothing moves either */
             function mayPass(li, y) {
-                if (!nestOk || !li.parentElement || !li.parentElement.matches('#p1, #p2, #p3, #wv')) return true;
+                if (!nestOk || !holdable(li)) return true;
                 const o = ownRow(li), h = o.bottom - o.top;
                 if (o.box) return !(y > o.top + h * .3 && y < o.bottom);
                 return !inMiddle(li, y);
@@ -1230,8 +1430,13 @@
                         : 'Unterpunkte brauchen noch das SQL 20261219_todo_parent.sql.', 'err');
                     return;
                 }
-                if (hasKids(x)) { status('„' + x.text + '“ hat selbst Unterpunkte – nur eine Ebene.', 'err'); return; }
-                if (x.private && x.list !== p.list) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
+                const why = (along.length ? groupBlock(along, p) : nestBlock(x, p)) || (x.private && x.list !== p.list ? 'Eine Überraschung bleibt in deiner Liste.' : null);
+                if (why) {
+                    nest.blocked = why;
+                    nest.li.classList.add('nest-no');
+                    nest.li.dataset.nest = /^Höchstens/.test(why) ? 'höchstens 3 Ebenen' : 'geht nicht';
+                    return;
+                }
                 nest.armed = true;
                 nest.li.classList.add('nest-target');
                 nest.li.dataset.nest = 'unter ' + p.text;
@@ -1239,16 +1444,21 @@
             }
 
             /* Sortable for the groups and for every list of sub-items (made anew with each render, the old ones let go).
-               A list of sub-items takes no item that has sub-items itself (one level) */
+               A list of sub-items takes only an item that fits under its item (three levels at most) - with several
+               selected, only when all of them fit */
+            const fitsIn = (to, el) => {
+                const x = byId(el.dataset.id), p = byId(to.el.dataset.parent);
+                return !!(x && p && !(along.length ? groupBlock(along, p) : nestBlock(x, p)));
+            };
             const sortOpts = kids => ({
-                group: kids ? { name: 'todo', put: (to, from, el) => !el.querySelector('ul.kids') } : 'todo',
+                group: kids ? { name: 'todo', put: (to, from, el) => fitsIn(to, el) } : 'todo',
                 handle: '.grip', draggable: 'li[data-id]', animation: 150,
                 forceFallback: true, fallbackClass: 'drag-fly', ghostClass: 'drag-gap',
                 invertSwap: true, invertedSwapThreshold: .6,   // the outer 30 % of a row reorder, its middle is for "unter ..."
                 scrollSensitivity: 70, scrollSpeed: 14,
                 onStart: dragStart, onEnd: dragEnd,
-                // nothing moves while "unter ..." is lit, nor where mayPass says no
-                onMove: (evt, e) => !(nest && nest.armed) && !(evt.related && e && typeof e.clientY === 'number' && !mayPass(evt.related, e.clientY))
+                // nothing moves while "unter ..." is lit or a row has said no, nor where mayPass says no
+                onMove: (evt, e) => !(nest && (nest.armed || nest.blocked)) && !(evt.related && e && typeof e.clientY === 'number' && !mayPass(evt.related, e.clientY))
             });
             let kidSortables = [];
             function kidSorts() {
@@ -1261,6 +1471,194 @@
                 if (folded.has(key)) folded.delete(key); else folded.add(key);
                 saveFold();
                 render(false);
+            }
+
+            /* ---------- several items at once ----------
+               Doc, 31.12.2026: "wenn ich nicht auf das Checkmark drücke, sondern nur aufs Item selbst, länger, dass es dann
+               selektiert wird, dass man ... mehrere selektieren kann. Wenn eins schon selektiert ist, brauche ich nicht mehr
+               länger drücken bei den anderen ... Und wenn ich dann eins verschiebe irgendwo hin, kann ich die allesamt
+               verschieben."
+               A long press on an item's line (its text, not the circle) selects it, with a short buzz, and the selection
+               begins: the bar "n ausgewählt | Fertig" stands in the place of mic, field and gear, and a tap on an item selects
+               or drops it instead of editing it (on the Mac ⌘/Ctrl-click does that at any time). Dragging a selected item at
+               its grip takes all selected along: on letting go they stand where it landed, in the order they had on the page -
+               in another priority with that priority, under an item (held over its middle, or among its sub-items) as its
+               sub-items if each of them fits into the three levels (else none moves). A selected item under another selected
+               one simply goes with that one. 1, 2, 3 and WV act on all of them, as on the one tapped item. "Fertig", a tap
+               beside the items, Escape or dropping the last one ends the selection; so does a move that was saved.
+               Written for this page rather than with SortableJS's MultiDrag: that one selects by clicking the drag handle,
+               keeps its selection on the rows (made anew with every render here) and moves rows within its own lists, while
+               here one drag may gather items from several priorities and levels. So Sortable still drags the one item, and
+               the others follow in the data on letting go - each saved as before, with the PATCH / todo_shared_save of a row */
+            const selecting = () => sel.size > 0;
+            const rowEl = key => $('lists').querySelector(`li[data-id="${key}"]:not(.drag-fly)`);
+            const many = n => (n === 1 ? 'Eine Aufgabe' : n + ' Aufgaben');
+            const SEL_DONE_MSG = 'Erledigte lassen sich nicht auswählen.';
+            function paintSel() {
+                const n = sel.size;
+                $('selBar').hidden = !n;
+                $('entry').classList.toggle('selecting', !!n);
+                $('lists').classList.toggle('selecting', !!n);
+                $('selCount').textContent = n + ' ausgewählt';
+            }
+            function setSel(key, on) {
+                if (on) sel.add(key); else sel.delete(key);
+                const li = rowEl(key);
+                if (li) li.classList.toggle('sel', on);
+                paintSel();
+            }
+            function clearSel() {
+                if (!sel.size) return;
+                for (const k of sel) { const li = rowEl(k); if (li) li.classList.remove('sel'); }
+                sel.clear();
+                paintSel();
+            }
+            function endEdit() {
+                const span = editingId && $('lists').querySelector(`li[data-id="${editingId}"] .txt`);
+                if (span) span.blur();   // a changed text is saved first
+            }
+            /* a tap while selecting (or ⌘/Ctrl-click): the item in or out; a checked one cannot come along */
+            function tapSel(key) {
+                const x = byId(key);
+                if (!x) return;
+                if (x.done) { status(SEL_DONE_MSG); return; }
+                if ($('status').textContent === SEL_DONE_MSG) status('');
+                endEdit();
+                setSel(key, !sel.has(key));
+            }
+            /* the long press on an item's line: LONG_MS still, as on the own chip; with a finger the phone's own long press
+               (its context menu, held back) may come a little earlier - then that one counts */
+            let selTimer = 0, selAt = null, selFired = false, selTouch = false;
+            function selDown(e) {
+                selFired = false;
+                selUp();
+                selTouch = e.pointerType !== 'mouse';
+                if (e.button !== 0 || dragging) return;
+                const line = e.target.closest('.line');
+                const li = line && line.closest('li[data-id]');
+                if (!li || li.classList.contains('drag-fly') || e.target.closest('.fold, .txt.editing')) return;
+                selAt = [e.clientX, e.clientY, li.dataset.id];
+                selTimer = setTimeout(selLong, LONG_MS);
+            }
+            function selUp() { clearTimeout(selTimer); selAt = null; }
+            function selMove(e) { if (selAt && Math.hypot(e.clientX - selAt[0], e.clientY - selAt[1]) > 10) selUp(); }
+            function selLong() {
+                if (!selAt) return;
+                const key = selAt[2];
+                selUp();
+                selFired = true;   // the click that follows the release is no tap
+                const x = byId(key);
+                if (!x || dragging) return;
+                if (x.done) { status(SEL_DONE_MSG); return; }
+                if (!selecting()) try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { }
+                // the status line stays as it is while the finger is down: emptied, it would pull the list up under it
+                endEdit();
+                setSel(key, !sel.has(key));   // while selecting a long press is a tap
+            }
+
+            /* the selected items that move: not one under another selected one (it goes with that one), in page order */
+            function movers() {
+                const order = [...$('lists').querySelectorAll('li[data-id]:not(.drag-fly)')].map(li => li.dataset.id);
+                const got = [...sel].map(byId).filter(y => y && !y.done && order.includes(y.key));
+                return got.filter(y => !got.some(o => o !== y && o.list === y.list && within(y, o)))
+                    .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+            }
+            /* the dragged item x is one of several selected: all that move with it, else [] (x alone, as always) */
+            function groupFor(x) {
+                if (!x || !sel.has(x.key)) return [];
+                const ms = movers();
+                return ms.length === 1 && ms[0] === x ? [] : ms;
+            }
+            /* may all of ms go under p? null = yes, else why not. Into the other one's list only one at a time (each such move
+               is a transaction of its own: todo_move) */
+            function groupBlock(ms, p) {
+                if (ms.some(m => m.list !== p.list)) return 'Unter „' + p.text + '“ aus der anderen Liste geht nur eine Aufgabe auf einmal.';
+                for (const m of ms) { const why = nestBlock(m, p); if (why) return why; }
+                return null;
+            }
+
+            /* Several items saved one after another, in the order given (so pos goes up as they stand); if one fails, those
+               already saved are put back on the server too, and the page shows everything as it was */
+            function writeSeq(changes) {
+                const prev = changes.map(([y, n]) => Object.fromEntries(Object.keys(n).map(k => [k, y[k]])));
+                return write(() => changes.forEach(([y, n]) => Object.assign(y, n)),
+                    () => changes.forEach(([y], k) => Object.assign(y, prev[k])),
+                    async () => {
+                        const rows = [], saved = [];
+                        try {
+                            for (let k = 0; k < changes.length; k++) {
+                                const r = await store.patch(changes[k][0], changes[k][1]);
+                                if (!r.length) throw new Error('nichts gespeichert');
+                                rows.push(...r);
+                                saved.push(k);
+                            }
+                        } catch (e) {
+                            for (const k of saved.reverse()) await store.patch(changes[k][0], prev[k]).catch(() => { });
+                            throw e;
+                        }
+                        return rows;
+                    });
+            }
+            /* the dragged one of several selected landed (Sortable put it there): all of them go into its place, in their
+               order - its priority, between the same neighbours (no room left: that list numbered anew), under the item of
+               that list of sub-items if all of them fit, else none moves */
+            function dropAll(evt, x, ms) {
+                const p = evt.to.dataset.parent ? byId(evt.to.dataset.parent) : null;
+                if (evt.to.dataset.parent) {
+                    const why = p && nestOk ? groupBlock(ms, p) : '';
+                    if (why !== null) { if (why) status(why, 'err'); setTimeout(render, 0); return; }
+                }
+                const prio = p ? p.prio : Number(evt.to.dataset.prio);
+                // the open rows where it landed, without the others that come along: the dragged one holds the place for all
+                const ids = [...evt.to.children].map(li => li.dataset.id)
+                    .filter(k => k === x.key || (byId(k) && !byId(k).done && !ms.some(m => m.key === k)));
+                const i = ids.indexOf(x.key), n = ms.length;
+                const a = i > 0 ? byId(ids[i - 1]) : null, b = i < ids.length - 1 ? byId(ids[i + 1]) : null;
+                const at = ms.map((m, k) => (a && b ? a.pos + (b.pos - a.pos) * (k + 1) / (n + 1) : a ? a.pos + k + 1 : b ? b.pos - n + k : k));
+                const room = at.every((v, k) => (!k || at[k - 1] < v) && (!a || a.pos < v) && (!b || v < b.pos));
+                // as for one item: a WV item leaves Wiedervorlage (a due one within Prio 1 keeps its date), a sub-item its item
+                const next = (m, pos) => Object.assign({ prio, pos }, m.wv_date && (p || m.prio !== prio || waiting(m)) ? { wv_date: null } : {},
+                    p ? { parent_id: p.id } : m.parent_id !== null ? { parent_id: null } : {});
+                const changes = room ? ms.map((m, k) => [m, next(m, at[k])])
+                    : ids.flatMap(k => (k === x.key ? ms : [byId(k)])).map((y, k) => [y, ms.includes(y) ? next(y, k) : { prio, pos: k }])
+                        .filter(([y, c]) => ms.includes(y) || y.pos !== c.pos);
+                setTimeout(() => writeSeq(changes).then(ok => {
+                    if (!ok) return;
+                    clearSel();
+                    status(many(n) + (p ? ' jetzt unter „' + p.text + '“.' : ' verschoben.'));
+                }), 0);
+            }
+            /* several selected, held over p ("unter ..."): all under p, as its first open sub-items, in their order */
+            async function putAllUnder(ms, p) {
+                const why = groupBlock(ms, p);
+                if (why) { status(why, 'err'); render(); return; }
+                const first = kidsOf(p).filter(k => !k.done && !ms.includes(k)).sort(byPos)[0], n = ms.length;
+                const changes = ms.map((m, k) => [m, { parent_id: p.id, prio: p.prio, pos: first ? first.pos - n + k : k, wv_date: null }]);
+                if (await writeSeq(changes)) { clearSel(); status(many(n) + ' jetzt unter „' + p.text + '“.'); }
+            }
+            /* 1, 2, 3 while selecting: all of them on top of that priority, in their order (like one tapped item: a WV item
+               or a sub-item becomes a plain item of it) */
+            function prioAll(prio) {
+                const ms = movers();
+                if (!ms.length) return;
+                const rest = items.filter(y => shows(y) && !y.done && y.prio === prio && !y.wv_date && !parentOf(y) && !ms.includes(y));
+                const top = rest.length ? Math.min(...rest.map(y => y.pos)) : ms.length;
+                const changes = ms.map((m, k) => [m, Object.assign({ prio, pos: top - ms.length + k },
+                    m.wv_date ? { wv_date: null } : {}, m.parent_id !== null ? { parent_id: null } : {})]);
+                if ((PRIOS.includes(filter) && filter !== prio) || filter === 'wv') setFilter(0);
+                writeSeq(changes).then(ok => { if (ok) { clearSel(); status(many(ms.length) + ' jetzt in Prio ' + prio + '.'); } });
+            }
+            /* WV while selecting: one date for all of them (a sub-item becomes a plain item for that, like one tapped item) */
+            async function wvAll() {
+                const first = movers();
+                if (!first.length) return;
+                const day = await askDay(first.length === 1 ? first[0].text : many(first.length));
+                const ms = movers();   // as they are now (a reload meanwhile makes new objects)
+                if (!day || !ms.length) return;
+                const changes = ms.map((m, k) => [m, Object.assign({ prio: 1, pos: wvPos(day) + k / 1000, wv_date: day },
+                    m.parent_id !== null ? { parent_id: null } : {})]);
+                if (filter && filter !== 'wv') setFilter(0);
+                if (await writeSeq(changes)) { clearSel(); status(many(ms.length) + ': ' + wvSaid(day)); }
             }
 
             // the Prio buttons, WV and Enter add: never twice at once
@@ -1409,7 +1807,7 @@
             function edit(li) {
                 const x = byId(li.dataset.id);
                 const span = li.querySelector('.txt');
-                if (!x || editingId) return;
+                if (!x || editingId || selecting()) return;   // while several are selected a tap only selects
                 editingId = x.key;
                 try { span.contentEditable = 'plaintext-only'; } catch (e) { span.contentEditable = 'true'; }
                 span.classList.add('editing');
@@ -1587,8 +1985,8 @@
                 if (!items.includes(x)) return;
                 const on = !x.private;
                 const other = GUEST ? OWNER_LABEL : guestName();
-                // the sub-items go with it, both ways (the database does the same)
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                // the rows under it go with it, all levels, both ways (the database does the same)
+                const under = rowsUnder(x);
                 const was = under.map(k => k.private);
                 const also = under.length === 1 ? ' und ihren Unterpunkt' : under.length ? ` und ihre ${under.length} Unterpunkte` : '';
                 if (!on && !(await confirmBox('Überraschung aufheben?\n' + other + ' sieht „' + x.text + '“' + also + ' dann auch.', 'Aufheben'))) return;
@@ -1599,6 +1997,7 @@
             }
             /* a tap on a chip: with an item selected it moves the item (the view stays), else it chooses the view */
             function whoChip(v) {
+                clearSel();   // several selected: a chip only chooses the view (moving several across is not offered)
                 if (editingId) moveTo(editingId, v);
                 else setView(v);
             }
@@ -1625,22 +2024,32 @@
                 if (made) status(name ? 'Zu ' + name + ' verschoben.' : 'In deine Liste verschoben.');
             }
             /* x into list `to` (todo_move / todo_shared_move): at pos (null = as it was), under `parent` of that list or plain.
-               Its sub-items come along with new ids - a surprise among them stays behind as a plain item, as in the database.
-               Returns the item in its new list, or null (said in the status line) */
+               The rows under it come along with new ids, all levels - a surprise among them stays behind as a plain item with
+               what is under it, as in the database. Returns the item in its new list, or null (said in the status line) */
             async function relist(x, to, pos, parent) {
                 await textSaved;
                 if (!items.includes(x)) return null;
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                // what leaves with x, and the surprises that stay (each a plain item then, its own rows still under it)
+                const tree = [x], left = [];
+                for (let i = 0; i < tree.length; i++)
+                    for (const k of items) if (k.list === x.list && k.parent_id === tree[i].id && !tree.includes(k) && !left.includes(k))
+                        (k.private ? left : tree).push(k);
                 busy++;
                 try {
                     const r = await store.move(x, pos, parent ? parent.id : null);
                     if (!r) throw new Error('nicht mehr da');
                     const { kids: moved = [], ...it } = r;
-                    for (const k of under) if (k.private) k.parent_id = null;
-                    items = items.filter(y => y !== x && !(under.includes(y) && !y.private));
+                    for (const k of left) k.parent_id = null;
+                    items = items.filter(y => !tree.includes(y));
                     const made = norm(it, to);
-                    items.push(made, ...moved.map(k => norm(k, to)));
+                    items.push(made);
                     if (folded.delete(x.key)) folded.add(made.key);   // a new id: the fold goes with it
+                    // the rows that came along: "was" = their old id, so a folded sub-item stays folded too
+                    for (const { was, ...k } of moved) {
+                        const m = norm(k, to);
+                        items.push(m);
+                        if (typeof was === 'number' && folded.delete(keyIn(x.list, was))) folded.add(m.key);
+                    }
                     return made;
                 } catch (e) {
                     status(e.message === 'HTTP 404'
@@ -1892,7 +2301,9 @@
                 $('prio').addEventListener('click', e => {
                     const b = e.target.closest('button');
                     if (!b) return;
-                    if (b.dataset.filter === 'done') { setFilter(filter === 'done' ? 0 : 'done'); return; }   // never adds
+                    // several selected: 1, 2, 3 and WV move all of them; "Done" ends the selection and filters as always
+                    if (selecting() && b.dataset.filter !== 'done') { if (b.dataset.filter === 'wv') wvAll(); else prioAll(Number(b.dataset.prio)); return; }
+                    if (b.dataset.filter === 'done') { clearSel(); setFilter(filter === 'done' ? 0 : 'done'); return; }   // never adds
                     if (b.dataset.filter === 'wv') { wvButton(); return; }
                     const p = Number(b.dataset.prio);
                     // an item selected (its text tapped): it moves into that priority (Doc 05.11.)
@@ -1902,14 +2313,19 @@
                     else setFilter(filter === p ? 0 : p);
                 });
                 $('lists').addEventListener('click', e => {
+                    // several at once: the release of a long press is no tap (nor a tap beside the items, wherever it lands)
+                    if (selFired) { selFired = false; e.stopPropagation(); return; }
                     const li = e.target.closest('li[data-id]');
                     if (!li) return;
                     const id = li.dataset.id;   // the item's key (both lists)
+                    // while selecting (or with ⌘/Ctrl) a tap anywhere on the item selects it - the chevron still folds,
+                    // the grip drags
+                    if ((selecting() || e.metaKey || e.ctrlKey) && !e.target.closest('.fold, .grip')) { tapSel(id); return; }
                     if (e.target.closest('.chk')) toggle(id);
                     else if (e.target.closest('.del')) remove(id);
                     else if (e.target.closest('.mail')) { const x = byId(id); if (x && x.list === 'doc') mail(x.id, e.target.closest('.mail')); }
                     else if (e.target.closest('.fold')) fold(id);
-                    else if (e.target.closest('.txt')) edit(li);
+                    else if (e.target.closest('.line')) edit(li);   // the text or the free room of its line
                 });
                 // the grip drags an item up or down, also into another priority (the checked ones stay put), under another
                 // item (held over its middle) or among its sub-items; the lists of sub-items get theirs with every render
@@ -1917,6 +2333,26 @@
                 // where the finger (or mouse) is while an item is dragged: over the middle of a row for "unter ..."
                 document.addEventListener('pointermove', e => { if (dragging) nestOver(e.clientX, e.clientY); }, { passive: true });
                 document.addEventListener('touchmove', e => { if (dragging && e.touches[0]) nestOver(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                // several at once: a long press on an item's line selects it; "Fertig", a tap beside the items or Escape ends it
+                document.addEventListener('pointerdown', () => { selFired = false; }, true);   // a new touch: a new tap
+                $('lists').addEventListener('pointerdown', selDown);
+                document.addEventListener('pointermove', selMove, { passive: true });
+                for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, selUp);
+                $('lists').addEventListener('contextmenu', e => {
+                    // a finger's long press: no menu of the phone's own - and if it came first, it is the long press
+                    if (!selTouch || !e.target.closest('.line') || e.target.closest('.txt.editing')) return;
+                    e.preventDefault();
+                    if (selAt) selLong();
+                });
+                $('selDone').onclick = clearSel;
+                document.addEventListener('click', e => {
+                    if (selFired) { selFired = false; return; }   // the release of a long press
+                    if (selecting() && !e.target.closest('li[data-id], .top, .dlg-back')) clearSel();
+                });
+                // before the settings' own Escape (capture): with them or a dialog open, Escape closes only that
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && selecting() && $('settings').hidden && $('dlg').hidden && $('wvDlg').hidden && $('qrDlg').hidden) clearSel();
+                }, true);
                 // back in the foreground (phone) or focused again (Mac): fetch what the other device changed
                 document.addEventListener('visibilitychange', () => {
                     const can = GUEST ? !guestGone : auth.hasSession();
@@ -1931,6 +2367,13 @@
 
             init();
         })();
+    </script>
+    <script>
+        // the app shell from the cache when the network fails or hangs for 3 s (see sw.js, js/fast-offline-worker.js);
+        // updateViaCache 'none': the update check also looks past the HTTP cache at the shared helper
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { });
+        }
     </script>
 </body>
 

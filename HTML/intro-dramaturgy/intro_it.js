@@ -29,9 +29,9 @@ spagnolo 🇪🇸
 francese 🇫🇷
 italiano 🇮🇹
 portoghese 🇵🇹
-swahili 🇰🇪
 olandese 🇳🇱
 turco 🇹🇷
+ucraino 🇺🇦
 
 #
 // vengono mostrate tutte le schermate

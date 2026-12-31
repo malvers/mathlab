@@ -269,7 +269,7 @@ BRIEFING_NONE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Kein Briefing</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/orbitron.css">
 <style>
 :root { --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --muted: #5b6475; --line: #dfe3ec; --gold: rgb(245, 194, 66); }
 @media (prefers-color-scheme: dark) { :root { --bg: #0f1522; --card: #172033; --ink: #e8ecf4; --muted: #9aa5b8; --line: #2a3550; } }

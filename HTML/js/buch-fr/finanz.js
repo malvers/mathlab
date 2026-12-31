@@ -26,7 +26,7 @@ window.BuchFR && BuchFR.add('finanz', {
         'Jahre': 'années',
         'Jahr': 'Année',
         'Kapital in €': 'Capital en €',
-        'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Le capital année après année : intérêts composés et intérêts simples',
+        'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Le capital année après année : intérêts composés et intérêts simples',
         'mit Zinseszins &nbsp;': 'avec intérêts composés &nbsp;',
         'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'intérêts simples (les intérêts ne rapportent pas d’intérêts)',
         'doppeltes Startkapital': 'double du capital de départ',
@@ -48,7 +48,7 @@ window.BuchFR && BuchFR.add('finanz', {
         'eingezahlt &nbsp;': 'versé &nbsp;',
         'Zinsen (Kapital am Jahresende)': 'intérêts (capital en fin d’année)',
         'Zinsen &nbsp;': 'intérêts &nbsp;',
-        'Tilgung (zusammen: die Rate)': 'amortissement (ensemble : l’échéance)',
+        'Tilgung (zusammen: die Rate)': 'amortissement (ensemble : l’échéance)',
         // book fr-5 mathefos12-fr:
         // book fr-6 mathegy10-fr:
         // book fr-18 mathe7-fr:
@@ -61,23 +61,23 @@ window.BuchFR && BuchFR.add('finanz', {
         // book fr-3 mathe13-fr:
         // book fr-4 mathefos11-fr:
         // zins
-        ['Zinseszins: $', 'Intérêts composés : $'],
-        ['Einfache Verzinsung: $', 'Intérêts simples : $'],
+        ['Zinseszins: $', 'Intérêts composés : $'],
+        ['Einfache Verzinsung: $', 'Intérêts simples : $'],
         ['$ € · Zinseszins bringt <b>', '$ € · les intérêts composés rapportent <b>'],
         ['</b> mehr', '</b> de plus'],
         ['Verdopplung nach $n = ', 'Doublement au bout de $n = '],
         ['$ Jahren (Faustregel $', '$ ans (règle empirique $'],
         // tilgung
-        ['Endkapital: $', 'Capital final : $'],
-        ['Eingezahlt: ', 'Versé : '],
-        [' · Zinsen: <b>', ' · intérêts : <b>'],
+        ['Endkapital: $', 'Capital final : $'],
+        ['Eingezahlt: ', 'Versé : '],
+        [' · Zinsen: <b>', ' · intérêts : <b>'],
         ['</b> (Einzahlung jeweils am Jahresende)', '</b> (chaque versement en fin d’année)'],
-        ['Annuität (jedes Jahr gleich): $', 'Annuité (la même chaque année) : $'],
-        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'Les intérêts diminuent chaque année, l’amortissement augmente. Intérêts au total : <b>'],
-        ['Tilgung (jedes Jahr gleich): $', 'Amortissement (le même chaque année) : $'],
+        ['Annuität (jedes Jahr gleich): $', 'Annuité (la même chaque année) : $'],
+        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'Les intérêts diminuent chaque année, l’amortissement augmente. Intérêts au total : <b>'],
+        ['Tilgung (jedes Jahr gleich): $', 'Amortissement (le même chaque année) : $'],
         ['$ € · erste Rate ', '$ € · première échéance '],
         [', letzte Rate ', ', dernière échéance '],
-        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'L’échéance diminue, car le capital restant dû et donc les intérêts diminuent. Intérêts au total : <b>'],
+        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'L’échéance diminue, car le capital restant dû et donc les intérêts diminuent. Intérêts au total : <b>'],
         // book fr-5 mathefos12-fr:
         // book fr-6 mathegy10-fr:
         // book fr-18 mathe7-fr:

@@ -3,6 +3,10 @@
 // stays there; these functions read/write it + cities/canvas/hideCityInfo at runtime (shared global scope).
 // Extracted from worldclock.js (Phase 5 refactor) — behaviour unchanged.
 
+// The earth pictures: three-globe 2.27.0's own, served by the site itself (HTML/vendor/, no CDN request -
+// DSGVO, 31.12.2026), found from this file's address (worldclock/ lies next to vendor/).
+const WC_GLOBE_IMG = new URL('../vendor/three-globe-2.27.0/example/img/', document.currentScript.src).href;
+
         // Static red dot + pulsating ring at (lat, lng). Single source for the focus marker —
         // every "city selected" path (startup, reset, click, search) calls this.
         function setGlobeMarker(lat, lng) {
@@ -26,8 +30,8 @@
             const stage = document.getElementById('globe-stage');
             if (!stage || typeof Globe === 'undefined') return;
             globeInstance = Globe()(stage)
-                .globeImageUrl('https://unpkg.com/three-globe@2.27.0/example/img/earth-blue-marble.jpg')
-                .bumpImageUrl('https://unpkg.com/three-globe@2.27.0/example/img/earth-topology.png')
+                .globeImageUrl(WC_GLOBE_IMG + 'earth-blue-marble.jpg')
+                .bumpImageUrl(WC_GLOBE_IMG + 'earth-topology.png')
                 .backgroundColor('rgba(0,0,0,0)')
                 .showAtmosphere(false)
                 .pointOfView({ lat: 89.99, lng: 0, altitude: fitGlobeAltitude() });
@@ -110,8 +114,8 @@
                     }
                     const stage = document.getElementById('globe-stage');
                     globeInstance = Globe()(stage)
-                        .globeImageUrl('https://unpkg.com/three-globe@2.27.0/example/img/earth-blue-marble.jpg')
-                        .bumpImageUrl('https://unpkg.com/three-globe@2.27.0/example/img/earth-topology.png')
+                        .globeImageUrl(WC_GLOBE_IMG + 'earth-blue-marble.jpg')
+                        .bumpImageUrl(WC_GLOBE_IMG + 'earth-topology.png')
                         .backgroundColor('rgba(0,0,0,0)')
                         .showAtmosphere(false)
                         .pointOfView({ lat: 89.99, lng: 0, altitude: fitGlobeAltitude() });

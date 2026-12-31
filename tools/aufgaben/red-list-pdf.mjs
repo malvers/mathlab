@@ -96,7 +96,8 @@ function page(l) {
 <title>${esc(l.title)}</title>
 <link rel="stylesheet" href="${pathToFileURL(path.join(KATEX, 'katex.min.css')).href}">
 <script src="${pathToFileURL(path.join(KATEX, 'katex.min.js')).href}"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pathToFileURL(path.join(ROOT, 'HTML/fonts/orbitron.css')).href}">
+<link rel="stylesheet" href="${pathToFileURL(path.join(ROOT, 'HTML/fonts/raleway.css')).href}">
 <style>
 /* palette and type of the worksheets (aufgaben/*-textaufgaben.html), light because it gets printed */
 @page { size: A4; margin: 15mm 16mm 17mm; }

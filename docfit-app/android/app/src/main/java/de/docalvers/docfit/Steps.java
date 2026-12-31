@@ -36,8 +36,8 @@ import java.util.function.Consumer;
  * coroutines and needs compileSdk 36 with AGP 8.9 - neither fits this plain Java app. Below Android 14 the tile says so.
  *
  * The day's value is Health Connect's own sum (StepsRecord.STEPS_COUNT_TOTAL, which takes one source per stretch of
- * time instead of adding phone and watch twice) from local midnight to now; the mean per day comes from the stored
- * days of the list ({@link #weekMean}), not from a sum of the week divided by seven.
+ * time instead of adding phone and watch twice) from local midnight to now; the means per day come from the stored
+ * days of the list ({@link #allMean}, {@link #weekMean}), not from a sum of the week divided by seven.
  */
 final class Steps {
     static final String PERMISSION = "android.permission.health.READ_STEPS";
@@ -100,8 +100,7 @@ final class Steps {
 
     /**
      * The steps per day of the {@link #WEEK_DAYS} days up to and with {@code day}, from the stored days (StepDays, the
-     * numbers of the list of the "Schritte" tab) - the one place for "Tagesdurchschnitt" on the tab and "Ø 7 Tage" in
-     * Verlauf (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"). Only days with steps count: a day
+     * numbers of the list of the "Schritte" tab) - the moving average "⌀ 7 Tage" in Verlauf (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"). Only days with steps count: a day
      * without a value (not stored, or 0 - before the phone counted, or not given by Health Connect) is left out
      * instead of counting as 0, so it does not pull the mean down. {@code day} itself is in it, today too, as it stands
      * so far - the mean of the days the list shows (Doc, 02.12.2026, on a mean of only the days before: "das stimmt
@@ -118,6 +117,40 @@ final class Steps {
             n++;
         }
         return n == 0 ? -1 : mean(total, n);
+    }
+
+    /**
+     * The steps per day of all stored days, today with them as it stands so far - "⌀ 7.420 · 41 Tage" on the
+     * "Schritte" tab (Doc, 25.12.2026: "den Tagesdurchschnitt über alle", "in der Anzeige von Schritte heute ... den
+     * Gesamtdurchschnitt"). Days without steps are left out as in {@link #weekMean}; -1 without any.
+     */
+    static long allMean(Map<LocalDate, Long> stored) {
+        long total = 0;
+        int n = 0;
+        for (Long s : stored.values()) {
+            if (s == null || s <= 0) continue;
+            total += s;
+            n++;
+        }
+        return n == 0 ? -1 : mean(total, n);
+    }
+
+    /**
+     * How many days {@link #allMean} is taken from: the stored days with steps, today with them once it has some
+     * (Doc, 25.12.2026: "wie viele Tage das sind"); a day without steps (not stored, or 0) does not count.
+     */
+    static int allDays(Map<LocalDate, Long> stored) {
+        int n = 0;
+        for (Long s : stored.values()) if (s != null && s > 0) n++;
+        return n;
+    }
+
+    /**
+     * "1 Tag", "41 Tage" - how many days a mean is over; on the "Schritte" tab after the mean: "⌀ 7.420 · 41 Tage"
+     * (Doc, 25.12.2026: "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind").
+     */
+    static String daysText(int days) {
+        return number(days) + (days == 1 ? " Tag" : " Tage");
     }
 
     /** Whether {@code n} steps reach the day's goal (8.000 counts) - the one place for "Ziel erreicht". */

@@ -8,7 +8,7 @@ window.BUCH = {
     title: 'Mathématiques · Fachoberschule 11',
     short: 'Mathématiques FOS 11',
     lang: 'fr',
-    description: 'Manuel interactif de mathématiques pour la Fachoberschule (lycée technique allemand), 11e année, Saxe : expressions et formules, fonctions affines et du second degré, équations, inéquations et systèmes d’équations, fonctions polynômes, probabilités, dénombrement et schémas de Bernoulli, mathématiques financières et un regard sur les nombres complexes et l’algèbre de Boole, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
+    description: 'Manuel interactif de mathématiques pour la Fachoberschule (lycée technique allemand), 11e année, Saxe : expressions et formules, fonctions affines et du second degré, équations, inéquations et systèmes d’équations, fonctions polynômes, probabilités, dénombrement et schémas de Bernoulli, mathématiques financières et un regard sur les nombres complexes et l’algèbre de Boole, avec des laboratoires, des simulations et des autoévaluations corrigées immédiatement.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Domaine d’apprentissage 1', k: '1.1', title: 'Nombres, expressions et formules',
           sub: 'Ensembles de nombres, transformer des formules, valeur absolue, identités remarquables, pourcentages, puissances', when: 'Août · septembre', ustd: 6 },
@@ -33,6 +33,6 @@ window.BUCH = {
         { file: 'wb2.html', lb: 'Domaine optionnel 2', k: 'OP', title: 'Mathématiques financières',
           sub: 'Intérêts composés, plans d’épargne, amortissements constants et annuités constantes', when: 'Mai', ustd: 6 },
         { file: 'exkurse.html', lb: 'Perspectives', k: 'E', title: 'Nombres complexes et algèbre de Boole',
-          sub: 'Les domaines optionnels 1 et 3 en excursions : plan complexe, tables de vérité, circuits', when: 'Juin', ustd: 0 }
+          sub: 'Les domaines optionnels 1 et 3 en excursions : plan complexe, tables de vérité, circuits', when: 'Juin', ustd: 0 }
     ]
 };

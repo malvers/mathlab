@@ -23,6 +23,13 @@
         const base = (document.currentScript && document.currentScript.src) || location.href;
         return new URL('../js/cyber-trackball.js', base).href;
     })();
+    // three.js r128 and its TrackballControls: the site's own copies in
+    // HTML/vendor/ (no CDN request - DSGVO, 31.12.2026), absolute the same way.
+    const [THREE_URL, THREE_TRACKBALL_URL] = (function () {
+        const base = (document.currentScript && document.currentScript.src) || location.href;
+        return ['../vendor/three-0.128.0/three.min.js',
+                '../vendor/three-0.128.0/examples/js/controls/TrackballControls.js'].map(p => new URL(p, base).href);
+    })();
 
     // Tracks the most recently opened popup window so we can detect "still open"
     // for auto-refresh on formula changes.
@@ -128,8 +135,8 @@
         letter-spacing: 1.5px;
     }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
+<script src="${THREE_URL}"></script>
+<script src="${THREE_TRACKBALL_URL}"></script>
 <script src="${TRACKBALL_URL}"></script>
 </head><body>
 <div id="hud">
