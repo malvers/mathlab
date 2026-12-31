@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 11 · الفصل 1 · احتمالات التجارب العشوائية متعددة المراحل | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="المخططات الشجرية، الجداول الرباعية، المحاكاة. الفصل 1 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<!-- ================================================================ AUFTAKT -->
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1 · مجال التعلّم 1 · أبريل</p>
+            <h1>احتمالات التجارب العشوائية متعددة المراحل</h1>
+            <p class="b-hero-lead">السحب مرتين، رمي النرد ثلاث مرات، الفحص أولًا ثم التحقق: كثير من التجارب العشوائية يجري على مراحل.
+                في هذا الفصل تتعلّم أن تفهم هذه التجارب بـ<b>المخططات الشجرية</b> و<b>الجداول الرباعية</b> –
+                وأن <b>تعيد تمثيلها</b> بالحاسوب آلاف المرات.</p>
+            <div class="b-chips">
+                <span class="b-chip">15 حصة</span>
+                <span class="b-chip">3 دروس</span>
+                <span class="b-chip">4 مختبرات</span>
+                <span class="b-chip">تفاعلي</span>
+            </div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text">
+                <ul>
+                    <li>أن ترسم المخططات الشجرية وأن تحسب الاحتمالات بـ<b>قواعد المسار</b></li>
+                    <li>أن تميّز السحب <b>مع الإرجاع ودون الإرجاع</b></li>
+                    <li>أن تُعدّ <b>الجداول الرباعية</b> وتكملها وتحلّلها</li>
+                    <li>أن <b>تحاكي</b> التجارب العشوائية بالأدوات الرقمية وأن تقارن المحاكاة بالحساب</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="1/3">
+                <p class="b-q-text">يُرمى حجر نرد مرة واحدة. ما احتمال ظهور عدد أكبر من 4؟</p>
+                <div class="b-sol"><p>الحالتان المواتيتان 5 و6، إذن $\tfrac26 = \tfrac13 \approx 0{,}33$.</p></div>
+            </div>
+            <div class="b-q" data-ans="3/10">
+                <p class="b-q-text">احسب $\tfrac34 \cdot \tfrac25$.</p>
+                <div class="b-sol"><p>البسط في البسط، والمقام في المقام: $\tfrac{3 \cdot 2}{4 \cdot 5} = \tfrac{6}{20} = \tfrac{3}{10}$.</p></div>
+            </div>
+            <div class="b-q" data-ans="0,65">
+                <p class="b-q-text">لدينا $P(A) = 0{,}35$. ما احتمال الحدث المتمّم $\overline{A}$؟</p>
+                <div class="b-sol"><p>$P(\overline{A}) = 1 - P(A) = 1 - 0{,}35 = 0{,}65$.</p></div>
+            </div>
+            <div class="b-q" data-ans="0,12" data-tol="0.0001">
+                <p class="b-q-text">اكتب 12٪ عددًا عشريًا.</p>
+                <div class="b-sol"><p>بالمئة تعني «من مئة»: $12\,\% = \tfrac{12}{100} = 0{,}12$.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ ERKUNDUNGEN -->
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-text"><p>قبل القواعد: قدّروا، وجرّبوا، وتناقشوا. لا تحتاجون في الاستكشاف إلى معرفة سابقة.
+        والمختبرات تساعد على التجريب، وفي الهامش مكتوب في أي درس يوجد الجواب.</p></div>
+
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">نرد لينا</div>
+            <div class="b-text">
+                <p>ترمي لينا بحجرَي نرد كتبت عليهما الأعداد بنفسها: من يرمي العدد الأكبر يفوز، وعند التساوي تنتهي الجولة بالتعادل.</p>
+                <ul>
+                    <li>انظروا إلى شبكتَي الحجرين في المختبر. مَن فرصه أفضل؟ قدّروا أولًا.</li>
+                    <li>العبوا 20 جولة وعدّوا مرات الفوز.</li>
+                    <li>كيف يمكن تحديد فرصة الفوز <b>بدقة</b> دون لعب؟</li>
+                </ul>
+            </div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لعبة النرد</span><span class="b-lab-what">اكتب على أحجار النرد، والشجرة والنتيجة تُحسبان فورًا</span></span></a>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+
+        <div class="b-box b-erk">
+            <div class="b-box-title">كرتان من الكيس</div>
+            <div class="b-text">
+                <p>في كيس <span class="st-urn"><span class="st-ball r"></span><span class="st-ball r"></span><span class="st-ball r"></span><span class="st-ball b"></span><span class="st-ball b"></span></span>
+                    – ثلاث كرات حمراء وكرتان زرقاوان. تسحبون دون نظر كرتين الواحدة بعد الأخرى، و<b>لا</b> تعيدون الأولى.</p>
+                <ul>
+                    <li>أيهما أكثر احتمالًا: لونان متماثلان أم لونان مختلفان؟ صوّتوا.</li>
+                    <li>جرّبوا ذلك 20 مرة بقصاصات ورق وعدّوا.</li>
+                    <li>ارسموا كل الإمكانات. كيف يمكنكم حساب الفرص؟</li>
+                </ul>
+            </div>
+            <span class="b-pair">الدرس 1، المثال 2 ←</span>
+        </div>
+
+        <div class="b-box b-erk">
+            <div class="b-box-title">لوح المسامير</div>
+            <div class="b-text">
+                <p>تسقط كرة عبر عدة صفوف من المسامير. وعند كل مسمار تقفز بالفرصة نفسها إلى اليسار أو إلى اليمين.</p>
+                <ul>
+                    <li>أسقطوا في المختبر كرات كثيرة. لماذا يقع أغلبها في الوسط؟</li>
+                    <li>كم طريقًا يؤدّي إلى الخانة التي في أقصى اليسار، وكم طريقًا إلى خانة في الوسط؟</li>
+                </ul>
+            </div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">لوح مسامير مع مدرّج تكراري – منحنى الجرس ينشأ أمام عينيك</span></span></a>
+            <span class="b-pair">الدرسان 1 و3 ←</span>
+        </div>
+
+        <div class="b-box b-erk">
+            <div class="b-box-title">نتيجة إيجابية – ومع ذلك سليم؟</div>
+            <div class="b-text">
+                <p>اختبار سريع يتعرّف بشكل صحيح على 95٪ من المرضى و95٪ من الأصحّاء. ومن بين 10&nbsp;000 شخص هناك 200 مريض.</p>
+                <ul>
+                    <li>نتيجة اختبارك إيجابية. ما مدى تأكّدك من أنك مريض: 95٪؟ 50٪؟ أقل؟ قدّروا.</li>
+                    <li>احسبوا: كم مريضًا وكم سليمًا يحصلون على نتيجة إيجابية؟ الجدول يساعد.</li>
+                </ul>
+            </div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ LE 1 -->
+<section class="b-sec" id="le1" data-kind="le" data-toc="المخططات الشجرية وقواعد المسار" data-toc-k="1" data-toc-short="1 المخططات الشجرية">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">5 حصص</span></div>
+    <h2><span class="b-no">1</span>المخططات الشجرية وقواعد المسار</h2>
+
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg">
+                <div class="b-text"><p>تدير ليا مرتين عجلة حظ فيها ثلاثة حقول متساوية: اثنان أحمران وواحد أزرق.
+                    وتفوز إذا ظهر <b>الأحمر</b> في المرتين. هل تفوز في أكثر من نصف المباريات؟</p></div>
+            </div>
+
+            <div class="b-text">
+                <p>التجربة العشوائية التي تتكوّن من عدة تجارب جزئية تجري الواحدة بعد الأخرى تُسمّى <b>تجربة عشوائية متعددة المراحل</b>.
+                    ونمثّلها في <b>مخطط شجري</b>: كل مرحلة تفرّع، وعلى كل فرع يُكتب احتمال
+                    هذه النتيجة الجزئية.</p>
+                <p>كل ناتج للتجربة كلها يقابل <b>مسارًا</b> واحدًا تمامًا من البداية حتى نهاية ما.
+                    و<b>الحدث</b> يجمع عدة نواتج، أي عدة مسارات.</p>
+                <p>عند ليا يكون في كل مرحلة احتمال الأحمر $P(R) = \tfrac23$. ففي $\tfrac23$ من كل المباريات يظهر الأحمر أولًا، ومن هذه المباريات
+                    يظهر الأحمر مرة أخرى في $\tfrac23$ من الحالات. إذن
+                    $$P(\text{RR}) = \tfrac23 \cdot \tfrac23 = \tfrac49 \approx 0{,}44.$$
+                    فليا تفوز إذن في <b>أقل</b> من نصف المباريات.</p>
+            </div>
+
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قواعد المسار</div>
+                <div class="b-text">
+                    <p>عند كل تفرّع يكون مجموع الاحتمالات $1$.</p>
+                    <p><b>قاعدة المسار الأولى (قاعدة الضرب):</b> احتمال ناتج ما هو <b>حاصل ضرب</b>
+                        الاحتمالات على طول مساره.</p>
+                    <p><b>قاعدة المسار الثانية (قاعدة الجمع):</b> احتمال حدث ما هو <b>مجموع</b>
+                        احتمالات كل المسارات التي تنتمي إلى هذا الحدث.</p>
+                </div>
+            </div>
+
+            <div class="b-text">
+                <p>عند السحب من صندوق يتوقّف الأمر على ما إذا أُعيدت الكرة المسحوبة.
+                    <b>مع الإرجاع</b> تبقى الاحتمالات متساوية في كل مرحلة.
+                    <b>دون الإرجاع</b> يتغيّر محتوى الصندوق، وبذلك تتغيّر احتمالات المرحلة التالية.</p>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>طريقة الكتابة:</b> R ترمز إلى الأحمر (rot)، وB إلى الأزرق (blau). وRB تعني: أولًا أحمر، ثم أزرق.</p>
+            <p class="b-note"><b>التحقق:</b> مجموع احتمالات كل نهايات المسارات يساوي $1$.</p>
+            <p class="b-note"><b>مختبر:</b> في لعبة النرد تبني بنفسك شجرة حجرَي نرد مرحلة بعد مرحلة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ورشة المخطط الشجري</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط الصندوق، واختر مع الإرجاع أو دونه، وانقر على نهايات المسارات على اليمين.
+            وتحسب الورشة قاعدتَي المسار أمامك خطوة بخطوة.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-row">
+        <div>
+            <div class="b-box b-bsp">
+                <div class="b-box-title">مثال 1 · مرة واحدة على الأقل</div>
+                <div class="b-text">
+                    <p>تدير ليا عجلة الحظ مرتين من جديد. ما احتمال ظهور الأحمر <b>مرة واحدة على الأقل</b>؟</p>
+                </div>
+                <div class="b-sol">
+                        <p>إلى «الأحمر مرة واحدة على الأقل» تنتمي المسارات الثلاثة RR وRB وBR. والأسرع أن نحسب عن طريق <b>الحدث المتمّم</b>
+                            «ولا مرة أحمر»، وهو المسار BB وحده:</p>
+                        <p>$$P(\text{BB}) = \tfrac13 \cdot \tfrac13 = \tfrac19$$ فاحتمال «الأحمر مرة واحدة على الأقل» يساوي $1 - \tfrac19 = \tfrac89 \approx 0{,}89$.</p>
+                    </div>
+            </div>
+
+            <div class="b-box b-bsp">
+                <div class="b-box-title">مثال 2 · دون إرجاع</div>
+                <div class="b-text">
+                    <p>من الكيس الذي فيه ثلاث كرات حمراء وكرتان زرقاوان تُسحب كرتان دون إرجاع.
+                        احسب احتمال أ) كرتين حمراوين، ب) لونين مختلفين.</p>
+                </div>
+                <div class="b-sol">
+                        <p>بعد كرة حمراء يبقى في الكيس كرتان حمراوان وكرتان زرقاوان، وبعد كرة زرقاء 3 حمراء وواحدة زرقاء.</p>
+                        <p>أ) $P(\text{RR}) = \tfrac35 \cdot \tfrac24 = \tfrac{6}{20} = \tfrac{3}{10}$</p>
+                        <p>ب) $P(\text{RB}) + P(\text{BR}) = \tfrac35 \cdot \tfrac24 + \tfrac25 \cdot \tfrac34 = \tfrac{6}{20} + \tfrac{6}{20} = \tfrac35$</p>
+                        <p>فاللونان المختلفان إذن أكثر احتمالًا ($\tfrac35$) من اللونين المتماثلين ($\tfrac25$). وهذا هو جواب الاستكشاف.</p>
+                    </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>تلميح:</b> «مرة واحدة على الأقل» نحسبها دائمًا تقريبًا عن طريق الحدث المتمّم «ولا مرة»:
+                $P(E) = 1 - P(\overline{E})$.</p>
+        </aside>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>تُرمى قطعة نقدية ثلاث مرات (Z: الكتابة، W: الصورة). ارسم المخطط الشجري واحسب احتمال
+                أ) الكتابة ثلاث مرات، ب) الصورة مرتين بالضبط.</p></div>
+            <div class="b-sol"><p>للشجرة 8 مسارات، واحتمال كل منها $\left(\tfrac12\right)^3 = \tfrac18$.</p>
+                <p>أ) $P(\text{ZZZ}) = \tfrac18$ &nbsp; ب) المسارات WWZ وWZW وZWW: $3 \cdot \tfrac18 = \tfrac38$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>عجلة حظ تُظهر الأحمر باحتمال $\tfrac12$، والأصفر باحتمال $\tfrac13$، والأزرق باحتمال $\tfrac16$. تُدار مرتين.
+                ما احتمال أ) اللون نفسه مرتين، ب) لونين مختلفين؟</p></div>
+            <div class="b-sol"><p>أ) $\tfrac12 \cdot \tfrac12 + \tfrac13 \cdot \tfrac13 + \tfrac16 \cdot \tfrac16 = \tfrac{9}{36} + \tfrac{4}{36} + \tfrac{1}{36} = \tfrac{14}{36} = \tfrac{7}{18} \approx 0{,}389$</p>
+                <p>ب) الحدث المتمّم: $1 - \tfrac{7}{18} = \tfrac{11}{18} \approx 0{,}611$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>في صندوق 4 كرات حمراء و6 بيضاء. تُسحب كرتان دون إرجاع.</p>
+                <p>أ) احسب احتمال أن تكون الكرتان بيضاوين. ب) احسب احتمال كرة حمراء واحدة على الأقل.
+                    ج) قارن أ) بالسحب مع الإرجاع، واشرح الفرق.</p></div>
+            <div class="b-hint"><p>لـب): ما الحدث المتمّم لـ«كرة حمراء واحدة على الأقل»؟</p></div>
+            <div class="b-sol"><p>أ) $\tfrac{6}{10} \cdot \tfrac59 = \tfrac{30}{90} = \tfrac13$ &nbsp; ب) $1 - \tfrac13 = \tfrac23$</p>
+                <p>ج) مع الإرجاع: $0{,}6 \cdot 0{,}6 = 0{,}36 > \tfrac13$. ودون الإرجاع تنقص في الصندوق كرة بيضاء بعد سحب كرة بيضاء،
+                    ولذلك تقلّ فرصة الكرة البيضاء الثانية.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>تُفحص قطعة في فحصين مستقلّين. الفحص 1 يكتشف عيبًا موجودًا باحتمال
+                90٪، والفحص 2 باحتمال 80٪. القطعة معيبة.</p>
+                <p>أ) ما احتمال اكتشاف العيب؟ ب) ما احتمال ألّا يكتشفه إلا الفحص 2؟</p></div>
+            <div class="b-hint"><p>لا يبقى العيب مخفيًا إلا إذا أغفله <b>كلا</b> الفحصين.</p></div>
+            <div class="b-sol"><p>أ) $1 - 0{,}1 \cdot 0{,}2 = 1 - 0{,}02 = 0{,}98$ &nbsp; ب) $0{,}1 \cdot 0{,}8 = 0{,}08$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>كم مرة على الأقل يجب أن نرمي حجر نرد حتى يظهر الستة مرة واحدة على الأقل باحتمال لا يقل عن 90٪؟</p></div>
+            <div class="b-hint"><p>الحدث المتمّم: $n$ مرة بلا ستة، أي $\left(\tfrac56\right)^n$. جرّب بالآلة الحاسبة أو بجدول قيم.</p></div>
+            <div class="b-sol"><p>المطلوب أصغر $n$ يحقّق $1 - \left(\tfrac56\right)^n \geq 0{,}9$، أي $\left(\tfrac56\right)^n \leq 0{,}1$.</p>
+                <p>$\left(\tfrac56\right)^{12} \approx 0{,}112$ ما زال كبيرًا، و$\left(\tfrac56\right)^{13} \approx 0{,}093$ يكفي.
+                    <span class="b-res">نحتاج إلى 13 رمية على الأقل.</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>يحسب تيم للمثال 2: «الكرتان حمراوان: $\tfrac35 \cdot \tfrac35 = \tfrac{9}{25}$».
+                جد الخطأ واشرحه لزميل أو زميلة.</p></div>
+            <div class="b-sol"><p>يحسب تيم كأن الكرة الأولى أُعيدت. ودون الإرجاع لا يبقى في الكيس عند السحب الثاني إلا
+                4 كرات، منها كرتان حمراوان: $\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1/36">
+            <p class="b-q-text">يُرمى حجر نرد مرتين. ما احتمال ظهور الستة مرتين؟</p>
+            <div class="b-sol"><p>$\tfrac16 \cdot \tfrac16 = \tfrac{1}{36} \approx 0{,}028$</p></div>
+        </div>
+        <div class="b-q" data-ans="3/10">
+            <p class="b-q-text">في صندوق كرتان حمراوان و3 كرات زرقاء. تُسحب كرتان دون إرجاع. ما احتمال أن تكونا زرقاوين؟</p>
+            <div class="b-sol"><p>$\tfrac35 \cdot \tfrac24 = \tfrac{6}{20} = \tfrac{3}{10}$</p></div>
+        </div>
+        <div class="b-q" data-ans="0,488">
+            <p class="b-q-text">في لعبة حظ يفوز المرء باحتمال $0{,}2$. ويلعب ثلاث مرات.
+                ما احتمال أن يفوز مرة واحدة على الأقل؟</p>
+            <div class="b-sol"><p>$1 - 0{,}8^3 = 1 - 0{,}512 = 0{,}488$</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ LE 2 -->
+<section class="b-sec" id="le2" data-kind="le" data-toc="الجداول الرباعية" data-toc-k="2" data-toc-short="2 الجدول الرباعي">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص</span></div>
+    <h2><span class="b-no">2</span>الجداول الرباعية</h2>
+
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg">
+                <div class="b-text"><p>في مدرسة Berufliches Gymnasium سُئل 200 طالبة وطالب: 80 منهم يمارسون الرياضة في نادٍ،
+                    و70 يأتون إلى المدرسة بالدراجة، و35 يفعلون الأمرين. هل يركب ممارسو الرياضة في النوادي الدراجة أكثر من غيرهم؟</p></div>
+            </div>
+
+            <div class="b-text">
+                <p>إذا سُجّلت لكل شخص صفتان لكل منهما حالتان، رتّبنا الأعداد في
+                    <b>جدول رباعي</b>. الخانات الأربع الداخلية تحتوي التوافيق، وعلى الحافة تقف المجاميع.
+                    هنا $S$ تعني «يمارس الرياضة في نادٍ» و$F$ تعني «يركب الدراجة» (من الكلمتين الألمانيتين Sport وFahrrad):</p>
+            </div>
+            <div class="b-table-wrap" style="margin:0 0 14px">
+                <table class="b-table" style="max-width:520px;min-width:0">
+                    <thead><tr><th></th><th>$F$</th><th>$\overline{F}$</th><th class="b-sum">المجموع</th></tr></thead>
+                    <tbody>
+                        <tr><th>$S$</th><td class="b-hot">35</td><td>45</td><td class="b-sum">80</td></tr>
+                        <tr><th>$\overline{S}$</th><td>35</td><td>85</td><td class="b-sum">120</td></tr>
+                        <tr><th class="b-sum">المجموع</th><td class="b-sum">70</td><td class="b-sum">130</td><td class="b-sum">200</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="b-text">
+                <p>إذا قسمنا كل الخانات على 200، حصلنا على احتمالات: الشخص المختار عشوائيًا يمارس الرياضة في نادٍ <b>و</b>يركب الدراجة
+                    باحتمال $\tfrac{35}{200} = 0{,}175$.</p>
+                <p>وللسؤال: من الرياضيين الثمانين يركب 35 الدراجة، أي $\tfrac{35}{80} \approx 44\,\%$. ومن الـ120 الآخرين
+                    $\tfrac{35}{120} \approx 29\,\%$ فقط. فممارسو الرياضة في النوادي يركبون الدراجة أكثر بوضوح.</p>
+            </div>
+
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الجدول الرباعي</div>
+                <div class="b-table-wrap" style="margin:0 0 12px">
+                    <table class="b-table" style="min-width:0">
+                        <thead><tr><th></th><th>$B$</th><th>$\overline{B}$</th><th class="b-sum">المجموع</th></tr></thead>
+                        <tbody>
+                            <tr><th>$A$</th><td>$P(A \cap B)$</td><td>$P(A \cap \overline{B})$</td><td class="b-sum">$P(A)$</td></tr>
+                            <tr><th>$\overline{A}$</th><td>$P(\overline{A} \cap B)$</td><td>$P(\overline{A} \cap \overline{B})$</td><td class="b-sum">$P(\overline{A})$</td></tr>
+                            <tr><th class="b-sum">المجموع</th><td class="b-sum">$P(B)$</td><td class="b-sum">$P(\overline{B})$</td><td class="b-sum">$1$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="b-text">
+                    <p>كل صفّ وكل عمود يعطي قيمته على الحافة. والخانات الأربع الداخلية مجموعها $1$
+                        (وفي الأعداد: العدد الكلي).</p>
+                    <p>$A \cap B$ تعني «$A$ و$B$». و$\overline{A}$ هو الحدث المتمّم «ليس $A$».</p>
+                </div>
+            </div>
+
+            <div class="b-text">
+                <p>لكل جدول رباعي مخططان شجريان، بحسب الصفة التي ننظر إليها أولًا.
+                    واحتمالات نهايات المسارات هي تمامًا الخانات الأربع الداخلية في الجدول.</p>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التحقق:</b> اجمع قيم الحافة مرة عبر الصفوف ومرة عبر الأعمدة. في الأسفل يجب أن تحصل
+                في المرتين على العدد نفسه.</p>
+            <p class="b-note"><b>طريقة القراءة:</b> نقرأ $A \cap B$ «تقاطع $A$ و$B$» أو ببساطة «$A$ و$B$».</p>
+            <p class="b-note"><b>انتبه:</b> $P(S \cap F) = 0{,}175$ ليست نسبة راكبي الدراجة بين الرياضيين. فتلك النسبة هي
+                $\tfrac{35}{80}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">مثال 3 · إكمال الجدول</div>
+        <div class="b-text">
+            <p>في متجر دراجات يشتري 30٪ من الزبائن دراجة كهربائية ($A$)، ويدفع 60٪ بالبطاقة ($B$)، و12٪ يفعلون الأمرين.
+                أكمل الجدول الرباعي. كم بالمئة لا يشترون دراجة كهربائية ويدفعون نقدًا؟</p>
+        </div>
+        <div class="b-sol">
+                <p>المعطى $P(A) = 0{,}3$ و$P(B) = 0{,}6$ و$P(A \cap B) = 0{,}12$. أولًا الحواف، ثم الخانات الداخلية:</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:440px">
+                    <thead><tr><th></th><th>$B$</th><th>$\overline{B}$</th><th class="b-sum">المجموع</th></tr></thead>
+                    <tbody>
+                        <tr><th>$A$</th><td>0,12</td><td>0,18</td><td class="b-sum">0,3</td></tr>
+                        <tr><th>$\overline{A}$</th><td>0,48</td><td class="b-hot">0,22</td><td class="b-sum">0,7</td></tr>
+                        <tr><th class="b-sum">المجموع</th><td class="b-sum">0,6</td><td class="b-sum">0,4</td><td class="b-sum">1</td></tr>
+                    </tbody>
+                </table></div>
+                <p>$P(\overline{A} \cap \overline{B}) = 0{,}4 - 0{,}18 = 0{,}22$: <span class="b-res">22٪ لا يشترون دراجة كهربائية ويدفعون نقدًا.</span></p>
+            </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الاختبار السريع</div>
+        <p class="b-help" style="margin:0 0 12px">10&nbsp;000 شخص يُجرون اختبارًا سريعًا. حرّك المنزلقات ولاحظ الخانات الصفراء:
+            كم من الذين جاءت نتيجتهم إيجابية مرضى حقًّا؟ هذا هو حلّ الاستكشاف.</p>
+        <div data-widget="schnelltest"></div>
+    </div>
+
+    <div class="b-box b-ausblick">
+        <div class="b-box-title">نظرة إلى الأمام · الاحتمال الشرطي</div>
+        <div class="b-text">
+            <p>في الاختبار السريع لا نسأل عن «مريض <b>و</b>نتيجته إيجابية»، بل عن «مريض، <b>إذا</b> كانت النتيجة إيجابية».
+                نكتب $P_{T^+}(K)$ (K من الكلمة الألمانية krank: مريض، و$T^+$: نتيجة الاختبار إيجابية) ونتحدّث عن <b>احتمال شرطي</b>. ويمكن قراءته من الجدول الرباعي:</p>
+            <p>$$P_{T^+}(K) = \frac{P(K \cap T^+)}{P(T^+)}$$</p>
+            <p>إذا تحقّق $P(A \cap B) = P(A) \cdot P(B)$، سُمّي $A$ و$B$ <b>مستقلّين احتماليًا</b>، وإلا فهما مرتبطان.
+                وفي متجر الدراجات $0{,}3 \cdot 0{,}6 = 0{,}18 \neq 0{,}12$: شراء الدراجة الكهربائية والدفع بالبطاقة مرتبطان.
+                وستعمل بهذين المفهومين لاحقًا بدقة أكبر.</p>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مدرّب الجدول الرباعي</div>
+        <p class="b-help" style="margin:0 0 12px">أربع خانات معطاة (صفراء). املأ الخانات الأخرى وتحقّق. و«جدول جديد» ينشئ تمرينًا جديدًا عشوائيًا.</p>
+        <div data-widget="vierfeld-trainer"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>سُئل 500 طالبة وطالب: 220 في الصف 11، والباقون في الصف 12.
+                150 يستخدمون الحافلة أو القطار، منهم 90 من الصف 11.</p>
+                <p>أ) أعدّ الجدول الرباعي. ب) ما احتمال أن يكون شخص مختار عشوائيًا من الصف 11
+                    و<b>لا</b> يستخدم الحافلة أو القطار؟ ج) قارن نسب مستخدمي الحافلة والقطار في الصفّين.</p></div>
+            <div class="b-sol">
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:440px">
+                    <thead><tr><th></th><th>حافلة/قطار</th><th>لا</th><th class="b-sum">المجموع</th></tr></thead>
+                    <tbody>
+                        <tr><th>الصف 11</th><td>90</td><td>130</td><td class="b-sum">220</td></tr>
+                        <tr><th>الصف 12</th><td>60</td><td>220</td><td class="b-sum">280</td></tr>
+                        <tr><th class="b-sum">المجموع</th><td class="b-sum">150</td><td class="b-sum">350</td><td class="b-sum">500</td></tr>
+                    </tbody>
+                </table></div>
+                <p>ب) $\tfrac{130}{500} = 0{,}26$ &nbsp; ج) الصف 11: $\tfrac{90}{220} \approx 41\,\%$، الصف 12: $\tfrac{60}{280} \approx 21\,\%$.</p>
+            </div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>لدينا $P(A) = 0{,}45$ و$P(A \cap B) = 0{,}15$ و$P(\overline{A} \cap \overline{B}) = 0{,}35$.
+                أكمل الجدول الرباعي.</p></div>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = 0{,}30$، $P(\overline{A}) = 0{,}55$، $P(\overline{A} \cap B) = 0{,}20$،
+                $P(B) = 0{,}35$، $P(\overline{B}) = 0{,}65$. التحقق: $0{,}35 + 0{,}65 = 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>في مخطط شجري $P(A) = 0{,}4$. من الحالات التي فيها $A$ لـ75٪ الصفة $B$ أيضًا،
+                ومن الحالات التي ليس فيها $A$ لـ25٪ فقط. ارسم الشجرة، وأعدّ الجدول الرباعي، وأوجد $P(B)$.</p></div>
+            <div class="b-hint"><p>نهايات مسارات الشجرة هي الخانات الداخلية للجدول، مثلًا $P(A \cap B) = 0{,}4 \cdot 0{,}75$.</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = 0{,}3$، $P(A \cap \overline{B}) = 0{,}1$، $P(\overline{A} \cap B) = 0{,}6 \cdot 0{,}25 = 0{,}15$،
+                $P(\overline{A} \cap \overline{B}) = 0{,}45$.</p>
+                <p><span class="b-res">$P(B) = 0{,}3 + 0{,}15 = 0{,}45$</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>اختبار يتعرّف بشكل صحيح على 90٪ من المرضى و90٪ من الأصحّاء. و1٪ من السكان مرضى.
+                كم بالمئة من الذين جاءت نتيجتهم إيجابية مرضى؟ احسب بـ10&nbsp;000 شخص وتحقّق بالاختبار السريع أعلاه.</p></div>
+            <div class="b-sol"><p>100 مريض، منهم 90 نتيجتهم إيجابية. و9900 سليم، منهم 990 نتيجتهم إيجابية. فالمجموع 1080 نتيجة إيجابية.</p>
+                <p><span class="b-res">$\tfrac{90}{1080} \approx 8{,}3\,\%$</span>. الاختبار جيد، لكن المرض نادر. فمعظم النتائج الإيجابية إنذار كاذب.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لدينا $P(A) = 0{,}5$ و$P(B) = 0{,}4$. ما أكبر قيمة وما أصغر قيمة يمكن أن تأخذها $P(A \cap B)$؟
+                علّل بالجدول الرباعي.</p></div>
+            <div class="b-hint"><p>ضع $P(A \cap B) = x$ وعبّر عن الخانات الداخلية الثلاث الأخرى بدلالة $x$. يجب ألّا تكون أيّ منها سالبة.</p></div>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = 0{,}5 - x$، $P(\overline{A} \cap B) = 0{,}4 - x$، $P(\overline{A} \cap \overline{B}) = 0{,}1 + x$.
+                يجب أن تكون كلها $\geq 0$، إذن $0 \leq x \leq 0{,}4$.</p>
+                <p><span class="b-res">على الأكثر $0{,}4$</span> (عندئذ ينتمي كل $B$ إلى $A$ أيضًا)، و<span class="b-res">على الأقل $0$</span>.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="130" data-ph="العدد">
+            <p class="b-q-text">من 300 شخص لـ120 الصفة $A$، ولـ90 الصفة $B$، ولـ40 الصفتان. كم شخصًا ليس له أيّ منهما؟</p>
+            <div class="b-sol"><p>$300 - 120 - 90 + 40 = 130$. فالأربعون عُدّوا في $A$ وفي $B$، أي طُرحوا مرة زائدة.</p></div>
+        </div>
+        <div class="b-q" data-ans="0,25">
+            <p class="b-q-text">لدينا $P(A) = 0{,}6$ و$P(B) = 0{,}5$ و$P(A \cap B) = 0{,}35$. احسب $P(\overline{A} \cap \overline{B})$.</p>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = 0{,}25$، إذن $P(\overline{A} \cap \overline{B}) = P(\overline{B}) - 0{,}25 = 0{,}5 - 0{,}25 = 0{,}25$.</p></div>
+        </div>
+        <div class="b-q" data-ans="40" data-ph="العدد">
+            <p class="b-q-text">يُختبر 1000 شخص، و5٪ منهم مرضى. الاختبار يتعرّف على 80٪ من المرضى.
+                كم مريضًا تكون نتيجته إيجابية؟</p>
+            <div class="b-sol"><p>50 مريضًا، و80٪ منهم: $50 \cdot 0{,}8 = 40$.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ LE 3 -->
+<section class="b-sec" id="le3" data-kind="le" data-toc="المحاكاة" data-toc-k="3" data-toc-short="3 المحاكاة">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">5 حصص</span></div>
+    <h2><span class="b-no">3</span>محاكاة التجارب العشوائية</h2>
+
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg">
+                <div class="b-text"><p>في حفل المدرسة يُرمى حجرا نرد. وقبل ذلك يراهن المرء على مجموع.
+                    هل الأفضل أن تراهن على 7 بدل 6 أو 8؟ ليس لديكم وقت لترموا 1000 مرة.</p></div>
+            </div>
+
+            <div class="b-text">
+                <p>إذا أجرينا تجربة عشوائية $n$ مرة ووقع حدث $E$ فيها $k$ مرة، سُمّي
+                    $$h_n(E) = \frac{k}{n}$$ <b>التكرار النسبي</b> للحدث $E$.</p>
+                <p>عند عدد قليل من المحاولات يتذبذب $h_n$ كثيرًا. وكلما زادت المحاولات قلّ تذبذبه: فهو يستقرّ
+                    بالقرب من الاحتمال $P(E)$. وهذا يُسمّى <b>قانون الأعداد الكبيرة التجريبي</b>.</p>
+                <p>بدل أن نرمي النرد حقًّا 1000 مرة، نجعل الحاسوب ينشئ أعدادًا عشوائية ويعيد تمثيل التجربة.
+                    وهذا هو <b>المحاكاة</b>.</p>
+            </div>
+
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المحاكاة في ثلاث خطوات</div>
+                <div class="b-text">
+                    <p><b>1. النموذج:</b> نقرن نواتج التجربة بأعداد عشوائية، مثلًا العدد على النرد ↔ عدد عشوائي من 1 إلى 6.</p>
+                    <p><b>2. التنفيذ:</b> نكرّر التجربة بالحاسوب مرات كثيرة جدًا.</p>
+                    <p><b>3. التحليل:</b> نحدّد التكرار النسبي. وهو <b>قيمة تقديرية</b> لـ$P(E)$.
+                        وكل محاكاة جديدة تعطي قيمة تقديرية مختلفة قليلًا.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حفل المدرسة:</b> للمجموع 7 توجد 6 إمكانات من 36، وللمجموع 6 وللمجموع 8 خمس إمكانات فقط لكل منهما.
+                جرّب ذلك في المحاكي تحت «حجرا نرد».</p>
+            <p class="b-note"><b>التاريخ:</b> عرف أنطوان غومبو، الملقّب بالفارس دو ميريه (Chevalier de Méré)، من التجربة أن الرهان على «ستة واحدة على الأقل
+                في أربع رميات» يربح على المدى الطويل. وأسئلته عن ألعاب الحظ أطلقت عام 1654 المراسلات بين بليز باسكال
+                وبيير دو فيرما. وتُعدّ هذه المراسلات بداية حساب الاحتمالات.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · المحاكي</div>
+        <p class="b-help" style="margin:0 0 12px">اختر تجربة عشوائية وشغّلها مرة واحدة أو 10 أو 100 أو 1000 مرة.
+            المنحنى الأزرق هو التكرار النسبي، والخط الأصفر هو الاحتمال.</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">طريقة · المحاكاة بالجداول الإلكترونية وGeoGebra</div>
+        <div class="b-text">
+            <p><b>الجداول الإلكترونية</b> (Excel، LibreOffice): حجرا نرد، المجموع 7، 1000 محاولة (أسماء الدوال الإنجليزية؛ والفاصل ; أو , بحسب إعدادات اللغة).</p>
+            <p><code class="b-codeline">A1:  =RANDBETWEEN(1;6)+RANDBETWEEN(1;6)</code>
+                اسحب الصيغة إلى الأسفل حتى A1000. عُدّ مرات النجاح واقسم على عدد المحاولات:
+                <code class="b-codeline">B1:  =COUNTIF(A1:A1000;7)/1000</code>
+                وبالمفتاح <code>F9</code> (في Excel) تُعاد الرميات.</p>
+            <p><b>GeoGebra:</b>
+                <code class="b-codeline">L = Sequence(RandomBetween(1, 6) + RandomBetween(1, 6), i, 1, 1000)</code>
+                <code class="b-codeline">CountIf(x == 7, L) / 1000</code></p>
+        </div>
+    </div>
+
+    <div class="b-box b-warn">
+        <div class="b-box-title">الوعي بالطريقة · الحساب أم المحاكاة؟</div>
+        <div class="b-text">
+            <p><b>الحساب</b> بالشجرة أو بالجدول يعطي القيمة الدقيقة، لكنه يحتاج إلى نموذج يمكن الإحاطة به.</p>
+            <p><b>المحاكاة</b> تنجح أيضًا في التجارب الأعقد من أن تُحسب، مثل طوابير الانتظار أو انتشار
+                مرض. لكن المحاكاة لا تعطي إلا قيمًا تقديرية، وتزداد دقتها ببطء: فلمنزلة واحدة إضافية من
+                الدقة نحتاج إلى نحو مئة ضعف المحاولات.</p>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FALLING PI</span><span class="b-lab-what">مونت كارلو: الإصابات العشوائية تقدّر العدد $\pi$</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">كرات كثيرة، ومراحل كثيرة – المدرّج التكراري ينمو</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">محاكاة العدوى</span><span class="b-lab-what">أعقد من أن تُحسب، فلنُحاكِها</span></span></a>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>شغّل في المحاكي خمس مرات متتالية 100 رمية «حجر نرد: ستة» (مع إعادة الضبط بينها) وسجّل في كل مرة $h_{100}$.
+                ثم افعل الشيء نفسه بـ1000 رمية. ماذا تلاحظ؟</p></div>
+            <div class="b-sol"><p>عند 100 رمية تقع القيم غالبًا في مكان ما بين نحو $0{,}10$ و$0{,}24$. وعند 1000 رمية تقع
+                أقرب بكثير حول $\tfrac16 \approx 0{,}167$. محاولات أكثر، تذبذب أقل.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>كيف يمكن أن نحاكي بحجر نرد: أ) رمي قطعة نقدية، ب) عجلة حظ احتمال الأحمر فيها $\tfrac13$،
+                ج) عجلة حظ احتمال الأحمر فيها $\tfrac14$؟</p></div>
+            <div class="b-hint"><p>لـج): يجوز أن نلغي بعض الرميات ونرمي من جديد ببساطة.</p></div>
+            <div class="b-sol"><p>أ) عدد زوجي ↔ الصورة &nbsp; ب) 1 أو 2 ↔ أحمر &nbsp; ج) عند 5 أو 6 نرمي من جديد. ومن 1 إلى 4 يعني العدد 1 الأحمر.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حاكِ في المحاكي «De Méré» 2000 مرة على الأقل، وقدّر احتمال ستة واحدة على الأقل في
+                أربع رميات. ثم احسبه بالحدث المتمّم وقارن.</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 = 1 - \tfrac{625}{1296} = \tfrac{671}{1296} \approx 0{,}518$.
+                والمحاكاة تقترب من ذلك. ولأن القيمة أعلى بقليل من $\tfrac12$، ربح دو ميريه على المدى الطويل.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حاكِ بجدول إلكتروني 1000 رمية بحجرَي نرد. أوجد التكرارات النسبية
+                للمجاميع 6 و7 و8 وقارنها بالاحتمالات.</p></div>
+            <div class="b-sol"><p>العمود A كما في صندوق الطريقة. ثم <code>=COUNTIF(A1:A1000;6)/1000</code>، وكذلك لـ7 و8.</p>
+                <p>المتوقّع نحو $\tfrac{5}{36} \approx 0{,}139$ و$\tfrac{6}{36} \approx 0{,}167$ و$\tfrac{5}{36} \approx 0{,}139$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>رمت ميا حجر النرد 20 مرة وحصلت على خمس ستّات. تقول: «احتمال الستة في هذا الحجر
+                $0{,}25$. الحجر مغشوش.» أبدِ رأيك.</p></div>
+            <div class="b-sol"><p>$h_{20} = 0{,}25$ ليست إلا قيمة تقديرية تقريبية. ففي 20 رمية يتذبذب التكرار النسبي كثيرًا.
+                وحتى مع حجر عادل تظهر خمس ستّات أو أكثر في نحو 23٪ من كل سلاسل الرميات العشرينية.
+                ولتحكم على الحجر تحتاج ميا إلى رميات أكثر بكثير.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="112/600" data-tol="0.002">
+            <p class="b-q-text">في 600 رمية ظهر الستة 112 مرة. كم التكرار النسبي؟</p>
+            <div class="b-sol"><p>$h_{600} = \tfrac{112}{600} \approx 0{,}187$، وليس بعيدًا عن $\tfrac16 \approx 0{,}167$.</p></div>
+        </div>
+        <div class="b-q" data-mc="1">
+            <p class="b-q-text">أيّ محاكاة تناسب عجلة حظ احتمال الأحمر فيها $0{,}3$؟</p>
+            <div class="b-mc">
+                <button>RANDBETWEEN(1;3)، أحمر عند 1</button>
+                <button>RANDBETWEEN(1;10)، أحمر عند 1 أو 2 أو 3</button>
+                <button>RANDBETWEEN(1;6)، أحمر عند 1 أو 2</button>
+            </div>
+            <div class="b-sol"><p>من عشرة أعداد متساوية الاحتمال ثلاثة تمثّل الأحمر: $\tfrac{3}{10} = 0{,}3$. والاثنتان الأخريان تعطيان $\tfrac13$.</p></div>
+        </div>
+        <div class="b-q" data-ans="200" data-ph="العدد">
+            <p class="b-q-text">يُرمى حجرا نرد 1200 مرة. كم مرة تتوقّع تقريبًا ظهور المجموع 7؟</p>
+            <div class="b-sol"><p>$1200 \cdot \tfrac16 = 200$. وفي المحاكاة تظهر غالبًا قيم قريبة من 200، ونادرًا 200 تمامًا.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ WIEDERHOLEN -->
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="17">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>قفل أرقام له ثلاث بكرات عليها الأرقام من 0 إلى 9. ما احتمال فتحه بمحاولة عشوائية واحدة؟
+                وكيف يتغيّر الاحتمال إذا عرفنا الرقم الأول؟</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{10} \cdot \tfrac{1}{10} \cdot \tfrac{1}{10} = \tfrac{1}{1000}$. ومع معرفة الرقم الأول: $\tfrac{1}{100}$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>يُرمى حجر نرد مرتين. احسب احتمال أ) العدد نفسه مرتين، ب) المجموع 10،
+                ج) الواحد مرة واحدة على الأقل.</p></div>
+            <div class="b-sol"><p>أ) $\tfrac{6}{36} = \tfrac16$ &nbsp; ب) $(4;\ 6)$، $(5;\ 5)$، $(6;\ 4)$: $\tfrac{3}{36} = \tfrac{1}{12}$ &nbsp;
+                ج) $1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>تحصل شركة على 30٪ من قطعها من المورّد A وعلى 70٪ من المورّد B. ومن قطع A معيبة 4٪، ومن قطع B ‏2٪.</p>
+                <p>أ) ارسم الشجرة وأعدّ الجدول الرباعي. ب) كم بالمئة من كل القطع معيبة؟
+                    ج) قطعة ما معيبة. هل الأرجح أنها من A أم من B؟</p></div>
+            <div class="b-sol"><p>أ) A ومعيبة: $0{,}3 \cdot 0{,}04 = 0{,}012$، A وسليمة: $0{,}288$،
+                B ومعيبة: $0{,}7 \cdot 0{,}02 = 0{,}014$، B وسليمة: $0{,}686$.</p>
+                <p>ب) $0{,}012 + 0{,}014 = 0{,}026$، أي 2,6٪.</p>
+                <p>ج) الأرجح بفارق ضئيل أنها من B ($0{,}014 > 0{,}012$)، مع أن قطع A معيبة بضعف التكرار: فـB تورّد قطعًا أكثر بكثير.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>يلتقي ثلاثة أشخاص. ما احتمال أن تكون أعياد ميلادهم الثلاثة في أيام مختلفة
+                (365 يومًا، كلها متساوية الاحتمال)؟ وما احتمال أن يكون عيد ميلاد اثنين على الأقل في اليوم نفسه؟</p></div>
+            <div class="b-sol"><p>$\tfrac{365}{365} \cdot \tfrac{364}{365} \cdot \tfrac{363}{365} \approx 0{,}9918$، إذن اثنان على الأقل في اليوم نفسه: $\approx 0{,}0082$.</p>
+                <p>وبالتفكير أبعد: ابتداءً من 23 شخصًا يصبح وجود عيد ميلاد مشترك أكثر احتمالًا من عدمه. وهذه هي <b>مفارقة أعياد الميلاد</b>.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لاعبة كرة سلة تصيب في الرمية الحرة باحتمال 70٪. وترمي حتى تصيب، لكن ثلاث مرات على الأكثر.</p>
+                <p>أ) ما احتمال أن تصيب أصلًا؟ ب) ما احتمال أن تحتاج إلى رميتين بالضبط؟ ج) ما احتمال أن ترمي ثلاث مرات؟</p></div>
+            <div class="b-hint"><p>الشجرة غير كاملة: بعد الإصابة ينتهي المسار.</p></div>
+            <div class="b-sol"><p>أ) $1 - 0{,}3^3 = 0{,}973$ &nbsp; ب) $0{,}3 \cdot 0{,}7 = 0{,}21$ &nbsp;
+                ج) الرمية الثالثة لا تأتي إلا بعد رميتين خاطئتين: $0{,}3 \cdot 0{,}3 = 0{,}09$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>ربط بمجال التعلّم 3:</b> الدالة $f(n) = 1 - \left(\tfrac56\right)^n$ تعطي احتمال
+                ستة واحدة على الأقل في $n$ رمية.</p>
+                <p>أ) احسب $f(1)$ و$f(4)$ و$f(10)$. ب) ابتداءً من أي $n$ يكون $f(n) > 0{,}5$؟ ج) ما نوع الدالة
+                    $n \mapsto \left(\tfrac56\right)^n$؟ وماذا يحدث لـ$f(n)$ عندما تكون $n$ كبيرة جدًا؟</p></div>
+            <div class="b-sol"><p>أ) $f(1) = \tfrac16 \approx 0{,}167$، $f(4) \approx 0{,}518$، $f(10) \approx 0{,}838$ &nbsp; ب) ابتداءً من $n = 4$، لأن $f(3) \approx 0{,}421$.</p>
+                <p>ج) دالة أسّية بالعامل $\tfrac56$، أي تناقص أسّي. وتقترب $f(n)$ من $1$ كما نشاء، لكنها لا تبلغها أبدًا.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================ EXKURSION -->
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: مسألة الماعز" data-toc-k="ر" data-toc-short="مسألة الماعز">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">للتفكير أبعد</span></div>
+    <h2>مسألة الماعز</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في برنامج مسابقات تلفزيوني ثلاثة أبواب. خلف أحدها سيارة، وخلف كل من البابين الآخرين عنزة. تختار بابًا.
+                ومقدّم البرنامج يعرف أين السيارة. فيفتح أحد البابين الآخرين، ودائمًا بابًا خلفه عنزة. ثم يسأل:
+                «هل تريد أن تغيّر؟»</p>
+            <p>في عام 1990 أجابت مارلين فوس سافانت عن هذا السؤال في عمودها «Ask Marilyn» في المجلة الأمريكية <i>Parade</i>:
+                التغيير يضاعف فرصة الفوز من $\tfrac13$ إلى $\tfrac23$. وبعد ذلك وصلها أكثر من 10&nbsp;000 رسالة من القرّاء.
+                وكان معظم الكاتبين واثقين من أنها مخطئة، ومنهم كثيرون يحملون الدكتوراه.</p>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>المصادر:</b> Steve Selvin، رسالة قارئ في <i>The American Statistician</i> 29 (1975)، ص 67.
+                Marilyn vos Savant، «Ask Marilyn»، <i>Parade</i>، 9 سبتمبر 1990.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · العبها بنفسك</div>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">لماذا يربح التغيير</div>
+        <div class="b-text"><p>اشرح بشجرة من مرحلتين: المرحلة الأولى اختيارك، والمرحلة الثانية استراتيجيتك.</p></div>
+            <div class="b-sol">
+                <p>اختيارك الأول يصيب السيارة باحتمال $\tfrac13$، وعنزة باحتمال $\tfrac23$.</p>
+                <p><b>البقاء</b> لا يربح إلا إذا كان الاختيار الأول صحيحًا: $\tfrac13$.</p>
+                <p><b>التغيير</b> يربح تمامًا عندما يكون الاختيار الأول عنزة. فالعنزة الأخرى أظهرها المقدّم من قبل،
+                    إذن لا بد أن تكون السيارة خلف الباب الأخير: $\tfrac23$.</p>
+                <p>الحاسم أن المقدّم <b>يعرف</b> أين السيارة، ولا يفتح باب السيارة أبدًا.</p>
+            </div>
+    </div>
+</section>
+
+<!-- ================================================================ RÜCKBLICK -->
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+
+    <div class="b-rueck">
+        <div><h4>التجربة العشوائية متعددة المراحل</h4>
+            <p>عدة تجارب جزئية متتالية. في المخطط الشجري كل مرحلة تفرّع، وكل ناتج مسار.
+                وعند كل تفرّع يكون مجموع الاحتمالات $1$.</p></div>
+        <div><p>كرتان من <span class="st-urn"><span class="st-ball r"></span><span class="st-ball r"></span><span class="st-ball r"></span><span class="st-ball b"></span><span class="st-ball b"></span></span>
+            دون إرجاع: المسارات RR وRB وBR وBB.</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>قاعدة المسار الأولى</h4><p>احتمال ناتج = <b>حاصل الضرب</b> على طول المسار.</p></div>
+        <div><p>$P(\text{RB}) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>قاعدة المسار الثانية</h4><p>احتمال حدث = <b>مجموع</b> المسارات المنتمية إليه.</p></div>
+        <div><p>احتمال لونين مختلفين $= \tfrac{3}{10} + \tfrac{3}{10} = \tfrac35$</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>الحدث المتمّم</h4><p>$P(E) = 1 - P(\overline{E})$. عملي خاصة في «مرة واحدة على الأقل».</p></div>
+        <div><p>عجلة الحظ مرتين، $P(R) = \tfrac23$: احتمال الأحمر مرة واحدة على الأقل $= 1 - \tfrac19 = \tfrac89$</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>مع الإرجاع / دون الإرجاع</h4><p>مع الإرجاع تبقى الاحتمالات متساوية، ودون الإرجاع تتغيّر من مرحلة إلى أخرى.</p></div>
+        <div><p>مع: $\tfrac35 \cdot \tfrac35 = \tfrac{9}{25}$ &nbsp; دون: $\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>الجدول الرباعي</h4><p>صفتان لكل منهما حالتان. أربع خانات داخلية، والمجاميع على الحافة، وفي الأسفل $1$ أو العدد الكلي.
+            والخانات الداخلية هي نهايات مسارات الشجرة المقابلة.</p></div>
+        <div><p>$P(\overline{A} \cap \overline{B}) = 1 - P(A) - P(B) + P(A \cap B)$</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>التكرار النسبي</h4><p>$h_n(E) = \tfrac{k}{n}$. ومع تزايد $n$ يستقرّ بالقرب من $P(E)$
+            (قانون الأعداد الكبيرة التجريبي).</p></div>
+        <div><p>600 رمية، 112 ستة: $h_{600} \approx 0{,}187$، قريب من $\tfrac16$.</p></div>
+    </div>
+    <div class="b-rueck">
+        <div><h4>المحاكاة</h4><p>نموذج بأعداد عشوائية، وتنفيذ مرات كثيرة جدًا، والتكرار النسبي قيمة تقديرية. تعطي قيمًا تقديرية لا قيمًا دقيقة.</p></div>
+        <div><p><code>=RANDBETWEEN(1;6)</code> تحاكي رمية نرد.</p></div>
+    </div>
+</section>
+
+<!-- ================================================================ TEST -->
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="1/8">
+                <p class="b-q-text">تُرمى قطعة نقدية ثلاث مرات. ما احتمال ظهور الصورة ثلاث مرات؟</p>
+                <div class="b-sol"><p>$\left(\tfrac12\right)^3 = \tfrac18$</p></div>
+            </div>
+            <div class="b-q" data-ans="16/25">
+                <p class="b-q-text">من صندوق فيه 4 كرات حمراء وكرة زرقاء واحدة نسحب مرتين مع الإرجاع. ما احتمال أن تكون الكرتان حمراوين؟</p>
+                <div class="b-sol"><p>$\tfrac45 \cdot \tfrac45 = \tfrac{16}{25} = 0{,}64$</p></div>
+            </div>
+            <div class="b-q" data-ans="0,2">
+                <p class="b-q-text">لدينا $P(A) = 0{,}7$ و$P(B) = 0{,}4$ و$P(A \cap B) = 0{,}3$. احسب $P(\overline{A} \cap \overline{B})$.</p>
+                <div class="b-sol"><p>$1 - 0{,}7 - 0{,}4 + 0{,}3 = 0{,}2$</p></div>
+            </div>
+            <div class="b-q" data-mc="1">
+                <p class="b-q-text">في 50 رمية ظهر الستة 12 مرة. أيّ عبارة صحيحة؟</p>
+                <div class="b-mc">
+                    <button>الحجر مغشوش بالتأكيد.</button>
+                    <button>$h_{50} = 0{,}24$ ليست إلا قيمة تقديرية. ومثل هذه الانحرافات عن $\tfrac16$ عادية في 50 رمية.</button>
+                    <button>في الرميات الخمسين التالية سيظهر الستة أقل، ليتعادل الأمر.</button>
+                </div>
+                <div class="b-sol"><p>ليس لحجر النرد ذاكرة. ففي الرميات القليلة يتذبذب $h_n$ كثيرًا، ولا تصبح القيمة التقديرية موثوقة إلا بعد رميات كثيرة.</p></div>
+            </div>
+        </div>
+
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="1/10">
+                <p class="b-q-text">من صندوق فيه كرتان حمراوان و3 كرات زرقاء تُسحب ثلاث كرات دون إرجاع. ما احتمال أن تكون كلها زرقاء؟</p>
+                <div class="b-sol"><p>$\tfrac35 \cdot \tfrac24 \cdot \tfrac13 = \tfrac{6}{60} = \tfrac{1}{10}$</p></div>
+            </div>
+            <div class="b-q" data-ans="0,40951">
+                <p class="b-q-text">ورقة يانصيب تربح باحتمال $0{,}1$. تشتري خمس أوراق. ما احتمال أن تربح ورقة واحدة على الأقل؟ (لأقرب منزلتين)</p>
+                <div class="b-sol"><p>$1 - 0{,}9^5 = 1 - 0{,}59049 \approx 0{,}41$</p></div>
+            </div>
+            <div class="b-q" data-ans="540" data-ph="العدد">
+                <p class="b-q-text">يُختبر 2000 شخص، و10٪ منهم مرضى. الاختبار يتعرّف بشكل صحيح على 90٪ من المرضى و80٪ من الأصحّاء.
+                    كم شخصًا تكون نتيجته إيجابية إجمالًا؟</p>
+                <div class="b-sol"><p>200 مريض: 180 نتيجتهم إيجابية. و1800 سليم: 20٪ إيجابية كاذبة، أي 360. والمجموع 540.</p></div>
+            </div>
+            <div class="b-q" data-ans="0,25">
+                <p class="b-q-text">لدينا $P(B) = 0{,}45$ و$P(A \cap B) = 0{,}2$. احسب $P(\overline{A} \cap B)$.</p>
+                <div class="b-sol"><p>العمود $B$ مجموعه $P(B)$: $0{,}45 - 0{,}2 = 0{,}25$.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-baumdiagramme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">المخططات الشجرية</span><span class="b-lab-what">20 تمرينًا بتصحيح فوري</span></span></a>
+        <a class="b-lab" href="../../mathetest11-vierfeldertafel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الجداول الرباعية</span><span class="b-lab-what">20 تمرينًا بتصحيح فوري</span></span></a>
+        <a class="b-lab" href="../../mathetest11-simulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">المحاكاة</span><span class="b-lab-what">20 تمرينًا بتصحيح فوري</span></span></a>
+        <a class="b-lab" href="../../mathetest11-stochastik-uebung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الاحتمالات متنوعة</span><span class="b-lab-what">مسألة الماعز، أعياد الميلاد وغير ذلك</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 11 · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس
+        Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا. الرموز التعبيرية (Emoji): Apple، عبر emoji-data من iamcal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-ar/stochastik.js"></script>
+</body>
+</html>
