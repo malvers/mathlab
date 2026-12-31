@@ -150,9 +150,10 @@ window.BuchAR && BuchAR.add('gy7', {
         // titelbildgy7 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: ein Kreis mit rechtwinkligem Dreieck über dem Durchmesser, eine Pyramide im Schrägbild, ein Ikosaeder, ein Kreisdiagramm und eine Zahlengerade mit einer Zahl und ihrer Gegenzahl',
             'صورة الغلاف: دائرة فيها مثلث قائم الزاوية مرسوم على القطر، وهرم في الرسم المائل، ومجسّم عشريني الأوجه، وقطاعات دائرية، ومستقيم أعداد عليه عدد ومعكوسه الجمعي'],
-        // prozent7: the values, the check and the way back (the units have left the formulas already, rule below)
+        // prozent7: the values, the check and the way back (the units have left the formulas already, rule below); "35 % von 80" is
+        // written "35 % × 80" - Arabic inside \text{} turns the formula round (notation.md 2)
         ['Probe: $', 'التحقق: $'], ['Zurückrechnen auf den Grundwert: $', 'الرجوع إلى القيمة الأساسية: $'], ['Grundwert $G = ', 'القيمة الأساسية $G = '],
-        [' · Prozentsatz $p\\,\\% = ', ' · النسبة المئوية $p\\,\\% = '], ['Prozentwert ', 'قيمة النسبة '], ['\\text{ von }', '\\text{ من }'],
+        [' · Prozentsatz $p\\,\\% = ', ' · النسبة المئوية $p\\,\\% = '], ['Prozentwert ', 'قيمة النسبة '], ['\\text{ von }', ' \\cdot '],
         // diagramm7: the titles of the data sets (also inside <b> and in the label of the picture)
         ['Wie kommst du zur Schule? Umfrage in einer Klasse', 'كيف تأتي إلى المدرسة؟ استطلاع في أحد الصفوف'],
         ['Klassensprecherwahl: Stimmen', 'انتخاب ممثّل الصف: الأصوات'], ['Höhe einer Sonnenblume, jede Woche gemessen', 'طول نبتة دوّار الشمس، يُقاس كل أسبوع'],
@@ -255,7 +256,7 @@ window.BuchAR && BuchAR.add('gy7', {
             ];
         })(),
         // prozent7: the hundred square, the bars, increase and decrease «بمقدار» / «إلى», the way back with ÷
-        [/(\d+) von 100 Feldern/g, '\u2067$1 خانة من 100\u2069'],   // an SVG text runs left to right: the label in its own right-to-left isolate
+        [/(\d+) von 100 Feldern/g, '$1 خانة من 100'],   // (no isolate: SVG text is unicode-bidi: plaintext, an RLI there scrambles the digits in Chrome)
         [/^Hunderterfeld mit (\d+) gefärbten Feldern( und Prozentstreifen)?$/, (m, n, s) => 'لوحة المئة وفيها ' + n + ' خانة ملوّنة' + (s ? ' مع شريط النسبة المئوية' : '')],
         // (a «،» instead of the German "·" between two numbers: next to Arabic-Indic digits the middle dot looks like the zero «٠»;
         // the label in a right-to-left isolate, the unit after the value)
