@@ -255,6 +255,9 @@ window.BuchAR && BuchAR.add('gy7', {
                 [/(\d) €(?=<)/g, (m, d) => d + ' يورو'],
             ];
         })(),
+        // after a unit the German " · " between two values becomes «،» (a middle dot beside Arabic-Indic digits reads like their zero:
+        // «$c \approx 7$ سم · $b$» looked like «٧٠»)
+        [/\$ (مم|سم|دسم|م|كم|غ|كغ|يورو)([²³]?) · (?=\$|<span[^>]*>\$)/g, '$ $1$2، '],
         // prozent7: the hundred square, the bars, increase and decrease «بمقدار» / «إلى», the way back with ÷
         [/(\d+) von 100 Feldern/g, '$1 خانة من 100'],   // (no isolate: SVG text is unicode-bidi: plaintext, an RLI there scrambles the digits in Chrome)
         [/^Hunderterfeld mit (\d+) gefärbten Feldern( und Prozentstreifen)?$/, (m, n, s) => 'لوحة المئة وفيها ' + n + ' خانة ملوّنة' + (s ? ' مع شريط النسبة المئوية' : '')],
