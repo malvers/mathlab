@@ -244,3 +244,33 @@ Decided in the pilot (31.12.2026). Where a row differs from the tables above, th
 | Schiebepuzzle · Stein · Lücke · Nim · Holz | لغز الانزلاق · قطعة · الفراغ · نيم · عود ثقاب | |
 | Augensumme · Würfe · fair | مجموع النقاط · رميات · عادلة | |
 | Widget buttons Löschen · Mischen · Ordnen · Lösung zeigen | مسح · خلط · ترتيب · إظهار الحل | verbal nouns, as Arabic interfaces; game moves as imperative («خذ 1») |
+
+### ar-4 mathegy6-ar
+
+Decided in mathegy6-ar (31.12.2026); the blocks ar-2/ar-3 are followed (الكسور، منتهٍ / دوري، حالات التطابق ض ض ض …).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Rückblick (section) | ملخّص | as ar-1 (the brief); toc letter م, the training section «مراجعة · تعمّق · ربط» keeps د / «تدريب» |
+| Bruch ↔ Dezimalzahl ↔ Prozent (the three ways of writing) | الكسر العادي · العدد العشري · النسبة المئوية | «الكسور» alone = gebrochene Zahlen (ar-3) |
+| Zahlbereich · Mengendiagramm | مجموعة الأعداد · مخطط المجموعات | ℕ, ℚ⁺ stay as letters |
+| gleichnamig (Brüche) · Hauptnenner | كسور متحدة المقام · المقام المشترك الأصغر | «توحيد المقامات» for gleichnamig machen (ar-3) |
+| Vertauschen · Verbinden · Verteilen | الإبدال · التجميع · التوزيع | with the Latin-free law names of §2 |
+| Vorrangautomatik (calculator) | أولوية تلقائية | |
+| Rückwärtsrechnen · Probieren · Lösungsplan | الحساب العكسي · التجريب · خطة الحل | |
+| Zuordnung · Pfeildarstellung · Wortform | التقابل · التمثيل بالأسهم · بالكلمات (الصيغة الكلامية) | a mapping in a text or widget label is written with ← (right to left): «الطالب ← الاسم»; in the widgets the first set stays on the left (the SVG is not mirrored), so the text says «على اليسار» for it |
+| Quotientengleichheit · Produktgleichheit · Proportionalitätsfaktor | تساوي خارج القسمة · تساوي حاصل الضرب · ثابت التناسب | |
+| Dreisatz: auf eins zurückrechnen · hochrechnen | قيمة الواحد · الصعود إلى الكمية المطلوبة | the German word explained once («الجمل الثلاث») as ar-3 |
+| Definition · Satz · Voraussetzung · Behauptung · direkter Beweis | تعريف · مبرهنة · الفرض · النتيجة · البرهان المباشر | Wenn-dann-Form = صيغة «إذا – فإنّ» (ar-3) |
+| Innenwinkelsatz · Außenwinkel · Basiswinkelsatz · Seiten-Winkel-Beziehung | مبرهنة مجموع زوايا المثلث · الزاوية الخارجية · مبرهنة زاويتي القاعدة · العلاقة بين الأضلاع والزوايا | |
+| Planfigur · Konstruktionsbeschreibung · Zirkel · Lineal · DGS | شكل تخطيطي · خطوات الإنشاء · الفرجار · المسطرة · برنامج هندسة ديناميكي | |
+| Mittelsenkrechte · Winkelhalbierende · Höhe · Seitenhalbierende | المحور (العمود المنصّف) · منصّف الزاوية · الارتفاع · المتوسط | widget plural: المحاور · منصّفات الزوايا · الارتفاعات · المتوسطات |
+| Umkreis · Inkreis · Höhenschnittpunkt · Schwerpunkt · Lot fällen | الدائرة المارة بالرؤوس · الدائرة الداخلية · نقطة تقاطع الارتفاعات · مركز الثقل · إسقاط عمود | |
+| Rückführprinzip · Systematisieren · Haus der Vierecke | مبدأ الإرجاع · التصنيف · بيت الأشكال الرباعية | |
+| Drachenviereck (widget label) | الطائرة الورقية | short for «شكل الطائرة الورقية» (text): the node of vierecke6 is sized by the label length and the picture is only 340 px wide |
+| Parallelogramm (widget label) | متوازي أضلاع | as os6.js (ar-3); the text says متوازي الأضلاع |
+| Kavalierperspektive · Schrägbild · Deckfläche · Mantel · Klebelasche | المنظور الفارسي · الرسم المائل (ar-2) · القاعدة العليا · السطح الجانبي · لسان اللصق | |
+| Kreisdiagramm · Anteil · Flächenanteil · Volumenanteil | مخطط القطاعات الدائرية · الجزء · جزء المساحة · جزء الحجم | |
+| zusammengesetzte Zahl · Faktorbaum · vollkommene / befreundete Zahlen · Primzahlzwillinge | عدد مركّب · شجرة العوامل · أعداد تامّة / متحابّة · أعداد أولية توأم | ggT/kgV as ق.م.أ / م.م.أ (§2), also in the widgets |
+| Münze: Kopf · Zahl | الصورة · الكتابة | as ar-3 |
+| Dreisatz widget counts | 1 مضخة · 4 مضخات · 12 أرنبًا · 120 يومًا | Arabic counting forms by a rule in js/buch-ar/gy6.js |
