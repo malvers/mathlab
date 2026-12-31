@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 13 · الفصل 3.4 · التكامل العددي والتطبيقات | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="طريقة المستطيلات وطريقة أشباه المنحرف، مسائل متنوعة. الفصل 3.4 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 13: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 3.4 · مجال التعلّم 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 3.4 · مجال التعلّم 3 · أكتوبر · نوفمبر</p>
+            <h1>التكامل العددي والتطبيقات</h1>
+            <p class="b-hero-lead">ليس لكل دالة دالة أصلية يمكن كتابتها. وكثيرًا ما لا توجد دالة أصلًا، بل <b>قيم مقيسة</b> فقط: سجلّ عدّاد سرعة،
+                أو منحنى درجات حرارة، أو قراءات عدّاد. عندئذ نحسب التكامل <b>تقريبيًا</b>، بالمستطيلات أو بأشباه المنحرف. وفي ختام حساب التكامل
+                تطبّق كل شيء: في الفيزياء والاقتصاد والتقنية.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">استكمال للطرق العددية من الصف 11</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-(x^2))"]' data-labels='["e^(−x²)"]' data-lat="[1.3]" data-x="-2.5,2.5" data-y="-0.2,1.3" data-h="240" data-aria="المنحنى الجرسي الذي لا يمكن كتابة دالته الأصلية"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تحسب التكاملات تقريبيًا بـ<b>طريقة المستطيلات</b> و<b>طريقة أشباه المنحرف</b>، وبأدوات رقمية أيضًا</li>
+                <li>أن تقدّر <b>دقّة</b> الطرق العددية وحدودها</li>
+                <li>أن تحسب التكاملات من <b>قيم مقيسة</b></li>
+                <li>أن تحلّ بالتكاملات مسائل متنوعة من الفيزياء والاقتصاد والتقنية</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">استعداد: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="القيمة"><p class="b-q-text">احسب $\int_0^2 x^2\,\mathrm{d}x$ بدقّة.</p><div class="b-sol"><p>$\tfrac83 \approx 2{,}667$</p></div></div>
+            <div class="b-q" data-ans="7,5" data-tol="0.0001" data-ph="المساحة"><p class="b-q-text">ما مساحة شبه منحرف طولا ضلعيه المتوازيين 2 و3 وعرضه 3؟</p><div class="b-sol"><p>$\tfrac{2 + 3}{2} \cdot 3 = 7{,}5$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-tol="0.0001" data-ph="f(0,5) ="><p class="b-q-text">$f(x) = x^2$. ما قيمة $f(0{,}5)$؟</p><div class="b-sol"><p>$0{,}25$</p></div></div>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">سجلّ عدّاد السرعة</div>
+            <div class="b-text"><p>سيارة تتسارع. وكل 10 ثوانٍ تُسجَّل السرعة: 0، 8، 14، 17، 18 م/ث.</p>
+                <ul><li>ارسموا النقاط وصِلوها بقطع مستقيمة. ما المسافة التي قطعتها السيارة؟</li><li>هل تقديركم أكبر من اللازم أم أصغر؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">المنحنى الجرسي</div>
+            <div class="b-text"><p>الدالة $f(x) = \mathrm{e}^{-x^2}$ مهمة جدًا في الإحصاء. ودالتها الأصلية لا يمكن كتابتها بدوال معروفة.</p>
+                <ul><li>قدّروا $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ بأربعة مستطيلات.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">فاتورة الكهرباء</div>
+            <div class="b-text"><p>جهاز يستهلك قدرة مختلفة على مدار اليوم.</p>
+                <ul><li>ما علاقة استهلاك الطاقة بالكيلوواط ساعة بالتكامل؟</li><li>ما وحدة المساحة تحت التمثيل البياني للقدرة؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="le1" data-kind="le" data-toc="طريقة المستطيلات وطريقة أشباه المنحرف" data-toc-k="1" data-toc-short="1 عدديًا">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>طريقة المستطيلات وطريقة أشباه المنحرف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في سجلّ عدّاد السرعة نصل نقاط القياس بقطع مستقيمة. فينشأ تحت كل جزء شبه منحرف:
+                $10 \cdot \left(\tfrac{0 + 8}{2} + \tfrac{8 + 14}{2} + \tfrac{14 + 17}{2} + \tfrac{17 + 18}{2}\right) = 10 \cdot 48 = 480$ م.</p></div></div>
+            <div class="b-text"><p>بهذه الطريقة يمكن حساب أيّ تكامل تقريبيًا: نقسم $[a;\, b]$ إلى $n$ شريطًا متساوية العرض، عرض كل منها $h = \tfrac{b - a}{n}$، ونستبدل
+                المساحة في كل شريط بمستطيل أو بشبه منحرف. وكلما زادت الشرائط زادت الدقّة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · التكامل العددي</div>
+                <div class="b-text">
+                    <p>نقاط التقسيم $x_k = a + k \cdot h$ حيث $h = \tfrac{b - a}{n}$.</p>
+                    <p><b>طريقة المستطيلات</b> (نقاط المنتصف): $\int_a^b f\,\mathrm{d}x \approx h \cdot \left(f(m_1) + f(m_2) + \ldots + f(m_n)\right)$ حيث $m_k$ منتصفات الشرائط.</p>
+                    <p><b>طريقة أشباه المنحرف:</b> $\int_a^b f\,\mathrm{d}x \approx h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + f(x_{n-1}) + \tfrac12 f(x_n)\right)$</p>
+                    <p>إذا ضاعفنا عدد الشرائط صار خطأ الطريقتين أصغر بنحو <b>أربع</b> مرات.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>منحنٍ مقعّر إلى الأعلى:</b> إذا كان التمثيل البياني مقعّرًا إلى الأعلى، وقعت أشباه المنحرف فوقه، فتعطي الطريقة قيمة أكبر من اللازم. وفي المقعّر إلى الأسفل أصغر من اللازم.</p>
+            <p class="b-note"><b>الصف 11:</b> في المجال الاختياري «الطرق العددية» استخدمت المستطيلات من قبل. والآن تعرف القيمة الدقيقة أيضًا للمقارنة.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · شرائط ومستطيلات وأشباه منحرف</div>
+        <p class="b-help" style="margin:0 0 12px">اختر الدالة والطريقة وزِد عدد الشرائط. قارن بالقيمة الدقيقة من المبرهنة الأساسية.</p>
+        <div data-widget="flaeche"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · مقارنة ثلاث طرق</div>
+            <div class="b-text"><p>قرّب $\int_0^2 x^2\,\mathrm{d}x$ بـ $n = 4$ شرائط ($h = 0{,}5$).</p></div>
+            <div class="b-sol"><p>المستطيلات من اليسار: $0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$ · نقاط المنتصف: $2{,}625$ · أشباه المنحرف: $2{,}75$.
+                <span class="b-res">القيمة الدقيقة $\tfrac83 \approx 2{,}667$</span>: نقاط المنتصف وأشباه المنحرف أقرب بكثير.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · المنحنى الجرسي</div>
+            <div class="b-text"><p>قرّب $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ بطريقة أشباه المنحرف من أجل $n = 4$ و$n = 10$.</p></div>
+            <div class="b-sol"><p>$n = 4$: $\approx 0{,}7430$ · $n = 10$: $\approx 0{,}7462$ · ويعطي CAS القيمة $0{,}7468$. ينخفض الخطأ من $0{,}004$ إلى $0{,}0006$.</p></div>
+        </div>
+    </div>
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>قرّب $\int_0^{\pi} \sin x\,\mathrm{d}x$ بطريقة أشباه المنحرف و$n = 4$. قارن بالقيمة الدقيقة.</p></div>
+            <div class="b-sol"><p>$h = \tfrac{\pi}{4}$: $\tfrac{\pi}{4} \cdot \left(0 + \tfrac{\sqrt2}{2} + 1 + \tfrac{\sqrt2}{2} + 0\right) \approx 1{,}896$. القيمة الدقيقة 2، وأشباه المنحرف تقع تحت المنحنى المقعّر إلى الأسفل.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>قيست قدرة لوح شمسي كل ساعتين (بالكيلوواط): الساعة 6: 0، الساعة 8: 0,8، الساعة 10: 1,9، الساعة 12: 2,4، الساعة 14: 2,0، الساعة 16: 1,1، الساعة 18: 0,2. قدّر الطاقة المنتَجة بالكيلوواط ساعة بطريقة أشباه المنحرف.</p></div>
+            <div class="b-sol"><p>$h = 2$: $2 \cdot (0 + 0{,}8 + 1{,}9 + 2{,}4 + 2{,}0 + 1{,}1 + 0{,}1) = 2 \cdot 8{,}3 = 16{,}6$ كيلوواط ساعة. (القيمتان الطرفيتان تُحسَب كل منهما بالنصف: 0 و0,1.)</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>علّل من التمثيل البياني لماذا تعطي طريقة أشباه المنحرف للتكامل $\int_0^2 x^2\,\mathrm{d}x$ دائمًا قيمة أكبر من اللازم، مهما كان $n$.</p></div>
+            <div class="b-sol"><p>$x^2$ مقعّرة إلى الأعلى: كل وتر بين نقطتين يقع فوق التمثيل البياني. فمساحات أشباه المنحرف دائمًا أكبر قليلًا من المساحة تحت التمثيل البياني.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="480" data-ph="متر"><p class="b-q-text">سجلّ عدّاد السرعة 0، 8، 14، 17، 18 م/ث كل 10 ث. ما المسافة بطريقة أشباه المنحرف؟</p><div class="b-sol"><p>480 م</p></div></div>
+        <div class="b-q" data-ans="2,75" data-tol="0.0001" data-ph="القيمة"><p class="b-q-text">طريقة أشباه المنحرف للتكامل $\int_0^2 x^2\,\mathrm{d}x$ مع $n = 4$؟</p><div class="b-sol"><p>$0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25 + 2) = 2{,}75$</p></div></div>
+    </div>
+</section>
+<section class="b-sec" id="le2" data-kind="le" data-toc="التطبيقات" data-toc-k="2" data-toc-short="2 التطبيقات">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>تطبيقات التكامل المحدّد</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تتغيّر درجة الحرارة خلال اليوم. فكم كانت دافئة <b>في المتوسط</b>؟ المطلوب ارتفاع مستطيل له المساحة نفسها التي تحت منحنى درجة الحرارة.</p></div></div>
+            <div class="b-text"><p>تظهر التكاملات في كل مكان تتكوّن فيه كمية من إسهامات صغيرة كثيرة: المسافة من السرعة، والطاقة من القدرة، والشغل من القوة، والتكاليف من التكلفة الحدّية.
+                و<b>القيمة المتوسطة</b> لدالة هي التكامل مقسومًا على عرض الفترة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · التطبيقات</div>
+                <div class="b-text">
+                    <p><b>القيمة المتوسطة</b> لدالة على $[a;\, b]$: $\bar{f} = \dfrac{1}{b - a} \displaystyle\int_a^b f(x)\,\mathrm{d}x$</p>
+                    <p><b>الفيزياء:</b> المسافة $s = \int v\,\mathrm{d}t$، والطاقة $E = \int P\,\mathrm{d}t$، والشغل $W = \int F\,\mathrm{d}s$ · <b>الاقتصاد:</b> التكاليف = التكاليف الثابتة + $\int K'\,\mathrm{d}x$</p>
+                    <p>الخطوات: تعرّف الكمية والمعدل، وخذ الحدّين من النص، وتحقّق من الوحدة، وفسّر النتيجة في سياق المسألة.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الوحدة للتحقق:</b> كيلوواط مضروبًا في ساعة يعطي كيلوواط ساعة، ونيوتن مضروبًا في متر يعطي جول.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · القيمة المتوسطة</div>
+            <div class="b-text"><p>ما القيمة المتوسطة للدالة $f(x) = x^2$ على $[0;\, 3]$ وللدالة $\sin x$ على $[0;\, \pi]$؟</p></div>
+            <div class="b-sol"><p>$\tfrac13 \int_0^3 x^2\,\mathrm{d}x = \tfrac13 \cdot 9 = 3$ · $\tfrac{1}{\pi} \int_0^{\pi} \sin x\,\mathrm{d}x = \tfrac{2}{\pi} \approx 0{,}637$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · الطاقة</div>
+            <div class="b-text"><p>غلّاية ماء تستهلك مدة 4 دقائق القدرة $P(t) = 2 - 0{,}1t$ كيلوواط ($t$ بالدقائق). ما الطاقة التي تستهلكها؟</p></div>
+            <div class="b-sol"><p>$\int_0^4 (2 - 0{,}1t)\,\mathrm{d}t = 8 - 0{,}8 = 7{,}2$ كيلوواط دقيقة، أي $0{,}12$ كيلوواط ساعة.</p></div>
+        </div>
+    </div>
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب القيمة المتوسطة للدالة $f(x) = 2x + 1$ على $[0;\, 4]$. لماذا هي هنا ببساطة القيمة في المنتصف؟</p></div>
+            <div class="b-sol"><p>$\tfrac14 \int_0^4 (2x + 1)\,\mathrm{d}x = \tfrac14 \cdot 20 = 5 = f(2)$. في المستقيمات تكون القيمة المتوسطة قيمة الدالة في منتصف الفترة.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>درجة الحرارة في يوم ما $T(t) = 12 + 6\sin\left(\tfrac{\pi}{12}(t - 8)\right)$ (°س، و$t$ بالساعات). أوجد بـ CAS متوسط درجة الحرارة بين الساعة 8 والساعة 20.</p></div>
+            <div class="b-sol"><p>بـ CAS: $\tfrac{1}{12} \int_8^{20} T(t)\,\mathrm{d}t = 12 + \tfrac{12}{\pi} \approx 15{,}8$ °س.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>لشركة التكلفة الحدّية $K'(x) = 0{,}06x^2 - 2{,}4x + 30$ (يورو لكل قطعة). بكم تزداد التكاليف إذا رفعت الإنتاج من 20 إلى 40 قطعة؟</p></div>
+            <div class="b-sol"><p>$\int_{20}^{40} K'(x)\,\mathrm{d}x = \Big[0{,}02x^3 - 1{,}2x^2 + 30x\Big]_{20}^{40} = 560 - 280 = 280$ يورو (التكاليف الثابتة تختفي).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>يتدفّق الماء إلى حوض بالمعدل $r(t) = 6t - t^2$ (م³/سا) حيث $0 \le t \le 6$. متى يكون قد تدفّق نصف الكمية الكلية؟</p></div>
+            <div class="b-sol"><p>الكمية الكلية $\int_0^6 r\,\mathrm{d}t = 36$ م³. للمعادلة $3t^2 - \tfrac13 t^3 = 18$ بسبب التماثل الحلّ $t = 3$: فالتمثيل البياني للدالة $r$ متماثل حول $t = 3$.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="القيمة المتوسطة"><p class="b-q-text">القيمة المتوسطة للدالة $x^2$ على $[0;\, 3]$؟</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0,6366" data-tol="0.001" data-ph="القيمة المتوسطة"><p class="b-q-text">القيمة المتوسطة للدالة $\sin x$ على $[0;\, \pi]$؟</p><div class="b-sol"><p>$\tfrac{2}{\pi} \approx 0{,}6366$</p></div></div>
+    </div>
+</section>
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>ينطلق راكب درّاجة من السكون بالسرعة $v(t) = 0{,}5t$ (م/ث). كم يبعد بعد 20 ث؟ وما سرعته المتوسطة؟</p></div>
+            <div class="b-sol"><p>$\int_0^{20} 0{,}5t\,\mathrm{d}t = 100$ م، والسرعة المتوسطة $\tfrac{100}{20} = 5$ م/ث.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط مع الفصل 3.3:</b> قرّب المساحة بين $f(x) = \sqrt{x}$ ومحور $x$ على $[0;\, 4]$ بأربعة أشباه منحرف وقارن بالقيمة الدقيقة.</p></div>
+            <div class="b-sol"><p>$1 \cdot (0 + 1 + 1{,}414 + 1{,}732 + 1) = 5{,}146$. القيمة الدقيقة $\tfrac{16}{3} \approx 5{,}333$: أصغر من اللازم، لأن $\sqrt{x}$ مقعّرة إلى الأسفل.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لطريقة أشباه المنحرف بـ $n$ شريطًا للتكامل $\int_0^2 x^2\,\mathrm{d}x$ يكون الخطأ $\tfrac{4}{3n^2}$. كم شريطًا نحتاج ليكون الخطأ أقل من 0,001؟</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{3n^2} < 0{,}001 \Rightarrow n^2 > 1333{,}3 \Rightarrow n \ge 37$. تحقّق من القاعدة مع $n = 4$: $\tfrac{4}{48} \approx 0{,}083 = 2{,}75 - 2{,}667$ ✓</p></div>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: براميل النبيذ عند كبلر" data-toc-k="ر" data-toc-short="كبلر">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">طرق عددية من قبو النبيذ</span></div>
+    <h2>قاعدة البرميل لكبلر</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في سنة 1613 اشترى الفلكي يوهانس كبلر في مدينة لينتس نبيذًا لحفل زفافه. وقاس التاجر محتوى البراميل بعصا أدخلها مائلة في فتحة البرميل.
+                شكّ كبلر في أن يكون ذلك صحيحًا لبراميل مختلفة الأشكال، فكتب كتابًا كاملًا عن حساب حجوم البراميل.</p>
+            <p>وفيه تقريب يُسمّى اليوم قاعدة البرميل لكبلر: $\int_a^b f(x)\,\mathrm{d}x \approx \tfrac{b - a}{6} \cdot \left(f(a) + 4f\left(\tfrac{a + b}{2}\right) + f(b)\right)$.
+                وتعطي للتكامل $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ القيمة $0{,}7472$، فهي بثلاث قيم للدالة فقط أدقّ من طريقة أشباه المنحرف بعشرة شرائط.
+                بل إنها دقيقة تمامًا لكثيرات الحدود حتى الدرجة الثالثة: فللتكامل $\int_0^2 x^2\,\mathrm{d}x$ تعطي $\tfrac83$ بالضبط.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Johannes Kepler: Nova stereometria doliorum vinariorum. Linz 1615.</p></aside>
+    </div>
+</section>
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>طريقة أشباه المنحرف</h4><p>$h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + \tfrac12 f(x_n)\right)$</p></div>
+        <div><p>عدّاد السرعة: 480 م · $\int_0^2 x^2$: 2,75</p></div></div>
+    <div class="b-rueck"><div><h4>طريقة المستطيلات</h4><p>$h \cdot (f(m_1) + \ldots + f(m_n))$ مع منتصفات الشرائط.</p></div>
+        <div><p>$\int_0^2 x^2$: 2,625</p></div></div>
+    <div class="b-rueck"><div><h4>الدقّة</h4><p>ضعف عدد الشرائط، نحو ربع الخطأ.</p></div>
+        <div><p>مقعّر إلى الأعلى: أشباه المنحرف أكبر من اللازم</p></div></div>
+    <div class="b-rueck"><div><h4>القيمة المتوسطة</h4><p>$\bar{f} = \tfrac{1}{b - a} \int_a^b f\,\mathrm{d}x$</p></div>
+        <div><p>$\sin x$ على $[0;\, \pi]$: $\tfrac{2}{\pi}$</p></div></div>
+</section>
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="2,625" data-tol="0.0001" data-ph="القيمة"><p class="b-q-text">طريقة المستطيلات (نقاط المنتصف) للتكامل $\int_0^2 x^2\,\mathrm{d}x$ مع $n = 4$؟</p><div class="b-sol"><p>$0{,}5 \cdot (0{,}0625 + 0{,}5625 + 1{,}5625 + 3{,}0625) = 2{,}625$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">التمثيل البياني مقعّر إلى الأعلى. طريقة أشباه المنحرف تعطي …</p>
+                <div class="b-mc"><button>قيمة أكبر من اللازم</button><button>قيمة أصغر من اللازم</button><button>القيمة الدقيقة</button></div>
+                <div class="b-sol"><p>الأوتار تقع فوق التمثيل البياني.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="5" data-ph="القيمة المتوسطة"><p class="b-q-text">القيمة المتوسطة للدالة $2x + 1$ على $[0;\, 4]$؟</p><div class="b-sol"><p>5</p></div></div>
+            <div class="b-q" data-ans="16,6" data-tol="0.01" data-ph="كيلوواط ساعة"><p class="b-q-text">اللوح الشمسي (التمرين 2): الطاقة المنتَجة بالكيلوواط ساعة؟</p><div class="b-sol"><p>16,6 كيلوواط ساعة</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التكامل</span><span class="b-lab-what">التكاملات والتقريبات</span></span></a>
+    </div>
+</section>
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 13 · مجال التعلّم 3 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-ar/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-ar/numerik.js"></script>
+</body>
+</html>
