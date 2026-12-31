@@ -13,6 +13,13 @@ window.BuchAR && BuchAR.add('pruefung', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-24 pruefung-ar:
+        // beverteilung: the labels of data-teile on the three overview pages (kept German in the pages, so the skeleton stays
+        // the German one); Teil A = الجزء A (Latin A / B as in the German exam), Aufgabe = السؤال, Stochastik = الاحتمالات والإحصاء
+        'Teil A': 'الجزء A', 'Analysis': 'التحليل', 'Geometrie oder Algebra': 'الهندسة أو الجبر', 'Stochastik': 'الاحتمالات والإحصاء',
+        'Aufgabe 1': 'السؤال 1', 'Aufgabe 2': 'السؤال 2', 'Aufgabe 3': 'السؤال 3',
+        // pruefungsuhr (the three rehearsal pages): Start as gy7 (البداية), Pause = إيقاف مؤقت; "Zurück" sets the clock back here, so
+        // it is the reset word of js/buch-ar.js ('Zurücksetzen'), not the shared «رجوع» (no other widget on these pages uses it)
+        'Start': 'البداية', 'Pause': 'إيقاف مؤقت', 'Zurück': 'إعادة الضبط',
         // (end ar-24)
 
         // book ar-24b pruefung-ar:

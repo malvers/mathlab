@@ -41,6 +41,7 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     },
     phrase: [
@@ -81,6 +82,7 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     ],
     rule: [
@@ -108,6 +110,7 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
+        // (fairesspiel on abi-erwartungswert and blf-stochastik: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     ]
 });
