@@ -341,3 +341,47 @@ Decided in mathegy7-ar (31.12.2026); the reason in the third column where it is 
 | Tetraeder · Hexaeder · Oktaeder · Dodekaeder · Ikosaeder | رباعي الأوجه · سداسي الأوجه · ثماني الأوجه · اثنا عشري الأوجه · عشريني الأوجه | |
 | Eulerscher Polyedersatz | صيغة أويلر لمتعدّدات الأوجه | letters e, k, f of the German book kept |
 | Units in a formula of a widget | the unit leaves the formula: «$b = 6$ سم», compound «كم/ساعة», «غ/سم³» | Arabic inside \text{} (also in an index V_{…}) turns a KaTeX formula round – never Arabic inside a formula |
+
+### ar-7 mathe8-ar
+
+Decided in mathe8-ar (31.12.2026). Terms of the blocks above are reused; where a widget word already had another Arabic in
+an older dictionary, check.mjs forces that one (noted in the last column).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Term (algebra, OS 8) · Termwert · gleichwertig | المقدار الجبري (pl. المقادير الجبرية) · قيمة المقدار · متكافئ | §3; widget word 'Term' in js/buch-ar/os8.js – ar-5 (gy8 'Term') must use the same |
+| Variable · einsetzen | المتغيّر · التعويض (عوّض) | |
+| gleichartige Glieder zusammenfassen · Klammern auflösen | جمع الحدود المتشابهة · حذف الأقواس | Plus-/Minusklammer: قوس قبله إشارة زائد / ناقص |
+| Ausmultiplizieren · Ausklammern · Distributivgesetz | فك الأقواس · إخراج العامل المشترك · خاصية التوزيع | |
+| Äquivalenzumformung · Formel umstellen · Probe | التحويل المكافئ · إعادة ترتيب الصيغة (لإيجاد …) · التحقق | |
+| Sachaufgabe · Zahlenrätsel · Altersaufgabe | مسألة كلامية · لغز أعداد · مسألة أعمار | |
+| Funktion · Argument · Funktionswert · Definitions-/Wertebereich | الدالة · المتغيّر المستقل · قيمة الدالة · المجال · المدى | |
+| proportionale Funktion · Ursprungsgerade · Steigungsdreieck | دالة تناسب طردي · مستقيم يمر بنقطة الأصل · مثلث الميل | |
+| Nullstelle · Punktprobe | صفر الدالة · التحقق من (وقوع) النقطة | |
+| lineares Gleichungssystem · Gleichsetzungs-/Einsetzungs-/Additionsverfahren | نظام معادلات خطية · طريقة المساواة / التعويض / الحذف بالجمع | §3 |
+| Tarif · Grundgebühr · Grundpreis · Arbeitspreis | التعرفة · الرسم الأساسي · السعر الأساسي · سعر الاستهلاك | |
+| Abschlag · Nachzahlung · Guthaben | الدفعة المسبقة · دفعة إضافية · مبلغ مسترد | |
+| kWh | كيلوواط ساعة (slider value: ك.و.س) | the long form runs into the slider track |
+| Sehne · Sekante · Tangente · Passante | الوتر · القاطع · المماس · المستقيم الخارجي | Hypotenuse is also الوتر (§4) – in a circle chapter «وتر الدائرة» if ambiguous |
+| Satz des Thales · Thaleskreis | مبرهنة طاليس · دائرة طاليس | |
+| Kreiszahl π · Kreisring | النسبة التقريبية (العدد π) · الحلقة الدائرية | |
+| Kreiszylinder · Hohlzylinder · Mantel(fläche) · Deckfläche | الأسطوانة الدائرية · الأسطوانة المجوّفة · السطح الجانبي (A_M: المساحة الجانبية) · القاعدة العليا | |
+| Schrägbild (OS 8) | الرسم المائل | widget word 'Schrägbild' of gy5 (ar-2) is الرسم المائل; ar-1/ar-3 wrote الرسم المنظوري in their text – one of the two should go (open for Doc) |
+| Größe (table head of zylinderos8) | المقدار | forced by gy5 (ar-2); ar-1 says الكمية – open |
+| Dichte ϱ · Masse | الكثافة · الكتلة | |
+| zentrische Streckung · Zentrum · Streckfaktor k · Maßstab | التحاكي · مركز التحاكي · معامل التحاكي · مقياس الرسم | |
+| ähnlich · Hauptähnlichkeitssatz · kongruent | متشابه · مبرهنة التشابه الأساسية · متطابق | Kongruenzsätze as ar-3 (ض ض ض …) |
+| Zufallsversuch · Ereignis · Gegenereignis · Gesetz der großen Zahlen | تجربة عشوائية · حدث · الحدث المتمّم · قانون الأعداد الكبيرة | |
+| Simulation · mehrstufig · Pfadregeln (Produkt-/Summenregel) | المحاكاة · متعدّد المراحل · قاعدتا المسار (قاعدة الضرب / قاعدة الجمع) | |
+| mit / ohne Zurücklegen · abhängig / unabhängig | مع الإرجاع / بدون إرجاع · مرتبط / مستقل | |
+| Zählprinzip · Anordnung · Fakultät n! | مبدأ العدّ · ترتيب · المضروب («مضروب n») | |
+| Münze: Wappen · Zahl | الصورة · الكتابة | as ar-3 (Kopf · Zahl) |
+| Galtonbrett | لوح غالتون | paths keep L/R (explained once) |
+| Kaltmiete · Nebenkosten · Warmmiete | الإيجار الصافي · التكاليف الإضافية · الإيجار الإجمالي | |
+| Mehrwertsteuer · brutto · netto | ضريبة القيمة المضافة · السعر الإجمالي · السعر الصافي | |
+| Rabatt · Skonto · Ratenkauf · Anzahlung | الخصم · خصم الدفع الفوري (Skonto) · الشراء بالتقسيط · الدفعة الأولى | |
+| Zinsen · Zinseszins · Kapital | الفائدة · الفائدة المركّبة · رأس المال | |
+| Verschnitt · Laminat · Eimer · Anstrich · Estrich | الهدر · اللامينيت · سطل · طبقة دهان · طبقة تسوية أرضية (Estrich) | counting: علبة/علبتان/علب/علبة · سطل/سطلان/سطول/سطلًا |
+| Zoll · Reifen · Felge · Rahmen(höhe) | بوصة · الإطار · الطوق · (ارتفاع) الهيكل | Reifen = الإطار, so Rahmen = الهيكل |
+| Kettenblatt · Ritzel · Übersetzung(sverhältnis) i | الترس الأمامي · الترس الخلفي · نسبة النقل | |
+| Trittfrequenz · Kurbelumdrehung | معدّل الدوس · دورة الدوّاسة | |
