@@ -139,4 +139,42 @@ the end of this file. A term not here: take the one of the Jordanian/Saudi books
 
 ### ar-1 mathe5-ar
 
+Decided in mathe5-ar (31.12.2026); the reason in brackets where it is not obvious.
+
+| German | Arabic |
+|---|---|
+| Rückblick (section) | ملخّص (not مراجعة: «مراجعة · تعمّق · ربط» is already Wiederholen · Vertiefen · Vernetzen on the same page) |
+| Check-in · Lerneinheit · Ustd. (chip) | استعداد · وحدة التعلّم · حصة دراسية (3–10 حصص، 11+ حصة) |
+| Teste dich! · Runde 1 / 2 · Nachdenken | اختبر نفسك! · الجولة 1 / 2 · فكّر |
+| Mehr ausprobieren (labs) | جرّب المزيد على الإنترنت (باللغة الألمانية) |
+| schriftlich (rechnen) · halbschriftlich · im Kopf | عموديًا (الحساب العمودي) · بالتجزئة · ذهنيًا |
+| Übertrag · übertragen · gemerkt | الحمل · احمل · المحفوظ (احفظ … في ذهنك) |
+| Entbündeln · Ergänzen (subtraction) · bündeln | الاستلاف · الإكمال · التجميع |
+| Umkehraufgabe · Teilprodukt | العملية العكسية · حاصل الضرب الجزئي |
+| Term (OS 5, numbers only) · Vorrangregeln | عبارة عددية · أولوية العمليات |
+| Zehnerpotenz · Grundzahl · Hochzahl | قوة العدد 10 · الأساس · الأُس |
+| Dreiergruppe · Zehnersystem · Sechzigersystem | مجموعة من ثلاثة أرقام · النظام العشري · النظام الستّيني |
+| Strich (Zahlenstrahl) · Einteilung · Schritt | علامة · التدريج · خطوة |
+| Quersumme · Primzahlzwillinge · Sieb des Eratosthenes | مجموع الأرقام · أعداد أولية توأم · غربال إراتوستينس |
+| Stammbruch · echter / unechter Bruch · Bruchstrich | كسر الوحدة · كسر حقيقي / غير حقيقي · خط الكسر |
+| Halbe, Drittel, Viertel … Zehntel (fraction names) | أنصاف، أثلاث، أرباع، أخماس، أسداس، أسباع، أثمان، أتساع، أعشار (place names in a decimal: الأجزاء من عشرة …) |
+| Zehnerbruch · Dezimalzahl | كسر عشري (7/10) · عدد عشري (0,7) – the chapter titles say «الأعداد العشرية» |
+| auf Ganze / Zehntel runden | لأقرب عدد كلي / لأقرب جزء من عشرة |
+| Größe (Geld, Länge …) · Maßzahl · Vorsatz | الكمية (not مقدار: that is Term) · عدد القياس · البادئة |
+| Durchschnitt · Notendurchschnitt | المتوسط (الوسط الحسابي) · معدّل العلامات |
+| Hunderterfeld | لوحة المئة |
+| Schrägbild · Verzerrungswinkel · Verkürzungsverhältnis | الرسم المنظوري · زاوية الميل · نسبة التقصير |
+| Kante · Ecke · Fläche (eines Körpers) · Kantenlänge | حرف · رأس · وجه · طول الحرف |
+| Vollmodell · Kantenmodell · Würfelnetz | نموذج مصمت · نموذج هيكلي · شبكة المكعب |
+| Ar · Hektar · Hohlmaße | آر · هكتار · وحدات السعة |
+| Geodreieck | المنقلة (first mention: المنقلة المثلثية، بالألمانية Geodreieck) |
+| Spiegelachse · Geradenspiegelung · Umlaufsinn | محور الانعكاس · الانعكاس في مستقيم · اتجاه الدوران |
+| Verschiebungspfeil · Verschiebungsweite | سهم الانسحاب · مقدار الانسحاب |
+| deckungsgleich · Ornament · Bandornament · Motiv | متطابق · زخرفة · زخرفة شريطية · وحدة زخرفية |
+| Kerbholz · Kerbe · Fünferbündel | عصا الحزوز · حزّ · حزمة خماسية |
+| Keil · Winkelhaken (Babylon) | مسمار · مسمار زاوي |
+| Strich, Fessel, Seil, Lotus (Egypt) | خط، قيد، حبل، زهرة لوتس |
+| Rechenpfennig · Rechentisch · Linie · Zwischenraum | قطعة الحساب · طاولة الحساب · خط · فراغ |
+| Units: h, min, s in running text | ساعة، دقيقة، ثانية written out (د alone is unclear for children); ث in a time like 9,58 ث |
+
 ### ar-2 mathegy5-ar
