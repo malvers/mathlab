@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 12 المقرّر المتقدّم · الفصل 2.8 · مسائل القيم القصوى | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="النمذجة، القيم القصوى عند الأطراف، دراسة الحالات. الفصل 2.8 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 12 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 12 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.8 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.8 · مجال التعلّم 2 · مايو</p>
+            <h1>مسائل القيم القصوى</h1>
+            <p class="b-hero-lead">الآن يصبح حساب التفاضل أداة. يُراد أن تُصنع من ورق مقوّى علبة بأكبر حجم ممكن، وأن تُصنع علبة معدنية بأقل ما يمكن من الصفيح، وأن تصل منقذة إلى الغريق بأسرع ما يمكن. تتعلّم أن تجد <b>الأفضل</b> بين إمكانات كثيرة، وألّا تنسى الأطراف، وأن تميّز بين الحالات عندما تتعلّق المسألة بمعلَمة.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">درسان</span><span class="b-chip">التطبيق · النمذجة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x*(30-2*x)*(20-2*x)"]' data-labels='["V"]' data-lat="[7.6]" data-pts="[[3.92,1056.3]]" data-x="-0.5,10.5" data-y="-100,1250" data-xl="x" data-yl="V" data-h="240" data-aria="دالة حجم العلبة مع قيمتها العظمى"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>كتابة دالة الهدف والشرط الجانبي والمجال في <b>مسائل القيم القصوى</b></li>
+                <li>الانتباه إلى <b>القيم القصوى عند الأطراف</b>، و<b>تقييم النماذج تقييمًا نقديًا</b></li>
+                <li>كتابة دوال هدف فيها جذور ودوال $\mathrm{e}$، وإيجاد أمثل <b>الأبعاد</b> و<b>أسرع الطرق</b></li>
+                <li>حلّ مسائل ذات <b>معلَمة</b> و<b>التمييز بين الحالات</b> في أثناء ذلك</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">حُلّ النظام $x + y = 5$، $x - y = -1$. ما $x$؟</p><div class="b-sol"><p>بالجمع: $2x = 4$، $x = 2$ (و$y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$f(x) = ax^2 + bx + c$ حيث $a = 1$، $b = 2$، $c = 2$. ما $f(1)$؟</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">عند أي نقطة تبلغ $f(x) = -x^2 + 6x$ قيمتها العظمى؟</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="سم²"><p class="b-q-text">طول مستطيل 6 سم، وعرضه نصف طوله. ما مساحته؟</p><div class="b-sol"><p>$6 \cdot 3 = 18$ سم²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">العلبة</div>
+            <div class="b-text"><p>قصّوا من ورقة DIN A4 مربعات متساوية عند الزوايا الأربع، واطووا علبة مفتوحة.</p>
+                <ul><li>جرّبوا مقاسات مختلفة للمربعات. أي علبة تتّسع لأكثر ما يمكن؟</li><li>على ماذا يتوقّف الحجم؟ اكتبوا صيغة له.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">العلبة المعدنية في المتجر</div>
+            <div class="b-text"><p>قيسوا قطر ثلاث علب معلّبات وارتفاعها، واحسبوا حجمها.</p>
+                <ul><li>هل كانت مقاسات أخرى للحجم نفسه أوفر في المادة؟</li><li>لماذا تختلف العلب الحقيقية مع ذلك في الغالب؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">أسرع طريق</div>
+            <div class="b-text"><p>تقف منقذة على بعد 30 م من الماء. وسبّاح على بعد 20 م من الشاطئ، ومزاح جانبيًا بـ50 م. تجري المنقذة بسرعة 6 م/ث وتسبح بسرعة 2 م/ث.</p>
+                <ul><li>هل الطريق المستقيم هو الأسرع؟ أم عليها أن تجري حتى تصبح مقابله؟</li><li>قدّروا أين يجب أن تدخل الماء، واحسبوا طريقين.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="دالة الهدف والشرط الجانبي" data-toc-k="1" data-toc-short="1 الأمثلة">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">7 حصص</span></div>
+    <h2><span class="b-no">1</span>دالة الهدف، الشرط الجانبي، المجال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>من ورق مقوّى أبعاده 30 سم × 20 سم تُقصّ عند الزوايا مربعات طول ضلعها $x$. عند أي $x$ تتّسع العلبة لأكثر ما يمكن؟</p></div></div>
+            <div class="b-text"><p>طول العلبة $30 - 2x$، وعرضها $20 - 2x$، وارتفاعها $x$. وحجمها هو <b>دالة الهدف</b> $V(x) = x(30 - 2x)(20 - 2x) = 4x^3 - 100x^2 + 600x$ في المجال $0 < x < 10$. والمعادلة $V'(x) = 12x^2 - 200x + 600 = 0$ تعطي $x \approx 3{,}92$ سم (الحل الثاني 12,74 يقع خارج المجال). ويكون الحجم عندئذ نحو 1&nbsp;056 سم³.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · حل مسائل القيم القصوى</div>
+                <div class="b-text">
+                    <p><b>1. دالة الهدف:</b> أي كمية يجب أن تصبح أكبر ما يمكن أو أصغر ما يمكن؟ اكتب لها صيغة، وكثيرًا ما تكون بمتغيّرين.</p>
+                    <p><b>2. الشرط الجانبي:</b> ما الثابت (المحيط، الحجم، المادة)؟ استعمله لتعويض أحد المتغيّرين، بحيث لا تتوقّف دالة الهدف إلا على متغيّر واحد.</p>
+                    <p><b>3. المجال:</b> حدّده من السياق.</p>
+                    <p><b>4. القيمة القصوى:</b> أوجدها بـ$f' = 0$ وبالشرط الكافي. وقارن <b>بقيم الأطراف</b>.</p>
+                    <p><b>5. الجواب</b> في السياق مع الوحدة، وتحقّق من النموذج بنظرة نقدية.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>القيمة القصوى عند الطرف:</b> إذا وقعت القيمة التي فيها $f' = 0$ خارج المجال، فقد يكون الأمثل عند الطرف.</p>
+            <p class="b-note"><b>دون مشتقة:</b> عندما تكون دالة الهدف معقّدة جدًا، تبحث الحواسيب عن الأمثل بالتجريب الذكي، مثلًا بأسراب الجسيمات.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · إيجاد القيمة المثلى</div>
+        <p class="b-help" style="margin:0 0 12px">اختر مسألة وابحث بالمنزلق عن الأمثل. ثم قارن بالحل عن طريق المشتقة.</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · مستطيل تحت قطع مكافئ</div>
+            <div class="b-text"><p>تحت القطع المكافئ $f(x) = 9 - x^2$ يقع مستطيل أحد أضلاعه على محور $x$ ورأسان منه على القطع المكافئ. متى تكون مساحته أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>الرأسان عند $\pm u$: العرض $2u$، والارتفاع $9 - u^2$. $A(u) = 2u(9 - u^2) = 18u - 2u^3$، $0 < u < 3$.</p>
+                <p>$A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt3 \approx 1{,}73$، $A''(u) = -12u < 0$. <span class="b-res">$A_{\max} = 12\sqrt3 \approx 20{,}8$</span> وحدة مساحة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · العلبة المعدنية</div>
+            <div class="b-text"><p>يُراد أن تتّسع علبة معدنية للتر واحد. أي مقاسات تحتاج إلى أقل ما يمكن من الصفيح؟</p></div>
+            <div class="b-sol"><p>الشرط الجانبي $\pi r^2 h = 1000 \Rightarrow h = \tfrac{1000}{\pi r^2}$. دالة الهدف $O(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + \tfrac{2000}{r}$.</p>
+                <p>$O'(r) = 4\pi r - \tfrac{2000}{r^2} = 0 \Rightarrow r^3 = \tfrac{500}{\pi}$، $r \approx 5{,}42$ سم، $h \approx 10{,}84$ سم. <span class="b-res">أوفر علبة ارتفاعها يساوي عرضها.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="particleswarm" href="../../particleswarm.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">سرب الجسيمات (Particle Swarm)</span><span class="b-lab-what">التحسين دون مشتقة</span></span></a>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>مجموع عددين 20. متى يكون حاصل ضربهما أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x)$، $P'(x) = 20 - 2x = 0$: $x = 10$، العددان كلاهما 10، وحاصل الضرب 100.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>بسياج طوله 60 م يُحاط مستطيل بجانب جدار (الجدار ضلع واحد). أوجد أكبر مساحة.</p></div>
+            <div class="b-sol"><p>$A(x) = x(60 - 2x)$، $A'(x) = 60 - 4x = 0$: $x = 15$ م، والضلع المحاذي للجدار 30 م، $A = 450$ م².</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>كالتمرين 2، لكن طول الجدار 20 م فقط. ما الذي يتغيّر؟</p></div>
+            <div class="b-sol"><p>الآن يجب أن يكون $60 - 2x \le 20$، أي $x \ge 20$. وفي $[20;\, 30)$ تتناقص $A$، فالأمثل عند <b>الطرف</b> $x = 20$: $A = 20 \cdot 20 = 400$ م².</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>ربح مؤسسة هو $G(x) = -x^3 + 6x^2 + 15x - 20$ (بآلاف اليورو، و$x$ بمئات القطع، $0 \le x \le 8$). عند أي كمية يكون أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$G'(x) = -3x^2 + 12x + 15 = 0 \Rightarrow x^2 - 4x - 5 = 0 \Rightarrow x = 5$. $G''(5) = -18 < 0$. $G(5) = 80$، أي 80&nbsp;000 يورو عند 500 قطعة. الأطراف: $G(0) = -20$، $G(8) = -28$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>نافذة تتكوّن من مستطيل يعلوه نصف دائرة. محيطها 6 م. عند أي نصف قطر تُدخل أكبر قدر من الضوء؟</p></div>
+            <div class="b-hint"><p>العرض $2r$، وارتفاع المستطيل $h$. المحيط $2r + 2h + \pi r = 6$. المساحة $A = 2rh + \tfrac{\pi}{2} r^2$.</p></div>
+            <div class="b-sol"><p>$h = 3 - r - \tfrac{\pi}{2} r$، $A(r) = 6r - 2r^2 - \tfrac{\pi}{2} r^2$، $A'(r) = 6 - (4 + \pi) r = 0$: $r = \tfrac{6}{4 + \pi} \approx 0{,}84$ م. وعندئذ يكون $h \approx 0{,}84$ م أيضًا: ارتفاع المستطيل يساوي نصف القطر.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="450" data-ph="m²"><p class="b-q-text">أكبر مساحة للسياج بجانب الجدار (سياج طوله 60 م)؟</p><div class="b-sol"><p>$15 \cdot 30 = 450$ m²</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="حاصل الضرب"><p class="b-q-text">مجموع عددين موجبين 10. ما أكبر قيمة لحاصل ضربهما؟</p><div class="b-sol"><p>$5 \cdot 5 = 25$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">حلّ $f'(x) = 0$ يقع خارج المجال. أين يقع الأمثل؟</p>
+            <div class="b-mc"><button>لا يوجد</button><button>عند أحد طرفي المجال</button><button>عند حلّ $f'(x) = 0$ رغم ذلك</button></div>
+            <div class="b-sol"><p>عندئذ يجب مقارنة قيم الأطراف.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الأبعاد والطرق والمعلَمات" data-toc-k="2" data-toc-short="2 الطرق">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>الأبعاد والطرق والمعلَمات</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>يتوقّف زمن المنقذة على الموضع $x$ الذي تدخل عنده الماء. إذا سلكت الطريق المستقيم استغرقت 21,2 ث، وإذا جرت حتى تصبح مقابل السبّاح 19,7 ث. وبينهما توجد نقطة هي الأفضل. ودالة الهدف فيها الآن <b>جذور</b>، ومشتقتها تحتاج إلى قاعدة السلسلة من الفصل 2.4، والمعادلة $T'(x) = 0$ نحلّها بأفضل شكل ببرنامج CAS.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · حل مسائل القيم القصوى</div>
+                <div class="b-text"><ol>
+                    <li>سمِّ <b>الكمية المستهدفة</b> التي يجب أن تصبح قصوى، واكتبها مقدارًا جبريًا، غالبًا بعدة متغيّرات في البداية.</li>
+                    <li>استبدل بـ<b>الشرط الإضافي</b> كل المتغيّرات ما عدا متغيّرًا واحدًا: فتنتج <b>دالة الهدف</b>.</li>
+                    <li>اذكر <b>المجال</b> المعقول.</li>
+                    <li>أوجد القيم القصوى المحلية بالمشتقة وقارنها بـ<b>قيم الأطراف</b>: المطلوب هو القيمة القصوى المطلقة.</li>
+                    <li>أجب عن النتيجة في <b>سياق المسألة</b>.</li>
+                </ol></div>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المعلَمة في المسألة</div>
+                <div class="b-text">
+                    <p>إذا كانت المسألة متعلّقة بكمية $m$، مثل طول جدار، فقد تقع القيمة المثلى بحسب $m$ في الداخل أو عند <b>الطرف</b>. وعندئذ نميّز بين الحالات ونعطي النتيجة لكل حالة.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حيلة:</b> بدلًا من البُعد $d = \sqrt{\ldots}$ نجعل $d^2$ أصغر ما يمكن. الجذر متزايد تمامًا، ولكليهما القيمة الصغرى عند الموضع نفسه، لكن اشتقاق $d^2$ أسهل.</p>
+            <p class="b-note"><b>بـCAS:</b> إذا كانت المعادلة $Z'(x) = 0$ صعبة، نحلّها عدديًا أو نقرأ القيمة الصغرى من التمثيل البياني. أما تعليل أنها القيمة المثلى المطلقة فيبقى مهمّتك.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · أسرع طريق</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة $P$ على خط الماء. على اليمين ترى الزمن $T(x)$. غيّر السرعتين ولاحظ كيف تتحرّك القيمة الصغرى.</p>
+        <div data-widget="rettung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · أقصر بُعد</div>
+            <div class="b-text"><p>أي نقطة من القطع المكافئ $y = x^2$ هي الأقرب إلى النقطة $P(3;\ 0)$؟ وكم البُعد؟</p></div>
+            <div class="b-sol"><p>نقطة من القطع المكافئ هي $Q(x;\ x^2)$. دالة الهدف: $d^2(x) = (x - 3)^2 + x^4$، $D = \mathbb{R}$.</p>
+                <p>$\left(d^2\right)'(x) = 2(x - 3) + 4x^3 = 0 \iff 2x^3 + x - 3 = 0$. بالتخمين: $x = 1$. قسمة كثيرات الحدود: $(x - 1)(2x^2 + 2x + 3)$، والعامل الثاني لا صفر له.</p>
+                <p>$\left(d^2\right)'$ تتغيّر إشارتها عند 1 من $-$ إلى $+$: <span class="b-res">$Q(1;\ 1)$، والبُعد $d = \sqrt{4 + 1} = \sqrt5 \approx 2{,}24$</span>. وعندما $x \to \pm\infty$ تكبر $d^2$ بلا حدود، إذن القيمة الصغرى مطلقة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · المنقذة</div>
+            <div class="b-text"><p>تقف عند $A(0;\ 30)$، والسبّاح عند $B(50;\ -20)$، وخط الماء هو محور $x$. تجري بسرعة 6 م/ث وتسبح بسرعة 2 م/ث. أين يجب أن تدخل الماء؟</p></div>
+            <div class="b-sol"><p>مسافة الجري $\sqrt{30^2 + x^2}$، ومسافة السباحة $\sqrt{20^2 + (50 - x)^2}$. دالة الهدف $T(x) = \tfrac{\sqrt{900 + x^2}}{6} + \tfrac{\sqrt{400 + (50 - x)^2}}{2}$ على $D = [0;\, 50]$.</p>
+                <p>يحلّ CAS المعادلة $T'(x) = 0$: $x \approx 44{,}3$، $T \approx 19{,}3$ ث. قيم الطرفين: $T(0) \approx 31{,}9$ ث، $T(50) \approx 19{,}7$ ث.</p>
+                <p><span class="b-res">يجب أن تدخل الماء على بعد نحو 44 م جانبيًا</span> ، فتوفّر قرابة 2 ث مقارنةً بالطريق المستقيم.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>يجب أن تكون مساحة حديقة مستطيلة 400 م². بأي أبعاد نحتاج إلى أقصر سياج؟</p></div>
+            <div class="b-sol"><p>$xy = 400$، $U(x) = 2x + \tfrac{800}{x}$ عندما $x > 0$. $U'(x) = 2 - \tfrac{800}{x^2} = 0$ عند $x = 20$: مربع طول ضلعه 20 م، و80 م من السياج. وعندما $x \to 0$ و$x \to \infty$ تكبر $U$ دون حدّ، فالقيمة الصغرى إذن مطلقة.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>مستطيل في الربع الأول أحد رؤوسه نقطة الأصل والرأس المقابل على التمثيل البياني للدالة $f(x) = \mathrm{e}^{-x}$. متى تكون مساحته أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$A(u) = u\,\mathrm{e}^{-u}$ عندما $u > 0$. $A'(u) = (1 - u)\,\mathrm{e}^{-u} = 0$ عند $u = 1$، مع تغيّر الإشارة من $+$ إلى $-$: $A = \tfrac1{\mathrm{e}} \approx 0{,}368$ (قارن الفصل 2.5، المثال 7).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>بسياج طوله 60 م يُحاط مستطيل بجانب جدار طوله $m$، والجدار يحلّ محلّ ضلع واحد. أوجد أكبر مساحة بدلالة $m$. وقارن بالتمرينين 2 و3.</p></div>
+            <div class="b-hint"><p>سمِّ الضلع الملاصق للجدار $y$. عندئذ $0 < y \le m$، و$2x + y = 60$.</p></div>
+            <div class="b-sol"><p>$A(y) = \tfrac{y(60 - y)}{2}$، $A'(y) = 30 - y = 0$ عند $y = 30$.</p>
+                <p><b>الحالة $m \ge 30$:</b> $y = 30$، $x = 15$، $A = 450$ م². <b>الحالة $m < 30$:</b> $A$ تتزايد على $]0;\, m]$، والقيمة العظمى عند الطرف $y = m$: $A = \tfrac{m(60 - m)}{2}$، أي 400 م² عندما $m = 20$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>في مخروط نصف قطره 6 سم وارتفاعه 12 سم توضع أسطوانة تمسّ دائرتها العليا السطح الجانبي للمخروط. ما أكبر حجم ممكن للأسطوانة؟ وما الجزء الذي تشغله من المخروط؟</p></div>
+            <div class="b-sol"><p>مبرهنة طاليس (النسب): $\tfrac{12 - h}{r} = \tfrac{12}{6}$، إذن $h = 12 - 2r$. $V(r) = \pi r^2 (12 - 2r)$ على $[0;\, 6]$. $V'(r) = \pi(24r - 6r^2) = 0$ عند $r = 4$، $h = 4$: $V = 64\pi \approx 201$ سم³. وعند الطرفين $V = 0$. حجم المخروط $144\pi$ سم³، والأسطوانة تملأ $\tfrac49$ منه.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>مستطيل قائم بتماثل على المحور $x$ تحت التمثيل البياني للدالة $f_a(x) = a - x^2$ ($a > 0$). أوجد أكبر مساحة بدلالة $a$، وتحقّق من نتيجتك بالمثال 1.</p></div>
+            <div class="b-sol"><p>$A(u) = 2u(a - u^2)$ على $]0;\, \sqrt{a}[$، $A'(u) = 2a - 6u^2 = 0 \iff u = \sqrt{\tfrac{a}{3}}$. أكبر مساحة $A = 2\sqrt{\tfrac{a}{3}} \cdot \tfrac{2a}{3} = \tfrac{4a}{3}\sqrt{\tfrac{a}{3}}$.</p>
+                <p>عندما $a = 9$: $u = \sqrt3$، $A = 12\sqrt3 \approx 20{,}8$، كما في المثال 1.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2,236" data-tol="0.002" data-ph="d ="><p class="b-q-text">ما أصغر بُعد بين القطع المكافئ $y = x^2$ والنقطة $P(3;\ 0)$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>أقرب نقطة $(1;\ 1)$، $d = \sqrt5 \approx 2{,}236$</p></div></div>
+        <div class="b-q" data-ans="40" data-ph="m"><p class="b-q-text">مستطيل مساحته 100 م². ما أصغر محيط ممكن له؟</p><div class="b-sol"><p>مربع ضلعه 10 م: 40 م</p></div></div>
+        <div class="b-q" data-ans="400" data-ph="m²"><p class="b-q-text">سياج طوله 60 م، وجدار طوله 20 م (التمرين 8). كم تبلغ أكبر مساحة؟</p><div class="b-sol"><p>قيمة قصوى عند الطرف $y = 20$: $\tfrac{20 \cdot 40}{2} = 400$ م²</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حُلّ الاستكشاف «العلبة» لورقة DIN A4 (29,7 سم × 21 سم). أي $x$ هو الأمثل؟</p></div>
+            <div class="b-sol"><p>$V(x) = x(29{,}7 - 2x)(21 - 2x)$، $V'(x) = 12x^2 - 202{,}8x + 623{,}7 = 0$. الحل في $0 < x < 10{,}5$: $x \approx 4{,}04$ سم، $V \approx 1128$ سم³.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط بالفصل 2.5:</b> علّل أن العلبة لها فعلًا قيمة عظمى، وذلك دون المشتقة الثانية.</p></div>
+            <div class="b-sol"><p>عند الطرفين $x = 0$ و$x = 10$ يكون $V = 0$، وبينهما $V > 0$. فالنقطة الوحيدة التي فيها $V' = 0$ داخل المجال يجب أن تكون القيمة العظمى.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>نقد النموذج في مثال العلبة المعدنية: العلب الحقيقية في الغالب أعلى مما يقترحه الحساب $h = 2r$. اذكر أسبابًا تجعل النموذج لا يطابق الواقع إلا جزئيًا.</p></div>
+            <div class="b-sol"><p>مثلًا: الغطاء والقاع أسمك من الجدار الجانبي، أو لهما حافة مطوية تكلّف مادة. ويجب أن تناسب العلب الرفوف واليد والآلات. وأسعار الصفيح ليست إلا جزءًا من التكاليف. وللملصق والتكديس دور أيضًا.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>ربط بالفيزياء:</b> بيّن بوجه عام للمنقذة: من $T'(x) = 0$ ينتج $\tfrac{\sin\alpha}{v_1} = \tfrac{\sin\beta}{v_2}$، حيث $\alpha$ و$\beta$ زاويتا الطريقين مع العمود على خط الماء.</p></div>
+            <div class="b-sol"><p>مع $A(0;\ a)$ و$B(b;\ -c)$: $T(x) = \tfrac{\sqrt{a^2 + x^2}}{v_1} + \tfrac{\sqrt{c^2 + (b - x)^2}}{v_2}$. وبقاعدة السلسلة: $T'(x) = \tfrac{x}{v_1\sqrt{a^2 + x^2}} - \tfrac{b - x}{v_2\sqrt{c^2 + (b - x)^2}}$. الكسران $\tfrac{x}{\sqrt{a^2 + x^2}}$ و$\tfrac{b - x}{\sqrt{c^2 + (b - x)^2}}$ هما بالضبط $\sin\alpha$ و$\sin\beta$. هذا هو قانون انكسار الضوء.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>من جذع شجرة مقطعه دائري (قطره 40 سم) تُقطَع عارضة مقطعها مستطيل. قدرتها على التحمّل متناسبة مع $b \cdot h^2$. بأي أبعاد تتحمّل أكثر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$b^2 + h^2 = 40^2$، إذن $T(b) = b(1600 - b^2)$ على $]0;\, 40[$. $T'(b) = 1600 - 3b^2 = 0$: $b = \tfrac{40}{\sqrt3} \approx 23{,}1$ سم، $h = 40\sqrt{\tfrac23} \approx 32{,}7$ سم. والنسبة $h \div b = \sqrt2$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: الضوء يسلك أسرع طريق" data-toc-k="X" data-toc-short="فيرما">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ وفيزياء</span></div>
+    <h2>الضوء يسلك أسرع طريق</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>تبدو العصا في الماء مكسورة، لأن الضوء يغيّر اتجاهه عند سطح الماء. وقد وجد قانون ذلك فيليبرورد سنيليوس ورينيه ديكارت: نسبة جيبَي الزاويتين مع العمود ثابتة. ولكن لماذا الجيب بالذات؟</p>
+            <p>أجاب بيير دو فيرما عن ذلك عام 1662 في رسالتين أرفقهما برسالة إلى الطبيب مارن كورو دو لا شامبر. وكان افتراضه: الطبيعة لا تختار أقصر طريق، بل <b>أسرعه</b>، والضوء في الماء أبطأ منه في الهواء. وبطريقته في القيم العظمى والصغرى حسب بالضبط مسألة المنقذة، وحصل لدهشته على قانون الجيب (التمرين 14).</p>
+            <p>استاء أتباع ديكارت منه، لأن ديكارت افترض أن الضوء في الماء أسرع. لكن فيرما كان محقًا: ففي عام 1850 قاس ليون فوكو أن الضوء في الماء أبطأ.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Pierre de Fermat: «Analysis ad refractiones» و«Synthesis ad refractiones»، ملحقان برسالة إلى Marin Cureau de la Chambre، 1662.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>مسألة القيم القصوى</h4><p>دالة الهدف، الشرط الجانبي، المجال، $f' = 0$، الأطراف، الجواب.</p></div>
+        <div><p>العلبة: $x \approx 3{,}92$ سم؛ العلبة المعدنية: $h = 2r$</p></div></div>
+    <div class="b-rueck"><div><h4>القيمة القصوى عند الطرف</h4><p>إذا وقع حلّ $f' = 0$ خارج المجال، يحسم الطرف الأمر.</p></div>
+        <div><p>سياج بجانب جدار طوله 20 م: 400 م²</p></div></div>
+    <div class="b-rueck"><div><h4>الأبعاد والطرق</h4><p>اجعل $d^2$ أصغر ما يمكن بدلًا من $d$. دوال هدف فيها جذور: قاعدة السلسلة، و$T'(x) = 0$ غالبًا بـCAS.</p></div>
+        <div><p>المنقذة: نحو 44 م جانبيًا، 19,3 ث</p></div></div>
+    <div class="b-rueck"><div><h4>الوسطاء</h4><p>إذا وقعت القيمة المثلى بحسب المعلَمة في الداخل أو عند الطرف: ميّز بين الحالات.</p></div>
+        <div><p>الجدار $m \ge 30$: 450 م²، و$m < 30$: $\tfrac{m(60 - m)}{2}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="25" data-ph="حاصل الضرب"><p class="b-q-text">مجموع عددين موجبين 10. ما أكبر قيمة لحاصل ضربهما؟</p><div class="b-sol"><p>$5 \cdot 5 = 25$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="m"><p class="b-q-text">يجب أن تكون مساحة حديقة مستطيلة 400 م². كم طول ضلع المستطيل ذي أقصر سياج؟</p><div class="b-sol"><p>مربع: 20 م</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="x ="><p class="b-q-text">عند أي $x$ يكون $x(20 - x)$ أكبر ما يمكن؟</p><div class="b-sol"><p>$20 - 2x = 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="1,732" data-tol="0.005" data-ph="u ="><p class="b-q-text">مستطيل تحت $f(x) = 9 - x^2$: عند أي $u$ تكون $A(u) = 18u - 2u^3$ أكبر ما يمكن؟</p><div class="b-sol"><p>$u = \sqrt3 \approx 1{,}732$</p></div></div>
+            <div class="b-q" data-ans="80" data-ph="آلاف اليورو"><p class="b-q-text">$G(x) = -x^3 + 6x^2 + 15x - 20$. أكبر ربح بآلاف اليورو؟</p><div class="b-sol"><p>$G(5) = 80$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">في أوفر علبة معدنية يكون …</p>
+                <div class="b-mc"><button>$h = 2r$</button><button>$h = r$</button><button>$h = \pi r$</button></div>
+                <div class="b-sol"><p>الارتفاع مساويًا للقطر.</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مسائل القيم القصوى</span><span class="b-lab-what">المقرّر المتقدّم، مع الحلول</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-extremalaufgaben.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مسائل القيم القصوى</span><span class="b-lab-what">دالة الهدف والشرط الجانبي</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 12، المقرّر المتقدّم · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا (2026).</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-ar/gy11lk.js"></script>
+</body>
+</html>
