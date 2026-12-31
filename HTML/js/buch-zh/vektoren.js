@@ -33,7 +33,8 @@ window.BuchZH && BuchZH.add('vektoren', {
         // two formulas side by side in a result line: "$\vec{OA} = …$, $\vec{OB} = …$" → "…$，$…"
         ['$, $', '$，$'], ['$ und $', '$ 和 $'], [', also $', '，所以 $'],
         // book zh-2 mathe12-zh:
-        // raum3d
+        // raum3d (the switch label is a piece of its <label> in the source)
+        ['Mittelpunkt M zeigen', '显示中点 M'],
         ['Ortsvektoren $\\vec{OA} = ', '位置向量 $\\vec{OA} = '], ['$ · Verbindungsvektor $\\vec{AB}', '$ · 向量 $\\vec{AB}'],
         ['Länge: $|\\vec{AB}|', '长度：$|\\vec{AB}|'],
         ['Mittelpunkt: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, also $', '中点：$\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$，所以 $'],
