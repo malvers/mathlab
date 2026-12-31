@@ -20,7 +20,7 @@ window.BuchES && BuchES.add('stochastik', {
         'keinmal Rot': 'ninguna roja', 'beide gleich': 'las dos iguales', 'alle gleich': 'todas iguales', 'leeren': 'borrar',
         'Anteil der Erkrankten': 'Proporción de enfermos', 'Test erkennt Kranke (Sensitivität)': 'El test detecta a los enfermos (sensibilidad)',
         'Test erkennt Gesunde (Spezifität)': 'El test detecta a los sanos (especificidad)', 'Darstellung': 'Representación',
-        'Anzahlen (von 10 000)': 'Cantidades (de 10 000)', 'Wahrscheinlichkeiten': 'Probabilidades', 'Anzahlen': 'Cantidades',
+        'Anzahlen (von 10 000)': 'Cantidades (de 10 000)', 'Wahrscheinlichkeiten': 'Probabilidades', 'Anzahlen': 'Cantidades',
         'positiv $T^+$': 'positivo $T^+$', 'negativ $T^-$': 'negativo $T^-$', 'krank $K$': 'enfermo $E$', 'gesund $\\overline{K}$': 'sano $\\overline{E}$',
         'krank': 'enfermo', 'gesund': 'sano', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'Diagrama de árbol: enfermo o sano, después el resultado del test',
         'Neue Tafel': 'Nueva tabla', 'A und B': 'A y B', 'A und nicht B': 'A y no B', 'nicht A und B': 'no A y B', 'nicht A und nicht B': 'no A y no B',
@@ -136,7 +136,7 @@ window.BuchES && BuchES.add('stochastik', {
         ['$ fälschlich beibehalten (Fehler 2. Art).', '$ (error de tipo II).'],
         // book es-2 mathe12-es: treeSVG, venn, baum-hero, schnelltest, vierfeld-trainer, histo-hero, unabhaengig, zufallsgroesse, binomial, bernoulli-baum (entries the dictionary did not have yet; a German key already above keeps its Spanish)
         ['Positiv getestet werden <b>', 'Dan positivo <b>'],
-        ['</b> von 10 000 Personen – ', '</b> de 10 000 personas – '],
+        ['</b> von 10 000 Personen – ', '</b> de 10 000 personas – '],
         ['Histogramm einer Binomialverteilung', 'Histograma de una distribución binomial'],
         ['Histogramm einer Wahrscheinlichkeitsverteilung', 'Histograma de una distribución de probabilidad'],
         ['$ und $P(A \\cap B) = ', '$ y $P(A \\cap B) = '],
@@ -223,7 +223,7 @@ window.BuchES && BuchES.add('stochastik', {
         // four-field trainer: "3 von 5 richtig"
         [/(\d+) von (\d+) richtig/g, '$1 de $2 correctas'],
         // rapid test
-        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'De 10 000 personas, <b>' + n + '</b> dan positivo, '],
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'De 10 000 personas, <b>' + n + '</b> dan positivo, '],
         // goats (before the header rule "^Zu " of js/buch-es.js)
         [/Der Moderator weiß, wo das Auto steht, und öffnet Tür (\d): eine Ziege\. Bleibst du oder wechselst du\?/g,
             'El presentador sabe dónde está el coche y abre la puerta $1: una cabra. ¿Te quedas o cambias?'],

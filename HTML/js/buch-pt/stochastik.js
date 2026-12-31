@@ -29,7 +29,7 @@ window.BuchPT && BuchPT.add('stochastik', {
         'keinmal Rot': 'nenhuma vez vermelha', 'beide gleich': 'ambas da mesma cor', 'alle gleich': 'todas da mesma cor', 'leeren': 'limpar',
         'Anteil der Erkrankten': 'Proporção de doentes', 'Test erkennt Kranke (Sensitivität)': 'O teste deteta os doentes (sensibilidade)',
         'Test erkennt Gesunde (Spezifität)': 'O teste deteta os saudáveis (especificidade)', 'Darstellung': 'Representação',
-        'Anzahlen (von 10 000)': 'Números absolutos (em 10 000)', 'Wahrscheinlichkeiten': 'Probabilidades', 'Anzahlen': 'Números absolutos',
+        'Anzahlen (von 10 000)': 'Números absolutos (em 10 000)', 'Wahrscheinlichkeiten': 'Probabilidades', 'Anzahlen': 'Números absolutos',
         'positiv $T^+$': 'positivo $T^+$', 'negativ $T^-$': 'negativo $T^-$', 'krank $K$': 'doente $D$', 'gesund $\\overline{K}$': 'saudável $\\overline{D}$',
         'krank': 'doente', 'gesund': 'saudável', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'Diagrama em árvore: doente ou saudável, depois o resultado do teste',
         'Neue Tafel': 'Nova tabela', 'A und B': 'A e B', 'A und nicht B': 'A e não B', 'nicht A und B': 'não A e B', 'nicht A und nicht B': 'não A e não B',
@@ -254,7 +254,7 @@ window.BuchPT && BuchPT.add('stochastik', {
         // four-field trainer: "3 von 5 richtig"
         [/(\d+) von (\d+) richtig/g, '$1 de $2 certas'],
         // rapid test
-        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Em 10 000 pessoas, <b>' + n + '</b> têm teste positivo, '],
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Em 10 000 pessoas, <b>' + n + '</b> têm teste positivo, '],
         // goats (before the header rule "^Zu " of js/buch-pt.js)
         [/Der Moderator weiß, wo das Auto steht, und öffnet Tür (\d): eine Ziege\. Bleibst du oder wechselst du\?/g,
             'O apresentador sabe onde está o carro e abre a porta $1: uma cabra. Manténs a tua porta ou trocas?'],

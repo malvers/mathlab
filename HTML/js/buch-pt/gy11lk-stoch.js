@@ -15,7 +15,7 @@ window.BuchPT && BuchPT.add('gy11lk-stoch', {
         // pt0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
         // book pt-4 mathe12lk-pt:
         // umkehrbaum (lb1-1): the tree and the inverted tree, three examples
-        'Schnelltest': 'Teste rápido', 'Spamfilter': 'Filtro de spam', 'Zwei Maschinen': 'Duas máquinas', 'von 10 000': 'em 10 000',
+        'Schnelltest': 'Teste rápido', 'Spamfilter': 'Filtro de spam', 'Zwei Maschinen': 'Duas máquinas', 'von 10 000': 'em 10 000',
         'Spam': 'spam', 'Baumdiagramm: erst A, dann B': 'Diagrama em árvore: primeiro A, depois B',
         'Umgekehrtes Baumdiagramm: erst B, dann A': 'Diagrama em árvore inverso: primeiro B, depois A',
         'Dieses Bild braucht js/buch-stochastik.js.': 'Esta figura precisa de js/buch-stochastik.js.',

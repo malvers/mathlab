@@ -28,7 +28,7 @@ window.BuchIT && BuchIT.add('stochastik', {
         'keinmal Rot': 'nessuna rossa', 'beide gleich': 'entrambe uguali', 'alle gleich': 'tutte uguali', 'leeren': 'svuota',
         'Anteil der Erkrankten': 'Percentuale di malati', 'Test erkennt Kranke (Sensitivität)': 'Il test riconosce i malati (sensibilità)',
         'Test erkennt Gesunde (Spezifität)': 'Il test riconosce i sani (specificità)', 'Darstellung': 'Rappresentazione',
-        'Anzahlen (von 10 000)': 'Numeri (su 10 000)', 'Wahrscheinlichkeiten': 'Probabilità', 'Anzahlen': 'Numeri',
+        'Anzahlen (von 10 000)': 'Numeri (su 10 000)', 'Wahrscheinlichkeiten': 'Probabilità', 'Anzahlen': 'Numeri',
         'positiv $T^+$': 'positivo $T^+$', 'negativ $T^-$': 'negativo $T^-$', 'krank $K$': 'malato $M$', 'gesund $\\overline{K}$': 'sano $\\overline{M}$',
         'krank': 'malato', 'gesund': 'sano', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'Diagramma ad albero: malato o sano, poi il risultato del test',
         'Neue Tafel': 'Nuova tabella', 'A und B': 'A e B', 'A und nicht B': 'A e non B', 'nicht A und B': 'non A e B', 'nicht A und nicht B': 'non A e non B',
@@ -46,7 +46,7 @@ window.BuchIT && BuchIT.add('stochastik', {
         'Strategie': 'Strategia', 'Spiele': 'Partite', 'Autos': 'Automobili', 'Gewinnquote': 'Percentuale di vittorie',
         'du: bleiben': 'tu: resti', 'du: wechseln': 'tu: cambi', 'Rechner: bleiben': 'computer: resta', 'Rechner: wechseln': 'computer: cambia',
         // book it-2 mathe12-it:
-        'Anzahlen (von 10 000)': 'Frequenze (su 10 000)',
+        'Anzahlen (von 10 000)': 'Frequenze (su 10 000)',
         'Baumdiagramm: zwei Kugeln ohne Zurücklegen': 'Diagramma ad albero: due palline senza reimmissione',
         'Baumdiagramm': 'Diagramma ad albero',
         'gerade · Vielfaches von 3': 'pari · multiplo di 3',
@@ -168,7 +168,7 @@ window.BuchIT && BuchIT.add('stochastik', {
         ['gerade · Vielfaches von 3', 'pari · multiplo di 3'],
         ['Primzahl · größer als 6', 'primo · maggiore di 6'],
         ['Positiv getestet werden <b>', 'Risultano positive <b>'],
-        ['</b> von 10 000 Personen – ', '</b> persone su 10 000 – '],
+        ['</b> von 10 000 Personen – ', '</b> persone su 10 000 – '],
         ['aber nur <b>', 'ma solo <b>'],
         ['$ und $P(A \\cap B) = ', '$ e $P(A \\cap B) = '],
         ['<b>Unabhängig:</b> Ob $B$ eintritt oder nicht, der Anteil von $A$ bleibt gleich. Im Quadrat liegt die Grenze in beiden Spalten auf gleicher Höhe.', '<b>Indipendenti:</b> che $B$ si verifichi o no, la parte di $A$ resta la stessa. Nel quadrato il confine si trova alla stessa altezza in entrambe le colonne.'],
@@ -274,7 +274,7 @@ window.BuchIT && BuchIT.add('stochastik', {
         // four-field trainer: "3 von 5 richtig"
         [/(\d+) von (\d+) richtig/g, '$1 su $2 corrette'],
         // rapid test
-        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Su 10 000 persone risultano positive <b>' + n + '</b>, '],
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Su 10 000 persone risultano positive <b>' + n + '</b>, '],
         // goats (before the header rule "^Zu " of js/buch-it.js)
         [/Der Moderator weiß, wo das Auto steht, und öffnet Tür (\d): eine Ziege\. Bleibst du oder wechselst du\?/g,
             'Il presentatore sa dov’è l’automobile e apre la porta $1: una capra. Resti o cambi?'],
@@ -286,7 +286,7 @@ window.BuchIT && BuchIT.add('stochastik', {
         // four-field trainer: "3 von 5 richtig"
         [/(\d+) von (\d+) richtig/g, '$1 su $2 corrette'],
         // rapid test: "Positiv getestet werden <b>670</b> von 10 000 Personen – "
-        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Su 10 000 persone, <b>' + n + '</b> risultano positive, '],
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – /g, (m, n) => 'Su 10 000 persone, <b>' + n + '</b> risultano positive, '],
         // zufallsgroesse: the dice button ("Würfel" has two meanings, so no global word); Bernoulli trees: T/N (Treffer/Niete) → S/I (successo/insuccesso)
         [/(<button type="button" data-v="wuerfel">)Würfel(<\/button>)/g, '$1Dado$2'],
         [/(<text\b[^>]*>)([TN]{1,4})(<\/text>)/g, (m, a, k, b) => a + k.replace(/T/g, 'S').replace(/N/g, 'I') + b],
