@@ -41,7 +41,7 @@ window.BuchAR && BuchAR.add('daten', {
         // achsentrick
         ['Tatsächlich: $', 'في الحقيقة: $'], ['Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> ', 'أعضاء نادٍ رياضي. '],
         ['Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.',
-            'تضاعفت المبيعات <b>مرتين</b>. الصورة اليمنى ضعف الأولى ارتفاعًا، لكنها أيضًا ضعفها عرضًا.'],
+            'المبيعات <b>تضاعفت</b>. الصورة اليمنى ضعف الأولى ارتفاعًا، لكنها أيضًا ضعفها عرضًا.'],
         ['Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.',
             'العين تقارن المساحات: $2 \\cdot 2 = 4$، فتبدو الصورة أكبر <b>بأربع مرات</b>. وإذا رُسمت مجسّمًا فأكبر حتى بـ$2^3 = 8$ مرات.'],
         // mittelwerte
@@ -60,7 +60,7 @@ window.BuchAR && BuchAR.add('daten', {
         // achsentrick: "يبدو العمود الأخير أعلى من الأول بـ 2,9 مرة", "أي زيادة بنسبة 6,1٪ فقط", the money labels in the picture
         [/(\d+(?:,\d+)?)-mal so hoch wie die erste\./g, (m, n) => 'يبدو العمود الأخير <b>أعلى</b> من الأول بـ ' + n + ' مرة.'],
         [/\$, also ein Plus von (\d+(?:,\d+)?) %\./g, (m, n) => '$، أي زيادة بنسبة ' + n + ' % فقط.'],
-        [/>(\d{4}): (\d+) Mio\. €</g, (m, y, n) => '>\u2067' + y + ': ' + n + ' مليون يورو\u2069<'],
+        [/>(\d{4}): (\d+) Mio\. €</g, (m, y, n) => '>' + n + ' مليون يورو عام ' + y + '<'],   // «100 مليون يورو عام 2020»: number, words, number - an RLI or a colon after the year scramble an SVG text in Chrome
         // mittelwerte: the units after the values (min → دقيقة), "8 و15" for two modes
         // the ordered list is a list, not a product: an Arabic list takes «،» (notation.md)
         [/(Geordnet \(\$n = \d+\$\): )(.*?)(?=<\/p>)/g, (m, a, l) => a + l.replace(/ [×·] /g, '، ')],
