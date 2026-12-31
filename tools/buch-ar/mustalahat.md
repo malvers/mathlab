@@ -140,3 +140,35 @@ the end of this file. A term not here: take the one of the Jordanian/Saudi books
 ### ar-1 mathe5-ar
 
 ### ar-2 mathegy5-ar
+
+Decided in the pilot (31.12.2026). Where a row differs from the tables above, the reason is given.
+
+| German | Arabic |
+|---|---|
+| Stellenwerttafel: column letters H · Z · E, classes | م · ع · آ (مئات، عشرات، آحاد) in every class; الآحاد · الآلاف · الملايين · المليارات (the one-column head "MRD." → مليار) |
+| Dezimalzahl · Zehnerbruch · Komma · Kommaverschiebung | عدد عشري · كسر عشري · الفاصلة · نقل الفاصلة |
+| Zehntel · Hundertstel · Tausendstel (in text and in the decimal place-value table) | عُشر (pl. أعشار) · جزء من مئة · جزء من ألف – the table above says «الجزء من عشرة»; the Arab place-value tables head the column «الأعشار», so عُشر/أعشار here (same meaning) |
+| Ganzes · echter / unechter Bruch · Stammbruch | الواحد الصحيح · كسر حقيقي / كسر غير حقيقي · كسر الوحدة |
+| Quersumme · Teilermenge · Teilbarkeitsregeln · Primfaktorzerlegung | مجموع الأرقام · مجموعة القواسم · قواعد قابلية القسمة · التحليل إلى عوامل أولية |
+| Sieb des Eratosthenes · Primzahlzwillinge | غربال إراتوستينس · الأعداد الأولية التوأم |
+| Vorrangregeln · Probe · Rest (division) | أولويات العمليات · التحقق · الباقي («14 والباقي 2») |
+| "zwei hoch fünf" · "a Quadrat" · Zehnerpotenz | «اثنان أُس خمسة» · «a تربيع» · قوة العدد 10 |
+| Größe (quantity) · Maßzahl · Einheitentreppe · Umrechnungszahl | المقدار · القيمة العددية · درج الوحدات · عدد التحويل |
+| Ar · Hektar · Hohlmaße · Hektoliter | آر · هكتار · وحدات السعة · هكتولتر (هل) |
+| units of time in the widgets | يوم · ساعة · دقيقة · ثانية written out (not سا/د/ث: they stand alone on the staircase and in the select boxes) |
+| Quader: Ecke · Kante · Fläche · Körpernetz · Schrägbild | رأس · حرف (pl. أحرف) · وجه · شبكة المجسّم · الرسم المائل |
+| Ansichten: Grundriss · Vorderansicht · Seitenansicht | المناظر: المسقط الأفقي · المنظر الأمامي · المنظر الجانبي |
+| Oberflächeninhalt · Einheitswürfel · Einheitsquadrat · Kästchen · Karopapier | المساحة الكلية · مكعب الوحدة · مربع الوحدة · خانة · ورق المربعات |
+| achsen- / punktsymmetrisch · Symmetriezentrum · Bildfigur · Umlaufsinn · umgeklappt | متماثل محوريًا / مركزيًا · مركز التماثل · الصورة · اتجاه الدوران · مقلوب |
+| Spiegelachse | محور التماثل (as the table above; محور الانعكاس would be closer for "Spiegeln an einer Geraden" – open for Doc) |
+| Achse senkrecht / waagerecht (vertical / horizontal) | محور رأسي / أفقي (senkrecht as a direction is رأسي, as a relation متعامد) |
+| Strecke · Strahl · Gerade · Nullwinkel | قطعة مستقيمة · نصف مستقيم · مستقيم · زاوية صفرية |
+| Mittelwert (arithmetisches Mittel) · Durchschnitt | الوسط الحسابي · المتوسط / المعدّل |
+| Rechenpfennige · Linienbrett · bündeln | قطع العدّ · لوح الخطوط · التجميع (button «جمّع») |
+| Zweier- · Fünfer- · Zwanziger- · Zehnersystem · Stellenwertsystem · Additionssystem | النظام الثنائي · الخماسي · العشريني · العشري · نظام المنازل · نظام جمعي |
+| Fermi-Aufgabe · Fahrplan · Näherungswert · Überschlag | مسألة فيرمي · جدول المواعيد · القيمة التقريبية · التقدير التقريبي |
+| plus · minus (labels) | زائد · ناقص |
+| chapter parts (data-toc-k) | تمهيد (ت) · استكشاف (س) · الدرس 1 … · مراجعة · تعمّق · ربط (د, short «تدريب») · رحلة معرفية (ر) · مراجعة (م) · اختبار (خ) |
+| Lerneinheit · Ustd. · Check-in · Teste dich! · Runde 1/2 | الدرس · حصة (3 حصص، 12 حصة، حصتان) · «اختبار البداية: هل تعرف هذا؟» · «اختبر نفسك!» · «الجولة 1 · الحساب الذهني» / «الجولة 2 · بالقلم والورقة» |
+| "Mehr ausprobieren" | «جرّب المزيد على الإنترنت (باللغة الألمانية)» |
+| numbers in words (stellenwert5) | masculine counting, units before tens: «أربعة ملايين وسبعمئة وثمانية وثلاثون ألفًا ومئتان وستة عشر»; decimals «ثلاثة صحيح وسبعة وأربعون من ألف» |
