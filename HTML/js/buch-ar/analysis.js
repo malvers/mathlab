@@ -154,6 +154,9 @@ window.BuchAR && BuchAR.add('analysis', {
         // book ar-13 mathegy11-ar:
         // grenzwert (lb1-1): "$f(x) = …$ für $x \to 1$" → "$f(x) = …$ عندما $x \to 1$"
         [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 عندما $3$4'],
+        // sekante (lb1-2): the comma goes right after the formula ("$f'(1) = …$ · Mach $h$ kleiner.")
+        [/\$ · Für \$h \\to 0\$ wird aus der Sekante die Tangente\./g, '$، وعندما $h \\to 0$ يصبح القاطع مماسًا.'],
+        [/\$ · Mach \$h\$ kleiner\./g, '$، صغّر $h$.'],
         // ableiten (lb1-3): "$…$ · 3 von 5 gelöst" → "$…$، حللت 3 من 5" (a "·" after a formula would read like the Arabic zero)
         [/ · (\d+) von (\d+) gelöst/g, '، حللت $1 من $2'],
         // bruchfunktion (lb1-4): "… Der Graph ist eine Gerade mit einem Loch." → "التمثيل البياني مستقيم فيه ثغرة.", "Nullstellen: keine", "Polstellen: keine"

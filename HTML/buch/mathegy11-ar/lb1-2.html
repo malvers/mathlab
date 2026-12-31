@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 · الفصل 1.2 · معدلات التغيّر والمشتقة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="القاطع والمماس، معدل التغيّر المتوسط ومعدل التغيّر اللحظي، الدالة المشتقة. الفصل 1.2 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.2 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.2 · مجال التعلّم 1 · سبتمبر</p>
+            <h1>معدلات التغيّر والمشتقة</h1>
+            <p class="b-hero-lead">ما سرعة حجر يسقط بعد ثانيتين بالضبط من إفلاته؟ وما مقدار ارتفاع درجة الحرارة عند الساعة 14؟ بساعة الإيقاف لا نقيس دائمًا
+                إلا متوسطات على فترة زمنية. وإذا جعلنا الفترة الزمنية تقترب من الصفر، صار المعدل المتوسط <b>معدل تغيّر لحظيًا</b>، وصار القاطع <b>مماسًا</b>.
+                هذه الفكرة التي جاء بها نيوتن ولايبنتس تسمّى <b>المشتقة</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبران</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*x^2","20*x-15","20*x-20"]' data-labels='["s(t)","القاطع","المماس"]' data-lat="[3.6,0.9,3.3]" data-x="0,4" data-y="0,80" data-pts="[[1,5],[3,45],[2,20]]" data-xl="t بالثواني" data-yl="s بالأمتار" data-h="240" data-aria="منحنى المسافة والزمن لحجر يسقط مع قاطع ومماس"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تفسير <b>معدل التغيّر المتوسط</b> (حاصل قسمة الفروق) بوصفه ميل القاطع</li>
+                <li>فهم <b>معدل التغيّر اللحظي</b> (حاصل القسمة التفاضلي) بوصفه ميل المماس</li>
+                <li>حساب المشتقات بالانتقال إلى النهاية $h \to 0$</li>
+                <li>إيجاد <b>الدالة المشتقة</b> للدالة $f(x) = x^2$ من التعريف</li>
+                <li>رسم التمثيل البياني للمشتقة رسمًا تقريبيًا انطلاقًا من تمثيل بياني معطى</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">ما ميل المستقيم المارّ بالنقطتين $(1;\ 2)$ و$(4;\ 11)$؟</p><div class="b-sol"><p>$m = \dfrac{11 - 2}{4 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما ناتج $(x + h)^2$؟</p><div class="b-mc"><button>$x^2 + h^2$</button><button>$x^2 + xh + h^2$</button><button>$x^2 + 2xh + h^2$</button></div><div class="b-sol"><p>المتطابقة الأولى.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{h \to 0} (4 + h)$.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="كم/ساعة"><p class="b-q-text">يقطع قطار 90 كم في 1,5 ساعة. ما سرعته المتوسطة؟</p><div class="b-sol"><p>60 كم/ساعة</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">الحجر الساقط</div>
+            <div class="b-text"><p>يسقط حجر وفق $s(t) = 5t^2$ ($s$ بالأمتار، و$t$ بالثواني).</p>
+                <ul><li>احسبوا السرعة المتوسطة بين $t = 2$ و$t = 3$، ثم $2{,}1$، ثم $2{,}01$.</li><li>ما سرعة الحجر عند $t = 2$ بالضبط؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ميل القطع المكافئ</div>
+            <div class="b-text"><p>ضعوا المسطرة مماسًا للقطع المكافئ الأساسي $y = x^2$ عند $x = -2$ و$-1$ و$0$ و$1$ و$2$، وقيسوا ميول هذه المماسات.</p>
+                <ul><li>مثّلوا الميول مقابل $x$. أي نمط ترون؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">الميل في الطبيعة</div>
+            <div class="b-text"><p>لافتة على الطريق تبيّن «ميل 12٪».</p>
+                <ul><li>ماذا يعني ذلك ميلًا؟ هل الطريق منحدر بالقدر نفسه في كل مكان؟</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الميل</span><span class="b-lab-what">مثلث الميل والميل (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="من القاطع إلى المماس" data-toc-k="1" data-toc-short="1 المماس">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>من القاطع إلى المماس</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بين $t = 2$ و$t = 3$ تزداد مسافة سقوط الحجر من 20 م إلى 45 م، أي بمتوسط $\dfrac{45 - 20}{1} = 25$ م/ث.
+                وبين 2 و2,1 يكون المتوسط $\dfrac{22{,}05 - 20}{0{,}1} = 20{,}5$ م/ث، وبين 2 و2,01 يصبح $20{,}05$ م/ث. وعمومًا، مع الفترة الزمنية $h$:
+                $\dfrac{5(2 + h)^2 - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h$. وعندما $h \to 0$ تبقى <b>السرعة اللحظية</b> 20 م/ث.</p></div></div>
+            <div class="b-text"><p>هندسيًا، كل متوسط هو ميل <b>قاطع</b> يمرّ بنقطتين من التمثيل البياني. وإذا اقتربت النقطة الثانية أكثر فأكثر، يدور القاطع ليصبح <b>المماس</b>.
+                وميل المماس هو معدل التغيّر اللحظي.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · معدل التغيّر المتوسط واللحظي</div>
+                <div class="b-text">
+                    <p><b>معدل التغيّر المتوسط</b> (حاصل قسمة الفروق، ميل القاطع): $\dfrac{f(x_0 + h) - f(x_0)}{h}$، وعلى الفترة $[a;\,b]$ أيضًا $\dfrac{f(b) - f(a)}{b - a}$.</p>
+                    <p><b>معدل التغيّر اللحظي</b> (حاصل القسمة التفاضلي، ميل المماس): $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p>إذا وُجدت هذه النهاية، نقول إن $f$ <b>قابلة للاشتقاق</b> عند النقطة $x_0$، و$f'(x_0)$ هي <b>مشتقة</b> $f$ عند النقطة $x_0$.</p>
+                    <p>معادلة <b>المماس</b> عند النقطة $P(x_0;\ f(x_0))$ هي $t(x) = f'(x_0)\,(x - x_0) + f(x_0)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الوحدات:</b> وحدة معدل التغيّر هي «وحدة $y$ لكل وحدة $x$»: م/ث، °س/ساعة، يورو للقطعة.</p>
+            <p class="b-note"><b>طرق الكتابة:</b> $f'(x_0)$ عند لاغرانج، و$\dfrac{dy}{dx}$ عند لايبنتس، و$\dot{s}$ عند نيوتن، ويُستعمل الأخير خاصة في الفيزياء للمشتقات بالنسبة إلى الزمن.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · القاطع يصبح مماسًا</div>
+        <p class="b-help" style="margin:0 0 12px">حرّك النقطة $Q$ نحو $P$. يقترب معدل التغيّر المتوسط من ميل المماس.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · بطريقة h</div>
+            <div class="b-text"><p>أوجد مشتقة $f(x) = x^3$ عند النقطة $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$(1 + h)^3 = 1 + 3h + 3h^2 + h^3$، إذن $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.</p>
+                <p>عندما $h \to 0$: <span class="b-res">$f'(1) = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · معادلة المماس</div>
+            <div class="b-text"><p>أوجد المماس للدالة $f(x) = x^2$ عند النقطة $P(1;\ 1)$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^2 - 1}{h} = 2 + h \to 2$، إذن $f'(1) = 2$.</p>
+                <p>$t(x) = 2(x - 1) + 1$: <span class="b-res">$t(x) = 2x - 1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد معدل التغيّر المتوسط: أ) $f(x) = x^2$ على $[1;\,3]$ &nbsp; ب) $f(x) = x^3$ على $[0;\,2]$ &nbsp; ج) $f(x) = \sqrt{x}$ على $[1;\,4]$ &nbsp; د) $f(x) = \dfrac{1}{x}$ على $[1;\,2]$</p></div>
+            <div class="b-sol"><p>أ) 4 &nbsp; ب) 4 &nbsp; ج) $\dfrac{1}{3}$ &nbsp; د) $-\dfrac{1}{2}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>في الساعة 6 يبيّن مقياس الحرارة 12 °س، وفي الساعة 10 يبيّن 20 °س. أوجد معدل التغيّر المتوسط مع الوحدة. ماذا يقول عن درجة الحرارة في الساعة 8؟</p></div>
+            <div class="b-sol"><p>2 °س في الساعة. ولا يقول شيئًا مؤكدًا عن الساعة 8؛ فلو كان الارتفاع منتظمًا لكانت 16 °س.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد بطريقة h معدل التغيّر اللحظي للدالة $f(x) = x^2$ عند $x_0 = -2$، وللدالة $g(x) = 3x + 1$ عند $x_0 = 5$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(-2 + h)^2 - 4}{h} = -4 + h \to -4$. وفي $g$ يساوي معدل التغيّر المتوسط دائمًا 3، إذن $g'(5) = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تطير كرة وفق $h(t) = 20t - 5t^2$ ($h$ بالأمتار، و$t$ بالثواني). ما سرعة صعودها عند $t = 1$؟ ومتى تبلغ أعلى نقطة؟</p></div>
+            <div class="b-hint"><p>في أعلى نقطة تكون السرعة اللحظية صفرًا.</p></div>
+            <div class="b-sol"><p>$\dfrac{h(1 + k) - h(1)}{k} = 10 - 5k \to 10$ م/ث. وعمومًا المشتقة هي $20 - 10t$، وتساوي صفرًا عند $t = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن: في القطع المكافئ $f(x) = x^2$ يكون القاطع المارّ بالنقطتين $a$ و$b$ موازيًا للمماس عند النقطة $\dfrac{a + b}{2}$.</p></div>
+            <div class="b-sol"><p>ميل القاطع $\dfrac{b^2 - a^2}{b - a} = a + b$. وميل المماس عند المنتصف: $2 \cdot \dfrac{a + b}{2} = a + b$. الميلان متساويان، إذن المستقيمان متوازيان.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="20" data-ph="م/ث"><p class="b-q-text">ما السرعة المتوسطة للحجر $s(t) = 5t^2$ بين $t = 1$ و$t = 3$؟</p><div class="b-sol"><p>$\dfrac{45 - 5}{2} = 20$ م/ث</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="الميل"><p class="b-q-text">معدل التغيّر المتوسط للدالة $f(x) = x^2$ عند $x_0 = 3$ هو $6 + h$. كم تساوي $f'(3)$؟</p><div class="b-sol"><p>6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">ماذا يمثّل معدل التغيّر اللحظي هندسيًا؟</p><div class="b-mc"><button>ميل قاطع</button><button>ميل المماس</button><button>قيمة الدالة</button></div><div class="b-sol"><p>نهاية ميول القواطع.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الدالة المشتقة" data-toc-k="2" data-toc-short="2 f′">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>الدالة المشتقة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للمماسات على القطع المكافئ الأساسي عند $x = -2$ و$-1$ و$0$ و$1$ و$2$ الميول $-4$ و$-2$ و$0$ و$2$ و$4$. والنمط: الميل $= 2x$.
+                ويمكن إثبات ذلك لكل نقطة $x$ دفعة واحدة:
+                $\dfrac{(x + h)^2 - x^2}{h} = \dfrac{2xh + h^2}{h} = 2x + h \to 2x$.</p></div></div>
+            <div class="b-text"><p>إذا قرنّا كل نقطة $x$ بالميل $f'(x)$، نشأت دالة جديدة هي <b>الدالة المشتقة</b> $f'$. وتمثيلها البياني يبيّن بنظرة واحدة
+                أين تتزايد $f$ ($f' > 0$)، وأين تتناقص ($f' < 0$)، وأين يكون المماس أفقيًا ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدالة المشتقة</div>
+                <div class="b-text">
+                    <p>الدالة $f': x \mapsto f'(x)$ تسمّى <b>الدالة المشتقة</b> (أو اختصارًا: المشتقة) للدالة $f$. وإيجاد المشتقة يسمّى <b>الاشتقاق</b>.</p>
+                    <p>من التعريف: $(x^2)' = 2x$ · $(x^3)' = 3x^2$ · $(mx + n)' = m$ · $(c)' = 0$ · $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p>
+                    <p><b>رسم التمثيل البياني لـ $f'$:</b> النقاط العظمى والصغرى لـ $f$ ← أصفار $f'$. إذا تزايدت $f$ يقع $f'$ فوق محور $x$، وإذا تناقصت يقع تحته.</p>
+                    <p>عند <b>انكسار</b> (مثلًا $|x|$ عند 0) لا تكون $f$ قابلة للاشتقاق.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الإزاحة لا تغيّر شيئًا:</b> للدالتين $x^2$ و$x^2 + 5$ المشتقة نفسها $2x$، لأن الإزاحة إلى الأعلى لا تغيّر أي ميل.</p>
+            <p class="b-note"><b>التفكير بالعكس:</b> أي دالة مشتقتها $4x^3$؟ مثلًا $x^4$. وهذا العكس للاشتقاق يعود في الفصل 1.3 وفي الصف 12.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · التمثيل البياني للمشتقة ينشأ</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة على التمثيل البياني لـ $f$. يُسجَّل ميلها نقطة بعد نقطة في التمثيل البياني لـ $f'$.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · من التعريف</div>
+            <div class="b-text"><p>أوجد الدالة المشتقة للدالة $f(x) = \dfrac{1}{x}$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h} = \dfrac{x - (x + h)}{h \cdot x(x + h)} = -\dfrac{1}{x(x + h)}$.</p>
+                <p>عندما $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>، وهي سالبة على الفرعين كليهما.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · رسم التمثيل البياني لـ f′</div>
+            <div class="b-text"><p>$f$ دالة من الدرجة الثالثة لها نقطة عظمى عند $x = -1$ ونقطة صغرى عند $x = 1$. ارسم $f'$ رسمًا تقريبيًا.</p></div>
+            <div class="b-sol"><p>أصفار $f'$ عند $-1$ و$1$. بينهما تتناقص $f$: $f' < 0$. وخارجهما تتزايد $f$: $f' > 0$.</p>
+                <p><span class="b-res">$f'$ قطع مكافئ مفتوح إلى الأعلى</span> صفراه $-1$ و$1$، مثلًا $f'(x) = 3x^2 - 3$ للدالة $f(x) = x^3 - 3x$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد باستخدام $f'(x) = 2x$: أ) ميل القطع المكافئ الأساسي عند $x = 3$ &nbsp; ب) النقطة التي ميلها 4 &nbsp; ج) النقطة التي يكون عندها المماس موازيًا للمستقيم $y = -6x + 1$.</p></div>
+            <div class="b-sol"><p>أ) 6 &nbsp; ب) $x = 2$، النقطة $(2;\ 4)$ &nbsp; ج) $2x = -6$، إذن $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد المماس للدالة $f(x) = x^2$ عند $x_0 = -1$.</p></div>
+            <div class="b-sol"><p>$f(-1) = 1$، $f'(-1) = -2$: $t(x) = -2(x + 1) + 1 = -2x - 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اشتق $f(x) = x^3$ من التعريف. معدل التغيّر المتوسط هو $3x^2 + 3xh + h^2$.</p></div>
+            <div class="b-sol"><p>عندما $h \to 0$ يختفي $3xh$ و$h^2$: $f'(x) = 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>التمثيل البياني لـ $f'$ هو المستقيم الأفقي $y = 3$. ماذا تعرف عن $f$؟ وماذا لو كان $f'$ مستقيمًا متزايدًا يمرّ بالنقطة $(2;\ 0)$؟</p></div>
+            <div class="b-sol"><p>$f$ مستقيم ميله 3. وفي الحالة الثانية $f$ قطع مكافئ مفتوح إلى الأعلى رأسه عند $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>علّل باستخدام النهايتين من جهة واحدة لمعدل التغيّر المتوسط أن $f(x) = |x|$ غير قابلة للاشتقاق عند النقطة 0.</p></div>
+            <div class="b-sol"><p>$\dfrac{|h|}{h} = 1$ عندما $h > 0$، و$-1$ عندما $h < 0$. النهايتان من الجهتين مختلفتان، فلا يوجد مماس.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="الميل"><p class="b-q-text">ما ميل $f(x) = x^2$ عند $x = 3$؟</p><div class="b-sol"><p>$f'(3) = 6$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">عند أي نقطة يكون ميل $f(x) = x^2$ مساويًا $-6$؟</p><div class="b-sol"><p>$2x = -6$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">لـ $f$ نقطة عظمى عند $x_0$. ماذا ينطبق على $f'$؟</p><div class="b-mc"><button>صفر مع تغيّر الإشارة من موجب إلى سالب</button><button>صفر مع تغيّر الإشارة من سالب إلى موجب</button><button>نقطة عظمى</button></div><div class="b-sol"><p>تتزايد $f$ أولًا، ثم تتناقص.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تكاليف إنتاج هي $K(x) = 0{,}5x^2 + 10$ (باليورو). بأي معدل متوسط تزداد بين 10 و20 قطعة؟ وبأي معدل بالضبط عند 10 قطع؟</p></div>
+            <div class="b-sol"><p>$\dfrac{210 - 60}{10} = 15$ يورو للقطعة. ولحظيًا: $K'(x) = x$، أي 10 يورو للقطعة.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> اشرح لماذا لا يمكن حساب معدل التغيّر اللحظي بمجرّد التعويض بـ $h = 0$.</p></div>
+            <div class="b-sol"><p>عند $h = 0$ نحصل على $\dfrac{0}{0}$. يجب أولًا التبسيط (الاختصار) ثم أخذ النهاية، تمامًا كما في الثغرات في الفصل 1.1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تسير سيارة ساعة واحدة بسرعة متوسطة 80 كم/ساعة. ما المؤكّد، وما غير المؤكّد؟</p></div>
+            <div class="b-sol"><p>المؤكّد: 80 كم في ساعة واحدة. وغير المؤكّد: السرعة في لحظة معيّنة. لكن عدّاد السرعة يبيّن في لحظة ما 80 كم/ساعة بالضبط، ما دامت السيارة لا تقفز.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>معدل التغيّر المتوسط للدالة $f$ على $[a;\,b]$ يساوي 0. هل يعني ذلك أن $f$ ثابتة هناك؟ اذكر مثالًا مضادًا.</p></div>
+            <div class="b-sol"><p>لا. $f(x) = x^2$ على $[-1;\,1]$: $f(-1) = f(1)$، لكن $f$ تتناقص ثم تتزايد بينهما.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: نيوتن ضد لايبنتس" data-toc-k="ر" data-toc-short="نيوتن ولايبنتس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>نيوتن ضد لايبنتس</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>طوّر إسحاق نيوتن «حساب التدفّقات» (Fluxions) منذ عامَي 1665 و1666 في كامبريدج، وكتبه بالتفصيل نحو عام 1671، لكنه لم ينشره.
+                ووجد غوتفريد فيلهلم لايبنتس طريقه الخاص، ونشره في أكتوبر 1684 في مجلة «Acta Eruditorum» في لايبزيغ تحت عنوان «Nova Methodus pro Maximis et Minimis»،
+                أي طريقة جديدة للقيم العظمى والصغرى.</p>
+            <p>ومن هنا نشأ أحد أمرّ النزاعات على الأسبقية في تاريخ العلم. واليوم يتّفق الجميع: نيوتن كان الأسبق، ولايبنتس وجد طريقته مستقلًا ونشرها أولًا.
+                وقد سادت خاصة طريقة لايبنتس في الكتابة: $\dfrac{dy}{dx}$ للمشتقة، والرمز $\int$ للتكامل.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> G. W. Leibniz، «Nova Methodus pro Maximis et Minimis»، Acta Eruditorum، أكتوبر 1684، ص 467–473. أما كتاب نيوتن في التدفّقات الذي كتبه عام 1671 فلم يصدر إلا بعد وفاته، بالإنجليزية عام 1736 بترجمة جون كولسون.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>معدل التغيّر المتوسط</h4><p>حاصل قسمة الفروق، ميل القاطع.</p></div>
+        <div><p>$x^2$ على $[1;\,3]$: $\dfrac{9 - 1}{2} = 4$</p></div></div>
+    <div class="b-rueck"><div><h4>معدل التغيّر اللحظي</h4><p>حاصل القسمة التفاضلي $f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$، ميل المماس.</p></div>
+        <div><p>$5t^2$ عند $t = 2$: $20 + 5h \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>المماس</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ عند 1: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>الدالة المشتقة</h4><p>اقرن كل نقطة بالميل عندها.</p></div>
+        <div><p>$(x^2)' = 2x$، $(x^3)' = 3x^2$، $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>التمثيل البياني لـ f′</h4><p>القيم القصوى لـ $f$ ← أصفار $f'$؛ $f$ تتزايد ↔ $f' > 0$.</p></div>
+        <div><p>تكعيبية لها H وT ← قطع مكافئ</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="5" data-ph="المعدل"><p class="b-q-text">ما معدل التغيّر المتوسط للدالة $f(x) = x^2 + 1$ على $[1;\,4]$؟</p><div class="b-sol"><p>$\dfrac{17 - 2}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f′(1) ="><p class="b-q-text">أوجد $f'(1)$ للدالة $f(x) = x^3$.</p><div class="b-sol"><p>$3 + 3h + h^2 \to 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">أي مستقيم يمسّ $y = x^2$ عند $(1;\ 1)$؟</p><div class="b-mc"><button>$y = x$</button><button>$y = 2x + 1$</button><button>$y = 2x - 1$</button></div><div class="b-sol"><p>ميله 2 ويمرّ بالنقطة $(1;\ 1)$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="10" data-ph="م/ث"><p class="b-q-text">ما سرعة صعود الكرة $h(t) = 20t - 5t^2$ عند $t = 1$؟</p><div class="b-sol"><p>10 م/ث</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="يورو للقطعة"><p class="b-q-text">ما متوسط تغيّر التكاليف $K(x) = 0{,}5x^2 + 10$ بين 10 و20 قطعة؟</p><div class="b-sol"><p>15</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-ph="f′(2) ="><p class="b-q-text">أوجد $f'(2)$ للدالة $f(x) = \dfrac{1}{x}$.</p><div class="b-sol"><p>$-\dfrac{1}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">معدلات التغيّر</span><span class="b-lab-what">القاطع، المماس، طريقة h، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ableitungsfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الدالة المشتقة</span><span class="b-lab-what">المشتقة من التعريف، التمثيل البياني لـ f′، 20 تمرينًا</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التفاضل</span><span class="b-lab-what">استكشاف المشتقات</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المقرّر الأساسي · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>
