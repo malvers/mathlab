@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات FOS 11 · الفصل 1.7 · كثيرات الحدود | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التحليل إلى عوامل خطية، التعويض، التضاعف، شكل المنحنى. الفصل 1.7 من الكتاب المدرسي التفاعلي الرياضيات · Fachoberschule 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.7 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.7 · مجال التعلّم 1 · يناير</p>
+            <h1>كثيرات الحدود</h1>
+            <p class="b-hero-lead">إذا طوينا علبة من لوح كرتون، يتعلّق حجمها بالقوة الثالثة لطول الطيّة. الدوال التي فيها $x^3$ و$x^4$ وقوى أعلى تُسمّى <b>كثيرات الحدود</b>. تتعلّم أن تحسب أصفارها، وأن تتعرّف على تمثيلاتها البيانية من <b>تضاعف</b> الأصفار ومن <b>السلوك عند اللانهاية</b>، وأن ترسمها تقريبيًا دون آلة حاسبة.</p>
+            <div class="b-chips"><span class="b-chip">3 حصص دراسية</span><span class="b-chip">درسان</span><span class="b-chip">الرسم التقريبي</span><span class="b-chip">ختام مجال التعلّم 1</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.5*(x+2)*(x-1)^2*(x-3)"]' data-labels='["f"]' data-lat="[3.4]" data-x="-3,4" data-y="-6,6" data-pts="[[-2,0],[1,0],[3,0]]" data-h="240" data-aria="التمثيل البياني لدالة من الدرجة الرابعة لها صفر مضاعف وصفران بسيطان"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>التعرّف على كثيرات الحدود وكتابة <b>درجتها</b></li>
+                <li>حساب الأصفار بـ<b>إخراج العامل المشترك</b> وبخاصية حاصل الضرب الصفري وبـ<b>التعويض</b></li>
+                <li>كتابة <b>التحليل إلى عوامل خطية</b> وتفسير <b>تضاعف</b> الصفر على التمثيل البياني</li>
+                <li>تحديد <b>التماثل</b> و<b>السلوك عند اللانهاية</b> ورسم التمثيل البياني تقريبيًا</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="-8" data-ph="عدد"><p class="b-q-text">احسب $(-2)^3$.</p><div class="b-sol"><p>$-8$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="عدد"><p class="b-q-text">احسب $(-2)^4$.</p><div class="b-sol"><p>$16$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">ما ناتج إخراج العامل المشترك في $x^3 - 4x$؟</p><div class="b-mc"><button>$x(x^2 - 4)$</button><button>$x^2(x - 4)$</button><button>$4x(x^2 - 1)$</button></div><div class="b-sol"><p>العامل المشترك هو $x$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">ما الحل الأكبر للمعادلة $z^2 - 6z + 5 = 0$؟</p><div class="b-sol"><p>$z = 3 \pm 2$: $5$ و$1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">العلبة</div>
+            <div class="b-text"><p>من قطعة كرتون طولها 16 سم وعرضها 10 سم تقصّون عند الزوايا مربعات طول ضلعها $x$، وتطوون علبة مفتوحة.</p>
+                <ul><li>اكتبوا الحجم $V(x)$ على شكل مقدار جبري. ما قيم $x$ المعقولة؟</li><li>عند أي $x$ تكون العلبة أكبر ما يمكن؟ جرّبوا بجدول.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">صعودًا ونزولًا</div>
+            <div class="b-text"><p>ارسموا بالآلة الحاسبة البيانية $y = x^2$ و$y = x^3$ و$y = x^4$ و$y = x^5$، ثم الشيء نفسه مع إشارة سالب أمام كل منها.</p>
+                <ul><li>إلى أين تتجه التمثيلات البيانية في أقصى اليسار وأقصى اليمين؟</li><li>أوجدوا قاعدة لا تحتاج إلا إلى الأس والإشارة.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">تقاطع أم تماس</div>
+            <div class="b-text"><p>ارسموا $y = (x - 1)(x + 2)$ و$y = (x - 1)^2(x + 2)$ و$y = (x - 1)^3(x + 2)$.</p>
+                <ul><li>ماذا يحدث في كل حالة عند $x = 1$؟ متى ينتقل التمثيل البياني إلى الجهة الأخرى من محور $x$؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="حساب الأصفار" data-toc-k="1" data-toc-short="1 الأصفار">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">حصتان دراسيتان</span></div>
+    <h2><span class="b-no">1</span>الأصفار والتحليل إلى عوامل خطية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مساحة قاعدة العلبة $(16 - 2x)(10 - 2x)$ وارتفاعها $x$: $V(x) = x(16 - 2x)(10 - 2x)$. وبعد فك الأقواس يكون الحد الأول $4x^3$: دالة من الدرجة الثالثة. والعوامل الخطية تكشف الأصفار $0$ و$5$ و$8$. والقيم المعقولة فقط $0 < x < 5$.</p></div></div>
+            <div class="b-text"><p>للأصفار في الدرجات الأعلى لا يوجد قانون بسيط كما في المعادلات التربيعية. لكن بحيلتين ننجح في المدرسة دائمًا تقريبًا: <b>إخراج</b> عامل مشترك ثم استعمال خاصية حاصل الضرب الصفري، أو <b>التعويض</b> في المعادلات التي فيها $x^4$ و$x^2$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · كثيرات الحدود وأصفارها</div>
+                <div class="b-text">
+                    <p>$f(x) = a_n x^n + a_{n-1} x^{n-1} + \ldots + a_1 x + a_0$ حيث $a_n \neq 0$ تُسمّى <b>كثيرة حدود من الدرجة $n$</b>. ولها $n$ من الأصفار على الأكثر.</p>
+                    <p><b>إخراج العامل المشترك:</b> إذا غاب الحد الثابت $a_0$، يمكن إخراج $x$ عاملًا مشتركًا: $x^3 - 4x = x(x^2 - 4)$.</p>
+                    <p><b>التعويض</b> في $ax^4 + bx^2 + c = 0$: نضع $z = x^2$، ونحلّ $az^2 + bz + c = 0$، ثم $x = \pm\sqrt{z}$ لكل $z \geq 0$.</p>
+                    <p><b>التحليل إلى عوامل خطية:</b> $f(x) = a_n (x - x_1)(x - x_2) \cdots$ مع الأصفار $x_1, x_2, \ldots$، وربما مع باقٍ ليس له أصفار.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>انتبه في التعويض:</b> قيمة $z$ السالبة لا تعطي صفرًا، لأن $x^2$ لا يكون سالبًا أبدًا.</p>
+            <p class="b-note"><b>بالآلة الحاسبة البيانية:</b> دع الآلة تحسب الأصفار على التمثيل البياني، حتى في المقادير التي لا يمكن تحليلها.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">صورة · حجم العلبة</div>
+        <p class="b-help" style="margin:0 0 12px">$V(x) = x(16 - 2x)(10 - 2x)$ مع الأصفار $0$ و$5$ و$8$. تجد الآلة الحاسبة البيانية أعلى نقطة في المجال المعقول $0 < x < 5$.</p>
+        <div data-widget="graph" data-fns='["x*(16-2*x)*(10-2*x)"]' data-labels='["V"]' data-lat="[6.3]" data-x="-1,9" data-y="-70,170" data-pts="[[0,0],[5,0],[8,0],[2,144]]" data-xl="x (سم)" data-yl="V (سم³)" data-h="280" data-aria="حجم العلبة بدلالة طول الطيّة، والقيمة العظمى عند x يساوي 2"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · إخراج العامل المشترك</div>
+            <div class="b-text"><p>أوجد أصفار $f(x) = x^3 - 4x$ وحلّلها إلى عوامل خطية.</p></div>
+            <div class="b-sol"><p>$x(x^2 - 4) = x(x - 2)(x + 2) = 0$.</p>
+                <p><span class="b-res">$x_1 = 0$, $x_2 = 2$, $x_3 = -2$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · التعويض</div>
+            <div class="b-text"><p>حلّ $x^4 - 5x^2 + 4 = 0$.</p></div>
+            <div class="b-sol"><p>$z = x^2$: $z^2 - 5z + 4 = 0$، إذن $z = 1$ أو $z = 4$. وبالرجوع: $x = \pm 1$ و$x = \pm 2$.</p>
+                <p><span class="b-res">$x^4 - 5x^2 + 4 = (x - 1)(x + 1)(x - 2)(x + 2)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد الأصفار: أ) $x^3 - 9x$ &nbsp; ب) $x^3 + 2x^2$ &nbsp; ج) $(x - 1)(x + 2)(x - 4)$ &nbsp; د) $x^4 - 16$</p></div>
+            <div class="b-sol"><p>أ) $0$، $\pm 3$ &nbsp; ب) $x^2(x + 2)$: $0$ (مضاعف) و$-2$ &nbsp; ج) $1$، $-2$، $4$ &nbsp; د) $(x^2 - 4)(x^2 + 4)$: $\pm 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب الدرجة والمعامل الرئيسي $a_n$: أ) $3x^4 - x + 2$ &nbsp; ب) $-x^3 + 5x^2$ &nbsp; ج) $(2x - 1)(x + 3)^2$</p></div>
+            <div class="b-sol"><p>أ) الدرجة 4، $a_4 = 3$ &nbsp; ب) الدرجة 3، $a_3 = -1$ &nbsp; ج) الدرجة 3، $a_3 = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حلّ بالتعويض: أ) $x^4 - 10x^2 + 9 = 0$ &nbsp; ب) $x^4 - 3x^2 - 4 = 0$ &nbsp; ج) $2x^4 - 8x^2 = 0$</p></div>
+            <div class="b-sol"><p>أ) $z = 1$، $z = 9$: $x = \pm 1$، $\pm 3$ &nbsp; ب) $z = 4$، $z = -1$: فقط $x = \pm 2$ &nbsp; ج) الأسهل إخراج العامل المشترك: $2x^2(x^2 - 4)$، $x = 0$ (مضاعف)، $\pm 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حلّل إلى عوامل خطية: $f(x) = x^3 - x^2 - 6x$.</p></div>
+            <div class="b-sol"><p>$x(x^2 - x - 6) = x(x - 3)(x + 2)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ادرس العلبة من الاستكشاف: اكتب المجال المعقول، وأوجد بالآلة الحاسبة البيانية أكبر حجم.</p></div>
+            <div class="b-sol"><p>يجب أن يكون الطول والعرض والارتفاع موجبة: $0 < x < 5$. تجد الآلة الحاسبة البيانية القيمة العظمى عند $x = 2$: <span class="b-res">$V = 2 \cdot 12 \cdot 6 = 144$ سم³</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">ما أكبر صفر للدالة $x^3 - 9x$؟</p><div class="b-sol"><p>$x(x - 3)(x + 3)$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="العدد"><p class="b-q-text">كم صفرًا للدالة $x^4 - 10x^2 + 9$؟</p><div class="b-sol"><p>$\pm 1$ و$\pm 3$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">ما درجة $(2x - 1)(x + 3)^2$؟</p><div class="b-mc"><button>2</button><button>3</button><button>4</button></div><div class="b-sol"><p>$x \cdot x^2 = x^3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="شكل المنحنى" data-toc-k="2" data-toc-short="2 الشكل">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">حصة واحدة</span></div>
+    <h2><span class="b-no">2</span>التضاعف والتماثل والسلوك عند اللانهاية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>التمثيل البياني في التمهيد يعود إلى $f(x) = 0{,}5(x + 2)(x - 1)^2(x - 3)$. عند $-2$ و$3$ يقطع محور $x$، وعند $1$ يمسّه فقط. والسبب: $(x - 1)^2$ لا يكون سالبًا أبدًا، فإشارة $f$ لا تتغيّر هناك.</p></div></div>
+            <div class="b-text"><p>بعيدًا جدًا، أي لقيم $x$ الكبيرة جدًا أو الصغيرة جدًا، لا يهم إلا حدّ الجمع ذو القوة العليا. ففي $f(x) = 0{,}5x^4 + \ldots$ يتجه الطرفان كلاهما إلى الأعلى، لأن $x^4$ موجب لقيم $x$ الموجبة والسالبة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قراءة التمثيل البياني</div>
+                <div class="b-text">
+                    <p><b>تضاعف</b> الصفر = أس عامله الخطي. فردي: <b>تغيّر في الإشارة</b>، والتمثيل البياني يقطع محور $x$ (مسطّحًا ابتداءً من 3). زوجي: لا تغيّر في الإشارة، والتمثيل البياني <b>يمسّ</b> محور $x$.</p>
+                    <p><b>السلوك عند اللانهاية</b> يحدّده $a_n x^n$: $n$ زوجي و$a_n > 0$: الطرفان كلاهما إلى الأعلى · $n$ فردي و$a_n > 0$: من أسفل اليسار إلى أعلى اليمين · وعندما $a_n < 0$ يكون العكس في الحالتين.</p>
+                    <p><b>التماثل:</b> أسس زوجية فقط ← متماثل حول محور $y$، $f(-x) = f(x)$ · أسس فردية فقط ← متماثل حول نقطة الأصل، $f(-x) = -f(x)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الحد الثابت</b> يُعدّ $x^0$، أي أسًا زوجيًا: $x^4 + 3$ متماثل حول المحور، و$x^3 + 1$ ليس له أيٌّ من هذين التماثلين.</p>
+            <p class="b-note"><b>الرسم التقريبي:</b> ضع الأصفار مع تضاعفها، وارسم الطرفين، ثم صِل الخط من اليسار إلى اليمين.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · أصفار مع التضاعف</div>
+        <p class="b-help" style="margin:0 0 12px">ثلاثة عوامل خطية بتضاعف قابل للضبط، وعامل $a$. اسحب صفرين حتى ينطبقا: يُجمع تضاعفهما.</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · رسم تقريبي دون آلة حاسبة</div>
+            <div class="b-text"><p>ارسم تقريبيًا $f(x) = x^3 - 4x$.</p></div>
+            <div class="b-sol"><p>الأصفار $-2$ و$0$ و$2$، كلها بسيطة. أسس فردية فقط: متماثل حول نقطة الأصل.</p>
+                <p>الدرجة 3، $a_3 = 1 > 0$: <span class="b-res">من أسفل اليسار إلى أعلى اليمين</span>، وبينهما قوس فوق محور $x$ وقوس تحته.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · من التمثيل البياني إلى المعادلة</div>
+            <div class="b-text"><p>تمثيل بياني من الدرجة الثالثة يقطع محور $x$ عند $-1$، ويمسّه عند $2$، ويمر بالنقطة $(0;\ -2)$. اكتب المعادلة.</p></div>
+            <div class="b-sol"><p>الصيغة المفترضة $f(x) = a(x + 1)(x - 2)^2$، ثم $f(0) = 4a = -2$.</p>
+                <p><span class="b-res">$a = -0{,}5$</span>، إذن $f(x) = -0{,}5(x + 1)(x - 2)^2$. وفي اليمين يتجه إلى الأسفل.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ما تماثل التمثيل البياني؟ أ) $x^4 - 3x^2 + 1$ &nbsp; ب) $x^3 + x$ &nbsp; ج) $x^3 + 1$ &nbsp; د) $x^2 - x$</p></div>
+            <div class="b-sol"><p>أ) متماثل حول محور $y$ &nbsp; ب) متماثل حول نقطة الأصل &nbsp; ج) لا تماثل &nbsp; د) لا تماثل</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>إلى أين يتجه الطرفان؟ أ) $2x^3 - x$ &nbsp; ب) $-x^4 + 5x$ &nbsp; ج) $-3x^5 + x^2$</p></div>
+            <div class="b-sol"><p>أ) في اليسار $-\infty$، وفي اليمين $+\infty$ &nbsp; ب) كلاهما $-\infty$ &nbsp; ج) في اليسار $+\infty$، وفي اليمين $-\infty$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>صِف التمثيل البياني للدالة $f(x) = (x - 1)^2 (x + 2)^3$ عند الأصفار وعند اللانهاية.</p></div>
+            <div class="b-sol"><p>عند $1$ مضاعف: يمسّ. عند $-2$ ثلاثي: يقطع مسطّحًا. الدرجة 5، $a_5 = 1$: في اليسار $-\infty$، وفي اليمين $+\infty$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اكتب دالة من الدرجة الرابعة صفراها المضاعفان $-1$ و$3$، وتقطع محور $y$ عند $1{,}8$.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 1)^2 (x - 3)^2$ مع $f(0) = 9a = 1{,}8$: $f(x) = 0{,}2(x + 1)^2 (x - 3)^2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ارسم تقريبيًا دون آلة حاسبة $f(x) = -0{,}5x(x - 2)^2(x + 3)$ وعلّل كل خطوة. ثم تحقّق بالجزء التفاعلي.</p></div>
+            <div class="b-sol"><p>الدرجة 4، $a_4 = -0{,}5$: الطرفان كلاهما في الأسفل. عند $-3$ و$0$ صفران بسيطان، وعند $2$ صفر مضاعف. من أسفل اليسار يصعد التمثيل البياني، ويقطع عند $-3$، ويبقى فوق المحور حتى $0$، ويقطع عند $0$، ويبقى تحته، ويمسّ عند $2$ من الأسفل ثم ينزل.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">الصفر $x = 1$ للدالة $(x - 1)^2(x + 2)$ هو …</p><div class="b-mc"><button>بسيط</button><button>مضاعف، والتمثيل البياني يمسّ</button><button>ثلاثي</button></div><div class="b-sol"><p>الأس 2</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x + 1)(x - 2)^2$ يمر بالنقطة $(0;\ -2)$. كم تساوي $a$؟</p><div class="b-sol"><p>$4a = -2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">أي دالة متماثلة حول محور $y$؟</p><div class="b-mc"><button>$x^3 - x$</button><button>$x^4 + 2x^2$</button><button>$x^2 + x$</button></div><div class="b-sol"><p>أسس زوجية فقط.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="م" data-toc-short="تمارين">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أي دالة لها صفر مضاعف عند $0$: $x^3 - x$ أم $x^3 - x^2$ أم $x^3 + x$؟</p></div>
+            <div class="b-sol"><p>$x^3 - x^2 = x^2(x - 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط مع الفصل 1.6:</b> أوجد الدالة من الدرجة الثالثة التي أصفارها $-2$ و$1$ و$4$ وتمر بالنقطة $(0;\ 4)$.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 2)(x - 1)(x - 4)$, $f(0) = 8a = 4$: $a = 0{,}5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس $f(x) = x^4 - 2x^2$: الأصفار مع تضاعفها، والتماثل، والسلوك عند اللانهاية.</p></div>
+            <div class="b-sol"><p>$x^2(x^2 - 2)$: $0$ مضاعف، $\pm\sqrt2$ بسيطان. متماثل حول المحور. الطرفان كلاهما إلى الأعلى.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>حلّ $x^6 - 9x^3 + 8 = 0$ بتعويض مناسب.</p></div>
+            <div class="b-sol"><p>$z = x^3$: $z^2 - 9z + 8 = 0$، $z = 1$ أو $z = 8$. إذن $x = 1$ أو $x = 2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: الخلاف حول القانون" data-toc-k="ر" data-toc-short="كاردانو">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>الخلاف حول القانون</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>للمعادلات التربيعية قانون حل منذ قرون. أما معادلات الدرجة الثالثة فلم يجد قانونها إلا معلّمو حساب إيطاليون في القرن السادس عشر: شيبيوني دل فيرو، ومستقلًا عنه نيكولو تارتاليا، الذي لم يُطلع جيرولامو كاردانو على طريقته إلا بعد وعد بالكتمان. لكن كاردانو نشرها مع ذلك، وذكر اسميهما. ومنذ ذلك الحين يحمل القانون اسمه.</p>
+            <p>ووُجد قريبًا قانون للدرجة الرابعة أيضًا. أما للدرجة الخامسة وما فوقها فلا يوجد قانون حل عام بالجذور. وهذا ما برهنه نيلس هنريك آبل عام 1824. ولذلك نحسب اليوم بحيل مثل إخراج العامل المشترك، وإذا لم تنفع فبالآلة الحاسبة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> جيرولامو كاردانو، «Ars Magna» (نورنبرغ 1545)، الفصل 11: معادلات من الشكل «مكعّب وأشياء تساوي عددًا»، $x^3 + px = q$. (و«الشيء» هو اسم المجهول في كتب الجبر العربية.)</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>كثيرات الحدود</h4><p>$a_n x^n + \ldots + a_0$، الدرجة $n$، و$n$ من الأصفار على الأكثر.</p></div>
+        <div><p>$V(x) = x(16 - 2x)(10 - 2x)$: الدرجة 3</p></div></div>
+    <div class="b-rueck"><div><h4>إخراج العامل المشترك</h4><p>إذا غاب $a_0$ نُخرج $x$، ثم خاصية حاصل الضرب الصفري.</p></div>
+        <div><p>$x^3 - 4x = x(x - 2)(x + 2)$</p></div></div>
+    <div class="b-rueck"><div><h4>التعويض</h4><p>$z = x^2$ عند $x^4$ و$x^2$، ونستبعد قيم $z$ السالبة.</p></div>
+        <div><p>$x^4 - 5x^2 + 4$: $z = 1, 4$, $x = \pm 1, \pm 2$</p></div></div>
+    <div class="b-rueck"><div><h4>التضاعف</h4><p>فردي: تغيّر في الإشارة، يقطع. زوجي: يمسّ.</p></div>
+        <div><p>$(x - 1)^2(x + 2)$: يمسّ عند 1</p></div></div>
+    <div class="b-rueck"><div><h4>الطرفان والتماثل</h4><p>حدّ الجمع الأعلى يحدّد الطرفين. أسس زوجية فقط: تماثل حول المحور، فردية فقط: تماثل حول نقطة الأصل.</p></div>
+        <div><p>$-x^4 + 5x$: الطرفان كلاهما في الأسفل</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="-2" data-ph="x ="><p class="b-q-text">ما أصغر صفر للدالة $x^4 - 5x^2 + 4$؟</p><div class="b-sol"><p>$-2$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">للدالة $f(x) = -2x^3 + x$ وعندما $x \to +\infty$ يكون …</p><div class="b-mc"><button>$f(x) \to +\infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>$-2x^3$ هو الذي يحسم.</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">أين يكون للدالة $x^3 + 2x^2$ صفر مضاعف؟</p><div class="b-sol"><p>$x^2(x + 2)$: عند $0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="144" data-ph="سم³"><p class="b-q-text">ما أكبر حجم للعلبة $V(x) = x(16 - 2x)(10 - 2x)$ عندما $0 < x < 5$؟</p><div class="b-sol"><p>عند $x = 2$: 144 سم³</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x + 2)(x - 1)(x - 4)$ يمر بالنقطة $(0;\ 4)$. كم تساوي $a$؟</p><div class="b-sol"><p>$8a = 4$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">أي حل للمعادلة $x^6 - 9x^3 + 8 = 0$ أكبر من 1؟</p><div class="b-sol"><p>$x^3 = 8$, $x = 2$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-ganzrationale.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">كثيرات الحدود</span><span class="b-lab-what">التحليل، التعويض، شكل المنحنى</span></span></a> <a class="b-lab" href="../../mathetestfos11-ka2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الاستعداد للامتحان الكتابي 2</span><span class="b-lab-what">مجال التعلّم 1 كله</span></span></a> <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القوى</span><span class="b-lab-what">دوال القوة وتمثيلاتها البيانية</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Fachoberschule الصف 11 · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Fachoberschule في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+</body>
+</html>

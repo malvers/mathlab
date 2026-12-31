@@ -35,6 +35,8 @@ window.BuchAR && BuchAR.add('finanz', {
         // (end ar-11)
 
         // book ar-17 mathefos11-ar:
+        // tilgung: the first column of the tables (the word of funktionen.js, for a page without it)
+        'Jahr': 'السنة',
         // (end ar-17)
     },
     phrase: [
