@@ -13,6 +13,12 @@ window.BuchAR && BuchAR.add('finanz', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-5 mathe7-ar:
+        // zins (Zins = الفائدة, Zinseszins = الفائدة المركّبة, einfache Verzinsung = الفائدة البسيطة, Kapital = رأس المال,
+        // Zinssatz = معدل الفائدة, Laufzeit = المدة)
+        'Startkapital $K_0$ in €': 'رأس المال الابتدائي $K_0$ باليورو', 'Zinssatz $p$': 'معدل الفائدة $p$', 'Laufzeit $n$': 'المدة $n$',
+        'Jahre': 'السنوات', 'Kapital in €': 'رأس المال باليورو', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'رأس المال سنة بعد سنة: الفائدة المركّبة والفائدة البسيطة',
+        'mit Zinseszins &nbsp;': 'بالفائدة المركّبة &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'الفائدة البسيطة (لا تُحسب فائدة على الفوائد)',
+        'doppeltes Startkapital': 'ضعف رأس المال الابتدائي',
         // (end ar-5)
 
         // book ar-7 mathe8-ar:
@@ -27,6 +33,8 @@ window.BuchAR && BuchAR.add('finanz', {
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-5 mathe7-ar:
+        // zins
+        ['Zinseszins: $', 'الفائدة المركّبة: $'], ['Einfache Verzinsung: $', 'الفائدة البسيطة: $'],
         // (end ar-5)
 
         // book ar-7 mathe8-ar:
@@ -41,6 +49,13 @@ window.BuchAR && BuchAR.add('finanz', {
     rule: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-5 mathe7-ar:
+        // zins: the slider "20 J." → «20 سنة» (counted noun: 1 / 2 / 3–10 / 11+), the gain of the compound interest, the
+        // doubling time; money after a formula is يورو
+        [/^(\d+) J\.$/, (m, n) => +n === 1 ? 'سنة واحدة' : +n === 2 ? 'سنتان' : n + (+n % 100 >= 3 && +n % 100 <= 10 ? ' سنوات' : ' سنة')],
+        [/\$ € · Zinseszins bringt <b>([^<]*)<\/b> mehr/g, (m, v) => '$ يورو · الفائدة المركّبة تعطي <b>' + v + '</b> أكثر'],
+        [/Verdopplung nach \$n = \\dfrac\{\\ln 2\}\{\\ln q\} \\approx ([^$]*)\$ Jahren \(Faustregel \$72 : p \\approx ([^$]*)\$\)/g,
+            (m, a, b) => 'يتضاعف رأس المال بعد $n = \\dfrac{\\ln 2}{\\ln q} \\approx ' + a + '$ سنة (قاعدة تقريبية: $72 : p \\approx ' + b + '$)'],
+        [/\$ €(?=<\/p>| ·)/g, '$$ يورو'],
         // (end ar-5)
 
         // book ar-7 mathe8-ar:
