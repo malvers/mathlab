@@ -274,3 +274,33 @@ Decided in mathegy6-ar (31.12.2026); the blocks ar-2/ar-3 are followed (الكس
 | zusammengesetzte Zahl · Faktorbaum · vollkommene / befreundete Zahlen · Primzahlzwillinge | عدد مركّب · شجرة العوامل · أعداد تامّة / متحابّة · أعداد أولية توأم | ggT/kgV as ق.م.أ / م.م.أ (§2), also in the widgets |
 | Münze: Kopf · Zahl | الصورة · الكتابة | as ar-3 |
 | Dreisatz widget counts | 1 مضخة · 4 مضخات · 12 أرنبًا · 120 يومًا | Arabic counting forms by a rule in js/buch-ar/gy6.js |
+
+### ar-5 mathe7-ar
+
+| German | Arabic | why / note |
+|---|---|---|
+| Prozentrechnung · Prozent · Prozentsatz · Grundwert · Prozentwert | الحساب بالنسب المئوية · بالمئة (1٪) · النسبة المئوية · القيمة الأساسية · قيمة النسبة | as §2; letters G, W, p stay Latin |
+| vermehrter / verminderter Grundwert · Faktor | القيمة الأساسية المزيدة / المنقوصة · العامل | |
+| um p % / auf p % (erhöhen, senken) | بنسبة p٪ / إلى p٪ | |
+| Rabatt · Skonto · Mehrwertsteuer · netto · brutto | الخصم · خصم الدفع الفوري (Skonto) · ضريبة القيمة المضافة · الصافي · الإجمالي | |
+| Zinsen · Zinssatz · Kapital · Jahres- / Tageszinsen · Zinsjahr · Zinseszins · einfache Verzinsung | الفائدة · معدل الفائدة · رأس المال · الفائدة السنوية / اليومية · سنة الفائدة · الفائدة المركّبة · الفائدة البسيطة | |
+| Tagesgeld · Dispokredit · Faustregel (72er-Regel) | حساب التوفير المرن (Tagesgeld) · السحب على المكشوف (Dispokredit) · قاعدة تقريبية (قاعدة الـ72) | |
+| Tabellenkalkulation · Zelle | جدول البيانات · خلية | formulas «=B2*1,03» in `<b dir="ltr">` / `<bdi>` |
+| Kreisdiagramm | القطاعات الدائرية | as §7 |
+| Ergebnismenge Ω · Ergebnis · Ereignis · sicheres Ereignis | فضاء العيّنة · ناتج · حدث · الحدث المؤكّد | Ergebnismenge was not in the table |
+| Urliste · Strichliste · Simulation · Schätzwert · günstige Ergebnisse | القائمة الأولية · جدول الإشارات · المحاكاة · قيمة تقديرية · النواتج الملائمة | |
+| Münze: Kopf · Zahl (K, Z in the sets) | الصورة · الكتابة (K = الصورة، Z = الكتابة) | the set letters stay K, Z (TeX) |
+| Glücksrad · Feld · drehen | عجلة الحظ · خانة · أدِر (العجلة) | gy8 gluecksrad8 |
+| rationale Zahl · negativ · positiv · Gegenzahl · Betrag · Zahlbereich | عدد نسبي · سالب · موجب · المعكوس الجمعي · القيمة المطلقة · مجموعة الأعداد | as §2; Q⁺ = الكسور (ar-3) |
+| Quadrant (I–IV) · Spiegelpunkt · Vorzeichen | الربع (الأول … الرابع) · النقطة المنعكسة · الإشارة | |
+| Vorzeichenregeln · potenzieren | قواعد الإشارات · الرفع إلى قوة | |
+| Vertauschungs- · Verbindungs- · Verteilungsgesetz | خاصية الإبدال · التجميع · التوزيع | as §2 |
+| Term (with variables) · Termwert · Teilterm · Rechenbaum · Knoten | المقدار الجبري · قيمة المقدار · المقدار الجزئي · شجرة الحساب · عقدة | ar-1's «عبارة عددية» is the term with numbers only |
+| Äquivalenzumformung · Probe · Verhältnisgleichung · Formel umstellen | التحويل المكافئ · التحقق · معادلة التناسب · تحويل القانون | |
+| Haus der Vierecke · Planfigur · Konstruktionsbeschreibung | بيت الأشكال الرباعية · شكل تخطيطي · وصف خطوات الإنشاء | |
+| inhaltsgleich · zerlegungsgleich · n-Eck · regelmäßig | متساوي المساحة · متكافئ بالتجزئة · مضلّع ذو n ضلعًا · منتظم | |
+| Fünfeck · Sechseck · Achteck (tilings) | خماسي · سداسي · ثماني (pl. خماسيات، سداسيات، ثمانيات) | short forms of مضلّع خماسي … |
+| Prisma · gerade · Grund- / Deckfläche · Mantel · Zweitafelbild · Ordnungslinie | منشور · قائم · القاعدة / القاعدة العليا · السطح الجانبي · المسقطان · خط إسقاط | as ar-3 |
+| Masse · Dichte ϱ · Hohlkörper · umbauter Raum | الكتلة · الكثافة · مجسّم مجوّف · الحيّز المبني | units غ، كغ، طن، سم³، دسم³، م³ |
+| Parkett · Parkettierung · Kachel · Schablone · Verschiebung · Drehung | التبليط · التبليط · بلاطة · قالب · الانسحاب · الدوران | os7 parkettos7, escheros7 |
+| Realschulbildungsgang | مسار Realschule | the school form explained on the start page |
