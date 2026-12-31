@@ -344,7 +344,10 @@ window.BuchAR && BuchAR.add('gy5', {
                 [/<p>Das ist 1 Reihe mit (\d+) Kästchen\.<\/p>/, '<p>هذا صف واحد، عدد خاناته $1.</p>'],
                 [/<p>Das sind (\d+) Reihen mit je (\d+) Kästchen\.<\/p>/, '<p>عدد الصفوف $1، وعدد الخانات في كل صف $2.</p>'],
                 [/<p>Zusammen (\d+) cm²<\/p>/, '<p>المجموع $1 سم²</p>'],
-                [/<p>([①②] )?(\d+ cm · [^<]*)<\/p>/g, (m, n, c) => '<p>' + (n || '') + '\u2066' + unit(c.replace(/ · /g, ' × ')) + '\u2069</p>'],
+                // the calculation with Arabic units runs right to left like the Arabic books write it («5 سم × 5 سم = 25 سم²»):
+                // inside a left-to-right isolate a number after an Arabic unit turns into an Arabic number and the line comes out
+                // jumbled
+                [/<p>([①②] )?(\d+ cm · [^<]*)<\/p>/g, (m, n, c) => '<p>' + (n || '') + unit(c.replace(/ · /g, ' × ')) + '</p>'],
                 [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'متوازي مستطيلات $1 × $2 × $3'],
                 [/<p>(\d+) Schicht(?:en)? mit je (\d+) [·×] (\d+) = (\d+) Würfeln\.<\/p>/, '<p>عدد الطبقات $1، وفي كل طبقة \u2066$2 × $3 = $4\u2069 من المكعبات.</p>'],
                 [/Alle 12 Kanten zusammen: 4 [·×] \(a \+ b \+ c\) = (\d+) cm/, 'الأحرف الاثنا عشر معًا: \u20664 × (a + b + c) = $1\u2069 سم'],
