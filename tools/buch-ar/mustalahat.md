@@ -824,3 +824,20 @@ Decided in mathe13-ar (31.12.2026, Berufliches Gymnasium 13, Grundkurs); §5–�
 | units | ل/د، م/ث، كم/سا، كيلوواط، كيلوواط ساعة، نيوتن/م، جول، °س | |
 | row vectors and points in the chapter TeX | $(1;\ -1;\ 2)$, $P(1;\ 2;\ 3)$ | a comma between Arabic-Indic digits reads like the decimal comma ($(10;\ 5;\ 0{,}5)$) |
 | German words in TeX ($P_{H_0}(\text{Ablehnung})$) | a letter and the word before it: $P_{H_0}(R)$ (R: رفض $H_0$) | |
+
+### ar-23 mathe13lk-ar
+
+Decided in mathe13lk-ar, first half (31.12.2026, Berufliches Gymnasium 13, Leistungskurs: start page, lb3-1 … wp1-1). The
+sentences of mathe13-ar (ar-21) and mathegy12lk-ar (ar-18) were taken wherever the German is the same; their terms hold here.
+No widget words (block prs-23 of the Dari files is empty).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Leistungskurs · Jahrgangsstufe 13 · Wahlpflicht 1 / 2 | المقرّر المتقدّم · الصف الثالث عشر · الاختياري الإلزامي 1 / 2 | chapter numbers W1.1 … W2.3 kept as in German |
+| Nachweis (einer Stammfunktion) · nachweisen | الإثبات · أثبِت (بالاشتقاق) | as mathe13-ar lb3-1 |
+| Integrand | الدالة المكامَلة | the longer form of ar-14; المكامَل (ar-15) is the same word |
+| Koordinatengleichung | الصيغة الإحداثية | as ar-21 (mathe13-ar wp1-2, which the second half reuses), not المعادلة الإحداثية of ar-20 |
+| Verschiebungssatz (Varianz) · Ebenenbüschel | مبرهنة الإزاحة · حزمة مستويات | |
+| Leontief-Modell · Populationsmodelle | نموذج ليونتيف · نماذج تطوّر الجماعات الحيوية | start page and description only; the chapters W2.x are ar-23b |
+| Tabellenkalkulation: NORM.VERT, NORM.INV, MITTELWERT, VAR.S, STABW.S | the German Excel names in `<code>`, «بأسماء النسخة الألمانية من البرنامج» | as ar-11 |
+| row vectors in the chapter TeX | $(3;\ 4;\ 6)$ | as ar-21 |
