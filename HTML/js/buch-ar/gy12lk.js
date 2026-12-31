@@ -14,7 +14,7 @@ window.BuchAR && BuchAR.add('gy12lk', {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-18 mathegy12lk-ar:
         // the helpers of the module (outside every widget; check.mjs gy12lk/*): the solids of rotation, the improper integrals
-        'Kegel': 'المخروط', 'Kugel': 'الكرة', 'Paraboloid': 'المجسّم المكافئ', 'Fass': 'البرميل', '1/√x bei 0': '1/√x قرب 0',
+        'Kegel': 'المخروط', 'Kugel': 'الكرة', 'Paraboloid': 'المجسّم المكافئ', 'Fass': 'البرميل', '1/√x bei 0': 'قرب 0: \u200e1/√x',
         // normalverteilung and moivre (lb6): Normalverteilung = التوزيع الطبيعي, Dichte(funktion) = (دالة) الكثافة, Verteilungsfunktion = دالة التوزيع,
         // standardisieren = التوحيد المعياري, Glockenkurve = منحنى الجرس, Säule = عمود, Histogramm = المدرّج التكراري (ar-13)
         'ml': 'مل', 'Erwartungswert $\\mu$': 'القيمة المتوقعة $\\mu$', 'Standardabweichung $\\sigma$': 'الانحراف المعياري $\\sigma$', '$\\sigma$-Regeln': 'قواعد $\\sigma$',
