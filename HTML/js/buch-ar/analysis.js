@@ -239,6 +239,12 @@ window.BuchAR && BuchAR.add('analysis', {
         // (end ar-22)
 
         // book ar-23b mathe13lk-ar:
+        // schar (lb7-1, mathe13-ar lb6): the notes start right after the locus formula ("…$. Für $a"): a shorter phrase that
+        // starts at that "$" took "Für $" away from the whole note, so the notes are keyed from the "$. " on
+        ['$. Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            '$. من أجل $a \\le 0$ لا توجد نقاط قصوى: فعندئذٍ ليس للدالة $f_a\'(x) = 3x^2 - a$ صفر مع تغيّر في الإشارة.'],
+        ['$. Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.',
+            '$. كل قطع مكافئ في العائلة يمرّ بنقطة الأصل، لأن $f_a(0) = 0$ لكل $a$.'],
         // (end ar-23b)
     ],
     rule: [

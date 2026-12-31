@@ -877,3 +877,27 @@ No widget words (block prs-23 of the Dari files is empty).
 | Leontief-Modell · Populationsmodelle | نموذج ليونتيف · نماذج تطوّر الجماعات الحيوية | start page and description only; the chapters W2.x are ar-23b |
 | Tabellenkalkulation: NORM.VERT, NORM.INV, MITTELWERT, VAR.S, STABW.S | the German Excel names in `<code>`, «بأسماء النسخة الألمانية من البرنامج» | as ar-11 |
 | row vectors in the chapter TeX | $(3;\ 4;\ 6)$ | as ar-21 |
+
+### ar-23b mathe13lk-ar (second half: W1.2 … abi)
+
+Decided in mathe13lk-ar, second half (31.12.2026, Berufliches Gymnasium 13 Leistungskurs: W1.2, W1.3, W2.1–W2.3, 7.1, 7.2, abi);
+the W1 chapters and abi take the sentences of mathe13-ar (ar-21) and mathegy12lk-ar (ar-18) wherever the German is the same.
+Widget words: js/buch-ar/{bgy13lk,analysis}.js (ar-23b).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Satteldach · First | سقف جملوني · قمة السقف | as mathe13-ar (ar-19 wrote السنام for First – one of the two should win) |
+| inverse Matrix · Inverse · invertierbar (regulär) · singulär · Determinante | المصفوفة المعكوسة · المعكوسة / معكوس المصفوفة · قابلة للعكس (نظامية) · منفردة · المحدِّدة | |
+| Typ $(m, n)$ of a matrix | الرتبة $m \times n$ | as ar-13 / ar-15 and the matmul widget («(2 × 3)»); the German $(2, 3)$ is written $2 \times 3$ |
+| verkettet (matrices) · Falksches Schema · Nullmatrix · Diagonalmatrix · Matrizengleichung | متوافقتان · مخطط فالك · المصفوفة الصفرية · المصفوفة القطرية · معادلة مصفوفية | ar-15 |
+| Bedarfsmatrix · Gesamtbedarfsmatrix · Produktionsplan · Deckungsbeitrag · variable Stückkosten | مصفوفة الاحتياج · مصفوفة الاحتياج الكلي · خطة الإنتاج · هامش المساهمة · التكاليف المتغيّرة للقطعة | |
+| Technologiematrix · Leontief-Inverse · Endnachfrage · Sektor · Input-Output-Tabelle | مصفوفة التقنية · معكوس ليونتيف · الطلب النهائي · قطاع · جدول المدخلات والمخرجات | the leontief widget words are ar-24's |
+| ME (Mengeneinheit) | وحدة, after a number like a unit (invariant: «10 وحدات» in a sentence, «0 وحدة» in widgets) | ar-15 |
+| Population · Populationsmodell · Käferpopulation | الجماعة الحيوية · نموذج الجماعات الحيوية · جماعة الخنافس | |
+| Übergangsmatrix / -graph · Grenzmatrix · Fixvektor · stochastische Matrix · zyklisch · absorbierend | مصفوفة / مخطط الانتقال · مصفوفة النهاية · المتّجه الثابت · مصفوفة عشوائية (احتمالية) · دوري · ماصّة | Grenzwert = النهاية (§5) |
+| Klasse (stage) · Altersklasse · Jungtier · Jährling · Alttier | الفئة · الفئة العمرية · الصغار · أبناء السنة · البالغة | |
+| Stadtwerke · Konkurrenz · Anbieter · Kundenwanderung | شركة المرافق البلدية (Stadtwerke) · المنافس · المزوّد · انتقال الزبائن | |
+| biquadratisch · Rücksubstitution · Lösungsvielfalt · Fallunterscheidung · kritischer Wert · notwendig / hinreichend | ثنائية التربيع · التعويض العكسي · عدد الحلول · دراسة الحالات · القيمة الحرجة · لازم / كافٍ | Parameter of a Schar = المعلَمة (round 3; three TM sentences with الوسيط replaced) |
+| Drehmatrix · längentreu · Monopol · Cournotscher Punkt | مصفوفة الدوران · يحفظ الأطوال · الاحتكار · نقطة كورنو | |
+| Hilfsmittel (Abitur) · Gebiet · Prüfungsaufgabe | الأدوات المساعدة · المجال · سؤال امتحان | as ar-21 |
+| arrows in the text (Ei → Larve, von ↓ an →) | ← in the right-to-left line (بيضة ← يرقة، من ↓ إلى ←) | |
