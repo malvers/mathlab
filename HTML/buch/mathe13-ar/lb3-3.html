@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 13 · الفصل 3.3 · المساحات | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="بين التمثيل البياني ومحور السينات، بين تمثيلين بيانيين. الفصل 3.3 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 13: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 3.3 · مجال التعلّم 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 3.3 · مجال التعلّم 3 · نهاية سبتمبر · أكتوبر</p>
+            <h1>المساحات</h1>
+            <p class="b-hero-lead">قد يساوي التكامل 0 مع أن التمثيل البياني يحصر مساحة كبيرة. فالمساحة تحت محور $x$ تُحسَب سالبة.
+                ومن يبحث عن <b>مساحة</b> حقيقية عليه أن يجزّئ عند الأصفار. ومن يبحث عن المساحة <b>بين منحنيين</b> يحتاج إلى مواضع تقاطعهما.
+                بهاتين الفكرتين تحسب مساحات لا يمكن الحصول عليها أبدًا بقوانين الهندسة.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">بـ CAS ودونه</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+4","x+2"]' data-labels='["f","g"]' data-lat="[1.6,-3]" data-pts="[[-2,0],[1,3]]" data-x="-3.5,2.5" data-y="-2,5" data-h="240" data-aria="المساحة بين قطع مكافئ ومستقيم"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تحسب المساحات بين التمثيل البياني ومحور $x$، وكذلك <b>تحت</b> المحور</li>
+                <li>أن <b>تجزّئ عند الأصفار</b> وتجمع القيم المطلقة</li>
+                <li>أن تحسب المساحات <b>بين تمثيلين بيانيين</b> بدالة الفرق ومواضع التقاطع</li>
+                <li>أن تحلّ مسائل تطبيقية بـ CAS</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">استعداد: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">للمعادلة $x^2 - 4 = 0$ حلّان. اكتب الحل الموجب.</p><div class="b-sol"><p>$x = \pm 2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">عند أيّ موضع حيث $x > 0$ يتقاطع $y = x^2$ و$y = x$؟</p><div class="b-sol"><p>$x^2 = x \Rightarrow x(x - 1) = 0$، إذن $x = 1$ (و$x = 0$)</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="القيمة"><p class="b-q-text">احسب $\int_0^2 (x^3 - 4x)\,\mathrm{d}x$.</p><div class="b-sol"><p>$\Big[\tfrac14 x^4 - 2x^2\Big]_0^2 = 4 - 8 = -4$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="القيمة المطلقة"><p class="b-q-text">ما قيمة $|-4|$؟</p><div class="b-sol"><p>4</p></div></div>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">صفر لكنه ليس لا شيء</div>
+            <div class="b-text"><p>احسبوا $\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$ وارسموا التمثيل البياني.</p>
+                <ul><li>التكامل يساوي 0. فهل المساحة المحصورة 0 أيضًا؟</li><li>كيف تحصلون على المساحة الحقيقية؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">الورقة</div>
+            <div class="b-text"><p>يحصر التمثيلان البيانيان لـ $y = x^2$ و$y = \sqrt{x}$ بين 0 و1 مساحة على شكل ورقة شجر.</p>
+                <ul><li>قدّروا المساحة بالمربعات.</li><li>كيف يمكن حسابها بتكاملين؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">النفق</div>
+            <div class="b-text"><p>يوصَف المقطع العرضي لنفق فوق الأرض بالدالة $f(x) = -0{,}25x^2 + 4$ (بالأمتار).</p>
+                <ul><li>كم عرض النفق وكم ارتفاعه؟</li><li>كم مترًا مربعًا مساحة مقطعه؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="le1" data-kind="le" data-toc="التمثيل البياني ومحور x" data-toc-k="1" data-toc-short="1 محور x">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>المساحة بين التمثيل البياني ومحور $x$</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x = 0$. لكن التمثيل البياني يقع بين $-1$ و$1$ تحت المحور، وبين $1$ و$2$ فوقه. والمساحتان الجزئيتان تلغي إحداهما الأخرى تمامًا.</p></div></div>
+            <div class="b-text"><p>إذا حسبنا كلًّا منهما على حدة: $\int_{-1}^{1} (x^2 - 1)\,\mathrm{d}x = -\tfrac43$ و$\int_{1}^{2} (x^2 - 1)\,\mathrm{d}x = \tfrac43$. والمساحة $\tfrac43 + \tfrac43 = \tfrac83$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المساحة مع محور x</div>
+                <div class="b-text">
+                    <p><b>1.</b> أوجد أصفار $f$ في الفترة $[a;\, b]$.</p>
+                    <p><b>2.</b> كامِل بين كل صفرين متجاورين (وبين الحدّين) كلًّا على حدة.</p>
+                    <p><b>3.</b> اجمع <b>القيم المطلقة</b> للتكاملات الجزئية: $A = \left|\int_a^{x_1} f\,\mathrm{d}x\right| + \left|\int_{x_1}^{b} f\,\mathrm{d}x\right| + \ldots$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التماثل يساعد:</b> في التمثيلات المتماثلة حول نقطة تكون المساحتان الجزئيتان على اليسار وعلى اليمين متساويتين، وكذلك في المتماثلة حول محور.</p>
+            <p class="b-note"><b>دون حدود:</b> «المساحة التي يحصرها التمثيل البياني مع محور $x$» تعني المساحة بين الأصفار.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · التكامل والمساحة</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب الحدّين بحيث يتجاوزا صفرًا، وقارن التكامل بالمساحة.</p>
+        <div data-widget="integral"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · جزءان متساويان</div>
+            <div class="b-text"><p>ما المساحة التي يحصرها $f(x) = x^3 - 4x$ مع محور $x$؟</p></div>
+            <div class="b-sol"><p>الأصفار $-2$ و$0$ و$2$. $\int_0^2 (x^3 - 4x)\,\mathrm{d}x = -4$، ومن التماثل $\int_{-2}^0 = 4$. <span class="b-res">$A = 4 + 4 = 8$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · النفق</div>
+            <div class="b-text"><p>ما مساحة المقطع العرضي للنفق $f(x) = -0{,}25x^2 + 4$؟</p></div>
+            <div class="b-sol"><p>الصفران $\pm 4$: العرض 8 م والارتفاع 4 م. $A = \int_{-4}^{4} (-0{,}25x^2 + 4)\,\mathrm{d}x = \Big[-\tfrac{1}{12}x^3 + 4x\Big]_{-4}^{4} = \tfrac{32}{3} + \tfrac{32}{3} \approx 21{,}3$ م².</p></div>
+        </div>
+    </div>
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب المساحة بين التمثيل البياني ومحور $x$: أ) $f(x) = -x^2 + 4$ &nbsp; ب) $f(x) = x^2 - 4$</p></div>
+            <div class="b-sol"><p>أ) $\int_{-2}^{2} (-x^2 + 4)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}67$ &nbsp; ب) صورة منعكسة، والمساحة نفسها $\tfrac{32}{3}$ (التكامل $-\tfrac{32}{3}$).</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب المساحة التي يحصرها $f(x) = \sin x$ مع محور $x$ في الفترة $[0;\, 2\pi]$.</p></div>
+            <div class="b-sol"><p>صفر عند $\pi$: $\int_0^{\pi} \sin x\,\mathrm{d}x = 2$، $\int_{\pi}^{2\pi} \sin x\,\mathrm{d}x = -2$. $A = 4$ (التكامل 0).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>احسب المساحة التي يحصرها $f(x) = x^3 - x$ مع محور $x$.</p></div>
+            <div class="b-sol"><p>الأصفار $-1$ و$0$ و$1$. $\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$، وبالتماثل: $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>من أجل أيّ $a > 0$ يحصر $f(x) = -x^2 + a^2$ مع محور $x$ مساحة قدرها 36؟</p></div>
+            <div class="b-sol"><p>$A = \int_{-a}^{a} (a^2 - x^2)\,\mathrm{d}x = 2a^3 - \tfrac23 a^3 = \tfrac43 a^3 = 36 \Rightarrow a^3 = 27 \Rightarrow a = 3$</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = x^2 - 1$ ومحور $x$ في الفترة $[-1;\, 2]$؟</p><div class="b-sol"><p>$\tfrac43 + \tfrac43 = \tfrac83$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="A ="><p class="b-q-text">ما المساحة تحت $\sin x$ في الفترة $[0;\, 2\pi]$ (بالقيم المطلقة)؟</p><div class="b-sol"><p>$2 + 2 = 4$</p></div></div>
+    </div>
+</section>
+<section class="b-sec" id="le2" data-kind="le" data-toc="بين تمثيلين بيانيين" data-toc-k="2" data-toc-short="2 تمثيلان بيانيان">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>المساحة بين تمثيلين بيانيين</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>القطع المكافئ $f(x) = -x^2 + 4$ والمستقيم $g(x) = x + 2$ يتقاطعان عند $x = -2$ و$x = 1$. وبينهما يقع القطع المكافئ في الأعلى.</p></div></div>
+            <div class="b-text"><p>المساحة بينهما هي «المساحة تحت $f$ ناقص المساحة تحت $g$»، أي تكامل <b>دالة الفرق</b> $d(x) = f(x) - g(x) = -x^2 - x + 2$.
+                ولا يهمّ هنا هل يقع التمثيلان فوق محور $x$ أم تحته.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المساحة بين تمثيلين بيانيين</div>
+                <div class="b-text">
+                    <p><b>1.</b> أوجد مواضع التقاطع من $f(x) = g(x)$.</p>
+                    <p><b>2.</b> احسب $\int (f(x) - g(x))\,\mathrm{d}x$ بين كل موضعَي تقاطع متجاورين.</p>
+                    <p><b>3.</b> اجمع القيم المطلقة: $A = \sum \left|\int_{x_i}^{x_{i+1}} (f(x) - g(x))\,\mathrm{d}x\right|$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>أيّهما في الأعلى؟</b> مع القيم المطلقة لا يهمّ ذلك. ودون القيم المطلقة يجب أن نحسب الأعلى ناقص الأسفل.</p>
+            <p class="b-note"><b>CAS:</b> مواضع التقاطع بحلّال المعادلات، والتكاملات بدالة التكامل.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · المساحة بين تمثيلين بيانيين</div>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · قطع مكافئ ومستقيم</div>
+            <div class="b-text"><p>احسب المساحة بين $f(x) = -x^2 + 4$ و$g(x) = x + 2$.</p></div>
+            <div class="b-sol"><p>$\int_{-2}^{1} (-x^2 - x + 2)\,\mathrm{d}x = \Big[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\Big]_{-2}^{1} = \tfrac76 - \left(-\tfrac{10}{3}\right) = $ <span class="b-res">$\tfrac92 = 4{,}5$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · ثلاثة مواضع تقاطع</div>
+            <div class="b-text"><p>احسب المساحة بين $f(x) = x^3$ و$g(x) = x^2 + 2x$.</p></div>
+            <div class="b-sol"><p>$d(x) = x^3 - x^2 - 2x = x(x + 1)(x - 2)$، ومواضع التقاطع $-1$ و$0$ و$2$.
+                $\int_{-1}^{0} d\,\mathrm{d}x = \tfrac{5}{12}$، $\int_0^2 d\,\mathrm{d}x = -\tfrac83$. <span class="b-res">$A = \tfrac{5}{12} + \tfrac83 = \tfrac{37}{12} \approx 3{,}08$</span></p></div>
+        </div>
+    </div>
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب المساحة بين $f(x) = x$ و$g(x) = x^2$.</p></div>
+            <div class="b-sol"><p>موضعا التقاطع 0 و1: $\int_0^1 (x - x^2)\,\mathrm{d}x = \tfrac12 - \tfrac13 = \tfrac16$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب المساحة بين $f(x) = 2x$ و$g(x) = x^2$.</p></div>
+            <div class="b-sol"><p>موضعا التقاطع 0 و2: $\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حلّ الاستكشاف «الورقة»: احسب المساحة بين $y = x^2$ و$y = \sqrt{x}$.</p></div>
+            <div class="b-sol"><p>$\int_0^1 (\sqrt{x} - x^2)\,\mathrm{d}x = \tfrac23 - \tfrac13 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>احسب المساحة بين $\sin x$ و$\cos x$ من $x = \tfrac{\pi}{4}$ حتى $x = \tfrac{5\pi}{4}$ (بينهما يقع $\sin x$ في الأعلى).</p></div>
+            <div class="b-sol"><p>$\Big[-\cos x - \sin x\Big]_{\pi/4}^{5\pi/4} = \sqrt2 - (-\sqrt2) = 2\sqrt2 \approx 2{,}83$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>يتكوّن شعار من المساحة بين $f(x) = -\tfrac12 x^2 + 2$ و$g(x) = \tfrac12 x^2 - 2$ (بالسنتيمترات). كم سم² من الطلاء نحتاج؟</p></div>
+            <div class="b-sol"><p>موضعا التقاطع $\pm 2$. $\int_{-2}^{2} (4 - x^2)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}7$ سم²</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1/6" data-tol="0.0005" data-ph="A ="><p class="b-q-text">ما المساحة بين $y = x$ و$y = x^2$؟</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = -x^2 + 4$ و$g(x) = x + 2$؟</p><div class="b-sol"><p>$\tfrac92$</p></div></div>
+    </div>
+</section>
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب المساحة بين $f(x) = x^2 - 2x$ ومحور $x$.</p></div>
+            <div class="b-sol"><p>الصفران 0 و2، $\int_0^2 (x^2 - 2x)\,\mathrm{d}x = \tfrac83 - 4 = -\tfrac43$، $A = \tfrac43$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>المماس للدالة $f(x) = x^2$ عند النقطة $(1;\ 1)$ والتمثيل البياني للدالة $f$ ومحور $y$ تحصر مساحة. احسبها.</p></div>
+            <div class="b-sol"><p>المماس $t(x) = 2x - 1$. $\int_0^1 (x^2 - 2x + 1)\,\mathrm{d}x = \tfrac13 - 1 + 1 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط مع الصف 12:</b> أوجد المستقيم المارّ بالنقطتين القصويين للدالة $f(x) = x^3 - 3x$، والمساحة التي يحصرها مع التمثيل البياني بين موضعَي القيم القصوى.</p></div>
+            <div class="b-sol"><p>$H(-1;\ 2)$، $T(1;\ -2)$، والمستقيم $g(x) = -2x$. $d(x) = x^3 - x$، ومواضع التقاطع $-1$ و$0$ و$1$، $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>من أجل أيّ $k > 0$ ينصّف المستقيم $y = k$ المساحة بين $f(x) = -x^2 + 4$ ومحور $x$؟ (بـ CAS.)</p></div>
+            <div class="b-sol"><p>المساحة فوق $y = k$: $\tfrac43 (4 - k)^{3/2}$ (قطعة قطع مكافئ)، ويجب أن تساوي $\tfrac{16}{3}$: $(4 - k)^{3/2} = 4 \Rightarrow k = 4 - 4^{2/3} \approx 1{,}48$.</p></div>
+        </div>
+    </div>
+</section>
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: أرخميدس والقطع المكافئ" data-toc-k="ر" data-toc-short="أرخميدس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">التكامل قبل 2200 سنة</span></div>
+    <h2>أرخميدس وقطعة القطع المكافئ</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في القرن الثالث قبل الميلاد حسب أرخميدس من سرقوسة مساحة قطعة من قطع مكافئ، دون أيّ دوال أصلية. فقد ملأ المساحة بمثلثات تصغر أكثر فأكثر،
+                وبرهن أن القطعة تساوي بالضبط $\tfrac43$ من أكبر مثلث مرسوم داخلها.</p>
+            <p>تحقّق من ذلك: المساحة بين $y = x^2$ و$y = 1$ هي $\int_{-1}^{1} (1 - x^2)\,\mathrm{d}x = \tfrac43$. وأكبر مثلث داخلها رؤوسه $(-1;\ 1)$ و$(1;\ 1)$ و$(0;\ 0)$،
+                ومساحته 1. فالنسبة تساوي $\tfrac43$ بالضبط، كما برهن أرخميدس قبل أكثر من 2000 سنة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> أرخميدس: تربيع القطع المكافئ (Tetragonismos)، القرن الثالث قبل الميلاد.</p></aside>
+    </div>
+</section>
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>مع محور x</h4><p>جزّئ عند الأصفار، واجمع القيم المطلقة.</p></div>
+        <div><p>$x^2 - 1$ في $[-1;\, 2]$: التكامل 0، والمساحة $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>بين تمثيلين بيانيين</h4><p>$A = \sum \left|\int (f - g)\,\mathrm{d}x\right|$ بين مواضع التقاطع.</p></div>
+        <div><p>قطع مكافئ ومستقيم: $\tfrac92$</p></div></div>
+    <div class="b-rueck"><div><h4>التماثل</h4><p>المساحات الجزئية المتساوية تُحسَب مرة واحدة فقط.</p></div>
+        <div><p>$x^3 - 4x$: $2 \cdot 4 = 8$</p></div></div>
+</section>
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="32/3" data-tol="0.002" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = -x^2 + 4$ ومحور $x$؟</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = x^3 - 4x$ ومحور $x$؟</p><div class="b-sol"><p>8</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = x^3 - x$ ومحور $x$؟</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="4/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">ما المساحة بين $f(x) = 2x$ و$g(x) = x^2$؟</p><div class="b-sol"><p>$\tfrac43$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">ما المساحة بين $y = x^2$ و$y = \sqrt{x}$؟</p><div class="b-sol"><p>$\tfrac13$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int_a^b f(x)\,\mathrm{d}x = 0$. ماذا ينتج؟</p>
+                <div class="b-mc"><button>المساحة تساوي 0.</button><button>المساحات الجزئية فوق المحور وتحته متساوية، أو أن $f$ تساوي 0.</button><button>ليس للدالة $f$ أيّ صفر.</button></div>
+                <div class="b-sol"><p>الأجزاء الموجبة والسالبة تلغي بعضها بعضًا.</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التكامل</span><span class="b-lab-what">المساحات تحت المنحنيات</span></span></a>
+    </div>
+</section>
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 13 · مجال التعلّم 3 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-ar/integral.js"></script>
+</body>
+</html>

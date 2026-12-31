@@ -63,6 +63,9 @@ window.BuchAR && BuchAR.add('integral', {
         // (end ar-18)
 
         // book ar-21 mathe13-ar:
+        // titelbild13 (start page): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade',
+            'صورة الغلاف: منحنى جرسي فوق المدرّج التكراري لاختبار مع منطقة الرفض، ومستوى في الفضاء مع المتّجه العمودي ومستقيم'],
         // (end ar-21)
 
         // book ar-23 mathe13lk-ar:
