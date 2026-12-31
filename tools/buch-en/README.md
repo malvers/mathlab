@@ -10,6 +10,8 @@ The German book stays the single source. An English edition lives next to it in 
 - `js/buch.js` has its own few words inline (`Buch.t(de, en)`, `Buch.en`), numbers with a decimal point (`Buch.fmt`).
 - Money: the euro sign before the amount, in the text and in TeX alike: €5, €12.50, `\text{€}45` (Doc/Marie 30.12.2026, all
   pages aligned); the widgets get it from the money rules in `js/buch-en/os8.js` and `finanz.js`.
+- Thousands with a comma, in the text and in TeX alike: 300,000 km/s, `100{,}000` (never a space or `100\,000`; Doc/Marie
+  31.12.2026, Mega-Check: all pages aligned). A quoted title keeps its own spelling (ICAO Doc 9574 "… 300 m (1 000 ft) …").
 
 ## Translating another book
 
