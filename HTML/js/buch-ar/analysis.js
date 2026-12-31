@@ -159,6 +159,8 @@ window.BuchAR && BuchAR.add('analysis', {
         [/\$ · Mach \$h\$ kleiner\./g, '$، صغّر $h$.'],
         // ableiten (lb1-3): "$…$ · 3 von 5 gelöst" → "$…$، حللت 3 من 5" (a "·" after a formula would read like the Arabic zero)
         [/ · (\d+) von (\d+) gelöst/g, '، حللت $1 من $2'],
+        // kurve, bruchfunktion (lb1-4): a "·" after a formula reads like the Arabic zero: "$f(x) = …$ · $f'(x) = …$", "…$) · Tiefpunkt $T…", "$ · $D = …"
+        [/\$ · \$(f'|D = )/g, (m, g) => '$، $' + g], [/\$\) · (Hochpunkt|Tiefpunkt) \$/g, (m, w) => '$)، ' + w + ' $'],
         // bruchfunktion (lb1-4): "… Der Graph ist eine Gerade mit einem Loch." → "التمثيل البياني مستقيم فيه ثغرة.", "Nullstellen: keine", "Polstellen: keine"
         [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' فيه ثغرات.' : ' فيه ثغرة.'],
         [/Nullstellen: keine(?![a-zäöüß])/g, 'الأصفار: لا توجد'], [/ · Polstellen: keine(?![a-zäöüß])/g, '، الأقطاب: لا توجد'],
