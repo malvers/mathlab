@@ -34,7 +34,7 @@ window.BuchAR && BuchAR.add('os5', {
         'Fahne': 'العلم', 'Schlüssel': 'المفتاح', 'Blume': 'الزهرة',
         // titelbildos5 (the cover of OS 5)
         'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
-            'صورة الغلاف: مكعب في رسم منظوري وشبكته، ودائرة فيها ثلثان ملوّنان، وفراشة منعكسة، وأعداد بابلية بالخط المسماري، ومستقيم أعداد',
+            'صورة الغلاف: مكعب في رسم مائل وشبكته، ودائرة فيها ثلثان ملوّنان، وفراشة منعكسة، وأعداد بابلية بالخط المسماري، ومستقيم أعداد',
         // zahlenstrahlos5: مستقيم الأعداد، التدريج (the step from mark to mark)، العدد السابق / العدد التالي
         'Erkunden': 'استكشاف', 'Ablesen': 'القراءة', 'Modus': 'الوضع', 'Einteilung': 'التدريج',
         'Welche Zahl ist markiert?': 'ما العدد المحدَّد؟', 'Zahl': 'العدد', 'Neue Aufgabe': 'تمرين جديد',

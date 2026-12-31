@@ -70,7 +70,7 @@ window.BuchAR && BuchAR.add('trigonometrie', {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-9 mathe9-ar:
         // pyramidekegel: the aria label of the picture and the lines under it (G, M, O, V as the German book)
-        ['Schrägbild einer quadratischen Pyramide', 'رسم منظوري لهرم مربع القاعدة'], ['Schrägbild eines Kegels', 'رسم منظوري لمخروط'],
+        ['Schrägbild einer quadratischen Pyramide', 'رسم مائل لهرم مربع القاعدة'], ['Schrägbild eines Kegels', 'رسم مائل لمخروط'],
         [' mit einem rechtwinkligen Dreieck', ' مع مثلث قائم الزاوية'],
         ['Seitenhöhe $h_s = \\sqrt{h^2', 'الارتفاع الجانبي $h_s = \\sqrt{h^2'], ['Neigungswinkel der Seitenfläche: $', 'زاوية ميل الوجه الجانبي: $'],
         ['Seitenkante $s = \\sqrt{h^2 + \\left(\\tfrac{d}{2}\\right)^2}$ mit der Diagonale $d = a\\sqrt2 \\approx ', 'الحرف الجانبي $s = \\sqrt{h^2 + \\left(\\tfrac{d}{2}\\right)^2}$ حيث القطر $d = a\\sqrt2 \\approx '],

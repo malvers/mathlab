@@ -44,8 +44,8 @@ window.BuchAR && BuchAR.add('geometrie', {
         'Quadratische Pyramide': 'هرم مربع القاعدة', 'Kreiskegel': 'مخروط دائري', 'Körper': 'المجسّم',
         'Seitenhöhe': 'الارتفاع الجانبي', 'Seitenkante': 'الحرف الجانبي', 'Hilfsdreieck': 'المثلث المساعد',
         'Grundkante $a$': 'حرف القاعدة $a$', 'Höhe $h$': 'الارتفاع $h$', 'Radius $r$': 'نصف القطر $r$',
-        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'رسم منظوري لهرم مربع القاعدة مع المثلث المساعد',
-        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'رسم منظوري لمخروط دائري مع المثلث المساعد',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'رسم مائل لهرم مربع القاعدة مع المثلث المساعد',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'رسم مائل لمخروط دائري مع المثلث المساعد',
         // goldenerschnitt (Goldener Schnitt = النسبة الذهبية, Pentagramm = النجمة الخماسية, Spirale = الحلزون; buttons as verbal nouns)
         'Strecke teilen': 'تقسيم القطعة', 'Goldenes Rechteck': 'المستطيل الذهبي', 'Pentagramm': 'النجمة الخماسية', 'Ansicht': 'المنظر',
         'Golden teilen': 'التقسيم الذهبي', 'Quadrate abschneiden': 'قطع المربعات', 'Seite': 'الضلع',

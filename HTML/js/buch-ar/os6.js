@@ -18,7 +18,7 @@ window.BuchAR && BuchAR.add('os6', {
         'Parallelogramm': 'متوازي أضلاع',
         // wuerfelbauos6: مجسّم من مكعبات صغيرة، مخطط البناء (منظر علوي مع الارتفاعات)، من الأمام / من اليمين؛ الحجم، المساحة الكلية
         'Treppe': 'درج', 'Turm': 'برج', 'Mauer': 'جدار', 'Selbst bauen': 'ابنِ بنفسك', 'Körper': 'المجسّم', 'vorne': 'الأمام',
-        'Körper aus Würfeln im Schrägbild': 'مجسّم من مكعبات في رسم منظوري', 'Bauplan: Draufsicht mit den Höhen': 'مخطط البناء: منظر علوي مع الارتفاعات',
+        'Körper aus Würfeln im Schrägbild': 'مجسّم من مكعبات في رسم مائل', 'Bauplan: Draufsicht mit den Höhen': 'مخطط البناء: منظر علوي مع الارتفاعات',
         'Bauplan': 'مخطط البناء', 'von vorn': 'من الأمام', 'von rechts': 'من اليمين', 'Neu': 'من جديد',
         'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
             'انقر على خانة في مخطط البناء: يبيّن العدد كم مكعبًا يقف هناك بعضها فوق بعض (حتى 3، ثم يعود إلى 0). طول الحرف 1 سم.',
