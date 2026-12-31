@@ -244,3 +244,41 @@ Decided in the pilot (31.12.2026). Where a row differs from the tables above, th
 | Schiebepuzzle · Stein · Lücke · Nim · Holz | لغز الانزلاق · قطعة · الفراغ · نيم · عود ثقاب | |
 | Augensumme · Würfe · fair | مجموع النقاط · رميات · عادلة | |
 | Widget buttons Löschen · Mischen · Ordnen · Lösung zeigen | مسح · خلط · ترتيب · إظهار الحل | verbal nouns, as Arabic interfaces; game moves as imperative («خذ 1») |
+
+### ar-8 mathegy8-ar
+
+Decided in mathegy8-ar (31.12.2026); widget words in js/buch-ar/{gy8,funktionen,lgs,spiele,stochastik}.js (ar-8).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Term (GY 8, with variables) · Teilterm · Rechenbaum · Knoten | المقدار الجبري · المقدار الجزئي · شجرة الحساب · عقدة | §3; the widget termbaum8 is block ar-5 |
+| Platzhalter · Unbekannte · Veränderliche (roles of a variable) | رمز عام · مجهول · كمية متغيّرة | |
+| zusammenfassen · ausmultiplizieren · ausklammern · gleichartige Glieder | جمع الحدود المتشابهة · فك الأقواس · إخراج العامل المشترك · حدود متشابهة | §3 |
+| Binom · binomische Formeln · 1./2./3. Formel | ذات الحدّين · المتطابقات الشهيرة · المتطابقة الأولى/الثانية/الثالثة | §3 |
+| Äquivalenzumformung · Lösungsmenge $L$ · wahre / falsche Aussage | تحويل متكافئ · مجموعة الحل $L$ · عبارة صحيحة / خاطئة | |
+| Ungleichung · Zeichen dreht sich um | متباينة · تنقلب الإشارة | |
+| Ergebnismenge $\Omega$ · Ergebnis · Ereignis · sicheres / unmögliches Ereignis | فضاء النواتج · ناتج · حدث · الحدث المؤكّد / المستحيل | |
+| Vereinigung · Durchschnitt · Differenz (Mengen) · unvereinbar · Venn-Diagramm | الاتحاد · التقاطع · الفرق · متنافيان · مخطط فن | |
+| absolute / relative Häufigkeit · Versuch (one run) | التكرار المطلق / النسبي · محاولة | as mathe6-ar |
+| Laplace-Versuch · günstige Ergebnisse | تجربة لابلاس · النواتج الملائمة | |
+| Münze: Wappen · Zahl (letters W, Z kept in TeX) | الصورة · الكتابة | as ar-3 |
+| Urne · Kugel · mit / ohne Zurücklegen · Zug | صندوق · كرة · مع الإرجاع / دون إرجاع · سحبة | |
+| Pfadregeln: Produktregel · Summenregel · Baumdiagramm · Pfad · Ast | قاعدة الضرب · قاعدة الجمع · المخطط الشجري · مسار · غصن | |
+| Variation · Permutation · Kombination (mit/ohne Wiederholung) · Fakultät $4!$ | ترتيبة · تبديلة · توفيقة (مع التكرار / دون تكرار) · مضروب | |
+| Zufallsgröße · Stabdiagramm · Augenzahl · Augensumme | المتغيّر العشوائي · مخطط الأعمدة · عدد النقاط · مجموع النقاط | |
+| Funktion · eindeutig · Senkrechten-Test · Funktionswert · Zuordnungsvorschrift | الدالة · وحيد القيمة · اختبار المستقيم الرأسي · قيمة الدالة · قاعدة التقابل | §5 |
+| Definitionsbereich $D$ · Wertebereich $W$ · Monotonie · steigend / fallend | المجال · المدى · الاطّراد · متزايدة / متناقصة | §5 |
+| Hochpunkt · Tiefpunkt · Extrema · punktsymmetrisch zum Ursprung · achsensymmetrisch zur y-Achse | نقطة عظمى · نقطة صغرى · القيم القصوى · متماثلة حول نقطة الأصل · متماثلة حول محور y | |
+| Anstieg / Steigung · y-Achsenabschnitt · Steigungsdreieck · Differenzenquotient | الميل · المقطع الصادي · مثلث الميل · معدل التغيّر المتوسط | §5 |
+| Regressionsgerade · Methode der kleinsten Quadrate · Messreihe · Bestimmtheitsmaß | مستقيم الانحدار · طريقة المربعات الصغرى · سلسلة القياسات · معامل التحديد | |
+| LGS · Einsetzungs- / Gleichsetzungs- / Additionsverfahren · Lösbarkeit | نظام معادلات خطية · طريقة التعويض / المساواة / الحذف بالجمع · قابلية الحل | §3 |
+| schneidend · parallel · identisch · orthogonal (two lines) | متقاطعان · متوازيان · منطبقان · متعامدان | |
+| zentrische Streckung · Streckzentrum · Streckfaktor · Bildpunkt | التحاكي · مركز التحاكي · معامل التحاكي · نقطة الصورة | «معامل» not «نسبة»: نسبة is Verhältnis |
+| winkeltreu · geradentreu · parallelentreu | يحافظ على الزوايا · على الاستقامة · على التوازي | |
+| Strahlensätze | مبرهنات طاليس (النسب) | §4 |
+| Hauptähnlichkeitssatz · Hilfsfigur · Försterdreieck · Daumensprung | مبرهنة التشابه الأساسية · شكل مساعد · مثلث حارس الغابة · قفزة الإبهام | |
+| Vorwärts- / Rückwärtsarbeiten · Lösungsplan · Teilziel | العمل إلى الأمام / إلى الخلف · خطة الحل · هدف جزئي | |
+| strukturgleich · Monte-Carlo-Methode · Ziegenproblem · Sammelbild · Tüte | مماثل في البنية · طريقة مونت كارلو · مسألة الماعز · بطاقة · كيس | |
+| DGS (Geometriesoftware) · Tabellenkalkulation | برمجيات الهندسة · جداول البيانات | |
+| Rückblick (section) | ملخّص | as the brief (the pilot books differ: mathegy5-ar/mathe6-ar say مراجعة) |
+| Mia · Lena · Tom · Tim · Lisa · Jonas · Ben · Max | ميا · لينا · توم · تيم · ليزا · يوناس · بن · ماكس | |
