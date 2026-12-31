@@ -145,6 +145,25 @@ the end of this file. A term not here: take the one of the Jordanian/Saudi books
 | Größe (a quantity: length, mass, time) | الكمية | المقدار (that is the Term: المقدار الجبري) |
 | Lerneinheit 2 → (link in Auftakt) | ← الدرس 2 | |
 
+Unified in all finished books (31.12.2026, branch `ar-unify`, after round 4; the blocks below may still name the old
+word – this table wins):
+
+| German | Arabic | instead of |
+|---|---|---|
+| Parameter (of a function, a Schar, a line or plane, a distribution, an LGS) | المعلَمة (pl. المعلَمات, dual المعلَمتان); "ohne Parameter" = دون معلَمة | الوسيط / الوسطاء / الوسائط – الوسيط is the Median |
+| Parameterform · Parametergleichung · parameterfreie Form | الصيغة الوسيطية · المعادلة الوسيطية · الصيغة غير الوسيطية | (kept: the name of the form) |
+| Median | الوسيط | – (Zwischenprodukt / Zwischenergebnis stay منتج وسيط / نتيجة وسيطة) |
+| Leistungskurs · Grundkurs | المقرّر المتقدّم · المقرّر الأساسي («تُدرَّس الرياضيات بمقرّرين») | المساق المتقدّم / الأساسي, المستوى الأساسي / المتقدّم |
+| Ergebnismenge Ω | فضاء العيّنة | فضاء النواتج |
+| Wachstumsfaktor | معامل النمو | عامل النمو |
+| Spannvektoren (one: Spannvektor) | متّجها الاتجاه (متّجه الاتجاه الثاني) | المتّجهان المولّدان, متّجها الامتداد |
+| Steckbriefaufgabe · Steckbrief (task type, titles, widget titles) | تحديد الدالة من شروطها | بطاقة الشروط, إيجاد الدوال من الشروط, … من خصائصها; an explaining sentence may say بطاقة. The Steckbrief of a function class (GY 10 lb4-4, a profile) stays بطاقة التعريف |
+| Vielfachheit (of a zero or a pole) | رتبة التكرار (the word of the ganzrational widget) | التضاعف, تكرار الصفر |
+| Permutation · Variation · Kombination | التبديل · الترتيب · التوفيق (pl. التباديل · الترتيبات · التوافيق); $\binom{n}{k}$ is read «توافيق $k$ من $n$» | تبديلة · ترتيبة · توفيقة |
+| Differenzenquotient · Differentialquotient | معدل التغيّر المتوسط · معدل التغيّر اللحظي; where the rate stands beside the quotient: حاصل قسمة الفروق · حاصل القسمة التفاضلي | خارج قسمة الفروق · خارج القسمة التفاضلي |
+| tuple, row vector, matrix type in TeX | `$(3;\ 1;\ 1)$` like the points (a comma between Arabic-Indic digits reads as the decimal comma) | `$(3, 1, 1)$` |
+| graph labels (`data-labels`) | Arabic, short (they start at `data-lat` and run off a 390 px canvas when long) | German words |
+
 ## Blocks of the books (each translator adds the terms she decided, with a reason when it is not obvious)
 
 ### ar-1 mathe5-ar
