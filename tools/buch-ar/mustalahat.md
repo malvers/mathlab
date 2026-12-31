@@ -860,3 +860,20 @@ mathe12-ar (same chapters, Grundkurs) and mathegy11lk-ar / mathegy12lk-ar. Widge
 | dreiseitige Pyramide · Seitenhalbierende · Schwerpunkt | هرم ثلاثي القاعدة · القطعة المتوسّطة · مركز الثقل | |
 | Lückenschluss (graph label) | سدّ الفجوة | |
 | row vectors in the chapter TeX | $(t;\ 2;\ -1)$ | as ar-21 |
+
+### ar-23 mathe13lk-ar
+
+Decided in mathe13lk-ar, first half (31.12.2026, Berufliches Gymnasium 13, Leistungskurs: start page, lb3-1 … wp1-1). The
+sentences of mathe13-ar (ar-21) and mathegy12lk-ar (ar-18) were taken wherever the German is the same; their terms hold here.
+No widget words (block prs-23 of the Dari files is empty).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Leistungskurs · Jahrgangsstufe 13 · Wahlpflicht 1 / 2 | المقرّر المتقدّم · الصف الثالث عشر · الاختياري الإلزامي 1 / 2 | chapter numbers W1.1 … W2.3 kept as in German |
+| Nachweis (einer Stammfunktion) · nachweisen | الإثبات · أثبِت (بالاشتقاق) | as mathe13-ar lb3-1 |
+| Integrand | الدالة المكامَلة | the longer form of ar-14; المكامَل (ar-15) is the same word |
+| Koordinatengleichung | الصيغة الإحداثية | as ar-21 (mathe13-ar wp1-2, which the second half reuses), not المعادلة الإحداثية of ar-20 |
+| Verschiebungssatz (Varianz) · Ebenenbüschel | مبرهنة الإزاحة · حزمة مستويات | |
+| Leontief-Modell · Populationsmodelle | نموذج ليونتيف · نماذج تطوّر الجماعات الحيوية | start page and description only; the chapters W2.x are ar-23b |
+| Tabellenkalkulation: NORM.VERT, NORM.INV, MITTELWERT, VAR.S, STABW.S | the German Excel names in `<code>`, «بأسماء النسخة الألمانية من البرنامج» | as ar-11 |
+| row vectors in the chapter TeX | $(3;\ 4;\ 6)$ | as ar-21 |

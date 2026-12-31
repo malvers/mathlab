@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 13 المقرّر المتقدّم · الفصل 5.2 · اختبارات الدلالة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الاختبارات أحادية الطرف وثنائية الطرف، منطقة الرفض، الخطأ من النوع الأول والثاني، الثقة الإحصائية. الفصل 5.2 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 13 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 13 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 5.2 · مجال التعلّم 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 5.2 · مجال التعلّم 5 · ديسمبر · يناير</p>
+            <h1>اختبارات الدلالة</h1>
+            <p class="b-hero-lead">قطعة نقدية تُظهر الصورة 33 مرة في 50 رمية. هل هي مغشوشة، أم كانت مصادفة؟ دواء يشفي في دراسة 72 من 100 مريض، والدواء القديم 60٪ فقط. فهل مفعوله أفضل حقًا؟ <b>اختبار الدلالة</b> يتخذ مثل هذه القرارات وفق قاعدة ثابتة، ويخبرك بالضبط كم مرة نخطئ في ذلك.</p>
+            <div class="b-chips"><span class="b-chip">10 حصص</span><span class="b-chip">درسان</span><span class="b-chip">القرار في ظل عدم اليقين</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="50" data-p="0.5" data-lo="32" data-hi="50" data-step="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تصوغ <b>فرضية العدم</b> و<b>الفرضية البديلة</b>، وأن تحدّد متغيّر الاختبار و<b>مستوى الدلالة</b></li>
+                <li>أن توجد <b>منطقة الرفض</b> و<b>القيمة الحرجة</b> وأن تضع <b>قاعدة القرار</b></li>
+                <li>أن تُجري اختبارات <b>أحادية الطرف</b> و<b>ثنائية الطرف</b>، وبـ CAS أيضًا</li>
+                <li>التمييز بين <b>الخطأ من النوع الأول والخطأ من النوع الثاني</b>، وحساب الخطأ من النوع الثاني، وتفسير <b>الثقة الإحصائية</b></li>
+                <li><b>تخطيط</b> الاختبارات بنفسك، أيضًا بالتقريب بالتوزيع الطبيعي</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">استعداد: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="25" data-ph="μ ="><p class="b-q-text">ما القيمة المتوقعة لعدد مرات ظهور الصورة في 50 رمية لقطعة نقدية عادلة؟</p><div class="b-sol"><p>25</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$P(X \ge 32)$ يساوي …</p>
+                <div class="b-mc"><button>$1 - P(X \le 32)$</button><button>$P(X \le 31)$</button><button>$1 - P(X \le 31)$</button></div>
+                <div class="b-sol"><p>الحدث المتمّم لـ «32 على الأقل» هو «31 على الأكثر».</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="بالمئة"><p class="b-q-text">كم بالمئة هي 0,05؟</p><div class="b-sol"><p>5٪</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">متى تكون مغشوشة؟</div>
+            <div class="b-text"><p>تُرمى قطعة نقدية 50 مرة. تريدون أن تقرّروا هل تفضّل الصورة.</p>
+                <ul><li>ابتداءً من كم صورة تقولون «مغشوشة»؟ اتفقوا على عدد.</li><li>كم مرة ستتّهمون بذلك قطعة عادلة ظلمًا؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">نوعان من الخطأ</div>
+            <div class="b-text"><p>اختبار كورونا، وجهاز إنذار الدخان، والمحكمة: كلها يمكن أن تخطئ بطريقتين مختلفتين.</p>
+                <ul><li>صِفوا الخطأين في كل مثال. أيّهما أسوأ في كل مرة؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">حجر النرد العادل</div>
+            <div class="b-text"><p>يُرمى حجر نرد 120 مرة، ويظهر العدد ستة 28 مرة.</p>
+                <ul><li>كم ستة تتوقّعون؟ هل 28 مثير للشك؟</li><li>وهل 8 مثير للشك أيضًا؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="اختبارات الدلالة أحادية الطرف" data-toc-k="1" data-toc-short="1 أحادي الطرف">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">1</span>اختبارات الدلالة أحادية الطرف</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>يقول خبّاز: $10\,\%$ على الأكثر من أرغفتي صغيرة أكثر من اللازم. وتظنّ زبونة أن النسبة أكبر، فتزن 50 رغيفًا. وحتى لو كان الخبّاز محقًّا، قد يكون بينها مصادفةً أكثر من 5 أرغفة صغيرة. فابتداءً من كم رغيفًا يحقّ لها أن تعترض عليه دون أن تخطئ كثيرًا؟ والقاعدة لذلك يجب أن تحدّدها <b>قبل</b> أن تزن.</p></div></div>
+            <div class="b-text"><p>نختبر <b>فرضية العدم</b> $H_0\colon p = 0{,}1$ مقابل الظنّ $H_1\colon p > 0{,}1$. و<b>متغيّر الاختبار</b> $X$ يعدّ الأرغفة الصغيرة. إذا صحّت $H_0$ كان لـ $X$ توزيع ذي الحدين مع $n = 50$ و$p = 0{,}1$. والقيم الكبيرة لـ $X$ تتحدّث ضد $H_0$: فـ<b>منطقة الرفض</b> تقع على اليمين. ونختارها بحيث لا تُصاب، إذا كانت $H_0$ صحيحة، إلا باحتمال $\alpha$ على الأكثر، وهو <b>مستوى الدلالة</b>.</p>
+                <p>قد يخطئ الاختبار بطريقتين: تُرفض $H_0$ مع أنها صحيحة (<b>خطأ من النوع الأول</b>، احتماله $\alpha$ على الأكثر)، أو تُقبل $H_0$ مع أنها خاطئة (<b>خطأ من النوع الثاني</b>).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · اختبار الدلالة أحادي الطرف</div>
+                <div class="b-text">
+                    <p>1. حدّد $H_0\colon p = p_0$ والاتجاه. 2. متغيّر الاختبار $X$، وتوزيعه تحت $H_0$ ذو الحدين مع $n$ و$p_0$. 3. اختر مستوى الدلالة $\alpha$.</p>
+                    <p>4. <b>من اليمين:</b> $K = \{k;\ \ldots;\ n\}$ مع أصغر $k$ يحقّق $P(X \ge k) \le \alpha$. <b>من اليسار:</b> $K = \{0;\ \ldots;\ k\}$ مع أكبر $k$ يحقّق $P(X \le k) \le \alpha$. ويُسمّى $k$ <b>القيمة الحرجة</b>.</p>
+                    <p>5. <b>قاعدة القرار:</b> إذا وقعت نتيجة العيّنة في $K$ رُفضت $H_0$، وإلا فلا.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>عدم الرفض لا يعني الإثبات:</b> إذا لم تقع النتيجة في $K$، فالبيانات لا تكفي فقط لدحض $H_0$.</p>
+            <p class="b-note"><b>في الحاسبة:</b> كثير من الأجهزة لا تعرف إلا $P(X \le k)$. وعندئذٍ $P(X \ge k) = 1 - P(X \le k - 1)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · اختبار الدلالة</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط $n$ و$p_0$ والاتجاه و$\alpha$. بالأحمر منطقة الرفض. أظهِر الخطأ من النوع الثاني وغيّر $p$ الحقيقي: كم مرة يغفل الاختبار عن أن $H_0$ خاطئة؟</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · من اليمين: الخبّاز</div>
+            <div class="b-text"><p>$n = 50$، $H_0\colon p = 0{,}1$، $H_1\colon p > 0{,}1$، $\alpha = 5\,\%$. معلوم أن $P(X \ge 9) \approx 0{,}058$ و$P(X \ge 10) \approx 0{,}025$. تجد الزبونة 9 أرغفة صغيرة.</p></div>
+            <div class="b-sol"><p>$k = 9$ صغير جدًا ($0{,}058 > 0{,}05$)، و$k = 10$ مناسب: <span class="b-res">$K = \{10;\ \ldots;\ 50\}$</span>.</p>
+                <p>العدد 9 لا يقع في $K$: لا تُرفض $H_0$. فالبيانات لا تكفي للاعتراض على الخبّاز.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · من اليسار: البذور</div>
+            <div class="b-text"><p>يَعِد تاجر بأن $90\,\%$ على الأقل من البذور تنبت. يزرع بستاني 100 بذرة. $H_0\colon p = 0{,}9$، $H_1\colon p < 0{,}9$، $\alpha = 5\,\%$، مع $P(X \le 84) \approx 0{,}040$ و$P(X \le 85) \approx 0{,}073$.</p></div>
+            <div class="b-sol"><p>منطقة الرفض على اليسار: أكبر $k$ يحقّق $P(X \le k) \le 0{,}05$ هو 84.</p>
+                <p><span class="b-res">$K = \{0;\ \ldots;\ 84\}$</span>: إذا نبتت 84 بذرة على الأكثر، اعترض البستاني على التاجر.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اذكر $H_0$ و$H_1$ ونوع الاختبار. أ) يُفترض أن يكون دواء جديد أفضل من القديم الذي نسبة الشفاء به $70\,\%$. ب) يضمن مورّد $3\,\%$ على الأكثر من القطع المعطوبة، والمشترية تشكّ في ذلك. ج) يدّعي حزب أن نسبة التأييد له $30\,\%$ على الأقل.</p></div>
+            <div class="b-sol"><p>أ) $H_0\colon p = 0{,}7$، $H_1\colon p > 0{,}7$، من اليمين &nbsp; ب) $H_0\colon p = 0{,}03$، $H_1\colon p > 0{,}03$، من اليمين &nbsp; ج) $H_0\colon p = 0{,}3$، $H_1\colon p < 0{,}3$، من اليسار</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تُرمى قطعة نقدية 30 مرة. ويُختبر من اليمين هل تُظهر «الكتابة» أكثر من اللازم: $H_0\colon p = 0{,}5$، $\alpha = 5\,\%$. معلوم أن $P(X \ge 19) \approx 0{,}100$ و$P(X \ge 20) \approx 0{,}049$. أوجد $K$.</p></div>
+            <div class="b-sol"><p>$K = \{20;\ \ldots;\ 30\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>في اختبار الخبّاز ($K = \{10;\ \ldots;\ 50\}$) تكون $20\,\%$ من الأرغفة في الحقيقة صغيرة أكثر من اللازم. ما احتمال ألّا تلاحظ الزبونة ذلك؟ معلوم أن $P(X \le 9) \approx 0{,}444$ عند $n = 50$، $p = 0{,}2$.</p></div>
+            <div class="b-sol"><p>خطأ من النوع الثاني: النتيجة لا تقع في $K$، إذن $P(X \le 9) \approx 44\,\%$. فكل فحص ثانٍ تقريبًا يغفل عن الخبّاز السيئ.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>في اختبار البذور تنبت أ) 86 بذرة، ب) 83 بذرة. صُغ القرار بالكلمات في كل حالة.</p></div>
+            <div class="b-sol"><p>أ) $86 \notin K$: لا يُرفض ما يقوله التاجر. ب) $83 \in K$: عند المستوى $5\,\%$ تتحدّث النتيجة دلاليًا ضد نسبة إنبات $90\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>تزن الزبونة الآن 100 رغيف. عند $n = 100$، $p = 0{,}1$ يكون $P(X \ge 15) \approx 0{,}073$ و$P(X \ge 16) \approx 0{,}040$؛ وعند $p = 0{,}2$ يكون $P(X \le 15) \approx 0{,}129$. أوجد $K$ والخطأ من النوع الثاني عند $p = 0{,}2$. ماذا يفيد حجم العيّنة الأكبر؟</p></div>
+            <div class="b-sol"><p>$K = \{16;\ \ldots;\ 100\}$، والخطأ من النوع الثاني $\approx 13\,\%$ بدلًا من $44\,\%$. <span class="b-res">البيانات الأكثر تجعل الاختبار أحدّ</span>، مع $\alpha$ نفسها.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="10" data-ph="k ="><p class="b-q-text">ما القيمة الحرجة في اختبار الخبّاز ($n = 50$، $\alpha = 5\,\%$)؟</p><div class="b-sol"><p>$P(X \ge 10) \approx 0{,}025$</p></div></div>
+        <div class="b-q" data-ans="84" data-ph="k ="><p class="b-q-text">ما أكبر عدد في منطقة الرفض لاختبار البذور؟</p><div class="b-sol"><p>$P(X \le 84) \approx 0{,}040$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">الخطأ من النوع الأول يعني …</p><div class="b-mc"><button>تُقبل $H_0$ مع أنها خاطئة.</button><button>تُرفض $H_0$ مع أنها صحيحة.</button><button>أخطأنا في الحساب.</button></div><div class="b-sol"><p>احتماله $\alpha$ على الأكثر.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الاختبارات ثنائية الطرف" data-toc-k="2" data-toc-short="2 ثنائي الطرف">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">5 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>الاختبارات ثنائية الطرف والثقة الإحصائية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>هل القطعة النقدية عادلة؟ المثير للشك هو ظهور «الكتابة» <b>أكثر من اللازم</b>، وكذلك <b>أقل من اللازم</b>. لذلك تتكوّن منطقة الرفض من جزأين، واحد على اليسار وآخر على اليمين. وحتى لا يخطئ الاختبار إجمالًا إلا باحتمال $\alpha$ على الأكثر، يأخذ كل طرف $\tfrac{\alpha}{2}$ على الأكثر.</p></div></div>
+            <div class="b-text"><p>إذا رُفضت $H_0$ قلنا: النتيجة <b>دالّة إحصائيًا</b> عند المستوى $\alpha$. وهذا يعني فقط: لو كانت $H_0$ صحيحة لكانت نتيجة متطرّفة إلى هذا الحد نادرة. ولا يعني <b>أبدًا</b> أن $H_0$ خاطئة باحتمال $1 - \alpha$، ولا أن الفرق كبير أو مهم. ومدى قدرة الاختبار على كشف فرضية خاطئة يتعلّق بـ $p$ الحقيقي وبحجم العيّنة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الاختبار ثنائي الطرف</div>
+                <div class="b-text">
+                    <p>$H_0\colon p = p_0$، $H_1\colon p \neq p_0$. منطقة الرفض $K = \{0;\ \ldots;\ k_l\} \cup \{k_r;\ \ldots;\ n\}$ مع</p>
+                    <p>أكبر $k_l$ يحقّق $P(X \le k_l) \le \tfrac{\alpha}{2}$، وأصغر $k_r$ يحقّق $P(X \ge k_r) \le \tfrac{\alpha}{2}$.</p>
+                    <p><b>دالّة إحصائيًا</b> تعني: لو كانت $H_0$ صحيحة لما وقعت النتيجة في $K$ إلا باحتمال $\alpha$ على الأكثر.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الاتجاه مهم:</b> من يعرف مسبقًا في أيّ اتجاه يبحث، يختبر من طرف واحد ويكشف الانحرافات في هذا الاتجاه بسهولة أكبر.</p>
+            <p class="b-note"><b>باستعمال CAS:</b> استدعِ جدول توزيع ذي الحدين التراكمي واقرأ الحدّين $k_l$ و$k_r$؛ والجزء التفاعلي في الأسفل يحسب الشيء نفسه.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · توزيع ذي الحدين التراكمي</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط $n = 100$ و$p = 0{,}5$ واختر $P(X \le k)$. ابحث عن أكبر $k$ يكون عنده الاحتمال 0,025 على الأكثر.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · هل القطعة النقدية عادلة؟</div>
+            <div class="b-text"><p>$n = 100$، $H_0\colon p = 0{,}5$، $H_1\colon p \neq 0{,}5$، $\alpha = 5\,\%$. معلوم أن $P(X \le 39) \approx 0{,}018$ و$P(X \le 40) \approx 0{,}028$.</p></div>
+            <div class="b-sol"><p>اليسار: $k_l = 39$. وبسبب التماثل يكون على اليمين $k_r = 61$.</p>
+                <p><span class="b-res">$K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$</span>. والخطأ من النوع الأول لا يتجاوز في الحقيقة $2 \cdot 0{,}0176 \approx 3{,}5\,\%$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · إذا كانت القطعة النقدية مغشوشة</div>
+            <div class="b-text"><p>في الحقيقة تُظهر القطعة «الكتابة» باحتمال $p = 0{,}6$. ما احتمال ألّا يكشف الاختبار ذلك؟</p></div>
+            <div class="b-sol"><p>الخطأ من النوع الثاني: $P(40 \le X \le 60)$ عند $p = 0{,}6$ $\approx 0{,}54$.</p>
+                <p><span class="b-res">في أكثر من نصف الحالات تبقى القطعة غير مكتشَفة.</span> وعند $p = 0{,}7$ لا يتجاوز ذلك نحو $2\,\%$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>علّل لماذا نختبر عدالة قطعة نقدية من الطرفين، أما فعالية دواء جديد فمن طرف واحد.</p></div>
+            <div class="b-sol"><p>في القطعة النقدية تكون الانحرافات في الاتجاهين مثيرة للشك. أما في الدواء فلا يهمّ إلا هل هو أفضل.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 50$، $H_0\colon p = 0{,}5$، من الطرفين، $\alpha = 5\,\%$. معلوم أن $P(X \le 17) \approx 0{,}016$ و$P(X \le 18) \approx 0{,}033$. أوجد $K$.</p></div>
+            <div class="b-sol"><p>$k_l = 17$، وبالتماثل $k_r = 33$: $K = \{0;\ \ldots;\ 17\} \cup \{33;\ \ldots;\ 50\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يُرمى حجر نرد 120 مرة ويُختبر من الطرفين احتمال ظهور الستّة، $\alpha = 5\,\%$. معلوم أن $P(X \le 11) \approx 0{,}014$، $P(X \le 12) \approx 0{,}028$، $P(X \ge 28) \approx 0{,}037$، $P(X \ge 29) \approx 0{,}022$. أوجد $K$. وما القرار عند 27 ستّة؟</p></div>
+            <div class="b-sol"><p>$K = \{0;\ \ldots;\ 11\} \cup \{29;\ \ldots;\ 120\}$. $27 \notin K$: لا تُرفض $H_0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>صحيح أم خطأ؟ أ) النتيجة دالّة إحصائيًا، إذن $H_0$ خاطئة باحتمال $95\,\%$. ب) إذا لم تُرفض $H_0$ فهي مُثبتة. ج) $\alpha$ الأصغر يجعل الخطأ من النوع الثاني أكبر.</p></div>
+            <div class="b-sol"><p>أ) خطأ: $\alpha$ تصف سلوك الاختبار عندما تكون $H_0$ صحيحة، وليست احتمالًا لـ $H_0$. ب) خطأ. ج) صحيح، فمنطقة الرفض تصغر.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لقطعة نقدية في الحقيقة $p = 0{,}55$. وفي الاختبار ثنائي الطرف مع $\alpha = 5\,\%$ يكون الخطأ من النوع الثاني عند $n = 100$ نحو 0,86 وعند $n = 400$ نحو 0,52. فسّر الأعداد. وماذا ينتج لتخطيط اختبار؟</p></div>
+            <div class="b-sol"><p>الانحرافات الصغيرة تبقى في 100 رمية غير مكتشَفة تقريبًا دائمًا، وحتى في 400 رمية في كل حالة ثانية. <span class="b-res">من يريد كشف فروق صغيرة يحتاج إلى عيّنات كبيرة جدًا</span>؛ وهذا يجب تخطيطه قبل الاختبار.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="61" data-ph="k_r ="><p class="b-q-text">قطعة نقدية، $n = 100$، من الطرفين، $\alpha = 5\,\%$: ابتداءً من أيّ عدد يكون الرفض على اليمين؟</p><div class="b-sol"><p>متماثل حول 39</p></div></div>
+        <div class="b-q" data-ans="0,025" data-ph="لكل طرف"><p class="b-q-text">ما أكبر احتمال مسموح به لكل طرف من طرفي اختبار ثنائي الطرف عند $\alpha = 5\,\%$؟</p><div class="b-sol"><p>$\tfrac{\alpha}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">حجم عيّنة أكبر …</p><div class="b-mc"><button>يصغّر الخطأ من النوع الثاني مع $\alpha$ نفسها.</button><button>يكبّر الخطأ من النوع الأول.</button><button>لا يغيّر شيئًا.</button></div><div class="b-sol"><p>التمرين 15</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>لاختبار نرد بـ 60 رمية منطقة الرفض $K = \{16;\ \ldots;\ 60\}$. كم ستّة نتوقّع مع حجر نرد عادل؟ وما القرار عند 14 ستّة وعند 18 ستّة؟</p></div>
+            <div class="b-sol"><p>المتوقّع 10. عند 14 لا نرفض، وعند 18 نرفض: حجر النرد يُظهر الستّة أكثر من اللازم بدلالة إحصائية.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالصف 12:</b> احسب بصيغة برنولي $P(X \ge 9)$ عند $n = 10$ و$p = 0{,}5$. هل كنت ستعدّ قطعة نقدية مغشوشة عند 9 نجاحات من 10 ($\alpha = 5\,\%$، من اليمين)؟</p></div>
+            <div class="b-sol"><p>$P(X = 9) + P(X = 10) = \tfrac{10 + 1}{1024} \approx 0{,}011 \le 0{,}05$: نعم، دالّة إحصائيًا عند المستوى $5\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اشرح لماذا يجب تحديد منطقة الرفض <b>قبل</b> سحب العيّنة.</p></div>
+            <div class="b-sol"><p>من يضع الحدّ بعد معرفة النتيجة يستطيع أن يضعه بحيث يخرج الحكم الذي يريده. وعندئذٍ لا يعود القول عن الخطأ من النوع الأول صحيحًا.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>كانت نسبة تأييد حزب حتى الآن $40\,\%$. وبعد فضيحة يُستطلع رأي 200 شخص. خطّط اختبارًا يستطيع به الحزب أن يفحص عند $\alpha = 5\,\%$ هل انخفضت نسبته. يعطي CAS عند $n = 200$، $p = 0{,}4$: $P(X \le 68) \approx 0{,}048$ و$P(X \le 69) \approx 0{,}064$.</p></div>
+            <div class="b-sol"><p>من اليسار، $H_0\colon p = 0{,}4$، $H_1\colon p < 0{,}4$، $K = \{0;\ \ldots;\ 68\}$. إذا أراد 68 على الأكثر من المستطلَعين الـ 200 انتخاب الحزب، كان الانخفاض دالًّا إحصائيًا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 4:</b> تُرمى قطعة نقدية 1000 مرة ويُجرى اختبار ثنائي الطرف عند $\alpha = 5\,\%$. أوجد المنطقة التي يُحتفَظ فيها بـ $H_0\colon p = 0{,}5$ مستعملًا $\mu \pm 1{,}96\sigma$. وتحقّق منها بقيم CAS $P(X \le 468) \approx 0{,}0231$ و$P(X \le 469) \approx 0{,}0268$.</p></div>
+            <div class="b-sol"><p>$\mu = 500$، $\sigma \approx 15{,}81$، $1{,}96\sigma \approx 31$: يُحتفَظ بها من 469 إلى 531. التحقق: $P(X \le 468) \le 0{,}025$، لكن $P(X \le 469) > 0{,}025$، إذن $K = \{0;\ \ldots;\ 468\} \cup \{532;\ \ldots;\ 1000\}$ ✔ التقريب يصيب تمامًا.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>يدّعي مخبز أن $10\,\%$ على الأكثر من أرغفته خفيفة أكثر من اللازم. وتزن مراقِبة 400 رغيف ($\alpha = 5\,\%$، اختبار من اليمين). أوجد أصغر عدد $k$ من الأرغفة الخفيفة يحقّ لها ابتداءً منه أن تعترض، أولًا بالتقريب $k \ge \mu + 1{,}645\,\sigma + 0{,}5$، ثم باستعمال $P(X \ge 50) \approx 0{,}060$ و$P(X \ge 51) \approx 0{,}044$.</p></div>
+            <div class="b-sol"><p>$\mu = 40$، $\sigma = 6$: $k \ge 40 + 9{,}87 + 0{,}5 = 50{,}37$، إذن $k = 51$. بدقّة: $P(X \ge 51) \le 0{,}05 &lt; P(X \ge 50)$، <span class="b-res">$K = \{51;\ \ldots;\ 400\}$</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: السيدة التي تتذوّق الشاي" data-toc-k="X" data-toc-short="الشاي">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">أشهر اختبار في الإحصاء</span></div>
+    <h2>السيدة التي تتذوّق الشاي</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>يروي الإحصائي الإنجليزي رونالد أ. فيشر في كتابه عن تصميم التجارب قصة سيدة ادّعت أنها تعرف من الطعم هل صُبّ الحليب أولًا أم الشاي أولًا في الفنجان.</p>
+            <p>صمّم فيشر الاختبار هكذا: ثمانية فناجين، أربعة من كل نوع، بترتيب عشوائي. وعلى السيدة أن تتعرّف الفناجين الأربعة «الحليب أولًا». فإذا كانت تخمّن فقط، فهناك $\binom84 = 70$ اختيارًا متساوي الاحتمال، فلا تصيب الأربعة كلها إلا باحتمال $\tfrac{1}{70} \approx 1{,}4\,\%$. فإن نجحت في ذلك رفضنا فرضية العدم «إنها تخمّن فقط». وجعل فيشر من ذلك النمط الأساسي لكل اختبار دلالة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Ronald A. Fisher: The Design of Experiments. Oliver and Boyd, Edinburgh 1935، الفصل 2.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الفرضيات</h4><p>$H_0\colon p = p_0$؛ و$H_1$ تحدّد الاتجاه.</p></div>
+        <div><p>الخبّاز: $H_0\colon p = 0{,}1$، $H_1\colon p > 0{,}1$</p></div></div>
+    <div class="b-rueck"><div><h4>أحادي الطرف</h4><p>$K$ على اليمين أو اليسار مع $P(X \in K) \le \alpha$</p></div>
+        <div><p>$n = 50$: $K = \{10;\ \ldots;\ 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ثنائي الطرف</h4><p>على كل طرف $\tfrac{\alpha}{2}$ على الأكثر</p></div>
+        <div><p>قطعة نقدية، $n = 100$: $K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$</p></div></div>
+    <div class="b-rueck"><div><h4>الأخطاء</h4><p>النوع الأول: رفض $H_0$ دون حق، احتماله $\alpha$ على الأكثر؛ النوع الثاني: قبول $H_0$ دون حق</p></div>
+        <div><p>قطعة نقدية مع $p = 0{,}6$: الخطأ من النوع الثاني $\approx 54\,\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">يُراد اختبار حجر نرد: هل تظهر الستّة <b>أكثر من اللازم</b>؟ منطقة الرفض تقع …</p><div class="b-mc"><button>على اليسار</button><button>على اليمين</button><button>على الجانبين</button></div><div class="b-sol"><p>كثرة الستّات تتكلّم ضد $H_0$: اختبار من اليمين.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="k ="><p class="b-q-text">$n = 30$، $H_0\colon p = 0{,}5$، من اليمين، $\alpha = 5\,\%$، $P(X \ge 20) \approx 0{,}049$، $P(X \ge 19) \approx 0{,}100$: ما القيمة الحرجة؟</p><div class="b-sol"><p>أصغر $k$ يحقّق $P(X \ge k) \le 0{,}05$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">«لا تُرفض $H_0$» تعني …</p><div class="b-mc"><button>$H_0$ مُثبتة.</button><button>$H_0$ خاطئة.</button><button>البيانات لا تكفي ضد $H_0$.</button></div><div class="b-sol"><p>ليس إثباتًا</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="51" data-ph="k ="><p class="b-q-text">المخبز: $n = 400$، $H_0\colon p = 0{,}1$، من اليمين، $\alpha = 5\,\%$، $P(X \ge 50) \approx 0{,}060$، $P(X \ge 51) \approx 0{,}044$. ما القيمة الحرجة؟</p><div class="b-sol"><p>أصغر $k$ يحقّق $P(X \ge k) \le 0{,}05$</p></div></div>
+            <div class="b-q" data-ans="0,54" data-tol="0.01" data-ph="β ≈"><p class="b-q-text">اختبار القطعة النقدية، $n = 100$، $K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$: ما الخطأ من النوع الثاني عند $p = 0{,}6$؟</p><div class="b-sol"><p>$P(40 \le X \le 60)$</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.001" data-ph="P ="><p class="b-q-text">اختبار الشاي: ما احتمال تعيين الفناجين الثمانية كلها صحيحًا بالتخمين؟</p><div class="b-sol"><p>$\binom84 = 70$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-signifikanztest.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الاختبارات أحادية الطرف</span><span class="b-lab-what">الفرضيات، منطقة الرفض، الأخطاء</span></span></a> <a class="b-lab" href="../../mathetestgy12lk-zweiseitige-tests.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الاختبارات ثنائية الطرف</span><span class="b-lab-what">الثقة الإحصائية</span></span></a> <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">توزيع ذي الحدين مباشرةً</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 13، المقرّر المتقدّم · مجال التعلّم 5 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-ar/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-ar/gy12.js"></script>
+</body>
+</html>
