@@ -235,8 +235,9 @@ window.BuchAR && BuchAR.add('os8', {
                     .replace(/\\,\\ell(?![A-Za-z])/g, '\\,\\text{ل' + LRM + '}')],
                 // stromos8: the money of the result leaves the formula ("<b>دفعة إضافية</b>: $126{,}00$ يورو")
                 [/(<b>(?:Nachzahlung|Guthaben)<\/b>: \$[^$]*?)\\,\\text\{€\}\$/g, (m, a) => a + '$ يورو'],
-                // the value of a slider ("3 cm", "4,2 m", "2500 kWh", "37 mm") stays on one line: no-break space before the unit
-                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + U[u].replace(/ /g, '\u00a0')],
+                // the value of a slider ("3 cm", "4,2 m", "2500 kWh", "37 mm") stays on one line: no-break space before the unit;
+                // kWh as «ك.و.س», the short form of the Arab electricity bills (the long one runs into the slider track)
+                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + (u === 'kWh' ? 'ك.و.س' : U[u])],
                 // the labels in the pictures of raumos8 and reifenos8: "a = 4,2 m", "d = 696 mm", "37 mm"
                 [/(<text[^>]*>)([^<]*?\d) (mm|cm|m)(<\/text>)/g, (m, a, t, u, b) => a + t + ' ' + U[u] + b],
             ];
