@@ -38,6 +38,8 @@ window.BuchAR && BuchAR.add('daten', {
         'absolute Häufigkeit': 'التكرار المطلق', 'relative Häufigkeit': 'التكرار النسبي', 'Häufigkeit': 'التكرار',
         'Klassenbreite': 'طول الفئة', 'Erste Klasse ab': 'الفئة الأولى تبدأ من', 'Körpergröße in cm': 'طول الجسم (سم)',
         'Histogramm der Körpergrößen': 'المدرّج التكراري لأطوال الطلاب',
+        // streuung: the whole names in the picture ("A · STADT AM MEER"): the letter after the name, no " · " (beside A it reads like ٠)
+        'A · STADT AM MEER': 'مدينة على البحر (A)', 'B · STADT IM BINNENLAND': 'مدينة بعيدة عن البحر (B)',
         // (end ar-10)
 
         // book ar-24b pruefung-ar:
