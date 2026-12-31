@@ -198,7 +198,7 @@ window.BuchFR && BuchFR.add('stochastik', {
         // book fr-4 mathefos11-fr:
         // schnelltest (the first sentence as a whole is a rule below; the pieces for tools/buch-en/check.mjs)
         ['Positiv getestet werden <b>', 'Sont testées positives <b>'],
-        ['</b> von 10 000 Personen – ', '</b> personnes sur 10 000, '],
+        ['</b> von 10 000 Personen – ', '</b> personnes sur 10 000, '],
         // ziegen
         ['Der Moderator weiß, wo das Auto steht, und öffnet Tür ', 'L’animateur sait où se trouve la voiture et ouvre la porte '],
         [': eine Ziege. Bleibst du oder wechselst du?', ' : une chèvre. Tu gardes ta porte ou tu changes ?'],

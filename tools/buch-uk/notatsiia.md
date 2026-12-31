@@ -30,7 +30,7 @@ as the model), while the mathematics, the tasks and the answers stay exactly tho
 | What | German book | Ukrainian edition |
 |---|---|---|
 | decimal | `0{,}5`, 1,5 | the same: `0{,}5`, 1,5 (decimal comma) |
-| thousands | 10.000 / `10\,000` | 10 000, `10\,000` (a thin space - in the text the narrow no-break space U+202F, all pages aligned 30.12.2026; four digits without one: 2500) |
+| thousands | 10.000 / `10\,000` | 10 000, `10\,000` (a thin space - in the text the narrow no-break space U+202F, all pages aligned 30.12.2026, the widgets through the POST rule of js/buch-uk.js 31.12.2026; four digits without one: 2500) |
 | percent | 30 %, `30\,\%` | the same: 30 %, `30\,\%` |
 | list of numbers, roots | 2; 3 | 2; 3 (semicolon: "Відповідь: −2; 3", {1; 2; 3}) |
 | money | 2 €, 1,50 € | the same: 2 €, 1,50 € (євро, цент); never convert to гривні |

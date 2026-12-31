@@ -23,7 +23,7 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         'Personen $n$': 'Кількість осіб $n$',
         'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'Ймовірність принаймні двох однакових днів народження залежно від кількості осіб',
         // umkehrbaum (lb4-2): Baumdiagramm = дерево ймовірностей, umgekehrter Baum = обернене дерево, natürliche Häufigkeiten = природні частоти
-        'Dieses Bild braucht js/buch-stochastik.js.': 'Для цього рисунка потрібен js/buch-stochastik.js.', 'von 10 000': 'із 10 000',
+        'Dieses Bild braucht js/buch-stochastik.js.': 'Для цього рисунка потрібен js/buch-stochastik.js.', 'von 10 000': 'із 10 000',
         'Baumdiagramm: erst A, dann B': 'Дерево ймовірностей: спочатку A, потім B', 'Umgekehrtes Baumdiagramm: erst B, dann A': 'Обернене дерево: спочатку B, потім A',
         // galton (lb4-3): Galtonbrett = дошка Гальтона, Nagelreihe = ряд цвяхів, Fach = комірка, Kugel = кулька
         'Nagelreihen $n$': 'Ряди цвяхів $n$', 'nach rechts mit $p$': 'праворуч з імовірністю $p$',

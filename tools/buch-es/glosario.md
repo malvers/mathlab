@@ -94,6 +94,7 @@ Abitur.* Gymnasium, Fachoberschule, Oberschule the same way where they appear.
   character itself; Doc/Marie 31.12.2026, Mega-Check: all pages and the dictionary sentences aligned, a normal space breaks
   the number at the end of a line), a thin space in TeX (`10\,000`). `data-ans` exactly as in the German book; the answer
   check takes "10000", "10 000" and "10.000" alike.
+  The widgets: the POST rule of the engine turns the normal space of the German widgets into U+202F (31.12.2026).
 - Percent with a space: `30 %` (RAE).
 - Points and intervals with whole numbers: `P(2, 3)`, `[a, b]`. As soon as a coordinate has a decimal comma, a
   semicolon: `P(1,5; 2)`, `[0,5; 3]`. In TeX `P(1{,}5;\, 2)`. The engine `js/buch-es.js` does this for what widgets

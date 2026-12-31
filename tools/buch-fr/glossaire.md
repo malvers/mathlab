@@ -12,7 +12,8 @@ accents kept (`CHAPITRE`, `LEÇON`, `À RETENIR`, `ŒIL`), as Orbitron draws the
 
 **French typography** (pages and dictionaries): the narrow no-break space U+202F — the character itself, not `&nbsp;` — before
 `: ; ! ?` and inside « » (since 30.12.2026, Doc/Marie, Mega-Check; until then U+00A0 - all pages, dictionaries and
-make-og/wrap.py were converted). The same before the euro sign: `5 €`, `$514$ €`, in TeX `45\,\text{€}` (31.12.2026), and
+make-og/wrap.py were converted). The same before the euro sign: `5 €`, `$514$ €`, in TeX `45\,\text{€}` (31.12.2026); the thousands of the German widgets (normal space) get U+202F from the POST
+rule of js/buch-fr.js (31.12.2026); and
 in the `<head>` (title, description: make-og keeps the no-break spaces of kapitel.js since 31.12.2026). Never inside `$…$`. Ellipsis without a space before: `Je t’écoute…`. Ordinals `11e`, `1re`, `2e`
 (plain letters, no `<sup>`: wrap.py compares the tags with the German chapter).
 
