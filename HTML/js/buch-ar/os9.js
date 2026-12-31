@@ -155,6 +155,9 @@ window.BuchAR && BuchAR.add('os9', {
                     return '$' + body + '$ ' + last;
                 }],
                 [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + pw(p)],
+                // a unit that left its formula, then " · " and the next formula (spitzkoerper "… سم² · $M = … 188{,}5$"): right to left
+                // the dot stands beside the last digits of the next formula and reads like the Arabic zero ٠ - the Arabic comma instead
+                [/\$ (مم|سم|دسم|كم|م)([²³]?) · \$/g, '$ $1$2، $'],
             ];
         })(),
         // (end ar-9)
