@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 2.6 章 · 由条件求函数与最值问题 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="由已知条件确定函数，找出最优解。第 2.6 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.6 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.6 章 · 学习领域 2 · 4月 · 5月</p>
+            <h1>由条件求函数与最值问题</h1>
+            <p class="b-hero-lead">现在，微分学成了解决问题的工具。一条道路要平滑地、不带折角地接到另一条道路上：哪个函数能描述这段连接路段？用一张纸板要做成一个容积尽可能大的盒子，一个罐头要用尽可能少的铁皮。你将学习由<b>条件</b>构造函数，并在众多可能中找出<b>最优解</b>。</p>
+            <div class="b-chips"><span class="b-chip">20 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">应用 · 建模</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x*(30-2*x)*(20-2*x)"]' data-labels='["V"]' data-lat="[7.6]" data-pts="[[3.92,1056.3]]" data-x="-0.5,10.5" data-y="-100,1250" data-xl="x" data-yl="V" data-h="240" data-aria="盒子的容积函数及其最大值"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把图象的性质转化为<b>方程</b>，由已知条件确定多项式函数（<b>由条件求函数</b>，待定系数法）</li>
+                <li>求解由此得到的<b>方程组</b>，也可以借助数字工具</li>
+                <li>在<b>最值问题</b>中建立目标函数、约束条件和定义域</li>
+                <li>注意<b>端点最值</b>，并对模型作出<b>批判性的评价</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">解方程组 $x + y = 5$⁠，$x - y = -1$⁠。$x$ 等于多少？</p><div class="b-sol"><p>两式相加：$2x = 4$⁠，$x = 2$（且 $y = 3$⁠）</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">$f(x) = ax^2 + bx + c$⁠，其中 $a = 1$⁠，$b = 2$⁠，$c = 2$⁠。$f(1)$ 等于多少？</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = -x^2 + 6x$ 在何处取得最大值？</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="cm²"><p class="b-q-text">一个矩形长 6 cm，宽是长的一半。它的面积是多少？</p><div class="b-sol"><p>$6 \times 3 = 18$ cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">填补缺口</div>
+            <div class="b-text"><p>两条笔直的道路的尽头相互错开：一条止于 $(0, 0)$⁠，沿 $x$ 轴方向；另一条止于 $(4, 2)$⁠，同样是水平方向。</p>
+                <ul><li>画出一段没有折角的连接路段的草图。它必须满足哪些条件？</li><li>一共有几个条件？哪种类型的函数合适？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">做盒子</div>
+            <div class="b-text"><p>在一张 A4 纸的四个角各剪去一个同样大小的正方形，折成一个无盖的盒子。</p>
+                <ul><li>试一试不同大小的正方形。哪个盒子的容积最大？</li><li>容积取决于什么？列出一个公式。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">超市里的罐头</div>
+            <div class="b-text"><p>测量三个罐头的直径和高，计算它们的体积。</p>
+                <ul><li>在体积相同的情况下，换一种尺寸会不会更省材料？</li><li>为什么实际的罐头常常还是另一种尺寸？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="由条件求函数" data-toc-k="1" data-toc-short="1 求函数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">8 课时</span></div>
+    <h2><span class="b-no">1</span>由条件求函数：待定系数法</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>求一条经过点 $(0, 1)$⁠、$(1, 0)$ 和 $(3, 4)$ 的抛物线。设 $f(x) = ax^2 + bx + c$⁠，其中含有三个未知数。</p></div></div>
+            <div class="b-text"><p>每个点给出一个方程：$f(0) = 1 \Rightarrow c = 1$⁠；$f(1) = 0 \Rightarrow a + b + c = 0$⁠；$f(3) = 4 \Rightarrow 9a + 3b + c = 4$⁠。解这个方程组（用 11 年级学过的高斯消元法）得 $a = 1$⁠，$b = -2$⁠，$c = 1$⁠，所以 $f(x) = x^2 - 2x + 1 = (x - 1)^2$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 把条件转化为方程</div>
+                <div class="b-text">
+                    <p>$n$ 次多项式函数有 $n + 1$ 个系数，因此需要 $n + 1$ 个条件。</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th>性质</th><th>方程</th></tr>
+                        <tr><td>点 $P(x_0, y_0)$ 在图象上</td><td>$f(x_0) = y_0$</td></tr>
+                        <tr><td>在 $x_0$ 处取得极值（切线水平）</td><td>$f'(x_0) = 0$</td></tr>
+                        <tr><td>在 $x_0$ 处有拐点</td><td>$f''(x_0) = 0$</td></tr>
+                        <tr><td>在 $x_0$ 处切线的斜率为 $m$</td><td>$f'(x_0) = m$</td></tr>
+                        <tr><td>图象关于 $y$ 轴对称 / 关于原点对称</td><td>所设解析式中只含偶次项 / 奇次项</td></tr></table></div>
+                    <p>步骤：设出 $f$⁠，求出 $f'$⁠、$f''$ → 把条件转化为方程 → 解方程组 → <b>检验</b>是否满足所有条件。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>一个极大值点给出两个条件：</b>$H(2, 4)$ 意味着 $f(2) = 4$ <b>并且</b> $f'(2) = 0$⁠。</p>
+            <p class="b-note"><b>数字工具：</b>有四个或更多未知数时，值得使用计算器（解方程组功能或矩阵功能）。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 由条件确定函数</div>
+        <p class="b-help" style="margin:0 0 12px">选择一组条件，然后拖动这些点。方程组和它的解会立即随之改变。</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 极大值点与极小值点</div>
+            <div class="b-text"><p>一个三次函数的图象经过原点，有极大值点 $H(1, 2)$⁠，并且在 $x = 3$ 处取得极值。求 $f(x)$⁠。</p></div>
+            <div class="b-sol"><p>解：设 $f(x) = ax^3 + bx^2 + cx + d$⁠。$f(0) = 0 \Rightarrow d = 0$⁠；$f(1) = 2$⁠：$a + b + c = 2$⁠；$f'(1) = 0$⁠：$3a + 2b + c = 0$⁠；$f'(3) = 0$⁠：$27a + 6b + c = 0$⁠。</p>
+                <p>解得 $a = 0.5$⁠，$b = -3$⁠，$c = 4.5$⁠。<span class="b-res">$f(x) = 0.5x^3 - 3x^2 + 4.5x$</span>。检验：$f'(x) = 1.5(x - 1)(x - 3)$⁠，$f''(1) = -3 < 0$⁠。✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 利用对称性</div>
+            <div class="b-text"><p>一个四次函数的图象关于 $y$ 轴对称，纵截距为 2，并且在 $(1, 0)$ 处有极小值点。求 $f(x)$⁠。</p></div>
+            <div class="b-sol"><p>解：设 $f(x) = ax^4 + bx^2 + c$⁠。$c = 2$⁠，$f(1) = a + b + 2 = 0$⁠，$f'(1) = 4a + 2b = 0$⁠。所以 $b = -2a$⁠，$a = 2$⁠，$b = -4$⁠。<span class="b-res">$f(x) = 2x^4 - 4x^2 + 2 = 2(x^2 - 1)^2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>转化为方程：一个三次函数的图象有拐点 $W(1, 3)$⁠，纵截距为 $-1$⁠。</p></div>
+            <div class="b-sol"><p>$f(1) = 3$⁠，$f''(1) = 0$⁠，$f(0) = -1$⁠。这是三个条件，对于三次函数还少一个。</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求经过 $(0, 3)$⁠、$(1, 2)$ 和 $(2, 3)$ 的抛物线。</p></div>
+            <div class="b-sol"><p>$c = 3$⁠，$a + b = -1$⁠，$4a + 2b = 0$⁠：$a = 1$⁠，$b = -2$⁠。$f(x) = x^2 - 2x + 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>解决探究“填补缺口”：求一个三次函数，使 $f(0) = 0$⁠，$f'(0) = 0$⁠，$f(4) = 2$⁠，$f'(4) = 0$⁠。</p></div>
+            <div class="b-sol"><p>$d = 0$⁠，$c = 0$⁠；$64a + 16b = 2$⁠，$48a + 8b = 0$ ⇒ $b = -6a$⁠，$64a - 96a = 2$⁠，$a = -\tfrac{1}{16}$⁠，$b = \tfrac38$⁠。<span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>，拐点恰好位于中间的 $(2, 1)$ 处。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一个三次函数的图象关于原点对称，在 $(1, -2)$ 处有极小值点。求这个函数。</p></div>
+            <div class="b-sol"><p>设 $f(x) = ax^3 + cx$⁠。$a + c = -2$⁠，$3a + c = 0$⁠：$a = 1$⁠，$c = -3$⁠。$f(x) = x^3 - 3x$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一座桥要以抛物线拱的形式跨过一条 40 m 宽的河，拱的中间高 8 m。以河中央的水面为原点，求拱的函数解析式。拱在岸边处有多陡？</p></div>
+            <div class="b-sol"><p>由对称性：$f(x) = ax^2 + 8$⁠，$f(20) = 0 \Rightarrow a = -0.02$⁠。$f'(x) = -0.04x$⁠，$f'(-20) = 0.8$⁠：坡度为 80%，倾斜角 $\arctan 0.8 \approx 38.7°$⁠。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="个数"><p class="b-q-text">确定一个三次函数需要多少个条件？</p><div class="b-sol"><p>四个系数 $a, b, c, d$⁠。</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="个数"><p class="b-q-text">“极大值点 $H(2, 5)$⁠”给出多少个方程？</p><div class="b-sol"><p>$f(2) = 5$ 和 $f'(2) = 0$</p></div></div>
+        <div class="b-q" data-ans="-0,02" data-tol="0.0001" data-ph="a ="><p class="b-q-text">$f(x) = ax^2 + 8$ 的图象要经过 $(20, 0)$⁠。$a$ 等于多少？</p><div class="b-sol"><p>$400a = -8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="最值问题" data-toc-k="2" data-toc-short="2 优化">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">12 课时</span></div>
+    <h2><span class="b-no">2</span>最值问题</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>从一张 30 cm × 20 cm 的纸板的四个角各剪去一个边长为 $x$ 的正方形。$x$ 取多少时，做成的盒子容积最大？</p></div></div>
+            <div class="b-text"><p>盒子长 $30 - 2x$⁠，宽 $20 - 2x$⁠，高 $x$⁠。它的容积就是<b>目标函数</b> $V(x) = x(30 - 2x)(20 - 2x) = 4x^3 - 100x^2 + 600x$⁠，定义域为 $0 < x < 10$⁠。由 $V'(x) = 12x^2 - 200x + 600 = 0$ 得 $x \approx 3.92$ cm（另一个解 12.74 不在定义域内）。这时容积约为 1056 cm³。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 解最值问题</div>
+                <div class="b-text">
+                    <p><b>1. 目标函数：</b>哪个量要取最大值或最小值？为它列出公式，公式中往往含有两个变量。</p>
+                    <p><b>2. 约束条件：</b>哪些量是固定的（周长、体积、材料）？用它消去一个变量，使目标函数只含一个变量。</p>
+                    <p><b>3. 定义域</b>要根据实际情境确定。</p>
+                    <p><b>4. 极值：</b>用 $f' = 0$ 和充分条件确定，再与<b>端点处的函数值</b>比较。</p>
+                    <p><b>5. 作答：</b>结合实际情境回答，带上单位，并对模型进行批判性的检验。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>端点最值：</b>如果 $f' = 0$ 的解在定义域之外，最优解可能在定义域的端点处取得。</p>
+            <p class="b-note"><b>不用导数：</b>如果目标函数太复杂，计算机会通过巧妙的尝试来寻找最优解，例如用粒子群算法。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 优化</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个问题，用滑块寻找最优解。然后与用导数求得的解进行比较。</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 抛物线下方的矩形</div>
+            <div class="b-text"><p>在抛物线 $f(x) = 9 - x^2$ 下方有一个矩形，它的一边在 $x$ 轴上，另外两个顶点在抛物线上。矩形的面积何时最大？</p></div>
+            <div class="b-sol"><p>解：设两个顶点的横坐标为 $\pm u$⁠，则宽为 $2u$⁠，高为 $9 - u^2$⁠。$A(u) = 2u(9 - u^2) = 18u - 2u^3$⁠，$0 < u < 3$⁠。</p>
+                <p>$A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt3 \approx 1.73$⁠，$A''(u) = -12u < 0$⁠。<span class="b-res">$A_{\max} = 12\sqrt3 \approx 20.8$</span>（面积单位）。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 罐头</div>
+            <div class="b-text"><p>一个罐头的容积要求为 1 升。怎样选取尺寸，才能使所用的铁皮最少？</p></div>
+            <div class="b-sol"><p>解：约束条件 $\pi r^2 h = 1000 \Rightarrow h = \tfrac{1000}{\pi r^2}$⁠。目标函数 $O(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + \tfrac{2000}{r}$⁠。</p>
+                <p>$O'(r) = 4\pi r - \tfrac{2000}{r^2} = 0 \Rightarrow r^3 = \tfrac{500}{\pi}$⁠，$r \approx 5.42$ cm，$h \approx 10.84$ cm。<span class="b-res">答：最省材料的罐头，高度等于底面直径。</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="particleswarm" href="../../particleswarm.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">粒子群</span><span class="b-lab-what">不用导数的优化</span></span></a>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>两个数的和为 20。它们的积何时最大？</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x)$⁠，$P'(x) = 20 - 2x = 0$⁠：$x = 10$⁠，两个数都是 10，积为 100。</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>用 60 m 长的篱笆靠墙围成一个矩形（墙作为其中一边）。求最大面积。</p></div>
+            <div class="b-sol"><p>$A(x) = x(60 - 2x)$⁠，$A'(x) = 60 - 4x = 0$⁠：$x = 15$ m，靠墙的一边长 30 m，$A = 450$ m²。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>同第 7 题，但墙只有 20 m 长。有什么变化？</p></div>
+            <div class="b-sol"><p>现在必须有 $60 - 2x \le 20$⁠，即 $x \ge 20$⁠。在 $[20, 30)$ 上 $A$ 单调递减，最优解在<b>端点</b> $x = 20$ 处取得：$A = 20 \times 20 = 400$ m²。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某企业的利润为 $G(x) = -x^3 + 6x^2 + 15x - 20$（单位：千欧元；$x$ 的单位：百件，$0 \le x \le 8$⁠）。产量为多少时利润最大？</p></div>
+            <div class="b-sol"><p>$G'(x) = -3x^2 + 12x + 15 = 0 \Rightarrow x^2 - 4x - 5 = 0 \Rightarrow x = 5$⁠。$G''(5) = -18 < 0$⁠。$G(5) = 80$⁠，即产量为 500 件时利润最大，为 80 000 欧元。端点：$G(0) = -20$⁠，$G(8) = -28$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一扇窗户由一个矩形和上面的一个半圆组成，周长为 6 m。半径为多少时透光最多？</p></div>
+            <div class="b-hint"><p>宽 $2r$⁠，矩形的高 $h$⁠。周长 $2r + 2h + \pi r = 6$⁠。面积 $A = 2rh + \tfrac{\pi}{2} r^2$⁠。</p></div>
+            <div class="b-sol"><p>$h = 3 - r - \tfrac{\pi}{2} r$⁠，$A(r) = 6r - 2r^2 - \tfrac{\pi}{2} r^2$⁠，$A'(r) = 6 - (4 + \pi) r = 0$⁠：$r = \tfrac{6}{4 + \pi} \approx 0.84$ m。此时也有 $h \approx 0.84$ m：矩形的高恰好等于半径。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="450" data-ph="m²"><p class="b-q-text">用 60 m 长的篱笆靠墙围成矩形，最大面积是多少？</p><div class="b-sol"><p>$15 \times 30 = 450$ m²</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="积"><p class="b-q-text">两个正数的和为 10。它们的积最大是多少？</p><div class="b-sol"><p>$5 \times 5 = 25$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x) = 0$ 的解在定义域之外。最优解在哪里？</p>
+            <div class="b-mc"><button>不存在最优解</button><button>在定义域的一个端点处</button><button>仍在 $f'(x) = 0$ 的解处</button></div>
+            <div class="b-sol"><p>这时要比较端点处的函数值。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求顶点为 $S(2, -1)$ 且图象经过 $(0, 3)$ 的二次函数。</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 - 1$⁠，$f(0) = 4a - 1 = 3 \Rightarrow a = 1$⁠。$f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>用一张 A4 纸（29.7 cm × 21 cm）解决探究“做盒子”。$x$ 取多少最好？</p></div>
+            <div class="b-sol"><p>$V(x) = x(29.7 - 2x)(21 - 2x)$⁠，$V'(x) = 12x^2 - 202.8x + 623.7 = 0$⁠。在 $0 < x < 10.5$ 内的解：$x \approx 4.04$ cm，$V \approx 1128$ cm³。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>联系第 2.4 章：</b>不用二阶导数，说明在盒子问题中求得的确实是最大值。</p></div>
+            <div class="b-sol"><p>在端点 $x = 0$ 和 $x = 10$ 处 $V = 0$⁠，在两者之间 $V > 0$⁠。区间内部唯一使 $V' = 0$ 的点必定是最大值点。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>评价罐头的模型：实际的罐头往往比计算结果 $h = 2r$ 所给出的更高。说出模型只能部分反映现实的原因。</p></div>
+            <div class="b-sol"><p>例如：盖和底比侧面厚，或者带有卷边，这些都要耗费材料。罐头还要适合放进货架、握在手里，并适应生产机器。铁皮的价格只是成本的一部分，标签和堆放也会起作用。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：狄多问题" data-toc-k="X" data-toc-short="狄多">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">最古老的最值问题</span></div>
+    <h2>狄多问题</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>据传说，腓尼基公主狄多逃到了北非海岸。在那里，她获准买下一张牛皮所能围住的土地。她把牛皮切成一根细长的皮条，再把它铺开，使它围住尽可能多的土地。迦太基城就这样诞生了。</p>
+            <p>周长一定时，哪种形状围成的面积最大？对矩形来说，本章的计算表明：是正方形。在所有形状中，答案是<b>圆</b>；如果靠着一条笔直的海岸线，则是<b>半圆</b>。这个“等周问题”直到 19 世纪才得到完整的证明。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>维吉尔，《埃涅阿斯纪》（Aeneis），第一卷，第 365–368 行。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>由条件求函数</h4><p>$n$ 次：$n + 1$ 个条件。点 → $f(x_0) = y_0$⁠，极值 → $f'(x_0) = 0$⁠，拐点 → $f''(x_0) = 0$⁠。</p></div>
+        <div><p>填补缺口：$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>检验</h4><p>检验所有条件，也要检验极值的类型。</p></div>
+        <div><p>$f''(1) = -3 < 0$⁠：确实是极大值点</p></div></div>
+    <div class="b-rueck"><div><h4>最值问题</h4><p>目标函数、约束条件、定义域、$f' = 0$⁠、端点、作答。</p></div>
+        <div><p>盒子：$x \approx 3.92$ cm · 罐头：$h = 2r$</p></div></div>
+    <div class="b-rueck"><div><h4>端点最值</h4><p>如果 $f' = 0$ 的解在定义域之外，就由端点决定。</p></div>
+        <div><p>靠着 20 m 长的墙围篱笆：400 m²</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="3" data-ph="个数"><p class="b-q-text">确定一条抛物线需要多少个条件？</p><div class="b-sol"><p>$a$⁠、$b$⁠、$c$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">抛物线 $f(x) = ax^2 + bx + c$ 经过 $(0, 0)$⁠、$(1, 1)$ 和 $(2, 4)$⁠。$a$ 等于多少？</p><div class="b-sol"><p>这是标准抛物线：$a = 1$⁠，$b = c = 0$⁠。</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="x ="><p class="b-q-text">$x$ 取何值时，$x(20 - x)$ 最大？</p><div class="b-sol"><p>$20 - 2x = 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="1,732" data-tol="0.005" data-ph="u ="><p class="b-q-text">$f(x) = 9 - x^2$ 下方的矩形：$u$ 取何值时，$A(u) = 18u - 2u^3$ 最大？</p><div class="b-sol"><p>$u = \sqrt3 \approx 1.732$</p></div></div>
+            <div class="b-q" data-ans="80" data-ph="千欧元"><p class="b-q-text">$G(x) = -x^3 + 6x^2 + 15x - 20$⁠。最大利润是多少千欧元？</p><div class="b-sol"><p>$G(5) = 80$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">最省材料的罐头满足……</p>
+                <div class="b-mc"><button>$h = 2r$</button><button>$h = r$</button><button>$h = \pi r$</button></div>
+                <div class="b-sol"><p>高等于直径。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-extremalaufgaben.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">最值问题</span><span class="b-lab-what">目标函数与约束条件</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 12 年级 · 学习领域 2，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
