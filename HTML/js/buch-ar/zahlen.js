@@ -29,6 +29,10 @@ window.BuchAR && BuchAR.add('zahlen', {
         // (end ar-10)
 
         // book ar-17 mathefos11-ar:
+        // schaltung (exkurse): Schaltung = الدائرة الكهربائية, Schalter = المفتاح, Schalter umlegen = حرّك المفتاح, Quelle = المصدر
+        // (the battery), Lampe = المصباح (as ar-10)
+        'Schaltung': 'الدائرة الكهربائية', 'Schalter $a$ umlegen': 'حرّك المفتاح $a$', 'Schalter $b$ umlegen': 'حرّك المفتاح $b$',
+        'Schalter a': 'المفتاح a', 'Schalter b': 'المفتاح b', 'Quelle': 'المصدر',
         // (end ar-17)
     },
     phrase: [
@@ -54,6 +58,12 @@ window.BuchAR && BuchAR.add('zahlen', {
         // (end ar-10)
 
         // book ar-17 mathefos11-ar:
+        // schaltung: the aria-label of the svg (a phrase) and the line under the circuit (L is the lamp; the state by the rules)
+        ['Stromkreis mit zwei Schaltern und einer Lampe', 'دائرة كهربائية فيها مفتاحان ومصباح'], ['Term: $L = ', 'العبارة المنطقية: $L = '],
+        ['$ · jetzt: $a = ', '$، الآن: $a = '],
+        // titelbildfos11: the aria-label of the cover (a phrase, it sits inside the svg tag)
+        ['Titelbild: zwei Geraden mit Schnittpunkt, eine Parabel, eine Funktion dritten Grades mit drei Nullstellen und ein Säulendiagramm',
+            'صورة الغلاف: مستقيمان ونقطة تقاطعهما، وقطع مكافئ، ودالة من الدرجة الثالثة لها ثلاثة أصفار، ومخطط أعمدة'],
         // (end ar-17)
     ],
     rule: [
@@ -68,6 +78,9 @@ window.BuchAR && BuchAR.add('zahlen', {
         // (end ar-10)
 
         // book ar-17 mathefos11-ar:
+        // schaltung: "· jetzt: $a = 1$, $b = 0$ → Lampe <b>aus</b>" → the Arabic comma, the arrow to the left, the lamp on / off
+        [/(\$ · jetzt: \$a = \d\$), (\$b = )/g, '$1، $2'],
+        [/\$ → Lampe <b>an<\/b>/g, '$$ ← المصباح <b>مضاء</b>'], [/\$ → Lampe <b>aus<\/b>/g, '$$ ← المصباح <b>مطفأ</b>'],
         // (end ar-17)
     ]
 });

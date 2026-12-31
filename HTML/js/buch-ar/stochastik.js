@@ -72,6 +72,22 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
+        // schnelltest (FOS 11 lb2-2, GY 11 LK, BGY 11): krank / gesund = مريض / سليم (as ar-15), Sensitivität / Spezifität =
+        // الحساسية / النوعية, positiv / negativ getestet = نتيجة الاختبار إيجابية / سلبية; Anteil = النسبة
+        'Anteil der Erkrankten': 'نسبة المرضى', 'Test erkennt Kranke (Sensitivität)': 'الاختبار يكشف المرضى (الحساسية)',
+        'Test erkennt Gesunde (Spezifität)': 'الاختبار يكشف الأصحّاء (النوعية)', 'Anzahlen (von 10 000)': 'الأعداد (من 10\u00a0000)',
+        'positiv $T^+$': 'إيجابي $T^+$', 'negativ $T^-$': 'سلبي $T^-$', 'krank $K$': 'مريض $K$', 'gesund $\\overline{K}$': 'سليم $\\overline{K}$',
+        'krank': 'مريض', 'gesund': 'سليم', 'Baumdiagramm: krank oder gesund, dann Testergebnis': 'المخطط الشجري: مريض أو سليم، ثم نتيجة الاختبار',
+        // stichprobe, signifikanztest (GY 12): Stichprobe = العيّنة, Stichprobenumfang = حجم العيّنة, Grundgesamtheit = المجتمع الإحصائي,
+        // Nullhypothese = فرضية العدم, Signifikanzniveau = مستوى الدلالة, Ablehnungsbereich = منطقة الرفض, Fehler 1. / 2. Art =
+        // الخطأ من النوع الأول / الثاني, links- / rechts- / zweiseitig = من اليسار / من اليمين / ثنائي الطرف (ar-14)
+        'Anteil in der Grundgesamtheit $p$': 'النسبة في المجتمع الإحصائي $p$', 'Stichprobenumfang $n$': 'حجم العيّنة $n$',
+        'Stichproben ziehen:': 'اسحب عيّنات:', 'Verteilung der relativen Häufigkeiten vieler Stichproben': 'توزيع التكرارات النسبية لعيّنات كثيرة',
+        'Noch keine Stichprobe gezogen.': 'لم تُسحب أي عيّنة بعد.',
+        'Nullhypothese $p_0$': 'فرضية العدم $p_0$', 'Test:': 'الاختبار:', 'linksseitig': 'من اليسار', 'rechtsseitig': 'من اليمين', 'zweiseitig': 'ثنائي الطرف',
+        'Art des Tests': 'نوع الاختبار', 'Signifikanzniveau $\\alpha$:': 'مستوى الدلالة $\\alpha$:', 'Signifikanzniveau': 'مستوى الدلالة',
+        'Beobachtete Trefferzahl $k$': 'عدد النجاحات المرصود $k$', 'Fehler 2. Art zeigen: wahres $p$ =': 'أظهِر الخطأ من النوع الثاني، القيمة الحقيقية $p$ =',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'توزيع ذي الحدين بافتراض فرضية العدم مع منطقة الرفض',
         // (end ar-17)
 
         // book ar-19 mathe12-ar:
@@ -147,6 +163,18 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
+        // schnelltest: the result lines (the counts by the rule below, the share as a phrase)
+        ['Anteil der Kranken unter den positiv Getesteten: ', 'نسبة المرضى بين من كانت نتيجة اختبارهم إيجابية: '],
+        // stichprobe: the means of the samples, the theory line («،» after a formula: a "·" after a digit reads like ٠)
+        ['Mittelwert der $h$: $', 'متوسط قيم $h$: $'], ['$ · Standardabweichung der $h$: $', '$، الانحراف المعياري لقيم $h$: $'], ['Theorie: $', 'نظريًا: $'],
+        ['$. Viermal so großes $n$ halbiert die Streuung.', '$. حجم عيّنة $n$ أكبر بأربع مرات يجعل التشتّت نصف ما كان.'],
+        // signifikanztest: hypotheses, the rejection region, the decision, the error of the second kind
+        ['$ gegen $H_1\\colon ', '$ مقابل $H_1\\colon '], ['Ablehnungsbereich (rot): $', 'منطقة الرفض (بالأحمر): $'],
+        ['$ · tatsächliche Irrtumswahrscheinlichkeit $', '$، احتمال الخطأ الفعلي $'], ['Beobachtet $k = ', 'القيمة المرصودة $k = '],
+        ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>تُرفض $H_0$.</b> النتيجة دالّة إحصائيًا.'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>لا تُرفض $H_0$.</b> لكن هذا لا يثبت أن $H_0$ صحيحة.'],
+        ['Ist in Wahrheit $p = ', 'إذا كانت في الحقيقة $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (بالبنفسجي)، فإن $H_0$ تُبقى خطأً باحتمال $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ (خطأ من النوع الثاني).'],
         // (end ar-17)
 
         // book ar-19 mathe12-ar:
@@ -195,6 +223,15 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
+        // schnelltest: "Positiv getestet werden <b>690</b> von 10 000 Personen – aber nur <b>190</b> davon sind wirklich krank."
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10 000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
+            'نتيجة الاختبار إيجابية عند <b>$1</b> من 10\u00a0000 شخص – لكن <b>$2</b> منهم فقط مرضى فعلًا.'],
+        // stichprobe: "250 Stichproben vom Umfang 50 · letzte: $h = 0,32$ (gold)" (no counted noun after a changing number)
+        [/([\d\u202f\u00a0]+) Stichproben? vom Umfang (\d+) · letzte: (\$[^$]*\$) \(gold\)/g, 'عدد العيّنات: $1، حجم كل منها $2، الأخيرة: $3 (بالذهبي)'],
+        // signifikanztest: the Arabic comma between the two formulas "$n = 50$, $\alpha = 5\,\%$" (only after $n = …$)
+        [/(\$n = \d+\$), (\$\\alpha = )/g, '$1، $2'],
+        // signifikanztest: the rejection region "\{32, \ldots, 50\}" with semicolons (a comma between Arabic-Indic digits reads as a decimal comma)
+        [/\\\{(\d+), \\ldots, (\d+)\\\}/g, (m, a, b) => '\\{' + a + '; \\ldots; ' + b + '\\}'],
         // (end ar-17)
 
         // book ar-19 mathe12-ar:
