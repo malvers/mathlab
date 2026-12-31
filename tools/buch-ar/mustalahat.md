@@ -269,7 +269,7 @@ Decided in mathegy6-ar (31.12.2026); the blocks ar-2/ar-3 are followed (الكس
 | Rückführprinzip · Systematisieren · Haus der Vierecke | مبدأ الإرجاع · التصنيف · بيت الأشكال الرباعية | |
 | Drachenviereck (widget label) | الطائرة الورقية | short for «شكل الطائرة الورقية» (text): the node of vierecke6 is sized by the label length and the picture is only 340 px wide |
 | Parallelogramm (widget label) | متوازي أضلاع | as os6.js (ar-3); the text says متوازي الأضلاع |
-| Kavalierperspektive · Schrägbild · Deckfläche · Mantel · Klebelasche | المنظور الفارسي · الرسم المائل (ar-2) · القاعدة العليا · السطح الجانبي · لسان اللصق | |
+| Kavalierperspektive · Schrägbild · Deckfläche · Mantel · Klebelasche | منظور الفارس · الرسم المائل (ar-2) · القاعدة العليا · السطح الجانبي · لسان اللصق | |
 | Kreisdiagramm · Anteil · Flächenanteil · Volumenanteil | مخطط القطاعات الدائرية · الجزء · جزء المساحة · جزء الحجم | |
 | zusammengesetzte Zahl · Faktorbaum · vollkommene / befreundete Zahlen · Primzahlzwillinge | عدد مركّب · شجرة العوامل · أعداد تامّة / متحابّة · أعداد أولية توأم | ggT/kgV as ق.م.أ / م.م.أ (§2), also in the widgets |
 | Münze: Kopf · Zahl | الصورة · الكتابة | as ar-3 |
