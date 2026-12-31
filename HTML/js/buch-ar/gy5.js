@@ -310,12 +310,14 @@ window.BuchAR && BuchAR.add('gy5', {
         [/<p>Geteilt durch die Anzahl: ([^<]*)<\/p>/, (m, c) => '<p>القسمة على عدد القيم: \u2066' + c.replace(/ : /g, ' ÷ ') + '\u2069</p>'],
         // winkel5: the kinds of angle (حادة، قائمة، منفرجة، مستقيمة، منعكسة، كاملة؛ زاوية صفرية), the range of α left to right,
         // the tip for big angles, the feedback on the estimate, the aria label
+        // (the line starts with «إنها», not with the bold kind: a sentence of only <b>, an isolate and signs would find no
+        // Arabic letter for its direction and run left to right)
         ...(() => {
             const K = { 'Nullwinkel': 'زاوية صفرية', 'spitzer Winkel': 'زاوية حادة', 'rechter Winkel': 'زاوية قائمة', 'stumpfer Winkel': 'زاوية منفرجة',
                 'gestreckter Winkel': 'زاوية مستقيمة', 'überstumpfer Winkel': 'زاوية منعكسة', 'Vollwinkel': 'زاوية كاملة' };
             const A = '(' + Object.keys(K).join('|') + ')';
             return [
-                [new RegExp('<p>Ein <b>' + A + '</b>(?:: (.*?))?\\.</p>', 'g'), (m, k, r) => '<p><b>' + K[k] + '</b>' + (r ? ': \u2066' + r + '\u2069' : '') + '.</p>'],
+                [new RegExp('<p>Ein <b>' + A + '</b>(?:: (.*?))?\\.</p>', 'g'), (m, k, r) => '<p>إنها <b>' + K[k] + '</b>' + (r ? ': \u2066' + r + '\u2069' : '') + '.</p>'],
                 [new RegExp('Es ist ein ' + A + '\\.', 'g'), (m, k) => 'إنها ' + K[k] + '.'],
                 [/Tipp zum Messen: Miss den Rest bis zum Vollwinkel, (\d+)°, und rechne 360° − (\d+)°\./,
                     'تلميح للقياس: قِس الباقي حتى الزاوية الكاملة، أي $1°، ثم احسب \u2066360° − $2°\u2069.'],
