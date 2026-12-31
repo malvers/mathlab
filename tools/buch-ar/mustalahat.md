@@ -463,3 +463,36 @@ Decided in mathe9-ar (31.12.2026); the reason in brackets where it is not obviou
 | Gegeben (widget label) | المعطيات | rwdreieckos9 |
 | German school marks 1–6 | العلامة (explained once in lb4: 1 أفضل علامة و6 أسوؤها) | |
 | °C · Zoll | °س · بوصة | notation.md |
+
+### ar-12 mathegy10-ar
+
+Decided in mathegy10-ar (31.12.2026); widget words in js/buch-ar/{funktionen,folgen,komplex}.js (ar-12). Chapter parts and chips as ar-8 (الدرس، ملخّص، toc keys ت س د ر ص خ).
+
+| German | Arabic | why / note |
+|---|---|---|
+| explizit · rekursiv (Folge, Wachstum) | صريحة · تكرارية (صريحًا · تكراريًا) | Saudi/Jordan books «الصيغة الصريحة / التكرارية» |
+| Bestand · Anfangsbestand · Wachstumsfaktor · Schranke (growth) | الكمية · الكمية الابتدائية · عامل النمو · الحدّ الأعلى | Faktor = العامل as os8 'Faktor $a$' |
+| lineares · exponentielles · beschränktes · logistisches Wachstum · Zerfall | النمو الخطي · الأسّي · المحدود · اللوجستي · الاضمحلال | §5 |
+| Parameter (of a function, of a curve) | الوسيط (pl. الوسطاء) | as Parameterform = الصيغة الوسيطية; never on a page with the Median |
+| Periode · Frequenz · Amplitude · Mittellage / Mittellinie | الدورة · التردد · السعة · خط الوسط (both) | السعة is the amplitude only – see Argument |
+| Gradmaß · Bogenmaß | القياس الستيني · القياس الدائري | Mashreq (Jordan, Egypt) |
+| Riesenrad · Gondel · Ebbe und Flut · Hochwasser · Niedrigwasser | دولاب الهواء (as ar-9 messkurve) · المقصورة · المدّ والجزر · ذروة المدّ · أدنى الجزر | |
+| Zufallsgröße · Wahrscheinlichkeitsverteilung · Stabdiagramm · Histogramm | المتغيّر العشوائي · التوزيع الاحتمالي · مخطط الأعمدة · المدرّج التكراري | as ar-8 |
+| Pfadmultiplikations- / Pfadadditionsregel · Treffer · Niete · Gegenereignis | قاعدة ضرب المسار · قاعدة جمع المسارات · نجاح · إخفاق · الحدث المتمّم | |
+| Erwartungswert · Varianz · Standardabweichung · fair · Einsatz · Auszahlung · Gewinn | القيمة المتوقعة · التباين · الانحراف المعياري · عادلة · الرهان · المبلغ المدفوع · الربح | |
+| Pasch · Tombola · Los · Niete (Los) | الزوج المتطابق (العدد نفسه على الحجرين) · اليانصيب الخيري · ورقة اليانصيب · ورقة خاسرة | |
+| Sinussatz · Kosinussatz · mehrdeutiger Fall · eingeschlossener Winkel | قانون الجيوب · قانون جيوب التمام · الحالة الملتبسة · الزاوية المحصورة | the Arab school books say قانون here, not مبرهنة |
+| WSW · SSW · SWS · SSS · SWW · WWW | ز ض ز · ض ض ز · ض ز ض · ض ض ض · ض ز ز · ز ز ز | as ar-3 (Kongruenzsätze) |
+| Vermessung · Triangulation · Standlinie | مسح الأراضي · التثليث · خط القاعدة | not «المساحة»: that is the area |
+| Umkehrfunktion · umkehrbar · Winkelhalbierende y = x · Waagerechten-Test | الدالة العكسية · قابلة للعكس · منصّف الربع الأول · اختبار المستقيم الأفقي | |
+| Logarithmus · lg · ln · Basiswechsel · logarithmieren · Zehnerlogarithmus | اللوغاريتم · اللوغاريتم العشري · اللوغاريتم الطبيعي · تغيير الأساس · أخذ اللوغاريتم | |
+| Verdopplungszeit · Halbwertszeit · Faustregel 72 | زمن التضاعف · عمر النصف · قاعدة الـ72 | §5 |
+| Verknüpfen · Verketten · innere / äußere Funktion | ربط الدوال · التركيب · الدالة الداخلية / الخارجية | |
+| Tangensfunktion · Polstelle · Vorzeichenwechsel · Vielfachheit | دالة الظل · القطب (pl. الأقطاب) · تغيّر الإشارة · رتبة التكرار | |
+| Funktionsklasse · Steckbrief · ganzrational · gebrochenrational · Wurzelfunktion | صنف الدوال · بطاقة التعريف · كثيرة حدود · دالة نسبية · دالة جذرية | algebraisch / transzendent = جبرية / متسامية |
+| Zahlenfolge · Glied · Anfangsglied · Grenzwert · konvergent / divergent · Nullfolge | متتالية عددية · الحدّ · الحدّ الأول · النهاية · متقاربة / متباعدة · متتالية صفرية | |
+| Schranke (Folge) · beschränkt · streng monoton steigend / fallend | حدّ أعلى / حدّ أدنى · محدودة · متزايدة / متناقصة تمامًا | widget label Schranken = «المحدودية» («الحدود» would read as "the terms") |
+| Zinseszins · Zinsfaktor · Laufzeit · Startkapital · Barwert · Inflation | الفائدة المركّبة · عامل الفائدة · المدة · رأس المال الابتدائي · القيمة الحالية · التضخّم | |
+| Kredit · Tilgung · Restschuld · Rate · Ratentilgung · Annuitätentilgung · Annuität | القرض · سداد الأصل · الدين المتبقي · القسط · سداد الأصل بأجزاء متساوية · السداد بدفعات متساوية · الدفعة السنوية | the tilgung widget is block ar-11 (mathe10): please the same words |
+| komplexe Zahl · imaginäre Einheit · Realteil · Imaginärteil · konjugiert | عدد مركّب · الوحدة التخيّلية · الجزء الحقيقي · الجزء التخيّلي · مرافق (مترافقان) | |
+| Gaußsche Zahlenebene · reelle / imaginäre Achse · Betrag · Argument | مستوى غاوس · المحور الحقيقي / التخيّلي · القيمة المطلقة · العمدة | Argument = العمدة (Syria/Iraq, Arabic Wikipedia), not السعة (= Amplitude in lb1-2); the komplex widget is block ar-10 (mathegy9): please the same words |
