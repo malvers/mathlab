@@ -64,9 +64,9 @@ window.BuchAR && BuchAR.add('analysis', {
         'Abstandsfunktion d(x) mit ihrem Minimum': 'دالة المسافة d(x) مع قيمتها الصغرى',
         // schar, geradenschar (lb8-2): Funktionenschar = عائلة دوال, Geradenschar = عائلة مستقيمات, Ortskurve = منحنى المحل الهندسي,
         // Geradenbüschel = حزمة مستقيمات; the letters H, T on the canvas stay (named in lb1-4 of GY 11)
-        'Funktionenschar mit Ortskurve': 'عائلة دوال مع منحنى المحل الهندسي', 'Parameter $a$': 'الوسيط $a$', 'Ortskurve der Extrempunkte zeigen': 'إظهار منحنى المحل الهندسي للنقاط القصوى',
+        'Funktionenschar mit Ortskurve': 'عائلة دوال مع منحنى المحل الهندسي', 'Parameter $a$': 'المعلَمة $a$', 'Ortskurve der Extrempunkte zeigen': 'إظهار منحنى المحل الهندسي للنقاط القصوى',
         'Büschel': 'حزمة مستقيمات', 'Parallelen': 'مستقيمات متوازية', 'Gerade und Parabel': 'مستقيم وقطع مكافئ', 'Geradenschar': 'عائلة مستقيمات',
-        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'عائلة مستقيمات مع إبراز المستقيم الخاص بالوسيط المختار',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'عائلة مستقيمات مع إبراز المستقيم الخاص بالمعلَمة المختارة',
         'Funktionenschar': 'عائلة دوال',
         // (end ar-14)
 
@@ -197,11 +197,11 @@ window.BuchAR && BuchAR.add('analysis', {
         ['Ortskurve aller Extrempunkte (violett): $', 'منحنى المحل الهندسي لكل النقاط القصوى (بالبنفسجي): $'],
         // geradenschar (lb8-2): the point rule has already made (2 \mid 1) into (2; 1)
         ['Alle Geraden gehen durch $(2; 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
-            'كل المستقيمات تمرّ بالنقطة $(2; 1)$: عند $x = 2$ يختفي $a$. الوسيط هو الميل، لكن مستقيمًا واحدًا ينقص: المستقيم الرأسي $x = 2$.'],
+            'كل المستقيمات تمرّ بالنقطة $(2; 1)$: عند $x = 2$ يختفي $a$. المعلَمة هي الميل، لكن مستقيمًا واحدًا ينقص: المستقيم الرأسي $x = 2$.'],
         ['Alle Geraden gehen durch $(2 \\mid 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
-            'كل المستقيمات تمرّ بالنقطة $(2; 1)$: عند $x = 2$ يختفي $a$. الوسيط هو الميل، لكن مستقيمًا واحدًا ينقص: المستقيم الرأسي $x = 2$.'],
+            'كل المستقيمات تمرّ بالنقطة $(2; 1)$: عند $x = 2$ يختفي $a$. المعلَمة هي الميل، لكن مستقيمًا واحدًا ينقص: المستقيم الرأسي $x = 2$.'],
         ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.',
-            'الميل دائمًا $0{,}5$: المستقيمات متوازية وليس لها نقطة مشتركة. والوسيط يزيحها.'],
+            'الميل دائمًا $0{,}5$: المستقيمات متوازية وليس لها نقطة مشتركة. والمعلَمة تزيحها.'],
         ['Schnitt mit $y = x^2 + 2$: $x^2 - ', 'التقاطع مع $y = x^2 + 2$: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$، المميّز $a^2 - 4 = '],
         ['zwei Schnittpunkte.', 'نقطتا تقاطع.'], ['kein gemeinsamer Punkt.', 'لا توجد نقطة مشتركة.'],
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'نقطة واحدة بالضبط: المستقيم <b>يمسّ</b> القطع المكافئ عند $x = '],

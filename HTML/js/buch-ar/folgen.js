@@ -23,8 +23,8 @@ window.BuchAR && BuchAR.add('folgen', {
         'Breite $\\varepsilon$ des Schlauchs': 'عرض الشريط $\\varepsilon$', 'Folgenglieder und ein Streifen um den Grenzwert': 'حدود المتتالية وشريط حول النهاية',
         // kreisparameter (lb4-5)
         'Kreis': 'دائرة', 'Ellipse (Ausblick)': 'قطع ناقص (نظرة مسبقة)', 'Kurve': 'منحنى', 'Abspielen': 'تشغيل', 'Anhalten': 'إيقاف',
-        'Ein Punkt läuft auf einem Kreis, gesteuert vom Parameter t': 'نقطة تتحرّك على دائرة، ويتحكّم فيها الوسيط t',
-        'Parameter $t$ (Winkel)': 'الوسيط $t$ (الزاوية)', 'Radius $r$': 'نصف القطر $r$', 'Halbachse $a$': 'نصف المحور $a$', 'Halbachse $b$': 'نصف المحور $b$',
+        'Ein Punkt läuft auf einem Kreis, gesteuert vom Parameter t': 'نقطة تتحرّك على دائرة، وتتحكّم فيها المعلَمة t',
+        'Parameter $t$ (Winkel)': 'المعلَمة $t$ (الزاوية)', 'Radius $r$': 'نصف القطر $r$', 'Halbachse $a$': 'نصف المحور $a$', 'Halbachse $b$': 'نصف المحور $b$',
         // (end ar-12)
     },
     phrase: [

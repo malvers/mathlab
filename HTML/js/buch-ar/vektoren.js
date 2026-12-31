@@ -25,7 +25,7 @@ window.BuchAR && BuchAR.add('vektoren', {
         'Parallelogramm': 'متوازي أضلاع', 'Rechteck': 'مستطيل', 'Raute': 'معيّن', 'Quadrat': 'مربع', 'Trapez': 'شبه منحرف',
         // gerade3d, geradenlage (lb3-2): Stützvektor = متّجه الارتكاز, Richtungsvektor = متّجه الاتجاه, Punktprobe = اختبار الانتماء,
         // Spurpunkt = نقطة الأثر (S_xy stays), identisch / parallel / schneidend / windschief = منطبقان / متوازيان / متقاطعان / متخالفان (ar-8)
-        'Parameter $t$': 'الوسيط $t$',
+        'Parameter $t$': 'المعلَمة $t$',
         'identisch': 'منطبقان', 'parallel': 'متوازيان', 'schneidend': 'متقاطعان', 'windschief': 'متخالفان',
         // ebene3d (lb3-3): Ebene = مستوى, Spannvektoren = المتّجهان المولّدان, Koordinatenform = الصيغة الإحداثية, Normalenvektor = المتّجه العمودي
         'Ebene und Normalenvektor': 'المستوى والمتّجه العمودي', 'Liegt der Punkt in E?': 'هل تقع النقطة في E؟', 'Gerade schneidet Ebene': 'مستقيم يقطع مستوى',

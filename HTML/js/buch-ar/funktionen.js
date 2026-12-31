@@ -46,13 +46,13 @@ window.BuchAR && BuchAR.add('funktionen', {
         // shared with ar-8: Funktion = الدالة, Nullstelle = صفر الدالة, Parabel = قطع مكافئ, Scheitel = الرأس, Periode = الدورة;
         // new: Umkehrfunktion = الدالة العكسية, Grundfunktion = الدالة الأساسية, Bogenmaß = القياس الدائري, Amplitude = السعة,
         // Mittellinie = خط الوسط, Polstelle = القطب, Vorzeichenwechsel = تغيّر الإشارة, Vielfachheit = رتبة التكرار,
-        // Halbwertszeit = عمر النصف, Parameter = الوسيط (tools/buch-ar/mustalahat.md ar-12)
+        // Halbwertszeit = عمر النصف, Parameter = المعلَمة (tools/buch-ar/mustalahat.md, unified)
         // cover (lb4-4), einheitskreis, sinus (lb1-2)
         'Graphen der Grundfunktionen': 'التمثيلات البيانية للدوال الأساسية',
         'Abspielen': 'تشغيل', 'Anhalten': 'إيقاف', 'Winkel $\\alpha$': 'الزاوية $\\alpha$', 'Einheitskreis und Sinuskurve': 'دائرة الوحدة ومنحنى الجيب',
         'Amplitude $a$': 'السعة $a$', 'Faktor $b$ (Periode $\\tfrac{2\\pi}{b}$)': 'العامل $b$ (الدورة $\\tfrac{2\\pi}{b}$)',
         'Verschiebung $c$ nach rechts': 'الانسحاب $c$ إلى اليمين', 'Verschiebung $d$ nach oben': 'الانسحاب $d$ إلى الأعلى',
-        'Sinusfunktion mit Parametern': 'دالة الجيب مع الوسطاء',
+        'Sinusfunktion mit Parametern': 'دالة الجيب مع المعلَمات',
         // tageslaenge (lb1-2): the months (the date of the slider is a rule)
         'Tag des Jahres': 'يوم السنة', 't in Tagen': 't بالأيام', 'Stunden': 'الساعات', 'Tageslänge in Dresden': 'طول النهار في دريسدن',
         'Jan': 'يناير', 'Feb': 'فبراير', 'Mär': 'مارس', 'Apr': 'أبريل', 'Mai': 'مايو', 'Jun': 'يونيو', 'Jul': 'يوليو', 'Aug': 'أغسطس',
@@ -71,7 +71,7 @@ window.BuchAR && BuchAR.add('funktionen', {
         'Parabel mit verschiebbarem Scheitelpunkt': 'قطع مكافئ برأس يمكن تحريكه',
         'Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.': 'عندما $a = 0$ لا يكون التمثيل البياني قطعًا مكافئًا، بل مستقيمًا.',
         // parabelschar (GY 9/10)
-        'Funktionenschar': 'عائلة دوال', 'Parameter': 'الوسيط', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'عائلة من القطوع المكافئة مع عضو مميَّز',
+        'Funktionenschar': 'عائلة دوال', 'Parameter': 'المعلَمة', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'عائلة من القطوع المكافئة مع عضو مميَّز',
         // ganzrational (GY 11)
         'Vielfachheit': 'رتبة التكرار', 'Vielfachheit kleiner': 'رتبة تكرار أصغر', 'Vielfachheit größer': 'رتبة تكرار أكبر', 'Faktor $a$': 'العامل $a$',
         'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.':

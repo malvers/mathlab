@@ -18,7 +18,7 @@ window.BuchAR && BuchAR.add('gy11lk', {
         // the direction of the button), the products of verflechtung ("Classic" and "Mix" stay as product names; Zartbitter /
         // Vollmilch = داكنة / بالحليب, the chocolate)
         'x² bei 1': '\u2066x²\u2069 عند 1', '(x² − 4)/(x − 2) bei 2': '\u2066(x² − 4)/(x − 2)\u2069 عند 2', 'sin x / x bei 0': '\u2066sin x / x\u2069 عند 0', '√x bei 4': '\u2066√x\u2069 عند 4',
-        'Sprung bei 0': 'قفزة عند 0', 'zwei Parabel- und Geradenstücke': 'قطعتان من قطع مكافئ ومستقيم', 'Parameter $a$': 'الوسيط $a$',
+        'Sprung bei 0': 'قفزة عند 0', 'zwei Parabel- und Geradenstücke': 'قطعتان من قطع مكافئ ومستقيم', 'Parameter $a$': 'المعلَمة $a$',
         'Gerade und Wurzel': 'مستقيم وجذر', 'Lücke füllen': 'سدّ الثغرة', 'Funktionswert $b$ an der Stelle 1': 'قيمة الدالة $b$ عند 1',
         'eˣ bei 0': '\u2066eˣ\u2069 عند 0', 'sin x bei 0': '\u2066sin x\u2069 عند 0', 'ln x bei 1': '\u2066ln x\u2069 عند 1',
         'Kakao': 'الكاكاو', 'Zucker': 'السكر', 'Milch': 'الحليب', 'Zartbitter': 'داكنة', 'Vollmilch': 'بالحليب', 'Classic': 'Classic', 'Mix': 'Mix',

@@ -71,7 +71,7 @@ window.BuchAR && BuchAR.add('gy11lk-vek', {
         ['Immer wahr: <b>$g$ liegt in $E$</b>.', 'صحيحة دائمًا: <b>$g$ يقع في $E$</b>.'],
         ['Ein Widerspruch: <b>$g$ ist parallel zu $E$</b> und hat keinen Punkt mit ihr gemeinsam.', 'تناقض: <b>$g$ يوازي $E$</b> وليست بينهما أي نقطة مشتركة.'],
         // ebenelim: fallbacks of the rules below for the source pieces (the rules see the whole sentence first)
-        [' multiplizieren und addieren. Dann fallen die Parameter weg: $r$-Glieder $', ' ثم اجمع. عندئذ تختفي الوسائط: حدود $r$: $'],
+        [' multiplizieren und addieren. Dann fallen die Parameter weg: $r$-Glieder $', ' ثم اجمع. عندئذ تختفي المعلَمات: حدود $r$: $'],
         ['$. Einsetzen von $Q(', '$. بالتعويض بـ $Q('], ['In der Parameterform gehört $Q$ zu $r = ', 'في الصيغة الوسيطية تقابل $Q$ القيمتين $r = '],
         ['Genau eine Lösung $t = ', 'حل واحد فقط $t = '], ['$: <b>Durchstoßpunkt $S(', '$: <b>نقطة الاختراق $S('],
         // ebenenlage ("identisch" / "parallel" inside <b> may be turned by the words of funktionen.js first, so the converted keys too)
@@ -94,7 +94,7 @@ window.BuchAR && BuchAR.add('gy11lk-vek', {
         // book ar-15 mathegy11lk-ar:
         // ebenelim: the sentences with numbers in Arabic word order (an Arabic comma between the factors)
         [/Die Zeilen mit (.+?) und (\S+) multiplizieren und addieren\. Dann fallen die Parameter weg: \$r\$-Glieder \$/g, (m, a, b) =>
-            'اضرب الصفوف في ' + a.replace(/, /g, '، ') + ' و' + b + ' ثم اجمع. عندئذ تختفي الوسائط: حدود $r$: $'],
+            'اضرب الصفوف في ' + a.replace(/, /g, '، ') + ' و' + b + ' ثم اجمع. عندئذ تختفي المعلَمات: حدود $r$: $'],
         [/\$\. Einsetzen von (\$Q\([^$]*\)\$): /g, (m, q) => '$. بالتعويض بـ ' + q + ': '],
         [/In der Parameterform gehört \$Q\$ zu (\$r = [^$]*\$) und (\$s = [^$]*\$)\./g, (m, r, t) => 'في الصيغة الوسيطية تقابل $Q$ القيمتين ' + r + ' و' + t + '.'],
         [/(\$g\\colon \\vec\{x\} = [^$]*\$) in (\$[^$]*\$) einsetzen: \$/g, (m, g, e) => 'بالتعويض بـ ' + g + ' في ' + e + ': $'],
