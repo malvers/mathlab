@@ -48,6 +48,27 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // unabhaengig, vierfeld-trainer (lb4-1): stochastisch unabhängig = مستقلّان (الاستقلال الاحتمالي), unvereinbar = متنافيان (ar-8),
+        // Vierfeldertafel = جدول رباعي
+        'Unabhängig machen': 'اجعلهما مستقلّين', 'Unvereinbar machen': 'اجعلهما متنافيين',
+        'Anzahlen': 'الأعداد', 'Wahrscheinlichkeiten': 'الاحتمالات', 'Neue Tafel': 'جدول جديد', 'Darstellung': 'التمثيل',
+        'A und B': 'A وB', 'A und nicht B': 'A وليس B', 'nicht A und B': 'ليس A وB', 'nicht A und nicht B': 'ليس A وليس B',
+        'A gesamt': 'مجموع A', 'nicht A gesamt': 'مجموع ليس A', 'B gesamt': 'مجموع B', 'nicht B gesamt': 'مجموع ليس B', 'gesamt': 'المجموع',
+        // histo-hero (start pages): Histogramm = مدرّج تكراري, Binomialverteilung = توزيع ذي الحدين
+        'Histogramm einer Wahrscheinlichkeitsverteilung': 'مدرّج تكراري لتوزيع احتمالي', 'Histogramm einer Binomialverteilung': 'مدرّج تكراري لتوزيع ذي الحدين',
+        // bernoulli-baum, binomial, pascal (lb4-2): Bernoulli-Kette = سلسلة برنولي, Treffer = نجاح (the tree letters T / N stay, named in
+        // the chapter text), Trefferwahrscheinlichkeit = احتمال النجاح, Pascalsches Dreieck = مثلث باسكال, \binom stays
+        'Stufen $n$:': 'المراحل $n$:', 'Anzahl der Stufen': 'عدد المراحل', 'Trefferwahrscheinlichkeit $p$': 'احتمال النجاح $p$',
+        'Genau $k$ Treffer:': 'عدد النجاحات بالضبط $k$:', 'Anzahl der Treffer': 'عدد النجاحات', 'Baumdiagramm einer Bernoulli-Kette': 'المخطط الشجري لسلسلة برنولي',
+        'Anzahl der Versuche $n$': 'عدد المحاولات $n$', 'Was wird berechnet?': 'ماذا يُحسب؟',
+        'Histogramm der Binomialverteilung': 'المدرّج التكراري لتوزيع ذي الحدين', '$n$ (Zeile)': '$n$ (الصف)', '$k$ (Stelle)': '$k$ (الموضع)',
+        // zufallsgroesse (lb4-2, GY 10 lb2-2): Zufallsgröße = المتغيّر العشوائي (ar-8), Erwartungswert = القيمة المتوقعة, Varianz = التباين,
+        // Standardabweichung = الانحراف المعياري; Einsatz = الرهان, Auszahlung = المبلغ المدفوع, Gewinn = الربح; the words of spiele.js (not loaded here)
+        'Augenzahl': 'عدد النقاط', 'Drei Münzen': 'ثلاث قطع نقدية', 'Anzahl Wappen': 'عدد مرات الصورة', 'Augensumme': 'مجموع النقاط',
+        'Augensumme zweier Würfel': 'مجموع نقاط حجرَي نرد', 'Glücksrad': 'عجلة الحظ', 'Gewinn = Auszahlung − Einsatz': 'الربح = المبلغ المدفوع − الرهان',
+        'Gewinn bei 1 € Einsatz': 'الربح برهان قدره 1 يورو', 'Zufallsgröße': 'المتغيّر العشوائي', 'Einsatz': 'الرهان',
+        'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'التوزيع الاحتمالي على شكل مخطط أعمدة', 'Spielen:': 'العب:',
+        'SPIELE n': 'الألعاب n', 'MITTELWERT': 'المتوسط', 'ERWARTUNGSWERT': 'القيمة المتوقعة', 'LETZTE': 'الأخيرة',
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
@@ -94,6 +115,35 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // unabhaengig (lb4-1): the aria label of the square (an SVG attribute: a phrase)
+        ['Einheitsquadrat: Anteil von A in B und in nicht B', 'مربع الوحدة: نسبة A في B وفي ليس B'], ['$ und $P(A \\cap B) = ', '$ و$P(A \\cap B) = '],
+        ['<b>Unabhängig:</b> Ob $B$ eintritt oder nicht, der Anteil von $A$ bleibt gleich. Im Quadrat liegt die Grenze in beiden Spalten auf gleicher Höhe.',
+            '<b>مستقلّان:</b> سواء وقع $B$ أم لم يقع، تبقى نسبة $A$ كما هي. وفي المربع يقع الحدّ في العمودين على الارتفاع نفسه.'],
+        ['<b>Unvereinbar</b> ($A \\cap B = \\emptyset$) und damit <b>abhängig</b>: Wenn $B$ eintritt, kann $A$ nicht mehr eintreten.',
+            '<b>متنافيان</b> ($A \\cap B = \\emptyset$)، ولذلك <b>مرتبطان</b>: إذا وقع $B$ لم يعد ممكنًا أن يقع $A$.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach oben.', '<b>مرتبطان:</b> وقوع $B$ يرفع احتمال $A$.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach unten.', '<b>مرتبطان:</b> وقوع $B$ يخفض احتمال $A$.'],
+        // vierfeld-trainer (lb4-1)
+        [' alles richtig', ' كله صحيح'],
+        // bernoulli-baum (lb4-2, GY 10 lb2-1)
+        ['Formel von Bernoulli: $P(X = ', 'صيغة برنولي: $P(X = '],
+        // binomial (lb4-2)
+        ['$X$ ist binomialverteilt mit $n = ', 'المتغيّر $X$ يتبع توزيع ذي الحدين مع $n = '], ['$ und $p = ', '$ و$p = '],
+        ['Erwartungswert $\\mu = n \\cdot p = ', 'القيمة المتوقعة $\\mu = n \\cdot p = '],
+        ['$ · Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$، الانحراف المعياري $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
+        // pascal (lb4-2): the aria label of the SVG (a phrase)
+        ['Pascalsches Dreieck bis zur Zeile ', 'مثلث باسكال حتى الصف '], ['Summenregel (grün umrandet): $', 'قاعدة الجمع (بإطار أخضر): $'],
+        ['Symmetrie (gestrichelt): $', 'التماثل (بخط متقطّع): $'], ['Die Mitte der Zeile: $', 'منتصف الصف: $'], ['$ ist hier sein eigenes Spiegelbild.', '$ هنا صورة نفسه في المرآة.'],
+        // zufallsgroesse (lb4-2, GY 10 lb2-2): the help line "$X$ = …" with the games' rules (an Arabic word first: «ليكن $X$ …»), the result lines
+        ['$X$ = Augenzahl.', 'ليكن $X$ عدد النقاط.'], ['$X$ = Anzahl Wappen.', 'ليكن $X$ عدد مرات الصورة.'], ['$X$ = Augensumme zweier Würfel.', 'ليكن $X$ مجموع نقاط حجرَي نرد.'],
+        ['$X$ = Gewinn = Auszahlung − Einsatz.', 'ليكن $X$ الربح = المبلغ المدفوع − الرهان.'], ['$X$ = Gewinn bei 1 € Einsatz.', 'ليكن $X$ الربح برهان قدره 1 يورو.'],
+        [' Auszahlungen 0 €, 1 €, 2 €, 10 € mit den Wahrscheinlichkeiten $\\tfrac12$, $\\tfrac14$, $\\tfrac18$, $\\tfrac18$.',
+            ' المبالغ المدفوعة 0 و1 و2 و10 يورو باحتمالات $\\tfrac12$ و$\\tfrac14$ و$\\tfrac18$ و$\\tfrac18$.'],
+        [' Du setzt 1 € auf eine Zahl, dann werden drei Würfel geworfen. Für jeden Würfel mit deiner Zahl bekommst du 1 € Gewinn, sonst ist der Einsatz weg.',
+            ' تراهن بـ 1 يورو على عدد، ثم تُرمى ثلاثة أحجار نرد. عن كل حجر يُظهر عددك تربح 1 يورو، وإلا ضاع الرهان.'],
+        ['Erwartungswert: $', 'القيمة المتوقعة: $'], ['Varianz: $V(X) = \\sum', 'التباين: $V(X) = \\sum'],
+        ['$ · Standardabweichung: $\\sigma = \\sqrt{V(X)} \\approx ', '$، الانحراف المعياري: $\\sigma = \\sqrt{V(X)} \\approx '],
+        ['Das Spiel ist <b>fair</b>.', 'اللعبة <b>عادلة</b>.'],
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
@@ -130,6 +180,18 @@ window.BuchAR && BuchAR.add('stochastik', {
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
+        // unabhaengig (lb4-1): "$P_B(A) ≈ 0,6$ · $P_{\overline{B}}(A) ≈ 0,2$ · $P(A) = 0,4$" (a "·" after a number reads like the Arabic zero)
+        [/\$ · \$P_\{\\overline\{B\}\}\(A\)|\$ · \$P\(A\) = /g, m => '$، ' + m.slice(4)],
+        // vierfeld-trainer (lb4-1): "3 von 5 richtig" → "3 من 5 صحيحة"
+        [/ (\d+) von (\d+) richtig$/, ' $1 من $2 صحيحة'],
+        // bernoulli-baum (lb4-2, GY 10 lb2-1): "Pfade mit genau 2 Treffern: $\binom{4}{2} = 6$ · jeder hat die Wahrscheinlichkeit $…"
+        [/Pfade mit genau (\d+) Treffern: (\$[^$]*\$) · jeder hat die Wahrscheinlichkeit \$/g, 'المسارات التي فيها عدد النجاحات $1 بالضبط: $2، واحتمال كل منها $'],
+        // pascal (lb4-2): "So viele Möglichkeiten gibt es, $2$ aus $5$ auszuwählen." and the symmetry sentence
+        [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => ': هذا هو عدد طرق اختيار $' + k + '$ من $' + n + '$.'],
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$، لأن اختيار $' + k + '$ يعني ترك $' + r + '$.'],
+        // zufallsgroesse (lb4-2): "Auf lange Sicht verlierst du im Mittel 0,25 € pro Spiel."
+        [/ · Auf lange Sicht <b>(verlierst|gewinnst)<\/b> du im Mittel (\$[^$]*\$) € pro Spiel\./g, (m, w, x) => '، وعلى المدى البعيد <b>' +
+            (w === 'verlierst' ? 'تخسر' : 'تربح') + '</b> في المتوسط ' + x + ' يورو في كل لعبة.'],
         // (end ar-13)
 
         // book ar-17 mathefos11-ar:
