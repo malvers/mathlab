@@ -71,6 +71,15 @@ window.BuchAR && BuchAR.add('analysis', {
         // (end ar-14)
 
         // book ar-19 mathe12-ar:
+        // efunktion (FOS 12 lb2-1, lb4-2): Basis (of a power) = الأساس, Zinseszins = الفائدة المركّبة (finanz), verzinsen = حساب الفائدة
+        'Welche Basis?': 'أي أساس؟', 'Zinseszins': 'الفائدة المركّبة', 'Was wird gezeigt?': 'ماذا يُعرض؟',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'الدوال الأسّية وعدد أويلر e', 'a = e setzen': 'ضع a = e',
+        'im Exponenten $b$': 'في الأُس $b$', 'Verschiebung $c$': 'الإزاحة $c$', 'Verzinsung': 'حساب الفائدة',
+        'jährlich': 'سنويًا', 'halbjährlich': 'كل نصف سنة', 'vierteljährlich': 'كل ربع سنة', 'monatlich': 'شهريًا',
+        'wöchentlich': 'أسبوعيًا', 'täglich': 'يوميًا', 'stündlich': 'كل ساعة', 'minütlich': 'كل دقيقة',
+        // gewinn (FOS 12 wb3): Kosten / Erlös / Gewinn = التكاليف / الإيراد / الربح, Gewinnschwelle / -grenze = عتبة الربح / حدّ الربح, Stück = قطعة
+        'Verkaufspreis $p$ (€ pro Stück)': 'سعر البيع $p$ (يورو للقطعة)', 'x in Stück': 'x بالقطع', '€': 'يورو',
+        'Kosten, Erlös und Gewinn': 'التكاليف والإيراد والربح',
         // (end ar-19)
 
         // book ar-22 mathe12lk-ar:
@@ -200,6 +209,30 @@ window.BuchAR && BuchAR.add('analysis', {
         // (end ar-14)
 
         // book ar-19 mathe12-ar:
+        // titelbild12, titelbildfos12 (start pages of BGY 12 and FOS 12): an aria-label of an SVG only matches as a phrase
+        ['Titelbild: Kurve mit Wendetangente und Ableitung, Binomialverteilung und ein Vektor im Raum',
+            'صورة الغلاف: منحنى مع مماس الانعطاف ومشتقته، وتوزيع ذي الحدين، ومتّجه في الفضاء'],
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            'صورة الغلاف: منحنى أسّي مع نقطة عظمى ومماس الانعطاف ومستطيلات تحته، وقطع زائد مع خطوطه المقاربة، ومتوازي أضلاع في الفضاء مع ضربه المتّجهي'],
+        // efunktion (FOS 12 lb2-1, lb4-2): the sentences of the three modes ("$, also $" is ar-14's); the monotony sentence and the
+        // interest sentence are rules; a "·" after a formula becomes «؛»
+        ['Steigung in $(0; 1)$', 'الميل عند $(0; 1)$'],
+        ['<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f\'(x) = f(x)$: Die Graphen von $f$ und $f\'$ liegen aufeinander.',
+            '<b>أصبت:</b> عند $a = \\mathrm{e} \\approx 2{,}71828$ يكون الميل $1$ بالضبط و$f\'(x) = f(x)$: التمثيلان البيانيان للدالتين $f$ و$f\'$ منطبقان.'],
+        ['Die Ableitung ist $f\'(x) = ', 'المشتقة هي $f\'(x) = '],
+        [' \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?', ' \\cdot f(x)$، أي مضاعف للدالة $f$. عند أي أساس يكون هذا العامل $1$ بالضبط؟'],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', '؛ عند $a = 0$ أو $b = 0$ تكون $f$ ثابتة.'],
+        ['Schnittpunkt mit der $y$-Achse: ', 'نقطة التقاطع مع محور $y$: '], [' · Nullstelle: ', '؛ صفر الدالة: '],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', 'لا يوجد، لأن $\\mathrm{e}^{bx} > 0$ لا يمكن أن يساوي $'], ['$ sein', '$'],
+        ['$ geht $f(x) \\to ', '$ فإن $f(x) \\to '], ['$: waagerechte Asymptote $y = ', '$: خط مقارب أفقي $y = '],
+        ['Für $', 'عندما $'], ['$. Für $', '$. وعندما $'],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.',
+            'كلما زاد عدد مرات حساب الفائدة، اقترب الرصيد أكثر من $\\mathrm{e} = 2{,}718281\\ldots$، لكنه لا يتجاوزه أبدًا: $\\lim\\limits_{n \\to \\infty} \\left(1 + \\tfrac1n\\right)^n = \\mathrm{e}$.'],
+        // gewinn (FOS 12 wb3)
+        ['Gewinnschwelle bei $x \\approx ', 'عتبة الربح عند $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$، وحدّ الربح عند $x \\approx '],
+        ['$ Stück.', '$ قطعة.'], ['Gewinn ab $x \\approx ', 'ربح ابتداءً من $x \\approx '], ['Bei diesem Preis wird nie Gewinn gemacht.', 'بهذا السعر لا يتحقّق أي ربح أبدًا.'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'الربح الأقصى: $G\'(x) = 0$ عند $x \\approx '], ['$ Stück, $G \\approx ', '$ قطعة، $G \\approx '],
+        ['$ €', '$ يورو'], ['Kein positives Gewinnmaximum.', 'لا يوجد ربح أقصى موجب.'],
         // (end ar-19)
 
         // book ar-22 mathe12lk-ar:
@@ -246,6 +279,18 @@ window.BuchAR && BuchAR.add('analysis', {
         // (end ar-14)
 
         // book ar-19 mathe12-ar:
+        // efunktion: "$f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." (Arabic word order), and the
+        // interest sentence "Ein Euro, 100 % Zinsen im Jahr, monatlich verzinst: 12-mal …" (the frequency word, Arabic counting forms)
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ ' + (a === 'steigend' ? 'متزايدة' : 'متناقصة') + ' تمامًا في كل مكان، لأن $f\'(x)$ ' + (b === 'positiv' ? 'موجبة' : 'سالبة') + ' دائمًا.'],
+        [/Ein Euro, 100\s?[%٪] Zinsen im Jahr, (\S+) verzinst: ([\d\u00a0\u202f.]+)-mal /g, (m, t, n) => {
+            const k = +n.replace(/\D/g, ''), N = n.replace(/\./g, '\u00a0');
+            return 'يورو واحد بفائدة 100٪ في السنة، تُحسب الفائدة ' + ({ 'jährlich': 'سنويًا', 'halbjährlich': 'كل نصف سنة',
+                'vierteljährlich': 'كل ربع سنة', 'monatlich': 'شهريًا', 'wöchentlich': 'أسبوعيًا', 'täglich': 'يوميًا', 'stündlich': 'كل ساعة',
+                'minütlich': 'كل دقيقة' }[t] || t) + ': ' + (k === 1 ? 'مرة واحدة' : k === 2 ? 'مرتين' : k <= 10 ? N + ' مرات' : N + ' مرة') + ' ';
+        }],
+        // gewinn: the value of the price slider ("30 €")
+        [/^(\d+) €$/, '$1\u00a0يورو'],
         // (end ar-19)
 
         // book ar-22 mathe12lk-ar:
