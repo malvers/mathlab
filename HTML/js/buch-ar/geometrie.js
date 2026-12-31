@@ -60,6 +60,10 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
+        // kreisteil (lb2): Kreisbogen = القوس الدائري, Kreisausschnitt = القطاع الدائري (mustalahat §4 قوس · قطاع دائري),
+        // Mittelpunktswinkel = الزاوية المركزية (as ar-9)
+        'Mittelpunktswinkel $\\alpha$': 'الزاوية المركزية $\\alpha$', 'Kreisbogen': 'القوس الدائري', 'Kreisausschnitt': 'القطاع الدائري',
+        'Kreis mit Kreisausschnitt und Kreisbogen': 'دائرة مع قطاع دائري وقوس دائري',
         // (end ar-10)
 
         // book ar-24b pruefung-ar:
@@ -93,6 +97,11 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
+        // titelbildgy9: the aria-label of the cover
+        ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
+            'صورة الغلاف: مثلث قائم الزاوية مع المربعات المرسومة على أضلاعه، ومستطيل ذهبي مع حلزون، ودائرة بين سداسيين، وقطع مكافئ'],
+        // kreisteil
+        ['Anteil am Vollkreis: ', 'الجزء من الدائرة الكاملة: '],
         // (end ar-10)
 
         // book ar-24b pruefung-ar:
@@ -120,6 +129,29 @@ window.BuchAR && BuchAR.add('geometrie', {
         // (end ar-9)
 
         // book ar-10 mathegy9-ar:
+        // kreisteil: the note under the formulas, with its units out of the formulas
+        [/Zieh am Ende des Bogens\. Zum Vergleich der ganze Kreis: \$u \\approx ([^$]*)\\,\\text\{cm\}\$, \$A \\approx ([^$]*)\\,\\text\{cm\}\^2\$\./g,
+            (m, u, a) => 'اسحب طرف القوس. وللمقارنة الدائرة كلها: $u \\approx ' + u + '$ سم، $A \\approx ' + a + '$ سم².'],
+        // the units of pythagoras, kreisteil and spitzkoerper on the pages of GY 9 (no os9.js there; on OS 9 its last rule does the same):
+        // the Arabic abbreviations after the formula ("$a \approx 3{,}5\,\text{cm}$" → "$a \approx 3{,}5$ سم"), only in the output of
+        // these three widgets (each anchored on its own opening, so that no rule of a later module loses its "\text{cm}"); " · " between
+        // two formulas becomes «،» (right to left the dot stands beside the digits and reads like ٠), every line starts with U+200F
+        // (a line that starts with a formula would run left to right); the slider values "4,5 cm" (a whole string)
+        ...(() => {
+            const U = { 'mm': 'مم', 'cm': 'سم', 'dm': 'دسم', 'km': 'كم', 'm': 'م' };
+            const pw = p => p === '^2' ? '²' : p === '^3' ? '³' : '';
+            const units = s => s.replace(/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                let last = null;
+                body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
+                return '$' + body + '$ ' + last;
+            }).replace(/\$ (مم|سم|دسم|كم|م)([²³]?) · \$/g, '$ $1$2، $').replace(/(^<p [^>]*>|<br>)(?=\$)/g, '$1\u200f');
+            return [
+                [/^<p style="margin:0">\$c = 5\\,\\text\{cm\}\$ · [\s\S]*$/, units],
+                [/^<p style="margin:0">Anteil am Vollkreis: [\s\S]*$/, units],
+                [/^<p style="margin:0;line-height:2">\$(?:h_s|s) = \\sqrt[\s\S]*$/, units],
+                [/^(\d+(?:,\d+)?) cm$/, '$1\u00a0سم'],
+            ];
+        })(),
         // (end ar-10)
 
         // book ar-24b pruefung-ar:

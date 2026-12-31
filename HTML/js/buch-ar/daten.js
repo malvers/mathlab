@@ -29,6 +29,15 @@ window.BuchAR && BuchAR.add('daten', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // streuung (lb4): Streuung = التشتّت, Varianz = التباين, Spannweite = المدى (mustalahat §7, as ar-9), Monatsmittel = المتوسط
+        // الشهري; the two model towns: مدينة على البحر / مدينة بعيدة عن البحر
+        'Streuung von B': 'تشتّت B', 'Stadt am Meer': 'مدينة على البحر', 'Stadt im Binnenland': 'مدينة بعيدة عن البحر',
+        'Monatsmittel in °C': 'المتوسط الشهري (°س)', 'Spannweite': 'المدى', 'Varianz $s^2$': 'التباين $s^2$',
+        'Zwei Datenreihen mit gleichem Mittelwert und unterschiedlicher Streuung': 'سلسلتا بيانات لهما الوسط الحسابي نفسه وتشتّت مختلف',
+        // histogramm (lb4): Histogramm = المدرّج التكراري, Klasse = الفئة, Klassenbreite = طول الفئة, Häufigkeit = التكرار (§7)
+        'absolute Häufigkeit': 'التكرار المطلق', 'relative Häufigkeit': 'التكرار النسبي', 'Häufigkeit': 'التكرار',
+        'Klassenbreite': 'طول الفئة', 'Erste Klasse ab': 'الفئة الأولى تبدأ من', 'Körpergröße in cm': 'طول الجسم (سم)',
+        'Histogramm der Körpergrößen': 'المدرّج التكراري لأطوال الطلاب',
         // (end ar-10)
 
         // book ar-24b pruefung-ar:
@@ -49,6 +58,13 @@ window.BuchAR && BuchAR.add('daten', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // streuung: the names in the picture (written in capitals there), the note under the table
+        ['STADT AM MEER', 'مدينة على البحر'], ['STADT IM BINNENLAND', 'مدينة بعيدة عن البحر'],
+        ['Gleiches Jahresmittel, ganz anderes Klima. Der helle Streifen reicht von $\\bar{x} - s$ bis $\\bar{x} + s$. Modellwerte, keine Messdaten.',
+            'المتوسط السنوي نفسه، ومناخ مختلف تمامًا. الشريط الفاتح يمتد من $\\bar{x} - s$ إلى $\\bar{x} + s$. قيم نموذجية، وليست بيانات مقيسة.'],
+        // histogramm: the note under the line
+        ['Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.',
+            'الفئات الضيقة جدًا لا تُظهر تقريبًا إلا قيمًا منفردة، والعريضة جدًا تطمس كل شيء. وبين الاثنين يظهر شكل التوزيع.'],
         // (end ar-10)
 
         // book ar-24b pruefung-ar:
@@ -69,6 +85,14 @@ window.BuchAR && BuchAR.add('daten', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // streuung: the units of the table (°C = °س; K = كلفن for a difference of temperatures, K² = كلفن²)
+        [/<td>([−\d,-]+) °C<\/td>/g, '<td>$1 °س</td>'], [/<td>([\d,]+) K<\/td>/g, '<td>$1 كلفن</td>'],
+        [/<td>([\d,]+) K²<\/td>/g, '<td>$1 كلفن²</td>'],
+        // histogramm: the line under the picture (Arabic counting forms: 3–10 فئات، 11+ فئة; «قيمة» after a number) and the slider values
+        [/^<p style="margin:0">(\d+) Klassen der Breite (\d+) cm · häufigste Klasse (\$[^$]*\$) mit (\d+) von (\d+) Werten \(([\d,]+) %\)<\/p>/,
+            (m, k, w, c, a, n, p) => '<p style="margin:0">' + (+k === 1 ? 'فئة واحدة' : +k === 2 ? 'فئتان' : +k <= 10 ? k + ' فئات' : k + ' فئة') +
+                ' طولها ' + w + ' سم، والفئة الأكثر تكرارًا ' + c + ' فيها ' + a + ' من ' + n + ' قيمة (' + p + '٪)</p>'],
+        [/^(\d+) cm$/, '$1\u00a0سم'],
         // (end ar-10)
 
         // book ar-24b pruefung-ar:

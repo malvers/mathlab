@@ -22,6 +22,9 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // koerper (lb2): Zylinder, Kegel, Kugel = الأسطوانة، المخروط، الكرة (as ar-9), Körper = المجسّم, Skizze = رسم تخطيطي
+        'Zylinder': 'الأسطوانة', 'Kegel': 'المخروط', 'Kugel': 'الكرة', 'Körper': 'المجسّم',
+        'Radius $r$ in cm': 'نصف القطر $r$ (سم)', 'Höhe $h$ in cm': 'الارتفاع $h$ (سم)', 'Skizze des Körpers': 'رسم تخطيطي للمجسّم',
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
@@ -47,6 +50,8 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // koerper: the slant height of the cone (Mantellinie = الراسم, as ar-9)
+        ['Mantellinie $s = \\sqrt{r^2 + h^2}', 'الراسم $s = \\sqrt{r^2 + h^2}'],
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
@@ -66,6 +71,17 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
+        // koerper: the units after the formulas, only in its own output ("$V = \pi r^2 h \approx 226{,}19\,\text{cm}^3$" →
+        // "$V = \pi r^2 h \approx 226{,}19$ سم³"); every line that starts with a formula gets U+200F (right to left)
+        ...(() => {
+            const pw = p => p === '^2' ? '²' : p === '^3' ? '³' : '';
+            const units = s => s.replace(/\$([^$]*?\\text\{cm\}[^$]*)\$/g, (m, body) => {
+                let last = null;
+                body = body.replace(/\s*(?:\\,)?\s*\\text\{cm\}(\^[23])?/g, (x, p) => { last = 'سم' + pw(p); return ''; });
+                return '$' + body + '$ ' + last;
+            }).replace(/(^<p [^>]*>|<br>)(?=\$)/g, '$1\u200f');
+            return [[/^<p style="margin:0;line-height:2">\$V = \\(?:pi r\^2 h|tfrac13 \\pi r\^2 h|tfrac43 \\pi r\^3)[\s\S]*$/, units]];
+        })(),
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
