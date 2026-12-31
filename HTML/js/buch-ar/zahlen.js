@@ -29,9 +29,9 @@ window.BuchAR && BuchAR.add('zahlen', {
         // (end ar-10)
 
         // book ar-17 mathefos11-ar:
-        // schaltung (exkurse): Schaltung = الدائرة الكهربائية, Schalter = المفتاح, Schalter umlegen = حرّك المفتاح, Quelle = المصدر
+        // schaltung (exkurse): Schaltung = الدارة (as ar-10 'Wechselschaltung'), Schalter = المفتاح, Schalter umlegen = حرّك المفتاح, Quelle = المصدر
         // (the battery), Lampe = المصباح (as ar-10)
-        'Schaltung': 'الدائرة الكهربائية', 'Schalter $a$ umlegen': 'حرّك المفتاح $a$', 'Schalter $b$ umlegen': 'حرّك المفتاح $b$',
+        'Schaltung': 'الدارة', 'Schalter $a$ umlegen': 'حرّك المفتاح $a$', 'Schalter $b$ umlegen': 'حرّك المفتاح $b$',
         'Schalter a': 'المفتاح a', 'Schalter b': 'المفتاح b', 'Quelle': 'المصدر',
         // (end ar-17)
     },
@@ -59,7 +59,7 @@ window.BuchAR && BuchAR.add('zahlen', {
 
         // book ar-17 mathefos11-ar:
         // schaltung: the aria-label of the svg (a phrase) and the line under the circuit (L is the lamp; the state by the rules)
-        ['Stromkreis mit zwei Schaltern und einer Lampe', 'دائرة كهربائية فيها مفتاحان ومصباح'], ['Term: $L = ', 'العبارة المنطقية: $L = '],
+        ['Stromkreis mit zwei Schaltern und einer Lampe', 'دارة كهربائية فيها مفتاحان ومصباح'], ['Term: $L = ', 'العبارة المنطقية: $L = '],
         ['$ · jetzt: $a = ', '$، الآن: $a = '],
         // titelbildfos11: the aria-label of the cover (a phrase, it sits inside the svg tag)
         ['Titelbild: zwei Geraden mit Schnittpunkt, eine Parabel, eine Funktion dritten Grades mit drei Nullstellen und ein Säulendiagramm',
