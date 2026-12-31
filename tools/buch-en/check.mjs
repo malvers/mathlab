@@ -43,6 +43,9 @@
 //                                                     HTML/buch/*-prs/ with <html lang="fa-AF" dir="rtl">, js/buch-prs.js,
 //                                                     js/buch-prs/<module>.js, tools/buch-prs/known.json); as uk, every
 //                                                     Latin word that is no name is suspect
+//        node tools/buch-en/check.mjs --lang ar [book-ar …]   the same for the Arabic editions (package AR0, 31.12.2026:
+//                                                     HTML/buch/*-ar/ with <html lang="ar" dir="rtl">, js/buch-ar.js,
+//                                                     js/buch-ar/<module>.js, tools/buch-ar/known.json); as prs
 import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
@@ -52,8 +55,8 @@ const ROOT = process.env.BUCH_EN_ROOT ? path.resolve(process.env.BUCH_EN_ROOT) +
 const args = process.argv.slice(2);
 // the language of the editions: en (default) or es (package ES0, 12.10.2026)
 const LANG = args.includes('--lang') ? args.splice(args.indexOf('--lang'), 2)[1] : 'en';
-if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
-const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', uk: 'Ukrainian', prs: 'Dari' }[LANG];
+if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
+const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', uk: 'Ukrainian', prs: 'Dari', ar: 'Arabic' }[LANG];
 // the lang attribute of the pages: Dari has no two-letter code, its pages say fa-AF (Persian as spoken in Afghanistan)
 const HTML_LANG = LANG === 'prs' ? 'fa-AF' : LANG;
 const KNOWN = new URL(LANG === 'en' ? 'known.json' : '../buch-' + LANG + '/known.json', import.meta.url).pathname;
@@ -80,7 +83,7 @@ function attrs(src) {
 }
 const MODULE = /<script src="\.\.\/\.\.\/js\/buch-([a-z0-9-]+)\.js"><\/script>/g;
 const DICT = new RegExp('<script src="\\.\\./\\.\\./js/buch-' + LANG + '/([a-z0-9-]+)\\.js"></script>', 'g');
-const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'druck']);
+const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'druck']);
 
 // the widgets of every module: W('name', …) up to its closing bracket; everything outside them are the helpers
 const modules = {};
@@ -175,7 +178,7 @@ function engine(dicts) {
         if (fs.existsSync(f)) vm.runInContext(read(f), ctx, { filename: 'buch-' + LANG + '/' + d + '.js' });
     }
     return (engines[key] = LANG === 'en' ? ctx.BuchEN : LANG === 'it' ? ctx.BuchIT : LANG === 'fr' ? ctx.BuchFR : LANG === 'sw' ? ctx.BuchSW :
-        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'uk' ? ctx.BuchUK : LANG === 'prs' ? ctx.BuchPRS : ctx.BuchES);
+        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'uk' ? ctx.BuchUK : LANG === 'prs' ? ctx.BuchPRS : LANG === 'ar' ? ctx.BuchAR : ctx.BuchES);
 }
 
 // what counts as German: umlauts, frequent small words, typical words of the widgets - outside of tags and maths
@@ -212,7 +215,7 @@ const SAFE = new Set('orbitron raleway rgba hsla svg viewbox katex px em rem nbs
 function englishWords(B) {
     const set = new Set();
     const add = v => String(v).toLowerCase().split(LANG === 'it' ? /[^a-zäöüßàèéìíòóùú]+/ : LANG === 'fr' ? /[^a-zäöüßàâæçéèêëîïôœùûÿ]+/ :
-        LANG === 'pt' ? /[^a-zäöüßàáâãçéêíóôõú]+/ : LANG === 'nl' ? /[^a-zäöüßáàéèëêíïóòôúûü]+/ : LANG === 'tr' ? /[^a-zäöüßçğıîâûş]+/ : LANG === 'uk' ? /[^a-zäöüßа-яіїєґ’'-]+/ : LANG === 'prs' ? /[^a-zäöüß\u0600-\u06FF\u200c-]+/ : /[^a-zäöüßáéíóúñ]+/).forEach(w => w && set.add(w));
+        LANG === 'pt' ? /[^a-zäöüßàáâãçéêíóôõú]+/ : LANG === 'nl' ? /[^a-zäöüßáàéèëêíïóòôúûü]+/ : LANG === 'tr' ? /[^a-zäöüßçğıîâûş]+/ : LANG === 'uk' ? /[^a-zäöüßа-яіїєґ’'-]+/ : (LANG === 'prs' || LANG === 'ar') ? /[^a-zäöüß\u0600-\u06FF\u200c-]+/ : /[^a-zäöüßáéíóúñ]+/).forEach(w => w && set.add(w));
     for (const d of B.dicts) { Object.values(d.word).forEach(add); d.phrase.forEach(([, en]) => add(en)); }
     return set;
 }
@@ -226,7 +229,7 @@ function looksGerman(r, s) {
     // Spanish: accented letters belong to the word ("Parábola" is one word, not "Par" + "bola")
     const words = v.match(LANG === 'en' ? /[A-Za-zÄÖÜäöüß]{3,}/g : LANG === 'it' ? /[A-Za-zÄÖÜäöüßàèéìíòóùúÀÈÉÌÍÒÓÙÚ]{3,}/g :
         LANG === 'fr' ? /[A-Za-zÄÖÜäöüßàâæçéèêëîïôœùûÿÀÂÆÇÉÈÊËÎÏÔŒÙÛŸ]{3,}/g : LANG === 'pt' ? /[A-Za-zÄÖÜäöüßàáâãçéêíóôõúÀÁÂÃÇÉÊÍÓÔÕÚ]{3,}/g :
-        LANG === 'nl' ? /[A-Za-zÄÖÜäöüßáàéèëêíïóòôúûÁÉËÍÏÓÚ]{3,}/g : LANG === 'tr' ? /[A-Za-zÄÖÜäöüßçğıİîâûşÇĞÎÂÛŞ]{3,}/g : (LANG === 'uk' || LANG === 'prs') ? /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{3,}(?![\p{L}])/gu : /[A-Za-zÄÖÜäöüßáéíóúñÁÉÍÓÚÑ]{3,}/g) || [];
+        LANG === 'nl' ? /[A-Za-zÄÖÜäöüßáàéèëêíïóòôúûÁÉËÍÏÓÚ]{3,}/g : LANG === 'tr' ? /[A-Za-zÄÖÜäöüßçğıİîâûşÇĞÎÂÛŞ]{3,}/g : (LANG === 'uk' || LANG === 'prs' || LANG === 'ar') ? /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{3,}(?![\p{L}])/gu : /[A-Za-zÄÖÜäöüßáéíóúñÁÉÍÓÚÑ]{3,}/g) || [];
     // one lowercase word on its own is a key, a class or a value inside the widget ("wurf", "b-ctrls", "oben"), not text
     if (words.length < 2 && !/[A-ZÄÖÜ]/.test(v)) return false;
     // one identifier: "baum-hero", "AnB", "b_go"
@@ -257,6 +260,10 @@ for (const book of BOOKS) {
         if (LANG === 'prs' && !/<html lang="fa-AF" dir="rtl">/.test(en)) bad(where, 'is not <html lang="fa-AF" dir="rtl">');
         if (LANG === 'prs' && !/js\/buch\.css">\s*<link rel="stylesheet" href="\.\.\/\.\.\/js\/buch-prs\.css">/.test(en)) bad(where, 'js/buch-prs.css must come right after js/buch.css');
         if (LANG === 'prs' && /[\u06F0-\u06F9\u0660-\u0669]/.test(en)) bad(where, 'Persian digits in the source - write 0-9, the font shows them as ۰–۹ (tools/buch-prs/notation.md)');
+        // Arabic (package AR0): the same page rules as Dari
+        if (LANG === 'ar' && !/<html lang="ar" dir="rtl">/.test(en)) bad(where, 'is not <html lang="ar" dir="rtl">');
+        if (LANG === 'ar' && !/js\/buch\.css">\s*<link rel="stylesheet" href="\.\.\/\.\.\/js\/buch-ar\.css">/.test(en)) bad(where, 'js/buch-ar.css must come right after js/buch.css');
+        if (LANG === 'ar' && /[\u06F0-\u06F9\u0660-\u0669]/.test(en)) bad(where, 'Arabic-Indic digits in the source - write 0-9, the font shows them as ٠–٩ (tools/buch-ar/notation.md)');
         // 1. answers and structure
         if (!fs.existsSync(deDir + page)) bad(where, 'has no German twin ' + path.relative(ROOT, deDir + page));
         else {

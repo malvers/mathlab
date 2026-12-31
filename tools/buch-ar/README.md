@@ -1,0 +1,99 @@
+# Arabic editions of the textbooks (النسخة العربية)
+
+Doc, 31.12.2026: "Ja, starte bitte die Übersetzung ins Arabische". The Arabic editions are for the many children from
+Syria, Iraq and the other Arab countries in German schools, and for everyone who wants to learn mathematics in Arabic.
+The second right-to-left language of the books after Dari: package AR0 builds on the Dari architecture
+(`tools/buch-prs/README.md`, rounds 1–8 and the engine pass prs-e) rule for rule. The German book is the single source.
+
+## Decisions (31.12.2026, the Arabic orchestrator for Marie and Doc)
+
+- **Language:** Modern Standard Arabic with the terms of the Mashreq school books (`mustalahat.md`); the pupil in the
+  singular (احسب، أوجد), group work in the plural – as Arabic school books do (`notation.md` 1).
+- **Digits: Arabic-Indic ٠١٢٣٤٥٦٧٨٩ everywhere** – text, headings, formulas, widgets, SVG, canvas – as the Mashreq books
+  print them and as the Dari editions show their Persian digits. The source keeps 0-9 (data-ans, widgets, TeX unchanged);
+  the font draws them. The answer check reads ٠–٩, ۰–۹, 0-9, ٫ ٬ ٪ alike (`Buch.parseAnswer`, the `input.value` hook).
+  Decimal mark: the comma, as in the German book (a pupil may type ٫). Thousands: U+00A0.
+- **Font: Vazirmatn** (already self-hosted for Dari, OFL 1.1 without a Reserved Font Name), in a new cut
+  **"Vazirmatn AD NL"** (`HTML/fonts/vazirmatn-ad-nl-*.woff2`): the Farsi-digit cut with 0-9 mapped to Vazirmatn's own
+  Arabic-Indic glyphs (٤ ٥ ٦ in their Arabic shapes, `make_ad_fonts.py`) and ¹ ² ³ as small raised ١ ٢ ٣ (`add_sup.py`,
+  for «سم²»). Why not Noto Naskh/Sans Arabic: Vazirmatn draws Arabic fully (ي ك ة ى، hamza forms, marks), matches the sans
+  look of Raleway/Orbitron, is ~22 KB per weight, and every right-to-left rule of the books is already tested with it. A
+  Naskh face would look more like a printed school book but needs new line metrics everywhere – not clearly better on screen.
+- **Formulas left to right with Latin letters** as in the German book (the Mashreq books write some right to left with
+  س، ص – KaTeX cannot, the widgets draw Latin letters, and the pupils sit in German lessons). × instead of a "·" next to a
+  digit (a dot between Arabic-Indic digits reads like ٠), ÷ for a division.
+- **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
+- **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
+  «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).
+
+## What is where
+
+- **Pages:** `HTML/buch/<book>-ar/` with `<html lang="ar" dir="rtl">`, `<link rel="stylesheet" href="../../js/buch-ar.css">`
+  right after js/buch.css (wrap.py does both), `kapitel.js` (`lang: 'ar'`, `druck: false`), the start page with the edition
+  label (above) and buttons to the other editions: «النسخة الألمانية», "English edition", "Edición española", "Edizione
+  italiana", "Édition française", "Edição portuguesa", "Nederlandse editie", "Türkçe baskı", "Українське видання",
+  «نسخهٔ دری» (those that exist: `ls HTML/buch | grep <book>-`; no Swahili). The «العربية» buttons on the other editions
+  are added by the orchestrator at the merge.
+- **Start page text:** as in the Dari edition (what the book does, the school form explained, the German edition has the
+  same chapters and numbers – so a pupil in a German school can learn the German words beside the Arabic ones, labs are
+  German), plus the grade in Arab words: Oberschule 5 / Gymnasium 5 ≈ «الصف الخامس»; and that the edition is for all
+  children who want to learn mathematics in Arabic, «وخاصة للأطفال الذين وصلوا حديثًا إلى ألمانيا».
+- **Right to left (`js/buch-ar.css`, `js/buch.css`):** the sibling of `js/buch-prs.css`: logical properties mirror the page;
+  formulas (`.katex`), widgets (`[data-widget]`, their Arabic sentences `unicode-bidi: plaintext`), the digit tables
+  (`.os5-sw`, `.os5-calc`, `.os5-magic`, `.g5-div`) and code stay left to right. No letter-spacing.
+- **Engine:** `js/buch-ar.js` (`window.BuchAR`), the copy of `js/buch-prs.js` with the Arabic shared words: points
+  `P(2; 5)`, × between numbers in a calculation, isolates around plain-text calculations, `30 %` → `30٪`, U+202F → U+00A0,
+  the Arabic-Indic digits through the FontFace API and 'Arabic Ziffern' in front of system fonts, canvas redraw.
+- **`js/buch.js`:** `Buch.lang` = … `| 'ar'`, `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs, ar)`, the **twelfth**
+  word (the `zh-pilot` branch: zh takes the next free slot when it is merged); `MATH_OPTS.preProcess` × next to a digit;
+  level names; abjad letters for data-abc; the arrows turn round (`RTL`).
+- **Dictionaries:** `js/buch-ar/<module>.js`, `BuchAR.add(name, { word, phrase, rule })`. **The blocks are those of the
+  Dari files**: block `// book ar-N <book>-ar:` … `// (end ar-N)` holds the Arabic of exactly the German keys of block
+  `// book prs-N <book>-prs:` in `js/buch-prs/<module>.js` (word, phrase and rule). So the Dari file is your list of what
+  the widgets of your book write; its comments say which widget. Rules: keep the German pattern, write the Arabic
+  replacement (Arabic word order, `$…$` and parked tags kept). `// ar0:` lines are the orchestrator's.
+- **Speech:** «الإبلاغ عن خطأ» dictates in `ar-SA`, the finish word is «انتهيت». **Foreword:** `js/buch-gruss.js`, block
+  `ar`. **Photos:** the alt texts of `js/buch-fotos.js` get an `ar:` entry; translators write a TSV (name TAB Arabic alt)
+  that the orchestrator applies.
+
+## Tools
+
+    python3 tools/buch-en/wrap.py <book> <chapter> <file> --lang ar     # → HTML/buch/<book>-ar/<chapter>.html, "0 differences"
+    node tools/buch-en/check.mjs --lang ar [book-ar …]                 # known strings: tools/buch-ar/known.json
+    PORT=<port> node tools/buch-en/encheck.mjs <book>-ar --poke [page.html]   # "Latin:" lines, "Latin digits:", overflow left
+
+`known.json` started as a copy of `tools/buch-prs/known.json` (the helper strings Dari accepted as untranslated).
+`wrap.py <book> <chapter> /dev/null` OVERWRITES the page (no test mode) – never call it as a test. "Latin digits:" lists
+every digit drawn by a face that is not Vazirmatn AD NL (a Persian ۴ from a Dari face counts too).
+
+## Rules for every translator (as `tools/buch-prs/README.md`)
+
+1. **Only your own worktree**, never the main checkout. No `git switch`, `stash`, `rebase`, `checkout --`, no push, no
+   make-og, no own subagents. Commit on your branch after every chapter (`ar-<n>: <book>-ar <chapter> (<title>)`).
+2. **Own server** from your worktree: `python3 -m http.server <port> -d HTML --bind localhost`; every browser tool with
+   `PORT=<port>`. Stop it when you are done.
+3. **Shared files:** your block in every `js/buch-ar/<module>.js` where the Dari file has your number, your block at the end
+   of `mustalahat.md`. `js/buch-ar.js`, `js/buch-ar.css`, `js/buch.js`, `js/buch.css`, `js/buch-fotos.js`, the hub, the
+   other editions: not yours. A German error found on the way: smallest fix in the German book, named in the report.
+4. Per chapter: translate the content of `<main class="b-main">` from the German page (the source; the Dari, Ukrainian or
+   English page of the same chapter may help with a hard sentence), `wrap.py` → "0 differences", then `check.mjs --lang ar
+   <book>-ar`, `encheck --poke` page by page, look at "DE text", "Latin:", "Latin digits:" and "DE canvas:", fix your block.
+   Look at every page yourself at least once at 1280 and 390 px.
+5. **Report** at the end: branch, commits, check results, German errors fixed, open notation questions, the photo alts TSV
+   path, and every place where the right-to-left layout looked wrong (page, element, what).
+
+## Rounds (the block numbers are those of Dari: ar-N = prs-N)
+
+| Block | Book | Block | Book | Block | Book |
+|---|---|---|---|---|---|
+| ar-1 | mathe5 (OS 5) | ar-9 | mathe9 | ar-17 | mathefos11 |
+| ar-2 | mathegy5 (GY 5) | ar-10 | mathegy9 | ar-18 | mathegy12lk |
+| ar-3 | mathe6 | ar-11 | mathe10 | ar-19 | mathe12 |
+| ar-4 | mathegy6 | ar-12 | mathegy10 | ar-20 | mathefos12 |
+| ar-5 | mathe7 | ar-13 | mathegy11 | ar-21 | mathe13 |
+| ar-6 | mathegy7 | ar-14 | mathegy12 | ar-22 | mathe12lk |
+| ar-7 | mathe8 | ar-15 | mathegy11lk | ar-23 / 23b | mathe13lk (two halves) |
+| ar-8 | mathegy8 | ar-16 | mathe11 | ar-24 / 24b | pruefung (two halves) |
+
+The pilot (31.12.2026): ar-1 mathe5 and ar-2 mathegy5, with ar-3 mathe6 beside them; then up to three translators at a time
+in the order of the table. A widget of a block that is not merged yet stays German on your pages until the merge – leave it.

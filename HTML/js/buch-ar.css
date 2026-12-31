@@ -1,0 +1,132 @@
+/* buch-ar.css — the Arabic editions (HTML/buch/<book>-ar/, <html lang="ar" dir="rtl">, package AR0, 31.12.2026): the
+ * Arabic letters and the Arabic-Indic digits, and what a right-to-left page needs beyond the logical properties of
+ * js/buch.css. Loaded by the Arabic pages only, right after js/buch.css (and after KaTeX's sheet) - no other edition ever
+ * sees it. The sibling of js/buch-prs.css (Dari), rule for rule; tools/buch-ar/README.md, the notation in
+ * tools/buch-ar/notation.md.
+ *
+ * Letters and digits: Vazirmatn (Saber Rastikerdar, SIL Open Font License 1.1 without a Reserved Font Name,
+ * fonts/vazirmatn-ofl.txt), served from docalvers.de itself like every font of the site, in the cut "Vazirmatn AD NL"
+ * (vazirmatn-ad-nl-*.woff2, made by tools/buch-ar/make_ad_fonts.py from the "Farsi digits, non-Latin" cut): only
+ * Arabic-script letters, and the digits 0-9 drawn with Vazirmatn's own Arabic-Indic digits ٠١٢٣٤٥٦٧٨٩ (not the Persian
+ * ۴۵۶ of the Dari editions). The school books of the Mashreq (Syria, Iraq, Jordan, Egypt, the Gulf) write these digits
+ * everywhere, in the text and in the formulas (tools/buch-ar/notation.md); the chapters, the widgets and data-ans keep
+ * writing 0-9, and these faces - the same family names as the faces the books already use, with a unicode-range - draw
+ * them the Arabic way. So every Orbitron heading, every Raleway sentence, every 'Lab Ziffern' digit, every KaTeX formula,
+ * every SVG label and every canvas gets the Arabic letters and digits without a change in the widget code.
+ * A face joins a family only with exactly the descriptors of the family's own faces (Chrome groups faces by weight and
+ * style first, unicode-range second): Raleway has one face per weight (fonts/raleway.css: 200 300 400 500 600 700 900,
+ * italic 400 700), Orbitron one variable face 400 900 (fonts/orbitron.css) - its Arabic letters come from the variable
+ * vazirmatn-nl-wght.woff2, so they follow every weight. These faces come after the originals (this sheet is loaded last),
+ * so for the digits they win (CSS Fonts 4, 4.5); js/buch-ar.js adds them once more through the FontFace API.
+ * The cut also has ¹ ² ³ as small raised ١ ٢ ٣ (tools/buch-ar/add_sup.py), so "سم²" in a line gets an Arabic-Indic ٢.
+ */
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 200; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-medium.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-semibold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 900; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: italic; font-weight: 400; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Raleway'; font-style: italic; font-weight: 700; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/vazirmatn-nl-wght.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+/* Orbitron's digits: one weight for all (a second weight range would split the family) */
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-semibold.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+/* Outfit (fonts/outfit.css: 200-700), the face of some figures (tree diagrams): Arabic letters and digits as well */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 200; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-medium.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-semibold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+/* 'Lab Ziffern' (js/lab-schrift.css) is KaTeX's Computer Modern for the digits of a sentence: here the Arabic-Indic digits */
+@font-face { font-family: 'Lab Ziffern'; font-style: normal; font-weight: 400; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Lab Ziffern'; font-style: normal; font-weight: 700; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Lab Ziffern'; font-style: italic; font-weight: 400; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Lab Ziffern'; font-style: italic; font-weight: 700; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+/* 'Arabic Ziffern': only the Arabic-Indic digits, for labels in a system font (Times New Roman) that keep their own letters */
+@font-face { font-family: 'Arabic Ziffern'; font-style: normal; font-weight: 400; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Arabic Ziffern'; font-style: normal; font-weight: 700; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Arabic Ziffern'; font-style: italic; font-weight: 400; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+@font-face { font-family: 'Arabic Ziffern'; font-style: italic; font-weight: 700; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039, U+00B2-00B3, U+00B9; }
+/* KaTeX: Arabic-Indic digits in the formulas too (the Mashreq school books write them in every formula), Arabic words
+ * in \text{…}; a little smaller, KaTeX draws its formulas at 1.21 em and Vazirmatn's digits are tall */
+@font-face { font-family: 'KaTeX_Main'; font-style: normal; font-weight: 400; size-adjust: 88%; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'KaTeX_Main'; font-style: normal; font-weight: 700; size-adjust: 88%; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'KaTeX_Main'; font-style: italic; font-weight: 400; size-adjust: 88%; src: url('../fonts/vazirmatn-ad-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'KaTeX_Main'; font-style: italic; font-weight: 700; size-adjust: 88%; src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+
+/* ---- the page ---- */
+/* Arabic script is joined: letter-spacing tears the letters of a word apart (the Orbitron labels have 1-2 px of it) */
+[dir="rtl"] body.b-book, [dir="rtl"] body.b-book * { letter-spacing: 0 !important; }
+/* Arabic letters need a little more air between the lines than Raleway */
+[dir="rtl"] body.b-book { line-height: 1.8; }
+[dir="rtl"] .b-note { line-height: 1.7; }
+/* the cover: a book that opens from the right has its spine on the right */
+[dir="rtl"] .b-titel {
+    border-radius: 16px 6px 6px 16px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset -7px 0 0 rgba(255, 255, 255, 0.04), inset -9px 0 0 rgba(0, 0, 0, 0.25);
+}
+/* the half-filled level mark fills from the start side */
+[dir="rtl"] .b-lvl[data-lvl="2"] { background: linear-gradient(270deg, var(--b-dim) 50%, transparent 50%); }
+/* the brand and Latin names keep their own direction inside an Arabic line */
+[dir="rtl"] .b-brand, [dir="rtl"] .b-titel-top > span:not(.b-titel-ed) { unicode-bidi: isolate; }
+
+/* ---- what stays left to right ---- */
+/* formulas: left to right (2 + 3 = 5) with Arabic-Indic digits, as in the German book (tools/buch-ar/notation.md); an
+ * isolate, so the signs around a formula never move into the Arabic sentence */
+[dir="rtl"] .katex { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .katex-display { direction: ltr; }
+/* widgets: number lines, coordinate systems, sliders (right = more), place-value tables - mathematics runs left to right.
+ * Their Arabic sentences, buttons and labels find their own direction (plaintext: the first letter decides), so an
+ * Arabic sentence inside a widget still reads right to left with its full stop on the left */
+[dir="rtl"] [data-widget] { direction: ltr; }
+[dir="rtl"] [data-widget] :is(p, li, dd, dt, h3, h4, h5, label, button, figcaption, caption, td, th, output, legend, summary, small, b, i, span, div, a):not(.katex, .katex *) {
+    unicode-bidi: plaintext;
+}
+/* a figure in the chapter text (an inline SVG, a .b-svgbox outside a widget) is drawn left to right as well - in a
+ * right-to-left block text-anchor start/end would swap the sides of its labels */
+[dir="rtl"] .b-main :is(.b-svgbox, svg) { direction: ltr; }
+/* SVG labels as well ("12 م", "a الضلع المقابل"): the first letter decides; text-anchor keeps its left-to-right meaning */
+[dir="rtl"] [data-widget] text, [dir="rtl"] .b-main svg text { unicode-bidi: plaintext; }
+/* a short inline formula is never broken after "=", "+" or "≤" (js/buch-ar.js marks those of 15 signs or fewer in the
+ * running text): broken, its second half starts the next right-to-left line on the right and reads backwards */
+[dir="rtl"] .katex.b-ar-short { white-space: nowrap; }
+/* cells the German chapter aligns left by hand (style="text-align:left", mathe11 lb3-7) start on the right in an
+ * Arabic table - not in a widget or a digit table, which run left to right */
+[dir="rtl"] :is(td, th):is([style*="text-align:left" i], [style*="text-align: left" i]):not([data-widget] *, :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div) *) {
+    text-align: right !important;
+}
+/* labels the book CSS sets in Times New Roman (side lengths, angles, areas in geometry pictures): their digits Arabic-Indic too */
+[dir="rtl"] :is(.g-area, .g-side, .g-ang, .bf8-in, .bf8-side, .sc8-it, .vn-name, .zb-name) { font-family: 'Arabic Ziffern', 'Times New Roman', serif; }
+
+/* tables whose columns are digit places (place-value table, written calculation, magic square): the highest place on the
+ * left, as the digits of the number stand - add the class of such a table here, never mirror it. A table of that class
+ * that is no digit table (os5-sw is also the look of other tables) says so with dir="rtl" in the chapter. Its scroll box
+ * runs left to right as well, so a wide table starts at its first column on a phone. */
+[dir="rtl"] :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div) { direction: ltr; }
+[dir="rtl"] :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div) :is(th, td, caption) { unicode-bidi: plaintext; }
+[dir="rtl"] .b-table-wrap:has(> :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div)) { direction: ltr; }
+/* code and typed answers stay as they are */
+[dir="rtl"] :is(pre, code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .b-in { unicode-bidi: plaintext; }

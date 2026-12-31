@@ -147,6 +147,10 @@ const BOOK_WORDS = {
     prs: { tagline: (n) => `کتاب درسی تعاملی / ${n} فصل`, coverAlt: 'جلد کتاب درسی تعاملی', chapter: 'فصل',
         chapterAlt: 'نمایی از کتاب درسی تعاملی', locale: 'fa_AF',
         desc: (c, B) => `${c.sub}. فصل ${c.k} کتاب درسی تعاملی ${B.title}: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.` },
+    // the Arabic editions (package AR0, 31.12.2026, Modern Standard Arabic, right to left); desc as tools/buch-en/wrap.py --lang ar
+    ar: { tagline: (n) => `كتاب مدرسي تفاعلي / عدد الفصول ${n}`, coverAlt: 'غلاف الكتاب المدرسي التفاعلي', chapter: 'الفصل',
+        chapterAlt: 'لمحة من الكتاب المدرسي التفاعلي', locale: 'ar_AR',
+        desc: (c, B) => `${c.sub}. الفصل ${c.k} من الكتاب المدرسي التفاعلي ${B.title}: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.` },
 };
 
 // The textbooks (HTML/buch/<book>/): a card for the cover page and one per chapter. The texts come from the
@@ -411,7 +415,7 @@ async function renderCard(browser, lab, shotFile) {
             shot: shotFile ? dataUri(shotFile, 'image/png') : null,
             full: !!(lab.deck || lab.hero),       // the title slide carries its own title: no text panel
             bare: !!lab.hero,                     // a page that is no lab: not even the wordmark
-            rtl: lab.lang === 'prs',              // Dari editions (package PRS0): the card text right to left
+            rtl: lab.lang === 'prs' || lab.lang === 'ar',   // Dari (PRS0) and Arabic (AR0) editions: the card text right to left
             // favicon-live.png: in the repo favicon.png is the red local icon (27.10.2026)
             logo: dataUri(path.join(HTML, 'resources', 'favicon-live.png'), 'image/png'),
         });

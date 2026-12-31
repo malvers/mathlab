@@ -22,7 +22,7 @@ const given = args.filter(a => !a.startsWith('--'));
 const files = given.length ? given : fs.readdirSync(new URL('../../HTML/buch/' + book + '/', import.meta.url)).filter(f => f.endsWith('.html') && f !== 'druck.html').sort();
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const LANG = book.endsWith('-es') ? 'es' : book.endsWith('-it') ? 'it' : book.endsWith('-fr') ? 'fr' : book.endsWith('-sw') ? 'sw' :
-  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : book.endsWith('-prs') ? 'prs' : 'en';
+  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : book.endsWith('-prs') ? 'prs' : book.endsWith('-ar') ? 'ar' : 'en';
 // Every language: the Saxon places of the training book (Prüfungstraining, 28.11.2026) - Görlitz, Königstein, Kriebstein,
 // Bastei, Lilienstein - are names, not German words (in capitals too: the review headings are set in upper case)
 // Spanish: the names of the other editions, names and titles quoted on purpose (Graßmann, mathe12-es 5.1), and Spanish words
@@ -40,7 +40,8 @@ const ALLOW_PT = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(
 const ALLOW_UK = new RegExp(ALLOW_PT.source.replace('|Türkçe baskı|', '|Türkçe baskı|Deutsche Ausgabe|Українське видання|'), 'g');
 // Dari (package PRS0): the same names, the buttons of the other editions
 const ALLOW_PRS = new RegExp(ALLOW_UK.source.replace('|Українське видання|', '|Українське видання|Ukrainian edition|'), 'g');
-const ALLOW = LANG === 'prs' ? ALLOW_PRS : LANG === 'uk' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
+// Arabic (package AR0): as Dari
+const ALLOW = (LANG === 'prs' || LANG === 'ar') ? ALLOW_PRS : LANG === 'uk' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
 const GERMAN_DE = /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?|einer|wird|sind|oder|zum|zur|bei|wie|auch|noch|nach|aus|Lösung|Aufgabe|Ergebnis|Zeile|Schritt|Funktion|Gerade|Seite|Zurück|Neue|keine|Anzahl|Summe|Wahrscheinlichkeit)\b/;
 // French: word boundaries that know accented letters (\b alone finds "mit" in "extrémités" and "der" in "procéder")
 // Swahili: "bei" is a Swahili word (bei ya tiketi, the price of the ticket)
@@ -53,7 +54,7 @@ const GERMAN_NEW = () => {
   if (LANG === 'nl' || LANG === 'tr') src = src.replace('[äöüÄÖÜß]', '[äÄß]');
   return new RegExp(src.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u');
 };
-const GERMAN = ['pt', 'nl', 'tr', 'uk', 'prs'].includes(LANG) ? GERMAN_NEW() : LANG === 'sw' ? new RegExp(GERMAN_DE.source.replace('|bei|', '|')) : LANG === 'fr' ? new RegExp(GERMAN_DE.source.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u') : GERMAN_DE;
+const GERMAN = ['pt', 'nl', 'tr', 'uk', 'prs', 'ar'].includes(LANG) ? GERMAN_NEW() : LANG === 'sw' ? new RegExp(GERMAN_DE.source.replace('|bei|', '|')) : LANG === 'fr' ? new RegExp(GERMAN_DE.source.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u') : GERMAN_DE;
 for (const f of files) {
   for (const w of [1280, 390]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 500, hasTouch: w < 500 });
@@ -99,7 +100,7 @@ for (const f of files) {
       // and CDP says which face draws it (CSS.getPlatformFontsForNode) - the family name alone does not tell: a sheet
       // loaded later that redefines Raleway (js/solita-frage.css) brought Raleway's own digits back (prs-e, 26.12.2026).
       // Without a probe (an SVG element that is no text) the first family decides, as before.
-      const FD = /^["']?(Lab Ziffern|Dari Ziffern|Raleway|Orbitron|Outfit|KaTeX_\w+)["']?$/;
+      const FD = /^["']?(Lab Ziffern|Dari Ziffern|Arabic Ziffern|Raleway|Orbitron|Outfit|KaTeX_\w+)["']?$/;
       const ld = [], keys = new Map();
       if (src.rtl) {
         const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -117,9 +118,9 @@ for (const f of files) {
         }
       }
       return { ld, ldk: [...keys.values()], lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
-    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' || LANG === 'prs', rtl: LANG === 'prs' });
+    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' || LANG === 'prs' || LANG === 'ar', rtl: LANG === 'prs' || LANG === 'ar' });
     // Dari: the probes (above) - which face draws 0-9 in each font group of the page
-    if (LANG === 'prs' && w === 1280 && r.ldk.length) {
+    if ((LANG === 'prs' || LANG === 'ar') && w === 1280 && r.ldk.length) {
       await page.evaluate(async () => {
         document.querySelectorAll('[data-ld-key]').forEach(el => {
           const p = el instanceof SVGElement ? document.createElementNS('http://www.w3.org/2000/svg', 'tspan') : document.createElement('span');
@@ -136,7 +137,7 @@ for (const f of files) {
         for (const nodeId of nodeIds) {
           const { attributes: a } = await cdp.send('DOM.getAttributes', { nodeId });
           const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
-          if (fonts.length) face[a[a.indexOf('data-ld-probe') + 1]] = fonts.filter(x => !/vazirmatn/i.test(x.familyName)).map(x => x.familyName).join(', ');
+          if (fonts.length) face[a[a.indexOf('data-ld-probe') + 1]] = fonts.filter(x => !(LANG === 'ar' ? /vazirmatn ad/i : /vazirmatn/i).test(x.familyName)).map(x => x.familyName).join(', ');
         }
       } catch (e) { errs.push('CDP probe: ' + e.message); }
       for (const k of r.ldk) {

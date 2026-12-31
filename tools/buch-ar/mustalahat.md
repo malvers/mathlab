@@ -1,0 +1,142 @@
+# مصطلحات · the terms of the Arabic editions
+
+Package AR0 (31.12.2026). One Arabic word per German term across all books and all widget dictionaries (check.mjs reports
+two different Arabic for one German as a problem). The standard is the school books of the **Mashreq** (Jordan, Iraq,
+Syria, Palestine, Egypt, Saudi Arabia, the Gulf) in Modern Standard Arabic; where the countries differ, the more common
+form is taken and the other one named in brackets (do not use it). Before a new term: grep `js/buch-ar/` and the blocks at
+the end of this file. A term not here: take the one of the Jordanian/Saudi books and add it to your block below.
+
+## 1 School and book
+
+| German | Arabic |
+|---|---|
+| Kapitel · Lernbereich · Wahlbereich · Wahlpflicht | الفصل · مجال التعلّم · المجال الاختياري · الاختياري الإلزامي |
+| Aufgabe · Übung · Beispiel · Lösung · Tipp | تمرين (an exam task: سؤال) · تمرين · مثال · الحل · تلميح |
+| Merke · Wissen · Definition · Satz · Beweis | تذكّر · معلومة · تعريف · مبرهنة (نظرية) · برهان |
+| Auftakt · Erkundungen · Rückblick · Test | تمهيد · استكشاف · مراجعة · اختبار |
+| Selbsttest · Ergebnis · Prüfen · richtig / falsch | اختبار ذاتي · النتيجة · تحقّق · صحيح / خطأ |
+| Grundlage · Mittel · Anspruchsvoll (levels) | أساسي · متوسط · متقدّم |
+| Wiederholen · Vertiefen · Vernetzen | مراجعة · تعمّق · ربط |
+| Exkursion · Projekt · Lab | رحلة معرفية · مشروع · مختبر (the labs stay German) |
+| Ustd. (Unterrichtsstunde) · Schuljahr · Klasse 5 | حصة دراسية · العام الدراسي · الصف الخامس |
+| Lehrplan · Stoffverteilungsplan | المنهاج · خطة توزيع المنهاج |
+| Schülerin / Schüler · Lehrerin / Lehrer | الطالبة / الطالب (younger: التلميذ) · المعلّمة / المعلّم |
+| Note · Bewertungseinheit (BE) · Anforderungsbereich (AFB) | العلامة · نقطة تقييم · مستوى المتطلبات |
+| Oberschule · Gymnasium · Berufliches Gymnasium · Fachoberschule · Abitur | stay German, explained once: «Oberschule» مدرسة في ساكسونيا من الصف 5 إلى 10 … |
+
+## 2 Numbers and arithmetic
+
+| German | Arabic |
+|---|---|
+| natürliche · ganze · rationale · reelle Zahl | عدد طبيعي · عدد صحيح · عدد نسبي · عدد حقيقي (irrational: عدد غير نسبي) |
+| Zahlenstrahl · Zahlengerade | مستقيم الأعداد |
+| Stellenwerttafel · Stelle · Ziffer | جدول المنازل · المنزلة · الرقم |
+| Einer · Zehner · Hunderter · Tausender | الآحاد · العشرات · المئات · الآلاف |
+| Million · Milliarde · Billion (10¹²) | مليون · مليار · تريليون |
+| Vorgänger · Nachfolger | العدد السابق · العدد التالي |
+| runden · auf-/abrunden · schätzen · Überschlag | التقريب · التقريب إلى الأعلى / إلى الأدنى · التقدير · تقدير تقريبي |
+| Summe · Summand · Differenz · Minuend · Subtrahend | المجموع · حدّ الجمع · الفرق · المطروح منه · المطروح |
+| Produkt · Faktor · Quotient · Dividend · Divisor · Rest | حاصل الضرب · العامل · خارج القسمة · المقسوم · المقسوم عليه · الباقي |
+| schriftlich rechnen · Übertrag | الحساب العمودي · الحمل (المنقول) |
+| Rechengesetze: Kommutativ-, Assoziativ-, Distributivgesetz | خصائص العمليات: الإبدال · التجميع · التوزيع |
+| Punkt vor Strich · Klammer | الضرب والقسمة قبل الجمع والطرح · القوس |
+| Potenz · Basis · Exponent · Quadratzahl | القوة · الأساس · الأُس · العدد المربع |
+| Quadratwurzel · Wurzel | الجذر التربيعي · الجذر |
+| Teiler · Vielfaches · Primzahl · teilbar durch | قاسم · مضاعف · عدد أولي · يقبل القسمة على |
+| ggT · kgV | القاسم المشترك الأكبر (ق.م.أ) · المضاعف المشترك الأصغر (م.م.أ) |
+| Bruch · Zähler · Nenner · Hauptnenner | الكسر · البسط · المقام · المقام المشترك الأصغر |
+| erweitern · kürzen · gemischte Zahl · Kehrwert | توسيع الكسر · اختصار الكسر · عدد كسري · المقلوب |
+| Dezimalbruch · Zehntel · Hundertstel · Tausendstel | الكسر العشري · الجزء من عشرة · الجزء من مئة · الجزء من ألف |
+| Prozent · Prozentsatz · Grundwert · Prozentwert | بالمئة · النسبة المئوية · القيمة الأساسية · قيمة النسبة |
+| Anteil · Verhältnis · Maßstab | الجزء (النسبة) · النسبة · مقياس الرسم |
+| proportional · antiproportional · Dreisatz | تناسب طردي · تناسب عكسي · القاعدة الثلاثية |
+| Zinsen · Zinssatz · Kapital · Zinseszins | الفائدة · معدل الفائدة · رأس المال · الفائدة المركّبة |
+| Betrag · Gegenzahl · negative Zahl | القيمة المطلقة · المعكوس الجمعي · عدد سالب |
+
+## 3 Algebra
+
+| German | Arabic |
+|---|---|
+| Term · Variable · Koeffizient | المقدار الجبري (العبارة) · المتغيّر · المعامل |
+| Gleichung · Ungleichung · Lösung · Lösungsmenge | معادلة · متباينة · حل · مجموعة الحل |
+| Probe · Umformung · äquivalent | التحقق · تحويل · مكافئ |
+| ausmultiplizieren · ausklammern · binomische Formeln | فك الأقواس · إخراج العامل المشترك · المتطابقات الشهيرة |
+| lineares Gleichungssystem · Einsetzungs-/Gleichsetzungs-/Additionsverfahren | نظام معادلات خطية · طريقة التعويض / المساواة / الحذف بالجمع |
+| Matrix · Gauß-Verfahren | مصفوفة · طريقة غاوس |
+| Logarithmus · Exponentialgleichung | اللوغاريتم · معادلة أسّية |
+| komplexe Zahl · imaginäre Einheit | عدد مركّب · الوحدة التخيّلية |
+
+## 4 Geometry
+
+| German | Arabic |
+|---|---|
+| Punkt · Gerade · Strecke · Strahl | نقطة · مستقيم · قطعة مستقيمة · نصف مستقيم |
+| parallel · senkrecht · Abstand | متوازيان · متعامدان · البُعد (المسافة) |
+| Koordinatensystem · x-Achse · y-Achse · Ursprung · Quadrant | المستوى الإحداثي · محور السينات (محور x) · محور الصادات (محور y) · نقطة الأصل · الربع |
+| Winkel · Scheitel · Schenkel · Geodreieck | الزاوية · رأس الزاوية · ضلع الزاوية · المنقلة (المثلث القائم بمنقلة) |
+| spitz · recht · stumpf · gestreckt · überstumpf · Vollwinkel | حادة · قائمة · منفرجة · مستقيمة · منعكسة · زاوية كاملة |
+| Nebenwinkel · Scheitelwinkel · Stufenwinkel · Wechselwinkel | زاويتان متجاورتان على مستقيم · متقابلتان بالرأس · متناظرتان · متبادلتان |
+| Dreieck · gleichschenklig · gleichseitig · rechtwinklig | مثلث · متساوي الساقين · متساوي الأضلاع · قائم الزاوية |
+| Hypotenuse · Kathete · Ankathete · Gegenkathete | الوتر · الضلع القائم · الضلع المجاور · الضلع المقابل |
+| Satz des Pythagoras · Strahlensatz · Satz des Thales | مبرهنة فيثاغورس · مبرهنة طاليس (النسب) · مبرهنة طاليس في الدائرة |
+| Viereck · Quadrat · Rechteck · Raute · Parallelogramm · Trapez · Drachenviereck | شكل رباعي · مربع · مستطيل · معيّن · متوازي الأضلاع · شبه منحرف · شكل الطائرة الورقية |
+| Kreis · Mittelpunkt · Radius · Durchmesser · Umfang | الدائرة · المركز · نصف القطر · القطر · المحيط |
+| Sehne · Tangente · Bogen · Kreisausschnitt | وتر · مماس · قوس · قطاع دائري |
+| Flächeninhalt · Umfang (Vieleck) · Vieleck | المساحة · المحيط · مضلّع |
+| Körper · Würfel · Quader · Prisma · Zylinder | مجسّم · مكعّب · متوازي المستطيلات · منشور · أسطوانة |
+| Pyramide · Kegel · Kugel · Netz | هرم · مخروط · كرة · شبكة المجسّم (المفرود) |
+| Volumen · Oberfläche · Mantel · Grundfläche · Höhe | الحجم · المساحة الكلية · المساحة الجانبية · مساحة القاعدة · الارتفاع |
+| Symmetrie · Achsen-/Punktsymmetrie · Spiegelachse | التماثل · تماثل محوري / مركزي · محور التماثل |
+| Spiegelung · Verschiebung · Drehung · Original · Bild | الانعكاس · الانسحاب · الدوران · الشكل الأصلي · الصورة |
+| kongruent · ähnlich · zentrische Streckung | متطابق · متشابه · التحاكي |
+| Sinus · Kosinus · Tangens · Einheitskreis | الجيب (sin) · جيب التمام (cos) · الظل (tan) · دائرة الوحدة |
+
+## 5 Functions and calculus
+
+| German | Arabic |
+|---|---|
+| Funktion · Funktionswert · Funktionsgleichung · Graph | الدالة (Syria: التابع) · قيمة الدالة · قاعدة الدالة · التمثيل البياني |
+| Definitionsbereich · Wertebereich · Zuordnung | المجال · المدى · التقابل |
+| lineare · quadratische · Exponential-, Potenzfunktion | دالة خطية · دالة تربيعية · دالة أسّية · دالة قوة |
+| Steigung · y-Achsenabschnitt · Steigungsdreieck | الميل · المقطع الصادي · مثلث الميل |
+| Nullstelle · Schnittpunkt · Parabel · Scheitelpunkt | صفر الدالة · نقطة التقاطع · القطع المكافئ · الرأس |
+| Monotonie · steigend · fallend · Symmetrie zur y-Achse | الاطّراد · متزايدة · متناقصة · تماثل حول محور الصادات |
+| Grenzwert · stetig · Asymptote | النهاية · متصلة · خط مقارب |
+| Ableitung · Tangente · Sekante · Differenzenquotient | المشتقة · المماس · القاطع · معدل التغيّر المتوسط |
+| Extrempunkt · Hochpunkt · Tiefpunkt · Wendepunkt | نقطة قصوى · نقطة عظمى · نقطة صغرى · نقطة انعطاف |
+| Integral · Stammfunktion · Flächenbilanz | التكامل · الدالة الأصلية · المساحة الجبرية |
+| Folge · Reihe · arithmetisch · geometrisch | متتالية · متسلسلة · حسابية · هندسية |
+| Wachstum · Zerfall · Halbwertszeit · Verdopplungszeit | النمو · الاضمحلال · عمر النصف · زمن التضاعف |
+
+## 6 Vectors and space
+
+| German | Arabic |
+|---|---|
+| Vektor · Ortsvektor · Richtungsvektor · Gegenvektor | متّجه · متّجه الموضع · متّجه الاتجاه · المتّجه المعاكس |
+| Betrag (Länge) eines Vektors · Einheitsvektor | طول المتّجه · متّجه الوحدة |
+| Skalarprodukt · Kreuzprodukt (Vektorprodukt) | الضرب القياسي · الضرب المتّجهي |
+| Gerade · Ebene · Parameterform · Koordinatenform · Normalenvektor | مستقيم · مستوى · الصيغة الوسيطية · الصيغة الإحداثية (المعادلة الديكارتية) · المتّجه العمودي (الناظم) |
+| linear abhängig · unabhängig · kollinear · komplanar | مرتبطة خطيًا · مستقلة خطيًا · على استقامة واحدة · في مستوى واحد |
+| windschief · Schnittwinkel · Lotfußpunkt | متخالفان · زاوية التقاطع · موقع العمود |
+
+## 7 Data and chance
+
+| German | Arabic |
+|---|---|
+| Daten · Urliste · Strichliste · Häufigkeitstabelle | البيانات · القائمة الأولية · جدول الإشارات · جدول التكرارات |
+| absolute · relative Häufigkeit | التكرار المطلق · التكرار النسبي |
+| Säulen-, Balken-, Kreis-, Liniendiagramm · Boxplot | الأعمدة البيانية · الأشرطة البيانية · القطاعات الدائرية · الخط البياني · مخطط الصندوق |
+| Mittelwert · Median · Modalwert · Spannweite · Quartil | الوسط الحسابي · الوسيط · المنوال · المدى · الربيع |
+| Zufallsexperiment · Ergebnis · Ereignis · Gegenereignis | تجربة عشوائية · ناتج · حدث · الحدث المتمّم |
+| Wahrscheinlichkeit · Laplace-Experiment · Baumdiagramm · Pfadregel | الاحتمال · تجربة لابلاس (متساوية الاحتمال) · المخطط الشجري · قاعدة المسار |
+| Würfel (game) · Münze · Urne · Glücksrad | حجر النرد · قطعة نقدية · صندوق (كرات) · عجلة الحظ |
+| Vierfeldertafel · bedingte Wahrscheinlichkeit · unabhängig | جدول رباعي · الاحتمال الشرطي · مستقلّان |
+| Zufallsgröße · Erwartungswert · Varianz · Standardabweichung | متغيّر عشوائي · القيمة المتوقعة · التباين · الانحراف المعياري |
+| Binomialverteilung · Normalverteilung · Bernoulli-Kette | توزيع ذي الحدين · التوزيع الطبيعي · سلسلة برنولي |
+| Hypothesentest · Signifikanzniveau · Fehler 1./2. Art | اختبار الفرضيات · مستوى الدلالة · خطأ من النوع الأول / الثاني |
+
+## Blocks of the books (each translator adds the terms she decided, with a reason when it is not obvious)
+
+### ar-1 mathe5-ar
+
+### ar-2 mathegy5-ar
