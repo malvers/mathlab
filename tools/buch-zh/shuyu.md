@@ -1,4 +1,4 @@
-# 术语表 · Chinese terms and notation of the Chinese editions (zh-1, BGY 11, 20.12.2026)
+# 术语表 · Chinese terms and notation of the Chinese editions (zh-1 BGY 11, 20.12.2026; zh-2 BGY 12, 31.12.2026)
 
 Simplified Chinese (简体中文) as Mainland Chinese high schools write it (人教A版 2019 as the model). One term per German
 term, everywhere: chapter text, widgets (`js/buch-zh/*.js`), `js/buch.js`, the start page. Pilot, not checked by a native
@@ -128,6 +128,95 @@ K/K̄ sick/healthy (患病 K、健康 $\overline{K}$), T⁺/T⁻ test positive/n
   Abitur (德国高中毕业考试，相当于高考与高中毕业证书的结合), Sachsen = 萨克森州, Dresden = 德累斯顿.
 - People in the tasks: German names stay German (Lena, Tim …) – the book is set in Germany; places stay (德累斯顿, 易北河).
 
+## Mathematics of BGY 12 (zh-2, chapters lb2-4 … lb5-2, 31.12.2026)
+
+Analysis: monotonicity, extrema, inflection, investigating graphs (lb2-4, lb2-5):
+
+| German | Chinese | note |
+|---|---|---|
+| Hochpunkt H · Tiefpunkt T · Extrempunkt | 极大值点 H · 极小值点 T · 极值点 | as the kurve widget already says; strictly 极大值点 is x₀ in 人教A版, used here for the point on the graph |
+| lokales Extremum · globales Maximum / Minimum | 局部极值（极值）· 最大值 / 最小值（最值） | 人教A版: 极值 vs 最值 |
+| Randwerte | 端点处的函数值 | |
+| notwendige / hinreichende Bedingung | 必要条件 / 充分条件 | |
+| Vorzeichenwechsel · Vorzeichentabelle | 变号 · 符号表 | |
+| Monotonieintervall · Monotoniesatz | 单调区间 · 导数与单调性 | |
+| zweite Ableitung f″ | 二阶导数 | |
+| Krümmung · Krümmungsverhalten | 弯曲方向 · 弯曲方向（凹凸性） | |
+| linksgekrümmt / Linkskurve · rechtsgekrümmt / Rechtskurve | 左弯（下凸）· 右弯（上凸） | 左弯/右弯 keeps the book's bicycle rule; 下凸/上凸 in brackets once |
+| Wendepunkt W · Sattelpunkt S | 拐点 W · 鞍点 S | as the kurve widget |
+| Stelle extremer Steigung | 斜率取极值的点 | |
+| lokale Änderungsrate | 瞬时变化率 | as lb2-2 |
+| Kurvendiskussion (lab name) | 函数图象分析 | |
+| Normale · Wendetangente · Berührpunkt | 法线 · 拐点切线 · 切点 | 切点 as the tangente widget |
+| ganzrationale Funktion · gebrochenrationale Funktion | 多项式函数 · 分式函数 | |
+| gerade / ungerade Potenz (Exponent) | 偶次幂 / 奇次幂 | |
+| Verhalten an den Rändern (des Definitionsbereichs) · Definitionslücke | 边界处的变化趋势 · 没有定义的点 | Polstellen avoided: 竖直渐近线 |
+| Sachzusammenhang · Funktionen im Kontext | 实际情境 · 实际情境中的函数 | as kapitel.js |
+| Höhenprofil · Steigung in Prozent · Gefälle | 高度剖面 · 坡度（百分比）· 下坡的坡度 | axis labels x/km, h/m |
+| Grenzkosten | 边际成本 | |
+| Quotientenregel · Integralrechnung | 商的求导法则 · 积分学 | |
+| Kegelschnitte · Apollonios von Perge · Konika | 圆锥曲线 · 佩尔加的阿波罗尼奥斯 · 《圆锥曲线论》 | |
+
+Functions from conditions and optimisation (lb2-6):
+
+| German | Chinese | note |
+|---|---|---|
+| Steckbriefaufgabe · Steckbrief | 由条件求函数（待定系数法） | chapter title "由条件求函数与最值问题" (kapitel.js); h2 "由条件求函数：待定系数法"; "Wähle einen Steckbrief" → 选择一组条件; MERKE "Steckbrief in Gleichungen" → 把条件转化为方程 |
+| Funktion aus Bedingungen | 由条件确定函数 | as in the widget dictionary (analysis.js) |
+| Ansatz (f(x) = ax² + bx + c) | 设 f(x) = ax² + bx + c | 待定系数法 always starts with 设 |
+| Bedingung · Koeffizient | 条件 · 系数 | |
+| ganzrationale Funktion vom Grad n · Funktion dritten Grades | n 次多项式函数 · 三次函数 | |
+| Hochpunkt · Tiefpunkt · Extremstelle · Extrempunkt | 极大值点 · 极小值点 · 极值点（在 x₀ 处取得极值）· 极值点 | as the widgets (H, T stay) |
+| Wendepunkt · Wendestelle | 拐点 · 在 x₀ 处有拐点 | |
+| achsensymmetrisch / punktsymmetrisch → nur gerade / ungerade Exponenten | 所设解析式中只含偶次项 / 奇次项 | |
+| schneidet die y-Achse bei c | 纵截距为 c | |
+| Extremwertproblem | 最值问题 | kapitel.js; "Optimieren" (widget, toc-short) → 优化 |
+| Zielfunktion | 目标函数 | |
+| Nebenbedingung | 约束条件 | |
+| hinreichende Bedingung | 充分条件 | |
+| Randextremum · Randwerte · am Rand | 端点最值 · 端点处的函数值 · 在端点处 | |
+| Optimum | 最优解 | |
+| Modell kritisch bewerten / prüfen | 对模型作出批判性的评价 / 检验 | |
+| Schachtel (offen) · Karton · Dose · Blech | （无盖）盒子 · 纸板 · 罐头 · 铁皮（材料） | Volumen of a container = 容积 (as the widget), else 体积 |
+| Flächeneinheiten | 面积单位 | |
+| Zaun · Mauer | 篱笆 · 墙 | widget: 靠墙的围栏 |
+| Teilchenschwarm · Particle Swarm (lab) | 粒子群（算法）· 粒子群 | |
+| isoperimetrisches Problem · Dido · Karthago · Vergil: Aeneis | 等周问题 · 狄多 · 迦太基 · 维吉尔《埃涅阿斯纪》 | |
+
+Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A版 选择性必修第一册 第一章 as the model):
+
+| German | Chinese | note |
+|---|---|---|
+| Vektor · Pfeil · Spaltenvektor | 向量 · 箭头（有向线段）· 列向量 | column vectors as in the German book, `\vec{a}` kept (no bold a) |
+| räumliches Koordinatensystem | 空间直角坐标系 | |
+| x-Achse · xy-Ebene | $x$ 轴 · $xy$ 平面 | letters as the German book; 人教A版 2019 writes Oxy 平面 (question 1) |
+| Koordinate (Punkt) · Komponente (Vektor) | 坐标 · 坐标 | Chinese schools say 坐标 for both ("$\vec{AB}$ 的 $x$ 坐标"); in a column vector "erste Zeile" = 第一行 |
+| Punkt im Raum | A(2, −1, 1) | points with commas (notation.py, as in the plane) |
+| Ortsvektor | 位置向量 $\vec{OP}$ | 人教A版: "点 P 的位置向量" |
+| Verbindungsvektor | 向量 $\vec{AB}$, in headings 两点间的向量 | no term of its own in Chinese; "Spitze minus Fuß" = 终点减起点 |
+| Betrag (Länge) eines Vektors | 模（长度）$\|\vec{a}\|$ | 长度 where the German says Länge |
+| Abstand zweier Punkte | 距离 | |
+| Nullvektor · Gegenvektor · Einheitsvektor | 零向量 $\vec{0}$ · 相反向量 · 单位向量 | |
+| Vielfaches (r · a) · Faktor r | 数乘 · 系数 $r$ | 系数 as in lgs/funktionen; "das −2-Fache" = −2 倍 |
+| Summe · Differenz (von Vektoren) | 和 · 差 | "Spitze an Fuß hängen" = 起点接到终点 |
+| parallel (kollinear) | 平行（共线）, 平行向量（共线向量） | |
+| Linearkombination | 线性组合 | |
+| Mittelpunkt (Strecke) · Schwerpunkt (Dreieck) · Seitenhalbierende | 中点 · 重心 · 中线 | letters M, S stay; ratio 2∶1 with U+2236 |
+| Quader · Würfel (Körper) · Raumdiagonale | 长方体 · 正方体 · 体对角线 | Würfel the dice stays 骰子 |
+| resultierende Kraft · Gewichtskraft · Gleichgewicht | 合力 · 重力 · 平衡 | |
+| Skalarprodukt | 数量积 $\vec{a} \cdot \vec{b}$ | German a ∘ b → a · b in the text and in the widgets (rule in js/buch-zh/vektoren.js); 3 × (−2) between numbers |
+| Winkel zwischen zwei Vektoren | 夹角 φ | the letter φ stays as the widget draws it (人教A版: θ or ⟨a, b⟩) |
+| orthogonal · senkrecht | 垂直 $\vec{a} \perp \vec{b}$ | |
+| spitzer · stumpfer · rechter Winkel | 锐角 · 钝角 · 直角 | |
+| Viereck · Parallelogramm · Rechteck · Raute · Quadrat · Trapez | 四边形 · 平行四边形 · 矩形 · 菱形 · 正方形 · 梯形 | |
+| Diagonale · gegenüberliegende / benachbarte Seiten | 对角线 · 对边 / 邻边 | |
+| Projektion ("Schatten" von b auf a) | 投影（“影子”） | |
+| Arbeit (Physik) | 功 $W = \vec{F} \cdot \vec{s}$ | |
+| Satz des Thales | 泰勒斯定理（直径所对的圆周角是直角） | |
+| gleichseitiges · gleichschenkliges Dreieck · Winkelsumme | 等边三角形 · 等腰三角形 · 内角和 | |
+| First · Sparren · Traufe (Dachstuhl) | 屋脊 · 椽子 · 檐口（屋架） | |
+| Kosinus-Ähnlichkeit | 余弦相似度 | |
+
 ## Open questions for a native speaker (pilot)
 
 1. 图象 or 图像 (人教版 2019 still prints 图象; many online sources write 图像).
@@ -136,3 +225,10 @@ K/K̄ sick/healthy (患病 K、健康 $\overline{K}$), T⁺/T⁻ test positive/n
 4. Levels 基础 · 中等 · 拓展 – or A组 · B组 · C组 as in 人教版 exercises.
 5. Tree letters R/B and K/K̄ kept from German.
 6. Thousands with a narrow space (10 000) – or none / a comma.
+7. 左弯/右弯 for Links-/Rechtskurve: Chinese schools only know 凹凸性 (and 下凸/上凸, with university books calling f″ > 0 "凹"). Is 左弯（下凸） understandable, or better 下凸 alone?
+8. 鞍点 for the German Sattelpunkt (a stationary inflection point): Chinese usage of 鞍点 is mostly multivariable; alternative 驻点拐点 / 水平拐点.
+9. 由条件求函数 (with 待定系数法 in brackets) for "Steckbriefaufgaben" – or simply 待定系数法 as the name of the task type?
+10. 端点最值 for "Randextremum" – or 边界最值?
+11. Coordinate planes: we keep the German letters "$xy$ 平面"; 人教A版 2019 says "Oxy 平面" (older editions "xOy 平面"). Switch?
+12. Vectors: `\vec{AB}` (a short arrow) as in the German book; Chinese books print $\overrightarrow{AB}$ for two letters and bold **a** for one. Change the TeX in the zh edition?
+13. The angle between two vectors is φ in the widget and the text (German); Chinese textbooks write θ or ⟨a, b⟩.
