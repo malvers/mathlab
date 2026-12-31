@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 8 · الفصل 1.1 · المتغيّرات والمقادير الجبرية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الاسم والقيمة والمعنى، أشجار الحساب، جمع الحدود المتشابهة، فك الأقواس، إخراج العامل المشترك. الفصل 1.1 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 8: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.1 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.1 · مجال التعلّم 1 · أغسطس · سبتمبر</p>
+            <h1>المتغيّرات والمقادير الجبرية</h1>
+            <p class="b-hero-lead">تذكرة السينما بـ9 يورو، والفشار بـ4 يورو. كم تكلّف أمسية السينما لـ$x$ من الأشخاص يريدون كلهم الفشار؟ بالمتغيّرات تكتب ذلك باختصار،
+                ولكل الحالات مرة واحدة: $13x$ يورو. ستتعلّم ما الأدوار التي يمكن أن يأخذها <b>المتغيّر</b>، وكيف ترى <b>بنية</b> المقدار الجبري في
+                <b>شجرة الحساب</b>، وكيف <b>تحوّل</b> المقادير الجبرية دون آلة حاسبة.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">3 دروس</span><span class="b-chip">أشجار الحساب</span><span class="b-chip">دون أدوات مساعدة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="termbaum8" data-t="d" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تستعمل <b>المتغيّرات</b> رموزًا عامة ومجاهيل وكميات متغيّرة، وأن تميّز بين <b>الاسم</b> و<b>القيمة</b> و<b>المعنى</b></li>
+                <li>أن تكتب <b>مقادير جبرية</b> لمواقف من الحياة وتعوّض فيها قيمًا، بالـCAS أيضًا</li>
+                <li>أن تتعرّف على <b>بنية</b> المقدار الجبري: مجموع، أو فرق، أو حاصل ضرب، أو خارج قسمة، أو قوة</li>
+                <li>أن <b>تجمع الحدود المتشابهة</b>، و<b>تفكّ الأقواس</b>، و<b>تُخرج العامل المشترك</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">احسب $-5 + 3$.</p><div class="b-sol"><p>$-2$</p></div></div>
+            <div class="b-q" data-ans="-12" data-ph="عدد"><p class="b-q-text">احسب $(-3) \cdot 4$.</p><div class="b-sol"><p>سالب في موجب يعطي سالبًا: $-12$</p></div></div>
+            <div class="b-q" data-ans="14" data-ph="عدد"><p class="b-q-text">احسب $2 + 3 \cdot 4$.</p><div class="b-sol"><p>الضرب قبل الجمع: $2 + 12$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="عدد"><p class="b-q-text">احسب $(2 + 3) \cdot 4$.</p><div class="b-sol"><p>القوس أولًا: $5 \cdot 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">مربعات من أعواد الثقاب</div>
+            <div class="b-text"><p>رتّبوا مربعات من أعواد الثقاب في صف: المربع الواحد يحتاج إلى 4 أعواد، والمربعان إلى 7، والثلاثة إلى 10.</p>
+                <ul><li>كم عودًا تحتاجون لـ10 مربعات، ولـ100، ولـ$n$ من المربعات؟</li><li>هل تجدون مقادير جبرية مختلفة تصف الشيء نفسه؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ضع الأقواس</div>
+            <div class="b-text"><p>في $2 + 3 \cdot 4 - 1$ يمكنكم أن تضعوا أقواسًا بقدر ما تريدون.</p>
+                <ul><li>كم نتيجة مختلفة تجدون؟</li><li>لماذا لا يغيّر بعض الأقواس شيئًا على الإطلاق؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">خدعة الأعداد</div>
+            <div class="b-text"><p>فكّر في عدد. أضف إليه 4، وضاعفه، واطرح 6، وخذ نصفه، ثم اطرح عددك.</p>
+                <ul><li>ماذا ينتج؟ جرّبوا بأعداد كثيرة، وبأعداد سالبة أيضًا.</li><li>لماذا تكون النتيجة دائمًا هي نفسها؟</li></ul></div>
+            <a class="b-lab" data-lab="ziffernraetsel" href="../../ziffernraetsel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ألغاز الأرقام</span><span class="b-lab-what">حروف تقوم مقام الأرقام</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="المتغيّرات والمقادير الجبرية" data-toc-k="1" data-toc-short="1 المتغيّرات">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">CAS · 4 حصص</span></div>
+    <h2><span class="b-no">1</span>المتغيّرات: الاسم والقيمة والمعنى</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لـ$n$ من المربعات في صف تحتاج إلى $3n + 1$ من أعواد الثقاب: عود واحد في أقصى اليسار، ثم ثلاثة أعواد أخرى لكل مربع.
+                ولـ10 مربعات تعوّض $n = 10$: $3 \cdot 10 + 1 = 31$. ولـ100 مربع تحتاج إلى $301$ عود. مقدار جبري واحد يجيب عن كل الأسئلة مرة واحدة.</p></div></div>
+            <div class="b-svgbox g-svg" style="margin:0 0 14px">
+                <svg viewBox="0 0 330 120" role="img" aria-label="ثلاثة مربعات من عشرة أعواد ثقاب">
+                    <g style="stroke:rgb(245,194,66);stroke-width:6;stroke-linecap:round">
+                        <line x1="30" y1="22" x2="30" y2="88"/><line x1="100" y1="22" x2="100" y2="88"/><line x1="170" y1="22" x2="170" y2="88"/><line x1="240" y1="22" x2="240" y2="88"/>
+                        <line x1="34" y1="18" x2="96" y2="18"/><line x1="104" y1="18" x2="166" y2="18"/><line x1="174" y1="18" x2="236" y2="18"/>
+                        <line x1="34" y1="92" x2="96" y2="92"/><line x1="104" y1="92" x2="166" y2="92"/><line x1="174" y1="92" x2="236" y2="92"/>
+                    </g>
+                    <g style="fill:#e2665a"><circle cx="30" cy="22" r="5"/><circle cx="100" cy="22" r="5"/><circle cx="170" cy="22" r="5"/><circle cx="240" cy="22" r="5"/>
+                        <circle cx="96" cy="18" r="5"/><circle cx="166" cy="18" r="5"/><circle cx="236" cy="18" r="5"/><circle cx="96" cy="92" r="5"/><circle cx="166" cy="92" r="5"/><circle cx="236" cy="92" r="5"/></g>
+                    <text class="g8-lab" x="290" y="50" text-anchor="middle">n = 3</text><text class="g8-lab" x="290" y="72" text-anchor="middle">10 أعواد</text>
+                </svg>
+            </div>
+            <div class="b-text"><p>يمكن أن يأخذ المتغيّر أدوارًا مختلفة. في القانون $A = a \cdot b$ هو <b>رمز عام</b> لأي طول.
+                وفي المعادلة $3n + 1 = 31$ يكون $n$ <b>مجهولًا</b> نبحث عنه. وفي جدول القيم يكون $n$ <b>كمية متغيّرة</b> تأخذ قيمًا كثيرة واحدة بعد الأخرى.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المتغيّرات والمقادير الجبرية</div>
+                <div class="b-text">
+                    <p><b>المتغيّر</b> رمز، غالبًا حرف، يقوم مقام عدد. وله <b>اسم</b> ($n$)، و<b>قيمة</b> (مثلًا $10$)، و<b>معنى</b> (عدد المربعات).</p>
+                    <p><b>المقدار الجبري</b> عبارة حسابية ذات معنى من أعداد ومتغيّرات وإشارات عمليات وأقواس، مثل $3n + 1$ أو $\tfrac{a + b}{2}$. والمعادلة ليست مقدارًا جبريًا.</p>
+                    <p><b>التعويض:</b> نضع مكان المتغيّر القيمة نفسها في كل موضع، ثم نحسب.</p>
+                    <p>يكون مقداران جبريان <b>متكافئين</b> إذا كانت لهما القيمة نفسها عند كل تعويض، مثل $3n + 1$ و$4 + 3(n - 1)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>إشارة الضرب:</b> بين العدد والمتغيّر نحذفها غالبًا: $3n$ تعني $3 \cdot n$. أما بين عددين فلا نحذفها أبدًا: $3 \cdot 4$ ليست $34$.</p>
+            <p class="b-note"><b>CAS:</b> بالأمر <code>n:=10</code> يأخذ المتغيّر $n$ القيمة 10. بعد ذلك تحسب الآلة بالعدد 10 في كل مكان، حتى تحذف المتغيّر من جديد. لا تنسَ ذلك، وإلا فاجأتك لاحقًا نتائج غريبة.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · كتابة مقدار جبري</div>
+            <div class="b-text"><p>باقة هاتف تكلّف 8 يورو في الشهر و0,09 يورو لكل دقيقة اتصال إلى الخارج. اكتب مقدارًا جبريًا للتكاليف الشهرية. كم تكلّف 40 دقيقة؟</p></div>
+            <div class="b-sol"><p>المتغيّر: $m$ (الاسم)، عدد دقائق الاتصال إلى الخارج (المعنى). التكاليف باليورو: $8 + 0{,}09m$.</p>
+                <p>عندما $m = 40$: $8 + 0{,}09 \cdot 40 = 8 + 3{,}60 =$ <span class="b-res">11,60 يورو</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · متكافئان أم لا؟</div>
+            <div class="b-text"><p>هل $2(n + 3)$ و$2n + 3$ متكافئان؟</p></div>
+            <div class="b-sol"><p>عوّض $n = 1$: $2 \cdot 4 = 8$، لكن $2 + 3 = 5$. يكفي مثال مضادّ واحد: <span class="b-res">غير متكافئين</span>.</p>
+                <p>وبالعكس، التجريب لا يبرهن التكافؤ. لذلك عليك أن تحوّل، وهذا ما تتعلّمه في الدرس 3.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب القيمة عندما $x = 3$ وعندما $x = -2$: أ) $5x - 7$ &nbsp; ب) $x^2 + 2x$ &nbsp; ج) $(x - 1)(x + 4)$</p></div>
+            <div class="b-sol"><p>أ) $8$؛ $-17$ &nbsp; ب) $15$؛ $4 - 4 = 0$ &nbsp; ج) $2 \cdot 7 = 14$؛ $(-3) \cdot 2 = -6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>في قانون مساحة المستطيل $A = a \cdot b$ لدينا $a = 7$ سم. اذكر اسم المتغيّر $a$ وقيمته ومعناه. هل هو هنا رمز عام، أم مجهول، أم كمية متغيّرة؟</p></div>
+            <div class="b-sol"><p>الاسم $a$، القيمة 7 سم، المعنى: طول المستطيل. وفي القانون يكون رمزًا عامًا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تُرتَّب مثلثات من أعواد الثقاب في صف: المثلث الواحد يحتاج إلى 3 أعواد، والمثلثان إلى 5، والثلاثة إلى 7. اكتب مقدارًا جبريًا لـ$n$ من المثلثات.
+            كم عودًا تحتاج لـ25 مثلثًا؟ وكم مثلثًا تستطيع أن تكوّن بـ101 عود؟</p></div>
+            <div class="b-hint"><p>كل مثلث جديد يحتاج إلى عودين إضافيين.</p></div>
+            <div class="b-sol"><p>$2n + 1$. عندما $n = 25$: $51$ عودًا. ومن $2n + 1 = 101$ ينتج $n = 50$ مثلثًا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>في رحلة مدرسية تكلّف الحافلة 600 يورو، وبيت الشباب 25 يورو للشخص في الليلة. يشارك $s$ من الطالبات والطلاب لمدة 3 ليالٍ.
+            اكتب مقدارًا جبريًا للتكاليف الكلية، ومقدارًا آخر لتكاليف الشخص الواحد. احسب كليهما عندما $s = 24$.</p></div>
+            <div class="b-sol"><p>الكلية: $600 + 75s$، وعندما $s = 24$: $2400$ يورو. للشخص الواحد: $\tfrac{600 + 75s}{s}$، وعندما $s = 24$: $100$ يورو.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أوجد مقدارين جبريين آخرين لعدد أعواد الثقاب في $n$ من المربعات في صف، وعلّل كلًّا منهما بالشكل.</p></div>
+            <div class="b-sol"><p>$4 + 3(n - 1)$: المربع الأول بـ4 أعواد، وكل مربع بعده بـ3.</p>
+                <p>$4n - (n - 1)$: كل مربع بـ4 أعواد، لكن الجدران الفاصلة وعددها $n - 1$ عُدَّت مرتين. وكلاهما يكافئ $3n + 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="31" data-ph="أعواد"><p class="b-q-text">ما قيمة $3n + 1$ عندما $n = 10$؟</p><div class="b-sol"><p>$30 + 1$</p></div></div>
+        <div class="b-q" data-ans="11,6" data-ph="يورو"><p class="b-q-text">تكاليف 40 دقيقة في المثال 1 باليورو؟</p><div class="b-sol"><p>$8 + 3{,}60$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">هل $2(n + 3)$ و$2n + 3$ متكافئان؟</p><div class="b-mc"><button>نعم</button><button>لا</button></div><div class="b-sol"><p>عندما $n = 1$: $8 \neq 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="بنية المقادير الجبرية" data-toc-k="2" data-toc-short="2 البنية">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>بنية المقادير الجبرية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في $2 + 3 \cdot 4$ تحسب أولًا $3 \cdot 4$، ثم الجمع. والعملية التي تأتي <b>أخيرًا</b> تعطي المقدار اسمه:
+                $2 + 3 \cdot 4$ <b>مجموع</b>. وحدّ الجمع الثاني فيه $3 \cdot 4$ هو نفسه حاصل ضرب. إذن المقادير الجبرية مبنية من مقادير أصغر، كما تُبنى الشجرة من أغصان.</p></div></div>
+            <div class="b-text"><p>في <b>شجرة الحساب</b> تقف الأعداد والمتغيّرات في الأسفل. وفوقها إشارات العمليات بالترتيب الذي نحسب به. وفي القمة تقف العملية الأخيرة.
+                وإذا عوّضت قيمة، صعدت النتائج من الأسفل إلى الأعلى.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · بنية المقدار الجبري</div>
+                <div class="b-text">
+                    <p>العملية التي تُنفَّذ أخيرًا تحدّد <b>نوع</b> المقدار الجبري:</p>
+                    <ul>
+                        <li><b>مجموع</b> من حدّ جمع وحدّ جمع، و<b>فرق</b> من مطروح منه ومطروح</li>
+                        <li><b>حاصل ضرب</b> من عامل وعامل، و<b>خارج قسمة</b> من مقسوم ومقسوم عليه</li>
+                        <li><b>قوة</b> من أساس وأُس</li>
+                    </ul>
+                    <p>الترتيب: <b>الأقواس</b> قبل <b>القوى</b> قبل <b>الضرب والقسمة</b> قبل <b>الجمع والطرح</b>، وإلا فمن اليسار إلى اليمين.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>بالكلمات:</b> $3(x + 4)$ هو «ثلاثة أمثال مجموع $x$ و$4$»، و$3x + 4$ هو «مجموع ثلاثة أمثال $x$ و$4$». نوع المقدار الجبري يأتي في الكلمات أولًا.</p>
+            <p class="b-note"><b>انتبه في القوى:</b> $-3^2 = -9$، لأن الرفع إلى القوة يأتي أولًا. لكن $(-3)^2 = 9$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · شجرة الحساب</div>
+        <p class="b-help" style="margin:0 0 12px">اختر مقدارًا جبريًا وغيّر $x$. تصعد القيم من الأسفل إلى الأعلى. انقر على عقدة في الشجرة لترى المقدار الجزئي الخاص بها.</p>
+        <div data-widget="termbaum8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · تسمية المقادير الجبرية</div>
+            <div class="b-text"><p>ما نوع المقدار الجبري؟ أ) $5 - 2(x - 1)$ &nbsp; ب) $(2x - 1)^2$ &nbsp; ج) $\tfrac{x + 6}{2}$</p></div>
+            <div class="b-sol"><p>أ) <span class="b-res">فرق</span> المطروح منه $5$ والمطروح $2(x - 1)$، وهو نفسه حاصل ضرب.</p>
+                <p>ب) <span class="b-res">قوة</span> أساسها $2x - 1$ وأُسها $2$. &nbsp; ج) <span class="b-res">خارج قسمة</span>: خط الكسر يُنفَّذ أخيرًا.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · من الكلمات إلى المقدار الجبري</div>
+            <div class="b-text"><p>اكتب مقدارًا جبريًا: أ) مربع الفرق بين $x$ و$3$ &nbsp; ب) الفرق بين مربع $x$ و$3$ &nbsp; ج) نصف مجموع $a$ و$b$</p></div>
+            <div class="b-sol"><p>أ) <span class="b-res">$(x - 3)^2$</span> &nbsp; ب) <span class="b-res">$x^2 - 3$</span> &nbsp; ج) <span class="b-res">$\tfrac{a + b}{2}$</span></p>
+                <p>الكلمة الأولى تكشف العملية الأخيرة: «مربع …» قوة، و«الفرق …» فرق.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ارسم شجرة الحساب وسمِّ المقدار الجبري: أ) $4 + 5x$ &nbsp; ب) $4(5 + x)$ &nbsp; ج) $(a - b) : 2$ &nbsp; د) $a - b : 2$</p></div>
+            <div class="b-sol"><p>أ) مجموع &nbsp; ب) حاصل ضرب &nbsp; ج) خارج قسمة &nbsp; د) فرق، لأن $b : 2$ تُحسَب أولًا.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب وانتبه إلى الترتيب: أ) $-2^2 + 3$ &nbsp; ب) $(-2)^2 + 3$ &nbsp; ج) $2 \cdot 3^2$ &nbsp; د) $(2 \cdot 3)^2$</p></div>
+            <div class="b-sol"><p>أ) $-4 + 3 = -1$ &nbsp; ب) $4 + 3 = 7$ &nbsp; ج) $2 \cdot 9 = 18$ &nbsp; د) $6^2 = 36$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اكتب مقدارًا جبريًا واحسبه عندما $x = 4$: أ) ضعف مجموع $x$ و$5$ &nbsp; ب) مجموع ضعف $x$ و$5$ &nbsp;
+            ج) مربع مجموع $x$ و$1$ &nbsp; د) مجموع مربعَي $x$ و$1$</p></div>
+            <div class="b-sol"><p>أ) $2(x + 5) = 18$ &nbsp; ب) $2x + 5 = 13$ &nbsp; ج) $(x + 1)^2 = 25$ &nbsp; د) $x^2 + 1^2 = 17$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>صِف بالكلمات: أ) $3x - 7$ &nbsp; ب) $3(x - 7)$ &nbsp; ج) $(x + y)^2$</p></div>
+            <div class="b-sol"><p>أ) الفرق بين ثلاثة أمثال $x$ و$7$ &nbsp; ب) ثلاثة أمثال الفرق بين $x$ و$7$ &nbsp; ج) مربع مجموع $x$ و$y$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>دون أقواس يكون $8 - 4 : 2 + 2 = 8$. ضع أقواسًا بحيث ينتج أ) $4$، ب) $7$، ج) $1$.</p></div>
+            <div class="b-hint"><p>جرّب أقواسًا حول عددين أو ثلاثة، واحسب من جديد في كل مرة.</p></div>
+            <div class="b-sol"><p>أ) $(8 - 4) : 2 + 2 = 4$ أو $8 - (4 : 2 + 2) = 4$ &nbsp; ب) $8 - 4 : (2 + 2) = 7$ &nbsp; ج) $(8 - 4) : (2 + 2) = 1$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">ما نوع المقدار الجبري $3x + 4$؟</p><div class="b-mc"><button>حاصل ضرب</button><button>خارج قسمة</button><button>مجموع</button></div><div class="b-sol"><p>آخر عملية هي الجمع.</p></div></div>
+        <div class="b-q" data-ans="-9" data-ph="عدد"><p class="b-q-text">احسب $-3^2$.</p><div class="b-sol"><p>القوة أولًا: $-(3^2)$</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="القيمة"><p class="b-q-text">ما قيمة $(2x - 1)^2$ عندما $x = 3$؟</p><div class="b-sol"><p>$5^2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="تحويل المقادير الجبرية" data-toc-k="3" data-toc-short="3 التحويل">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">دون أدوات مساعدة · 4 حصص</span></div>
+    <h2><span class="b-no">3</span>تحويل المقادير الجبرية دون أدوات مساعدة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>خدعة الأعداد من الاستكشاف على شكل مقدار جبري: $\big((x + 4) \cdot 2 - 6\big) : 2 - x$. والتحويل يبيّن لماذا ينتج دائمًا $1$:
+                $(2x + 8 - 6) : 2 - x = (2x + 2) : 2 - x = x + 1 - x = 1$. وهذا صحيح لكل عدد، دون أي تجريب.</p></div></div>
+            <div class="b-text"><p><b>التحويل</b> يعني: أن نستبدل بالمقدار الجبري مقدارًا مكافئًا له، وغالبًا أبسط منه. وأهم الأدوات جمع الحدود المتشابهة
+                وخاصية التوزيع، إلى الأمام على شكل فك الأقواس، وإلى الخلف على شكل إخراج العامل المشترك.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · تحويل المقادير الجبرية</div>
+                <div class="b-text">
+                    <p><b>جمع الحدود المتشابهة:</b> لا نجمع إلا الحدود المتشابهة (المتغيّرات نفسها بالأُسس نفسها): $19a - b - 17a + c - a + b = a + c$.</p>
+                    <p><b>فك الأقواس:</b> $a(b + c) = ab + ac$، مثلًا $3(4x - 2y) = 12x - 6y$. وإشارة السالب قبل القوس تقلب كل الإشارات: $-(x - 5) = -x + 5$.</p>
+                    <p><b>إخراج العامل المشترك:</b> $ab + ac = a(b + c)$، مثلًا $6x + 9 = 3(2x + 3)$.</p>
+                    <p><b>ضرب مجموعين:</b> كل حدّ في كل حدّ: $(a + b)(c + d) = ac + ad + bc + bd$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التحقق بالتعويض:</b> عوّض مثلًا $x = 2$ في المقدار القديم وفي الجديد. إذا اختلفت النتيجتان، فقد أخطأت في الحساب.</p>
+            <p class="b-note"><b>متشابهان؟</b> $2x$ و$5x$ نعم، و$x$ و$x^2$ لا، و$xy$ و$yx$ نعم، لأن $xy = yx$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">صورة · ضرب مجموعين</div>
+        <p class="b-help" style="margin:0 0 12px">مستطيل ضلعاه $x + 3$ و$x + 2$ ينقسم إلى أربعة أجزاء. ومعًا: $(x + 3)(x + 2) = x^2 + 2x + 3x + 6 = x^2 + 5x + 6$.</p>
+        <div class="b-svgbox g-svg">
+            <svg viewBox="0 0 400 290" role="img" aria-label="مستطيل من أربعة أجزاء: x تربيع، و3x، و2x، و6">
+                <rect x="70" y="40" width="180" height="180" style="fill:rgba(245,194,66,0.3);stroke:rgb(245,194,66);stroke-width:1.8"/>
+                <rect x="250" y="40" width="72" height="180" style="fill:rgba(127,216,238,0.26);stroke:#7fd8ee;stroke-width:1.8"/>
+                <rect x="70" y="220" width="180" height="48" style="fill:rgba(127,216,238,0.26);stroke:#7fd8ee;stroke-width:1.8"/>
+                <rect x="250" y="220" width="72" height="48" style="fill:rgba(160,200,90,0.32);stroke:rgb(160,200,90);stroke-width:1.8"/>
+                <text class="bf8-in" x="160" y="134" text-anchor="middle">x²</text><text class="bf8-in" x="286" y="134" text-anchor="middle">3x</text>
+                <text class="bf8-in" x="160" y="250" text-anchor="middle">2x</text><text class="bf8-in" x="286" y="250" text-anchor="middle">6</text>
+                <text class="bf8-side" x="160" y="28" text-anchor="middle">x</text><text class="bf8-side" x="286" y="28" text-anchor="middle">3</text>
+                <text class="bf8-side" x="52" y="134" text-anchor="middle">x</text><text class="bf8-side" x="52" y="250" text-anchor="middle">2</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · التبسيط</div>
+            <div class="b-text"><p>أ) $19a - b - 17a + c - a + b$ &nbsp; ب) $3x - 2(x - 4)$ &nbsp; ج) $(x + 2)(x + 3) - x^2$</p></div>
+            <div class="b-sol"><p>أ) $19a - 17a - a = a$، $-b + b = 0$: <span class="b-res">$a + c$</span></p>
+                <p>ب) $3x - 2x + 8 =$ <span class="b-res">$x + 8$</span> &nbsp; ج) $x^2 + 3x + 2x + 6 - x^2 =$ <span class="b-res">$5x + 6$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · إخراج العامل المشترك</div>
+            <div class="b-text"><p>أخرج أكبر عامل مشترك ممكن: أ) $12x + 18$ &nbsp; ب) $5ab - 10a$ &nbsp; ج) $x^2 + 7x$</p></div>
+            <div class="b-sol"><p>أ) $6$ موجود في الحدّين كليهما: <span class="b-res">$6(2x + 3)$</span> &nbsp; ب) <span class="b-res">$5a(b - 2)$</span> &nbsp; ج) <span class="b-res">$x(x + 7)$</span></p>
+                <p>التحقق بفك الأقواس: $6 \cdot 2x + 6 \cdot 3 = 12x + 18$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اجمع الحدود المتشابهة: أ) $7x + 3 - 2x + 5$ &nbsp; ب) $4a - 3b + a + 5b$ &nbsp; ج) $x^2 + 2x - 3x^2 + x$ &nbsp; د) $2xy - 5x + 3yx$</p></div>
+            <div class="b-sol"><p>أ) $5x + 8$ &nbsp; ب) $5a + 2b$ &nbsp; ج) $-2x^2 + 3x$ &nbsp; د) $5xy - 5x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>فكّ الأقواس: أ) $5(2x + 3)$ &nbsp; ب) $-4(a - 2b)$ &nbsp; ج) $x(x - 6)$ &nbsp; د) $-(3 - y)$</p></div>
+            <div class="b-sol"><p>أ) $10x + 15$ &nbsp; ب) $-4a + 8b$ &nbsp; ج) $x^2 - 6x$ &nbsp; د) $-3 + y$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>فكّ الأقواس واجمع الحدود المتشابهة: أ) $(x + 4)(x + 1)$ &nbsp; ب) $(2a - 3)(a + 5)$ &nbsp; ج) $3(x + 2) - 2(x - 5)$</p></div>
+            <div class="b-sol"><p>أ) $x^2 + 5x + 4$ &nbsp; ب) $2a^2 + 10a - 3a - 15 = 2a^2 + 7a - 15$ &nbsp; ج) $3x + 6 - 2x + 10 = x + 16$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أخرج العامل المشترك: أ) $8x - 12$ &nbsp; ب) $15a^2 + 10a$ &nbsp; ج) $xy - x$ &nbsp; د) $-6x - 9$</p></div>
+            <div class="b-sol"><p>أ) $4(2x - 3)$ &nbsp; ب) $5a(3a + 2)$ &nbsp; ج) $x(y - 1)$ &nbsp; د) $-3(2x + 3)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>فكّر في عدد، واضربه في 4، وأضف 10، وخذ النصف، ثم اطرح ضعف عددك. بيّن بمقدار جبري أن الناتج دائمًا 5.
+            اخترع خدعة خاصة بك يكون ناتجها دائمًا 3.</p></div>
+            <div class="b-sol"><p>$(4x + 10) : 2 - 2x = 2x + 5 - 2x = 5$.</p>
+                <p>مثلًا: اضرب في ثلاثة، وأضف 9، واقسم على 3، واطرح العدد: $(3x + 9) : 3 - x = x + 3 - x = 3$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="12" data-ph="عدد"><p class="b-q-text">ما العدد الذي يقف أمام $x$ عندما تفكّ الأقواس في $3(4x - 2y)$؟</p><div class="b-sol"><p>$3 \cdot 4x = 12x$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="c ="><p class="b-q-text">$(x + 2)(x + 3) = x^2 + 5x + c$. كم يساوي $c$؟</p><div class="b-sol"><p>$2 \cdot 3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="k ="><p class="b-q-text">$6x + 9 = k(2x + 3)$. كم يساوي $k$؟</p><div class="b-sol"><p>القاسم المشترك الأكبر للعددين 6 و9.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أيّ المقادير الجبرية متكافئة؟ $2(x + 3)$، $\;2x + 3$، $\;2x + 6$، $\;x + x + 6$، $\;(x + 3) \cdot 2$</p></div>
+            <div class="b-sol"><p>$2(x + 3) = 2x + 6 = x + x + 6 = (x + 3) \cdot 2$. فقط $2x + 3$ لا ينتمي إليها.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>طول مستطيل يزيد على عرضه بـ3 سم. العرض $b$. اكتب مقدارين جبريين للمحيط وللمساحة وبسّطهما.</p></div>
+            <div class="b-sol"><p>$u = 2b + 2(b + 3) = 4b + 6$، $\;A = b(b + 3) = b^2 + 3b$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ابحث عن الخطأ: تحسب لينا $5 - 2(x - 3) = 5 - 2x - 6 = -2x - 1$. ما الخطأ؟</p></div>
+            <div class="b-sol"><p>$-2 \cdot (-3) = +6$. الصحيح: $5 - 2x + 6 = 11 - 2x$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>ربط بالصف 7:</b> أحرف متوازي مستطيلات هي $a$ و$a + 1$ و$2$. اكتب مقدارين جبريين لحجمه ولمساحته الكلية وبسّطهما.</p></div>
+            <div class="b-sol"><p>$V = 2a(a + 1) = 2a^2 + 2a$</p>
+                <p>$O = 2\big(a(a + 1) + 2a + 2(a + 1)\big) = 2(a^2 + 5a + 2) = 2a^2 + 10a + 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: حروف بدل الأعداد" data-toc-k="ر" data-toc-short="فييت">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>حروف بدل الأعداد</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>ظلّ الناس زمنًا طويلًا يكتبون المسائل الحسابية بالكلمات: «شيء وثلاثة أشياء تساوي اثني عشر». وظهرت شيئًا فشيئًا اختصارات للعدد المجهول، لكن الأعداد المعطاة
+                بقيت تُكتب دائمًا أرقامًا. لذلك كان لا بدّ من حلّ كل مسألة وحدها.</p>
+            <p>وفي عام 1591 جاء القانوني والرياضي الفرنسي <b>فرانسوا فييت</b> (François Viète) بفكرة بعيدة الأثر: استعمل الحروف بانتظام لـ<b>كل</b> الكميات،
+                للمجهولة وللمعطاة معًا. فأخذت المجاهيل حروفًا صوتية (A، E، I، O، U)، والكميات المعلومة حروفًا ساكنة (B، C، D …).
+                وبذلك صار ممكنًا حلّ عائلة كاملة من المسائل مرة واحدة، كما تصف أنت بالمقدار $3n + 1$ كل صفوف أعواد الثقاب مرة واحدة.</p>
+            <p>أما عادتنا اليوم في أن نأخذ $x$ و$y$ و$z$ للمجاهيل و$a$ و$b$ و$c$ للأعداد المعلومة، فتعود إلى <b>رينيه ديكارت</b> (1637).</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> F. Viète: In artem analyticem isagoge. Tours 1591. R. Descartes: La Géométrie. Leiden 1637.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>المتغيّر</h4><p>الاسم، القيمة، المعنى · رمز عام، مجهول، كمية متغيّرة</p></div>
+        <div><p>$n = 10$: عدد المربعات</p></div></div>
+    <div class="b-rueck"><div><h4>المقدار الجبري والتعويض</h4><p>عبارة حسابية دون إشارة مساواة، نعوّض القيمة نفسها في كل موضع</p></div>
+        <div><p>$3n + 1$ عندما $n = 10$: $31$</p></div></div>
+    <div class="b-rueck"><div><h4>البنية</h4><p>العملية الأخيرة تحدّد النوع: مجموع، فرق، حاصل ضرب، خارج قسمة، قوة</p></div>
+        <div><p>$3(x + 4)$ حاصل ضرب</p></div></div>
+    <div class="b-rueck"><div><h4>الترتيب</h4><p>الأقواس، القوى، الضرب والقسمة، الجمع والطرح</p></div>
+        <div><p>$-3^2 = -9$، $(-3)^2 = 9$</p></div></div>
+    <div class="b-rueck"><div><h4>التحويل</h4><p>جمع الحدود المتشابهة، فك الأقواس، إخراج العامل المشترك</p></div>
+        <div><p>$(x + 2)(x + 3) = x^2 + 5x + 6$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="-17" data-ph="القيمة"><p class="b-q-text">ما قيمة $5x - 7$ عندما $x = -2$؟</p><div class="b-sol"><p>$-10 - 7$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">ما نوع المقدار الجبري $(a - b) : 2$؟</p><div class="b-mc"><button>خارج قسمة</button><button>فرق</button><button>حاصل ضرب</button></div><div class="b-sol"><p>آخر عملية هي القسمة.</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="c ="><p class="b-q-text">$3(x + 2) - 2(x - 5) = x + c$. كم يساوي $c$؟</p><div class="b-sol"><p>$6 + 10$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · التطبيق</div>
+            <div class="b-q" data-ans="51" data-ph="أعواد"><p class="b-q-text">عدد أعواد الثقاب لـ25 مثلثًا في صف (التمرين 3)؟</p><div class="b-sol"><p>$2 \cdot 25 + 1$</p></div></div>
+            <div class="b-q" data-ans="100" data-ph="يورو"><p class="b-q-text">تكاليف الشخص الواحد في الرحلة المدرسية لـ24 شخصًا (التمرين 4)؟</p><div class="b-sol"><p>$\tfrac{2400}{24}$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">ما الذي ينتج دائمًا في خدعة الأعداد من التمرين 15؟</p><div class="b-sol"><p>$2x + 5 - 2x$</p></div></div>
+        </div>
+    </div>
+    <h3>جرّب المزيد على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="ziffernraetsel" href="../../ziffernraetsel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ألغاز الأرقام</span><span class="b-lab-what">SEND + MORE = MONEY دون تخمين</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر المتطابقات الشهيرة</span><span class="b-lab-what">نظرة مسبقة على الفصل 1.2: المقادير الجبرية مساحات</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 8 · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-ar/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-ar/gy8.js"></script>
+</body>
+</html>
