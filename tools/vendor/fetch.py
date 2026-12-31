@@ -6,7 +6,8 @@ jsDelivr for them (Doc/Marie, 30.12.2026, DSGVO: as the fonts in HTML/fonts/, se
     python3 tools/vendor/fetch.py --check    no network: every file of sha256sums.txt is there with its sha256 (exit 1 if not)
 
 The files are the unmodified ones of the npm packages, byte for byte as cdn.jsdelivr.net serves them: sha256sums.txt
-was taken from the jsDelivr copies on 30.12.2026 and equals the files in the npm tarballs (npm pack <package>@<version>).
+was taken from the jsDelivr copies on 30.12.2026 and equals the files in the npm tarballs (npm pack <package>@<version>);
+the lines added on 31.12.2026 were taken from the npm tarballs (registry integrity checked) and equal the jsDelivr copies.
 One folder per package and version, lowercase <package>-<version>; inside, the files keep the names the package gives
 them (KaTeX's style sheet asks for fonts/KaTeX_*.woff2 - renamed, the CSS would no longer be the original one), the
 package licence lies next to them as license.txt.

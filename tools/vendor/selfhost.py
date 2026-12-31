@@ -19,7 +19,8 @@ commit.
 
 JavaScript files are not rewritten: a URL in a script resolves against the page that runs it, not against the script.
 Those few files find vendor/ from their own address by hand (js/buch-vektoren.js, buch-gy7.js, buch-gy12lk.js for
-three.js 0.160.0, svp/svp-news.js and svp/svp-plan-text.js for KaTeX).
+three.js 0.160.0, svp/svp-news.js and svp/svp-plan-text.js for KaTeX, morpheus/morph3d.js for three.js r128 in its
+popup, js/docwolken.js and worldclock/worldclock-globe.js for three-globe's earth pictures).
 
 --check rewrites nothing; it lists every line under HTML/ and tools/ (this folder excepted) that still names one of the
 SOURCES on its CDN (or katex@0.16.9 / pagedjs@0.4.3 on jsDelivr at all, or three@0.160.0 on jsDelivr in the books:

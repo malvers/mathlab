@@ -19,7 +19,8 @@
 // Named exception, counted apart: js/apple-emoji.js draws emoji and flags as Apple's pictures from
 // cdn.jsdelivr.net/gh/iamcal/emoji-data (Apple's artwork: whether to host it is Doc's decision, not part of this).
 // Out of scope, listed without failing (as in selfhost.py --check): on pages outside buch/ other libraries and versions on
-// CDNs (three.js 0.160.0 from unpkg or for the decks' deck-flow.js, KaTeX 0.16.8/0.16.11, KaTeX 0.16.9 from cdnjs …),
+// CDNs (the decks' deck-flow.js with jsDelivr's three.js 0.160.0 +esm bundles, MathJax, Leaflet …; the labs' KaTeX, three.js
+// and their other libraries come from vendor/ since 31.12.2026, see selfhost.py SOURCES),
 // other third-party hosts, and 4xx of the own server for files that only exist on Doc's machine.
 import pw from '../../videopipeline/node_modules/playwright/index.js';
 import fs from 'fs';
