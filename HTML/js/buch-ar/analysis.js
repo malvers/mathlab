@@ -13,6 +13,44 @@ window.BuchAR && BuchAR.add('analysis', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // grenzwert (lb1-1): Grenzwert = النهاية, waagerechte / senkrechte / schiefe Asymptote = خط مقارب أفقي / رأسي / مائل,
+        // Loch (hebbare Lücke) = ثغرة (قابلة للإزالة), Annäherung = الاقتراب
+        'Annäherung, Schritt $k$': 'الاقتراب، الخطوة $k$', 'Graph mit Annäherung an einen Grenzwert': 'تمثيل بياني يقترب من نهاية',
+        'Annäherung:': 'الاقتراب:', 'Richtung': 'الاتجاه',
+        // sekante, ableitungsgraph (lb1-2): Sekante = القاطع, Tangente = المماس, Steigung = الميل, Ableitung = المشتقة, f′ = «f شرطة»
+        'Abstand $h$ von $P$ zu $Q$': 'المسافة $h$ من $P$ إلى $Q$', 'Tangente zeigen': 'إظهار المماس', 'Tangente ausblenden': 'إخفاء المماس',
+        'Sekante durch P und Q nähert sich der Tangente': 'القاطع المارّ بـ P وQ يقترب من المماس',
+        'Ganzen Graphen von f′ zeigen': 'إظهار التمثيل البياني الكامل لـ f′', 'Spur löschen': 'مسح الأثر',
+        'Oben: f mit Tangente. Ziehe den Punkt P. Unten: Jede Tangentensteigung wird zu einem Punkt des Graphen von f′.':
+            'في الأعلى: f مع المماس. اسحب النقطة P. في الأسفل: يصبح كل ميل للمماس نقطة على التمثيل البياني لـ f′.',
+        'Graph von f mit Tangente': 'التمثيل البياني لـ f مع المماس', 'Graph der Ableitung f Strich': 'التمثيل البياني للمشتقة f شرطة',
+        // ableiten (lb1-3): ableiten = اشتق («اشتق»), Potenz = القوة, Wurzel = الجذر, Produkt = حاصل الضرب
+        'Potenzen': 'القوى', 'Summen': 'المجاميع', 'Wurzeln und Brüche': 'الجذور والكسور', 'eˣ und sin x': 'eˣ وsin x', 'Produkte': 'حواصل الضرب',
+        'Gemischt': 'مختلط', 'Aufgabenart': 'نوع التمرين', 'z. B. 6x^2 - 2 oder cos x': 'مثلًا 6x^2 - 2 أو cos x', 'Lösung': 'الحل',
+        'Neue Aufgabe': 'تمرين جديد',
+        // tangente (lb1-3): Normale = الناظم, Berührpunkt = نقطة التماس
+        'Tangente und Normale an einen Graphen': 'المماس والناظم لتمثيل بياني',
+        // kurve (lb1-4): Hochpunkt / Tiefpunkt = نقطة عظمى / صغرى (ar-8), Wendepunkt = نقطة انعطاف, Sattelpunkt = نقطة سرج,
+        // Intervall = الفترة; the letters H, T, W on the canvas stay (German initials, named once in lb1-4)
+        '$a$ (vor $x^3$)': '$a$ (معامل $x^3$)', '$b$ (vor $x^2$)': '$b$ (معامل $x^2$)', '$c$ (vor $x$)': '$c$ (معامل $x$)',
+        'Zeige auch:': 'أظهر أيضًا:', 'nur f': 'f فقط', 'f′ und f″': 'f′ وf″', 'Ableitungen zeigen': 'إظهار المشتقات',
+        'Graph einer Funktion dritten Grades mit Extrem- und Wendepunkten': 'التمثيل البياني لدالة من الدرجة الثالثة مع نقاط قصوى ونقاط انعطاف',
+        'Intervall': 'الفترة', 'konstant': 'ثابتة', 'steigt ↗': 'متزايدة ↗', 'fällt ↘': 'متناقصة ↘',
+        // bruchfunktion (lb1-4): Polstelle = قطب, (hebbare) Lücke = ثغرة (قابلة للإزالة), Zählergrad = درجة البسط, Vorzeichenwechsel = تغيّر الإشارة
+        'Polstelle': 'قطب', 'Lücke': 'ثغرة', 'ohne Vorzeichenwechsel': 'دون تغيّر الإشارة', 'schiefe Asymptote': 'خط مقارب مائل',
+        'Beispiele:': 'أمثلة:', 'Zähler:': 'البسط:', 'Nenner:': 'المقام:', 'Grad 0': 'الدرجة 0', 'Grad 1': 'الدرجة 1', 'Grad 2': 'الدرجة 2',
+        'Grad des Zählers': 'درجة البسط', 'Grad des Nenners': 'درجة المقام', 'Faktor $k$': 'العامل $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'التمثيل البياني لدالة نسبية مع أقطاب وثغرات وخطوط مقاربة',
+        // steckbrief (lb1-5): Funktion aus Bedingungen = دالة من شروط, Ansatz = الصيغة المفترضة, Probe = التحقق
+        'Parabel durch 3 Punkte': 'قطع مكافئ يمرّ بـ 3 نقاط', 'Kubisch: Extrempunkt + 2 Punkte': 'تكعيبية: نقطة قصوى + نقطتان',
+        'Kubisch: Wendepunkt mit Tangente + Punkt': 'تكعيبية: نقطة انعطاف مع المماس + نقطة', 'Bedingungen': 'الشروط',
+        'Steigung im Wendepunkt $m$': 'الميل عند نقطة الانعطاف $m$', 'Funktion aus Bedingungen': 'دالة من شروط',
+        // optimieren (lb1-5): Zielfunktion = دالة الهدف, Schachtel = علبة, Dose = علبة معدنية, Blech = الصفيح; the letters V, O, A stay;
+        // units as the Mashreq books (سم، م; the axis labels short: «x (سم)») ('Zaun an der Mauer' and 'A in m²' are in funktionen.js, loaded on lb1-5)
+        'Schachtel': 'علبة', 'Dose': 'علبة معدنية', 'Problem': 'المسألة', 'Zielfunktion': 'دالة الهدف', 'Lösung mit der Ableitung': 'الحل بالمشتقة',
+        'x in cm': 'x (سم)', 'V in cm³': 'V (سم³)', 'r in cm': 'r (سم)', 'O in cm²': 'O (سم²)', 'x in m': 'x (م)',
+        'Karton mit ausgeschnittenen Ecken': 'لوح كرتون مقصوص الزوايا', 'Zylindrische Dose': 'علبة أسطوانية', 'Gehege an einer Mauer': 'حظيرة بجانب جدار',
+        'Mauer': 'جدار', '30 cm': '30 سم', '20 cm': '20 سم',
         // (end ar-13)
 
         // book ar-14 mathegy12-ar:
@@ -30,6 +68,73 @@ window.BuchAR && BuchAR.add('analysis', {
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // grenzwert (lb1-1)
+        ['$x$ links', '$x$ من اليسار'], ['$x$ rechts', '$x$ من اليمين'],
+        ['links gegen $-\\infty$, rechts gegen $+\\infty$: kein Grenzwert, senkrechte Asymptote $x = 1$',
+            'من اليسار نحو $-\\infty$، ومن اليمين نحو $+\\infty$: لا توجد نهاية، خط مقارب رأسي $x = 1$'],
+        ['wächst über alle Grenzen: $f(x) \\to \\infty$, kein Grenzwert', 'تكبر بلا حدود: $f(x) \\to \\infty$، لا توجد نهاية'],
+        ['An der Stelle $x = 1$ ist $f$ nicht definiert, der Graph hat dort ein Loch. Der Grenzwert existiert trotzdem: Kürzen gibt $',
+            'الدالة $f$ غير معرّفة عند النقطة $x = 1$، وللتمثيل البياني هناك ثغرة. ومع ذلك توجد النهاية: الاختصار يعطي $'],
+        ['Bei $x = 0$ ist $f$ nicht definiert. Die Werte kommen trotzdem beliebig nah an 1 heran.', 'الدالة $f$ غير معرّفة عند $x = 0$. ومع ذلك تقترب القيم من 1 كما نشاء.'],
+        ['Der Graph pendelt um die $x$-Achse, die Ausschläge werden immer kleiner.', 'يتأرجح التمثيل البياني حول محور $x$، والتأرجحات تصغر باستمرار.'],
+        ['Waagerechte Asymptote: $y = ', 'خط مقارب أفقي: $y = '],
+        // sekante, ableitungsgraph (lb1-2)
+        ['$ mit $h = ', '$ مع $h = '], ['$, $Q', '$، $Q'], ['Sekantensteigung (Differenzenquotient): $', 'ميل القاطع (معدل التغيّر المتوسط): $'],
+        ['Tangentensteigung: $f', 'ميل المماس: $f'], ['· Für $h \\to 0$ wird aus der Sekante die Tangente.', '، وعندما $h \\to 0$ يصبح القاطع مماسًا.'],
+        ['· Mach $h$ kleiner.', '، صغّر $h$.'], ['$ · Steigung in $P', '$، الميل عند $P'],
+        // ableiten (lb1-3): the tips of the derivative tasks (module helpers TASKS; Potenz- / Faktor- / Summen- / Produktregel =
+        // قاعدة القوة / قاعدة العامل الثابت / قاعدة المجموع / قاعدة الضرب)
+        ['Potenzregel $(x^n)\' = n\\,x^{n-1}$ und Faktorregel: Der Faktor bleibt stehen.', 'قاعدة القوة $(x^n)\' = n\\,x^{n-1}$ وقاعدة العامل الثابت: العامل يبقى كما هو.'],
+        ['Summenregel: Jeder Summand wird einzeln abgeleitet. Ein konstanter Summand fällt weg.', 'قاعدة المجموع: يُشتق كل حدّ على حدة. والحدّ الثابت يختفي.'],
+        ['$\\sqrt{x} = x^{\\frac12}$, also $(\\sqrt{x})\' = \\tfrac12 x^{-\\frac12} = \\dfrac{1}{2\\sqrt{x}}$.', '$\\sqrt{x} = x^{\\frac12}$، إذن $(\\sqrt{x})\' = \\tfrac12 x^{-\\frac12} = \\dfrac{1}{2\\sqrt{x}}$.'],
+        ['$\\tfrac{1}{x} = x^{-1}$, also $(x^{-1})\' = -x^{-2} = -\\dfrac{1}{x^2}$.', '$\\tfrac{1}{x} = x^{-1}$، إذن $(x^{-1})\' = -x^{-2} = -\\dfrac{1}{x^2}$.'],
+        ['Die Potenzregel gilt auch für rationale Exponenten: ', 'قاعدة القوة صحيحة أيضًا للأُسس النسبية: '],
+        ['$\\tfrac{1}{x^2} = x^{-2}$, also $(x^{-2})\' = -2x^{-3}$.', '$\\tfrac{1}{x^2} = x^{-2}$، إذن $(x^{-2})\' = -2x^{-3}$.'],
+        ['$(\\mathrm{e}^x)\' = \\mathrm{e}^x$ und $(\\sin x)\' = \\cos x$.', '$(\\mathrm{e}^x)\' = \\mathrm{e}^x$ و$(\\sin x)\' = \\cos x$.'],
+        ['Summenregel; $\\mathrm{e}^x$ bleibt beim Ableiten $\\mathrm{e}^x$.', 'قاعدة المجموع؛ مشتقة $\\mathrm{e}^x$ هي $\\mathrm{e}^x$ نفسها.'],
+        ['$(\\sin x)\' = \\cos x$, und $(c \\cdot x)\' = c$.', '$(\\sin x)\' = \\cos x$، و$(c \\cdot x)\' = c$.'],
+        ['Produktregel $(u \\cdot v)\' = u\'v + uv\'$ mit ', 'قاعدة الضرب $(u \\cdot v)\' = u\'v + uv\'$ مع '], ['Produktregel mit $u = ', 'قاعدة الضرب مع $u = '],
+        ['$, $v = ', '$، $v = '], ['$, $u\' = ', '$، $u\' = '], ['$, $v\' = ', '$، $v\' = '],
+        // ableiten (lb1-3): the widget
+        ['Leite ab: $f(x) = ', 'اشتق: $f(x) = '], ['Das kann ich nicht lesen. Schreibe zum Beispiel ', 'لا أستطيع قراءة هذا. اكتب مثلًا '],
+        ['<b>Richtig!</b>', '<b>صحيح!</b>'], ['Noch nicht. Tipp: ', 'ليس بعد. تلميح: '],
+        // tangente (lb1-3)
+        ['$ · Berührpunkt $P', '$، نقطة التماس $P'], ['$, $m_t = ', '$، $m_t = '], ['$, $f\'(x) = ', '$، $f\'(x) = '], ['$, $f\'\'(x) = ', '$، $f\'\'(x) = '],
+        ['Tangente: $', 'المماس: $'], ['Normale (senkrecht zur Tangente, $m_n = -\\tfrac{1}{m_t}$): $', 'الناظم (عمودي على المماس، $m_n = -\\tfrac{1}{m_t}$): $'],
+        // kurve (lb1-4)
+        ['Hochpunkt $H', 'نقطة عظمى $H'], ['Tiefpunkt $T', 'نقطة صغرى $T'], ['keine Extrempunkte', 'لا توجد نقاط قصوى'],
+        [' · Sattelpunkt bei $x = ', '، نقطة سرج عند $x = '], ['Wendepunkt $W', 'نقطة انعطاف $W'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am kleinsten.', '$: هناك $f\'\'(x) = 0$ والميل أصغر ما يكون.'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am größten.', '$: هناك $f\'\'(x) = 0$ والميل أكبر ما يكون.'],
+        ['Für $a = 0$ ist $f$ eine Parabel (oder Gerade) ohne Wendepunkt.', 'عندما $a = 0$ تكون $f$ قطعًا مكافئًا (أو مستقيمًا) دون نقطة انعطاف.'],
+        // bruchfunktion (lb1-4)
+        ['Nullstelle des Zählers $z_', 'صفر البسط $z_'], ['Nullstelle des Nenners $p_', 'صفر المقام $p_'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist ', 'بعد الاختصار لا يبقى $x$ في المقام: التمثيل البياني '],
+        ['eine waagerechte Gerade', 'مستقيم أفقي'], ['eine Gerade', 'مستقيم'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'درجة البسط أصغر من درجة المقام: خط مقارب أفقي $y = 0$، وهو محور $x$.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'درجة البسط تساوي درجة المقام: خط مقارب أفقي $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (خارج قسمة المعاملين الرئيسيين).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'درجة البسط أكبر بواحد: قسمة كثيرات الحدود تعطي $f(x) = '],
+        ['}$, schiefe Asymptote $y = ', '}$، خط مقارب مائل $y = '], ['Kürzen: $f(x) = ', 'الاختصار: $f(x) = '], ['$ für $x \\neq ', '$ عندما $x \\neq '],
+        ['$ · hebbare Lücken', '$، ثغرات قابلة للإزالة'], ['$ · hebbare Lücke', '$، ثغرة قابلة للإزالة'],
+        ['Nullstellen: ', 'الأصفار: '], [' · Polstellen: ', '، الأقطاب: '],
+        ['$ mit Vorzeichenwechsel', '$ مع تغيّر الإشارة'], ['$ ohne Vorzeichenwechsel', '$ دون تغيّر الإشارة'], [' (senkrechte Asymptote)', ' (خط مقارب رأسي)'],
+        // steckbrief (lb1-5)
+        ['Lösung: $f(x) = ', 'الحل: $f(x) = '], ['Ansatz: $f(x) = ', 'الصيغة المفترضة: $f(x) = '],
+        ['Achtung: Bei $E$ ist $f\'\'(x) = 0$, das ist ein Sattelpunkt, kein Extrempunkt.', 'انتبه: عند $E$ يكون $f\'\'(x) = 0$، وهذه نقطة سرج، لا نقطة قصوى.'],
+        ['Probe: $f\'\'(', 'التحقق: $f\'\'('], ['< 0$, also ein Hochpunkt.', '< 0$، إذن نقطة عظمى.'], ['> 0$, also ein Tiefpunkt.', '> 0$، إذن نقطة صغرى.'],
+        ['Mit diesen Bedingungen hat das Gleichungssystem keine eindeutige Lösung. Zwei Punkte mit gleichem $x$?',
+            'بهذه الشروط ليس لنظام المعادلات حلّ وحيد. هل لنقطتين القيمة $x$ نفسها؟'],
+        // optimieren (lb1-5): the three tasks and the sentences after the result (the result sentences themselves are rules)
+        ['Aus einem Karton von 30 cm × 20 cm werden an den Ecken Quadrate mit der Seite $x$ ausgeschnitten und die Ränder hochgeklappt. Für welches $x$ wird das Volumen der offenen Schachtel am größten?',
+            'من لوح كرتون أبعاده 30 سم × 20 سم تُقصّ عند الزوايا مربعات طول ضلعها $x$، ثم تُثنى الحواف إلى الأعلى. لأي قيمة لـ $x$ يكون حجم العلبة المفتوحة أكبر ما يمكن؟'],
+        ['Eine zylindrische Dose soll 1 Liter fassen ($V = \\pi r^2 h = 1000\\,\\text{cm}^3$). Für welchen Radius $r$ braucht man am wenigsten Blech?',
+            'يجب أن تتّسع علبة معدنية أسطوانية للتر واحد ($V = \\pi r^2 h = 1000$ سم³). لأي نصف قطر $r$ نحتاج أقل كمية من الصفيح؟'],
+        ['Mit 60 m Zaun soll an einer Mauer ein rechteckiges Gehege abgesteckt werden. Die Mauer bildet eine Seite. Wie groß wird die Fläche höchstens?',
+            'يُراد بسياج طوله 60 م إحاطة حظيرة مستطيلة بجانب جدار، والجدار يشكّل أحد أضلاعها. ما أكبر مساحة ممكنة للحظيرة؟'],
+        [' Die zweite Lösung $x \\approx ', ' الحل الثاني $x \\approx '], ['$ liegt außerhalb von $0 < x < 10$.', '$ يقع خارج $0 < x < 10$.'],
+        [' Dann ist $h = ', ' عندئذ $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '$ سم، أي $h = 2r$: ارتفاع أفضل علبة يساوي قطرها.'],
+        [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' وعندئذ يكون طول الضلع الموازي للجدار $60 - 2 \\cdot 15 = 30$ م.'],
         // (end ar-13)
 
         // book ar-14 mathegy12-ar:
@@ -47,6 +152,33 @@ window.BuchAR && BuchAR.add('analysis', {
     rule: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // grenzwert (lb1-1): "$f(x) = …$ für $x \to 1$" → "$f(x) = …$ عندما $x \to 1$"
+        [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 عندما $3$4'],
+        // sekante (lb1-2): the comma goes right after the formula ("$f'(1) = …$ · Mach $h$ kleiner.")
+        [/\$ · Für \$h \\to 0\$ wird aus der Sekante die Tangente\./g, '$، وعندما $h \\to 0$ يصبح القاطع مماسًا.'],
+        [/\$ · Mach \$h\$ kleiner\./g, '$، صغّر $h$.'],
+        // ableiten (lb1-3): "$…$ · 3 von 5 gelöst" → "$…$، حللت 3 من 5" (a "·" after a formula would read like the Arabic zero)
+        [/ · (\d+) von (\d+) gelöst/g, '، حللت $1 من $2'],
+        // kurve, bruchfunktion (lb1-4): a "·" after a formula reads like the Arabic zero: "$f(x) = …$ · $f'(x) = …$", "…$) · Tiefpunkt $T…", "$ · $D = …"
+        [/\$ · \$(f'|D = )/g, (m, g) => '$، $' + g], [/\$\) · (Hochpunkt|Tiefpunkt) \$/g, (m, w) => '$)، ' + w + ' $'],
+        // bruchfunktion (lb1-4): "… Der Graph ist eine Gerade mit einem Loch." → "التمثيل البياني مستقيم فيه ثغرة.", "Nullstellen: keine", "Polstellen: keine"
+        [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' فيه ثغرات.' : ' فيه ثغرة.'],
+        [/Nullstellen: keine(?![a-zäöüß])/g, 'الأصفار: لا توجد'], [/ · Polstellen: keine(?![a-zäöüß])/g, '، الأقطاب: لا توجد'],
+        [/Polstellen: keine(?![a-zäöüß])/g, 'الأقطاب: لا توجد'],
+        // steckbrief (lb1-5): the three formulas of the cubic Ansatz each on a line of its own (a formula broken over two lines of a
+        // right-to-left paragraph comes out in pieces)
+        [/\$, \$f'\(x\) = 3ax\^2 \+ 2bx \+ c\$, \$f''\(x\) = 6ax \+ 2b\$/g, "$<br>$f'(x) = 3ax^2 + 2bx + c$<br>$f''(x) = 6ax + 2b$"],
+        // optimieren (lb1-5): the units leave the formulas ("Bei $x = 2{,}5\,\text{cm}$: $V \approx …$", "… ergibt … mit … (Maximum).")
+        [/>Bei \$([a-z]) = ([^$]*)\\,\\text\{(cm|m)\}\$: \$([VOA]) \\approx /g,
+            (m, v, x, u, q) => '>عند $' + v + ' = ' + x + '$ ' + (u === 'cm' ? 'سم' : 'م') + ': $' + q + ' \\approx '],
+        [/(<p style="margin:8px 0 0">\$[^$]*\$) ergibt \$([a-z]) \\approx ([^$]*)\\,\\text\{(cm|m)\}\$ mit \$([VOA]) \\approx ([^$]*)\$ \((Maximum|Minimum)\)\./g,
+            (m, a, v, x, u, q, y, k) => a + ' يعطي $' + v + ' \\approx ' + x + '$ ' + (u === 'cm' ? 'سم' : 'م') + '، و$' + q + ' \\approx ' + y +
+                '$ (' + (k === 'Maximum' ? 'قيمة عظمى' : 'قيمة صغرى') + ').'],
+        // the value of the slider ("2,5 cm") and the labels of the sketch ("r = 3 cm, h = 35,37 cm", "44 m", "x = 8 m")
+        [/^(\d+(?:,\d+)?) (cm|m)$/, (m, n, u) => n + ' ' + (u === 'cm' ? 'سم' : 'م')],
+        // the label beside the box and beside the fence runs out of the sketch on the right: 60 more units of width
+        [/(<svg viewBox="0 0 )(\d+)( \d+(?:\.\d+)?" role="img" aria-label="(?:Karton mit ausgeschnittenen Ecken|Gehege an einer Mauer)">)/, (m, a, w, b) => a + (+w + 60) + b],
+        [/>r = (\d+(?:,\d+)?) cm, h = (\d+(?:,\d+)?) cm</g, '>r = $1 سم، h = $2 سم<'], [/>(x = )?(\d+(?:,\d+)?) m</g, '>$1$2 م<'],
         // (end ar-13)
 
         // book ar-14 mathegy12-ar:

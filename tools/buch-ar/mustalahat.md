@@ -557,3 +557,39 @@ Decided in mathegy10-ar (31.12.2026); widget words in js/buch-ar/{funktionen,fol
 | Kredit · Tilgung · Restschuld · Rate · Ratentilgung · Annuitätentilgung · Annuität | القرض · سداد الأصل · الدين المتبقي · القسط · سداد الأصل بأجزاء متساوية · السداد بدفعات متساوية · الدفعة السنوية | the tilgung widget is block ar-11 (mathe10): please the same words |
 | komplexe Zahl · imaginäre Einheit · Realteil · Imaginärteil · konjugiert | عدد مركّب · الوحدة التخيّلية · الجزء الحقيقي · الجزء التخيّلي · مرافق (مترافقان) | |
 | Gaußsche Zahlenebene · reelle / imaginäre Achse · Betrag · Argument | مستوى غاوس · المحور الحقيقي / التخيّلي · القيمة المطلقة · العمدة | Argument = العمدة (Syria/Iraq, Arabic Wikipedia), not السعة (= Amplitude in lb1-2); the komplex widget is block ar-10 (mathegy9): please the same words |
+
+### ar-13 mathegy11-ar
+
+Decided in mathegy11-ar (31.12.2026, GY 11 Grundkurs); widget words in js/buch-ar/{analysis,gy11,lgs,numerik,stochastik,vektoren}.js (ar-13). Chapter parts as ar-8 (الدرس، ملخّص).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Grundkurs · Leistungskurs | المقرّر الأساسي · المقرّر المتقدّم | not «المستوى الأساسي»: أساسي is already the level "Grundlage" on the same pages |
+| Grenzwert · links-/rechtsseitiger Grenzwert · Grenzwertsätze · stetig / Stetigkeit | النهاية · النهاية من اليسار / من اليمين · مبرهنات النهايات · متصلة / الاتصال | §5 |
+| waagerechte / senkrechte / schiefe Asymptote | خط مقارب أفقي / رأسي / مائل | senkrecht as a direction = رأسي (ar-2) |
+| Loch · (hebbare) Lücke · Definitionslücke · Polstelle · Sprungstelle | ثغرة · ثغرة (قابلة للإزالة) · ثغرة في المجال · قطب · نقطة قفز | Pol explained once in lb1-1 (تكبر القيم بلا حدود) |
+| ganzrationale · gebrochenrationale Funktion · Zählergrad · Leitkoeffizient | كثيرة الحدود · دالة نسبية · درجة البسط · المعامل الرئيسي | |
+| Differenzenquotient · Differentialquotient · momentane Änderungsrate | معدل التغيّر المتوسط (حاصل قسمة الفروق) · معدل التغيّر اللحظي (حاصل القسمة التفاضلي) · معدل التغيّر اللحظي | §5 keeps Differenzenquotient = معدل التغيّر المتوسط; the literal names in brackets once |
+| Ableitung · Ableitungsfunktion · differenzierbar · ableiten · h-Methode | المشتقة · الدالة المشتقة · قابلة للاشتقاق · اشتق · طريقة h | §5 |
+| Potenz- · Faktor- · Summen- · Produkt- · Ketten- · Quotientenregel | قاعدة القوة · قاعدة العامل الثابت · قاعدة المجموع · قاعدة الضرب · قاعدة السلسلة · قاعدة القسمة | |
+| innere / äußere Funktion · Verkettung · Eulersche Zahl · Bogenmaß | الدالة الداخلية / الخارجية · الدالة المركّبة · عدد أويلر · القياس الدائري | |
+| Tangente · Normale · Berührpunkt · Wendetangente | المماس · الناظم · نقطة التماس · مماس الانعطاف | |
+| streng monoton steigend / fallend · notwendige / hinreichende Bedingung | متزايدة / متناقصة تمامًا · الشرط اللازم / الكافي | |
+| lokales / globales Extremum · Sattelpunkt · Krümmung · links- / rechtsgekrümmt | قيمة قصوى محلية / مطلقة · نقطة سرج · التقعّر · مقعّر إلى الأعلى / إلى الأسفل | Sattelpunkt explained once: نقطة انعطاف مماسها أفقي |
+| Vielfachheit · doppelte Nullstelle · Nullproduktsatz · Substitution | التضاعف · صفر مضاعف · خاصية الضرب الصفري · التعويض | |
+| Funktion aus Bedingungen (Steckbrief) · Ansatz · Zielfunktion · Nebenbedingung · Extremwertproblem | دالة من شروط · الصيغة المفترضة · دالة الهدف · الشرط الجانبي · مسألة القيم القصوى | |
+| Regression · Residuum · Bestimmtheitsmaß · Extrapolation · Überanpassung | الانحدار · المتبقّي · معامل التحديد · الاستقراء الخارجي · فرط المواءمة | |
+| Matrix · Typ (m,n) · Zeile / Spalte · (erweiterte) Koeffizientenmatrix · Einheitsmatrix | مصفوفة · الرتبة $m \times n$ · صف / عمود · مصفوفة المعاملات (الموسّعة) · مصفوفة الوحدة | the type as $2 \times 3$: a comma between the numbers reads as a decimal comma |
+| Gauß-Jordan-Verfahren · Zeilenumformung · Stufenform · Pivot · Drehmatrix · Verflechtung | طريقة غاوس–جوردان · عملية على الصفوف · الشكل الدرجي · العنصر المحوري · مصفوفة الدوران · التشابك | |
+| Bisektion · Newton-Verfahren · Startwert · Startintervall · Zyklus | طريقة التنصيف · طريقة نيوتن · القيمة الابتدائية · فترة البداية · دورة | |
+| Ortsvektor · Verbindungsvektor · Betrag · Gegenvektor · Nullvektor · Einheitsvektor | متّجه الموضع · متّجه الوصل · الطول · المتّجه المعاكس · المتّجه الصفري · متّجه الوحدة | §6 |
+| Linearkombination · linear abhängig / unabhängig · kollinear · komplanar · Teilungspunkt · Schwerpunkt | تركيب خطي · مرتبطة / مستقلة خطيًا · على استقامة واحدة · في مستوى واحد · نقطة التقسيم · مركز الثقل | §6 |
+| Parameterform · Stützvektor / Stützpunkt · Richtungsvektor · Spannvektoren · Parameter | الصيغة الوسيطية · متّجه / نقطة الارتكاز · متّجه الاتجاه · المتّجهان المولّدان · الوسيط | |
+| Punktprobe · Spurpunkt · Spurdreieck · Durchstoßpunkt · Lagebeziehung | اختبار الانتماء · نقطة الأثر · مثلث الأثر · نقطة الاختراق · الوضع النسبي | |
+| identisch · (echt) parallel · schneidend · windschief | منطبقان · متوازيان (غير منطبقين) · متقاطعان · متخالفان | as ar-8 (funktionen) |
+| Koordinatenform · parameterfreie Form · Achsenabschnittsform · Normalenvektor | الصيغة الإحداثية · الصيغة غير الوسيطية · صيغة المقاطع · المتّجه العمودي | §6 |
+| Urnenmodell · Pfadregeln · Vierfeldertafel · stochastisch unabhängig · unvereinbar | نموذج الصندوق · قواعد المسار · الجدول الرباعي · مستقلّان احتماليًا · متنافيان | as ar-8 |
+| Bernoulli-Experiment / -Kette · Treffer / Niete · Fakultät · Binomialkoeffizient | تجربة / سلسلة برنولي · نجاح / فشل · المضروب · معامل ذي الحدين | the tree letters T / N stay, explained (Treffer, Niete) |
+| binomialverteilt · Einzel- / kumulierte Wahrscheinlichkeit · Histogramm · σ-Umgebung | يتبع توزيع ذي الحدين · احتمال القيمة الواحدة / الاحتمال التراكمي · المدرّج التكراري · جوار σ | |
+| Einsatz · Auszahlung · Gewinn (game) · fair | الرهان · المبلغ المدفوع · الربح · عادلة | zufallsgroesse (also GY 10) |
+| units on sketches and axes | سم، م، «x (سم)» | short forms, so that the labels stay inside the sketches |

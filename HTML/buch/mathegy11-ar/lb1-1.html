@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 · الفصل 1.1 · النهايات والاتصال | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="السلوك عند اللانهاية، النهاية عند نقطة، مبرهنات النهايات، الاتصال. الفصل 1.1 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.1 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.1 · مجال التعلّم 1 · أغسطس · سبتمبر</p>
+            <h1>النهايات والاتصال</h1>
+            <p class="b-hero-lead">كوب الشاي الساخن يبرد، لكنه لا يبرد أبدًا إلى ما دون درجة حرارة الغرفة. والدواء يختفي من الدم شيئًا فشيئًا. ومستعمرة البكتيريا تنمو
+                حتى لا يعود المكان يكفيها. مثل هذه العمليات تقترب من <b>نهاية</b>. ستتعلّم أن تحدّد نهايات الدوال عند اللانهاية وعند نقطة،
+                وما معنى أن تكون الدالة <b>متصلة</b>. هذا هو أساس حساب التفاضل كله.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبر واحد</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["20+70*exp(-0.1*x)"]' data-labels='["T(t)"]' data-lat="[6]" data-x="0,60" data-y="0,100" data-hl="20" data-pts="[[0,90]]" data-xl="t بالدقائق" data-yl="T بالدرجات المئوية" data-h="240" data-aria="منحنى تبريد كوب شاي يقترب من درجة حرارة الغرفة 20 درجة"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تحديد <b>سلوك الدوال عند اللانهاية</b>: كثيرات الحدود والدوال النسبية والدوال الأسّية</li>
+                <li>إيجاد <b>الخطوط المقاربة الأفقية</b> وتفسيرها في سياق المسألة</li>
+                <li>حساب <b>النهاية من اليسار والنهاية من اليمين</b> عند نقطة، وكذلك عند الثغرات في المجال</li>
+                <li>تطبيق <b>مبرهنات النهايات</b></li>
+                <li>تقرير ما إذا كانت الدالة <b>متصلة</b> عند نقطة، والتعرّف على نقاط عدم الاتصال</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="0,001" data-ph="عدد"><p class="b-q-text">اكتب $\dfrac{1}{1000}$ عددًا عشريًا.</p><div class="b-sol"><p>0,001</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">كيف يُكتب $x^2 - 9$ على شكل حاصل ضرب؟</p><div class="b-mc"><button>$(x - 3)^2$</button><button>$(x - 3)(x + 3)$</button><button>$(x - 9)(x + 1)$</button></div><div class="b-sol"><p>المتطابقة الثالثة.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="عدد"><p class="b-q-text">من أي عدد تقترب المتتالية $a_n = 20 + \dfrac{70}{n}$ عندما تكبر $n$؟</p><div class="b-sol"><p>من 20، لأن $\dfrac{70}{n}$ يصغر كما نشاء.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">ماذا يحدث لـ $2^{-x}$ عندما تكبر $x$ أكثر فأكثر؟</p><div class="b-mc"><button>يصغر كما نشاء، لكنه يبقى موجبًا.</button><button>يصبح سالبًا.</button><button>يكبر بلا حدود.</button></div><div class="b-sol"><p>$2^{-x} = \dfrac{1}{2^x}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">إلى أي حدّ يبرد الشاي؟</div>
+            <div class="b-text"><p>درجة حرارة الشاي 90 °س، والغرفة 20 °س. نموذج لدرجة الحرارة بعد $t$ دقيقة هو $T(t) = 20 + 70 \cdot e^{-0{,}1t}$.</p>
+                <ul><li>احسبوا $T(10)$ و$T(30)$ و$T(60)$ و$T(120)$. ماذا تلاحظون؟</li><li>هل ستصبح حرارة الشاي يومًا 20 °س تمامًا؟ هل يبرد أكثر من ذلك؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">الثغرة في التمثيل البياني</div>
+            <div class="b-text"><p>لدينا $f(x) = \dfrac{x^2 - 4}{x - 2}$.</p>
+                <ul><li>املؤوا جدول قيم لـ $x = 1{,}9$؛ $1{,}99$؛ $1{,}999$ ولـ $x = 2{,}1$؛ $2{,}01$؛ $2{,}001$.</li><li>ماذا يحدث عند $x = 2$؟ ارسموا التمثيل البياني.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">من ينمو أسرع؟</div>
+            <div class="b-text"><p>قارنوا $x^3$ و$x^{10}$ و$2^x$ عند $x = 10$ و$50$ و$100$.</p>
+                <ul><li>من يفوز على المدى البعيد؟ ومن يتقدّم في البداية؟</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">القوى</span><span class="b-lab-what">دوال القوة وسلوكها (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="السلوك عند اللانهاية" data-toc-k="1" data-toc-short="1 اللانهاية">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>السلوك عند اللانهاية</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بعد 10 دقائق تكون حرارة الشاي $T(10) \approx 45{,}8$ °س، وبعد 30 دقيقة $23{,}5$ °س، وبعد ساعة $20{,}2$ °س.
+                الحدّ $70 \cdot e^{-0{,}1t}$ يصغر باستمرار، لكنه يبقى موجبًا. أي أن درجة الحرارة تقترب من 20 كما نشاء دون أن تبلغها.
+                نكتب $\lim\limits_{t \to \infty} T(t) = 20$ ونسمّي المستقيم $T = 20$ <b>خطًا مقاربًا أفقيًا</b>.</p></div></div>
+            <div class="b-text"><p>في سلوك الدالة عندما تكون $x$ كبيرة جدًا (أو صغيرة جدًا) لا يهمّ إلا ما «يفوز في النهاية».
+                في كثيرات الحدود هو الحدّ ذو القوة العليا، وفي الكسور المقارنة بين درجة البسط ودرجة المقام،
+                والدالة الأسّية تتغلّب على كل قوة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · النهايات عندما x → ±∞</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ معناها: قيم الدالة تقترب من العدد $g$ كما نشاء، إذا كانت $x$ كبيرة بما يكفي. عندئذ يكون $y = g$ <b>خطًا مقاربًا أفقيًا</b>.</p>
+                    <p><b>كثيرة الحدود:</b> الحدّ ذو القوة العليا يقرّر: $f(x) \to \pm\infty$. مثال: $-2x^4 + x \to -\infty$ عندما $x \to \pm\infty$.</p>
+                    <p><b>الدالة النسبية</b> $\dfrac{a_n x^n + \ldots}{b_m x^m + \ldots}$: درجة البسط أصغر: النهاية 0 · الدرجتان متساويتان: النهاية $\dfrac{a_n}{b_m}$ · درجة البسط أكبر: لا توجد نهاية منتهية.</p>
+                    <p><b>الدالة الأسّية:</b> $e^{-x} \to 0$ عندما $x \to \infty$؛ و$e^x$ تنمو أسرع من أي قوة، ولذلك $x^n e^{-x} \to 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حيلة حسابية:</b> في الكسور اقسم البسط والمقام على أعلى قوة في المقام: $\dfrac{2x^2 - 5}{x^2 + 1} = \dfrac{2 - \frac{5}{x^2}}{1 + \frac{1}{x^2}} \to \dfrac{2}{1}$.</p>
+            <p class="b-note"><b>لا توجد نهاية:</b> $\sin x$ تتأرجح دائمًا بين $-1$ و$1$، فلا تقترب من عدد ثابت. وكذلك «$\to \infty$» ليست نهاية بالمعنى الدقيق، بل مجرّد طريقة في الكلام.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · في أثر النهايات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة والاتجاه «$x \to \infty$». بالمنزلق تتقدّم خطوة بعد خطوة نحو الخارج: يبيّن الجدول كيف تقترب قيم الدالة من النهاية.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · دالة نسبية</div>
+            <div class="b-text"><p>أوجد $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$ والخط المقارب الأفقي.</p></div>
+            <div class="b-sol"><p>نقسم على $x$: $\dfrac{6 + \frac{1}{x}}{2 - \frac{3}{x}} \to \dfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">النهاية 3، والخط المقارب $y = 3$</span>، وكذلك عندما $x \to -\infty$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · النمو المحدود</div>
+            <div class="b-text"><p>ينمو عدد أفراد مجموعة وفق $N(t) = \dfrac{500}{1 + 9e^{-0{,}5t}}$. إلى أين يتّجه؟ وكم كان في البداية؟</p></div>
+            <div class="b-sol"><p>$e^{-0{,}5t} \to 0$، فيتّجه المقام إلى 1: <span class="b-res">$N(t) \to 500$</span>.</p>
+                <p>في البداية: $N(0) = \dfrac{500}{10} = 50$. ينمو العدد من 50 حتى ما يقارب 500، ويسمّى الحدّ 500 <b>حدّ الإشباع</b>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد النهاية عندما $x \to \infty$: أ) $\dfrac{3x + 1}{x}$ &nbsp; ب) $\dfrac{4x}{x^2 + 1}$ &nbsp; ج) $\dfrac{2x^2 - 5}{x^2 + 1}$ &nbsp; د) $5 - 2e^{-x}$</p></div>
+            <div class="b-sol"><p>أ) 3 &nbsp; ب) 0 &nbsp; ج) 2 &nbsp; د) 5</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>كيف تسلك الدوال عندما $x \to \infty$ وعندما $x \to -\infty$؟ أ) $x^3 - 100x^2$ &nbsp; ب) $-2x^4 + x$ &nbsp; ج) $e^x$</p></div>
+            <div class="b-sol"><p>أ) $+\infty$ و$-\infty$ على الترتيب &nbsp; ب) $-\infty$ في الحالتين &nbsp; ج) $+\infty$ والنهاية 0 على الترتيب</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اذكر كل الخطوط المقاربة الأفقية: أ) $f(x) = 2 + \dfrac{1}{x^2}$ &nbsp; ب) $g(x) = \dfrac{x}{x + 1}$ &nbsp; ج) $h(x) = \dfrac{x^2}{x + 1}$</p></div>
+            <div class="b-hint"><p>في ج) درجة البسط أكبر من درجة المقام.</p></div>
+            <div class="b-sol"><p>أ) $y = 2$ &nbsp; ب) $y = 1$ &nbsp; ج) لا يوجد، فالقيمة المطلقة لـ $h(x)$ تكبر بلا حدود</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تركيز مادة فعّالة في الدم هو $c(t) = \dfrac{8t}{t^2 + 4}$ (بالملّيغرام لكل لتر، و$t$ بالساعات). ماذا يحدث على المدى البعيد؟ وكم يبلغ التركيز بعد ساعتين؟</p></div>
+            <div class="b-sol"><p>$c(t) \to 0$، فالمادة الفعّالة تتفكّك. $c(2) = \dfrac{16}{8} = 2$ ملغ/ل.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>اذكر دالة نسبية يكون لتمثيلها البياني عندما $x \to \pm\infty$ الخط المقارب $y = -3$، وتأخذ القيمة 1 عند $x = 0$.</p></div>
+            <div class="b-hint"><p>الصيغة المفترضة $f(x) = \dfrac{-3x^2 + b}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>مثلًا $f(x) = \dfrac{-3x^2 + 1}{x^2 + 1}$: المعاملان الرئيسيان $\dfrac{-3}{1}$، و$f(0) = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$.</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to \infty} x \cdot e^{-x}$.</p><div class="b-sol"><p>0: الدالة الأسّية هي التي تفوز.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">أي دالة نهايتها 500 عندما $x \to \infty$؟</p><div class="b-mc"><button>$500 \cdot e^{0{,}1x}$</button><button>$500x$</button><button>$\dfrac{500}{1 + 9e^{-x}}$</button></div><div class="b-sol"><p>المقام يتّجه إلى 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="النهاية عند نقطة، الاتصال" data-toc-k="2" data-toc-short="2 الاتصال">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>النهاية عند نقطة والاتصال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>الدالة $f(x) = \dfrac{x^2 - 4}{x - 2}$ غير معرّفة عند $x = 2$، لأننا نحصل هناك على $\dfrac{0}{0}$. لكن جدول القيم يبيّن:
+                من اليسار ($1{,}9$؛ $1{,}99$؛ $1{,}999$) ومن اليمين ($2{,}1$؛ $2{,}01$؛ $2{,}001$) تقترب قيم الدالة من 4 كما نشاء.
+                والسبب: عندما $x \neq 2$ يكون $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. فالتمثيل البياني هو المستقيم $y = x + 2$ مع <b>ثغرة</b> عند $(2;\ 4)$.</p></div></div>
+            <div class="b-text"><p>في النهاية عند نقطة $x_0$ لا يهمّ $f(x_0)$، بل القيم القريبة منها فقط.
+                نقترب من اليسار ومن اليمين. فإذا تساوت النهايتان وطابقتا قيمة الدالة، كانت الدالة هناك <b>متصلة</b>:
+                أي يمكن رسم التمثيل البياني عند هذه النقطة دون رفع القلم.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · النهاية عند نقطة، الاتصال</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to x_0} f(x) = g$، إذا وُجدت النهاية من اليسار والنهاية من اليمين وكانت كلتاهما تساوي $g$.</p>
+                    <p><b>مبرهنات النهايات:</b> إذا وُجدت $\lim f = a$ و$\lim g = b$، فإن $\lim (f \pm g) = a \pm b$ و$\lim (f \cdot g) = a \cdot b$ و$\lim \dfrac{f}{g} = \dfrac{a}{b}$ عندما $b \neq 0$.</p>
+                    <p>نقول إن $f$ <b>متصلة</b> عند النقطة $x_0$، إذا كانت $f(x_0)$ معرّفة وتحقّق $\lim\limits_{x \to x_0} f(x) = f(x_0)$.</p>
+                    <p><b>نقاط عدم الاتصال:</b> نقاط القفز (النهايتان من الجهتين مختلفتان)، والأقطاب (تكبر القيم بلا حدود)، والثغرات (النهاية موجودة لكنها لا تساوي قيمة الدالة، أو $f(x_0)$ غير معرّفة).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>قاعدة عملية:</b> كثيرات الحدود و$e^x$ و$\sin x$ و$\sqrt{x}$ (عندما $x \geq 0$) متصلة في كل مكان. وهناك يكفي أن نعوّض لنحصل على النهاية.</p>
+            <p class="b-note"><b>الانكسار مسموح:</b> للدالة $|x|$ انكسار عند 0، لكنها متصلة. فالاتصال لا يعني النعومة.</p>
+            <p class="b-note"><b>باستخدام CAS:</b> الأمر limit(f(x), x, 2) يعطي النهاية؛ ومع إضافة «من اليسار» أو «من اليمين» يعطي النهايتين من جهة واحدة أيضًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ثغرات وأقطاب وقفزات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر $\dfrac{x^2 - 1}{x - 1}$ أو $\dfrac{2x + 1}{x - 1}$ واقترب من النقطة 1. أين توجد نهاية، وأين لا توجد؟</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الاختصار</div>
+            <div class="b-text"><p>أوجد $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p></div>
+            <div class="b-sol"><p>التعويض يعطي $\dfrac{0}{0}$. نحلّل: $x^3 + 1 = (x + 1)(x^2 - x + 1)$.</p>
+                <p>عندما $x \neq -1$ يبقى $x^2 - x + 1$، إذن <span class="b-res">النهاية $(-1)^2 + 1 + 1 = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · جعل الدالة متصلة</div>
+            <div class="b-text"><p>$f(x) = x + a$ عندما $x < 1$ و$f(x) = 2x$ عندما $x \geq 1$. لأي قيمة لـ $a$ تكون $f$ متصلة عند النقطة 1؟</p></div>
+            <div class="b-sol"><p>من اليمين وعند النقطة: $f(1) = 2$. من اليسار: $\lim\limits_{x \to 1^-} (x + a) = 1 + a$.</p>
+                <p>متصلة إذا كان $1 + a = 2$: <span class="b-res">$a = 1$</span>. ولكل قيمة أخرى لـ $a$ يقفز التمثيل البياني.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد: أ) $\lim\limits_{x \to 2} (x^2 + 1)$ &nbsp; ب) $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$ &nbsp; ج) $\lim\limits_{x \to 0} \dfrac{x^2 + 2x}{x}$ &nbsp; د) $\lim\limits_{x \to 4} \sqrt{x}$</p></div>
+            <div class="b-sol"><p>أ) 5 &nbsp; ب) 6 &nbsp; ج) 2 &nbsp; د) 2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>لدينا $\lim\limits_{x \to x_0} f(x) = 3$ و$\lim\limits_{x \to x_0} g(x) = -2$. أوجد نهاية أ) $f \cdot g$ &nbsp; ب) $2f - g$ &nbsp; ج) $\dfrac{f}{g}$.</p></div>
+            <div class="b-sol"><p>أ) $-6$ &nbsp; ب) 8 &nbsp; ج) $-\dfrac{3}{2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس $f(x) = \dfrac{1}{x}$ و$g(x) = \dfrac{1}{(x - 3)^2}$ عند ثغراتهما في المجال: كيف تسلك القيم من اليسار ومن اليمين؟</p></div>
+            <div class="b-sol"><p>$f$: من اليسار $\to -\infty$، ومن اليمين $\to +\infty$ (قطب مع تغيّر الإشارة). $g$: من الجهتين $\to +\infty$ (قطب دون تغيّر الإشارة).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يكلّف موقف سيارات 2 يورو عن كل ساعة بدأت. ارسم رسمًا تقريبيًا للدالة مدة الوقوف ← السعر في الساعات الأربع الأولى. أين تكون غير متصلة؟</p></div>
+            <div class="b-sol"><p>دالة درجية: 2 يورو حتى ساعة واحدة ضمنًا، ثم 4 يورو، وهكذا. نقاط القفز عند 1 و2 و3 ساعات.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أوجد $\lim\limits_{h \to 0} \dfrac{(2 + h)^2 - 4}{h}$. ماذا تعني النتيجة للتمثيل البياني لـ $y = x^2$ عند النقطة 2؟</p></div>
+            <div class="b-hint"><p>فكّ الأقواس واقسم على $h$.</p></div>
+            <div class="b-sol"><p>$\dfrac{4h + h^2}{h} = 4 + h \to 4$. هذا هو ميل المماس للقطع المكافئ الأساسي عند النقطة $(2;\ 4)$: وهذا بالضبط موضوع الفصل 1.2.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="4" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$.</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">لأي قيمة لـ $a$ تكون $f(x) = x + a$ ($x < 1$)، $f(x) = 2x$ ($x \geq 1$) متصلة؟</p><div class="b-sol"><p>$a = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">أي دالة غير متصلة عند $x = 0$؟</p><div class="b-mc"><button>$f(x) = 1$ عندما $x < 0$، $f(x) = 2$ عندما $x \geq 0$</button><button>$f(x) = |x|$</button><button>$f(x) = e^x$</button></div><div class="b-sol"><p>لدالة القفز نهايتان مختلفتان من الجهتين.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اذكر الثغرات في المجال والخطوط المقاربة الرأسية والأفقية للدالة $f(x) = \dfrac{2x + 1}{x - 1}$.</p></div>
+            <div class="b-sol"><p>ثغرة عند $x = 1$ وهي قطب، والخط المقارب الرأسي $x = 1$، والخط المقارب الأفقي $y = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالصف 10:</b> المتتالية $a_n = \dfrac{n + 1}{n}$ تنتمي إلى الدالة $f(x) = \dfrac{x + 1}{x}$. أوجد نهاية المتتالية وعلّل باستخدام الدالة.</p></div>
+            <div class="b-sol"><p>$a_n = 1 + \dfrac{1}{n} \to 1$؛ وكذلك $f(x) \to 1$ عندما $x \to \infty$. المتتاليات دوال مجالها الأعداد الطبيعية.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>قيم الدالة $\dfrac{\sin x}{x}$ عند $x = 0{,}1$؛ $0{,}01$؛ $0{,}001$ هي تقريبًا $0{,}9983$؛ $0{,}99998$؛ $0{,}9999998$. ماذا تتوقّع عندما $x \to 0$؟ هل الدالة متصلة عند 0؟</p></div>
+            <div class="b-sol"><p>النهاية 1. الدالة غير معرّفة عند 0، فهي غير متصلة هناك؛ وإذا عرّفنا $f(0) = 1$ أصبحت متصلة (ثغرة قابلة للإزالة).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>يبرد شاي وفق $T(t) = 20 + 70e^{-0{,}1t}$. بعد كم من الوقت تصبح حرارته أعلى من حرارة الغرفة بدرجة واحدة فقط؟ حلّ باستخدام اللوغاريتم من الصف 10.</p></div>
+            <div class="b-sol"><p>$70e^{-0{,}1t} = 1 \Rightarrow t = \dfrac{\ln 70}{0{,}1} \approx 42{,}5$ دقيقة.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: أخيل والسلحفاة" data-toc-k="ر" data-toc-short="أخيل">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">فلسفة وتاريخ</span></div>
+    <h2>أخيل والسلحفاة</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>ادّعى الفيلسوف اليوناني زينون الإيلي نحو عام 450 قبل الميلاد: إن أخيل السريع لا يستطيع أبدًا أن يلحق بعدّاء بطيء انطلق قبله بمسافة.
+                فعندما يصل أخيل إلى نقطة انطلاق الآخر، يكون ذاك قد تقدّم قليلًا؛ وعندما يصل إلى تلك النقطة، يكون الآخر قد تقدّم قليلًا من جديد، وهكذا، مرات لا تنتهي.</p>
+            <p>بالنهايات ينحلّ اللغز. يركض أخيل 10 م/ث، والسلحفاة 1 م/ث، وتسبقه بمسافة 100 م. المسافات الجزئية هي 100 م، 10 م، 1 م، 0,1 م، …
+                ومجموعها $100 + 10 + 1 + 0{,}1 + \ldots = 111{,}1\ldots = \dfrac{1000}{9}$ م، أي أنه منتهٍ. وبعد $\dfrac{100}{9} \approx 11{,}1$ ثانية يكون أخيل قد لحق بالسلحفاة.
+                فعدد لا نهائي من الخطوات قد يعطي معًا مسافة منتهية وزمنًا منتهيًا.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> كتابات زينون مفقودة. وقد نقل حجّته أرسطو في كتاب «الطبيعة»، المقالة السادسة، الفصل 9 (239b). وهناك لا يدور الحديث إلا عن عدّاء أبطأ، أما السلحفاة فلم تظهر إلا في روايات لاحقة.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>عند اللانهاية</h4><p>كثيرة الحدود: القوة العليا تقرّر. الكسر: قارن الدرجات. $e^x$ تتغلّب على كل قوة.</p></div>
+        <div><p>$\dfrac{2x^2 - 5}{x^2 + 1} \to 2$ · $x e^{-x} \to 0$</p></div></div>
+    <div class="b-rueck"><div><h4>الخطوط المقاربة</h4><p>أفقي: $y = g$ عندما تكون النهاية $g$. رأسي: $x = x_0$ عند قطب.</p></div>
+        <div><p>$\dfrac{2x + 1}{x - 1}$: $y = 2$ و$x = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>النهاية عند نقطة</h4><p>اقترب من اليسار ومن اليمين؛ وعند $\tfrac{0}{0}$ اختصر أولًا.</p></div>
+        <div><p>$\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$</p></div></div>
+    <div class="b-rueck"><div><h4>مبرهنات النهايات</h4><p>مجموع النهايات وحاصل ضربها وخارج قسمتها (المقام لا يساوي 0).</p></div>
+        <div><p>$f \to 3$، $g \to -2$: $f \cdot g \to -6$</p></div></div>
+    <div class="b-rueck"><div><h4>الاتصال</h4><p>$\lim\limits_{x \to x_0} f(x) = f(x_0)$. عدم الاتصال: قفزة، قطب، ثغرة.</p></div>
+        <div><p>تعرفة الموقف: قفزات عند كل ساعة كاملة</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="2" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to \infty} \dfrac{4x^2 - x}{2x^2 + 3}$.</p><div class="b-sol"><p>2</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to 5} \dfrac{x^2 - 25}{x - 5}$.</p><div class="b-sol"><p>$x + 5 \to 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">كيف تسلك $f(x) = x^3$ عندما $x \to -\infty$؟</p><div class="b-mc"><button>$f(x) \to \infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>الأُس فردي: الإشارة تبقى.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="20" data-ph="°س"><p class="b-q-text">من أي درجة حرارة تقترب $T(t) = 20 + 70e^{-0{,}1t}$؟</p><div class="b-sol"><p>20 °س</p></div></div>
+            <div class="b-q" data-ans="42,5" data-tol="0.1" data-ph="دقيقة"><p class="b-q-text">متى يكون $T(t) = 21$؟ (لأقرب منزلة عشرية واحدة)</p><div class="b-sol"><p>$t = 10 \ln 70 \approx 42{,}5$ دقيقة</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="النهاية"><p class="b-q-text">أوجد $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p><div class="b-sol"><p>3</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-grenzwerte-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">النهايات عند اللانهاية</span><span class="b-lab-what">الخطوط المقاربة والسلوك على المدى البعيد، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-grenzwert-stetigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">النهاية والاتصال</span><span class="b-lab-what">مبرهنات النهايات، الثغرات، القفزات، 20 تمرينًا</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المقرّر الأساسي · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>
