@@ -23,6 +23,9 @@ window.BuchAR && BuchAR.add('pruefung', {
         // (end ar-24)
 
         // book ar-24b pruefung-ar:
+        // beverteilung: the labels of data-teile in the BLF and Vergleichsarbeit overviews (kept German in the pages, the
+        // skeleton stays that of the German book); an exam task is «السؤال», «Teil A» is the shared word of block ar-24
+        'Aufgabe 1': 'السؤال 1', 'Aufgabe 2': 'السؤال 2', 'Aufgabe 3': 'السؤال 3',
         // (end ar-24b)
     },
     phrase: [

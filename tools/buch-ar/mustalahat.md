@@ -920,3 +920,23 @@ the blocks in exponential.js and spiele.js are empty, as in Dari). Terms of ar-1
 | Verflechtung · Technologiematrix · Endnachfrage · Leontief-Inverse · Sektor · ME | التشابك الإنتاجي · مصفوفة التقنية · الطلب النهائي · معكوس ليونتيف · قطاع · وحدة كمية | widgets leontief / matrixinverse (bgy13lk.js ar-24); invertierbar = قابلة للعكس |
 | Deckungsbeitrag · Walmdach · Pultdach | هامش المساهمة · السقف المنحدر من أربع جهات · سقف أحادي الميل | |
 | Mittellinie (sine) · Winkelhalbierende (y = x) | خطّ الوسط · منصّف الزاوية | |
+
+### ar-24b pruefung-ar (BLF and Vergleichsarbeit half, start page)
+
+| German | Arabic | why |
+|---|---|---|
+| BLF (Besondere Leistungsfeststellung) · Vergleichsarbeit | stay German, explained once: «تقييم الأداء الخاص» · «الامتحان المقارن» | exam names stay German like Abitur; no parenthesis right after a Latin name (the bracket pair flips) – «امتحان BLF، واسمه الكامل …، أي «…»، …» |
+| Teil A / Teil B · Aufgabe (exam) · Teilaufgabe | الجزء A / الجزء B · السؤال · جزء من السؤال | Latin A / B as in the German exam; «السؤال 1» also in the beverteilung labels (block ar-24b) |
+| BE (Bewertungseinheit) | نقطة تقييم, pl. نقاط التقييم; in a task «(4 نقاط)»، «(نقطتان)»، «(14 نقطة)» | counting forms; «BE» only once in brackets |
+| AFB I · II · III (reproduzieren · Zusammenhänge · beurteilen) | مستوى المتطلبات I · II · III (الاسترجاع · الربط · التقييم) | §1 |
+| Ankreuzaufgabe · Satz (a set of tasks) · Generalprobe | سؤال اختيار من متعدد · المجموعة · امتحان تجريبي | |
+| Werkzeugkasten (toc key W) · Falle | صندوق الأدوات (key أ) · الفخّ | |
+| Formelsammlung · Tabellen- und Formelsammlung · Zeichengeräte | كتيّب الصيغ · كتيّب الجداول والصيغ · أدوات الرسم | |
+| MMS | stays MMS, explained: النظام الرياضي الحاسوبي المسموح به في الامتحان (آلة حاسبة متطوّرة) | |
+| Notenskala · Klassenarbeit · Note 4 | سلّم العلامات · الاختبار الصفّي · العلامة 4 (explained once: 1 best, 6 worst) | |
+| Rechenweg · Näherungswert | خطوات الحل · القيمة التقريبية | |
+| Steigung in % (Rampe) · Neigungswinkel · Höhenwinkel · Peilung · Nebenwinkel | الانحدار · زاوية الميل · زاوية الارتفاع · الرصد · الزاوية المجاورة على المستقيم | |
+| Riesenrad · Gondel | دولاب الهواء · العربة | as mathe10-ar |
+| LE · FE | وحدة طول · وحدة مساحة | |
+| Pasch · Losbude · Gewinnlos (G) · Niete (N) · Lostrommel | زوج متماثل · كشك اليانصيب · ورقة رابحة · ورقة خاسرة · أسطوانة اليانصيب | G / N stay as letters, explained |
+| Bezugsgruppe · Mantellinie · Öffnungswinkel (Kegel / Kamera) · Diskriminante · Berührpunkt | المجموعة المرجعية · المولّد · زاوية الرأس / زاوية الرؤية · المميّز · نقطة التماس | |
