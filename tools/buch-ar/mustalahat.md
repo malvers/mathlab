@@ -210,3 +210,37 @@ Decided in the pilot (31.12.2026). Where a row differs from the tables above, th
 | Lerneinheit · Ustd. · Check-in · Teste dich! · Runde 1/2 | الدرس · حصة (3 حصص، 12 حصة، حصتان) · «اختبار البداية: هل تعرف هذا؟» · «اختبر نفسك!» · «الجولة 1 · الحساب الذهني» / «الجولة 2 · بالقلم والورقة» |
 | "Mehr ausprobieren" | «جرّب المزيد على الإنترنت (باللغة الألمانية)» |
 | numbers in words (stellenwert5) | masculine counting, units before tens: «أربعة ملايين وسبعمئة وثمانية وثلاثون ألفًا ومئتان وستة عشر»; decimals «ثلاثة صحيح وسبعة وأربعون من ألف» |
+
+### ar-3 mathe6-ar
+
+| German | Arabic | why / note |
+|---|---|---|
+| gebrochene Zahl (Saxony: the fractions ≥ 0) | الكسر · الكسور | «عدد كسري» is the mixed number (gemischte Zahl, §2), so it cannot be used; in a contrast with Dezimalzahl: الكسر العادي |
+| Bruch ↔ Dezimalzahl (contrast) | الكسر العادي ↔ الكسر العشري | as the Mashreq grade-5/6 books |
+| Menge · Element · Teilmenge · geschweifte Klammern | مجموعة · عنصر · مجموعة جزئية · قوسان معقوصان | |
+| vollständig gekürzt · gleichnamig machen | في أبسط صورة · توحيد المقامات | |
+| endlich · periodisch · Periode · Periodenstrich | منتهٍ · دوري · الدورة · خط الدورة | |
+| Nachkommastelle · auf Zehntel runden | منزلة عشرية · التقريب إلى أقرب جزء من عشرة | |
+| Rechenvorteil · Vorrangregeln · Umkehraufgabe | تسهيلات الحساب · أولوية العمليات · العملية العكسية | |
+| arithmetisches Mittel · Durchschnitt | الوسط الحسابي · المتوسط | |
+| Verhältnisgleichung | معادلة التناسب | the ratio keeps «:» (notation.md 3) |
+| eindeutig · eineindeutig · mehrdeutig (Zuordnung) | وحيد القيمة · واحد لواحد · متعدّد القيم | |
+| Ausgangsmenge · Zielmenge · Pfeildarstellung · Wertetabelle | مجموعة الانطلاق · مجموعة الوصول · التمثيل بالأسهم · جدول القيم | |
+| direkt · indirekt proportional · quotientengleich · produktgleich | تناسب طردي · تناسب عكسي · لها خارج القسمة نفسه · لها حاصل الضرب نفسه | |
+| Dreisatz | القاعدة الثلاثية | the German word explained once («الجمل الثلاث») in 2.2 |
+| Innenwinkelsatz · Basiswinkel · Außenwinkel | مبرهنة مجموع زوايا المثلث · زاويتا القاعدة · الزاوية الخارجية | |
+| spitz- · recht- · stumpfwinklig · unregelmäßig (Dreieck) | حادّ الزوايا · قائم الزاوية · منفرج الزاوية · مختلف الأضلاع | |
+| Kongruenzsätze sss · sws · wsw · SsW · www | حالات التطابق ض ض ض · ض ز ض · ز ض ز · ض ض ز · ز ز ز | Jordan/Syria letters (ضلع، زاوية); the German letters once in brackets |
+| Dreiecksungleichung · Planfigur · kongruent | متباينة المثلث · شكل تخطيطي · متطابق | |
+| Drachenviereck · Raute · Schenkel (Trapez, gleichschenklig) | شكل الطائرة الورقية · معيّن · الساق | |
+| Zerlegen · Ergänzen · Ar · Hektar | التجزئة · الإكمال · آر · هكتار | |
+| Ecke · Kante · Fläche (Körper) · Vielflächner | رأس · حرف · وجه · متعدّد الأوجه | |
+| Grundriss · Vorderansicht · Seitenansicht · Schrägbild · Bauplan | المسقط الأفقي · المسقط الأمامي · المسقط الجانبي · الرسم المنظوري · مخطط البناء | |
+| Mantel (prism) · Grundfläche G · Deckfläche | السطح الجانبي / المساحة الجانبية · القاعدة · القاعدة العليا | letters G, M, O, V stay Latin |
+| Zufallsversuch · Strichliste · Chance | تجربة عشوائية · جدول الإشارات · الفرصة (الاحتمال) | |
+| Münze: Kopf · Zahl | الصورة · الكتابة | |
+| wenn – dann · je – desto · Umkehrung · Gegenbeispiel | إذا – فإنّ · كلّما – كلّما · العكس · مثال مضادّ | |
+| Tangram · Soma-Würfel · Turm von Hanoi · Scheibe · Stab · Zug | التانغرام · مكعّب سوما · برج هانوي · قرص · عمود · نقلة | widget words in js/buch-ar/os6.js (ar-3) |
+| Schiebepuzzle · Stein · Lücke · Nim · Holz | لغز الانزلاق · قطعة · الفراغ · نيم · عود ثقاب | |
+| Augensumme · Würfe · fair | مجموع النقاط · رميات · عادلة | |
+| Widget buttons Löschen · Mischen · Ordnen · Lösung zeigen | مسح · خلط · ترتيب · إظهار الحل | verbal nouns, as Arabic interfaces; game moves as imperative («خذ 1») |
