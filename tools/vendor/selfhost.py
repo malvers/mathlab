@@ -43,6 +43,11 @@ VENDOR = os.path.join(HTML, 'vendor')
 # A cdnjs address is only here when its bytes equal the npm file in the vendor folder (sha256, see sha256sums.txt).
 SOURCES = [
     (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.9/dist/', 'katex-0.16.9', False),
+    (r'cdnjs\.cloudflare\.com/ajax/libs/KaTeX/0\.16\.9/', 'katex-0.16.9', False),   # = npm dist/
+    (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.0/dist/', 'katex-0.16.0', False),
+    (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.8/dist/', 'katex-0.16.8', False),
+    (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.11/dist/', 'katex-0.16.11', False),
+    (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.21/dist/', 'katex-0.16.21', False),
     (r'cdn\.jsdelivr\.net/npm/pagedjs@0\.4\.3/dist/', 'pagedjs-0.4.3', False),
 ]
 FILE = rb'([A-Za-z0-9_./-]*)'   # a file (no quote, space, bracket or query), or a folder ending in /

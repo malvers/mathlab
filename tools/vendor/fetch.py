@@ -28,7 +28,11 @@ UA = 'Mozilla/5.0 (vendor fetch)'
 # folder -> (package root on jsDelivr, folder of the files in the package, the package's licence file[,
 #            folders of the package whose files keep their path from the package root])
 PACKAGES = {
+    'katex-0.16.0': ('https://cdn.jsdelivr.net/npm/katex@0.16.0/', 'dist/', 'LICENSE'),
+    'katex-0.16.8': ('https://cdn.jsdelivr.net/npm/katex@0.16.8/', 'dist/', 'LICENSE'),
     'katex-0.16.9': ('https://cdn.jsdelivr.net/npm/katex@0.16.9/', 'dist/', 'LICENSE'),
+    'katex-0.16.11': ('https://cdn.jsdelivr.net/npm/katex@0.16.11/', 'dist/', 'LICENSE'),
+    'katex-0.16.21': ('https://cdn.jsdelivr.net/npm/katex@0.16.21/', 'dist/', 'LICENSE'),
     'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE'),
     'pagedjs-0.4.3': ('https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/', 'dist/', 'LICENSE.md'),
 }
