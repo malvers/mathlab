@@ -16,6 +16,9 @@ window.BuchAR && BuchAR.add('gleichungen', {
         'Relationszeichen': 'إشارة المتباينة', '$a$ (Zahl vor dem $x$)': '$a$ (العدد قبل $x$)', '$c$ (rechte Seite)': '$c$ (الطرف الأيمن)',
         'Probe': 'التحقق',
         // book ar-6 mathegy7-ar:
+        // waage (Umformung = تحويل, Tipp = تلميح, Zurück = رجوع are words of js/buch-ar.js; the placeholder with ÷, which the widget
+        // reads too; each example in a left-to-right isolate)
+        'z. B. −3 oder :4 oder −2x': 'مثلًا \u2066−3\u2069 أو \u2066÷4\u2069 أو \u2066−2x\u2069', 'Anwenden': 'تطبيق', 'Neue Gleichung': 'معادلة جديدة',
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
@@ -30,6 +33,17 @@ window.BuchAR && BuchAR.add('gleichungen', {
         ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'على عدد سالب: تنقلب إشارة المتباينة!'],
         ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', 'اسحب <b>التحقق</b> على مستقيم الأعداد. $x = '],
         // book ar-6 mathegy7-ar:
+        // waage (Lösung = حل; L = ℝ and L = { } as the German book writes them)
+        ['Gelöst: $x = ', 'الحل: $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. تحقّق: عوّض القيمة في السطر الأول.'],
+        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, $L = \\mathbb{R}$.', 'الطرفان متساويان: كل عدد حلّ، $L = \\mathbb{R}$.'],
+        ['Widerspruch: Es gibt keine Lösung, $L = \\{\\,\\}$.', 'تناقض: لا يوجد حلّ، $L = \\{\\,\\}$.'],
+        ['Schreib die Umformung, die du auf <b>beide</b> Seiten anwenden willst.', 'اكتب التحويل الذي تريد أن تطبّقه على <b>الطرفين</b>.'],
+        ['Das verstehe ich nicht. Beispiele: ', 'لا أفهم هذا. أمثلة: '], ['Hinter dem Rechenzeichen fehlt eine Zahl.', 'ينقص عدد بعد إشارة العملية.'],
+        ['Mit $x$ multiplizieren oder durch $x$ teilen ist keine sichere Umformung, $x$ könnte $0$ sein.', 'الضرب في $x$ أو القسمة على $x$ ليس تحويلًا آمنًا، فقد يكون $x$ صفرًا $0$.'],
+        ['Durch $0$ darf man nicht teilen.', 'لا تجوز القسمة على $0$.'],
+        ['Mit $0$ multiplizieren macht aus jeder Gleichung $0 = 0$, dabei geht die Information verloren.', 'الضرب في $0$ يجعل كل معادلة $0 = 0$، فتضيع المعلومات.'],
+        ['Bring alle $x$ auf eine Seite: ', 'انقل كل حدود $x$ إلى طرف واحد: '], ['Bring die Zahl auf die andere Seite: ', 'انقل العدد إلى الطرف الآخر: '],
+        ['Teile durch die Zahl vor dem $x$: ', 'اقسم على العدد الذي قبل $x$: '],
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
@@ -47,6 +61,8 @@ window.BuchAR && BuchAR.add('gleichungen', {
         [/\$ ist <b class="ug-yes">wahr<\/b>: Die Zahl gehört zur Lösungsmenge\./g, () => '$ <b class="ug-yes">صحيحة</b>: العدد ينتمي إلى مجموعة الحل.'],
         [/\$ ist <b class="ug-no">falsch<\/b>: Die Zahl gehört nicht dazu\./g, () => '$ <b class="ug-no">خاطئة</b>: العدد لا ينتمي إليها.'],
         // book ar-6 mathegy7-ar:
+        // waage: a division in the column of the steps and in the hint is ÷ (notation.md): "$\big|\; :\,4$" → "$\big|\; \div 4$"
+        [/\\big\|\\; :(?:\\,)?/g, '\\big|\\; \\div '],
         // (end ar-6)
 
         // book ar-10 mathegy9-ar:
