@@ -27,6 +27,9 @@ window.BuchAR && BuchAR.add('gy11', {
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung',
+            'صورة الغلاف: قواطع تقترب من مماس، ومماسات طريقة نيوتن في طريقها إلى صفر الدالة، ومستوًى يخترقه مستقيم، وأعمدة توزيع ذي الحدين'],
         // (end ar-13)
 
         // book ar-15 mathegy11lk-ar:
