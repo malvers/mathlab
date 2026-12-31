@@ -13,6 +13,15 @@ window.BuchAR && BuchAR.add('os6', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-1 mathe5-ar:
+        // the helpers of the module (outside every widget; check.mjs os6/*): TANS (tangramos6), the names of the seven tans
+        'großes Dreieck': 'مثلث كبير', 'mittleres Dreieck': 'مثلث متوسط', 'kleines Dreieck': 'مثلث صغير', 'Quadrat': 'مربع',
+        'Parallelogramm': 'متوازي أضلاع',
+        // wuerfelbauos6: مجسّم من مكعبات صغيرة، مخطط البناء (منظر علوي مع الارتفاعات)، من الأمام / من اليمين؛ الحجم، المساحة الكلية
+        'Treppe': 'درج', 'Turm': 'برج', 'Mauer': 'جدار', 'Selbst bauen': 'ابنِ بنفسك', 'Körper': 'المجسّم', 'vorne': 'الأمام',
+        'Körper aus Würfeln im Schrägbild': 'مجسّم من مكعبات في رسم منظوري', 'Bauplan: Draufsicht mit den Höhen': 'مخطط البناء: منظر علوي مع الارتفاعات',
+        'Bauplan': 'مخطط البناء', 'von vorn': 'من الأمام', 'von rechts': 'من اليمين', 'Neu': 'من جديد',
+        'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
+            'انقر على خانة في مخطط البناء: يبيّن العدد كم مكعبًا يقف هناك بعضها فوق بعض (حتى 3، ثم يعود إلى 0). طول الحرف 1 سم.',
         // (end ar-1)
 
         // book ar-2 mathegy5-ar:
@@ -37,6 +46,13 @@ window.BuchAR && BuchAR.add('os6', {
     rule: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-1 mathe5-ar:
+        // wuerfelbauos6: "<b>7</b> مكعبات · الحجم $7$ سم³ · المساحة الكلية $30$ سم²"
+        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, '<b>$1</b> مكعبات · الحجم $$'],
+        [/\$ · Oberfläche \$/g, '$$ · المساحة الكلية $$'],
+        // a unit at the end of a formula goes behind it, outside TeX ("$7$ سم³"), so a right-to-left sentence reads
+        // number, then unit; inside a formula it stays in \text{…}
+        [/\\text\{ ?cm\}\^3\$/g, '$ سم³'], [/\\text\{ ?cm\}\^2\$/g, '$ سم²'],
+        [/\\text\{ ?cm\}\^3/g, '\\,\\text{سم}^3'], [/\\text\{ ?cm\}\^2/g, '\\,\\text{سم}^2'],
         // (end ar-1)
 
         // book ar-2 mathegy5-ar:
