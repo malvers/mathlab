@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 11 · الفصل 3.1 · الدوال وخصائصها | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="المجال، الأصفار، الاطّراد، التماثل. الفصل 3.1 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 3.1 · مجال التعلّم 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 3.1 · مجال التعلّم 3 · أواخر سبتمبر</p>
+            <h1>الدوال وخصائصها</h1>
+            <p class="b-hero-lead">السعر يتعلّق بمدة الوقوف في المرآب، ودرجة الحرارة بساعة اليوم، ومسافة الكبح بالسرعة. مثل هذه العلاقات
+                نصفها بـ<b>الدوال</b>. هنا تتعلّم اللغة المشتركة لكل دوال هذا العام الدراسي:
+                المجال، الأصفار، الاطّراد، التماثل وغير ذلك.</p>
+            <div class="b-chips"><span class="b-chip">5 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبران</span><span class="b-chip">تفاعلي</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x"]' data-labels='["f"]' data-lat="[2.6]" data-x="-3.5,3.5" data-y="-2.5,2.5" data-pts="[[-2,0],[0,0],[2,0]]" data-h="240" data-aria="تمثيل بياني له ثلاثة أصفار، متماثل حول نقطة الأصل"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تشرح ما <b>الدالة</b>، وأن <b>تنتقل</b> بين الوصف بالكلمات والجدول والقاعدة والتمثيل البياني</li>
+                <li>أن تحدّد <b>المجال والمدى</b></li>
+                <li>أن تحدّد <b>الأصفار</b> و<b>الاطّراد</b> و<b>التماثل</b></li>
+                <li>أن تتعرّف على <b>الدورية</b> و<b>السلوك المقارب</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="7" data-ph="عدد"><p class="b-q-text">عوّض $x = 3$ في $2x + 1$.</p><div class="b-sol"><p>$2 \cdot 3 + 1 = 7$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">هل تقع النقطة $P(2;\ 5)$ على المستقيم $y = 2x + 1$؟</p>
+                <div class="b-mc"><button>نعم</button><button>لا</button></div><div class="b-sol"><p>$2 \cdot 2 + 1 = 5$، إذن نعم.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">حلّ $3x - 6 = 0$.</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="عدد"><p class="b-q-text">احسب $(-3)^2$.</p><div class="b-sol"><p>$(-3) \cdot (-3) = 9$. ودون قوس يكون $-3^2 = -9$.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">المرآب</div>
+            <div class="b-text"><p>الساعة الأولى تكلّف 2 يورو، وكل ساعة إضافية تبدأ تكلّف 1,50 يورو. ولا يدفع أحد أكثر من 10 يورو في اليوم.</p>
+                <ul><li>أعدّوا جدولًا من نصف ساعة حتى 8 ساعات وارسموا التمثيل البياني. كيف يبدو؟</li>
+                    <li>هل يقابل كل مدة وقوف سعر واحد فقط؟ وهل يقابل كل سعر مدة وقوف واحدة فقط؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">مَن يقابل مَن؟</div>
+            <div class="b-text"><p>يمكن أن نقرن كل شخص في صفّكم بتاريخ ميلاده. ويمكن أن نجرّب العكس أيضًا: أن نقرن كل تاريخ بشخص.</p>
+                <ul><li>ما الذي لا ينجح هنا؟ ابحثوا عن تقابلات أخرى لا تعمل «بنظافة» إلا في اتجاه واحد.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">الرسم عبر الهاتف</div>
+            <div class="b-text"><p>شخص يرى التمثيل البياني في أعلى التمهيد، والآخر لا يراه. الأول يصفه بالكلمات فقط، والثاني يرسم.</p>
+                <ul><li>ما الكلمات التي تساعد أكثر؟ اجمعوها. إنها الخصائص من الدرس 2.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="مفهوم الدالة وتمثيلاتها" data-toc-k="1" data-toc-short="1 مفهوم الدالة">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">حصتان</span></div>
+    <h2><span class="b-no">1</span>ما الدالة؟</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في يوم صيفي تُقاس درجة الحرارة كل ثلاث ساعات:</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:520px">
+                    <tr><th>الساعة</th><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td></tr>
+                    <tr><th>°س</th><td>14</td><td>19</td><td>25</td><td>27</td><td>24</td><td>18</td></tr></table></div>
+                <p>لكل ساعة درجة حرارة واحدة فقط. أما العكس فليس بالضرورة: 18 °س أو 19 °س أو 24 °س قد تحدث صباحًا ومساءً.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدالة</div>
+                <div class="b-text">
+                    <p><b>الدالة</b> $f$ تقرن بكل $x$ من مجموعة $D$ قيمة $y$ <b>واحدة فقط</b>. نكتب $y = f(x)$ ونسمّي $f(x)$ <b>قيمة الدالة</b> عند $x$.</p>
+                    <p>تُسمّى $D$ <b>المجال</b>، وتُسمّى مجموعة كل قيم الدالة <b>المدى</b> $W$.</p>
+                    <p>يمكن تمثيل الدالة <b>بالكلمات</b> أو <b>بجدول القيم</b> أو <b>بالمقدار الجبري</b> (قاعدة الدالة) أو <b>بالتمثيل البياني</b>.</p>
+                </div>
+            </div>
+            <div class="b-text"><p><b>اختبار المستقيم الرأسي:</b> يكون المنحنى تمثيلًا بيانيًا لدالة إذا وفقط إذا قطعه كل مستقيم رأسي مرة واحدة على الأكثر.
+                الدائرة لا تجتاز الاختبار: فلـ$x = 0$ نقطتان.</p></div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>طريقة الكتابة:</b> نقرأ $f: x \mapsto x^2$ «$f$ تقرن بـ$x$ القيمة $x^2$». والمعنى نفسه: $f(x) = x^2$.</p>
+            <p class="b-note"><b>مختبر:</b> مختبر نظام الإحداثيات يدرّبك على قراءة النقاط وتعيينها.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · المرآب</div>
+            <div class="b-text"><p>اكتب جدول قيم للمرآب من الاستكشاف. ما المجال والمدى إذا كان الوقوف 24 ساعة على الأكثر؟</p></div>
+            <div class="b-sol">
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                    <tr><th>المدة حتى</th><td>1 سا</td><td>2 سا</td><td>3 سا</td><td>4 سا</td><td>5 سا</td><td>6 سا</td><td>أكثر من 6 سا</td></tr>
+                    <tr><th>السعر</th><td>2,00</td><td>3,50</td><td>5,00</td><td>6,50</td><td>8,00</td><td>9,50</td><td>10,00</td></tr></table></div>
+                <p>$D$: كل مدد الوقوف التي تحقّق $0 < t \leq 24$ (بالساعات). $W = \{2;\ 3{,}5;\ 5;\ 6{,}5;\ 8;\ 9{,}5;\ 10\}$. التمثيل البياني <b>درج</b>.</p>
+            </div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · من النص إلى القاعدة</div>
+            <div class="b-text"><p>يأخذ حِرَفي 45 يورو أجرة الوصول و38 يورو لكل ساعة عمل. اكتب قاعدة وجدولًا والمدى لـ8 ساعات على الأكثر.</p></div>
+            <div class="b-sol">
+                <p>$K(t) = 45 + 38t$ حيث $0 \leq t \leq 8$.</p>
+                <p>$K(0) = 45$، $K(2) = 121$، $K(4) = 197$، $K(8) = 349$. المدى: $45 \leq K \leq 349$ (باليورو).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="coordinatensystemtester" href="../../coordinatensystemtester.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">نظام الإحداثيات</span><span class="b-lab-what">قراءة النقاط وتعيينها، مع آلة رسم</span></span></a>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>هل التقابل دالة؟ أ) شخص ← طوله &nbsp; ب) عدد موجب ← جذراه التربيعيان &nbsp; ج) عدد ← مربّعه &nbsp; د) سيارة ← لوحة أرقامها</p></div>
+            <div class="b-sol"><p>أ) نعم &nbsp; ب) لا، $9 \mapsto 3$ و$9 \mapsto -3$ &nbsp; ج) نعم &nbsp; د) نعم، لكل سيارة لوحة أرقام واحدة فقط</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>لتكن $f(x) = x^2 - 3x$. احسب $f(0)$ و$f(2)$ و$f(-1)$. هل تقع $P(4;\ 4)$ على التمثيل البياني؟</p></div>
+            <div class="b-sol"><p>$f(0) = 0$، $f(2) = -2$، $f(-1) = 4$. $f(4) = 16 - 12 = 4$، إذن <span class="b-res">نعم</span>.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>أعدّ للدالة $g(x) = 2^x$ جدول قيم من $x = -2$ إلى $x = 3$ وارسم التمثيل البياني. حدّد $D$ و$W$.</p></div>
+            <div class="b-sol"><p>$0{,}25;\ 0{,}5;\ 1;\ 2;\ 4;\ 8$. $D = \mathbb{R}$، $W = \{y \mid y > 0\}$: يبقى التمثيل البياني دائمًا فوق محور $x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>معادلة الدائرة التي مركزها نقطة الأصل ونصف قطرها 2 هي $x^2 + y^2 = 4$. لماذا ليست تمثيلًا بيانيًا لدالة؟ ما الدالتان اللتان تصفان نصف الدائرة العلوي ونصفها السفلي؟</p></div>
+            <div class="b-sol"><p>لـ$x = 0$ القيمتان $y = 2$ و$y = -2$. نصف الدائرة العلوي: $y = \sqrt{4 - x^2}$، والسفلي: $y = -\sqrt{4 - x^2}$، كلاهما حيث $-2 \leq x \leq 2$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>نقرن بكل عدد طبيعي $n \geq 1$ عدد قواسمه. هل هذه دالة؟ احسب $f(12)$ و$f(7)$. ما الأعداد التي قيمة الدالة عندها 2؟</p></div>
+            <div class="b-sol"><p>نعم، لكل عدد عدد محدّد من القواسم. $f(12) = 6$ (1، 2، 3، 4، 6، 12)، $f(7) = 2$. القيمة 2 تخصّ <b>الأعداد الأولية</b> تمامًا.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="10" data-ph="عدد"><p class="b-q-text">لتكن $f(x) = 3x - 2$. احسب $f(4)$.</p><div class="b-sol"><p>$12 - 2 = 10$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">أيّ منحنى <b>ليس</b> تمثيلًا بيانيًا لدالة؟</p>
+            <div class="b-mc"><button>قطع مكافئ $y = x^2$</button><button>مستقيم أفقي $y = 3$</button><button>مستقيم رأسي $x = 3$</button></div>
+            <div class="b-sol"><p>لـ$x = 3$ عدد لا نهائي من قيم $y$.</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">عند أي $x$ موجب تكون قيمة $f(x) = x^2 + 1$ تساوي 10؟</p><div class="b-sol"><p>$x^2 = 9$، والموجب: $x = 3$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="خصائص الدوال" data-toc-k="2" data-toc-short="2 الخصائص">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص</span></div>
+    <h2><span class="b-no">2</span>خصائص الدوال</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>صِف التمثيل البياني في التمهيد بدقة تكفي ليرسمه شخص عبر الهاتف.
+                أين يقطع محور $x$؟ أين يتزايد وأين يتناقص؟ هل يبدو متشابهًا يسارًا ويمينًا؟</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الخصائص</div>
+                <div class="b-text">
+                    <p><b>صفر الدالة:</b> قيمة $x_0$ تحقّق $f(x_0) = 0$. عندها يقطع التمثيل البياني محور $x$ أو يمسّه.</p>
+                    <p><b>الاطّراد:</b> تكون $f$ على فترة <b>متزايدة</b> إذا كان $x_1 < x_2$ يستلزم $f(x_1) \leq f(x_2)$، و<b>متناقصة</b> إذا كان يستلزم $f(x_1) \geq f(x_2)$.</p>
+                    <p><b>التماثل:</b> إذا تحقّق $f(-x) = f(x)$ لكل $x$، يكون التمثيل البياني <b>متماثلًا حول محور $y$</b>. وإذا تحقّق $f(-x) = -f(x)$، يكون <b>متماثلًا حول نقطة الأصل</b>.</p>
+                    <p><b>الدورية:</b> إذا تحقّق $f(x + p) = f(x)$ لكل $x$، تكون $f$ <b>دورية</b> ودورتها $p$.</p>
+                    <p><b>الخط المقارب:</b> مستقيم يقترب منه التمثيل البياني اقترابًا كبيرًا كما نشاء.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>للتذكّر:</b> الأسس الزوجية كما في $x^2$ و$x^4$ تعطي تماثلًا حول محور $y$، والفردية كما في $x$ و$x^3$ تعطي تماثلًا حول نقطة الأصل.</p>
+            <p class="b-note"><b>GeoGebra:</b> الأمر <code>Nullstelle(f)</code> يعطي الأصفار (بالإنجليزية: Root)، والتمثيل البياني تراه في نافذة الرسم.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · محقّق الدوال</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة، وفكّر في كل خاصية بنفسك، ثم اكشفها.</p>
+        <div data-widget="detektiv"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الأصفار والتماثل</div>
+            <div class="b-text"><p>ادرس $f(x) = x^3 - 4x$ من حيث الأصفار والتماثل.</p></div>
+            <div class="b-sol">
+                <p>إخراج العامل المشترك: $x(x^2 - 4) = x(x - 2)(x + 2) = 0$. الأصفار: <span class="b-res">$x = -2$، $x = 0$، $x = 2$</span>.</p>
+                <p>$f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -f(x)$: متماثلة حول نقطة الأصل. (التمثيل البياني في التمهيد هو $\tfrac14 f$.)</p>
+            </div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · الخطوط المقاربة</div>
+            <div class="b-text"><p>ادرس $g(x) = \tfrac{1}{x - 2} + 1$.</p></div>
+            <div class="b-sol">
+                <p>لا يجوز القسمة على $0$: $D = \mathbb{R} \setminus \{2\}$. خط مقارب رأسي $x = 2$، وخط مقارب أفقي $y = 1$.</p>
+                <p>صفر الدالة: $\tfrac{1}{x - 2} = -1 \Rightarrow x - 2 = -1 \Rightarrow$ <span class="b-res">$x = 1$</span>.</p>
+            </div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">للمثال 4</div>
+        <div data-widget="graph" data-fns='["1/(x-2)+1","1"]' data-labels='["g",""]' data-lat="[3.2]" data-x="-3,7" data-y="-4,5" data-pts="[[1,0]]" data-aria="تمثيل بياني بخطين مقاربين x = 2 وy = 1"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>أوجد الأصفار: أ) $f(x) = 2x - 8$ &nbsp; ب) $f(x) = x^2 - 9$ &nbsp; ج) $f(x) = (x + 1)(x - 5)$</p></div>
+            <div class="b-sol"><p>أ) $x = 4$ &nbsp; ب) $x = \pm 3$ &nbsp; ج) $x = -1$ و$x = 5$ (حاصل الضرب يساوي صفرًا إذا كان أحد العوامل صفرًا)</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>افحص التماثل: أ) $f(x) = x^4 - x^2$ &nbsp; ب) $f(x) = x^3 + x$ &nbsp; ج) $f(x) = x^2 + x$</p></div>
+            <div class="b-sol"><p>أ) $f(-x) = f(x)$: متماثلة حول محور $y$ &nbsp; ب) $f(-x) = -f(x)$: متماثلة حول نقطة الأصل &nbsp; ج) $f(-x) = x^2 - x$، لا تساوي $f(x)$ ولا $-f(x)$: لا يوجد أيّ من هذين التماثلين</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>صِف اطّراد $f(x) = (x - 2)^2$ وحدّد المدى.</p></div>
+            <div class="b-sol"><p>متناقصة عندما $x \leq 2$، ومتزايدة عندما $x \geq 2$. أدنى نقطة $(2;\ 0)$، إذن $W = \{y \mid y \geq 0\}$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>اذكر ثلاث ظواهر دورية من الطبيعة أو التقنية، وقدّر دورة كل منها.</p></div>
+            <div class="b-sol"><p>مثلًا: طول النهار (سنة)، المدّ والجزر (نحو 12 ساعة و25 دقيقة)، نبضة القلب (نحو 0,8 ثانية)، جهد الشبكة الكهربائية (0,02 ثانية عند 50 هرتز).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>تبرد القهوة وفق $T(t) = 20 + 60 \cdot 0{,}9^t$ ($t$ بالدقائق، و$T$ بالدرجة المئوية). حدّد الخط المقارب، والمدى عندما $t \geq 0$، والاطّراد. فسّر الخط المقارب.</p></div>
+            <div class="b-sol"><p>الخط المقارب $y = 20$: تقترب القهوة من حرارة الغرفة. $W$: $20 < T \leq 80$. والدالة $T$ متناقصة تمامًا.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>اكتب دالة مجالها $D = \mathbb{R} \setminus \{0\}$، بلا أصفار، ومتماثلة حول محور $y$.</p></div>
+            <div class="b-sol"><p>مثلًا $f(x) = \tfrac{1}{x^2}$ أو $f(x) = \tfrac{1}{x^2} + 1$. توجد حلول كثيرة.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">ما الصفر الموجب للدالة $f(x) = x^2 - 16$؟</p><div class="b-sol"><p>$x^2 = 16$، والموجب: $x = 4$.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">ما نوع تماثل التمثيل البياني للدالة $f(x) = x^3 - x$؟</p>
+            <div class="b-mc"><button>متماثل حول محور $y$</button><button>متماثل حول نقطة الأصل</button><button>لا تماثل</button></div>
+            <div class="b-sol"><p>$f(-x) = -x^3 + x = -f(x)$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="عدد"><p class="b-q-text">ما أصغر عدد في مجال الدالة $f(x) = \sqrt{x - 3}$؟</p><div class="b-sol"><p>لا يجوز أن يكون ما تحت الجذر سالبًا: $x - 3 \geq 0$، إذن $x \geq 3$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>حدّد $D$ و$W$: أ) $f(x) = x^2 + 2$ &nbsp; ب) $f(x) = \tfrac{1}{x}$ &nbsp; ج) $f(x) = \sin x$</p></div>
+            <div class="b-sol"><p>أ) $D = \mathbb{R}$، $W$: $y \geq 2$ &nbsp; ب) $D = W = \mathbb{R} \setminus \{0\}$ &nbsp; ج) $D = \mathbb{R}$، $W$: $-1 \leq y \leq 1$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>ارسم رسمًا تقريبيًا لتمثيل بياني لدالة لها هذه الخصائص: صفران عند $-1$ و$3$، متزايدة عندما $x \leq 1$، متناقصة عندما $x \geq 1$، أكبر قيمة 4.</p></div>
+            <div class="b-sol"><p>قطع مكافئ مفتوح إلى الأسفل رأسه $(1;\ 4)$، مثلًا $f(x) = -(x - 1)^2 + 4$. التحقق: $f(-1) = f(3) = 0$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط بالفصل 2:</b> بيّن بفكّ الأقواس أن $-(x - 1)^2 + 4 = -x^2 + 2x + 3$، وأوجد الأصفار من الصيغة الثانية.</p></div>
+            <div class="b-sol"><p>$-(x^2 - 2x + 1) + 4 = -x^2 + 2x + 3$. الأصفار: $-x^2 + 2x + 3 = -(x - 3)(x + 1) = 0$، إذن $x = 3$ و$x = -1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>هل يمكن أن تكون دالة متماثلة حول محور $y$ <b>و</b>حول نقطة الأصل معًا؟ علّل.</p></div>
+            <div class="b-sol"><p>عندئذ يكون $f(x) = f(-x) = -f(x)$، أي $f(x) = 0$ لكل $x$. الدالة الصفرية وحدها لها الخاصيتان.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: منحنيات ليست دوال" data-toc-k="ر" data-toc-short="المنحنيات">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">للتفكير أبعد</span></div>
+    <h2>منحنيات ليست تمثيلات بيانية لدوال</h2>
+    <div class="b-text">
+        <p>الدوائر والقلوب والفراشات، بل حتى شعار باتمان، يمكن وصفها بمعادلات. لكنها لا تجتاز اختبار المستقيم الرأسي.
+            يسمّيها الرياضيون <b>المنحنيات الضمنية</b>: بدل $y = f(x)$ توجد معادلة بين $x$ و$y$، مثلًا $x^2 + y^2 = 4$.</p>
+        <p>لرسمها نقسّم مثل هذه المنحنيات غالبًا إلى عدة تمثيلات بيانية لدوال، كما قسّمنا الدائرة إلى نصف علوي ونصف سفلي.
+            وفي المختبر ترى كيف ينشأ شعار كامل من قطع كثيرة من الدوال.</p>
+    </div>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="batman" href="../../batman.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">باتمان</span><span class="b-lab-what">منحنيات ضمنية: شعار من المعادلات</span></span></a>
+        <a class="b-lab" data-lab="heart3d" href="../../heart3d.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">القلب ثلاثي الأبعاد</span><span class="b-lab-what">معادلة القلب في الفضاء</span></span></a>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الدالة</h4><p>تقرن بكل $x$ من $D$ قيمة واحدة فقط $y = f(x)$. تمثيلها بالكلمات أو بجدول أو بقاعدة أو بتمثيل بياني.</p></div>
+        <div><p>$f(x) = x^2 - 3x$: $f(2) = -2$، واختبار المستقيم الرأسي للتمثيلات البيانية</p></div></div>
+    <div class="b-rueck"><div><h4>المجال والمدى</h4><p>قيم $x$ المسموح بها وقيم $y$ الممكنة. الممنوع: القسمة على 0، والجذر لعدد سالب.</p></div>
+        <div><p>$\tfrac{1}{x - 2}$: $D = \mathbb{R} \setminus \{2\}$، $\sqrt{x - 3}$: $x \geq 3$</p></div></div>
+    <div class="b-rueck"><div><h4>الأصفار</h4><p>$f(x_0) = 0$. استخدم إخراج العامل المشترك وخاصية الضرب الصفري.</p></div>
+        <div><p>$x^3 - 4x = x(x - 2)(x + 2)$: $x \in \{-2;\,0;\,2\}$</p></div></div>
+    <div class="b-rueck"><div><h4>الاطّراد</h4><p>متزايدة: $x$ أكبر، $y$ أكبر (أو مساوٍ). ومتناقصة بالعكس.</p></div>
+        <div><p>$(x - 2)^2$: متناقصة عندما $x \leq 2$، ومتزايدة عندما $x \geq 2$</p></div></div>
+    <div class="b-rueck"><div><h4>التماثل</h4><p>$f(-x) = f(x)$: متماثلة حول محور $y$؛ $f(-x) = -f(x)$: متماثلة حول نقطة الأصل</p></div>
+        <div><p>$x^4 - x^2$ حول محور $y$، و$x^3 + x$ حول نقطة الأصل</p></div></div>
+    <div class="b-rueck"><div><h4>الدورة والخط المقارب</h4><p>$f(x + p) = f(x)$؛ مستقيم يقترب منه التمثيل البياني كما نشاء.</p></div>
+        <div><p>$\sin x$: الدورة $2\pi$؛ $20 + 60 \cdot 0{,}9^t$: الخط المقارب $y = 20$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="-6" data-ph="عدد"><p class="b-q-text">لتكن $f(x) = x^2 - 5x$. احسب $f(2)$.</p><div class="b-sol"><p>$4 - 10 = -6$</p></div></div>
+            <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">ما صفر الدالة $f(x) = 2x + 6$؟</p><div class="b-sol"><p>$2x = -6 \Rightarrow x = -3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">ما نوع تماثل $f(x) = x^4 + 2$؟</p>
+                <div class="b-mc"><button>متماثلة حول محور $y$</button><button>متماثلة حول نقطة الأصل</button><button>لا تماثل</button></div>
+                <div class="b-sol"><p>أسس زوجية فقط (ومنها $2 = 2x^0$ أيضًا): $f(-x) = f(x)$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">ما العدد الذي لا ينتمي إلى مجال $f(x) = \tfrac{3}{x - 5}$؟</p><div class="b-sol"><p>$x = 5$، فعنده يكون المقام 0.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="العدد"><p class="b-q-text">كم صفرًا للدالة $f(x) = (x - 1)^2 (x + 4)$؟</p><div class="b-sol"><p>صفران: $x = 1$ (التمثيل البياني يمسّ المحور) و$x = -4$.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="y ="><p class="b-q-text">للتمثيل البياني للدالة $T(t) = 20 + 50 \cdot 0{,}8^t$ خط مقارب أفقي $y = c$. كم تساوي $c$؟</p><div class="b-sol"><p>$0{,}8^t$ تصغر كما نشاء، إذن تقترب $T$ من القيمة 20.</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs"><a class="b-lab" href="../../mathetest11-funktionen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مفهوم الدالة</span><span class="b-lab-what">20 تمرينًا بتصحيح فوري</span></span></a></div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 11 · مجال التعلّم 3 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+</body>
+</html>
