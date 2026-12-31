@@ -135,6 +135,16 @@ the end of this file. A term not here: take the one of the Jordanian/Saudi books
 | Binomialverteilung · Normalverteilung · Bernoulli-Kette | توزيع ذي الحدين · التوزيع الطبيعي · سلسلة برنولي |
 | Hypothesentest · Signifikanzniveau · Fehler 1./2. Art | اختبار الفرضيات · مستوى الدلالة · خطأ من النوع الأول / الثاني |
 
+## Unified by the orchestrator (31.12.2026, after the first nine books)
+
+| German | Arabic | instead of |
+|---|---|---|
+| Rückblick (section of every chapter) | ملخّص (key ص) | مراجعة – that is "Wiederholen" |
+| Lerneinheit | الدرس (plural الدروس) | وحدة التعلّم |
+| Schrägbild | الرسم المائل | الرسم المنظوري (that is a perspective drawing) |
+| Größe (a quantity: length, mass, time) | الكمية | المقدار (that is the Term: المقدار الجبري) |
+| Lerneinheit 2 → (link in Auftakt) | ← الدرس 2 | |
+
 ## Blocks of the books (each translator adds the terms she decided, with a reason when it is not obvious)
 
 ### ar-1 mathe5-ar

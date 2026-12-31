@@ -16,7 +16,7 @@ window.BuchAR && BuchAR.add('os8', {
         // the helpers of the module (outside every widget; check.mjs os8/*): the materials of zylinderos8 (RHO; Stahl = فولاذ),
         // the three examples of tarifos8 (TARIFE: Handy = الهاتف المحمول, Strom = الكهرباء, Carsharing = مشاركة السيارات;
         // kWh = كيلوواط ساعة) and of zaehlenos8 (ZAEHL: Zahlenschloss = قفل رقمي, Ring = حلقة, Menü = وجبة, Outfit = طقم ملابس)
-        'Holz': 'خشب', 'Aluminium': 'ألومنيوم', 'Stahl': 'فولاذ',
+        'Holz': 'الخشب', 'Aluminium': 'الألومنيوم', 'Stahl': 'الفولاذ',
         'Handy': 'الهاتف المحمول', 'Minuten': 'الدقائق', '€ pro Minute': 'يورو لكل دقيقة', 'Strom': 'الكهرباء', 'kWh im Jahr': 'كيلوواط ساعة في السنة',
         '€ pro kWh': 'يورو لكل كيلوواط ساعة', 'Carsharing': 'مشاركة السيارات', 'Kilometer': 'الكيلومترات', '€ pro km': 'يورو لكل كم',
         'Zahlenschloss': 'قفل رقمي', '1. Ring': 'الحلقة 1', '2. Ring': 'الحلقة 2', '3. Ring': 'الحلقة 3', 'Kombinationen': 'التركيبات',
@@ -58,7 +58,7 @@ window.BuchAR && BuchAR.add('os8', {
         // German book; 'Körper' as os6, 'Schrägbild', 'Netz', 'Volumen', 'Größe' as gy5 - check.mjs allows one Arabic per German word)
         'Kreiszylinder': 'أسطوانة دائرية', 'Hohlzylinder': 'أسطوانة مجوّفة', 'Körper': 'المجسّم', 'Schrägbild': 'الرسم المائل', 'Netz': 'الشبكة',
         'Material': 'المادة', 'Radius $r$': 'نصف القطر $r$', 'Innenradius $r_i$': 'نصف القطر الداخلي $r_i$', 'Höhe $h$': 'الارتفاع $h$',
-        'Mantel': 'السطح الجانبي', 'Größe': 'المقدار', 'Formel und Wert': 'الصيغة والقيمة',
+        'Mantel': 'السطح الجانبي', 'Größe': 'الكمية', 'Formel und Wert': 'الصيغة والقيمة',
         'Grundfläche (Kreisring)': 'القاعدة (حلقة دائرية)', 'Außenmantel': 'السطح الجانبي الخارجي', 'Innenmantel': 'السطح الجانبي الداخلي',
         'Grundfläche': 'مساحة القاعدة', 'Oberfläche': 'المساحة الكلية', 'Volumen': 'الحجم',
         'Der Mantel ist ein Rechteck: so breit wie der Umfang des Grundkreises, so hoch wie der Zylinder.':
@@ -129,7 +129,7 @@ window.BuchAR && BuchAR.add('os8', {
         ['($x$ in Kilometer, $y$ in €)', '($x$ بالكيلومترات، $y$ باليورو)'],
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'للتعرفتين السعر نفسه لكل وحدة، فالمستقيمان متوازيان. '],
         ['Die Tarife sind gleich teuer.', 'التعرفتان متساويتان في التكلفة.'],
-        ['Gleichsetzen: $', 'المساواة بين الطرفين: $'], ['$ ergibt $x \\approx ', '$ تعطي $x \\approx '],
+        ['Gleichsetzen: $', 'المساواة: $'], ['$ ergibt $x \\approx ', '$ تعطي $x \\approx '],
         // rosetteos8
         ['Jedes Blatt besteht aus zwei Kreisbögen mit dem Radius $r$ vom Mittelpunkt zu einem Punkt auf der Kreislinie. ',
             'تتكوّن كل بتلة من قوسين دائريين نصف قطر كل منهما $r$، من المركز إلى نقطة على محيط الدائرة. '],

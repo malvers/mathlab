@@ -17,7 +17,7 @@ window.BuchAR && BuchAR.add('gy7', {
         'Von vorn': 'من البداية', 'Nächster Schritt': 'الخطوة التالية', 'Alle Schritte': 'كل الخطوات', 'Schrägbild': 'الرسم المائل', 'Netz': 'الشبكة',
         // the solids of BODY and the 3D stage Stage7: مكعّب، متوازي مستطيلات، منشور، هرم؛ the regular solids «… الأوجه» (Polyeder = متعدّد الأوجه)
         'Würfel': 'مكعّب', 'Quader': 'متوازي مستطيلات', 'Dreiecksprisma': 'منشور ثلاثي', 'Sechseckprisma': 'منشور سداسي',
-        'Quadratische Pyramide': 'هرم رباعي قاعدته مربعة', 'Quadr. Pyramide': 'هرم رباعي', 'Dreieckspyramide': 'هرم ثلاثي', 'Pyramidenstumpf': 'هرم ناقص',
+        'Quadratische Pyramide': 'هرم مربع القاعدة', 'Quadr. Pyramide': 'هرم رباعي', 'Dreieckspyramide': 'هرم ثلاثي', 'Pyramidenstumpf': 'هرم ناقص',
         'Tetraeder': 'رباعي الأوجه', 'Oktaeder': 'ثماني الأوجه', 'Dodekaeder': 'اثنا عشري الأوجه', 'Ikosaeder': 'عشريني الأوجه',
         'Körper in 3D': 'مجسّم في ثلاثة أبعاد', 'Ziehen zum Drehen': 'اسحب لتدوير المجسّم',
         // prozent7 (Grundwert = القيمة الأساسية G, Prozentwert = قيمة النسبة W, Prozentsatz = النسبة المئوية p, mustalahat §2)
@@ -33,7 +33,7 @@ window.BuchAR && BuchAR.add('gy7', {
         'Anna': 'آنا', 'Ben': 'بن', 'Cem': 'جيم', 'Dana': 'دانا',
         'Höhe einer Sonnenblume, jede Woche gemessen': 'طول نبتة دوّار الشمس، يُقاس كل أسبوع',
         'Säulendiagramm': 'الأعمدة البيانية', 'Liniendiagramm': 'الخط البياني', 'Kreisdiagramm': 'القطاعات الدائرية', 'Diagramm': 'المخطط البياني',
-        'Woche': 'الأسبوع', 'Winkel': 'الزاوية', 'Anteil': 'النسبة', 'weniger': 'أقل', 'mehr': 'أكثر', 'cm': 'سم',
+        'Woche': 'الأسبوع', 'Winkel': 'الزاوية', 'Anteil': 'الجزء', 'weniger': 'أقل', 'mehr': 'أكثر', 'cm': 'سم',
         'Ein Liniendiagramm passt hier nicht: Die Kategorien haben keine Reihenfolge, und zwischen ihnen gibt es keine Zwischenwerte.':
             'الخط البياني لا يناسب هنا: الفئات ليس لها ترتيب، ولا توجد بينها قيم وسطى.',
         'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
@@ -303,7 +303,7 @@ window.BuchAR && BuchAR.add('gy7', {
             (m, a, b) => 'خط الربط يوصل إلى $B_0\'\'$. والقطعة ' + a + '$\\overline{S\'\'B_0\'\'}$' + b + ' تُظهر <b>الطول الحقيقي</b>.'],
         ...(() => {
             const B = { 'Würfel': 'مكعّب', 'Quader': 'متوازي مستطيلات', 'Dreiecksprisma': 'منشور ثلاثي', 'Sechseckprisma': 'منشور سداسي',
-                'Quadratische Pyramide': 'هرم رباعي قاعدته مربعة', 'Dreieckspyramide': 'هرم ثلاثي', 'Pyramidenstumpf': 'هرم ناقص',
+                'Quadratische Pyramide': 'هرم مربع القاعدة', 'Dreieckspyramide': 'هرم ثلاثي', 'Pyramidenstumpf': 'هرم ناقص',
                 'Tetraeder': 'رباعي الأوجه', 'Oktaeder': 'ثماني الأوجه', 'Dodekaeder': 'اثنا عشري الأوجه', 'Ikosaeder': 'عشريني الأوجه' };
             // the faces with the Arabic counting forms: 1 / 2 / 3–10 (plural) / 11+ (singular, accusative)
             const N = { 'Dreieck': ['مثلث واحد', 'مثلثان', 'مثلثات', 'مثلثًا'], 'Viereck': ['شكل رباعي واحد', 'شكلان رباعيان', 'أشكال رباعية', 'شكلًا رباعيًا'],

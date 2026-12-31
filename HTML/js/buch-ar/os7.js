@@ -16,13 +16,13 @@ window.BuchAR && BuchAR.add('os7', {
         // the helpers of the module (outside every widget; check.mjs os7/*): the materials of dichteos7 (STOFF; Dichte = الكثافة,
         // Masse = الكتلة) and the tilings of parkettos7 (PARK; Parkett = التبليط, Kachel = بلاطة, Sechseck = سداسي)
         'Holz': 'الخشب', 'Fichtenholz': 'خشب التنّوب', 'Eis': 'الجليد', 'Aluminium': 'الألومنيوم', 'Eisen': 'الحديد', 'Gold': 'الذهب',
-        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Sechsecke': 'سداسيات', 'Fünfecke': 'خماسيات',
+        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Sechsecke': 'أشكال سداسية', 'Fünfecke': 'أشكال خماسية',
         'Achtecke und Quadrate': 'ثمانيات ومربعات', 'Sechsecke und Dreiecke': 'سداسيات ومثلثات',
         // titelbildos7
         'Titelbild: ein Hunderterfeld mit 25 hellen Feldern, ein Parkett aus Sechsecken, ein Zahlenstrahl von minus 3 bis 3, ein Prisma und ein Kreisdiagramm':
             'صورة الغلاف: لوحة المئة فيها 25 خانة مضيئة، وتبليط من السداسيات، ومستقيم أعداد من سالب 3 إلى 3، ومنشور، وقطاعات دائرية',
         // tageszinsos7: K رأس المال، Z الفائدة، p معدل الفائدة; the days are rules below
-        'Kapital $K$': 'رأس المال $K$', 'Zinssatz $p\\,\\%$': 'معدل الفائدة $p\\,\\%$', 'Tage $t$': 'الأيام $t$', 'Jahr': 'سنة',
+        'Kapital $K$': 'رأس المال $K$', 'Zinssatz $p\\,\\%$': 'معدل الفائدة $p\\,\\%$', 'Tage $t$': 'الأيام $t$', 'Jahr': 'السنة',
         // dichteos7
         'Stoff': 'المادة', 'Länge $a$': 'الطول $a$', 'Breite $b$': 'العرض $b$', 'Höhe $c$': 'الارتفاع $c$',
         // quadrantos7 (Quadrant = الربع)

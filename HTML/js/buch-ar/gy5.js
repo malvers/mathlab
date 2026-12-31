@@ -56,7 +56,7 @@ window.BuchAR && BuchAR.add('gy5', {
         'Zahlenstrahl mit zwei Zahlen': 'مستقيم الأعداد مع عددين',
         'Bitte zwei Zahlen zwischen 0 und 3 eingeben, zum Beispiel 3/4 oder 0,7.': 'من فضلك اكتب عددين بين 0 و3، مثلًا 3/4 أو 0,7.',
         // einheiten5: درج الوحدات (الطول، الكتلة، الزمن، المساحة، الحجم); the unit words are a rule
-        'Länge': 'الطول', 'Masse': 'الكتلة', 'Zeit': 'الزمن', 'Fläche': 'المساحة', 'Volumen': 'الحجم', 'Größe': 'المقدار', 'Wert': 'القيمة',
+        'Länge': 'الطول', 'Masse': 'الكتلة', 'Zeit': 'الزمن', 'Fläche': 'المساحة', 'Volumen': 'الحجم', 'Größe': 'الكمية', 'Wert': 'القيمة',
         'von Einheit': 'من الوحدة', 'in Einheit': 'إلى الوحدة', 'in': 'إلى',
         'Bitte eine Zahl eingeben, zum Beispiel 3,5.': 'من فضلك اكتب عددًا، مثلًا 3,5.',
         'Gleiche Einheit, nichts zu tun.': 'الوحدة نفسها، لا شيء يتغيّر.',

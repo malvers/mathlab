@@ -133,7 +133,7 @@ window.BuchAR && BuchAR.add('gy6', {
         'Säulendiagramm der relativen Häufigkeiten': 'الأعمدة البيانية للتكرارات النسبية',
         'absolut': 'مطلق', 'relativ': 'نسبي', 'in %': 'بالمئة',
         // kreisdiagramm6: the survey «كيف تصل إلى المدرسة؟»
-        'zu Fuß': 'مشيًا', 'Fahrrad': 'بالدراجة', 'Bus oder Bahn': 'بالحافلة أو القطار', 'Auto': 'بالسيارة', 'Anteil': 'الجزء', 'Winkel': 'الزاوية', 'zusammen': 'المجموع',
+        'zu Fuß': 'مشيًا', 'Fahrrad': 'دراجة', 'Bus oder Bahn': 'بالحافلة أو القطار', 'Auto': 'سيارة', 'Anteil': 'الجزء', 'Winkel': 'الزاوية', 'zusammen': 'المجموع',
         // vierecke6: بيت الأشكال الرباعية; متوازي أضلاع as os6.js (ar-3); معيّن، شكل الطائرة الورقية
         'Quadrat': 'مربع', 'Raute': 'معيّن', 'Viereck': 'شكل رباعي', 'Parallelogramm': 'متوازي أضلاع', 'Rechteck': 'مستطيل',
         'gleichschenkliges Trapez': 'شبه منحرف متساوي الساقين', 'gleichschenklige Trapez': 'شبه منحرف متساوي الساقين', 'Haus der Vierecke': 'بيت الأشكال الرباعية',

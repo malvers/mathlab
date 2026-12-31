@@ -15,8 +15,8 @@ window.BuchAR && BuchAR.add('trigonometrie', {
         // book ar-9 mathe9-ar:
         // the helpers of the module (outside every widget; check.mjs trigonometrie/*): Geo (the canvas of the triangle widgets),
         // the four measurements of messkurve (MESS) and the cases of dreieckloeser (CASES; ض ضلع، ز زاوية as mustalahat.md ar-3)
-        'Geometrische Figur': 'شكل هندسي', 'Dreieck': 'المثلث',
-        'Ebbe und Flut': 'المدّ والجزر', 'Riesenrad': 'دولاب الهواء', 'Sonnenflecken': 'البقع الشمسية', 'Jahr': 'سنة', 'Jahre': 'سنوات',
+        'Geometrische Figur': 'شكل هندسي', 'Dreieck': 'مثلث',
+        'Ebbe und Flut': 'المدّ والجزر', 'Riesenrad': 'دولاب الهواء', 'Sonnenflecken': 'البقع الشمسية', 'Jahr': 'السنة', 'Jahre': 'السنوات',
         'Wasserstand in m': 'مستوى الماء بالمتر', 'Höhe in m': 'الارتفاع بالمتر', 'Spannung in mV': 'الجهد بالملّي فولت', 'Fleckenzahl': 'عدد البقع',
         'Wasserstand an einem Pegel an der Nordsee, bezogen auf das mittlere Niveau (vereinfachte Werte).':
             'مستوى الماء عند مقياس على بحر الشمال، بالنسبة إلى المستوى المتوسط (قيم مبسّطة).',
