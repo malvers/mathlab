@@ -244,3 +244,40 @@ Decided in the pilot (31.12.2026). Where a row differs from the tables above, th
 | Schiebepuzzle · Stein · Lücke · Nim · Holz | لغز الانزلاق · قطعة · الفراغ · نيم · عود ثقاب | |
 | Augensumme · Würfe · fair | مجموع النقاط · رميات · عادلة | |
 | Widget buttons Löschen · Mischen · Ordnen · Lösung zeigen | مسح · خلط · ترتيب · إظهار الحل | verbal nouns, as Arabic interfaces; game moves as imperative («خذ 1») |
+
+### ar-6 mathegy7-ar
+
+Decided in mathegy7-ar (31.12.2026); the reason in the third column where it is not obvious.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Passante · Sekante · Tangente · Sehne · Berührungspunkt | المستقيم الخارجي · القاطع · المماس · الوتر (وتر الدائرة) · نقطة التماس | الوتر is also the Hypotenuse (§4) – the context decides, as in the Arab books |
+| Lot · Lotfußpunkt · Abstand (Punkt–Gerade) | العمود (العمود النازل) · موقع العمود · البُعد | |
+| Umkreis · Inkreis · Umkreismittelpunkt | الدائرة المحيطة · الدائرة الداخلية · مركز الدائرة المحيطة | Jordan/Saudi books; the centres keep U and I |
+| Mittelsenkrechte · Winkelhalbierende · Seitenhalbierende | العمود المنصّف · منصّف الزاوية · القطعة المتوسطة | |
+| Satz des Thales · Thaleskreis · Umkehrung | مبرهنة طاليس · دائرة طاليس · العكس | Thales von Milet = طاليس الملطي |
+| Peripheriewinkel · Zentriwinkel · Sehnenviereck · Kreisbogen | الزاوية المحيطية · الزاوية المركزية · الشكل الرباعي الدائري · قوس (دائري) | |
+| Zentri-Peripheriewinkelsatz · Gegenwinkel | مبرهنة الزاوية المركزية والزاوية المحيطية · الزاويتان المتقابلتان | |
+| Voraussetzung · Behauptung · direkter Beweis · Beweisidee · Fallunterscheidung | الفرض · المطلوب · برهان مباشر · فكرة البرهان · دراسة الحالات | «وهو المطلوب» closes a proof |
+| genau dann, wenn · Allaussage · Existenzaussage · Gegenbeispiel | إذا وفقط إذا · عبارة كلّية · عبارة وجودية · مثال مضادّ | |
+| Konstruktionsaufgabe · Planfigur · Konstruktionsplan · Konstruktionsbeschreibung · Lösbarkeit | مسألة إنشاء · شكل تخطيطي · خطة الإنشاء · وصف الإنشاء · إمكانية الحل | konstruieren = أنشئ |
+| Zirkel · Lineal · Hilfskreis | الفرجار · المسطرة · دائرة مساعدة | |
+| Vorwärts- · Rückwärtsarbeiten · Bestimmungs- · Beweisaufgabe | العمل إلى الأمام · العمل إلى الخلف · مسألة تحديد · مسألة برهان | Analysis/Synthesis (Pappos) = التحليل / التركيب |
+| rationale · ganze · gebrochene Zahlen (ℚ, ℤ, ℚ⁺) · Zahlbereiche | الأعداد النسبية · الأعداد الصحيحة · الكسور · مجموعات الأعداد | الكسور as ar-3 |
+| Gegenzahl · Betrag · Vorzeichen · Rechenzeichen · Vorzeichenregeln | المعكوس الجمعي · القيمة المطلقة · الإشارة (إشارة العدد) · إشارة العملية · قواعد الإشارات | |
+| Menge · Element · Teilmenge · Schnittmenge · Vereinigungsmenge · leere Menge · Mengendiagramm | مجموعة · عنصر · مجموعة جزئية · التقاطع · الاتحاد · المجموعة الخالية · مخطط المجموعات | |
+| Äquivalenzumformung · Lösungsmenge · Probe · Textaufgabe | التحويل المكافئ · مجموعة الحل · التحقق · مسألة كلامية | |
+| Formel umstellen (nach b) · gesuchte Größe | تحويل الصيغة · حلّ الصيغة بالنسبة إلى b · الكمية المطلوبة | Formel = الصيغة (Jordan: القانون) |
+| Grundwert · Prozentwert · Prozentsatz · Faktor (Wachstum) | القيمة الأساسية · قيمة النسبة · النسبة المئوية · معامل التغيّر | §2 |
+| Steigerung um · auf · Senkung um · auf · Prozentpunkte | الزيادة بمقدار · الزيادة إلى · التخفيض بمقدار · التخفيض إلى · نقاط مئوية | |
+| Rabatt · Mehrwertsteuer · netto · brutto · Skonto · Tabellenkalkulation | الخصم · ضريبة القيمة المضافة · السعر الصافي · السعر الإجمالي · خصم الدفع الفوري · جدول البيانات | |
+| Prisma · Pyramide · Pyramidenstumpf · Spitze · Grund- · Deckfläche · Seitenfläche · Seitenkante · Grundkante | منشور · هرم · هرم ناقص · الرأس · القاعدة · القاعدة العليا · وجه جانبي · حرف جانبي · حرف القاعدة | |
+| Schrägbild · Netz | الرسم المائل · الشبكة | **الرسم المائل as ar-2 gy5** (check.mjs: the gy5 dictionary has «Schrägbild» = الرسم المائل); ar-1/ar-3 wrote الرسم المنظوري – open for Doc |
+| Zweitafelbild · Aufriss · Grundriss · Rissachse · Ordnungslinie | الإسقاط على مستويين · المسقط الأمامي · المسقط الأفقي · محور الإسقاط · خط الربط | Aufriss = المسقط الأمامي as ar-3 Vorderansicht |
+| wahre Länge · wahre Größe · Raumdiagonale | الطول الحقيقي · الشكل الحقيقي · القطر الفضائي | |
+| Oberfläche · Mantel · Masse · Dichte | المساحة الكلية · المساحة الجانبية · الكتلة · الكثافة | |
+| Säulen- · Balken- · Linien- · Kreisdiagramm · Diagramm | الأعمدة البيانية · الأشرطة البيانية · الخط البياني · القطاعات الدائرية · المخطط البياني | §7 |
+| Polyeder · reguläres Polyeder · platonische Körper | متعدّد الأوجه · متعدّد الأوجه المنتظم · المجسّمات الأفلاطونية | |
+| Tetraeder · Hexaeder · Oktaeder · Dodekaeder · Ikosaeder | رباعي الأوجه · سداسي الأوجه · ثماني الأوجه · اثنا عشري الأوجه · عشريني الأوجه | |
+| Eulerscher Polyedersatz | صيغة أويلر لمتعدّدات الأوجه | letters e, k, f of the German book kept |
+| Units in a formula of a widget | the unit leaves the formula: «$b = 6$ سم», compound «كم/ساعة», «غ/سم³» | Arabic inside \text{} (also in an index V_{…}) turns a KaTeX formula round – never Arabic inside a formula |
