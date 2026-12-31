@@ -25,6 +25,13 @@ window.BuchAR && BuchAR.add('finanz', {
         // (end ar-7)
 
         // book ar-11 mathe10-ar:
+        // tilgung (Kredit = القرض, Rate = القسط, Tilgung = سداد أصل الدين, Restschuld = الدين المتبقّي, Annuität = القسط السنوي الثابت;
+        // Zinsen = الفائدة, Kapital = رأس المال as ar-5)
+        'Annuitätendarlehen': 'قرض بقسط ثابت', 'Ratentilgung': 'سداد متساوٍ لأصل الدين', 'Sparplan': 'خطة ادّخار',
+        'Kredit $S_0$ in €': 'القرض $S_0$ باليورو', 'Sparrate je Jahr $R$ in €': 'مبلغ الادّخار السنوي $R$ باليورو', '€': 'يورو',
+        'Zahlungen Jahr für Jahr als gestapelte Säulen': 'الدفعات سنة بعد سنة أعمدةً متراكبة',
+        'Kapital am Anfang': 'رأس المال في بداية السنة', 'Zinsen': 'الفائدة', 'Einzahlung': 'الإيداع', 'Kapital am Ende': 'رأس المال في نهاية السنة',
+        'Restschuld am Anfang': 'الدين المتبقّي في بداية السنة', 'Tilgung': 'السداد', 'Rate': 'القسط', 'Restschuld am Ende': 'الدين المتبقّي في نهاية السنة',
         // (end ar-11)
 
         // book ar-17 mathefos11-ar:
@@ -41,6 +48,15 @@ window.BuchAR && BuchAR.add('finanz', {
         // (end ar-7)
 
         // book ar-11 mathe10-ar:
+        // tilgung: the colour keys, the two result lines of each model (the euro amounts by the rules)
+        ['Zinsen (Kapital am Jahresende)', 'الفائدة (رأس المال في نهاية السنة)'], ['Tilgung (zusammen: die Rate)', 'السداد (معًا: القسط)'], ['eingezahlt', 'المُودَع'], ['Zinsen', 'الفائدة'],
+        ['Endkapital: $K_n = ', 'رأس المال النهائي: $K_n = '], ['Eingezahlt: ', 'المُودَع: '], [' · Zinsen: <b>', ' · الفائدة: <b>'],
+        ['</b> (Einzahlung jeweils am Jahresende)', '</b> (كل إيداع في نهاية السنة)'],
+        ['Annuität (jedes Jahr gleich): $A = ', 'القسط السنوي الثابت (متساوٍ كل سنة): $A = '],
+        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'تصغر الفائدة كل سنة، ويكبر السداد. مجموع الفائدة: <b>'],
+        ['Tilgung (jedes Jahr gleich): $T = ', 'السداد (متساوٍ كل سنة): $T = '], [' · erste Rate ', ' · القسط الأول '], [', letzte Rate ', '، القسط الأخير '],
+        ['$ € · erste Rate ', '$ يورو · القسط الأول '],
+        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'ينخفض القسط لأن الدين المتبقّي ينخفض ومعه الفائدة. مجموع الفائدة: <b>'],
         // (end ar-11)
 
         // book ar-17 mathefos11-ar:
@@ -62,6 +78,9 @@ window.BuchAR && BuchAR.add('finanz', {
         // (end ar-7)
 
         // book ar-11 mathe10-ar:
+        // money of tilgung: "1.234,56 €" in a cell, before " ·" or "," → "1 234,56 يورو" (thousands with U+00A0; only there, so no
+        // euro sentence of another module's phrases is changed before it is looked up)
+        [/(\d{1,3}(?:\.\d{3})*)(,\d+)? €(?=<| ·|,)/g, (m, n, d) => n.replace(/\./g, '\u00a0') + (d || '') + ' يورو'],
         // (end ar-11)
 
         // book ar-17 mathefos11-ar:
