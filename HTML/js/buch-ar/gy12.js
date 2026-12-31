@@ -37,7 +37,7 @@ window.BuchAR && BuchAR.add('gy12', {
         ['Dazwischen liegt immer $', 'وبينهما يقع دائمًا $'],
         ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.',
             '$. كلما زاد عدد الشرائط اقترب $U_n$ و$O_n$ أحدهما من الآخر؛ ونهايتهما المشتركة هي التكامل.'],
-        ['$ · genauer Wert $', '$ · القيمة الدقيقة $'], [' (ohne Stammfunktion, nur numerisch)', ' (بلا دالة أصلية، عدديًا فقط)'],
+        ['$ · genauer Wert $', '$، القيمة الدقيقة $'], [' (ohne Stammfunktion, nur numerisch)', ' (بلا دالة أصلية، عدديًا فقط)'],
         ['Hier ist das Verfahren schon exakt.', 'هنا الطريقة دقيقة تمامًا من البداية.'],
         ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'ضعف عدد الشرائط: يصغر الخطأ تقريبًا بعامل $'], ['$ kleiner.', '$.'],
         // schaetzen (lb6)

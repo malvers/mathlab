@@ -32,7 +32,7 @@ window.BuchAR && BuchAR.add('folgen', {
         // book ar-12 mathegy10-ar:
         // folge (lb4-5): the lines under the table and the properties of the six sequences
         ['explizit: keine einfache Formel, die Folge ist <b>rekursiv</b> festgelegt.', 'صريحة: لا توجد صيغة بسيطة، فالمتتالية معرّفة <b>تكراريًا</b>.'],
-        ['explizit: $', 'صريحة: $'], ['rekursiv: $', 'تكرارية: $'],
+        ['explizit: $', 'صراحةً: $'], ['rekursiv: $', 'تكرارية: $'],
         ['<b>Monotonie:</b>', '<b>الاطّراد:</b>'], ['<b>Schranken:</b>', '<b>المحدودية:</b>'], ['<b>Grenzwert:</b>', '<b>النهاية:</b>'],
         ['ab dem zweiten Glied ', 'من الحدّ الثاني فصاعدًا '], ['streng monoton <b>steigend</b>', '<b>متزايدة</b> تمامًا'], ['streng monoton <b>fallend</b>', '<b>متناقصة</b> تمامًا'],
         ['nach unten beschränkt ($a_n \\geq 2$), nach oben <b>nicht</b> beschränkt', 'محدودة من الأسفل ($a_n \\geq 2$)، و<b>غير</b> محدودة من الأعلى'],

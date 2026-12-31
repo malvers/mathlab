@@ -91,7 +91,7 @@ window.BuchAR && BuchAR.add('funktionen', {
         'senkrecht $x = 0$, waagerecht $y = 0$': 'رأسي $x = 0$، أفقي $y = 0$',
         // extremwert (GY 9): the units leave the formulas
         'Aufgabe': 'التمرين', 'Seite $x$': 'الضلع $x$', 'Flächeninhalt in Abhängigkeit von x': 'المساحة بدلالة x', 'MAUER': 'الجدار',
-        'x in m': 'x بالمتر', 'x in cm': 'x بالسنتيمتر',
+        'x in m': 'x (م)', 'x in cm': 'x (سم)',
         'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.':
             'الكمية المستهدفة $A = x \\cdot (40 - 2x)$، والشرط الإضافي: طول السياج $x + (40 - 2x) + x = 40$.',
         'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'القيمة العظمى: $x = 10$ م، والعرض $20$ م، و$A = 200$ م².',

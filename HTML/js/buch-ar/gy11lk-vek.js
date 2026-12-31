@@ -80,7 +80,7 @@ window.BuchAR && BuchAR.add('gy11lk-vek', {
         ['Das System hat keine Lösung: <b>parallel</b> und verschieden.', 'ليس للنظام حل: <b>متوازيان</b> ومختلفان.'], ['Das System hat keine Lösung: <b>متوازيان</b> und verschieden.', 'ليس للنظام حل: <b>متوازيان</b> ومختلفان.'],
         ['Die linken Seiten sind keine Vielfachen: Die Ebenen <b>schneiden</b> sich in einer Geraden. ', 'الطرفان الأيسران ليسا مضاعفين أحدهما للآخر: المستويان <b>يتقاطعان</b> في مستقيم. '],
         ['Gelöst: $', 'الحل: $'], ['Schnittgerade: ', 'مستقيم التقاطع: '], ['. Ganzzahliger Richtungsvektor: $', '. متّجه اتجاه بإحداثيات صحيحة: $'],
-        ['Koordinatenweise: $', 'إحداثيًا: $'], ['$, also $', '$، أي $'],
+        ['Koordinatenweise: $', 'إحداثيًا: $'], ['$, also $', '$، إذن $'],
         // ebenenlage: fallbacks of the rules below
         ['Die linke Seite von $E_2$ ist das ', 'الطرف الأيسر من $E_2$ يساوي '], ['-Fache der linken Seite von $E_1$. Rechts: $', ' مضروبًا في الطرف الأيسر من $E_1$. الطرف الأيمن: $'],
         ['Freie Variable $', 'المتغيّر الحر $'], [' = t$, übrig bleibt für $', ' = t$، ويبقى للمتغيّرين $'], ['$ und $', '$ و$'],

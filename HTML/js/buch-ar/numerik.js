@@ -22,7 +22,7 @@ window.BuchAR && BuchAR.add('numerik', {
         // flaeche (mathegy12 wb5, mathe11 wb3): Rechteck- / Trapezverfahren = طريقة المستطيلات / أشباه المنحرف, Streifen = شريط; the same German
         // labels are in js/buch-gy12.js (ar-14), which mathe11 does not load; the interval in a left-to-right isolate (U+2066 … U+2069),
         // the Arabic word first decides the direction of the button
-        'Rechtecke links': 'مستطيلات من اليسار', 'Rechtecke Mitte': 'مستطيلات من المنتصف', 'Trapeze': 'أشباه منحرف', 'Verfahren': 'الطريقة',
+        'Rechtecke links': 'مستطيلات بالطرف الأيسر', 'Rechtecke Mitte': 'مستطيلات بنقطة المنتصف', 'Trapeze': 'أشباه منحرف', 'Verfahren': 'الطريقة',
         'Anzahl der Streifen $n$': 'عدد الشرائط $n$', 'x² auf [0; 2]': 'الدالة x² على \u2066[0; 2]\u2069', '√x auf [0; 4]': 'الدالة √x على \u2066[0; 4]\u2069', 'sin x auf [0; π]': 'الدالة sin x على \u2066[0; π]\u2069',
         'Flächeninhalt mit Streifen angenähert': 'المساحة تقريبيًا بالشرائط',
         // mc-flaeche (mathe11 wb3): the buttons "+1 000 Punkte" as «1 000 نقطة أخرى» (U+00A0; a leading plus jumps in a right-to-left line)

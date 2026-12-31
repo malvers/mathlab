@@ -37,7 +37,7 @@ window.BuchAR && BuchAR.add('analysis', {
         'Graph einer Funktion dritten Grades mit Extrem- und Wendepunkten': 'التمثيل البياني لدالة من الدرجة الثالثة مع نقاط قصوى ونقاط انعطاف',
         'Intervall': 'الفترة', 'konstant': 'ثابتة', 'steigt ↗': 'متزايدة ↗', 'fällt ↘': 'متناقصة ↘',
         // bruchfunktion (lb1-4): Polstelle = قطب, (hebbare) Lücke = ثغرة (قابلة للإزالة), Zählergrad = درجة البسط, Vorzeichenwechsel = تغيّر الإشارة
-        'Polstelle': 'قطب', 'Lücke': 'ثغرة', 'ohne Vorzeichenwechsel': 'دون تغيّر الإشارة', 'schiefe Asymptote': 'خط مقارب مائل',
+        'Polstelle': 'القطب', 'Lücke': 'ثغرة', 'ohne Vorzeichenwechsel': 'دون تغيّر الإشارة', 'schiefe Asymptote': 'خط مقارب مائل',
         'Beispiele:': 'أمثلة:', 'Zähler:': 'البسط:', 'Nenner:': 'المقام:', 'Grad 0': 'الدرجة 0', 'Grad 1': 'الدرجة 1', 'Grad 2': 'الدرجة 2',
         'Grad des Zählers': 'درجة البسط', 'Grad des Nenners': 'درجة المقام', 'Faktor $k$': 'العامل $k$',
         'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'التمثيل البياني لدالة نسبية مع أقطاب وثغرات وخطوط مقاربة',
