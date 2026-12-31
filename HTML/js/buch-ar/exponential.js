@@ -110,6 +110,7 @@ window.BuchAR && BuchAR.add('exponential', {
         // (end ar-15)
 
         // book ar-24 pruefung-ar:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     },
     phrase: [
@@ -157,6 +158,7 @@ window.BuchAR && BuchAR.add('exponential', {
         // (end ar-15)
 
         // book ar-24 pruefung-ar:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     ],
     rule: [
@@ -180,6 +182,7 @@ window.BuchAR && BuchAR.add('exponential', {
         // (end ar-15)
 
         // book ar-24 pruefung-ar:
+        // (wachstumsmodell on abi-wachstum and blf-wachstum: every string is in the ar-11 block - nothing to add)
         // (end ar-24)
     ]
 });

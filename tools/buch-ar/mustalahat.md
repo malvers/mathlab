@@ -901,3 +901,22 @@ Widget words: js/buch-ar/{bgy13lk,analysis}.js (ar-23b).
 | Drehmatrix · längentreu · Monopol · Cournotscher Punkt | مصفوفة الدوران · يحفظ الأطوال · الاحتكار · نقطة كورنو | |
 | Hilfsmittel (Abitur) · Gebiet · Prüfungsaufgabe | الأدوات المساعدة · المجال · سؤال امتحان | as ar-21 |
 | arrows in the text (Ei → Larve, von ↓ an →) | ← in the right-to-left line (بيضة ← يرقة، من ↓ إلى ←) | |
+
+### ar-24 pruefung-ar (Abitur half)
+
+Decided in pruefung-ar, Abitur half (31.12.2026, Prüfungstraining · Abitur); widget words in js/buch-ar/{bgy13lk,pruefung}.js (ar-24;
+the blocks in exponential.js and spiele.js are empty, as in Dari). Terms of ar-13/ar-14/ar-19/ar-21 and §5–§7 wherever they have one.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Prüfungstraining · Teil A / Teil B · Pflichtaufgabe · Wahlaufgabe · Kennziffer | التدريب على الامتحانات · الجزء A / الجزء B · السؤال الإلزامي · سؤال اختياري · الرقم الرمزي (Kennziffer) | A/B Latin as on the German exam sheet |
+| Bewertungseinheit (BE) · Anforderungsbereich (AFB I–III) | نقطة تقييم (BE once) · المستوى I · الاسترجاع / II · الربط / III · التقييم | the task asked نقاط التقييم for BE |
+| Operatoren: angeben/nennen · berechnen/bestimmen/ermitteln · zeigen/nachweisen · begründen · beurteilen · deuten · untersuchen | اذكر، سمِّ · احسب، حدّد، أوجد · بيّن، أثبت · علّل · قيّم · فسّر · ادرس / تحقّق | singular imperative («Geben Sie … an» = اذكر); the German word once in «…» in the operator box of abi-ueberblick; Operatoren = أفعال الأمر (TM) |
+| GK / LK in tables and «Nur LK» | أساسي / متقدّم · المقرّر المتقدّم فقط | round 3: المقرّر الأساسي / المتقدّم |
+| Generalprobe | امتحان تجريبي | |
+| Ankreuzaufgabe · Ablenker · Falle | سؤال اختيار (من متعدّد) · إجابة مضلِّلة · فخّ | the choices (A)–(E) stay Latin as in the exam |
+| Gefälle · Nahtstelle · knickfrei / ruckfrei · Klothoide · lichte Höhe | الانحدار · موضع الوصل · دون انكسار / دون هزّة · الكلوثويد (حلزون أويلر) · الارتفاع الحرّ | |
+| Sättigungsgrenze · Prozentpunkt · Becquerel | حدّ التشبّع · نقطة مئوية · بيكريل | |
+| Verflechtung · Technologiematrix · Endnachfrage · Leontief-Inverse · Sektor · ME | التشابك الإنتاجي · مصفوفة التقنية · الطلب النهائي · معكوس ليونتيف · قطاع · وحدة كمية | widgets leontief / matrixinverse (bgy13lk.js ar-24); invertierbar = قابلة للعكس |
+| Deckungsbeitrag · Walmdach · Pultdach | هامش المساهمة · السقف المنحدر من أربع جهات · سقف أحادي الميل | |
+| Mittellinie (sine) · Winkelhalbierende (y = x) | خطّ الوسط · منصّف الزاوية | |
