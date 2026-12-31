@@ -13,6 +13,9 @@ window.BuchAR && BuchAR.add('numerik', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // bisektion (wb2): Bisektion = طريقة التنصيف, Startintervall = فترة البداية, Mitte = المنتصف
+        'Bisektionsverfahren': 'طريقة التنصيف', 'Intervall halbieren': 'تنصيف الفترة', '5 Schritte': '5 خطوات',
+        'Schritt': 'الخطوة', 'Mitte $m$': 'المنتصف $m$', 'Breite': 'العرض',
         // (end ar-13)
 
         // book ar-15 mathegy11lk-ar:
@@ -30,6 +33,8 @@ window.BuchAR && BuchAR.add('numerik', {
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-13 mathegy11-ar:
+        // bisektion (wb2)
+        ['$ · Startintervall $', '$، فترة البداية $'], ['$ mit $f(', '$ مع $f('], ['$ und $f(', '$ و$f('],
         // (end ar-13)
 
         // book ar-15 mathegy11lk-ar:
