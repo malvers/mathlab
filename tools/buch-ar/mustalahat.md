@@ -494,3 +494,33 @@ Decided in mathegy9-ar (31.12.2026); chapter parts and chips as mathegy8-ar (ا�
 | Goldener Schnitt · goldene Zahl Φ · goldenes Rechteck / Dreieck · äußere Teilung | النسبة الذهبية · العدد الذهبي · المستطيل / المثلث الذهبي · التقسيم الخارجي | ar-9; Euclid's name: «بنسبة الطرف والوسط» |
 | Tabellenkalkulation (formulas) | جدول البيانات; the formulas stay in German Excel names (=MITTELWERT, =STABW.N) in `<code>`, said once | the pupils use the German program |
 | Mietspiegel · Mietpreisbremse · Kaltmiete | جدول الإيجارات المرجعي · كابح الإيجارات · الإيجار الصافي | German word once in the text |
+
+### ar-11 mathe10-ar
+
+Decided in mathe10-ar (31.12.2026); widget words in js/buch-ar/{exponential,finanz,os10,spiele,trigonometrie}.js (ar-11).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Sinussatz · Kosinussatz | قانون الجيوب · قانون جيوب التمام | the names of the Mashreq books (Jordan, Syria); «مبرهنة» stays for Pythagoras/Thales |
+| Korrekturterm · eingeschlossener Winkel · Gegenwinkel | حدّ التصحيح · الزاوية المحصورة · الزاوية المقابلة | |
+| SSS / SWS / WSW / SsW / SWW (which law fits) | ض ض ض · ض ز ض · ز ض ز · ض ض ز · ض ز ز | as ar-3 / ar-9 |
+| Vermessung · Landvermesser · Standlinie · Triangulation | القياس الميداني · المسّاح · خط القاعدة · التثليث | «المساحة» (the usual word for surveying) is also Flächeninhalt – avoided |
+| Försterdreieck · Daumensprung · Messrad · Peilstab · Lot (Faden) · Nivellieren · Messlatte | مثلث حارس الغابة · قفزة الإبهام · عجلة القياس · عصا التسديد · خيط الشاقول · التسوية · مسطرة القياس | as ar-8 for the first two |
+| Potenzfunktion · Parabel · Hyperbel · Asymptote · Polstelle | دالة القوة · القطع المكافئ · القطع الزائد · الخط المقارب · قطب | §5 |
+| umgekehrt proportional | متناسبان عكسيًا (التناسب العكسي) | as ar-3 antiproportional |
+| Exponentialfunktion · Wachstumsfaktor · Anfangswert · Halbwertszeit · Zerfall | الدالة الأسّية · معامل النمو · القيمة الابتدائية · عمر النصف · الاضمحلال | §5 |
+| Bestand (wachstumsmodell) · Schranke · beschränkt · logistisch | الرصيد · الحد الأعلى · محدود · لوجستي | Größe = الكمية, Term = المقدار – so Bestand gets its own word |
+| Bogenmaß · Gradmaß · Einheitskreis · Amplitude · Periode · Mittellinie / Mittellage | القياس الدائري (الراديان) · القياس الستيني (الدرجات) · دائرة الوحدة · السعة · الدورة · خط المنتصف | |
+| Funktionsklasse · ganzrational · gebrochenrational | نوع الدالة · كثير الحدود · نسبي | masculine like 'exponentiell' = أسّي of js/buch-ar.js; 'Wurzel' = الجذر as funktionen.js |
+| Zufallsgröße · Wahrscheinlichkeitsverteilung · Erwartungswert · faires Spiel | المتغيّر العشوائي · التوزيع الاحتمالي · القيمة المتوقعة · لعبة عادلة | §7 |
+| Einsatz · Auszahlung · Pasch · Risiko · Gewinn · Kontostand | الرهان · الجائزة · رمية مزدوجة · المخاطرة · الربح · الرصيد | Einsatz as ar-8; Ergebnis of a random experiment = الناتج (rule in spiele.js), a computed result = النتيجة |
+| Bruttolohn · Nettolohn · Lohnsteuer · Sozialabgaben · Arbeitgeberanteil · Lohnabrechnung | الأجر الإجمالي · الأجر الصافي · ضريبة الأجور · اشتراكات التأمينات الاجتماعية · حصة صاحب العمل · كشف الراتب | German payslip explained in lb4-1 |
+| Renten- · Kranken- · Pflege- · Arbeitslosenversicherung | تأمين التقاعد · التأمين الصحي · تأمين الرعاية · تأمين البطالة | |
+| Haushaltsplan · Kaufkraft · Ratenkauf · Dispokredit · effektiver Jahreszins · Schuldenfalle | ميزانية البيت · القوة الشرائية · الشراء بالتقسيط · السحب على المكشوف (Dispokredit) · معدل الفائدة السنوي الفعلي · فخّ الديون | |
+| Kredit · Rate · Tilgung · Restschuld · Annuität · Annuitätendarlehen · Ratentilgung · Sparplan | القرض · القسط · السداد · الدين المتبقّي · القسط السنوي الثابت · قرض بقسط ثابت · سداد متساوٍ لأصل الدين · خطة ادّخار | tilgung (finanz.js) |
+| Kegelstumpf · Pyramidenstumpf · Stumpf · Spitzkörper · Zerlegungsprinzip | مخروط ناقص · هرم ناقص · المجسّم الناقص · المجسّمات المدبّبة · مبدأ التجزئة | as ar-6 (هرم ناقص) |
+| Achsenschnitt · Werkstück · Herstellungskosten | المقطع المحوري · القطعة المصنّعة · تكاليف التصنيع | |
+| Beton · Holz · Stahl | الخرسانة · الخشب · الفولاذ | Holz, Stahl as os9 / geometrie |
+| Fermi-Aufgabe · Problemlösen (verstehen, planen, rechnen, prüfen, antworten) | مسألة فيرمي · حل المسائل (الفهم، التخطيط، الحساب، التحقق، الإجابة) | Fermi-Aufgabe as ar-2 |
+| Tarif A / B (lb4-3) | التعرفة أ / التعرفة ب | Arabic letters: a graph label «التعرفة A» runs left to right («A» after the word) |
+| mit Taschenrechner · ohne Hilfsmittel (test rounds) | بالآلة الحاسبة · بدون أدوات مساعدة | |

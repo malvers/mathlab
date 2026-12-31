@@ -25,6 +25,19 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-8)
 
         // book ar-11 mathe10-ar:
+        // verteilung: the fourth random variable (as gy8)
+        'Differenz': 'الفرق',
+        // spielstreuung (Spiel = اللعبة, Runde = الجولة, Kontostand = الرصيد, Gewinn = الربح, Standardabweichung = الانحراف المعياري,
+        // Risiko = المخاطرة)
+        'Spiel': 'اللعبة', 'Noch einmal spielen': 'العب مرة أخرى', 'Runde': 'الجولة', 'Kontostand in €': 'الرصيد باليورو',
+        'Kontostände von acht Spielern über hundert Runden': 'أرصدة ثمانية لاعبين على مدى مئة جولة',
+        // fairesspiel (Einsatz = الرهان as ar-8, Auszahlung = المبلغ المدفوع (الجائزة), Pasch = رمية مزدوجة, Erwartungswert = القيمة المتوقعة)
+        'Beim Schulfest wirft man zwei Würfel. Ein <b>Pasch</b> (zwei gleiche Augenzahlen) bringt den ersten Preis, die <b>Augensumme 7</b> den zweiten, alles andere nichts. Der Einsatz ist in jedem Fall weg.':
+            'في حفل المدرسة يُرمى حجرا نرد. <b>الرمية المزدوجة</b> (العدد نفسه على الحجرين) تربح الجائزة الأولى، و<b>مجموع النقاط 7</b> الجائزة الثانية، وكل ما عدا ذلك لا شيء. والرهان يضيع في كل الأحوال.',
+        'Einsatz $e$': 'الرهان $e$', 'Auszahlung bei Pasch': 'الجائزة عند الرمية المزدوجة', 'Auszahlung bei Summe 7': 'الجائزة عند المجموع 7',
+        'Fairen Einsatz einstellen': 'ضبط الرهان العادل', '1000 Spiele': '1000 لعبة',
+        'Pasch': 'رمية مزدوجة', 'Summe 7': 'المجموع 7', 'sonst': 'غير ذلك', 'Gewinn $x_i$ in €': 'الربح $x_i$ باليورو',
+        'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'شغّل اللعبة 1000 مرة وقارن متوسط الربح بالقيمة المتوقعة.',
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
@@ -48,6 +61,23 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-8)
 
         // book ar-11 mathe10-ar:
+        // spielstreuung (the euro amounts by the rules below; these pieces are what the rules leave)
+        ['Gewinn $X$ pro Spiel: $', 'الربح $X$ في كل لعبة: $'], ['$ € mit $', '$ يورو باحتمال $'], [' = 0$: Das Spiel ist <b>fair</b>.', ' = 0$: اللعبة <b>عادلة</b>.'],
+        ['Standardabweichung $\\sigma = \\sqrt{V(X)} \\approx ', 'الانحراف المعياري $\\sigma = \\sqrt{V(X)} \\approx '],
+        [' · gestrichelt: $\\pm\\sigma\\sqrt{n}$, nach 100 Runden $\\pm ', ' · المتقطّع: $\\pm\\sigma\\sqrt{n}$، بعد 100 جولة $\\pm '],
+        ['$ € · gestrichelt: $\\pm\\sigma\\sqrt{n}$, nach 100 Runden $\\pm ', '$ يورو · المتقطّع: $\\pm\\sigma\\sqrt{n}$، بعد 100 جولة $\\pm '],
+        ['Kontostände nach 100 Runden: ', 'الأرصدة بعد 100 جولة: '],
+        ['. Gleicher Erwartungswert, aber je größer $\\sigma$, desto weiter liegen Gewinner und Verlierer auseinander: <b>$\\sigma$ misst das Risiko.</b>',
+            '. القيمة المتوقعة نفسها، لكن كلما كبرت $\\sigma$ تباعد الرابحون والخاسرون أكثر: <b>$\\sigma$ تقيس المخاطرة.</b>'],
+        [' €. Gleicher Erwartungswert, aber je größer $\\sigma$, desto weiter liegen Gewinner und Verlierer auseinander: <b>$\\sigma$ misst das Risiko.</b>',
+            ' يورو. القيمة المتوقعة نفسها، لكن كلما كبرت $\\sigma$ تباعد الرابحون والخاسرون أكثر: <b>$\\sigma$ تقيس المخاطرة.</b>'],
+        // fairesspiel
+        ['Das Spiel ist <b>fair</b>.', 'اللعبة <b>عادلة</b>.'],
+        ['Für die Spielerin oder den Spieler <b>ungünstig</b>: Die Klasse verdient im Mittel ', 'اللعبة <b>في غير صالح</b> اللاعبة أو اللاعب: يربح الصف في المتوسط '],
+        ['Für die Spielerin oder den Spieler <b>günstig</b>: Die Klasse verliert im Mittel ', 'اللعبة <b>في صالح</b> اللاعبة أو اللاعب: يخسر الصف في المتوسط '],
+        [' pro Spiel.', ' في كل لعبة.'], [' € pro Spiel.', ' يورو في كل لعبة.'], [' Fair wäre der Einsatz $e = \\tfrac{', ' والرهان العادل هو $e = \\tfrac{'],
+        ['Gespielt: ', 'عدد الألعاب: '], [' Spiele, mittlerer Gewinn <b>', ' لعبة، متوسط الربح <b>'], [' €</b> pro Spiel (Erwartungswert ', ' يورو</b> في كل لعبة (القيمة المتوقعة '],
+        ['</b> pro Spiel (Erwartungswert ', '</b> في كل لعبة (القيمة المتوقعة '], [' €).', ' يورو).'],
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
@@ -62,6 +92,19 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-8)
 
         // book ar-11 mathe10-ar:
+        // fairesspiel: the outcome row of the table (Ergebnis = الناتج of a random experiment, mustalahat §7; the word Ergebnis of
+        // gy6/os5 is a computed result, النتيجة)
+        [/<th>Ergebnis<\/th>/g, '<th>الناتج</th>'],
+        // fairesspiel: "Gespielt: 1.000 Spiele …" (thousands with U+00A0)
+        [/Gespielt: ([\d.]+) Spiele, mittlerer Gewinn <b>/g, (m, n) => 'عدد الألعاب: ' + n.replace(/\./g, '\u00a0') + ' لعبة، متوسط الربح <b>'],
+        // spielstreuung: the gains with their probabilities; the balances "+12 · −5 · 0" keep the "·" between them (js/buch-ar.js
+        // makes × of it before a 0) and run left to right in an isolate (a signed number in an Arabic line shows its sign on the wrong side)
+        [/\$ € mit \$/g, '$$ يورو باحتمال $$'],
+        [/(Kontostände nach 100 Runden: )([^€]*?) €/g, (m, a, v) => a + '\u2066' + v.replace(/ × /g, ' · ') + '\u2069 €'],
+        // money: the slider values "2,00 €" and "$ €" after a formula → يورو (the other euro amounts are in the phrases: a general
+        // rule would also change the euro sentences of the ar-8 phrases above before they are looked up)
+        [/^(\d+(?:,\d+)?) €$/, '$1\u00a0يورو'],
+        [/\$([ \u00a0])€/g, (m, s) => '$' + s + 'يورو'],
         // (end ar-11)
 
         // book ar-24 pruefung-ar:
