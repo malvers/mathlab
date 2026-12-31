@@ -175,6 +175,9 @@ window.BuchAR && BuchAR.add('os5', {
         // book ar-1 mathe5-ar:
         // division: ÷ for a division between numbers (as the Arabic books write it); a scale or ratio "1 : n" stays
         [/(\d[\d\u202f]*(?:,\d+)?|\)) : (?=[\d(])/g, (m, a) => a === '1' ? m : a + ' ÷ '],
+        // probierenos5: "x : 6 = 9" → "x ÷ 6 = 9" (a letter before the sign), and the plain-text labels "7 · x = 84" → "7 × x = 84"
+        // (× next to a digit, as the TeX \cdot of js/buch.js)
+        [/(^|[\s$(>])([a-z]) : (?=\d)/g, '$1$2 ÷ '], [/(\d) · (?=[a-z]\b)/g, '$1 × '],
         // the written division (buildDiv): the cell after the dividend's digits starts with the sign, ": 7 = 142" → "÷ 7 = 142"
         [/(<td class="os5-r">): (?=\d)/g, '$1÷ '],
         // buildAdd … buildDiv (schriftlichos5): the bold place before every step, the steps, "(الباقي 2)" for the remainder
@@ -308,6 +311,8 @@ window.BuchAR && BuchAR.add('os5', {
                 [/Die letzte Ziffer ist (\d)(\.|, nicht 0 oder 5\.|, nicht 0\.)/g, (m, d, e) => 'الرقم الأخير ' + d +
                     (e === '.' ? '.' : e.indexOf('5') > 0 ? '، وليس 0 أو 5.' : '، وليس 0.')],
                 [/ ist (nicht )?durch (\d+) teilbar\./g, (m, no, d) => (no ? ' لا يقبل القسمة على ' + d + '.' : ' يقبل القسمة على ' + d + '.')],
+                // the list of all divisors with the Arabic comma
+                [/(<b>Alle Teiler<\/b> \(\d+\): )([^<]*)/, (m, a, l) => a + l.replace(/, /g, '، ')],
                 [/([\d\u202f ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 عدد أولي: له قاسمان بالضبط.'],
                 [/<p class="g5-dim">([\d\u202f ]+) ist keine Primzahl\.<\/p>/, '<p class="g5-dim">$1 ليس عددًا أوليًا.</p>'],
                 // bruchteilos5: "$\tfrac23$ من 24 يساوي 16"، قسّم الكل إلى 3 مجموعات متساوية، خذ مجموعتين
