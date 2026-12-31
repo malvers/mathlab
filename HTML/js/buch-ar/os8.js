@@ -206,7 +206,8 @@ window.BuchAR && BuchAR.add('os8', {
         // (the cells with packs and tins read right to left - their first strong letter is the Arabic unit - so their arrows turn round: «←»)
         [/\$ → (\d+) Pakete zu \$([^$]*)\$ → \$/g, (m, n, a) => '$ ← ' + n + ' ' + (n === '1' ? 'علبة' : n === '2' ? 'علبتان' : +n <= 10 ? 'علب' : 'علبة') + '، في كل منها $' + a + '$ ← $'],
         [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ → \$/g, (m, n) => '\\,\\text{ل}$ ← ' + n + ' ' + (n === '1' ? 'سطل' : n === '2' ? 'سطلان' : +n <= 10 ? 'سطول' : 'سطلًا') + '، سعة كل منها 5 ل ← $'],
-        [/Annahmen: Laminat im Paket zu ([\d,]+) m² für 21,90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
+        // qa: finanz.js (loaded before this file on mathe8-ar 6) turns "21,90 €," into «21,90 يورو» first
+        [/Annahmen: Laminat im Paket zu ([\d,]+) m² für 21,90 (?:€|يورو), Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 (?:€|يورو)\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             (m, p) => 'الافتراضات: اللامينيت في علب، في كل منها ' + p + ' م² بسعر 21,90 يورو، الباب 1,8 م²، النافذة 1,56 م²، لتر واحد من الدهان يكفي 7 م²، سطل سعته 5 ل بسعر 24,95 يورو. العلب والسطول لا تُباع إلا كاملة: لذلك نقرّب إلى الأعلى.'],
         // fahrrados8: the chain drive and the labels in its picture (11–52 teeth: «44 سنًّا»)
         [/Kettenantrieb: Kettenblatt mit (\d+) Zähnen, Ritzel mit (\d+) Zähnen und das Hinterrad/g,
