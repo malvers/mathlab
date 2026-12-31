@@ -57,10 +57,10 @@
             --btn-rim-a: 1;
             --pill-a: .75;
             --kid-tint: .13;   /* the sub-items' background: the card with this much of the priority's colour */
-            --sel-a: .24;      /* an item selected for moving several at once: this much of the scheme's tint ... */
-            --sel-rim-a: .9;   /* ... and its frame */
+            --sel-a: .22;      /* an item selected for moving several at once: its row this much of the scheme's tint ... */
+            --sel-rim-a: .9;   /* ... the frame of the bar "n ausgewählt" */
         }
-        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; --kid-tint: .09; --sel-a: .16; }   /* Hell stays as Doc approved it */
+        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; --kid-tint: .09; --sel-a: .17; }   /* Hell stays as Doc approved it */
         html.svp-light .prio button:not([aria-pressed="true"]),
         html.svp-light .prio button.pd,
         html.svp-light .pill { color: var(--text); }
@@ -382,12 +382,12 @@
         ul.list.kids > li:first-child { border-top: 1px solid var(--line); }
         /* the sub-items on a background of their own: the card, lightly tinted with the priority's colour
            (Doc 20.12.2026: "die Unterordner noch ein bisschen in einer anderen Hintergrundfarbe") */
-        ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no):not(.sel) {
+        ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
             background: linear-gradient(rgba(var(--c-rgb), var(--kid-tint)), rgba(var(--c-rgb), var(--kid-tint))), var(--card);
         }
         /* the third level (20261222_todo_three_levels.sql: Montag -> Einkaufen -> Milch): indented once more, a little more
            of the colour */
-        ul.list.kids ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no):not(.sel) {
+        ul.list.kids ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
             background: linear-gradient(rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6)), rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6))), var(--card);
         }
         @media (max-width: 480px) { ul.list.kids { margin-left: 20px; } }
@@ -413,15 +413,19 @@
 
         /* several items at once (Doc 31.12.2026: "länger [drücken], dass es dann selektiert wird ... mehrere selektieren
            ... wenn ich dann eins verschiebe, kann ich die allesamt verschieben"): a long press on an item selects it, then
-           a tap each adds or drops one. A selected item: the scheme's own tint, calm, with a frame of it - apart from the
-           gold frame of the item being edited and the gold or red of "unter ..." */
-        ul.list li.sel {
-            border-radius: 10px;
-            background: linear-gradient(rgba(var(--tint), var(--sel-a)), rgba(var(--tint), var(--sel-a))), var(--card);
-            box-shadow: inset 0 0 0 2px rgba(var(--tint), var(--sel-rim-a));
+           a tap each adds or drops one. A selected item, "Ruhig" (Doc chose it from four, 31.12.2026: "Nimm bitte die
+           ruhige Variante"): no box - only its own row (never its sub-items) becomes a band edge to edge between its
+           rules, the scheme's own tint with a bar of it on the left. The bar stands in for the owner's bar while the row
+           is selected (gold is Doc's own bar and the edit frame); apart from the gold or red of "unter ..." too.
+           The band lies in the row's first grid row, behind circle, text and buttons */
+        ul.list li.sel > .chk { grid-area: 1 / 1; }
+        ul.list li.sel > .mid { grid-area: 1 / 2; }
+        ul.list li.sel > .acts, ul.list li.sel > .del { grid-area: 1 / 3; }
+        ul.list li.sel > ul.kids { grid-row: 2; }
+        ul.list li.sel::before {
+            content: ''; grid-area: 1 / 1 / 2 / -1; align-self: stretch; margin: -2px 0; pointer-events: none;
+            background: rgba(var(--tint), var(--sel-a)); box-shadow: inset 4px 0 0 rgb(var(--tint));
         }
-        ul.list li.sel.who-d, ul.list li.sel.who-g { box-shadow: inset 4px 0 0 rgb(var(--o)), inset 0 0 0 2px rgba(var(--tint), var(--sel-rim-a)); }
-        ul.list li.sel.drag-fly { box-shadow: 0 8px 24px var(--shadow), inset 0 0 0 2px rgba(var(--tint), var(--sel-rim-a)); }
         /* while one of them is dragged the others wait faded - they come along on letting go; the dragged one says how many */
         ul.list li.sel-along { opacity: .45; }
         ul.list li.drag-fly[data-more]::after {
