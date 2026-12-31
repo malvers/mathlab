@@ -123,8 +123,8 @@ window.BuchAR && BuchAR.add('stochastik', {
         ['$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$: الحدثان <b>متنافيان</b>، لا يمكن أن يقعا معًا.'],
         ['Regel von de Morgan: $', 'قاعدة دي مورغان: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. اختر الطرف الآخر وقارن: إنها المجموعة نفسها.'],
         // urne
-        ['Variation mit Wiederholung', 'ترتيبة مع التكرار'], ['Variation ohne Wiederholung', 'ترتيبة دون تكرار'], ['Permutation (alle Kugeln, mit Reihenfolge)', 'تبديلة (كل الكرات، مع الترتيب)'],
-        ['Kombination ohne Wiederholung', 'توفيقة دون تكرار'], ['Kombination mit Wiederholung', 'توفيقة مع التكرار'], [' · Beispiel: ', ' · مثال: '],
+        ['Variation mit Wiederholung', 'ترتيب مع التكرار'], ['Variation ohne Wiederholung', 'ترتيب دون تكرار'], ['Permutation (alle Kugeln, mit Reihenfolge)', 'تبديل (كل الكرات، مع الترتيب)'],
+        ['Kombination ohne Wiederholung', 'توفيق دون تكرار'], ['Kombination mit Wiederholung', 'توفيق مع التكرار'], [' · Beispiel: ', ' · مثال: '],
         ['Anzahl der Möglichkeiten: ', 'عدد الإمكانات: '], ['Gezogen: <b>', 'المسحوب: <b>'],
         ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'النواتج على شكل أزواج مرتّبة $(\\ldots)$: الترتيب مهم.'],
         ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'النواتج على شكل مجموعات $\\{\\ldots\\}$: الترتيب غير مهم.'],
