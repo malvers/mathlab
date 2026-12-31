@@ -46,9 +46,9 @@ window.BuchAR && BuchAR.add('analysis', {
         'Kubisch: Wendepunkt mit Tangente + Punkt': 'تكعيبية: نقطة انعطاف مع المماس + نقطة', 'Bedingungen': 'الشروط',
         'Steigung im Wendepunkt $m$': 'الميل عند نقطة الانعطاف $m$', 'Funktion aus Bedingungen': 'دالة من شروط',
         // optimieren (lb1-5): Zielfunktion = دالة الهدف, Schachtel = علبة, Dose = علبة معدنية, Blech = الصفيح; the letters V, O, A stay;
-        // units as the Mashreq books (سم، م) ('Zaun an der Mauer' and 'A in m²' are in funktionen.js, loaded on lb1-5)
+        // units as the Mashreq books (سم، م; the axis labels short: «x (سم)») ('Zaun an der Mauer' and 'A in m²' are in funktionen.js, loaded on lb1-5)
         'Schachtel': 'علبة', 'Dose': 'علبة معدنية', 'Problem': 'المسألة', 'Zielfunktion': 'دالة الهدف', 'Lösung mit der Ableitung': 'الحل بالمشتقة',
-        'x in cm': 'x بالسنتيمتر', 'V in cm³': 'V بالسنتيمتر المكعب', 'r in cm': 'r بالسنتيمتر', 'O in cm²': 'O بالسنتيمتر المربع', 'x in m': 'x بالمتر',
+        'x in cm': 'x (سم)', 'V in cm³': 'V (سم³)', 'r in cm': 'r (سم)', 'O in cm²': 'O (سم²)', 'x in m': 'x (م)',
         'Karton mit ausgeschnittenen Ecken': 'لوح كرتون مقصوص الزوايا', 'Zylindrische Dose': 'علبة أسطوانية', 'Gehege an einer Mauer': 'حظيرة بجانب جدار',
         'Mauer': 'جدار', '30 cm': '30 سم', '20 cm': '20 سم',
         // (end ar-13)
@@ -165,6 +165,9 @@ window.BuchAR && BuchAR.add('analysis', {
         [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' فيه ثغرات.' : ' فيه ثغرة.'],
         [/Nullstellen: keine(?![a-zäöüß])/g, 'الأصفار: لا توجد'], [/ · Polstellen: keine(?![a-zäöüß])/g, '، الأقطاب: لا توجد'],
         [/Polstellen: keine(?![a-zäöüß])/g, 'الأقطاب: لا توجد'],
+        // steckbrief (lb1-5): the three formulas of the cubic Ansatz each on a line of its own (a formula broken over two lines of a
+        // right-to-left paragraph comes out in pieces)
+        [/\$, \$f'\(x\) = 3ax\^2 \+ 2bx \+ c\$, \$f''\(x\) = 6ax \+ 2b\$/g, "$<br>$f'(x) = 3ax^2 + 2bx + c$<br>$f''(x) = 6ax + 2b$"],
         // optimieren (lb1-5): the units leave the formulas ("Bei $x = 2{,}5\,\text{cm}$: $V \approx …$", "… ergibt … mit … (Maximum).")
         [/>Bei \$([a-z]) = ([^$]*)\\,\\text\{(cm|m)\}\$: \$([VOA]) \\approx /g,
             (m, v, x, u, q) => '>عند $' + v + ' = ' + x + '$ ' + (u === 'cm' ? 'سم' : 'م') + ': $' + q + ' \\approx '],
@@ -173,6 +176,8 @@ window.BuchAR && BuchAR.add('analysis', {
                 '$ (' + (k === 'Maximum' ? 'قيمة عظمى' : 'قيمة صغرى') + ').'],
         // the value of the slider ("2,5 cm") and the labels of the sketch ("r = 3 cm, h = 35,37 cm", "44 m", "x = 8 m")
         [/^(\d+(?:,\d+)?) (cm|m)$/, (m, n, u) => n + ' ' + (u === 'cm' ? 'سم' : 'م')],
+        // the label beside the box and beside the fence runs out of the sketch on the right: 60 more units of width
+        [/(<svg viewBox="0 0 )(\d+)( \d+(?:\.\d+)?" role="img" aria-label="(?:Karton mit ausgeschnittenen Ecken|Gehege an einer Mauer)">)/, (m, a, w, b) => a + (+w + 60) + b],
         [/>r = (\d+(?:,\d+)?) cm, h = (\d+(?:,\d+)?) cm</g, '>r = $1 سم، h = $2 سم<'], [/>(x = )?(\d+(?:,\d+)?) m</g, '>$1$2 م<'],
         // (end ar-13)
 

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 11 · الفصل 1.5 · دوال حسب الطلب | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="إيجاد الدوال من شروط، مسائل القيم القصوى، الانحدار. الفصل 1.5 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.5 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.5 · مجال التعلّم 1 · ديسمبر · يناير</p>
+            <h1>دوال حسب الطلب</h1>
+            <p class="b-hero-lead">زلّاقة يجب أن تبدأ أفقية في الأعلى وتنتهي أفقية في الأسفل، وجسر يجب أن يعبر نهرًا بقوس أنيق، وعلبة يجب أن تتّسع لأكبر قدر ممكن مع قليل من الكرتون.
+                الآن تقلب السؤال: بدلًا من أن تدرس دالة معطاة، <b>تبني</b> الدالة المناسبة من شروط،
+                وتبحث عن <b>القيمة المثلى</b>، وتجد لقيم القياس أفضل نموذج بـ<b>الانحدار</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">3 دروس</span><span class="b-chip">مختبر واحد</span><span class="b-chip">تاريخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/8-0.75*x^2+4"]' data-labels='["الزلّاقة"]' data-lat="[2.2]" data-x="-0.5,4.6" data-y="-0.6,4.8" data-pts="[[0,4],[4,0],[2,2]]" data-xl="x بالأمتار" data-yl="y بالأمتار" data-h="240" data-aria="مقطع زلّاقة، أفقي في الأعلى وفي الأسفل، مع نقطة انعطاف في المنتصف"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>ترجمة خصائص التمثيل البياني إلى <b>شروط</b>، وإيجاد كثيرات الحدود بنظام معادلات</li>
+                <li>دون أدوات مساعدة حتى ثلاثة مجاهيل، وباستخدام CAS أكثر من ذلك</li>
+                <li>حلّ <b>مسائل القيم القصوى</b> بدالة الهدف والشرط الجانبي والمجال</li>
+                <li>إيجاد قواعد الدوال بمساعدة <b>الانحدار</b> والحكم على جودة النموذج</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">أوجد $f'(2)$ للدالة $f(x) = x^3$.</p><div class="b-sol"><p>$3 \cdot 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">حلّ $a + b = 2$، $2a + b = 3$. كم تساوي $a$؟</p><div class="b-sol"><p>بالطرح: $a = 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">ماذا يتحقّق عند نقطة عظمى لدالة قابلة للاشتقاق؟</p><div class="b-mc"><button>$f(x) = 0$</button><button>$f'(x) = 0$</button><button>$f''(x) = 0$</button></div><div class="b-sol"><p>مماس أفقي.</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="سم²"><p class="b-q-text">ما مساحة مربع محيطه 20 سم؟</p><div class="b-sol"><p>الضلع 5 سم، والمساحة 25 سم²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">الزلّاقة المثالية</div>
+            <div class="b-text"><p>زلّاقة تبدأ على ارتفاع 4 م وتنتهي على الأرض بعد 4 م أفقيًا، ويجب أن تكون أفقية في الأعلى وفي الأسفل، كي يدخلها المرء ويخرج منها دون رجّة.</p>
+                <ul><li>هل يكفي قطع مكافئ؟ كم شرطًا لديكم، وكم مجهولًا تحتاجون؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">أكبر علبة</div>
+            <div class="b-text"><p>من لوح كرتون أبعاده 12 سم × 12 سم تقصّون عند الزوايا مربعات، ثم تثنون الحواف إلى الأعلى.</p>
+                <ul><li>اصنعوا علبًا ارتفاع حوافها 1 و2 و3 و4 سم واحسبوا حجومها. أيّها الأكبر؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">قيم قياس لها اتجاه</div>
+            <div class="b-text"><p>فنجان قهوة يبرد. تقيسون درجة الحرارة كل 5 دقائق.</p>
+                <ul><li>أي نوع من الدوال يناسب: خطية، تربيعية، أسّية؟ وكيف نعرف ذلك؟</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مستقيم أفضل مواءمة</span><span class="b-lab-what">أفضل مستقيم عبر نقاط القياس (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="دوال من شروط" data-toc-k="1" data-toc-short="1 الشروط">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>كثيرات الحدود من شروط</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للقطع المكافئ ثلاثة مجاهيل فقط، لكن الزلّاقة تعطي أربعة شروط: $f(0) = 4$، $f'(0) = 0$، $f(4) = 0$، $f'(4) = 0$.
+                إذن نحتاج دالة من الدرجة الثالثة $f(x) = ax^3 + bx^2 + cx + d$. الشرطان الأولان يعطيان فورًا $d = 4$ و$c = 0$.
+                ومن الشرطين الآخرين: $64a + 16b + 4 = 0$ و$48a + 8b = 0$، أي $b = -6a$، $-32a + 4 = 0$: $a = \tfrac{1}{8}$، $b = -\tfrac{3}{4}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · دوال من شروط</div>
+                <div class="b-text">
+                    <p>لكثيرة الحدود من الدرجة $n$ عدد $n + 1$ من المعاملات؛ فنحتاج $n + 1$ من الشروط المستقلة.</p>
+                    <p>النقطة $P(x_0;\ y_0)$: $f(x_0) = y_0$ · قيمة قصوى عند $x_0$: $f'(x_0) = 0$ · نقطة انعطاف عند $x_0$: $f''(x_0) = 0$ · الميل $m$ عند $x_0$: $f'(x_0) = m$ · تماس محور $x$: $f(x_0) = 0$ و$f'(x_0) = 0$.</p>
+                    <p><b>التماثل يوفّر مجاهيل:</b> متماثلة حول نقطة الأصل: قوى فردية فقط؛ متماثلة حول محور $y$: قوى زوجية فقط.</p>
+                    <p>تحلّ نظام المعادلات الخطية الناتج بطريقة غاوس–جوردان (الفصل 2)، ومن أربعة مجاهيل فصاعدًا باستخدام CAS. وفي الختام: تحقّق من كل الشروط.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>دون انكسار:</b> يتّصل جزآن من منحنيين دون انكسار إذا تساوت قيمة الدالة والميل عند نقطة الالتقاء.</p>
+            <p class="b-note"><b>الشروط القليلة جدًا</b> تعطي عائلة كاملة من الدوال، والشروط الكثيرة المتناقضة لا تعطي أي دالة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · دالة من شروط</div>
+        <p class="b-help" style="margin:0 0 12px">اختر نوع الشروط واسحب النقاط. تكتب الأداة نظام المعادلات وتبيّن الحل.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · ثلاث نقاط</div>
+            <div class="b-text"><p>قطع مكافئ يمرّ بالنقاط $(1;\ 2)$ و$(-1;\ 6)$ و$(2;\ 3)$.</p></div>
+            <div class="b-sol"><p>$a + b + c = 2$، $a - b + c = 6$، $4a + 2b + c = 3$. الأولى ناقص الثانية: $2b = -4$، $b = -2$.</p>
+                <p>$a + c = 4$ و$4a + c = 7$: $a = 1$، $c = 3$. <span class="b-res">$f(x) = x^2 - 2x + 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · مع التماثل</div>
+            <div class="b-text"><p>دالة من الدرجة الثالثة متماثلة حول نقطة الأصل، ولها النقطة العظمى $H(1;\ 2)$.</p></div>
+            <div class="b-sol"><p>الصيغة المفترضة $f(x) = ax^3 + cx$: $f(1) = a + c = 2$، $f'(1) = 3a + c = 0$.</p>
+                <p>$2a = -2$: <span class="b-res">$f(x) = -x^3 + 3x$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ترجم إلى معادلات للدالة $f(x) = ax^3 + bx^2 + cx + d$: أ) التمثيل البياني يمرّ بنقطة الأصل. ب) عند $x = 2$ قيمة قصوى. ج) $W(1;\ 3)$ نقطة انعطاف.</p></div>
+            <div class="b-sol"><p>أ) $d = 0$ &nbsp; ب) $12a + 4b + c = 0$ &nbsp; ج) $a + b + c + d = 3$ و$6a + 2b = 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد القطع المكافئ المارّ بالنقاط $(0;\ 3)$ و$(1;\ 0)$ و$(3;\ 0)$، والقطع المكافئ الذي رأسه $S(2;\ 1)$ ويمرّ بالنقطة $(0;\ 5)$.</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 3$ و$(x - 2)^2 + 1 = x^2 - 4x + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>قوس جسر امتداده 40 م وارتفاعه في المنتصف 10 م. أوجد قطعًا مكافئًا مناسبًا. وكم يبلغ ارتفاع القوس على بعد 5 م من نقطة قاعدته؟</p></div>
+            <div class="b-sol"><p>$f(x) = -\tfrac{1}{40}x^2 + 10$ حيث $x \in [-20;\,20]$. عند $x = 15$: $f(15) = 4{,}375$ م.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>دالة من الدرجة الثالثة أصفارها 0 و1 و2، وتمرّ بالنقطة $(3;\ 6)$. أوجدها بصيغة مفترضة من العوامل الخطية.</p></div>
+            <div class="b-sol"><p>$f(x) = a \cdot x(x - 1)(x - 2)$ حيث $6a = 6$: $f(x) = x(x - 1)(x - 2)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>دالة من الدرجة الرابعة متماثلة حول محور $y$، لها عند $x = 1$ نقطة صغرى فيها $f(1) = 0$، وتقطع محور $y$ عند 1. أوجدها وتحقّق من الشروط باستخدام CAS.</p></div>
+            <div class="b-sol"><p>الصيغة المفترضة $ax^4 + cx^2 + e$: $e = 1$، $a + c + 1 = 0$، $4a + 2c = 0$، إذن $c = -2a$، $-a + 1 = 0$: $f(x) = x^4 - 2x^2 + 1 = (x^2 - 1)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="0,125" data-ph="a ="><p class="b-q-text">ما المعامل $a$ لدالة الزلّاقة؟</p><div class="b-sol"><p>$a = \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="العدد"><p class="b-q-text">كم شرطًا تحتاج دالة من الدرجة الثالثة؟</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">أي شرط يوافق «نقطة انعطاف عند $x = 0$»؟</p><div class="b-mc"><button>$f(0) = 0$</button><button>$f'(0) = 0$</button><button>$f''(0) = 0$</button></div><div class="b-sol"><p>الشرط اللازم للانعطاف.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="مسائل القيم القصوى" data-toc-k="2" data-toc-short="2 القيمة المثلى">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>مسائل القيم القصوى</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>العلبة المصنوعة من لوح الكرتون الذي ضلعه 12 سم، وارتفاع حوافها $x$، حجمها $V(x) = x(12 - 2x)^2$. والمعقول هو $0 < x < 6$.
+                ومن $V'(x) = (12 - 2x)(12 - 6x) = 0$ ينتج في المجال $x = 2$. وعند الطرفين $V = 0$، إذن تعطي $x = 2$ القيمة العظمى:
+                $V(2) = 2 \cdot 8^2 = 128$ سم³.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · خطة حلّ مسائل القيم القصوى</div>
+                <div class="b-text">
+                    <p>1. رسم تقريبي، وتسمية المتغيّرات. 2. <b>دالة الهدف</b>: الكمية التي يجب أن تصبح قصوى.</p>
+                    <p>3. <b>الشرط الجانبي</b>: يربط المتغيّرات، كي تتعلّق دالة الهدف بمتغيّر واحد فقط.</p>
+                    <p>4. <b>المجال</b> من سياق المسألة. 5. القيمة القصوى بـ $f' = 0$ والشرط الكافي، ثم قارن <b>القيم عند الطرفين</b>.</p>
+                    <p>6. الإجابة: كل الكميات المطلوبة مع وحداتها.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>نتائج نموذجية:</b> عند محيط ثابت يكون للمربع أكبر مساحة، وعند مجموع أحرف ثابت يكون للمكعّب أكبر حجم. والحلول المتماثلة كثيرًا ما تكون هي المثلى.</p>
+            <p class="b-note"><b>باستخدام CAS</b> يمكن رسم دالة الهدف وقراءة القيمة العظمى. لكن التعليل يبقى واجبًا.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · إيجاد القيمة المثلى</div>
+        <p class="b-help" style="margin:0 0 12px">علبة أو علبة معدنية أو سياج: حرّك المتغيّر وراقب دالة الهدف. أين تقع القيمة المثلى، وماذا تقول $f' = 0$؟</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · سياج بجانب الجدار</div>
+            <div class="b-text"><p>يُراد بسياج طوله 40 م إحاطة حوض زهور مستطيل بجانب جدار (السياج على ثلاثة أضلاع). ما أكبر مساحة ممكنة له؟</p></div>
+            <div class="b-sol"><p>الشرط الجانبي $x + 2y = 40$، ودالة الهدف $A(y) = (40 - 2y)\,y$ حيث $0 < y < 20$.</p>
+                <p>$A'(y) = 40 - 4y = 0 \Rightarrow y = 10$، $x = 20$: <span class="b-res">$A = 200$ م²</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · مستطيل تحت قطع مكافئ</div>
+            <div class="b-text"><p>تحت $f(x) = 9 - x^2$ يقع مستطيل رؤوسه $(\pm u;\ 0)$ و$(\pm u;\ f(u))$. متى يكون أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$A(u) = 2u(9 - u^2) = 18u - 2u^3$، $A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt{3}$.</p>
+                <p><span class="b-res">$A = 12\sqrt{3} \approx 20{,}8$</span> وحدة مساحة؛ $A''(u) = -12u < 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>عددان موجبان مجموعهما 10. ما أكبر قيمة لحاصل ضربهما؟ وعددان الفرق بينهما 8: ما أصغر قيمة يمكن أن يأخذها حاصل ضربهما؟</p></div>
+            <div class="b-sol"><p>25 (عند 5 و5)؛ $-16$ (عند $-4$ و$4$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ربح تصفه الدالة $G(x) = -2x^2 + 120x - 1000$. عند أي كمية يكون أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$G'(x) = -4x + 120 = 0$: 30 قطعة، $G(30) = 800$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>من لوح صفيح عرضه 30 سم يُثنى مزراب مقطعه العرضي مستطيل. ما الارتفاع اللازم للحافتين كي يتصرّف أكبر قدر من الماء؟</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - 2x)$، والقيمة العظمى عند $x = 7{,}5$ سم، $A = 112{,}5$ سم².</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>متوازي مستطيلات قاعدته مربعة، ومجموع أطوال أحرفه 48 سم. أوجد أكبر حجم.</p></div>
+            <div class="b-sol"><p>$8a + 4h = 48$، $V(a) = a^2(12 - 2a)$، $V'(a) = 24a - 6a^2 = 0$: $a = 4$، $h = 4$، $V = 64$ سم³.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>يجب أن تتّسع علبة معدنية للتر واحد. لأي نصف قطر نحتاج أقل كمية من الصفيح؟ بيّن أن الارتفاع يساوي القطر عندئذ.</p></div>
+            <div class="b-hint"><p>$h = \dfrac{1000}{\pi r^2}$، $O(r) = 2\pi r^2 + \dfrac{2000}{r}$.</p></div>
+            <div class="b-sol"><p>$O'(r) = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi}$، $r \approx 5{,}42$ سم. وعندئذ $h = \dfrac{1000}{\pi r^2} = 2r$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="128" data-ph="سم³"><p class="b-q-text">ما أكبر حجم للعلبة المصنوعة من لوح الكرتون الذي ضلعه 12 سم؟</p><div class="b-sol"><p>128 سم³</p></div></div>
+        <div class="b-q" data-ans="200" data-ph="م²"><p class="b-q-text">ما أكبر مساحة لحوض الزهور بسياج طوله 40 م بجانب الجدار؟</p><div class="b-sol"><p>200 م²</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">لماذا نتحقّق من القيم عند الطرفين؟</p><div class="b-mc"><button>لأن $f' = 0$ هناك</button><button>لأن القيمة القصوى المطلقة قد تقع عند الطرف</button><button>لأن دالة الهدف غير معرّفة هناك</button></div><div class="b-sol"><p>$f' = 0$ لا يجد إلا القيم القصوى المحلية في الداخل.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="الانحدار" data-toc-k="3" data-toc-short="3 الانحدار">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">باستخدام CAS · 4 حصص</span></div>
+    <h2><span class="b-no">3</span>قواعد الدوال بالانحدار</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>قيم القياس الحقيقية لا تقع أبدًا على منحنى بالضبط. فبدلًا من فرض دالة تمرّ بكل النقاط، نبحث عن دالة من نوع مختار
+                تناسب البيانات <b>بأفضل شكل إجمالًا</b>. ويفعل CAS ذلك بـ<b>طريقة المربعات الصغرى</b>: يختار المعاملات بحيث يصبح مجموع مربعات الانحرافات
+                (المتبقّيات) أصغر ما يمكن. لكن نوع الدالة عليك أنت أن تختاره وتعلّله.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الانحدار</div>
+                <div class="b-text">
+                    <p><b>اختيار النوع:</b> فروق متساوية ← خطية · فروق الفروق متساوية ← تربيعية · خوارج قسمة متساوية ← أسّية · دورية ← جيبية · اقتراب من نهاية ← نمو محدود.</p>
+                    <p><b>المتبقّي:</b> قيمة القياس ناقص قيمة النموذج. والانحدار يجعل مجموع مربعات المتبقّيات أصغر ما يمكن.</p>
+                    <p><b>معامل التحديد</b> $r^2$ بين 0 و1: كلما اقترب من 1، وصف النموذج البيانات وصفًا أفضل.</p>
+                    <p><b>الحدود:</b> النموذج صالح فقط في نطاق البيانات؛ والتنبؤات البعيدة خارجه (الاستقراء الخارجي) محفوفة بالمخاطر.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>فرط المواءمة:</b> عبر 5 نقاط تمرّ دائمًا دالة من الدرجة الرابعة. لكنها تتبع كل تذبذب في القياس وتتأرجح بعنف بين النقاط. والنموذج الجيد يُظهر الاتجاه العام.</p>
+            <p class="b-note"><b>باستخدام CAS:</b> أدخل قيم القياس في قائمتين، واختر نوع الانحدار، واقرأ المعادلة و$r^2$، وارسم النموذج مع النقاط.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الانحدار</div>
+        <p class="b-help" style="margin:0 0 12px">اختر الانحدار الخطي أو التربيعي أو الأسّي واسحب نقاط القياس. كيف تتغيّر المعادلة والجودة؟</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · التعرّف على النوع</div>
+            <div class="b-text"><p>عدد أفراد مجموعة يبلغ 200 و240 و288 في سنوات متتالية. أي نموذج يناسب؟</p></div>
+            <div class="b-sol"><p>$\dfrac{240}{200} = \dfrac{288}{240} = 1{,}2$: خوارج قسمة متساوية، إذن أسّي.</p>
+                <p><span class="b-res">$N(t) = 200 \cdot 1{,}2^t$</span>، أي نمو بنسبة 20٪ في السنة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · التبريد</div>
+            <div class="b-text"><p>قهوة في غرفة حرارتها 20 °س: أي نوع من النماذج يناسب، ولماذا يكون $a \cdot e^{-kt}$ وحده خطأ؟</p></div>
+            <div class="b-sol"><p>درجة الحرارة تقترب من 20 °س، لا من 0 °س. إذن $T(t) = 20 + a \cdot e^{-kt}$.</p>
+                <p><span class="b-res">الانحدار بالقيم $T - 20$</span>، ثم نضيف 20 من جديد.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أي دالة تناسب تمامًا؟ أ) $(1;\ 3)$، $(2;\ 5)$، $(3;\ 7)$ &nbsp; ب) $(0;\ 2)$، $(1;\ 6)$، $(2;\ 18)$ &nbsp; ج) $(0;\ 1)$، $(1;\ 2)$، $(2;\ 5)$، $(3;\ 10)$</p></div>
+            <div class="b-sol"><p>أ) $y = 2x + 1$ &nbsp; ب) $y = 2 \cdot 3^x$ &nbsp; ج) $y = x^2 + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>يعطي انحدار $y = 1{,}5x + 2$ مع $r^2 = 0{,}98$. بماذا يتنبّأ النموذج عند $x = 10$؟ وماذا يعني $r^2$؟</p></div>
+            <div class="b-sol"><p>17؛ البيانات قريبة جدًا من المستقيم.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اضمحلال تصفه الدالة $N(t) = 100 \cdot 0{,}5^{\frac{t}{8}}$ ($t$ بالأيام). أوجد عمر النصف و$N(24)$.</p></div>
+            <div class="b-sol"><p>8 أيام؛ $N(24) = 100 \cdot 0{,}5^3 = 12{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ينمو طفل من سنّ 2 إلى 10 سنوات نموًا شبه خطي بمعدل 6 سم في السنة. لماذا لا يصلح هذا النموذج لطوله في سنّ 40؟</p></div>
+            <div class="b-sol"><p>استقراء خارجي: النمو يتوقّف. والنموذج الخطي يتنبّأ بأكثر من 2,5 م.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>قيم القياس: $t$ بالدقائق: 0، 5، 10، 15، 20؛ $T$ بالدرجات المئوية: 85، 62، 46، 36، 29. أوجد باستخدام CAS نموذجًا $T(t) = 20 + a \cdot e^{-kt}$، وقدّر متى تصبح حرارة القهوة 25 °س.</p></div>
+            <div class="b-hint"><p>انحدار أسّي بالقيم $T - 20$: 65، 42، 26، 16، 9.</p></div>
+            <div class="b-sol"><p>تقريبًا $T(t) \approx 20 + 65e^{-0{,}1t}$. والمعادلة $65e^{-0{,}1t} = 5$ تعطي $t \approx 26$ دقيقة.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="48" data-ph="y ="><p class="b-q-text">ما القيمة التي تعطيها $y = 3 \cdot 2^x$ عند $x = 4$؟</p><div class="b-sol"><p>48</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="٪"><p class="b-q-text">بكم بالمئة تنمو المجموعة 200، 240، 288 في السنة؟</p><div class="b-sol"><p>20٪</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">ما المتبقّي؟</p><div class="b-mc"><button>قيمة القياس ناقص قيمة النموذج</button><button>القيمة الابتدائية للنموذج</button><button>ميل مستقيم الانحدار</button></div><div class="b-sol"><p>الانحراف عند نقطة واحدة.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>الدالة $f(x) = ax^2 + bx + c$ تحقّق $f(0) = 2$ و$f'(0) = 3$ و$f(1) = 4$. أوجد $f$.</p></div>
+            <div class="b-sol"><p>$c = 2$، $b = 3$، $a + 5 = 4$: $f(x) = -x^2 + 3x + 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.4:</b> بيّن أن لدالة الزلّاقة $f(x) = \tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$ أشدّ نقطة انحدارًا عند $x = 2$. كم يبلغ انحدار الزلّاقة هناك؟</p></div>
+            <div class="b-sol"><p>$f''(x) = \tfrac{3}{4}x - \tfrac{3}{2} = 0$ عند $x = 2$؛ $f'(2) = 1{,}5 - 3 = -1{,}5$: انحدار 150٪، أي نحو 56°.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>عند سعر $p(x) = 100 - 2x$ يورو للقطعة تُباع $x$ قطعة. عند أي كمية يكون الإيراد أكبر ما يمكن؟</p></div>
+            <div class="b-sol"><p>$E(x) = x(100 - 2x)$، والقيمة العظمى عند $x = 25$، $E = 1250$ يورو.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>طريقان، $y = 0$ عندما $x \leq 0$ و$y = x - 4$ عندما $x \geq 4$، يجب وصلهما بين $x = 0$ و$x = 4$ دون انكسار بقطعة منحنية. أوجدها.</p></div>
+            <div class="b-sol"><p>$f(0) = 0$، $f'(0) = 0$، $f(4) = 0$، $f'(4) = 1$: أربعة شروط، فالقطع المكافئ لا يكفي. مع $ax^3 + bx^2$: $64a + 16b = 0$، $48a + 8b = 1$: $a = \tfrac{1}{16}$، $b = -\tfrac{1}{4}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: غاوس يعثر على كوكب من جديد" data-toc-k="ر" data-toc-short="سيريس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">علم الفلك والتاريخ</span></div>
+    <h2>غاوس يعثر على كوكب من جديد</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في 1 يناير 1801 اكتشف الفلكي جوزيبي بيازي في باليرمو جرمًا سماويًا جديدًا، هو الكوكب القزم سيريس. واستطاع أن يتتبّعه نحو 40 يومًا،
+                ثم اختفى سيريس في ضوء الشمس. ومن الأرصاد القليلة غير الدقيقة حسب كارل فريدريش غاوس، وهو في الرابعة والعشرين، المدار بدقة كبيرة
+                حتى عُثر على سيريس في أواخر عام 1801 في المكان الذي تنبّأ به تقريبًا.</p>
+            <p>وكانت إحدى أدواته <b>طريقة المربعات الصغرى</b>: اختيار المدار بحيث يصبح مجموع مربعات الانحرافات عن القياسات أصغر ما يمكن.
+                لكن أول من نشرها كان أدريان ماري لوجاندر في باريس عام 1805. ووصفها غاوس عام 1809 وكتب أنه يستعملها منذ عام 1795. ومن هنا نشأ نزاع على الأسبقية.
+                وكل انحدار في CAS يقوم حتى اليوم على هذه الفكرة.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> A.-M. Legendre، «Nouvelles méthodes pour la détermination des orbites des comètes»، باريس 1805، ملحق. C. F. Gauß، «Theoria motus corporum coelestium»، هامبورغ 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الشروط</h4><p>نقطة ← $f$، قيمة قصوى ← $f' = 0$، نقطة انعطاف ← $f'' = 0$؛ الدرجة $n$ تحتاج $n + 1$ من الشروط.</p></div>
+        <div><p>الزلّاقة: $\tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>التماثل</h4><p>حول نقطة الأصل: قوى فردية فقط؛ حول محور $y$: قوى زوجية فقط.</p></div>
+        <div><p>$H(1;\ 2)$: $-x^3 + 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>مسائل القيم القصوى</h4><p>دالة الهدف، الشرط الجانبي، المجال، $f' = 0$، الطرفان.</p></div>
+        <div><p>العلبة: $x = 2$، $V = 128$ سم³</p></div></div>
+    <div class="b-rueck"><div><h4>الانحدار</h4><p>اختر النوع مع التعليل، المربعات الصغرى، فسّر $r^2$.</p></div>
+        <div><p>200، 240، 288: $200 \cdot 1{,}2^t$</p></div></div>
+    <div class="b-rueck"><div><h4>الحدود</h4><p>النماذج صالحة فقط في نطاق البيانات؛ لا لفرط المواءمة.</p></div>
+        <div><p>نمو طفل</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">قطع مكافئ يمرّ بالنقاط $(1;\ 2)$، $(-1;\ 6)$، $(2;\ 3)$: كم تساوي $b$؟</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+            <div class="b-q" data-ans="81" data-ph="سم²"><p class="b-q-text">ما أكبر مساحة لمستطيل محيطه 36 سم؟</p><div class="b-sol"><p>مربع ضلعه 9 سم</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">أي صيغة مفترضة توافق «متماثلة حول نقطة الأصل، من الدرجة الثالثة»؟</p><div class="b-mc"><button>$ax^3 + bx^2$</button><button>$ax^3 + d$</button><button>$ax^3 + cx$</button></div><div class="b-sol"><p>قوى فردية فقط.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="سم"><p class="b-q-text">ما نصف قطر علبة اللتر الواحد التي تحتاج أقل كمية من الصفيح (لأقرب منزلتين عشريتين)؟</p><div class="b-sol"><p>$\sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-tol="0.01" data-ph="N(24)"><p class="b-q-text">$N(t) = 100 \cdot 0{,}5^{t/8}$: كم تساوي $N(24)$؟</p><div class="b-sol"><p>12,5</p></div></div>
+            <div class="b-q" data-ans="1250" data-ph="يورو"><p class="b-q-text">ما أكبر إيراد عند $p(x) = 100 - 2x$؟</p><div class="b-sol"><p>1250 يورو</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">دوال من شروط</span><span class="b-lab-what">ترجمة الشروط، أنظمة المعادلات، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مسائل القيم القصوى</span><span class="b-lab-what">دالة الهدف والشرط الجانبي، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الانحدار</span><span class="b-lab-what">نوع النموذج، الجودة، الحدود، 20 تمرينًا</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">امتحان الفصل الدراسي الأول</span><span class="b-lab-what">حساب التفاضل والمصفوفات مختلطة، 20 تمرينًا</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 11، المقرّر الأساسي · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>
