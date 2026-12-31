@@ -665,3 +665,30 @@ of mathegy11-ar (ar-13) translates the same gy11 words – where both books meet
 | Bernoulli-Experiment / -Kette · Treffer / Niete · kumuliert · Summenzeichen | تجربة / سلسلة برنولي · نجاح / إخفاق · تراكمي · رمز المجموع | |
 | Galtonbrett · Nagelreihe · Fach | لوح غالتون · صف المسامير · خانة | ar-7 |
 | P(\text{…}) with German words in the chapter TeX | written in words outside the formula («احتمال أن …») or with a letter ($P(R)$, R: …) | Arabic inside KaTeX turns it round |
+
+### ar-16 mathe11-ar
+
+Decided in mathe11-ar (31.12.2026, Berufliches Gymnasium 11); widget words in js/buch-ar/{funktionen,gleichungen,lgs}.js (ar-16). Chapter parts as the merged books (تمهيد، استكشاف، الدرس، مراجعة · تعمّق · ربط، رحلة معرفية، ملخّص، اختبار; Projekt = مشروع, toc key م).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Berufliches Gymnasium | stays German, explained once: ثانوية مهنية في ألمانيا من الصف 11 إلى الصف 13 تنتهي بشهادة Abitur | as the Dari edition; BGY 11 ≈ «الصف الحادي عشر» |
+| Äquivalenzumformung · Formel umstellen (nach) · inhaltliches Lösen | التحويل المتكافئ · إعادة ترتيب القانون (بالنسبة إلى) · الحلّ بالتفكير في المعنى | |
+| exakt · numerisch · grafisch · Plausibilität | بدقة · عدديًا · بيانيًا · المعقولية | |
+| Scheitelpunktform · Normalform · quadratische Ergänzung · Lösungsformel · Normalparabel · Satz von Vieta | صيغة الرأس · الصيغة العامة · إكمال المربع · القانون العام · القطع المكافئ الأساسي · مبرهنة فييتا | as the GY books |
+| gleichmäßig beschleunigte Bewegung · freier Fall | الحركة المتسارعة بانتظام · السقوط الحر | |
+| Abschreibung (linear) · Buchwert | الاستهلاك (الخطي) · القيمة الدفترية | |
+| Wachstumsfaktor | معامل النمو | as exponential.js (ar-11); ar-12 wrote عامل النمو in mustalahat – one of the two should go |
+| Senkrechtentest · Wortvorschrift · Wertetabelle | اختبار المستقيم الرأسي · الوصف بالكلمات · جدول القيم | |
+| Umkehrfunktion · Wurzelfunktion · Basiswechsel · logarithmieren | الدالة العكسية · دالة الجذر · تغيير الأساس · أخذ اللوغاريتم | as ar-12 |
+| Parameter (of a function) · strecken / stauchen / spiegeln / verschieben | المعلَمة · التمديد / الضغط / الانعكاس / الانسحاب | المعلَمة as decided in round 3 (ar-12/ar-14 still write الوسيط); the verbs as the parameter widget (ممدَّد، مضغوط، منعكس، منسحب) |
+| Modellierungskreislauf: Verstehen · Mathematisieren · Rechnen · Interpretieren · Validieren | دورة النمذجة: الفهم · الترجمة الرياضية · الحساب · التفسير · التحقق من الصلاحية | |
+| Regression · Regressionsgerade · Bestimmtheitsmaß · Interpolation · Extrapolation · Ausreißer | الانحدار · مستقيم الانحدار · معامل التحديد · الاستيفاء الداخلي · الاستقراء الخارجي · القيمة الشاذة | |
+| Datensatz · Anscombe-Quartett | مجموعة البيانات · رباعية أنسكومب | anscombe widget |
+| erweiterte Koeffizientenmatrix · Stufenform · Pivot · obere Dreiecksmatrix · Diagonal-, Spalten-, Zeilen-, Nullmatrix | مصفوفة المعاملات الموسّعة · الشكل الدرجي · العنصر المحوري · مصفوفة مثلثية علوية · قطرية، عمودية، صفّية، صفرية | type $m \times n$ = «من الرتبة $m \times n$» as ar-13 |
+| transponieren · Transponierte · skalare Multiplikation · Eintrag | النقل · المنقول ($A^T$) · الضرب في عدد · عنصر | matrizen widget |
+| Vierfeldertafel · Randwert · Summe (table) · stochastisch unabhängig · bedingte Wahrscheinlichkeit | الجدول الرباعي · قيمة الحافة · المجموع · مستقلّان احتماليًا · الاحتمال الشرطي | as ar-13 |
+| Zahl / Wappen (coin) | الكتابة / الصورة | as ar-14; letters Z, W kept and explained |
+| relative Häufigkeit · empirisches Gesetz der großen Zahlen · Simulation · Schätzwert | التكرار النسبي · قانون الأعداد الكبيرة التجريبي · المحاكاة · القيمة التقديرية | |
+| Bisektion · Streifen · Rechteck- / Trapezverfahren · Monte-Carlo-Methode | طريقة التنصيف · شريط (شرائط) · المستطيلات / أشباه المنحرف · طريقة مونت كارلو | as ar-13 / ar-14 |
+| GeoGebra / spreadsheet commands in the text | the English command names (Solve, NSolve, Root, FitLine, If, Sequence, RandomBetween, CountIf; RANDBETWEEN, COUNTIF, IF) | they work in every language of GeoGebra; the German names (Löse, ZUFALLSBEREICH …) were flagged as German text |
