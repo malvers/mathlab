@@ -49,6 +49,8 @@ SOURCES = [
     (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.11/dist/', 'katex-0.16.11', False),
     (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.21/dist/', 'katex-0.16.21', False),
     (r'cdn\.jsdelivr\.net/npm/pagedjs@0\.4\.3/dist/', 'pagedjs-0.4.3', False),
+    (r'cdnjs\.cloudflare\.com/ajax/libs/three\.js/r128/', 'three-0.128.0', False),   # = npm build/
+    (r'cdn\.jsdelivr\.net/npm/three@0\.128\.0/(?=examples/)', 'three-0.128.0', False),
     (r'unpkg\.com/three@0\.160\.0/build/', 'three-0.160.0', True),
     (r'unpkg\.com/three@0\.160\.0/(?=examples/)', 'three-0.160.0', True),
 ]

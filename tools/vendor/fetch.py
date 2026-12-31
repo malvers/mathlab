@@ -33,6 +33,7 @@ PACKAGES = {
     'katex-0.16.9': ('https://cdn.jsdelivr.net/npm/katex@0.16.9/', 'dist/', 'LICENSE'),
     'katex-0.16.11': ('https://cdn.jsdelivr.net/npm/katex@0.16.11/', 'dist/', 'LICENSE'),
     'katex-0.16.21': ('https://cdn.jsdelivr.net/npm/katex@0.16.21/', 'dist/', 'LICENSE'),
+    'three-0.128.0': ('https://cdn.jsdelivr.net/npm/three@0.128.0/', 'build/', 'LICENSE', ['examples/']),
     'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE', ['examples/']),
     'pagedjs-0.4.3': ('https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/', 'dist/', 'LICENSE.md'),
 }
