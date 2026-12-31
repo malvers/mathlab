@@ -27,6 +27,10 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-13)
 
         // book ar-16 mathe11-ar:
+        // matrizen (BGY 11 lb4): Matrix = مصفوفة (ar-13), Element / Eintrag = عنصر, transponieren = المنقول
+        'mit $r =$': 'حيث $r =$', 'Neue Matrizen': 'مصفوفات جديدة', 'Wähle eine Rechnung.': 'اختر عملية حسابية.',
+        // pagerank (BGY 11 lb4): Schritt = الخطوة (as numerik.js), Webseite = صفحة ويب
+        '1 Schritt': 'خطوة واحدة', '10 Schritte': '10 خطوات', 'Vier Webseiten und ihre Links': 'أربع صفحات ويب وروابطها',
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
@@ -59,6 +63,14 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-13)
 
         // book ar-16 mathe11-ar:
+        // matrizen: the sentence after the result
+        ['Gleiche Stellen werden addiert.', 'تُجمع العناصر التي في المواضع نفسها.'],
+        ['Gleiche Stellen werden subtrahiert.', 'تُطرح العناصر التي في المواضع نفسها.'],
+        ['Jeder Eintrag wird mit $r$ multipliziert.', 'يُضرب كل عنصر في $r$.'],
+        ['Aus Zeilen werden Spalten: aus einer $2 \\times 3$- wird eine $3 \\times 2$-Matrix.',
+            'الصفوف تصبح أعمدة: المصفوفة من الرتبة $2 \\times 3$ تصبح مصفوفة من الرتبة $3 \\times 2$.'],
+        // pagerank: the sum under the vector
+        ['Summe: $', 'المجموع: $'],
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
@@ -84,6 +96,10 @@ window.BuchAR && BuchAR.add('lgs', {
         // (end ar-13)
 
         // book ar-16 mathe11-ar:
+        // pagerank: "Schritt 3:" above the vector
+        [/>Schritt (\d+):</g, '>الخطوة $1:<'],
+        // matrizen: the result line starts with a formula - U+200F gives it the right-to-left direction (plaintext)
+        [/^(?=\$(?:A [+-] B|[^$]*\\cdot A|A\^T) = )/, '\u200f'],
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:

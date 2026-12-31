@@ -28,6 +28,8 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
+        // binom (BGY 11 lb2): Seitenlänge = طول الضلع; its sliders "Länge $a$", "Länge $b$" are a rule (os7 has the word with a unit)
+        'Quadrat mit Seitenlänge a + b': 'مربع طول ضلعه a + b',
         // (end ar-16)
     },
     phrase: [
@@ -55,6 +57,9 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
+        // binom: the sentence under the square (the numbers between the pieces come from the sliders)
+        ['Der häufigste Fehler: ', 'الخطأ الأكثر شيوعًا: '],
+        ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. عندها ينقص من الشكل المستطيلان الأزرقان، وهنا '],
         // (end ar-16)
     ],
     rule: [
@@ -85,6 +90,8 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // (end ar-10)
 
         // book ar-16 mathe11-ar:
+        // binom: the slider labels "Länge $a$", "Länge $b$" (no unit; the word of os7.js, with a unit, wins where it is loaded)
+        [/(^|>)Länge \$([ab])\$(?=<|$)/g, (m, pre, v) => pre + 'الطول $' + v + '$'],
         // (end ar-16)
     ]
 });

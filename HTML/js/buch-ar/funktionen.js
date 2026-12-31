@@ -107,6 +107,11 @@ window.BuchAR && BuchAR.add('funktionen', {
         // (end ar-12)
 
         // book ar-16 mathe11-ar:
+        // titelbild (the cover of BGY 11)
+        'Titelbild: Parabel, Sinuskurve, Exponentialfunktion und Gerade': 'صورة الغلاف: قطع مكافئ، ومنحنى جيبي، ودالة أسّية، ومستقيم',
+        // anscombe (lb3-5): Datensatz = مجموعة البيانات, Regressionsgerade = مستقيم الانحدار (as the GY books)
+        'Datensatz': 'مجموعة البيانات', 'Datensatz I': 'مجموعة البيانات I', 'Datensatz II': 'مجموعة البيانات II',
+        'Datensatz III': 'مجموعة البيانات III', 'Datensatz IV': 'مجموعة البيانات IV', 'Anscombe-Quartett': 'رباعية أنسكومب',
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
@@ -201,6 +206,8 @@ window.BuchAR && BuchAR.add('funktionen', {
         // (end ar-12)
 
         // book ar-16 mathe11-ar:
+        // anscombe: the line under the plot ("… · $R^2 = …$": the dot between the two formulas becomes «،» - beside a digit it reads like ٠)
+        ['Regressionsgerade: $', 'مستقيم الانحدار: $'], ['$ · $R^2 = ', '$، $R^2 = '],
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
@@ -280,6 +287,9 @@ window.BuchAR && BuchAR.add('funktionen', {
         // (end ar-12)
 
         // book ar-16 mathe11-ar:
+        // parameter: for c < 0, |c| ≠ 1 in f(c·x) the widget writes "gespiegelt an der $y$-Achse, in $x$-Richtung mit Faktor $\tfrac{1}{3}$" -
+        // the list rule of ar-12 has already turned its comma into «، و», so the rest is translated here (the words of ar-12)
+        [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$)(?! (?:gestreckt|gestaucht))/g, (m, ax, f) => 'متغيّر في اتجاه $' + ax + '$ بالعامل ' + f],
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
