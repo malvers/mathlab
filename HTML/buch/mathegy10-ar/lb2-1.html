@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 10 · الفصل 2.1 · المتغيّرات العشوائية وقواعد المسار | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التوزيعات الاحتمالية، مخطط الأعمدة، «k بالضبط»، «k على الأقل»، «k على الأكثر». الفصل 2.1 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 10: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.1 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.1 · مجال التعلّم 2 · نوفمبر</p>
+            <h1>المتغيّرات العشوائية وقواعد المسار</h1>
+            <p class="b-hero-lead">من يرمي حجرَي نرد نادرًا ما يهتمّ بالزوج نفسه، بل غالبًا <b>بعدد</b>: مجموع النقاط، أو الربح، أو عدد مرات ظهور الستة.
+                تُسمّى هذه الأعداد <b>متغيّرات عشوائية</b>. ستكتب توزيعها الاحتمالي، وتحسب بالمخططات الشجرية وقواعد المسار،
+                وتتعلّم ماذا تعني «بالضبط» و«على الأقل» و«على الأكثر» في علم الاحتمال.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">3 مختبرات</span><span class="b-chip">ألعاب</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>تحديد <b>متغيّر عشوائي</b> وإيجاد قيمه الممكنة</li>
+                <li>كتابة <b>توزيع احتمالي</b> وتمثيله بجدول أو بمخطط أعمدة أو بمدرّج تكراري</li>
+                <li>حساب احتمالات التجارب متعدّدة المراحل <b>بالمخطط الشجري</b> و<b>قواعد المسار</b> و<b>العدّ</b></li>
+                <li>صياغة أحداث مثل «$k$ بالضبط» و«$k$ على الأقل» و«$k$ على الأكثر» صياغة لغوية دقيقة وحسابها، وكذلك عبر <b>الحدث المتمّم</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="1/6" data-ph="مثلًا 1/6"><p class="b-q-text">ما احتمال الحصول على ستة عند رمي حجر نرد؟</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+            <div class="b-q" data-ans="1/4" data-ph="كسر"><p class="b-q-text">تُرمى قطعة نقدية مرتين. ما احتمال ظهور الصورة مرتين؟</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12 = \tfrac14$</p></div></div>
+            <div class="b-q" data-ans="5/6" data-ph="كسر"><p class="b-q-text">ما احتمال <b>ألّا</b> تحصل على ستة عند رمي حجر نرد؟</p><div class="b-sol"><p>$1 - \tfrac16 = \tfrac56$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">كم ناتجًا ممكنًا عند رمي حجر نرد أحمر وحجر نرد أزرق؟</p><div class="b-mc"><button>$12$</button><button>$21$</button><button>$36$</button></div><div class="b-sol"><p>$6 \cdot 6 = 36$ زوجًا</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">مجاميع النرد</div>
+            <div class="b-text"><p>ارموا حجرَي نرد مئة مرة، وسجّلوا في كل مرة مجموع النقاط.</p>
+                <ul><li>أي مجموع يظهر أكثر من غيره، وأيّها أقل؟ ولماذا؟</li><li>ارسموا تكراراتكم في أعمدة بيانية.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ستة واحدة على الأقل</div>
+            <div class="b-text"><p>تراهنون على أن تظهر ستة واحدة على الأقل خلال $n$ رمية.</p>
+                <ul><li>من أي $n$ يصبح الرهان مجديًا، أي تربحون أكثر مما تخسرون؟ قدّروا أولًا، ثم جرّبوا.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لعبة النرد</span><span class="b-lab-what">المخطط الشجري وقواعد المسار</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">التخمين في الاختبار</div>
+            <div class="b-text"><p>في اختبار 5 أسئلة، لكل منها 4 إجابات، واحدة منها فقط صحيحة. شخص ما يختار كل الإجابات عشوائيًا.</p>
+                <ul><li>ما احتمال 5 إجابات صحيحة؟ وما احتمال 3 على الأقل؟</li><li>أي عدد من الإجابات الصحيحة هو الأكثر احتمالًا؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="المتغيّرات العشوائية والتوزيعات" data-toc-k="1" data-toc-short="1 التوزيعات">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>المتغيّرات العشوائية والتوزيعات</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لحجرَي النرد 36 ناتجًا متساوي الاحتمال، لكن 11 مجموعًا ممكنًا فقط للنقاط. المجموع 7 ينتج بست طرق،
+                $(1;\ 6)$، $(2;\ 5)$، $(3;\ 4)$، $(4;\ 3)$، $(5;\ 2)$ و$(6;\ 1)$، والمجموع 2 بطريقة واحدة فقط. لذلك يظهر العدد 7 في الاستكشاف أكثر من غيره.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المتغيّر العشوائي والتوزيع</div>
+                <div class="b-text">
+                    <p><b>المتغيّر العشوائي</b> $X$ يقابل كل ناتج من نواتج تجربة عشوائية بعدد حقيقي.</p>
+                    <p><b>التوزيع الاحتمالي</b> للمتغيّر $X$ يعطي لكل قيمة $x_i$ احتمالها $P(X = x_i)$. ومجموع هذه الاحتمالات كلها $1$.</p>
+                    <p>التمثيل <b>بجدول</b>، أو <b>بمخطط أعمدة</b> (عمود طوله $P(X = x_i)$ فوق $x_i$)، أو <b>بمدرّج تكراري</b> (أعمدة عرضها 1، ومساحة كل منها هي الاحتمال).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>طريقة الكتابة:</b> يُقرأ $P(X = 7)$ «احتمال أن يأخذ $X$ القيمة 7». ويجمع $P(X \leq 3)$ كل القيم حتى 3.</p>
+            <p class="b-note"><b>التحقق:</b> إذا لم يكن مجموع الاحتمالات 1 بالضبط، فهناك قيمة ناقصة أو خطأ في الحساب.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · تحديد متغيّر عشوائي</div>
+        <p class="b-help" style="margin:0 0 12px">في جهة: النواتج الستة والثلاثون (الصف: حجر النرد الأول، العمود: الثاني). في كل خانة قيمة $X$. وفي الجهة الأخرى التوزيع.</p>
+        <div data-widget="verteilung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · ثلاث قطع نقدية</div>
+            <div class="b-text"><p>تُرمى ثلاث قطع نقدية، و$X$ عدد مرات ظهور الصورة (W). اكتب التوزيع.</p></div>
+            <div class="b-sol"><p>8 نواتج متساوية الاحتمال: ZZZ؛ WZZ، ZWZ، ZZW؛ WWZ، WZW، ZWW؛ WWW.</p>
+                <p><span class="b-res">$P(X = 0) = \tfrac18$، $P(X = 1) = \tfrac38$، $P(X = 2) = \tfrac38$، $P(X = 3) = \tfrac18$</span>، والمجموع $\tfrac88 = 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · الربح متغيّرًا عشوائيًا</div>
+            <div class="b-text"><p>اللعب بعجلة حظ رهانه 1 يورو. باحتمال $\tfrac12$ لا يُردّ شيء، وباحتمال $\tfrac14$ يُردّ الرهان، وباحتمال $\tfrac14$ يُدفع 5 يورو. $X$ هو الربح.</p></div>
+            <div class="b-sol"><p>الربح = المبلغ المدفوع للاعب − الرهان: قيم $X$ هي $-1$ و$0$ و$4$ باحتمالات $\tfrac12$ و$\tfrac14$ و$\tfrac14$.</p>
+                <p>ربح شيء ما: <span class="b-res">$P(X > 0) = P(X = 4) = \tfrac14$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حجرا نرد، و$X$ مجموع النقاط. احسب $P(X = 7)$ و$P(X = 2)$ و$P(X \geq 10)$.</p></div>
+            <div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$، $\;\tfrac{1}{36}$، $\;\tfrac{3 + 2 + 1}{36} = \tfrac16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ هو العدد الأكبر من عددَي النقاط على حجرَي نرد. اكتب التوزيع (الأداة التفاعلية تساعدك).</p></div>
+            <div class="b-sol"><p>$P(X = k) = \tfrac{2k - 1}{36}$: $\tfrac{1}{36}$، $\tfrac{3}{36}$، $\tfrac{5}{36}$، $\tfrac{7}{36}$، $\tfrac{9}{36}$، $\tfrac{11}{36}$ لـ$k = 1, \ldots, 6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>من صندوق فيه 3 كرات حمراء وكرتان زرقاوان تُسحب كرتان دون إرجاع. $X$ عدد الكرات الحمراء. اكتب التوزيع.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac25 \cdot \tfrac14 = \tfrac{1}{10}$، $P(X = 2) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$، $P(X = 1) = 1 - \tfrac{1}{10} - \tfrac{3}{10} = \tfrac{6}{10}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>هل هذا توزيع احتمالي؟ أ) القيم 1، 2، 3، 4 بالاحتمالات 0,1؛ 0,35؛ 0,4؛ 0,2 &nbsp; ب) القيم نفسها بالاحتمالات 0,25؛ 0,25؛ 0,3؛ 0,2</p></div>
+            <div class="b-sol"><p>أ) لا، فالمجموع $1{,}05$. &nbsp; ب) نعم، كل القيم بين 0 و1، والمجموع 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$X$ هو الفرق بين عددَي النقاط على حجرَي نرد (الأكبر ناقص الأصغر). اكتب التوزيع. أي قيمة هي الأكثر احتمالًا؟</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac{6}{36}$، $P(X = 1) = \tfrac{10}{36}$، $P(X = 2) = \tfrac{8}{36}$، $P(X = 3) = \tfrac{6}{36}$، $P(X = 4) = \tfrac{4}{36}$، $P(X = 5) = \tfrac{2}{36}$. الأكثر احتمالًا هو <span class="b-res">الفرق 1</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="1/6" data-ph="كسر"><p class="b-q-text">حجرا نرد، و$X$ مجموع النقاط. كم تساوي $P(X = 7)$؟</p><div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="كسر"><p class="b-q-text">ثلاث قطع نقدية، و$X$ = عدد مرات ظهور الصورة. كم تساوي $P(X = 2)$؟</p><div class="b-sol"><p>WWZ، WZW، ZWW: $\tfrac38$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">أي جدول يمثّل توزيعًا احتماليًا؟</p><div class="b-mc"><button>$0{,}5$؛ $0{,}3$؛ $0{,}3$</button><button>$0{,}2$؛ $0{,}5$؛ $0{,}3$</button><button>$0{,}6$؛ $0{,}6$؛ $-0{,}2$</button></div><div class="b-sol"><p>كل القيم بين 0 و1، والمجموع 1 بالضبط.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="قواعد المسار وطرق العدّ" data-toc-k="2" data-toc-short="2 قواعد المسار">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>قواعد المسار وطرق العدّ</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>ستة واحدة على الأقل في أربع رميات: هذه مسارات كثيرة جدًا في الشجرة. أما عكسها فمسار واحد فقط، «لا ستة في الرميات الأربع»،
+                واحتماله $\left(\tfrac56\right)^4 \approx 0{,}482$. إذن احتمال ستة واحدة على الأقل هو $1 - 0{,}482 \approx 0{,}518$. فمن أربع رميات فصاعدًا يصبح الرهان مجديًا.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قواعد المسار والعدّ</div>
+                <div class="b-text">
+                    <p><b>قاعدة ضرب المسار:</b> احتمال مسار ما هو حاصل ضرب الاحتمالات على طول المسار.</p>
+                    <p><b>قاعدة جمع المسارات:</b> احتمال حدث ما هو مجموع احتمالات كل المسارات التي تنتمي إليه.</p>
+                    <p><b>العدّ:</b> إذا كان لكل مسارات حدث ما الاحتمال نفسه، نضرب عددها في احتمال المسار الواحد. وفي $n$ مرحلة، في كل منها نجاح أو إخفاق، يوجد $\binom{n}{k}$ مسارًا فيه $k$ نجاحًا بالضبط (في الآلة الحاسبة البيانية: <code>nCr</code>).</p>
+                    <p>«$k$ على الأقل»: $P(X \geq k)$ · «$k$ على الأكثر»: $P(X \leq k)$ · «واحد على الأقل»: $1 - P(X = 0)$، أي عبر <b>الحدث المتمّم</b> «ولا واحد».</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الترجمة إلى الرموز:</b> «أكثر من 2» تعني $X \geq 3$، و«أقل من 2» تعني $X \leq 1$، و«ليس أكثر من 2» تعني $X \leq 2$.</p>
+            <p class="b-note"><b>دون إرجاع</b> تتغيّر الاحتمالات من مرحلة إلى أخرى، ومع الإرجاع تبقى كما هي.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · ورشة المخطط الشجري</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط الصندوق، واختر مع الإرجاع أو دون إرجاع، ثم اختر حدثًا. تضيء المسارات المناسبة.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · التخمين في الاختبار</div>
+            <div class="b-text"><p>5 أسئلة، لكل منها 4 إجابات، وكلها بالتخمين. $X$ عدد الإجابات الصحيحة. احسب $P(X = 3)$ و$P(X \geq 3)$.</p></div>
+            <div class="b-sol"><p>مسار فيه 3 نجاحات: $0{,}25^3 \cdot 0{,}75^2 \approx 0{,}00879$. ويوجد $\binom{5}{3} = 10$ مسارات من هذا النوع: $P(X = 3) \approx 0{,}0879$.</p>
+                <p>$P(X \geq 3) = 0{,}0879 + 5 \cdot 0{,}25^4 \cdot 0{,}75 + 0{,}25^5 \approx$ <span class="b-res">$0{,}104$</span>، أي أكثر من 10٪ بقليل.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · الحدث المتمّم</div>
+            <div class="b-text"><p>ما احتمال ظهور ستة واحدة على الأقل في عشر رميات؟</p></div>
+            <div class="b-sol"><p>الحدث المتمّم: لا ستة في الرميات العشر، $\left(\tfrac56\right)^{10} \approx 0{,}162$.</p>
+                <p><span class="b-res">$P(X \geq 1) = 1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</span>. ودون الحدث المتمّم يجب جمع عشرة حدود.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · k نجاحًا بالضبط</div>
+        <p class="b-help" style="margin:0 0 12px">لكل المسارات التي فيها $k$ نجاحًا بالضبط الاحتمال نفسه. يكفي أن نعدّها.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تُرمى قطعة نقدية ثلاث مرات. احسب احتمال ظهور الصورة مرتين بالضبط، ومرة واحدة على الأقل، ومرة واحدة على الأكثر.</p></div>
+            <div class="b-sol"><p>$\tfrac38$، $\;1 - \tfrac18 = \tfrac78$، $\;\tfrac18 + \tfrac38 = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>صندوق فيه 3 كرات حمراء وكرتان زرقاوان، والسحب مرتين <b>مع</b> الإرجاع. ما احتمال كرتين حمراوين، وما احتمال لونين مختلفين؟</p></div>
+            <div class="b-sol"><p>$\tfrac35 \cdot \tfrac35 = \tfrac{9}{25} = 0{,}36$؛ $2 \cdot \tfrac35 \cdot \tfrac25 = \tfrac{12}{25} = 0{,}48$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لاعبة كرة سلة تسجّل 70٪ من رمياتها الحرّة. ترمي ثلاث مرات. ما احتمال نجاحين بالضبط، وما احتمال نجاحين على الأقل؟</p></div>
+            <div class="b-sol"><p>$P(X = 2) = 3 \cdot 0{,}7^2 \cdot 0{,}3 = 0{,}441$؛ $P(X \geq 2) = 0{,}441 + 0{,}7^3 = 0{,}784$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>كم مرة على الأقل يجب رمي حجر النرد حتى تظهر ستة واحدة على الأقل باحتمال يزيد على 90٪؟</p></div>
+            <div class="b-hint"><p>$1 - \left(\tfrac56\right)^n > 0{,}9$ تعني $\left(\tfrac56\right)^n < 0{,}1$. جرّب قيمًا لـ$n$.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^{12} \approx 0{,}112$، $\left(\tfrac56\right)^{13} \approx 0{,}093$: <span class="b-res">13 مرة</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>يُرمى حجر نرد عشر مرات، و$X$ عدد مرات ظهور الستة. اكتب باستعمال $P(X \leq \ldots)$: أ) أكثر من ستتين &nbsp; ب) أقل من 4 &nbsp; ج) 2 على الأقل، لكن 5 على الأكثر</p></div>
+            <div class="b-sol"><p>أ) $1 - P(X \leq 2)$ &nbsp; ب) $P(X \leq 3)$ &nbsp; ج) $P(X \leq 5) - P(X \leq 1)$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="11/36" data-ph="كسر"><p class="b-q-text">ما احتمال ظهور ستة واحدة على الأقل في رميتين؟</p><div class="b-sol"><p>$1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-ph="عدد عشري"><p class="b-q-text">نسبة النجاح 70٪، وثلاث رميات. ما احتمال نجاحين بالضبط؟</p><div class="b-sol"><p>$3 \cdot 0{,}49 \cdot 0{,}3 = 0{,}441$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">«نجاحان على الأكثر» يعني …</p><div class="b-mc"><button>$X \leq 2$</button><button>$X < 2$</button><button>$X \geq 2$</button></div><div class="b-sol"><p>0 أو 1 أو 2 نجاح: $X \leq 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>في صندوق يانصيب 10 أوراق، اثنتان منها رابحتان. تسحب ورقتين. ما احتمال ربح واحد على الأقل؟</p></div>
+            <div class="b-sol"><p>$1 - \tfrac{8}{10} \cdot \tfrac79 = 1 - \tfrac{56}{90} = \tfrac{17}{45} \approx 0{,}378$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يُختار ثلاثة أشخاص عشوائيًا. ما احتمال أن يكون اثنان منهم على الأقل قد وُلدا في يوم الأسبوع نفسه؟ (افترض أن أيام الأسبوع كلها متساوية الاحتمال.)</p></div>
+            <div class="b-sol"><p>الحدث المتمّم «كلهم مختلفون»: $\tfrac77 \cdot \tfrac67 \cdot \tfrac57 = \tfrac{30}{49}$. إذن $1 - \tfrac{30}{49} = \tfrac{19}{49} \approx 0{,}388$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.1:</b> احتمال عدم ظهور الستة في $n$ رمية هو $\left(\tfrac56\right)^n$. أي نموذج نمو هذا؟ بعد كم رمية يصبح هذا الاحتمال لأول مرة أقل من $\tfrac12$؟</p></div>
+            <div class="b-sol"><p>نقصان أسّي بالعامل $\tfrac56$. $\left(\tfrac56\right)^3 \approx 0{,}579$، $\left(\tfrac56\right)^4 \approx 0{,}482$: بعد 4 رميات، وهذا هو «عمر النصف» لسلسلة الحظ السيئ.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>من الصندوق الذي فيه 3 كرات حمراء وكرتان زرقاوان يُسحب ثلاث مرات مع الإرجاع. $X$ عدد الكرات الحمراء. اكتب التوزيع وارسم مخطط أعمدة.</p></div>
+            <div class="b-sol"><p>$P(X = k) = \binom{3}{k} \cdot 0{,}6^k \cdot 0{,}4^{3 - k}$: $0{,}064$؛ $0{,}288$؛ $0{,}432$؛ $0{,}216$ لـ$k = 0, 1, 2, 3$. والمجموع 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: مسألة الفارس دي ميري" data-toc-k="ر" data-toc-short="دي ميري">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>مسألة الفارس دي ميري</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>كان أنطوان غومبو، الفارس دي ميري، يحب اللعب على المال في باريس في القرن السابع عشر. وكان يعرف من التجربة: من يراهن على أن يحصل على ستة واحدة على الأقل
+                في أربع رميات بحجر نرد واحد، يربح على المدى الطويل. فاستنتج أن الرهان على «ستتين معًا مرة واحدة على الأقل في 24 رمية بحجرَي نرد» لا بدّ أن يكون مربحًا أيضًا،
+                لأن نسبة 4 إلى 6 كنسبة 24 إلى 36. لكنه خسر بهذا الرهان.</p>
+            <p>كتب بليز باسكال عن ذلك عام 1654 إلى بيير دو فيرما. وبالحدث المتمّم يُحسب الأمر بسرعة: $1 - \left(\tfrac56\right)^4 \approx 0{,}518$، لكن
+                $1 - \left(\tfrac{35}{36}\right)^{24} \approx 0{,}491$. الرهان الأول مربح بفارق صغير، والثاني خاسر بفارق صغير. وتُعدّ المراسلات بين الاثنين
+                بداية علم حساب الاحتمالات.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> رسالة من بليز باسكال إلى بيير دو فيرما بتاريخ 29 يوليو 1654، منشورة في الأعمال الكاملة لباسكال (Œuvres complètes) ولفيرما (Œuvres، المجلد 2).</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · العب بنفسك رهان دي ميري</div>
+        <p class="b-help" style="margin:0 0 12px">اختر «دي ميري» وشغّل الرهان ألف مرة. يستقرّ التكرار النسبي عند $0{,}518$.</p>
+        <div data-widget="simulation"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>المتغيّر العشوائي</h4><p>يقابل كل ناتج بعدد: مجموع النقاط، الربح، عدد النجاحات.</p></div>
+        <div><p>حجرا نرد: $X$ = مجموع النقاط، والقيم من 2 إلى 12</p></div></div>
+    <div class="b-rueck"><div><h4>التوزيع</h4><p>كل القيم $x_i$ مع $P(X = x_i)$، ومجموعها 1. في جدول أو مخطط أعمدة أو مدرّج تكراري.</p></div>
+        <div><p>ثلاث قطع نقدية: $\tfrac18$، $\tfrac38$، $\tfrac38$، $\tfrac18$</p></div></div>
+    <div class="b-rueck"><div><h4>قواعد المسار</h4><p>نضرب على طول المسار، ونجمع مسارات الحدث الواحد.</p></div>
+        <div><p>صندوق فيه 3 حمراء و2 زرقاء، دون إرجاع: $P(RR) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>العدّ</h4><p>نعدّ المسارات متساوية الاحتمال: $\binom{n}{k}$ مسارًا فيه $k$ نجاحًا بالضبط.</p></div>
+        <div><p>$P(X = 3) = 10 \cdot 0{,}25^3 \cdot 0{,}75^2 \approx 0{,}088$</p></div></div>
+    <div class="b-rueck"><div><h4>بالضبط، على الأقل، على الأكثر</h4><p>$P(X = k)$، $P(X \geq k)$، $P(X \leq k)$. واحد على الأقل: $1 - P(X = 0)$.</p></div>
+        <div><p>$1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="1/36" data-ph="كسر"><p class="b-q-text">حجرا نرد: ما احتمال أن يكون مجموع النقاط 12؟</p><div class="b-sol"><p>$(6;\ 6)$ فقط: $\tfrac{1}{36}$</p></div></div>
+            <div class="b-q" data-ans="3/4" data-ph="كسر"><p class="b-q-text">رميتان لقطعة نقدية: ما احتمال ظهور الصورة مرة واحدة على الأكثر؟</p><div class="b-sol"><p>$1 - P(WW) = 1 - \tfrac14 = \tfrac34$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما أسرع طريقة لحساب «ستة واحدة على الأقل في $n$ رمية»؟</p><div class="b-mc"><button>$n \cdot \tfrac16$</button><button>$\left(\tfrac16\right)^n$</button><button>$1 - \left(\tfrac56\right)^n$</button></div><div class="b-sol"><p>عبر الحدث المتمّم «لا ستة».</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="0,784" data-ph="عدد عشري"><p class="b-q-text">نسبة النجاح 70٪، وثلاث رميات: ما احتمال نجاحين على الأقل؟</p><div class="b-sol"><p>$0{,}441 + 0{,}343 = 0{,}784$</p></div></div>
+            <div class="b-q" data-ans="0,518" data-tol="0.001" data-ph="ثلاث منازل عشرية"><p class="b-q-text">ما احتمال ستة واحدة على الأقل في أربع رميات (لأقرب ثلاث منازل عشرية)؟</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$</p></div></div>
+            <div class="b-q" data-ans="11/36" data-ph="كسر"><p class="b-q-text">$X$ هو العدد الأكبر من عددَي النقاط على حجرَي نرد. كم تساوي $P(X = 6)$؟</p><div class="b-sol"><p>$\tfrac{2 \cdot 6 - 1}{36} = \tfrac{11}{36}$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لعبة النرد</span><span class="b-lab-what">المخطط الشجري وقواعد المسار</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../tours/wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">جولة: خمسة من تسعة</span><span class="b-lab-what">جولة حيّة في لعبة النرد</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">مسارات كثيرة، وتوزيع واحد</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 10 · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-ar/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-ar/spiele.js"></script>
+</body>
+</html>
