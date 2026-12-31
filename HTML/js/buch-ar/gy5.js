@@ -17,9 +17,9 @@ window.BuchAR && BuchAR.add('gy5', {
 
         // book ar-2 mathegy5-ar:
         // stellenwert5: جدول المنازل with the classes المليارات، الملايين، الآلاف، الآحاد (the column letters م ع آ are a rule);
-        // ▲ ▼ as زيادة / إنقاص
+        // ▲ ▼ as زائد / ناقص (the same word "plus" is the label of the second number of linien5)
         'MRD.': 'مليار', 'MILLIONEN': 'الملايين', 'TAUSENDER': 'الآلاف', 'EINER': 'الآحاد',
-        'Zufallszahl': 'عدد عشوائي', 'Alles auf 0': 'الكل إلى 0', 'plus': 'زيادة', 'minus': 'إنقاص',
+        'Zufallszahl': 'عدد عشوائي', 'Alles auf 0': 'الكل إلى 0', 'plus': 'زائد', 'minus': 'ناقص',
         'Tippe auf ▲ oder ▼, um eine Ziffer zu ändern. Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben.':
             'انقر على ▲ أو ▼ لتغيّر رقمًا. قيمة كل منزلة عشرة أمثال قيمة المنزلة التي على يمينها.',
         'Eine natürliche Zahl, keine Stelle nach dem Komma.': 'عدد طبيعي: لا منازل بعد الفاصلة.',
