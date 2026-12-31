@@ -62,6 +62,9 @@ window.BuchAR && BuchAR.add('folgen', {
         [/Ab \$n_0 = (\d+)\$ liegen <b>alle<\/b> weiteren Glieder im Schlauch, davor (?:liegen (\d+) außerhalb|keines außerhalb)\. /g,
             (m, n, k) => 'من $n_0 = ' + n + '$ فصاعدًا تقع <b>كل</b> الحدود التالية داخل الشريط، وقبله ' + (k ? 'يقع ' +
                 (+k === 1 ? 'حدّ واحد' : +k === 2 ? 'حدّان' : +k <= 10 ? k + ' حدود' : k + ' حدًّا') + ' خارجه' : 'لا يقع أي حدّ خارجه') + '. '],
+        // kreisparameter (lb4-5): «،» instead of the "·" between the two coordinates (a "·" after a digit reads like ٠)
+        [/\$<\/span> · <span style="color:rgb\(160,200,90\)">\$y = r\\sin t = /g, '$</span>، <span style="color:rgb(160,200,90)">$y = r\\sin t = '],
+        [/\$ · \$y = b\\sin t = /g, '$، $y = b\\sin t = '],
         // (end ar-12)
     ]
 });
