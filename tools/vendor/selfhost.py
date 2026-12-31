@@ -49,6 +49,8 @@ SOURCES = [
     (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.11/dist/', 'katex-0.16.11', False),
     (r'cdn\.jsdelivr\.net/npm/katex@0\.16\.21/dist/', 'katex-0.16.21', False),
     (r'cdn\.jsdelivr\.net/npm/pagedjs@0\.4\.3/dist/', 'pagedjs-0.4.3', False),
+    (r'unpkg\.com/three@0\.160\.0/build/', 'three-0.160.0', True),
+    (r'unpkg\.com/three@0\.160\.0/(?=examples/)', 'three-0.160.0', True),
 ]
 FILE = rb'([A-Za-z0-9_./-]*)'   # a file (no quote, space, bracket or query), or a folder ending in /
 RULES = [(re.compile(rb'(?:https?:)?//' + s.encode('ascii') + FILE), folder, module) for s, folder, module in SOURCES]
