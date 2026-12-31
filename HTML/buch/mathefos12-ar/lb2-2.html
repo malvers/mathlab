@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات FOS 12 · الفصل 2.2 · المشتقة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="معدل التغيّر اللحظي، قواعد الاشتقاق، قاعدة السلسلة، المماس والناظم. الفصل 2.2 من الكتاب المدرسي التفاعلي الرياضيات · Fachoberschule 12: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.2 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.2 · مجال التعلّم 2 · نوفمبر · ديسمبر</p>
+            <h1>المشتقة</h1>
+            <p class="b-hero-lead">ما مدى انحدار منحنًى عند موضع واحد بعينه؟ <b>المشتقة</b> تجيب عن ذلك لكل المواضع دفعة واحدة. ستتعلّم أن تفهمها بوصفها نهاية، وأن تحسبها بسرعة ببضع <b>قواعد</b>، وأن تكتب بها <b>المماسات</b> و<b>النواظم</b>. وفي النهاية تستطيع أن تشتق كل كثيرة حدود، وكذلك القوى ذات الأسس السالبة والكسرية، والدوال المركّبة مثل $(2x + 1)^3$.</p>
+            <div class="b-chips"><span class="b-chip">12 حصة</span><span class="b-chip">3 دروس</span><span class="b-chip">مدرّب</span><span class="b-chip">مختبر واحد</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+2*x+1","x+1.5","-x+3.5"]' data-labels='["f","المماس","الناظم"]' data-lat="[3.7,3.3,-0.6]" data-x="-1,5" data-y="-1,4.6" data-pts="[[1,2.5]]" data-equal data-h="240" data-aria="قطع مكافئ مع المماس والناظم في النقطة (1; 2,5)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>حساب <b>معدل التغيّر اللحظي</b> بوصفه نهاية وتفسير <b>الدالة المشتقة</b></li>
+                <li>الاشتقاق بـ<b>قاعدة القوة وقاعدة العامل الثابت وقاعدة المجموع</b>، والمشتقات العليا أيضًا</li>
+                <li>اشتقاق الدوال المركّبة $(ax + b)^n$ بـ<b>قاعدة السلسلة</b></li>
+                <li>كتابة معادلتي <b>المماس</b> و<b>الناظم</b>، وحساب زاوية التقاطع مع محور $x$</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="2" data-ph="عدد"><p class="b-q-text">ما العدد الذي يقف أمام $xh$ عند فكّ $(x + h)^2$؟</p><div class="b-sol"><p>$x^2 + 2xh + h^2$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="الأُس"><p class="b-q-text">$x^5 \cdot x^2 = x^{?}$</p><div class="b-sol"><p>اجمع الأسس: 7</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="درجة"><p class="b-q-text">مستقيم ميله 1. ما زاوية ميله؟</p><div class="b-sol"><p>$\tan \alpha = 1$: $45^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="الأُس"><p class="b-q-text">$\sqrt{x} = x^{?}$</p><div class="b-sol"><p>$x^{1/2}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">الميل نقطةً نقطة</div>
+            <div class="b-text"><p>ارسموا القطع المكافئ الأساسي $y = x^2$ كبيرًا على ورق المربعات.</p>
+                <ul><li>ضعوا عند $x = -2, -1, 0, 1, 2$ مسطرة مماسًّا واقرؤوا الميل.</li><li>سجّلوا الميول في جدول. ما الصيغة التي وراءها؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">نمط في القوى</div>
+            <div class="b-text"><p>احسبوا بطريقة h من الفصل 2.1 ميل $x^2$ و$x^3$ و$x^4$ عند موضع عام $x$.</p>
+                <ul><li>تلميح: $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$.</li><li>ضعوا تخمينًا لـ$x^n$.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">منصّة القفز بالتزلّج</div>
+            <div class="b-text"><p>يجب أن تُبنى طاولة الإقلاع بحيث ينطلق القافزون في اتجاه المنحنى بالضبط.</p>
+                <ul><li>ماذا يعني «في اتجاه المنحنى» رياضيًا؟</li><li>أيّ مستقيم يكون عموديًا على المنحنى في نقطة الإقلاع؟</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التفاضل</span><span class="b-lab-what">رؤية المشتقات والإحساس بها (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="معدل التغيّر اللحظي والدالة المشتقة" data-toc-k="1" data-toc-short="1 المشتقة">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">1</span>معدل التغيّر اللحظي والدالة المشتقة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للدالة $f(x) = x^2$ يكون معدل التغيّر المتوسط عند موضع ما $x_0$: $\dfrac{(x_0 + h)^2 - x_0^2}{h} = \dfrac{2x_0 h + h^2}{h} = 2x_0 + h$. وعندما $h \to 0$ يبقى $2x_0$. فالميل عند الموضع 1 هو 2، وعند الموضع $-2$ هو $-4$. والميل عند كل موضع يعطي دالة جديدة: $f'(x) = 2x$.</p></div></div>
+            <div class="b-text"><p>نهاية معدل التغيّر المتوسط تُسمّى <b>معدل التغيّر اللحظي</b> (حاصل القسمة التفاضلي) أو <b>المشتقة</b> عند الموضع $x_0$. وإذا وُجدت، قلنا إن $f$ <b>قابلة للاشتقاق</b> هناك. وإذا قرنّا بكل موضع مشتقته، حصلنا على <b>الدالة المشتقة</b> $f'$. ويبيّن تمثيلها البياني أين تتزايد $f$ ($f' > 0$)، وأين تتناقص ($f' < 0$)، وأين تسير أفقيًا ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المشتقة</div>
+                <div class="b-text">
+                    <p>$$f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p><b>هندسيًا:</b> ميل المماس للتمثيل البياني في النقطة $P(x_0;\ f(x_0))$؛ <b>بوصفها معدلًا:</b> معدل التغيّر اللحظي</p>
+                    <p><b>الدالة المشتقة</b> $f'\colon x \mapsto f'(x)$. طرائق الكتابة: $f'(x)$، $y'$، $\tfrac{\mathrm{d}y}{\mathrm{d}x}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>ليست قابلة للاشتقاق في كل مكان:</b> للدالة $f(x) = |x|$ انكسار عند 0. من اليسار الميل $-1$، ومن اليمين $+1$، ولا توجد نهاية.</p>
+            <p class="b-note"><b>باستخدام GeoGebra:</b> نقطة على التمثيل البياني، ومماس، والميل بوصفه نقطة $(x;\ m)$ مع تفعيل الأثر. هكذا ينشأ التمثيل البياني لـ$f'$ نقطةً نقطة، كما في الجزء التفاعلي.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · التمثيل البياني للمشتقة ينشأ</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة $P$ ببطء فوق التمثيل البياني العلوي. كل ميل للمماس يصير نقطة في الأسفل. ما الدالة التي ترسمها؟</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · طريقة h مع x³</div>
+            <div class="b-text"><p>احسب $f'(1)$ للدالة $f(x) = x^3$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^3 - 1}{h} = \dfrac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2$</p>
+                <p>عندما $h \to 0$: <span class="b-res">$f'(1) = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · طريقة h مع 1/x</div>
+            <div class="b-text"><p>احسب $f'(2)$ للدالة $f(x) = \tfrac1x$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)\,h} = \dfrac{-1}{2(2 + h)}$</p>
+                <p>عندما $h \to 0$: <span class="b-res">$f'(2) = -\tfrac14$</span>. القطع الزائد متناقص هناك.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>احسب بطريقة h مشتقة $f(x) = 3x^2$ عند الموضع $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$\dfrac{3(1 + h)^2 - 3}{h} = 6 + 3h \to 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>بيّن: للدالة $f(x) = 4x + 1$ يساوي معدل التغيّر المتوسط دائمًا 4. ماذا يعني ذلك؟</p></div>
+            <div class="b-sol"><p>$\tfrac{4(x_0 + h) + 1 - 4x_0 - 1}{h} = 4$. للمستقيم الميل نفسه في كل مكان، $f'(x) = 4$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد للدالة $f(x) = x^2 - 4x$ المشتقة عند موضع عام $x_0$. أين يكون للتمثيل البياني مماس أفقي؟</p></div>
+            <div class="b-sol"><p>$\dfrac{(x_0 + h)^2 - 4(x_0 + h) - x_0^2 + 4x_0}{h} = 2x_0 + h - 4 \to 2x_0 - 4$. أفقي عند $x_0 = 2$، أي عند الرأس.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لدالة من الدرجة الثالثة معاملها الرئيسي موجب نقطة عظمى عند $x = -1$ ونقطة صغرى عند $x = 3$. ارسم التمثيل البياني لـ$f'$ رسمًا تقريبيًا.</p></div>
+            <div class="b-sol"><p>$f'$ قطع مكافئ مفتوح إلى الأعلى صفراه $-1$ و$3$: موجب يسار $-1$، وسالب بينهما، وموجب يمين $3$، ورأسه عند $x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>احسب $f'(4)$ للدالة $f(x) = \sqrt{x}$ بطريقة h.</p></div>
+            <div class="b-hint"><p>اضرب البسط والمقام في $\dfrac{\sqrt{4 + h} - 2}{h}$ بـ$\sqrt{4 + h} + 2$ (المتطابقة الشهيرة الثالثة).</p></div>
+            <div class="b-sol"><p>$\dfrac{(4 + h) - 4}{h\left(\sqrt{4 + h} + 2\right)} = \dfrac{1}{\sqrt{4 + h} + 2} \to$ <span class="b-res">$\tfrac14$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="10" data-ph="f′(5) ="><p class="b-q-text">$f(x) = x^2$: ما قيمة $f'(5)$؟</p><div class="b-sol"><p>$2 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="f′(1) ="><p class="b-q-text">$f(x) = 3x^2$: ما قيمة $f'(1)$؟</p><div class="b-sol"><p>$6 + 3h \to 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x_0)$ هندسيًا هي …</p><div class="b-mc"><button>ميل قاطع.</button><button>ميل المماس في $P$.</button><button>قيمة الدالة عند الموضع $x_0$.</button></div><div class="b-sol"><p>نهاية ميول القواطع.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="قواعد الاشتقاق" data-toc-k="2" data-toc-short="2 القواعد">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>قواعد الاشتقاق والمشتقات العليا</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بطريقة h: $(x^2)' = 2x$، $(x^3)' = 3x^2$، لأن $\dfrac{(x + h)^3 - x^3}{h} = 3x^2 + 3xh + h^2 \to 3x^2$، وبالمثل $(x^4)' = 4x^3$. ينتقل الأُس إلى الأمام عاملًا وينقص بمقدار 1. هذه هي <b>قاعدة القوة</b>، وبها لا نحتاج إلى طريقة h بعد الآن.</p></div></div>
+            <div class="b-text"><p>ومع ثلاث قواعد بسيطة نستطيع الآن أن نشتق كل كثيرة حدود حدًّا حدًّا. وإذا اشتققنا المشتقة مرة أخرى، حصلنا على <b>المشتقة الثانية</b> $f''$. وهي تصف كيف يتغيّر الميل، وستكون مهمة في الفصل 2.3 للتقعّر ونقاط الانعطاف.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قواعد الاشتقاق</div>
+                <div class="b-text">
+                    <p><b>قاعدة الثابت:</b> $(c)' = 0$؛ <b>قاعدة القوة:</b> $(x^n)' = n \cdot x^{n - 1}$، وكذلك لقيم $n$ السالبة والكسرية</p>
+                    <p><b>قاعدة العامل الثابت:</b> $(c \cdot f)' = c \cdot f'$؛ <b>قاعدة المجموع:</b> $(f + g)' = f' + g'$</p>
+                    <p><b>المشتقات العليا:</b> $f'' = (f')'$، $f''' = (f'')'$ وهكذا</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>إعادة الكتابة:</b> $\tfrac{1}{x^2} = x^{-2}$، $\sqrt{x} = x^{1/2}$. عندها $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$ و$(\sqrt{x})' = \tfrac{1}{2\sqrt{x}}$.</p>
+            <p class="b-note"><b>في الفيزياء:</b> المسافة $s(t)$، والسرعة $v(t) = s'(t)$، والتسارع $a(t) = s''(t)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مدرّب الاشتقاق</div>
+        <p class="b-help" style="margin:0 0 12px">اختر نوع التمرين واكتب المشتقة، مثلًا <code>3x^2-4</code> أو <code>-2/x^3</code>. يتحقّق المدرّب عند مواضع كثيرة هل مقدارك الجبري صحيح.</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الاشتقاق ثلاث مرات</div>
+            <div class="b-text"><p>أوجد $f'$ و$f''$ و$f'''$ للدالة $f(x) = 2x^4 - 3x^2 + 5x - 7$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$, &nbsp; $f''(x) = 24x^2 - 6$, &nbsp; $f'''(x) = 48x$</p>
+                <p>الثابت $-7$ يختفي عند الاشتقاق الأول، والحدّ $5x$ عند الثاني.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · أعد الكتابة أولًا</div>
+            <div class="b-text"><p>اشتق $f(x) = \dfrac{4}{x^2} + 3\sqrt{x}$.</p></div>
+            <div class="b-sol"><p>$f(x) = 4x^{-2} + 3x^{1/2}$، إذن $f'(x) = -8x^{-3} + \tfrac32 x^{-1/2}$.</p>
+                <p><span class="b-res">$f'(x) = -\dfrac{8}{x^3} + \dfrac{3}{2\sqrt{x}}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اشتق: أ) $x^7$ &nbsp; ب) $5x^3$ &nbsp; ج) $-x^4 + 2x$ &nbsp; د) $12$</p></div>
+            <div class="b-sol"><p>أ) $7x^6$ &nbsp; ب) $15x^2$ &nbsp; ج) $-4x^3 + 2$ &nbsp; د) $0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد $f'$ و$f''$ للدالة $f(x) = x^3 - 6x^2 + 9x$. احسب $f'(1)$ و$f'(3)$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9$، $f''(x) = 6x - 12$، $f'(1) = f'(3) = 0$: مماسان أفقيان.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اشتق: أ) $\dfrac{1}{x^3}$ &nbsp; ب) $6\sqrt{x}$ &nbsp; ج) $\dfrac{x^2 + 1}{x}$</p></div>
+            <div class="b-hint"><p>في ج) اقسم أولًا على $x$: $x + \tfrac1x$.</p></div>
+            <div class="b-sol"><p>أ) $-\dfrac{3}{x^4}$ &nbsp; ب) $\dfrac{3}{\sqrt{x}}$ &nbsp; ج) $1 - \dfrac{1}{x^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يتحرّك جسم وفق $s(t) = 2t^3 - 3t^2$ (بالمتر، و$t$ بالثواني). أوجد السرعة والتسارع بعد ثانيتين.</p></div>
+            <div class="b-sol"><p>$v(t) = 6t^2 - 6t$، $v(2) = 12$ م/ث؛ $a(t) = 12t - 6$، $a(2) = 18$ م/ث²</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>في أيّ النقاط يكون ميل التمثيل البياني للدالة $f(x) = x^3 - 3x$ مساويًا 9؟</p></div>
+            <div class="b-sol"><p>$3x^2 - 3 = 9$، أي $x^2 = 4$: <span class="b-res">$(2;\ 2)$ و$(-2;\ -2)$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$f(x) = x^5$: ما قيمة $f'(1)$؟</p><div class="b-sol"><p>$5x^4$ عند 1</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="f′(0) ="><p class="b-q-text">$f(x) = 2x^4 - 3x^2 + 5x - 7$: ما قيمة $f'(0)$؟</p><div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$</p></div></div>
+        <div class="b-q" data-ans="18" data-ph="f″(1) ="><p class="b-q-text">للدالة نفسها: ما قيمة $f''(1)$؟</p><div class="b-sol"><p>$24 - 6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="قاعدة السلسلة، المماس، الناظم" data-toc-k="3" data-toc-short="3 المماس">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">3</span>قاعدة السلسلة والمماس والناظم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>يمكن فكّ $f(x) = (2x + 1)^3$: $8x^3 + 12x^2 + 6x + 1$، ومشتقتها $24x^2 + 24x + 6 = 6(2x + 1)^2$. والأسرع: نشتق القوس كأنه متغيّر، $3(2x + 1)^2$، ونضرب في مشتقة القوس، 2. هذه هي <b>قاعدة السلسلة</b>.</p></div></div>
+            <div class="b-text"><p>إذا عرفنا الميل، أمكننا أن نكتب <b>المماس</b> في نقطة: المستقيم المارّ بـ$P$ وميله $f'(x_0)$. و<b>الناظم</b> يمرّ أيضًا بـ$P$ وهو عمودي على المماس. وتعرف من الصف 11: المستقيمان المتعامدان ميلاهما يحقّقان $m_1 \cdot m_2 = -1$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · قاعدة السلسلة، المماس، الناظم</div>
+                <div class="b-text">
+                    <p><b>قاعدة السلسلة:</b> $\left[(ax + b)^n\right]' = n \cdot (ax + b)^{n - 1} \cdot a$، وعمومًا «مشتقة الدالة الخارجية ضرب مشتقة الدالة الداخلية»</p>
+                    <p><b>المماس</b> في $P(x_0;\ f(x_0))$: $t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$</p>
+                    <p><b>الناظم:</b> $n(x) = -\dfrac{1}{f'(x_0)} \cdot (x - x_0) + f(x_0)$ عندما $f'(x_0) \neq 0$</p>
+                    <p><b>زاوية التقاطع مع محور $x$</b> عند صفر $x_0$: $\tan \alpha = |f'(x_0)|$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>التمثيل البياني لـf وf′:</b> تتزايد $f$ حيث $f' > 0$. والمماسات الأفقية لـ$f$ هي أصفار $f'$. وأشدّ مواضع $f$ انحدارًا نقطة قصوى لـ$f'$.</p>
+            <p class="b-note"><b>إذا كان $f'(x_0) = 0$،</b> فالمماس أفقي والناظم هو المستقيم الرأسي $x = x_0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · المماس والناظم</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب النقطة فوق التمثيل البياني. في الأسفل تظهر معادلتا المماس والناظم. متى يصير الناظم رأسيًا؟</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · قاعدة السلسلة</div>
+            <div class="b-text"><p>اشتق $f(x) = (3x - 2)^4$ واحسب $f'(1)$.</p></div>
+            <div class="b-sol"><p>الخارجية $4(\ldots)^3$، والداخلية 3: <span class="b-res">$f'(x) = 12(3x - 2)^3$</span>.</p>
+                <p>$f'(1) = 12 \cdot 1^3 = 12$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · المماس، الناظم، الزاوية</div>
+            <div class="b-text"><p>للدالة $f(x) = 0{,}5x^2 - x$ صفر عند $x_0 = 2$. اكتب معادلتي المماس والناظم، واحسب زاوية التقاطع مع محور $x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = x - 1$، $f'(2) = 1$: المماس $y = x - 2$، والناظم $y = -x + 2$.</p>
+                <p>$\tan \alpha = 1$: <span class="b-res">$\alpha = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اشتق: أ) $(2x + 5)^3$ &nbsp; ب) $(1 - x)^4$ &nbsp; ج) $\sqrt{4x + 1}$</p></div>
+            <div class="b-sol"><p>أ) $6(2x + 5)^2$ &nbsp; ب) $-4(1 - x)^3$ &nbsp; ج) $\tfrac12 (4x + 1)^{-1/2} \cdot 4 = \dfrac{2}{\sqrt{4x + 1}}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب معادلة المماس للدالة $f(x) = x^3$ في النقطة التي $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 1$, $f'(1) = 3$: $t(x) = 3(x - 1) + 1 = 3x - 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اكتب معادلة الناظم للدالة $f(x) = x^2$ عند $x_0 = 1$. أين يقطع القطع المكافئ مرة ثانية؟</p></div>
+            <div class="b-sol"><p>الميل $-\tfrac12$: $n(x) = -0{,}5x + 1{,}5$. و$x^2 = -0{,}5x + 1{,}5$ تعطي $2x^2 + x - 3 = 0$: $x = 1$ أو $x = -1{,}5$، أي $(-1{,}5;\ 2{,}25)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بأيّ زاوية يقطع التمثيل البياني للدالة $f(x) = x^2 - 4$ محور $x$؟</p></div>
+            <div class="b-sol"><p>الصفران $\pm 2$، $|f'(\pm 2)| = 4$: $\alpha = \tan^{-1} 4 \approx 76{,}0^\circ$، عند الموضعين كليهما.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>من النقطة $Q(0;\ -4)$ تُرسم مماسات للقطع المكافئ الأساسي. في أيّ النقاط تمسّه، وما معادلاتها؟</p></div>
+            <div class="b-hint"><p>اكتب المماس في النقطة المجهولة $(a;\ a^2)$ وعوّض $Q$.</p></div>
+            <div class="b-sol"><p>$t(x) = 2a(x - a) + a^2 = 2ax - a^2$. يمرّ بـ$Q$: $-a^2 = -4$، $a = \pm 2$. <span class="b-res">نقطتا التماس $(2;\ 4)$ و$(-2;\ 4)$</span>، والمماسان $y = 4x - 4$ و$y = -4x - 4$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="6" data-ph="f′(0) ="><p class="b-q-text">$f(x) = (2x + 1)^3$: ما قيمة $f'(0)$؟</p><div class="b-sol"><p>$6(2x + 1)^2$ عند 0</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">ما ميل الناظم للدالة $f(x) = x^2$ عند $x_0 = 1$؟</p><div class="b-sol"><p>$-\tfrac{1}{2}$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="درجة"><p class="b-q-text">بأيّ زاوية يقطع $f(x) = 0{,}5x^2 - x$ محور $x$ عند $x = 2$؟</p><div class="b-sol"><p>$\tan \alpha = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد $f'$ و$f''$ للدالة $f(x) = x^5 - 2x^3 + x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 5x^4 - 6x^2 + 1$, $f''(x) = 20x^3 - 12x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 2.1:</b> سيارة تكبح وفق $s(t) = 20t - 2t^2$ (بالمتر، و$t$ بالثواني). ما سرعتها في البداية؟ متى تتوقّف، وما طول مسافة الكبح؟</p></div>
+            <div class="b-sol"><p>$v(t) = 20 - 4t$: في البداية 20 م/ث = 72 كم/ساعة. $v(t) = 0$ عند $t = 5$ ث، ومسافة الكبح $s(5) = 50$ م.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>التمثيل البياني لـ$f'$ قطع مكافئ مفتوح إلى الأعلى صفراه $-1$ و$2$. أين يكون لـ$f$ نقطة عظمى، وأين نقطة صغرى؟</p></div>
+            <div class="b-sol"><p>عند $-1$ تتغيّر إشارة $f'$ من $+$ إلى $-$: نقطة عظمى. وعند $2$ من $-$ إلى $+$: نقطة صغرى.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لأيّ قيمة $a$ يمسّ المستقيم $y = 2x - 1$ التمثيل البياني للدالة $f(x) = ax^2$؟ اذكر نقطة التماس.</p></div>
+            <div class="b-hint"><p>المماسّة تعني: قيمة الدالة نفسها <b>و</b>الميل نفسه في النقطة نفسها.</p></div>
+            <div class="b-sol"><p>$2ax_0 = 2$ و$ax_0^2 = 2x_0 - 1$. من الأولى $ax_0 = 1$، وبالتعويض $x_0 = 2x_0 - 1$، أي $x_0 = 1$ و<span class="b-res">$a = 1$</span>، ونقطة التماس $(1;\ 1)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: نيوتن ضد لايبنتس" data-toc-k="X" data-toc-short="نيوتن ولايبنتس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>نيوتن ضد لايبنتس</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>طوّر إسحاق نيوتن «حساب التدفّقات» منذ عامَي 1665 و1666، لكنه لم ينشره مدة طويلة. ووصل غوتفريد فيلهلم لايبنتس مستقلًّا إلى الأفكار نفسها وطبعها أولًا: في أكتوبر 1684 في مجلة لايبزيغ «Acta Eruditorum» تحت عنوان «Nova methodus pro maximis et minimis»، أي طريقة جديدة للقيم العظمى والصغرى.</p>
+            <p>ومن ذلك نشأ واحد من أمرّ الخلافات في تاريخ العلم. ففي عام 1712 أعلن تقرير للجمعية الملكية (Royal Society) أن نيوتن هو المخترع، وقد شارك نيوتن نفسه في كتابة هذا التقرير. واليوم يُعدّ الاثنان مخترعَين لحساب التفاضل كلٌّ مستقلًّا عن الآخر. أما الرموز التي نحسب بها، $\tfrac{\mathrm{d}y}{\mathrm{d}x}$ و$\int$، فهي من لايبنتس.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> G. W. Leibniz، «Nova methodus pro maximis et minimis»، Acta Eruditorum، أكتوبر 1684، ص. 467–473؛ Royal Society، «Commercium epistolicum»، لندن 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>معدل التغيّر اللحظي</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$، ميل المماس</p></div>
+        <div><p>$x^2$: $2x_0 + h \to 2x_0$</p></div></div>
+    <div class="b-rueck"><div><h4>قاعدة القوة</h4><p>$(x^n)' = n\,x^{n-1}$، وكذلك لـ$x^{-2}$ و$x^{1/2}$</p></div>
+        <div><p>$\left(\tfrac{4}{x^2}\right)' = -\tfrac{8}{x^3}$</p></div></div>
+    <div class="b-rueck"><div><h4>العامل الثابت والمجموع</h4><p>الاشتقاق حدًّا حدًّا، والعوامل الثابتة تبقى.</p></div>
+        <div><p>$(2x^4 - 3x^2)' = 8x^3 - 6x$</p></div></div>
+    <div class="b-rueck"><div><h4>قاعدة السلسلة</h4><p>مشتقة الدالة الخارجية ضرب مشتقة الدالة الداخلية</p></div>
+        <div><p>$\left[(3x - 2)^4\right]' = 12(3x - 2)^3$</p></div></div>
+    <div class="b-rueck"><div><h4>المماس والناظم</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$، والناظم بالميل $-\tfrac{1}{f'(x_0)}$</p></div>
+        <div><p>$0{,}5x^2 - x$ عند 2: $y = x - 2$، $y = -x + 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="32" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^4$: ما قيمة $f'(2)$؟</p><div class="b-sol"><p>$4 \cdot 2^3 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="m ="><p class="b-q-text">ما ميل المماس للدالة $f(x) = x^2 + 3x$ عند $x_0 = 1$؟</p><div class="b-sol"><p>$f'(x) = 2x + 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\left[(2x + 1)^3\right]' = \ldots$</p><div class="b-mc"><button>$3(2x + 1)^2$</button><button>$6(2x + 1)^2$</button><button>$6x + 3$</button></div><div class="b-sol"><p>لا تنسَ مشتقة الداخلية 2.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="76" data-tol="0.1" data-ph="درجة"><p class="b-q-text">زاوية تقاطع $f(x) = x^2 - 4$ مع محور $x$، لأقرب درجة؟</p><div class="b-sol"><p>$\tan^{-1} 4 \approx 75{,}96^\circ$</p></div></div>
+            <div class="b-q" data-ans="50" data-ph="م"><p class="b-q-text">$s(t) = 20t - 2t^2$: ما طول مسافة الكبح؟</p><div class="b-sol"><p>التوقّف عند $t = 5$، $s(5) = 50$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">مماسات من $Q(0;\ -4)$ للدالة $y = x^2$: ما الإحداثي $x$ الموجب لإحدى نقطتي التماس؟</p><div class="b-sol"><p>$a^2 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-differenzialquotient.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">معدل التغيّر اللحظي</span><span class="b-lab-what">القاطع، المماس، الدالة المشتقة</span></span></a> <a class="b-lab" href="../../mathetestfos12-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">قواعد الاشتقاق</span><span class="b-lab-what">قاعدة القوة، العامل الثابت، المجموع</span></span></a> <a class="b-lab" href="../../mathetestfos12-kettenregel-tangente.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">قاعدة السلسلة والمماس</span><span class="b-lab-what">المماس، الناظم، زاوية التقاطع</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Fachoberschule الصف 12 · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Fachoberschule في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>

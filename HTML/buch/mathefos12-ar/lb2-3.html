@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات FOS 12 · الفصل 2.3 · دراسة الدالة | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الأصفار، التماثل، الاطّراد، النقاط القصوى ونقاط الانعطاف، المخطط الكامل. الفصل 2.3 من الكتاب المدرسي التفاعلي الرياضيات · Fachoberschule 12: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.3 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.3 · مجال التعلّم 2 · ديسمبر · يناير</p>
+            <h1>دراسة الدالة</h1>
+            <p class="b-hero-lead">أين قمّة رحلة بالدراجة، وأين أشدّ مواضعها انحدارًا، وأين ينقلب منعطف إلى اليسار إلى منعطف إلى اليمين؟ بالمشتقة الأولى والمشتقة الثانية تستطيع أن <b>تدرس تمثيلًا بيانيًا دراسة كاملة</b> دون أن تراه مسبقًا: الأصفار، والتماثل، و<b>النقاط القصوى</b>، و<b>نقاط الانعطاف</b>، خطوة بعد خطوة وفق مخطط ثابت، مع الآلة الحاسبة البيانية للتحقق.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">3 دروس</span><span class="b-chip">المخطط</span><span class="b-chip">مختبر واحد</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.25*x^4+2*x^2"]' data-labels='["f"]' data-lat="[2.6]" data-x="-3.5,3.5" data-y="-2,5" data-pts="[[-2,4],[2,4],[0,0],[-1.1547,2.2222],[1.1547,2.2222]]" data-h="240" data-aria="تمثيل بياني متماثل حول محور الصادات له نقطتان عظميان ونقطة صغرى ونقطتا انعطاف"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>إيجاد <b>الأصفار</b> مع رتبة تكرارها والتعرّف على <b>التماثل</b> من الأسس</li>
+                <li>إيجاد <b>الاطّراد</b> و<b>النقاط القصوى</b> بالشرط اللازم والشرط الكافي</li>
+                <li>حساب <b>التقعّر</b> و<b>نقاط الانعطاف</b> و<b>مماسات الانعطاف</b></li>
+                <li><b>الدراسة الكاملة</b> لكثيرة حدود والتحقق بالآلة الحاسبة البيانية</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">ما العدد الموجب الذي يحلّ $x^2 - 4 = 0$؟</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="f′(1) ="><p class="b-q-text">$f(x) = x^3 - 3x$: ما قيمة $f'(1)$؟</p><div class="b-sol"><p>$3 - 3 = 0$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="عدد"><p class="b-q-text">احسب $(-2)^4$.</p><div class="b-sol"><p>$16$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">إذا كان $f'(x) > 0$ على فترة، فإن $f$ هناك …</p><div class="b-mc"><button>متزايدة</button><button>متناقصة</button><button>ثابتة</button></div><div class="b-sol"><p>ميل المماس موجب</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">تماسّ أم تقاطع؟</div>
+            <div class="b-text"><p>ارسموا بالآلة الحاسبة البيانية $y = x - 1$ و$y = (x - 1)^2$ و$y = (x - 1)^3$ في نافذة واحدة حول $x = 1$.</p>
+                <ul><li>للتمثيلات الثلاثة كلها الصفر 1. كيف تسلك هناك؟</li><li>صوغوا قاعدة للأُس.</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">القمّة وأشدّ المواضع انحدارًا</div>
+            <div class="b-text"><p>مقطع الارتفاع لرحلة بالدراجة هو $h(x) = -5x^3 + 30x^2 + 200$ (حيث $x$ بالكيلومتر و$h$ بالمتر)، $0 \le x \le 5$.</p>
+                <ul><li>أين تقع القمّة؟ وماذا يتحقّق هناك للمماس؟</li><li>أين يكون الصعود أشدّ انحدارًا؟ وماذا يتحقّق هناك للمشتقة $h'$؟</li></ul></div>
+            <span class="b-pair">← وحدتا التعلّم 2 و3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">منعطف إلى اليسار أم إلى اليمين؟</div>
+            <div class="b-text"><p>تخيّلوا أنكم تسيرون بالدراجة على التمثيل البياني من اليسار إلى اليمين.</p>
+                <ul><li>أين يجب أن تميلوا بالمقود إلى اليسار، وأين إلى اليمين؟</li><li>في أيّ نقطة تمسكون المقود مستقيمًا للحظة؟</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر التفاضل</span><span class="b-lab-what">الدالة ومشتقاتها جنبًا إلى جنب (باللغة الألمانية)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الأصفار والتماثل" data-toc-k="1" data-toc-short="1 الأصفار">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">حصتان</span></div>
+    <h2><span class="b-no">1</span>الأصفار ورتبة التكرار والتماثل</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للدالة $f(x) = x^3 - 4x = x(x - 2)(x + 2)$ الأصفار $-2$ و$0$ و$2$، وعند كلٍّ منها تتغيّر الإشارة. وللدالة $g(x) = x^2(x - 3)$ الصفران $0$ و$3$. عند 0 يرد العامل $x$ مرتين: $g$ سالبة يسار هذا الموضع ويمينه، والتمثيل البياني <b>يمسّ</b> محور $x$ فقط.</p></div></div>
+            <div class="b-text"><p>نجد الأصفار بإخراج العامل المشترك وخاصية الضرب الصفري، أو بالقانون العام، أو بالتعويض، أو بالآلة الحاسبة البيانية. وكم مرة يرد عامل خطي، يكشفه شكل التمثيل البياني عند الصفر. ومن الأسس نرى فورًا هل التمثيل البياني متماثل.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الأصفار والتماثل</div>
+                <div class="b-text">
+                    <p><b>رتبة التكرار:</b> فردية (بسيط، ثلاثي): التمثيل البياني <b>يقطع</b> محور $x$ مع تغيّر في الإشارة. زوجية (مضاعف): <b>يمسّه</b>.</p>
+                    <p><b>متماثل محوريًا</b> حول محور $y$: أسس زوجية فقط، $f(-x) = f(x)$</p>
+                    <p><b>متماثل مركزيًا</b> حول نقطة الأصل: أسس فردية فقط، $f(-x) = -f(x)$</p>
+                    <p><b>التعويض</b> في $ax^4 + bx^2 + c = 0$: ضع $z = x^2$، وحلّ المعادلة التربيعية، ثم ارجع بـ$x = \pm\sqrt{z}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>انتبه إلى الثابت:</b> عدد مثل $+2$ يُحسب $2x^0$، أي بأُس زوجي. لذلك $x^3 + 2$ ليست متماثلة حول نقطة الأصل.</p>
+            <p class="b-note"><b>التخمين:</b> إذا كانت المعاملات أعدادًا صحيحة، فالأصفار الصحيحة قواسم للحدّ الثابت (إذا لم يكن صفرًا). بعد ذلك قسمة كثيرات الحدود أو إخراج عامل مشترك ببراعة.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الأصفار ورتبة تكرارها</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب الأصفار على المحور وغيّر رتبة تكرارها. راقب متى يقطع التمثيل البياني المحور ومتى يمسّه، وكيف يحدّد العامل $a$ الطرفين.</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · التعويض</div>
+            <div class="b-text"><p>أوجد أصفار الدالة $f(x) = x^4 - 5x^2 + 4$ وتماثلها.</p></div>
+            <div class="b-sol"><p>$z = x^2$: $z^2 - 5z + 4 = 0$، $z = 1$ أو $z = 4$.</p>
+                <p><span class="b-res">$x = \pm 1$ و$x = \pm 2$</span>، كلها بسيطة. أسس زوجية فقط: متماثل حول محور $y$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · إخراج العامل المشترك</div>
+            <div class="b-text"><p>أوجد أصفار $f(x) = 0{,}5x^3 - 2x^2 + 2x$ ورتبة تكرارها.</p></div>
+            <div class="b-sol"><p>$0{,}5x(x^2 - 4x + 4) = 0{,}5x(x - 2)^2$</p>
+                <p><span class="b-res">$x = 0$ بسيط، $x = 2$ مضاعف</span>: عند 2 يمسّ التمثيل البياني المحور. أسس مختلطة: لا تماثل.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد الأصفار مع رتبة تكرارها: أ) $x^3 - 9x$ &nbsp; ب) $x^4 - x^2$ &nbsp; ج) $(x + 1)^2(x - 4)$</p></div>
+            <div class="b-sol"><p>أ) $0$، $\pm 3$، كلها بسيطة &nbsp; ب) $0$ مضاعف، $\pm 1$ بسيطان &nbsp; ج) $-1$ مضاعف، $4$ بسيط</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ادرس التماثل: أ) $x^4 - 3x^2 + 1$ &nbsp; ب) $2x^3 - x$ &nbsp; ج) $x^3 + x^2$ &nbsp; د) $x^5 - 4x^3 + 2$</p></div>
+            <div class="b-sol"><p>أ) حول محور $y$ &nbsp; ب) حول نقطة الأصل &nbsp; ج) لا تماثل &nbsp; د) لا تماثل، بسبب الثابت 2</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حلّ $x^4 - 10x^2 + 9 = 0$.</p></div>
+            <div class="b-sol"><p>$z^2 - 10z + 9 = 0$، $z = 1$ أو $z = 9$: $x = \pm 1$، $x = \pm 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اذكر دالة من الدرجة الثالثة لها الصفر البسيط $-1$ والصفر المضاعف $2$، ويمرّ تمثيلها البياني بـ$(0;\ -4)$.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 1)(x - 2)^2$, $f(0) = 4a = -4$: $f(x) = -(x + 1)(x - 2)^2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أوجد كل أصفار $f(x) = x^3 - 3x^2 - x + 3$.</p></div>
+            <div class="b-hint"><p>أخرج عاملًا مشتركًا ببراعة من الحدّين الأولين ومن الحدّين الأخيرين، أو خمّن صفرًا بين قواسم 3.</p></div>
+            <div class="b-sol"><p>$x^2(x - 3) - (x - 3) = (x^2 - 1)(x - 3)$: <span class="b-res">$x = -1$, $x = 1$, $x = 3$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">ما أكبر صفر لـ$x^4 - 5x^2 + 4$؟</p><div class="b-sol"><p>$\pm 1$, $\pm 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">التمثيل البياني لـ$3x^4 - x^2$ …</p><div class="b-mc"><button>متماثل حول محور $y$.</button><button>متماثل حول نقطة الأصل.</button><button>غير متماثل.</button></div><div class="b-sol"><p>أسس زوجية فقط</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="رتبة التكرار"><p class="b-q-text">ما رتبة تكرار الصفر 2 للدالة $0{,}5x(x - 2)^2$؟</p><div class="b-sol"><p>مضاعف</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الاطّراد والنقاط القصوى" data-toc-k="2" data-toc-short="2 القيم القصوى">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص</span></div>
+    <h2><span class="b-no">2</span>الاطّراد والنقاط القصوى</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لرحلة الدراجة $h(x) = -5x^3 + 30x^2 + 200$ تكون $h'(x) = -15x^2 + 60x = -15x(x - 4)$. على $(0;\ 4)$ يكون $h' > 0$، فالطريق صاعد، وبعد ذلك نازل. وعند القمّة المماس أفقي: $h'(4) = 0$. وتقع القمّة بعد 4 كم على <b>ارتفاع 360 م</b>.</p></div></div>
+            <div class="b-text"><p>عند نقطة عظمى أو صغرى يكون المماس أفقيًا، أي المشتقة صفرًا. هذا <b>لازم</b>، لكنه لا يكفي: فلـ$x^3$ أيضًا مماس أفقي عند 0 ومع ذلك لا قيمة قصوى لها. وإنما يحسم <b>تغيّر إشارة</b> $f'$ أو إشارة $f''$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الاطّراد والقيم القصوى</div>
+                <div class="b-text">
+                    <p><b>الاطّراد:</b> $f'(x) > 0$ على فترة: متزايدة تمامًا؛ $f'(x) < 0$: متناقصة تمامًا</p>
+                    <p><b>الشرط اللازم:</b> $f'(x_E) = 0$</p>
+                    <p><b>الكافي:</b> تتغيّر إشارة $f'$ من $+$ إلى $-$ (نقطة عظمى) أو من $-$ إلى $+$ (نقطة صغرى)، <b>أو</b> $f''(x_E) < 0$: نقطة عظمى، $f''(x_E) > 0$: نقطة صغرى</p>
+                    <p>إذا كان $f'(x_E) = 0$ دون تغيّر في الإشارة، فالنقطة <b>نقطة سرج</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>محلية ومطلقة:</b> النقطة العظمى هي الأعلى في جوارها فقط. وعلى فترة قد تكون قيم الأطراف أكبر أو أصغر منها.</p>
+            <p class="b-note"><b>إذا كان $f''(x_E) = 0$،</b> فالمشتقة الثانية لا تقول شيئًا. عندها تحقّق من تغيّر إشارة $f'$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · النقاط القصوى بـf′ وf″</div>
+        <p class="b-help" style="margin:0 0 12px">أضف $f'$: حيث يقطع التمثيل البياني المتقطّع المحور، تقع النقاط القصوى لـ$f$. وبالمنزلقات تجد أيضًا حالات بلا نقاط قصوى.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · نقطة عظمى ونقطة صغرى</div>
+            <div class="b-text"><p>أوجد النقاط القصوى والاطّراد للدالة $f(x) = x^3 - 3x^2 - 9x + 5$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3)$, $f''(x) = 6x - 6$.</p>
+                <p>$f''(-1) = -12 < 0$: <span class="b-res">$H(-1;\ 10)$</span>؛ $f''(3) = 12 > 0$: <span class="b-res">$T(3;\ -22)$</span>. متزايدة عندما $x < -1$ وعندما $x > 3$، ومتناقصة بينهما.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · لا قيمة قصوى</div>
+            <div class="b-text"><p>هل لـ$f(x) = x^3$ قيمة قصوى عند 0؟</p></div>
+            <div class="b-sol"><p>$f'(0) = 0$، لكن $f'(x) = 3x^2 \ge 0$ في الجهتين: لا تغيّر في الإشارة.</p>
+                <p><span class="b-res">نقطة سرج $(0;\ 0)$</span>، ولا قيمة قصوى. و$f''(0) = 0$ ما كانت لتحسم هنا.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد النقطة القصوى والاطّراد للدالة $f(x) = x^2 - 6x + 5$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 6 = 0$: $x = 3$، $f''(3) = 2 > 0$: $T(3;\ -4)$. متناقصة عندما $x < 3$، ومتزايدة عندما $x > 3$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد النقاط القصوى للدالة $f(x) = -x^3 + 3x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = -3x^2 + 3 = 0$: $x = \pm 1$. $f''(x) = -6x$: $H(1;\ 2)$, $T(-1;\ -2)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد النقاط القصوى للدالة $f(x) = x^4 - 2x^2$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x(x^2 - 1)$: $x = 0$, $\pm 1$. $f''(x) = 12x^2 - 4$: $H(0;\ 0)$, $T(-1;\ -1)$, $T(1;\ -1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ادرس $f(x) = x^4 - 4x^3$ بحثًا عن نقاط قصوى. ماذا يحدث عند $x = 0$؟</p></div>
+            <div class="b-hint"><p>$f'(x) = 4x^2(x - 3)$. ما إشارة $f'$ قبيل 0 يسارًا ويمينًا؟</p></div>
+            <div class="b-sol"><p>$x = 3$: $f''(3) = 36 > 0$، $T(3;\ -27)$. وعند 0 تكون $f'$ سالبة في الجهتين: لا تغيّر في الإشارة، <span class="b-res">نقطة سرج $(0;\ 0)$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أوجد لرحلة الدراجة $h(x) = -5x^3 + 30x^2 + 200$، $0 \le x \le 5$، أعلى نقطة وأخفض نقطة في المسار.</p></div>
+            <div class="b-sol"><p>القمّة $(4;\ 360)$. قيم الطرفين $h(0) = 200$ و$h(5) = 325$. أخفض نقطة هي البداية على ارتفاع 200 م، والقيمة الصغرى المحلية عند 0 تقع على الطرف بالضبط.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">عند أيّ موضع تكون النقطة الصغرى للدالة $f(x) = x^2 - 6x + 5$؟</p><div class="b-sol"><p>$2x - 6 = 0$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="y ="><p class="b-q-text">ما الإحداثي $y$ للنقطة العظمى للدالة $x^3 - 3x^2 - 9x + 5$؟</p><div class="b-sol"><p>$f(-1) = 10$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x_0) = 0$ و$f''(x_0) > 0$. عند $x_0$ توجد …</p><div class="b-mc"><button>نقطة عظمى.</button><button>نقطة صغرى.</button><button>نقطة انعطاف.</button></div><div class="b-sol"><p>مقعّر إلى الأعلى مع مماس أفقي</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="نقاط الانعطاف والمخطط" data-toc-k="3" data-toc-short="3 نقاط الانعطاف">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">3 حصص دراسية</span></div>
+    <h2><span class="b-no">3</span>التقعّر ونقاط الانعطاف والدراسة الكاملة للدالة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في رحلة الدراجة $h''(x) = -30x + 60$. حتى $x = 2$ يكون $h'' > 0$: الميل يزداد، والطريق منعطف إلى اليسار. بعد ذلك يتناقص، فهو منعطف إلى اليمين. وعند $x = 2$ يكون الصعود أشدّ انحدارًا: $h'(2) = 60$ م لكل كم، أي 6٪. والنقطة $W(2;\ 280)$ <b>نقطة انعطاف</b>.</p></div></div>
+            <div class="b-text"><p>المشتقة الثانية تصف كيف يتغيّر الميل، وبذلك <b>التقعّر</b>. عند نقطة الانعطاف يتغيّر التقعّر، ويكون الميل هناك أكبر ما يمكن أو أصغر ما يمكن. ومن كل هذه الأجزاء معًا ينتج مخطط ثابت للدراسة كلها.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · التقعّر ونقاط الانعطاف</div>
+                <div class="b-text">
+                    <p>$f''(x) > 0$: <b>مقعّر إلى الأعلى</b>؛ $f''(x) < 0$: <b>مقعّر إلى الأسفل</b></p>
+                    <p><b>نقطة الانعطاف:</b> الشرط اللازم $f''(x_W) = 0$، والكافي تغيّر إشارة $f''$ أو $f'''(x_W) \neq 0$</p>
+                    <p><b>مماس الانعطاف:</b> المماس في نقطة الانعطاف؛ <b>نقطة السرج:</b> نقطة انعطاف مماسها أفقي</p>
+                    <p><b>المخطط:</b> 1. المجال، 2. التماثل، 3. السلوك عند اللانهاية، 4. الأصفار، 5. النقاط القصوى، 6. نقاط الانعطاف، 7. جدول القيم والتمثيل البياني</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>للتذكّر:</b> المقعّر إلى الأعلى مثل فم وجه مبتسم ($f'' > 0$)، والمقعّر إلى الأسفل مثل فم حزين ($f'' < 0$).</p>
+            <p class="b-note"><b>التحقق بالآلة الحاسبة البيانية:</b> ارسم التمثيل البياني، ودعها تحسب الأصفار والقيم القصوى. ونقاط الانعطاف نجدها قيمًا قصوى للتمثيل البياني لـ$f'$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">رسم · f وf′ وf″ بعضها فوق بعض</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = -0{,}25x^4 + 2x^2$ (بالأصفر)، و$f'$ (بالأزرق الفاتح)، و$f''$ (بالأخضر). أصفار $f'$ تقع تحت النقاط القصوى، وأصفار $f''$ تحت نقاط الانعطاف.</p>
+        <div data-widget="graph" data-fns='["-0.25*x^4+2*x^2","-(x^3)+4*x","-3*x^2+4"]' data-labels='["f","f′","f″"]' data-lat="[2.9,2.45,-1.6]" data-x="-3.2,3.2" data-y="-7,6" data-pts="[[-2,4],[2,4],[0,0],[-1.1547,2.2222],[1.1547,2.2222]]" data-h="300" data-aria="تمثيل بياني لدالة من الدرجة الرابعة مع مشتقتيها الأولى والثانية"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · الدراسة الكاملة</div>
+            <div class="b-text"><p>ادرس $f(x) = -0{,}25x^4 + 2x^2$ دراسة كاملة.</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R}$، أسس زوجية فقط: متماثل حول محور الصادات. عندما $x \to \pm\infty$ يكون $f(x) \to -\infty$. الأصفار: $x^2(2 - 0{,}25x^2) = 0$، أي $0$ مضاعف و$\pm\sqrt8 \approx \pm 2{,}83$.</p>
+                <p>$f'(x) = -x^3 + 4x$، $f''(x) = -3x^2 + 4$: $T(0;\ 0)$، $H(\pm 2;\ 4)$. $f''(x) = 0$ عند $x = \pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$، $f'''(x) = -6x \neq 0$: <span class="b-res">$W(\pm 1{,}15;\ 2{,}22)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · مماس الانعطاف</div>
+            <div class="b-text"><p>أوجد نقطة الانعطاف ومماس الانعطاف للدالة $f(x) = x^3 - 3x^2 + 2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6 = 0$: $x = 1$, $f'''(1) = 6 \neq 0$, $W(1;\ 0)$.</p>
+                <p>$f'(1) = 3 - 6 = -3$: <span class="b-res">$t(x) = -3x + 3$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ادرس تقعّر $f(x) = x^3 - 6x^2$ واذكر نقطة الانعطاف.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 12$: مقعّر إلى الأسفل عندما $x < 2$، ومقعّر إلى الأعلى عندما $x > 2$، $W(2;\ -16)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد نقطة انعطاف $f(x) = x^3 + 3x^2 - 1$.</p></div>
+            <div class="b-sol"><p>$6x + 6 = 0$: $W(-1;\ 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد نقاط انعطاف $f(x) = x^4 - 6x^2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 12 = 0$: $x = \pm 1$, $f'''(\pm 1) = \pm 24 \neq 0$: $W(-1;\ -5)$, $W(1;\ -5)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أوجد مماس الانعطاف للدالة $f(x) = -x^3 + 3x^2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = -6x + 6$: $W(1;\ 2)$, $f'(1) = 3$: $t(x) = 3x - 1$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ادرس $f(x) = x^3 - 3x^2$ دراسة كاملة وفق المخطط وارسم التمثيل البياني رسمًا تقريبيًا. تحقّق بالآلة الحاسبة البيانية.</p></div>
+            <div class="b-sol"><p>لا تماثل. $x \to -\infty$: $-\infty$، $x \to \infty$: $\infty$. الأصفار $0$ (مضاعف) و$3$. $f'(x) = 3x^2 - 6x$: $H(0;\ 0)$، $T(2;\ -4)$. $f''(x) = 6x - 6$: $W(1;\ -2)$ ومماس الانعطاف $y = -3x + 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">عند أيّ موضع تكون نقطة انعطاف $x^3 + 3x^2 - 1$؟</p><div class="b-sol"><p>$6x + 6 = 0$</p></div></div>
+        <div class="b-q" data-ans="-16" data-ph="y ="><p class="b-q-text">ما الإحداثي $y$ لنقطة انعطاف $x^3 - 6x^2$؟</p><div class="b-sol"><p>$f(2) = 8 - 24$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f''(x) < 0$ على فترة يعني: التمثيل البياني هناك …</p><div class="b-mc"><button>مقعّر إلى الأعلى.</button><button>مقعّر إلى الأسفل.</button><button>متزايد.</button></div><div class="b-sol"><p>الميل يتناقص.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد النقاط القصوى للدالة $f(x) = 2x^3 - 6x$.</p></div>
+            <div class="b-sol"><p>$6x^2 - 6 = 0$: $H(-1;\ 4)$, $T(1;\ -4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 2.2:</b> ما شدّة انحدار رحلة الدراجة $h(x) = -5x^3 + 30x^2 + 200$ في أشدّ مواضعها انحدارًا؟ اذكر الميل بالنسبة المئوية وزاويةً.</p></div>
+            <div class="b-sol"><p>نقطة الانعطاف $W(2;\ 280)$، $h'(2) = 60$ م لكل 1000 م، أي 6٪. الزاوية $\tan^{-1} 0{,}06 \approx 3{,}4^\circ$. انتبه: $x$ بالكيلومتر و$h$ بالمتر.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>علّل دون حساب: لكل كثيرة حدود من الدرجة الثالثة نقطة انعطاف واحدة بالضبط.</p></div>
+            <div class="b-sol"><p>$f''$ دالة خطية $6ax + 2b$ حيث $a \neq 0$. لها صفر واحد بالضبط، وعنده تتغيّر إشارتها.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ادرس $f(x) = x^4 - 4x^3 + 4x^2$. بيّن أولًا أن $f(x) = x^2(x - 2)^2$. حول أيّ مستقيم يتماثل التمثيل البياني؟</p></div>
+            <div class="b-sol"><p>صفران مضاعفان $0$ و$2$، إذن $T(0;\ 0)$ و$T(2;\ 0)$، وبينهما $H(1;\ 1)$. $f''(x) = 12x^2 - 24x + 8 = 0$: $x = 1 \pm \tfrac{1}{\sqrt3}$، $W(0{,}42;\ 0{,}44)$ و$W(1{,}58;\ 0{,}44)$. متماثل حول المستقيم $x = 1$، لا حول محور $y$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: فيرما" data-toc-k="X" data-toc-short="فيرما">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>القيم القصوى قبل المشتقة</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>بيير دي فيرما، رجل القانون في تولوز، وجد النقاط العظمى والصغرى نحو عام 1636، قبل خمسين سنة من طبع لايبنتس للمشتقة. ومثاله: قطعة مستقيمة طولها $b$ يجب أن تُقسم بحيث يكون حاصل ضرب الجزأين $x(b - x)$ أكبر ما يمكن.</p>
+            <p>استبدل فيرما $x$ بـ$x + e$ وجعل حاصلي الضرب «متساويين تقريبًا»: $(x + e)(b - x - e) \approx x(b - x)$. وبعد الفكّ يبقى $be - 2xe - e^2 \approx 0$. قسم على $e$ ثم حذف $e$: $b - 2x = 0$، أي $x = \tfrac{b}{2}$. وهذه، خطوة بخطوة، طريقة h والشرط $f'(x) = 0$.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> P. de Fermat، «Methodus ad disquirendam maximam et minimam»، مخطوطة نحو عام 1636؛ الترجمة الفرنسية لـP. Tannery في «Œuvres de Fermat»، المجلد الثالث، باريس 1896.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الأصفار</h4><p>رتبة التكرار الفردية تقطع، والزوجية تمسّ.</p></div>
+        <div><p>$0{,}5x(x - 2)^2$: تماسّ عند 2</p></div></div>
+    <div class="b-rueck"><div><h4>التماثل</h4><p>أسس زوجية فقط: محور $y$؛ وفردية فقط: نقطة الأصل</p></div>
+        <div><p>$x^4 - 5x^2 + 4$ متماثل حول المحور</p></div></div>
+    <div class="b-rueck"><div><h4>النقاط القصوى</h4><p>$f'(x_E) = 0$ و$f''(x_E) \neq 0$ أو تغيّر إشارة $f'$</p></div>
+        <div><p>$x^3 - 3x^2 - 9x + 5$: $H(-1;\ 10)$, $T(3;\ -22)$</p></div></div>
+    <div class="b-rueck"><div><h4>نقاط الانعطاف</h4><p>$f''(x_W) = 0$ و$f'''(x_W) \neq 0$ أو تغيّر إشارة $f''$</p></div>
+        <div><p>$x^3 - 3x^2 + 2$: $W(1;\ 0)$, $t(x) = -3x + 3$</p></div></div>
+    <div class="b-rueck"><div><h4>المخطط</h4><p>المجال، التماثل، اللانهاية، الأصفار، القيم القصوى، نقاط الانعطاف، التمثيل البياني</p></div>
+        <div><p>وفي الختام التحقق بالآلة الحاسبة البيانية.</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">ما أكبر صفر لـ$x^3 - 9x$؟</p><div class="b-sol"><p>$x(x - 3)(x + 3)$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">ما الإحداثي $y$ للنقطة العظمى للدالة $-x^3 + 3x$؟</p><div class="b-sol"><p>$H(1;\ 2)$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">التمثيل البياني لـ$x^5 - 4x^3 + 2$ …</p><div class="b-mc"><button>متماثل حول نقطة الأصل.</button><button>متماثل حول محور $y$.</button><button>غير متماثل.</button></div><div class="b-sol"><p>للثابت 2 الأُس الزوجي 0.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="360" data-ph="م"><p class="b-q-text">ما ارتفاع قمّة رحلة الدراجة $h(x) = -5x^3 + 30x^2 + 200$؟</p><div class="b-sol"><p>$h(4) = 360$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">عند أيّ موضع موجب يكون لـ$x^4 - 6x^2$ نقطة انعطاف؟</p><div class="b-sol"><p>$12x^2 - 12 = 0$</p></div></div>
+            <div class="b-q" data-ans="0,44" data-tol="0.01" data-ph="y ="><p class="b-q-text">ما الإحداثي $y$ لنقطتي انعطاف $x^4 - 4x^3 + 4x^2$، مقرّبًا إلى منزلتين عشريتين؟</p><div class="b-sol"><p>$\tfrac49 \approx 0{,}44$</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">دراسة الدالة 1</span><span class="b-lab-what">الأصفار، التماثل، القيم القصوى</span></span></a> <a class="b-lab" href="../../mathetestfos12-kurvendiskussion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">دراسة الدالة 2</span><span class="b-lab-what">التقعّر، نقاط الانعطاف، الدراسة الكاملة</span></span></a> <a class="b-lab" href="../../mathetestfos12-uebung-differenzial.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تدريب على حساب التفاضل</span><span class="b-lab-what">محطات تمرين وألغاز لختام العام</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Fachoberschule الصف 12 · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Fachoberschule في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>

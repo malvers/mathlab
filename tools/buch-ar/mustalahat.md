@@ -771,3 +771,32 @@ gewinn of FOS 12, titelbild12). The chapters take the words of ar-13 / ar-14 and
 | Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Erlös · Stück (widget gewinn) | عتبة الربح · حدّ الربح · الربح الأقصى · الإيراد · قطعة | |
 | verzinsen (widget efunktion) · jährlich … minütlich | حساب الفائدة · سنويًا، كل نصف سنة، كل ربع سنة، شهريًا، أسبوعيًا، يوميًا، كل ساعة، كل دقيقة | |
 | First · Traufe · Sparren (roof) | السنام (الحافة العليا) · الطنف (الحافة السفلى) · العارضة المائلة | lb5-2 |
+
+### ar-20 mathefos12-ar
+
+Decided in mathefos12-ar (31.12.2026, Fachoberschule 12); the sentences of GY 11/12 and GY 11 LK reused where the German is
+the same. Widget words of this book: rules only (js/buch-ar/{funktionen,numerik}.js, ar-20); efunktion, gewinn, titelbildfos12
+are ar-19's, zentralprojektion is ar-18's.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Fachoberschule (FOS) · Fachhochschulreife (FHR) · Fachhochschule | stay German, explained on the start page | «نوع من المدارس المهنية في ألمانيا للصفين 11 و12» |
+| Punkt-Richtungs-Form · Zwei-Punkte-Form · Drei-Punkte-Form | صيغة النقطة والاتجاه · صيغة النقطتين · صيغة النقاط الثلاث | |
+| Parametergleichung · Koordinatengleichung · Stützpunkt | المعادلة الوسيطية · المعادلة الإحداثية · نقطة الارتكاز | Parameter of a line/plane = الوسيط (ar-13); of a Schar = المعلَمة (round 3) |
+| Punktprobe · echt parallel · Durchstoßpunkt | اختبار الانتماء · متوازيان غير منطبقين · نقطة الاختراق | as ar-13 |
+| Lotgerade · Lotfußpunkt · Spiegelpunkt · spiegeln | المستقيم العمودي · موقع العمود · النقطة المنعكسة · اعكس | as ar-14 |
+| Kurvendiskussion · vollständige Untersuchung · Schema | دراسة الدالة · الدراسة الكاملة · المخطط | |
+| Vielfachheit (einfach, doppelt, dreifach) | رتبة التكرار (بسيط، مضاعف، ثلاثي) | the word of the ganzrational widget (ar-13 dictionary); ar-13's table says التضاعف – one of the two should win |
+| Linkskurve / Rechtskurve (on a road) · links- / rechtsgekrümmt | منعطف إلى اليسار / إلى اليمين · مقعّر إلى الأعلى / إلى الأسفل | |
+| Zahlenfolge · Glied · konvergent · divergent · Nullfolge · Testeinsetzung | متتالية عددية · حدّ · متقاربة · متباعدة · متتالية صفرية · التعويض التجريبي | |
+| Steckbrief (hero, widget title) | بطاقة الشروط; the task type: تحديد الدالة من شروطها (ar-15) | |
+| Hauptbedingung · Nebenbedingung · Zielfunktion · Randwerte | الشرط الرئيسي · الشرط الجانبي · دالة الهدف · قيم الأطراف | |
+| Kosten · Erlös · Gewinn · Fixkosten · Grenzkosten | التكاليف · الإيراد · الربح · التكاليف الثابتة · التكلفة الحدّية | |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum | عتبة الربح · حدّ الربح · أقصى ربح | |
+| abschnittsweise definiert · Übergangsstelle · knickfrei · Knick | معرّفة على فترات · موضع الانتقال · دون انكسار · انكسار | ar-15 |
+| e-Funktion · natürliche Exponentialfunktion · Exponentenvergleich | دالة e · الدالة الأسّية الطبيعية · مقارنة الأسس | |
+| begrenztes Wachstum · Schranke · Sättigung | النمو المحدود · الحدّ · التشبّع | |
+| Zentralprojektion · Fluchtpunkt · Horizont · Bildebene | الإسقاط المركزي · نقطة التلاشي · خط الأفق · مستوى الصورة | |
+| Klausur · mündliche Prüfung · Prüfungsaufgabe | الامتحان الكتابي · الامتحان الشفهي · سؤال امتحان | |
+| GTR · GeoGebra-CAS commands (Ableitung, Löse, Wenn …) | الآلة الحاسبة البيانية (GTR once) · the German commands stay in `<code>`, explained once in brackets | the pupils use the German GeoGebra in class |
+| N · kN · J · kJ · m/s · km/h · °C/h · mg/l | نيوتن · كيلونيوتن · جول · كيلوجول · م/ث · كم/ساعة · °س/ساعة · مغ/ل | units written after the formula |

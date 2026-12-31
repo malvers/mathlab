@@ -293,6 +293,11 @@ window.BuchAR && BuchAR.add('funktionen', {
         // (end ar-16)
 
         // book ar-20 mathefos12-ar:
+        // ganzrational (FOS 12 lb2-3): the summary line "$f(x) = …$ · Grad $4$ · $f(0) = -3$" - next to Arabic-Indic digits the
+        // middle dot reads like a zero, so both separators become «،» (before the ar-13 phrase '$ · Grad $'); the arrow of the
+        // list points in the reading direction of a right-to-left line (ar-13 writes «رتبة التكرار 2 ← …» already, this is the safety net)
+        [/\$ · Grad \$(\d+)\$ · \$f\(0\) = /g, (m, n) => '$، الدرجة $' + n + '$، $f(0) = '],
+        [/(رتبة التكرار \d+) → /g, '$1 ← '],
         // (end ar-20)
 
         // book ar-22 mathe12lk-ar:
