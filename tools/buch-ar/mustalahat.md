@@ -665,3 +665,35 @@ of mathegy11-ar (ar-13) translates the same gy11 words – where both books meet
 | Bernoulli-Experiment / -Kette · Treffer / Niete · kumuliert · Summenzeichen | تجربة / سلسلة برنولي · نجاح / إخفاق · تراكمي · رمز المجموع | |
 | Galtonbrett · Nagelreihe · Fach | لوح غالتون · صف المسامير · خانة | ar-7 |
 | P(\text{…}) with German words in the chapter TeX | written in words outside the formula («احتمال أن …») or with a letter ($P(R)$, R: …) | Arabic inside KaTeX turns it round |
+
+### ar-17 mathefos11-ar
+
+Decided in mathefos11-ar (31.12.2026, Fachoberschule 11); widget words in js/buch-ar/{finanz,stochastik,zahlen}.js (ar-17). Chapter
+parts as the merged books (تمهيد، استكشاف، الدرس، ملخّص، اختبار); "Ausblicke" (the last chapter) = آفاق.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Fachoberschule · Fachhochschulreife · Fachhochschule | stay German, explained once on the start page (نوع من المدارس المهنية … جامعات العلوم التطبيقية) | |
+| Zahlenbereich · Betrag · Mengensymbole · Widerspruchsbeweis | مجموعة الأعداد · القيمة المطلقة · رموز المجموعات · البرهان بالتناقض | §2 |
+| Mehrwertsteuer · netto / brutto · Prozentpunkt | ضريبة القيمة المضافة · السعر الصافي / السعر الإجمالي · نقطة مئوية | |
+| Definitions- / Wertebereich · senkrechter Test · Wertetabelle | المجال · المدى · الاختبار الرأسي · جدول القيم | §5 |
+| Anstieg · Achsenabschnitt · Steigungswinkel · Punkt-Steigungs-Form · Fixkosten / variable Kosten | الميل · المقطع الصادي · زاوية الميل · صيغة النقطة والميل · التكاليف الثابتة / المتغيّرة | |
+| GTR · Regressionsgerade | الآلة الحاسبة البيانية (GTR) · مستقيم الانحدار | |
+| Äquivalenzumformung · Grundmenge · Scheinlösung · Bruchgleichung | تحويل مكافئ · المجموعة الأساسية · حل دخيل · معادلة كسرية | |
+| Gleichsetzungs- · Einsetzungs- · Additionsverfahren · Geradenschar · orthogonal | طريقة المساواة · طريقة التعويض · طريقة الحذف بالجمع · عائلة مستقيمات · متعامدان | §3 |
+| Normalform x²+px+q · allgemeine Form · Satz von Vieta · Nullproduktsatz | الصيغة العامة · الصيغة القياسية · مبرهنة فييت · خاصية حاصل الضرب الصفري | as ar-10 |
+| Linearfaktorform · Funktionenschar · Fallunterscheidung · berühren / Berührpunkt · Kettenlinie | صيغة العوامل الخطية · عائلة دوال · دراسة الحالات · يمسّ / نقطة التماس · المنحنى السلسلي | |
+| ganzrational · Grad · Leitkoeffizient · Absolutglied · Vielfachheit · Substitution | كثيرة الحدود · الدرجة · المعامل الرئيسي · الحد الثابت · التضاعف · التعويض | as ar-13 |
+| Ergebnismenge · Ereignismenge · Pasch · Reißzwecke | فضاء العيّنة · مجموعة الأحداث · رمية مزدوجة · دبّوس الرسم | |
+| Additionssatz · unvereinbar · Regeln von de Morgan | مبرهنة الجمع · متنافيان · قانونا دي مورغان | |
+| Multiplikationsregel · Pfadmultiplikation / -addition · mit / ohne Zurücklegen | قاعدة الضرب · الضرب على المسار / جمع المسارات · مع الإرجاع / دون إرجاع | |
+| Reihen- / Parallelschaltung · Prüfgerät · aussortieren | التوصيل على التوالي / على التوازي · جهاز الفحص · يستبعد | |
+| Zählprinzip · Permutation · Variation · Kombination · Fakultät · Urnenmodell | مبدأ العدّ · التبديل · الترتيب · التوفيق · المضروب · نموذج الصندوق | §7 |
+| Lotto „6 aus 49“ · Superzahl | اليانصيب «6 من 49» · الرقم الإضافي (Superzahl) | |
+| Zinseszins · Aufzinsungsfaktor · Barwert · effektiver Jahreszins · Skonto · Dispozins | الفائدة المركّبة · معامل التراكم · القيمة الحالية · معدل الفائدة السنوي الفعلي · خصم الدفع النقدي · فائدة السحب على المكشوف | |
+| Sparplan · Ratentilgung · Annuitätentilgung · Annuität · Tilgungsplan · Restschuld | خطة ادّخار · السداد المتساوي لأصل الدين · السداد بقسط سنوي ثابت · القسط السنوي الثابت · جدول السداد · الدين المتبقّي | as ar-11 (tilgung) |
+| Tabellenkalkulation | برنامج جداول البيانات | |
+| Realteil · Imaginärteil · konjugiert · Gaußsche Zahlenebene | الجزء الحقيقي · الجزء التخيّلي · المرافق · مستوى غاوس | |
+| Schaltalgebra · Schaltung · Schalter · Wahrheitstafel | جبر الدارات (الجبر البولياني) · الدارة · المفتاح · جدول الصواب | دارة as ar-10 ('Wechselschaltung' = دارة التبديل) |
+| UND · ODER · NICHT · Konjunktion · Disjunktion · Negation · Öffner · Halbaddierer | «و» · «أو» · «ليس» · الوصل · الفصل · النفي · مفتاح فاتح · نصف الجامع | |
+| Sensitivität · Spezifität · krank / gesund | الحساسية · النوعية · مريض / سليم | widget schnelltest (ar-17) |
