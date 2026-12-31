@@ -36,6 +36,7 @@ PACKAGES = {
     'three-0.128.0': ('https://cdn.jsdelivr.net/npm/three@0.128.0/', 'build/', 'LICENSE', ['examples/']),
     'three-0.149.0': ('https://cdn.jsdelivr.net/npm/three@0.149.0/', 'build/', 'LICENSE'),
     'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE', ['examples/']),
+    'three-0.180.0': ('https://cdn.jsdelivr.net/npm/three@0.180.0/', 'build/', 'LICENSE', ['examples/']),
     'pagedjs-0.4.3': ('https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/', 'dist/', 'LICENSE.md'),
     'three-globe-2.27.0': ('https://cdn.jsdelivr.net/npm/three-globe@2.27.0/', 'dist/', 'LICENSE', ['example/']),
     'globe.gl-2.30.0': ('https://cdn.jsdelivr.net/npm/globe.gl@2.30.0/', 'dist/', 'LICENSE'),
@@ -45,6 +46,7 @@ PACKAGES = {
     'tfjs-4.20.0': ('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/', 'dist/',
                     'https://cdn.jsdelivr.net/gh/tensorflow/tfjs@tfjs-v4.20.0/LICENSE'),
     'html2canvas-1.4.1': ('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/', 'dist/', 'LICENSE'),
+    'talkinghead-1.7.0': ('https://cdn.jsdelivr.net/npm/@met4citizen/talkinghead@1.7.0/', 'modules/', 'LICENSE'),
 }
 
 

@@ -60,6 +60,10 @@ SOURCES = [
     (r'unpkg\.com/satellite\.js@5\.0\.0/dist/', 'satellite.js-5.0.0', False),
     (r'cdnjs\.cloudflare\.com/ajax/libs/pako/2\.1\.0/', 'pako-2.1.0', False),   # = npm dist/
     (r'unpkg\.com/camera-controls@3\.1\.2/dist/', 'camera-controls-3.1.2', True),
+    (r'cdn\.jsdelivr\.net/npm/three@0\.180\.0/build/', 'three-0.180.0', True),
+    (r'cdn\.jsdelivr\.net/npm/three@0\.180\.0/(?=examples/)', 'three-0.180.0', True),
+    # GitHub range 1.7 = tag 1.7.0 (31.12.2026); its modules/ are byte-identical to npm @met4citizen/talkinghead 1.7.0
+    (r'cdn\.jsdelivr\.net/gh/met4citizen/TalkingHead@1\.7/modules/', 'talkinghead-1.7.0', True),
     # tfjs 4.20.0 and html2canvas 1.4.1 are in vendor/ as well, but only ann, gravitation and morpheus/equationocr
     # point at them so far (by hand, 31.12.2026): numberrecognition.html and morpheus/morph.html were not part of
     # that job. To switch those two too, add these rules and run this:
