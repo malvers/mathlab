@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات OS 8 · الفصل 2.3 · أنظمة المعادلات الخطية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="الحل البياني والحل الجبري، قابلية الحل، مقارنة التعرفات والأسعار. الفصل 2.3 من الكتاب المدرسي التفاعلي الرياضيات · Oberschule 8: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · OBERSCHULE 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.3 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.3 · مجال التعلّم 2 · نوفمبر · ديسمبر</p>
+            <h1>أنظمة المعادلات الخطية</h1>
+            <p class="b-hero-lead">مجموعة تدفع في السينما 41 يورو ثمنًا لتذكرتين عاديتين و3 تذاكر مخفّضة، ومجموعة أخرى تدفع 47 يورو ثمنًا لـ4 تذاكر عادية وتذكرة مخفّضة واحدة. كم ثمن التذكرة؟
+                هنا مجهولان وشرطان: <b>نظام معادلات خطية</b>. تحله بيانيًا كنقطة تقاطع مستقيمين،
+                وجبريًا بثلاث طرق. وفي النهاية تعرف متى تصبح هذه التعرفة أو تلك مربحة للهاتف المحمول أو الكهرباء أو السيارة.</p>
+            <div class="b-chips"><span class="b-chip">10 حصص دراسية</span><span class="b-chip">3 دروس</span><span class="b-chip">مختبر واحد</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x+1","-0.5*x+4"]' data-labels='["I","II"]' data-lat="[3.6,-3.4]" data-pts="[[2,3]]" data-x="-4,6" data-y="-2,6" data-h="240" data-aria="مستقيمان يتقاطعان في النقطة (2; 3)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ماذا تتعلّم في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تكتب مواقف من الحياة فيها مجهولان في صورة <b>نظام معادلات</b></li>
+                <li>أن تحل أنظمة المعادلات <b>بيانيًا</b> وتتحقق من الحل بالتعويض</li>
+                <li>أن تحلها جبريًا بطريقة <b>المساواة</b> وطريقة <b>التعويض</b> وطريقة <b>الحذف بالجمع</b></li>
+                <li>أن تعرف هل يوجد حل واحد فقط أم لا حل أم عدد لا نهائي من الحلول، وأن <b>تقارن التعرفات</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">استعداد: هل تعرف هذا من قبل؟</div>
+            <div class="b-q" data-ans="2" data-ph="عدد"><p class="b-q-text">أعد ترتيب $2x + y = 7$ بالنسبة إلى $y$: $y = 7 - \square\, x$. ما العدد الذي يوضع في المربع؟</p><div class="b-sol"><p>$y = 7 - 2x$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">حل $3x - 4 = x + 6$.</p><div class="b-sol"><p>$2x = 10$، $x = 5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">هل تقع النقطة $(2;\ 3)$ على المستقيم $y = 2x - 1$؟</p><div class="b-mc"><button>نعم</button><button>لا</button></div><div class="b-sol"><p>$2 \cdot 2 - 1 = 3$: نعم.</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">عوّض $x = 4$ في $y = 0{,}5x + 1$.</p><div class="b-sol"><p>$y = 2 + 1 = 3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">شمعتان</div>
+            <div class="b-text"><p>ارتفاع الشمعة A ‏24 سم ويحترق منها 3 سم كل ساعة، وارتفاع الشمعة B ‏18 سم ويحترق منها 1,5 سم كل ساعة.</p>
+                <ul><li>ارسموا التمثيلين البيانيين زمن ← ارتفاع في مستوى إحداثي واحد.</li><li>ماذا تعني النقطة التي يتقاطع فيها المستقيمان؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">تذاكر السينما</div>
+            <div class="b-text"><p>تذكرتان عاديتان و3 تذاكر مخفّضة بـ41 يورو، و4 تذاكر عادية وتذكرة مخفّضة واحدة بـ47 يورو.</p>
+                <ul><li>جرّبوا أسعارًا، مثلًا بجدول. كيف تجدون الحل أسرع؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">أي تعرفة أربح؟</div>
+            <div class="b-text"><p>ابحثوا عن تعرفتين لكل منهما سعر أساسي ثابت وسعر لكل وحدة، مثلًا للكهرباء أو لمشاركة السيارات.</p>
+                <ul><li>لمن تكون كل تعرفة أرخص؟ هل يوجد حدّ فاصل؟</li></ul></div>
+            <span class="b-pair">الدرس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="الحل البياني" data-toc-k="1" data-toc-short="1 بيانيًا">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">4 حصص دراسية</span></div>
+    <h2><span class="b-no">1</span>حل أنظمة المعادلات بيانيًا</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>للشمعتين: I: $y = -3x + 24$ وII: $y = -1{,}5x + 18$. يتقاطع المستقيمان في النقطة $(4;\ 12)$.
+                بعد 4 ساعات يصبح ارتفاع الشمعتين 12 سم. الزوج العددي $(4;\ 12)$ يحقّق المعادلتين معًا.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · نظام المعادلات الخطية</div>
+                <div class="b-text">
+                    <p>معادلتان خطيتان بمتغيّرين $x$ و$y$ تكوّنان <b>نظام معادلات خطية</b>. و<b>الحل</b> زوج عددي $(x;\ y)$ يحقّق المعادلتين <b>كلتيهما</b>.</p>
+                    <p>كل معادلة تصف مستقيمًا. والحل هو <b>نقطة تقاطعهما</b>.</p>
+                    <ol>
+                        <li>أعد ترتيب المعادلتين بالنسبة إلى $y$.</li>
+                        <li>ارسم المستقيمين.</li>
+                        <li>اقرأ نقطة التقاطع.</li>
+                        <li><b>تحقّق</b> بالتعويض في المعادلتين.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>حدود الرسم:</b> القراءة دقيقة بقدر دقة الرسم فقط. والقيم غير الصحيحة مثل $(1{,}4;\ 2{,}7)$ لا نجدها بثقة إلا حسابيًا.</p>
+            <p class="b-note"><b>طريقة الكتابة:</b> I وII ترقّمان المعادلتين. ونكتب مجموعة الحل $L = \{(2;\ 3)\}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · إلى نقطة التقاطع في ثلاث خطوات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر نظام معادلات وتقدّم خطوةً بعد خطوة. النظامان 4 و5 في الأداة حالتان خاصتان: ماذا يحدث فيهما؟</p>
+        <div data-widget="lgsgrafos8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · الحل البياني</div>
+            <div class="b-text"><p>حل I: $x + y = 5$ وII: $2x - y = 1$ بيانيًا.</p></div>
+            <div class="b-sol"><p>نعيد الترتيب: I: $y = -x + 5$، II: $y = 2x - 1$. يتقاطع المستقيمان في $(2;\ 3)$.</p>
+                <p>التحقق: I: $2 + 3 = 5$ ✓، II: $4 - 3 = 1$ ✓</p>
+                <p><span class="b-res">$L = \{(2;\ 3)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · رؤوس وأرجل</div>
+            <div class="b-text"><p>في مزرعة دجاج وأرانب، مجموع رؤوسها 12 ومجموع أرجلها 34. كم حيوانًا من كل نوع؟</p></div>
+            <div class="b-sol"><p>$x$ دجاجة، و$y$ أرنبًا: I: $x + y = 12$، II: $2x + 4y = 34$. بعد إعادة الترتيب: $y = -x + 12$ و$y = -0{,}5x + 8{,}5$. نقطة التقاطع $(7;\ 5)$.</p>
+                <p><span class="b-res">7 دجاجات و5 أرانب.</span> التحقق: $7 + 5 = 12$ و$14 + 20 = 34$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حل بيانيًا وتحقّق. أ) I: $y = x + 1$، II: $y = -x + 5$ &nbsp; ب) I: $y = 2x - 4$، II: $y = -0{,}5x + 1$ &nbsp; ج) I: $y = 3x$، II: $y = x - 4$</p></div>
+            <div class="b-sol"><p>أ) $(2;\ 3)$ &nbsp; ب) $(2;\ 0)$ &nbsp; ج) $(-2;\ -6)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>هل $(3;\ -1)$ حل؟ أ) I: $x + y = 2$، II: $x - y = 4$ &nbsp; ب) I: $2x + y = 5$، II: $x + 3y = 1$</p></div>
+            <div class="b-sol"><p>أ) $3 - 1 = 2$ ✓ و$3 + 1 = 4$ ✓: نعم. &nbsp; ب) $6 - 1 = 5$ ✓، لكن $3 - 3 = 0 \neq 1$: لا.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>أعد ترتيب المعادلتين بالنسبة إلى $y$ وحل بيانيًا: I: $2x + y = 6$، II: $x - y = 3$.</p></div>
+            <div class="b-sol"><p>I: $y = -2x + 6$، II: $y = x - 3$. نقطة التقاطع $(3;\ 0)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ارتفاع الشمعة A ‏20 سم ويحترق منها 2 سم كل ساعة، وارتفاع الشمعة B ‏14 سم ويحترق منها 1 سم كل ساعة. متى يتساوى ارتفاعاهما؟ حل بيانيًا.</p></div>
+            <div class="b-sol"><p>I: $y = -2x + 20$، II: $y = -x + 14$. نقطة التقاطع $(6;\ 8)$: بعد 6 ساعات، وارتفاع كل منهما 8 سم.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>اخترع نظام معادلات حله $(-1;\ 4)$. اشرح كيف فعلت ذلك.</p></div>
+            <div class="b-sol"><p>مثلًا I: $x + y = 3$ وII: $2x + y = 2$. نختار الطرفين الأيسرين بحرية، ونحسب الطرفين الأيمنين بالتعويض $x = -1$ و$y = 4$. ويجب أن يختلف الميلان.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">I: $y = x + 2$، II: $y = -2x + 8$. ما الإحداثي السيني لنقطة التقاطع؟</p><div class="b-sol"><p>$x + 2 = -2x + 8$، $x = 2$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">وما إحداثيها الصادي؟</p><div class="b-sol"><p>$y = 2 + 2 = 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">هل $(1;\ 2)$ حل للنظام I: $x + y = 3$، II: $3x - y = 2$؟</p><div class="b-mc"><button>نعم</button><button>لا</button></div><div class="b-sol"><p>I صحيحة، لكن II: $3 - 2 = 1 \neq 2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الحل الجبري" data-toc-k="2" data-toc-short="2 جبريًا">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>حل أنظمة المعادلات جبريًا</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>لتذاكر السينما: I: $2x + 3y = 41$ وII: $4x + y = 47$. في الرسم تقع نقطة التقاطع في مكان ما قرب $(10;\ 7)$.
+                أما هل السعران 10 يورو و7 يورو بالضبط، فلا يبيّنه إلا الحساب. وهدف كل طريقة: معادلة فيها متغيّر واحد فقط.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · ثلاث طرق</div>
+                <div class="b-text">
+                    <p><b>طريقة المساواة:</b> أعد ترتيب المعادلتين بالنسبة إلى المتغيّر نفسه، وساوِ بين المقدارين.</p>
+                    <p><b>طريقة التعويض:</b> أعد ترتيب إحدى المعادلتين بالنسبة إلى أحد المتغيّرين، وعوّض المقدار في المعادلة الأخرى.</p>
+                    <p><b>طريقة الحذف بالجمع:</b> اضرب المعادلتين في أعداد بحيث يقف أمام أحد المتغيّرين عددان متعاكسان. وعند الجمع يختفي هذا المتغيّر.</p>
+                    <p>بعد ذلك احسب المتغيّر الثاني بالتعويض، و<b>تحقّق</b> في المعادلتين، واكتب مجموعة الحل.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>أي طريقة؟</b> المساواة إذا كانت المعادلتان على الصورة $y = \ldots$ أصلًا. التعويض إذا كان أحد المتغيّرين وحده في طرف. الجمع إذا كانت الأعداد مناسبة أصلًا. والطرق الثلاث تعطي الحل نفسه.</p>
+            <p class="b-note"><b>الأقواس عند التعويض:</b> المقدار كله يوضع بين قوسين: $2x + 3 \cdot (47 - 4x)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · الحساب خطوةً بعد خطوة</div>
+        <p class="b-help" style="margin:0 0 12px">اختر طريقة واعرض الحل خطوةً بعد خطوة. وبضغطة زر تحصل على تمرين جديد.</p>
+        <div data-widget="lgs8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · طريقة المساواة</div>
+            <div class="b-text"><p>حل I: $y = 3x - 5$، II: $y = -x + 7$.</p></div>
+            <div class="b-sol"><p>$3x - 5 = -x + 7$، أي $4x = 12$ و$x = 3$. في I: $y = 9 - 5 = 4$.</p>
+                <p>التحقق في II: $-3 + 7 = 4$ ✓</p>
+                <p><span class="b-res">$L = \{(3;\ 4)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · طريقة التعويض</div>
+            <div class="b-text"><p>حل مسألة تذاكر السينما: I: $2x + 3y = 41$، II: $4x + y = 47$.</p></div>
+            <div class="b-sol"><p>II بالنسبة إلى $y$: $y = 47 - 4x$. في I: $2x + 3 \cdot (47 - 4x) = 41$، أي $2x + 141 - 12x = 41$، $-10x = -100$، $x = 10$.</p>
+                <p>$y = 47 - 40 = 7$. التحقق في I: $20 + 21 = 41$ ✓</p>
+                <p><span class="b-res">ثمن التذكرة العادية 10 يورو، والمخفّضة 7 يورو.</span></p></div>
+        </div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · طريقة الحذف بالجمع</div>
+            <div class="b-text"><p>حل I: $3x + 2y = 16$، II: $5x - 2y = 8$.</p></div>
+            <div class="b-sol"><p>أمام $y$ يقف أصلًا $+2$ و$-2$. I + II: $8x = 24$، أي $x = 3$. في I: $9 + 2y = 16$، $y = 3{,}5$.</p>
+                <p>التحقق في II: $15 - 7 = 8$ ✓</p>
+                <p><span class="b-res">$L = \{(3;\ 3{,}5)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · الضرب أولًا ثم الجمع</div>
+            <div class="b-text"><p>حل I: $2x + 3y = 12$، II: $3x - 2y = 5$.</p></div>
+            <div class="b-sol"><p>I $\cdot 2$: $4x + 6y = 24$، II $\cdot 3$: $9x - 6y = 15$. بالجمع: $13x = 39$، $x = 3$. في I: $6 + 3y = 12$، $y = 2$.</p>
+                <p>التحقق في II: $9 - 4 = 5$ ✓</p>
+                <p><span class="b-res">$L = \{(3;\ 2)\}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حل بطريقة المساواة. أ) I: $y = 2x + 1$، II: $y = 4x - 3$ &nbsp; ب) I: $y = -x + 6$، II: $y = 0{,}5x$</p></div>
+            <div class="b-sol"><p>أ) $2x + 1 = 4x - 3$، $x = 2$، $y = 5$ &nbsp; ب) $-x + 6 = 0{,}5x$، $x = 4$، $y = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حل بطريقة التعويض. أ) I: $y = 3x$، II: $x + y = 12$ &nbsp; ب) I: $x = 2y - 1$، II: $3x + y = 18$</p></div>
+            <div class="b-sol"><p>أ) $x + 3x = 12$، $x = 3$، $y = 9$ &nbsp; ب) $3 \cdot (2y - 1) + y = 18$، $7y = 21$، $y = 3$، $x = 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حل بطريقة الحذف بالجمع. أ) I: $x + y = 10$، II: $x - y = 4$ &nbsp; ب) I: $2x + 5y = 1$، II: $2x + y = 9$ &nbsp; ج) I: $4x + 3y = 25$، II: $2x - y = 5$</p></div>
+            <div class="b-sol"><p>أ) $2x = 14$، $x = 7$، $y = 3$ &nbsp; ب) I − II: $4y = -8$، $y = -2$، $x = 5{,}5$ &nbsp; ج) II $\cdot 3$ ثم الجمع: $10x = 40$، $x = 4$، $y = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اختر طريقة مناسبة: I: $y = 5 - 2x$، II: $3x - 2y = 4$.</p></div>
+            <div class="b-sol"><p>التعويض: $3x - 2 \cdot (5 - 2x) = 4$، $7x - 10 = 4$، $x = 2$، $y = 1$. $L = \{(2;\ 1)\}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>مجموع عددين 50، والفرق بينهما 14. اكتب نظام معادلات وأوجد العددين.</p></div>
+            <div class="b-sol"><p>I: $x + y = 50$، II: $x - y = 14$. بالجمع: $2x = 64$، $x = 32$، $y = 18$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">I: $y = 2x$، II: $x + y = 9$. كم يساوي $x$؟</p><div class="b-sol"><p>$3x = 9$، $x = 3$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">I: $x + y = 8$، II: $x - y = 2$. كم يساوي $x$؟</p><div class="b-sol"><p>$2x = 10$، $x = 5$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="y ="><p class="b-q-text">I: $2x + y = 7$، II: $3x - y = 8$. كم يساوي $y$؟</p><div class="b-sol"><p>بالجمع: $5x = 15$، $x = 3$، ثم $y = 7 - 6 = 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="قابلية الحل ومقارنة التعرفات" data-toc-k="3" data-toc-short="3 التعرفات">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">حصتان دراسيتان</span></div>
+    <h2><span class="b-no">3</span>قابلية الحل ومقارنة التعرفات</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>التعرفة A تكلّف 4,99 يورو في الشهر و0,09 يورو لكل دقيقة، والتعرفة B تكلّف 9,99 يورو و0,04 يورو لكل دقيقة. من يتصل قليلًا تناسبه A أكثر،
+                ومن يتصل كثيرًا تناسبه B. والحدّ الفاصل هو نقطة تقاطع مستقيمي التكلفة.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · كم حلًّا؟</div>
+                <div class="b-text">
+                    <p><b>حل واحد فقط:</b> ميلان مختلفان، والمستقيمان يتقاطعان.</p>
+                    <p><b>لا حل:</b> الميل نفسه ومقطعان صاديان مختلفان، والمستقيمان متوازيان. وعند الحساب تنتج عبارة خاطئة مثل $0 = 3$.</p>
+                    <p><b>عدد لا نهائي من الحلول:</b> المعادلتان تصفان المستقيم نفسه. وعند الحساب تنتج عبارة صحيحة مثل $0 = 0$.</p>
+                    <p><b>مقارنة التعرفات:</b> اكتب تكاليف التعرفتين دالتين خطيتين وساوِ بينهما. ونقطة التقاطع تبيّن متى تصبح التعرفة الأخرى أربح.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>أعد الترتيب أولًا:</b> $2x + y = 3$ و$4x + 2y = 6$ تبدوان مختلفتين، لكنهما تصفان المستقيم نفسه $y = -2x + 3$.</p>
+            <p class="b-note"><b>ليس السعر وحده:</b> في العقود الحقيقية تهم أيضًا مدة العقد ومهلة الإلغاء والإضافات. والحساب يبيّن التكاليف فقط.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · متى تصبح كل تعرفة أربح؟</div>
+        <p class="b-help" style="margin:0 0 12px">اختر مثالًا وحرّك الأسعار. النقطة البيضاء تبيّن أين تتساوى تكلفة التعرفتين.</p>
+        <div data-widget="tarifos8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 7 · لا حل أم عدد لا نهائي؟</div>
+            <div class="b-text"><p>أ) I: $y = 2x + 1$، II: $4x - 2y = 6$ &nbsp; ب) I: $x + 2y = 4$، II: $3x + 6y = 12$</p></div>
+            <div class="b-sol"><p>أ) II بعد إعادة الترتيب: $y = 2x - 3$. الميل نفسه و$n$ مختلف: متوازيان. وحسابيًا: $4x - 2 \cdot (2x + 1) = 6$ تعطي $-2 = 6$.</p>
+                <p>ب) II ثلاثة أمثال I: المستقيم نفسه.</p>
+                <p><span class="b-res">أ) لا حل، ب) عدد لا نهائي من الحلول</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 8 · تعرفتان للهاتف المحمول</div>
+            <div class="b-text"><p>ابتداءً من كم دقيقة في الشهر تصبح التعرفة B أرخص من التعرفة A؟</p></div>
+            <div class="b-sol"><p>A: $y = 0{,}09x + 4{,}99$، B: $y = 0{,}04x + 9{,}99$. المساواة: $0{,}05x = 5$، $x = 100$. عند 100 دقيقة تكلّف كلتاهما 13,99 يورو.</p>
+                <p><span class="b-res">حتى 100 دقيقة تكون A أرخص، وبعدها B.</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>كم حلًّا لنظام المعادلات؟ أ) I: $y = 3x - 2$، II: $y = 3x + 1$ &nbsp; ب) I: $y = -x + 4$، II: $y = x$ &nbsp; ج) I: $2x - y = 1$، II: $6x - 3y = 3$</p></div>
+            <div class="b-sol"><p>أ) لا حل (متوازيان) &nbsp; ب) حل واحد فقط: $(2;\ 2)$ &nbsp; ج) عدد لا نهائي (II ثلاثة أمثال I)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>النادي الرياضي A يطلب 30 يورو رسم تسجيل و25 يورو في الشهر، والنادي B يطلب 32 يورو في الشهر فقط. ابتداءً من أي شهر يصبح A أرخص إجمالًا؟</p></div>
+            <div class="b-sol"><p>$30 + 25x = 32x$ تعطي $x = \tfrac{30}{7} \approx 4{,}3$. بعد 4 أشهر يبقى B أرخص (128 يورو مقابل 130 يورو)، وبعد 5 أشهر يصبح A أرخص (155 يورو مقابل 160 يورو). ابتداءً من الشهر الخامس.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تعرفة الكهرباء A: سعر أساسي 100 يورو في السنة و0,38 يورو لكل كيلوواط ساعة. التعرفة B: ‏160 يورو و0,34 يورو لكل كيلوواط ساعة. تستهلك أسرة 2500 كيلوواط ساعة في السنة. أي التعرفتين أرخص؟ وابتداءً من أي استهلاك تصبح B أربح؟</p></div>
+            <div class="b-sol"><p>A: $100 + 950 = 1050$ يورو، B: $160 + 850 = 1010$ يورو. B أرخص. المساواة: $0{,}04x = 60$، $x = 1500$. ابتداءً من 1500 كيلوواط ساعة تصبح B أربح.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>مشاركة السيارات تكلّف 0,39 يورو لكل كم. وسيارة مستأجرة تكلّف 29 يورو في اليوم و0,19 يورو لكل كم. ابتداءً من أي مسافة في اليوم تصبح السيارة المستأجرة أربح؟</p></div>
+            <div class="b-sol"><p>$0{,}39x = 29 + 0{,}19x$، $0{,}2x = 29$، $x = 145$. ابتداءً من 145 كم تصبح السيارة المستأجرة أرخص.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>لدينا I: $2x + 3y = 6$ وII: $4x + 6y = c$. لأي عدد $c$ يوجد عدد لا نهائي من الحلول، ولأيها لا حل؟ هل يمكن أن يوجد حل واحد فقط؟</p></div>
+            <div class="b-sol"><p>عندما $c = 12$ تكون II ضعف I: عدد لا نهائي من الحلول. ولكل $c$ آخر يكون المستقيمان متوازيين: لا حل. ولا يوجد حل واحد فقط أبدًا، لأن ميل المستقيمين كليهما $-\tfrac{2}{3}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">كم حلًّا للنظام I: $y = -2x + 5$، II: $y = -2x - 1$؟</p><div class="b-mc"><button>لا حل</button><button>حل واحد فقط</button><button>عدد لا نهائي</button></div><div class="b-sol"><p>الميل نفسه ومقطعان مختلفان: متوازيان.</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="وحدات"><p class="b-q-text">التعرفة A: ‏10 يورو و0,20 يورو لكل وحدة. التعرفة B: ‏25 يورو و0,05 يورو لكل وحدة. عند كم وحدة تتساوى تكلفتهما؟</p><div class="b-sol"><p>$0{,}15x = 15$، $x = 100$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">عند الحل ينتج $0 = 0$. كم حلًّا لنظام المعادلات؟</p><div class="b-mc"><button>لا حل</button><button>حل واحد فقط</button><button>عدد لا نهائي</button></div><div class="b-sol"><p>عبارة صحيحة لكل القيم: المعادلتان تصفان المستقيم نفسه.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="م" data-toc-short="تدرّب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>حل بطريقة تختارها: I: $x + y = 7$، II: $2x + y = 11$.</p></div>
+            <div class="b-sol"><p>II − I: $x = 4$، ثم $y = 3$. $L = \{(4;\ 3)\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.2:</b> محيط مستطيل 34 سم. أحد ضلعيه أطول من الآخر بـ5 سم. حل بنظام معادلات.</p></div>
+            <div class="b-sol"><p>I: $2a + 2b = 34$، II: $a = b + 5$. بالتعويض: $4b + 10 = 34$، $b = 6$، $a = 11$. طولا الضلعين 11 سم و6 سم.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لدجاج وأرانب معًا 20 رأسًا و56 رجلًا. كم حيوانًا من كل نوع؟</p></div>
+            <div class="b-sol"><p>I: $x + y = 20$، II: $2x + 4y = 56$. II − 2 · I: $2y = 16$، $y = 8$، $x = 12$. ‏12 دجاجة و8 أرانب.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>محمصة تخلط قهوة سعرها 12 يورو للكيلوغرام وقهوة سعرها 18 يورو للكيلوغرام. تريد الحصول على 30 كغ من خليط سعره 14 يورو للكيلوغرام. كم كيلوغرامًا تحتاج من كل نوع؟</p></div>
+            <div class="b-sol"><p>I: $x + y = 30$، II: $12x + 18y = 30 \cdot 14 = 420$. بالتعويض: $12x + 18 \cdot (30 - x) = 420$، $-6x = -120$، $x = 20$، $y = 10$. ‏20 كغ من النوع الأرخص، و10 كغ من النوع الأغلى.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: تدارج وأرانب في قفص" data-toc-k="ر" data-toc-short="سون تسي">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>تدارج وأرانب في قفص</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في كتاب الحساب الصيني للمعلّم سون، <i>Sunzi Suanjing</i>، الذي أُلّف بين القرنين الثالث والخامس الميلاديين، توجد هذه المسألة:
+                في قفص تدارج وأرانب. من الأعلى نعدّ 35 رأسًا، ومن الأسفل 94 قدمًا. كم تدرجًا وكم أرنبًا؟</p>
+            <p>يحسب سون من دون معادلات: يأخذ نصف عدد الأقدام، فيحصل على 47. الآن كأن كل تدرج يقف على قدم واحدة وكل أرنب على قدمين.
+                وإذا طرحنا الرؤوس الـ35، يبقى 12، وهذا هو عدد الأرانب بالضبط. إذن هناك 12 أرنبًا و23 تدرجًا.</p>
+            <p>وبنظام معادلات يبدو ذلك هكذا: I: $x + y = 35$، II: $2x + 4y = 94$. إذا أخذنا نصف II وطرحنا منها I، يبقى $y = 12$.
+                فحيلة سون ليست إلا طريقة الحذف بالجمع.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Sunzi Suanjing (الكتاب الحسابي للمعلّم سون)، المجلد 3، الصين، من القرن الثالث إلى الخامس.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم ما في الفصل بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>بيانيًا</h4><p>أعد ترتيب المعادلتين بالنسبة إلى $y$، وارسم المستقيمين، واقرأ نقطة التقاطع، وتحقّق</p></div>
+        <div><p>$y = -x + 5$، $y = 2x - 1$: $(2;\ 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>المساواة · التعويض</h4><p>ساوِ بين المقدارين أو عوّض مقدارًا في المعادلة الأخرى</p></div>
+        <div><p>$2x + 3 \cdot (47 - 4x) = 41$</p></div></div>
+    <div class="b-rueck"><div><h4>الحذف بالجمع</h4><p>اضرب بما يناسب، واجمع، فيختفي أحد المتغيّرين</p></div>
+        <div><p>$3x + 2y = 16$، $5x - 2y = 8$: $8x = 24$</p></div></div>
+    <div class="b-rueck"><div><h4>قابلية الحل · التعرفات</h4><p>متقاطعان: حل واحد · متوازيان: لا حل · متطابقان: عدد لا نهائي · نقطة التقاطع = الحدّ الفاصل</p></div>
+        <div><p>A وB متساويتان في التكلفة عند 100 دقيقة</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · النتيجة فورًا</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · ذهنيًا</div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">I: $x + y = 10$، II: $x - y = 2$. كم يساوي $x$؟</p><div class="b-sol"><p>$2x = 12$، $x = 6$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">وكم يساوي $y$؟</p><div class="b-sol"><p>$y = 10 - 6 = 4$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">لمستقيمين ميلان مختلفان. كم حلًّا لنظام المعادلات؟</p><div class="b-mc"><button>لا حل</button><button>حل واحد فقط</button><button>عدد لا نهائي</button></div><div class="b-sol"><p>يتقاطعان في نقطة واحدة فقط.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · فكّر</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">I: $y = 3x - 7$، II: $2x + y = 13$. كم يساوي $x$؟</p><div class="b-sol"><p>$2x + 3x - 7 = 13$، $5x = 20$، $x = 4$ (و$y = 5$)</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="يورو"><p class="b-q-text">3 دفاتر ودفترا ملاحظات بـ9 يورو، ودفتر واحد ودفترا ملاحظات بـ5 يورو. كم ثمن 4 دفاتر ملاحظات؟ (احسب أولًا ثمن دفتر الملاحظات الواحد.)</p><div class="b-sol"><p>بالطرح: دفتران بـ4 يورو، والدفتر الواحد بـ2 يورو. ثم $2 + 2y = 5$، دفتر الملاحظات الواحد بـ1,50 يورو، والأربعة بـ6 يورو.</p></div></div>
+            <div class="b-q" data-ans="250" data-ph="كم"><p class="b-q-text">السيارة المستأجرة A: ‏40 يورو في اليوم و0,20 يورو لكل كم. B: ‏15 يورو في اليوم و0,30 يورو لكل كم. عند أي مسافة تتساوى تكلفتهما؟</p><div class="b-sol"><p>$40 + 0{,}2x = 15 + 0{,}3x$، $25 = 0{,}1x$، $x = 250$</p></div></div>
+        </div>
+    </div>
+    <h3>جرّب المزيد على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر أنظمة المعادلات</span><span class="b-lab-what">اسحب المستقيمات فتتغيّر المعادلات معها</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Oberschule الصف 8، مسار Realschule · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Oberschule في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والصور من إعدادنا. الرموز التعبيرية (Emoji): Apple، عبر emoji-data من iamcal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-ar/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-ar/gy8.js"></script>
+<script src="../../js/buch-os8.js"></script>
+<script src="../../js/buch-ar/os8.js"></script>
+</body>
+</html>

@@ -173,6 +173,8 @@ window.BuchAR && BuchAR.add('os8', {
         [/\$\. Dann kosten beide etwa \$([^$]*?)\\,\\text\{€\}\$\./g, (m, v) => '$. عندها تكلّف كلتاهما نحو $' + v + '$ يورو.'],
         [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, (m, t) => 'لا يتقاطع المستقيمان عند استهلاك موجب: التعرفة ' + t + ' أرخص دائمًا.'],
         [/Tarif ([AB]) ist immer günstiger\./g, (m, t) => 'التعرفة ' + t + ' أرخص دائمًا.'],
+        // (the verdict is a span alone in its line: an RLM in front of it makes the line an Arabic one, the span on the right)
+        [/(<p style="margin:0">)(<span class="b-res">Bis etwa )/g, '$1\u200f$2'],
         [/Bis etwa ([\d.,\u202f\u00a0 ]+?) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
             (m, x, u, a, b) => 'حتى نحو ' + x + ' ' + ({ min: 'دقيقة', kWh: 'كيلوواط ساعة', km: 'كم' })[u] + ' تكون التعرفة ' + a + ' أرخص، وبعد ذلك التعرفة ' + b + '.'],
         // tarifos8, stromos8: the money on a slider ("4,99 €", "12,50 €", "70 €") - a whole string of one amount
