@@ -665,3 +665,27 @@ of mathegy11-ar (ar-13) translates the same gy11 words – where both books meet
 | Bernoulli-Experiment / -Kette · Treffer / Niete · kumuliert · Summenzeichen | تجربة / سلسلة برنولي · نجاح / إخفاق · تراكمي · رمز المجموع | |
 | Galtonbrett · Nagelreihe · Fach | لوح غالتون · صف المسامير · خانة | ar-7 |
 | P(\text{…}) with German words in the chapter TeX | written in words outside the formula («احتمال أن …») or with a letter ($P(R)$, R: …) | Arabic inside KaTeX turns it round |
+
+### ar-18 mathegy12lk-ar
+
+Decided in mathegy12lk-ar (31.12.2026, Gymnasium 12 Leistungskurs); widget words in js/buch-ar/{gy12lk,vektoren}.js (ar-18; the
+blocks in gy12.js and integral.js are empty, as in Dari). The Grundkurs sentences (mathegy12-ar, ar-14) were taken wherever the
+German is the same, so §5–§7 and the ar-14 block hold for the shared chapters.
+
+| German | Arabic | why / note |
+|---|---|---|
+| Leistungskurs · Grundkurs | المقرّر المتقدّم · المقرّر الأساسي | as decided in round 3 (ar-15 wrote المساق – the orchestrator may unify) |
+| lineare Substitution · Kettenregel rückwärts · Integrand | التعويض الخطي · قاعدة السلسلة بالعكس · المكامَل | |
+| Integralfunktion · Hauptsatz · physikalische Größe · Arbeit · Ladung · Federkonstante | دالة التكامل · المبرهنة الأساسية · كمية فيزيائية · الشغل · الشحنة · ثابت النابض | |
+| Rotationskörper · Kreisscheibe · Hohlkörper · Kegelstumpf · Paraboloid · Fass | مجسّم دوراني · قرص دائري · مجسّم مجوَّف · مخروط ناقص · المجسّم المكافئ · البرميل | |
+| Keplersche Fassregel · Simpsonregel · Abbruchregel · Parabelbogen | قاعدة البرميل لكبلر · قاعدة سيمبسون · قاعدة التوقّف · قوس القطع المكافئ | Simpson = سيمبسون as in the GK history text |
+| stetige Zufallsgröße · Dichte(funktion) · Verteilungsfunktion · normalverteilt · Standardnormalverteilung | متغيّر عشوائي متصل · (دالة) الكثافة · دالة التوزيع · يتبع التوزيع الطبيعي · التوزيع الطبيعي المعياري | §7 Normalverteilung = التوزيع الطبيعي |
+| Gaußsche Glockenkurve · standardisieren · σ-Regeln · Stetigkeitskorrektur · Laplace-Bedingung | منحنى غاوس الجرسي (منحنى الجرس) · التوحيد المعياري · قواعد σ · تصحيح الاتصال · شرط لابلاس | |
+| Satz von de Moivre-Laplace · Exponentialverteilung · Lebensdauer | مبرهنة دي موافر–لابلاس · التوزيع الأسّي · العمر | |
+| Flasche (Abfüllanlage) | زجاجة | as the GK chapters (ar-14) |
+| Hessesche Normalform (HNF) · Normaleneinheitsvektor · Abstand mit Vorzeichen | صيغة هسه العمودية · متّجه الوحدة العمودي · البُعد مع إشارة | HNF written out in Arabic |
+| Lotgerade · Lotfußpunkt · Hilfsebene · Spiegelpunkt | المستقيم العمودي · موقع العمود · مستوى مساعد · النقطة المنعكسة | §6, ar-14 |
+| Sehwinkel · Additionstheorem | زاوية الرؤية · صيغة الجمع | |
+| unbegrenzte Fläche · uneigentliches Integral (als Grenzwert) | منطقة / مساحة غير محدودة · نهاية تكاملات عادية | |
+| Ebenenschar · Trägergerade · Ebenenbüschel · Hüllkurve | عائلة مستويات · المستقيم الحامل · حزمة مستويات · المنحنى الغلافي | |
+| Zentralprojektion · Fluchtpunkt · Bildebene · Horizont | الإسقاط المركزي · نقطة التلاشي · مستوى الصورة · الأفق | vektoren.js (zentralprojektion of mathe12, mathefos12) |
