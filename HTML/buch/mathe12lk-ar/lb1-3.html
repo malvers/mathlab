@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 12 المقرّر المتقدّم · الفصل 1.3 · توزيع ذي الحدين | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="سلاسل برنولي، رمز المجموع، إيجاد n وp، المقاييس المميّزة. الفصل 1.3 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 12 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 12 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.3 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.3 · مجال التعلّم 1 · أكتوبر · نوفمبر</p>
+            <h1>توزيع ذي الحدين</h1>
+            <p class="b-hero-lead">نجاح أو فشل، مرة بعد مرة، وكل مرة مستقلة عن الأخرى: اختبار اختيار من متعدّد يُجاب عنه بالتخمين. وشركة طيران تبيع تذاكر أكثر من عدد المقاعد. وشحنة فيها بضع قطع معيبة. وراء كل ذلك التوزيع <b>نفسه</b>. بصيغة واحدة ومدرّج تكراري واحد تجيب عن أسئلة مثل «ما احتمال خطأين على الأكثر؟».</p>
+            <div class="b-chips"><span class="b-chip">20 حصة دراسية</span><span class="b-chip">3 دروس</span><span class="b-chip">مختبر واحد</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.35" data-lo="5" data-hi="9"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>التعرّف على <b>تجارب برنولي</b> و<b>سلاسل برنولي</b></li>
+                <li>عدّ المسارات بـ<b>المضروب</b> و<b>معامل ذي الحدين</b></li>
+                <li>حساب احتمالات القيمة الواحدة والاحتمالات <b>التراكمية</b> بـ<b>صيغة برنولي</b>، وكذلك بالجدول والآلة الحاسبة</li>
+                <li>حلّ المسائل ذات <b>$n$ أو $p$ المجهول</b> كمتباينة، باللوغاريتم أو بأداة مساعدة</li>
+                <li>استعمال <b>القيمة المتوقعة</b> $n \cdot p$ و<b>الانحراف المعياري</b>، وتفسير المدرّجات التكرارية، و<b>إثبات</b> الصيغ</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="1/8" data-tol="0.0005" data-ph="P ="><p class="b-q-text">تُرمى قطعة نقدية ثلاث مرات. ما احتمال ظهور الصورة ثلاث مرات؟</p><div class="b-sol"><p>$\left(\tfrac12\right)^3 = \tfrac18$</p></div></div>
+            <div class="b-q" data-ans="0,5177" data-tol="0.002" data-ph="P ="><p class="b-q-text">ما احتمال ظهور ستة واحدة على الأقل في أربع رميات؟</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="عدد"><p class="b-q-text">بكم طريقة يمكن ترتيب أربعة كتب بعضها بجانب بعض؟</p><div class="b-sol"><p>$4 \cdot 3 \cdot 2 \cdot 1 = 24$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="μ ="><p class="b-q-text">ما القيمة المتوقعة إذا أخذ $X$ القيمتين 4 و8 باحتمال 0,5 لكل منهما؟</p><div class="b-sol"><p>$2 + 4 = 6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">اختبار التخمين</div>
+            <div class="b-text"><p>في اختبار 10 أسئلة، لكل سؤال 4 إجابات، واحدة منها فقط صحيحة. تختارون كل الإجابات عشوائيًا.</p>
+                <ul><li>كم إجابة صحيحة تتوقّعون؟ ما احتمال 5 إجابات صحيحة أو أكثر؟</li><li>حاكوا التجربة: كل واحدة وكل واحد يرمي حجر نرد رباعي الأوجه أو يسحب أوراقًا.</li></ul></div>
+            <span class="b-pair">الدرسان 1 و2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">حجز زائد</div>
+            <div class="b-text"><p>في طائرة 100 مقعد. ومن التجربة يحضر 95٪ ممن حجزوا. تبيع شركة الطيران 103 تذاكر.</p>
+                <ul><li>ما الذي يؤيّد ذلك، وما الذي يعارضه؟</li><li>كيف يمكن أن نحسب كم مرة يُرفض صعود مسافرين؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">لوح غالتون</div>
+            <div class="b-text"><p>تسقط كرات عبر صفوف من المسامير، وتقفز عند كل مسمار إلى اليسار أو إلى اليمين.</p>
+                <ul><li>في أي الخانات يقع أكثرها؟</li><li>كم طريقًا يؤدّي إلى كل خانة؟</li></ul></div>
+            <span class="b-pair">الدرسان 1 و3 ←</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="سلاسل برنولي" data-toc-k="1" data-toc-short="1 برنولي">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">6 حصص</span></div>
+    <h2><span class="b-no">1</span>سلاسل برنولي وصيغة برنولي</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>يُرمى حجر نرد خمس مرات. ما احتمال ظهور الستة <b>مرتين بالضبط</b>؟</p></div></div>
+            <div class="b-text">
+                <p>المسار الذي فيه ستّتان بالضبط، مثل 66NNN (N: ليس ستة)، احتماله $\left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^3$. كم مسارًا كهذا يوجد؟ يجب أن نختار رميتين من الرميات الخمس للستّتين: 66NNN، 6N6NN، …، NNN66. هذه 10 إمكانات. إذن $P(X = 2) = 10 \cdot \tfrac{1}{36} \cdot \tfrac{125}{216} \approx 0{,}161$.</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · سلسلة برنولي وتوزيع ذي الحدين</div>
+                <div class="b-text">
+                    <p><b>تجربة برنولي</b> لها ناتجان فقط: نجاح (احتماله $p$) وفشل ($1 - p$). و<b>سلسلة برنولي</b> التي طولها $n$ تتكوّن من $n$ تكرارًا مستقلًا بالاحتمال $p$ نفسه.</p>
+                    <p><b>معامل ذي الحدين</b> $\binom{n}{k} = \dfrac{n!}{k! \cdot (n - k)!}$ يعدّ المسارات التي فيها $k$ نجاحًا بالضبط، حيث $n! = 1 \cdot 2 \cdot \ldots \cdot n$ و$0! = 1$.</p>
+                    <p><b>صيغة برنولي:</b> لعدد النجاحات $X$ يتحقّق $$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}.$$ ويُقال عندئذ إن $X$ <b>يتبع توزيع ذي الحدين</b> بالمعلَمتين $n$ و$p$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الآلة الحاسبة:</b> يُسمّى $\binom{n}{k}$ فيها غالبًا nCr، وتوزيع ذي الحدين binompdf (للقيمة الواحدة) وbinomcdf (التراكمي).</p>
+            <p class="b-note"><b>السحب دون إرجاع</b> ليس سلسلة برنولي، لأن $p$ يتغيّر من سحبة إلى أخرى. لكنه عند الكميات الكبيرة يكاد يكون كذلك.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · كل المسارات التي فيها k نجاحًا بالضبط</div>
+        <p class="b-help" style="margin:0 0 12px">اختر طول السلسلة وعدد النجاحات $k$ والاحتمال $p$. المسارات المضيئة تُعدّ: عددها $\binom{n}{k}$.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · اختبار التخمين</div>
+            <div class="b-text"><p>10 أسئلة، لكل منها 4 إجابات، واحدة صحيحة، وكل الإجابات بالتخمين. ما احتمال 3 إجابات صحيحة بالضبط؟ وما احتمال ألا تكون أي إجابة صحيحة؟</p></div>
+            <div class="b-sol"><p>$n = 10$، $p = 0{,}25$: $P(X = 3) = \binom{10}{3} \cdot 0{,}25^3 \cdot 0{,}75^7 = 120 \cdot 0{,}015625 \cdot 0{,}1335 \approx 0{,}250$</p>
+                <p>$P(X = 0) = 0{,}75^{10} \approx 0{,}056$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · معاملات ذي الحدين</div>
+            <div class="b-text"><p>احسب $\binom{5}{2}$ و$\binom{7}{3}$ و$\binom{49}{6}$. ماذا يعدّ الأخير؟</p></div>
+            <div class="b-sol"><p>$\binom52 = \tfrac{5 \cdot 4}{2 \cdot 1} = 10$، $\binom73 = \tfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$، $\binom{49}{6} = 13\,983\,816$: عدد الاختيارات الممكنة في يانصيب «6 من 49».</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>هل هذه سلسلة برنولي؟ إن كانت كذلك فاكتب $n$ و$p$. أ) رمي حجر نرد 20 مرة، النجاح: ستة &nbsp; ب) سحب 3 من 5 أوراق يانصيب دون إرجاع &nbsp; ج) فحص 50 قطعة، نسبة المعيب 2٪</p></div>
+            <div class="b-sol"><p>أ) نعم، $n = 20$، $p = \tfrac16$ &nbsp; ب) لا، $p$ يتغيّر &nbsp; ج) نعم (تقريبًا، عند إنتاج كبير)، $n = 50$، $p = 0{,}02$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب $\binom{6}{2}$ و$\binom{8}{4}$ و$\binom{10}{0}$.</p></div>
+            <div class="b-sol"><p>15, 70, 1</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>تُرمى قطعة نقدية 10 مرات. ما احتمال ظهور الصورة خمس مرات بالضبط؟ لماذا ليس هذا محتملًا كثيرًا؟</p></div>
+            <div class="b-sol"><p>$\binom{10}{5} \cdot 0{,}5^{10} = \tfrac{252}{1024} \approx 0{,}246$. «5 بالضبط» قيمة واحدة فقط من 11 قيمة ممكنة، وجارتاها 4 و6 محتملتان بالقدر نفسه تقريبًا.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>يُرمى حجر نرد 12 مرة. ما احتمال ظهور ستّتين بالضبط؟</p></div>
+            <div class="b-sol"><p>$\binom{12}{2} \cdot \left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^{10} = 66 \cdot \tfrac{1}{36} \cdot 0{,}1615 \approx 0{,}296$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>علّل بالمسارات لماذا يتحقّق $\binom{n}{k} = \binom{n}{n - k}$. ماذا يعني ذلك لتوزيع ذي الحدين عندما $p = 0{,}5$؟</p></div>
+            <div class="b-sol"><p>من يختار مواضع النجاحات الـ$k$ يحدّد بذلك أيضًا مواضع حالات الفشل الـ$n - k$. لذلك عندما $p = 0{,}5$ يكون $P(X = k) = P(X = n - k)$: المدرّج التكراري متماثل.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>استنتج صيغة برنولي: لماذا يكون احتمال كل مسار فيه $k$ نجاحات بالضبط هو $p^k (1 - p)^{n - k}$، ولماذا يوجد $\binom{n}{k}$ مسارًا كهذا بالضبط؟ وبيّن أيضًا برمز المجموع أن مجموع كل الاحتمالات $P(X = k)$ يساوي 1.</p></div>
+            <div class="b-hint"><p>للمجموع تساعدك مبرهنة ذي الحدين $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n - k}$.</p></div>
+            <div class="b-sol"><p>المراحل مستقلة، وبحسب قاعدة المسار نضرب: العامل $p$ مكرّرًا $k$ مرة، والعامل $1 - p$ مكرّرًا $(n - k)$ مرة، بأي ترتيب كان. ويتحدّد المسار بمجرد أن نعرف في أيّ $k$ من المواضع الـ$n$ يقع النجاح. ولذلك توجد $\binom{n}{k}$ إمكانية.</p>
+                <p>$\sum_{k=0}^{n} \binom{n}{k} p^k (1 - p)^{n - k} = \bigl(p + (1 - p)\bigr)^n = 1^n = 1$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="35" data-ph="عدد"><p class="b-q-text">احسب $\binom{7}{3}$.</p><div class="b-sol"><p>$\tfrac{7 \cdot 6 \cdot 5}{6} = 35$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 3$، $p = 0{,}3$. احسب $P(X = 1)$.</p><div class="b-sol"><p>$3 \cdot 0{,}3 \cdot 0{,}7^2 = 0{,}441$</p></div></div>
+        <div class="b-q" data-ans="0,1536" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 4$، $p = 0{,}2$. احسب $P(X = 2)$.</p><div class="b-sol"><p>$6 \cdot 0{,}04 \cdot 0{,}64 = 0{,}1536$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الاحتمالات التراكمية" data-toc-k="2" data-toc-short="2 التراكمية">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">8 حصص</span></div>
+    <h2><span class="b-no">2</span>على الأكثر، على الأقل، بين</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تُقبَل شحنة من 50 قطعة إذا كان المعيب منها <b>2 على الأكثر</b>. تنتج الآلة 2٪ قطعًا معيبة. كم مرة تُقبَل الشحنة؟</p></div></div>
+            <div class="b-text"><p>المطلوب $P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)$ حيث $n = 50$، $p = 0{,}02$. تُسمّى مثل هذه المجاميع احتمالات <b>تراكمية</b>. تُحسب بالآلة الحاسبة (binomcdf) أو تُقرأ من جدول.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الاحتمالات التراكمية</div>
+                <div class="b-text">
+                    <p>$P(X \le k) = \sum\limits_{i=0}^{k} \binom{n}{i} \cdot p^i \cdot (1 - p)^{n - i}$</p>
+                    <p>«على الأقل $k$»: $P(X \ge k) = 1 - P(X \le k - 1)$؛ «أكثر من $k$»: $P(X > k) = 1 - P(X \le k)$؛ «أقل من $k$»: $P(X < k) = P(X \le k - 1)$</p>
+                    <p>«بين $a$ و$b$» (ضمنًا): $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p>
+                </div>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · إيجاد n أو p</div>
+                <div class="b-text">
+                    <p>إذا كان السؤال عن أصغر قيمة يجب أن تبلغها $n$ أو $p$ <b>على الأقل</b>، نكتب متباينة. عند «نجاح واحد على الأقل باحتمال $c$ على الأقل»: $$1 - (1 - p)^n \ge c \iff (1 - p)^n \le 1 - c.$$</p>
+                    <p>إذا كانت $n$ مجهولة: نأخذ اللوغاريتم، $n \ge \dfrac{\ln(1 - c)}{\ln(1 - p)}$؛ وتنقلب إشارة المتباينة لأن $\ln(1 - p) < 0$. وإذا كانت $p$ مجهولة: $p \ge 1 - \sqrt[n]{1 - c}$.</p>
+                    <p>عند «اثنين على الأقل» أو «$k$ على الأكثر» لا توجد صيغة بعد: نجرّب بجدول أو آلة حاسبة أو برنامج CAS حتى يتحقّق الشرط بالكاد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>انتبه عند «على الأقل»:</b> $P(X \ge 3) = 1 - P(X \le 2)$، وليس $1 - P(X \le 3)$. فالعدد 3 ينتمي إلى «3 على الأقل».</p>
+            <p class="b-note"><b>تحقّق:</b> ارسم الأعمدة المقصودة. الأداة التفاعلية في الأسفل تلوّنها بالذهبي.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · توزيع ذي الحدين</div>
+        <p class="b-help" style="margin:0 0 12px">اضبط $n$ و$p$ واختر ما يجب حسابه. الأعمدة الذهبية هي التي تُجمع. الأحمر: القيمة المتوقعة، والمتقطّع: $\mu \pm \sigma$.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الشحنة</div>
+            <div class="b-text"><p>$n = 50$، $p = 0{,}02$. ما احتمال أن تُقبَل الشحنة؟ وما احتمال أن تكون خالية تمامًا من العيوب؟</p></div>
+            <div class="b-sol"><p>$P(X \le 2) \approx 0{,}922$. نحو 92٪ من الشحنات تُقبَل.</p>
+                <p>$P(X = 0) = 0{,}98^{50} \approx 0{,}364$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · حجز زائد</div>
+            <div class="b-text"><p>103 تذاكر، 100 مقعد، وكل شخص يحضر باحتمال 95٪ مستقلًا عن غيره. ما احتمال ألا تكفي المقاعد؟</p></div>
+            <div class="b-sol"><p>$X$: عدد الحاضرين، $n = 103$، $p = 0{,}95$. $P(X > 100) = 1 - P(X \le 100) \approx 0{,}106$.
+                <span class="b-res">في رحلة واحدة من كل عشر رحلات تقريبًا</span> يجب تحويل أحد المسافرين إلى رحلة أخرى. ومع 102 تذكرة تكون النسبة نحو 3٪ فقط.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$X$ يتبع توزيع ذي الحدين حيث $n = 20$ و$p = 0{,}3$. احسب بالأداة التفاعلية أو بالآلة الحاسبة $P(X = 6)$ و$P(X \le 6)$ و$P(X \ge 8)$ و$P(4 \le X \le 8)$.</p></div>
+            <div class="b-sol"><p>$0{,}192$؛ $0{,}608$؛ $0{,}228$؛ $0{,}780$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>عبّر باحتمال فيه $X \le$: أ) «4 على الأقل» &nbsp; ب) «أكثر من 4» &nbsp; ج) «أقل من 4» &nbsp; د) «4 على الأكثر»</p></div>
+            <div class="b-sol"><p>أ) $1 - P(X \le 3)$ &nbsp; ب) $1 - P(X \le 4)$ &nbsp; ج) $P(X \le 3)$ &nbsp; د) $P(X \le 4)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>في اختبار التخمين من المثال 1 يحتاج المرء 5 إجابات صحيحة على الأقل للنجاح. ما احتمال النجاح بالتخمين؟</p></div>
+            <div class="b-sol"><p>$P(X \ge 5) = 1 - P(X \le 4) \approx 0{,}078$. نحو 8٪ سينجحون.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>10٪ من كل الهواتف الذكية من طراز معيّن فيها عيب في البطارية. في صفّ يملك 20 شخصًا هذا الطراز. ما احتمال ألا يكون العيب في أي منها؟ وفي واحد على الأقل؟ وفي اثنين على الأكثر؟</p></div>
+            <div class="b-sol"><p>$0{,}9^{20} \approx 0{,}122$؛ $1 - 0{,}122 = 0{,}878$؛ $P(X \le 2) \approx 0{,}677$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>كم مرة على الأقل يجب رمي حجر النرد حتى تظهر ستة واحدة على الأقل باحتمال لا يقل عن 90٪؟</p></div>
+            <div class="b-hint"><p>حُلّ $1 - \left(\tfrac56\right)^n \ge 0{,}9$، باللوغاريتم من الصف 11 أو بالتجريب.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^n \le 0{,}1 \Rightarrow n \ge \dfrac{\ln 0{,}1}{\ln \frac56} \approx 12{,}6$. <span class="b-res">13 رمية على الأقل.</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>تُدار عجلة حظ 10 مرات. ما أصغر قيمة يجب أن يبلغها احتمال إصابة قطاع $p$، لكي يُصاب مرة واحدة على الأقل باحتمال 95٪ على الأقل؟</p></div>
+            <div class="b-sol"><p>$1 - (1 - p)^{10} \ge 0{,}95 \iff (1 - p)^{10} \le 0{,}05 \iff 1 - p \le \sqrt[10]{0{,}05} \approx 0{,}741$. <span class="b-res">$p \ge 0{,}259$,</span> يجب أن يشغل القطاع أكثر قليلًا من ربع العجلة.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>في يانصيب حفلة تربح كل ورقة خامسة. كم ورقة يجب شراؤها على الأقل للحصول على <b>ربحين على الأقل</b> باحتمال 90٪ على الأقل؟ علّل لماذا لا يساعد اللوغاريتم هنا.</p></div>
+            <div class="b-hint"><p>$P(X \ge 2) = 1 - P(X = 0) - P(X = 1) = 1 - 0{,}8^n - n \cdot 0{,}2 \cdot 0{,}8^{n - 1}$. أنشئ بالآلة الحاسبة جدول قيم بدلالة $n$.</p></div>
+            <div class="b-sol"><p>تظهر $n$ مرة في الأسّ ومرة كعامل؛ ولا يمكن حلّ المتباينة بالنسبة إلى $n$. ويُظهر الجدول: $n = 17$ يعطي $P(X \ge 2) \approx 0{,}882$، و$n = 18$ يعطي $\approx 0{,}901$. <span class="b-res">18 ورقة على الأقل.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="0,1719" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 10$، $p = 0{,}5$. احسب $P(X \le 3)$.</p><div class="b-sol"><p>$\tfrac{1 + 10 + 45 + 120}{1024} = \tfrac{176}{1024} \approx 0{,}1719$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">«7 نجاحات على الأقل» يساوي …</p>
+            <div class="b-mc"><button>$1 - P(X \le 7)$</button><button>$P(X \le 7)$</button><button>$1 - P(X \le 6)$</button></div>
+            <div class="b-sol"><p>الحدث المتمّم لـ«7 على الأقل» هو «6 على الأكثر».</p></div></div>
+        <div class="b-q" data-ans="0,8784" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 20$، $p = 0{,}1$. ما $P(X \ge 1)$؟</p><div class="b-sol"><p>$1 - 0{,}9^{20} \approx 0{,}878$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="القيمة المتوقعة والمدرّج التكراري" data-toc-k="3" data-toc-short="3 μ وσ">
+    <div class="b-band"><span class="b-band-tag">الدرس 3</span><span class="b-band-sub">6 حصص</span></div>
+    <h2><span class="b-no">3</span>القيمة المتوقعة والانحراف المعياري وشكل المدرّج التكراري</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>من يرمي حجر النرد 60 مرة يتوقّع نحو 10 ستات. لكن إلى أي حدّ يمكن أن تبتعد النتيجة عن ذلك قبل أن يرتاب المرء؟</p></div></div>
+            <div class="b-text"><p>في توزيع ذي الحدين لا حاجة إلى حساب القيمة المتوقعة والتباين بالمجموع الطويل: كل مرحلة وحدها تضيف $p$ إلى القيمة المتوقعة و$p(1 - p)$ إلى التباين. ومع $n$ مرحلة نحصل على صيغ بسيطة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المقاييس المميّزة لتوزيع ذي الحدين</div>
+                <div class="b-text">
+                    <p>$\mu = E(X) = n \cdot p$ &nbsp; · &nbsp; $V(X) = n \cdot p \cdot (1 - p)$ &nbsp; · &nbsp; $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$</p>
+                    <p>للمدرّج التكراري قيمته العظمى عند $\mu$ أو بجانبها. وكلما كبر $n$ صار أعرض وأكثر انبساطًا، لكنه نسبةً إلى $n$ يزداد ضيقًا دائمًا. عندما $p = 0{,}5$ يكون متماثلًا، وعندما يكون $p$ صغيرًا يكون ملتويًا إلى اليمين، وعندما يكون $p$ كبيرًا ملتويًا إلى اليسار.</p>
+                    <p>قاعدة تقريبية: إذا كان $\sigma > 3$ وقع نحو 68٪ من القيم في الفترة $[\mu - \sigma;\, \mu + \sigma]$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>قانون الجذر التربيعي لـn:</b> مضاعفة عدد التجارب أربع مرات تضاعف $\sigma$ مرتين. أما التشتّت <b>النسبي</b> $\tfrac{\sigma}{n}$ فينخفض بذلك إلى النصف.</p>
+            <p class="b-note"><b>في الأداة التفاعلية أعلاه</b> تبيّن الخطوط المتقطّعة $\mu - \sigma$ و$\mu + \sigma$. غيّر $n$ ولاحظ.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · رمي حجر النرد 60 مرة</div>
+            <div class="b-text"><p>$X$: عدد الستات في 60 رمية. احسب $\mu$ و$\sigma$.</p></div>
+            <div class="b-sol"><p>$\mu = 60 \cdot \tfrac16 = 10$، $\sigma = \sqrt{60 \cdot \tfrac16 \cdot \tfrac56} = \sqrt{8{,}33} \approx 2{,}89$. القيم بين 7 و13 تقريبًا عادية تمامًا.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · 100 رمية لقطعة نقدية</div>
+            <div class="b-text"><p>$X$: عدد مرات ظهور الصورة في 100 رمية. احسب $\mu$ و$\sigma$ و$P(45 \le X \le 55)$.</p></div>
+            <div class="b-sol"><p>$\mu = 50$، $\sigma = \sqrt{25} = 5$، $P(45 \le X \le 55) \approx 0{,}729$. وهذا يتّفق جيدًا مع القاعدة التقريبية.</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">توزيع ذي الحدين يسقط من السماء</span></span></a>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>احسب $\mu$ و$\sigma$ عندما أ) $n = 50$، $p = 0{,}1$ &nbsp; ب) $n = 20$، $p = 0{,}3$ &nbsp; ج) $n = 400$، $p = 0{,}5$.</p></div>
+            <div class="b-sol"><p>أ) $5$؛ $\sqrt{4{,}5} \approx 2{,}12$ &nbsp; ب) $6$؛ $\sqrt{4{,}2} \approx 2{,}05$ &nbsp; ج) $200$؛ $10$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>اضبط في الأداة التفاعلية $n = 20$ وقارن المدرّجات التكرارية عند $p = 0{,}1$ و$p = 0{,}5$ و$p = 0{,}9$. صِف الموقع والشكل.</p></div>
+            <div class="b-sol"><p>$p = 0{,}1$: القيمة العظمى عند 2، ملتوٍ إلى اليمين. $p = 0{,}5$: متماثل حول 10. $p = 0{,}9$: صورة مرآة للحالة $p = 0{,}1$، القيمة العظمى عند 18، ملتوٍ إلى اليسار.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>يُفترض أن تكون قطعة نقدية عادلة. في 100 رمية تظهر الصورة 62 مرة. هل يقع ذلك ضمن المجال $[\mu - 2\sigma;\, \mu + 2\sigma]$؟ ماذا تستنتج؟</p></div>
+            <div class="b-sol"><p>$[50 - 10;\, 50 + 10] = [40;\, 60]$. العدد 62 يقع خارجه. هذا غير مألوف لقطعة نقدية عادلة، وينبغي فحصها بدقّة أكبر. لكن لا يمكن إثبات شيء بهذا وحده.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>عند أي $p$ يكون التباين $n \cdot p \cdot (1 - p)$ أكبر ما يمكن إذا كان $n$ ثابتًا؟ علّل دون اشتقاق.</p></div>
+            <div class="b-sol"><p>$p(1 - p) = p - p^2$ قطع مكافئ مفتوح إلى الأسفل صفراه 0 و1، ورأسه عند $p = 0{,}5$. هناك يكون عدم اليقين أكبر ما يمكن.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>أثبت $E(X) = n \cdot p$ لمتغيّر عشوائي يتبع توزيع ذي الحدين. بيّن لذلك أولًا أن $k \cdot \binom{n}{k} = n \cdot \binom{n - 1}{k - 1}$ عندما $1 \le k \le n$.</p></div>
+            <div class="b-sol"><p>$k \cdot \dfrac{n!}{k!\,(n - k)!} = \dfrac{n!}{(k - 1)!\,(n - k)!} = n \cdot \dfrac{(n - 1)!}{(k - 1)!\,(n - k)!} = n \cdot \binom{n - 1}{k - 1}$.</p>
+                <p>$E(X) = \sum_{k=1}^{n} k \binom{n}{k} p^k (1 - p)^{n - k} = np \sum_{k=1}^{n} \binom{n - 1}{k - 1} p^{k - 1} (1 - p)^{n - k} = np \cdot \bigl(p + (1 - p)\bigr)^{n - 1} = np$. الحدّ $k = 0$ يسقط لأن فيه العامل 0.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="12" data-ph="μ ="><p class="b-q-text">$n = 40$، $p = 0{,}3$. ما $\mu$؟</p><div class="b-sol"><p>$40 \cdot 0{,}3 = 12$</p></div></div>
+        <div class="b-q" data-ans="3" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">$n = 100$، $p = 0{,}1$. ما $\sigma$؟</p><div class="b-sol"><p>$\sqrt{100 \cdot 0{,}1 \cdot 0{,}9} = \sqrt9 = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">كيف يبدو المدرّج التكراري عندما $n = 30$ و$p = 0{,}5$؟</p>
+            <div class="b-mc"><button>متماثل حول 15</button><button>ملتوٍ إلى اليمين</button><button>ملتوٍ إلى اليسار</button></div>
+            <div class="b-sol"><p>عندما $p = 0{,}5$ يكون $P(X = k) = P(X = 30 - k)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="19">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>لاعب كرة سلة يصيب في 70٪ من رمياته الحرّة. يرمي 10 مرات. كم إصابة يُتوقّع؟ وما احتمال أن يصيب في كل الرميات؟</p></div>
+            <div class="b-sol"><p>$\mu = 7$؛ $0{,}7^{10} \approx 0{,}028$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>يُسأل 15 شخصًا، و40٪ من السكان يعرفون منتجًا معيّنًا. احسب $P(X = 6)$ و$P(X \le 4)$ و$P(X \ge 9)$.</p></div>
+            <div class="b-sol"><p>$0{,}207$؛ $0{,}217$؛ $0{,}095$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط مع الفصل 1.2:</b> في اختبار التخمين يحصل المرء على نقطة واحدة عن كل إجابة صحيحة، ويُخصم $\tfrac13$ نقطة عن كل إجابة خاطئة. كم نقطة يُتوقّع عند التخمين؟</p></div>
+            <div class="b-sol"><p>لكل سؤال: $1 \cdot 0{,}25 - \tfrac13 \cdot 0{,}75 = 0$. التخمين لا يجلب شيئًا في المتوسط، ولهذا بالضبط يوجد هذا الخصم.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لدى شركة طيران 100 مقعد، وتتوقّع أن يحضر 95٪. وتريد ألا تنقص المقاعد إلا في 5٪ من الرحلات على الأكثر. كم تذكرة يمكنها أن تبيع؟ استعمل الأداة التفاعلية.</p></div>
+            <div class="b-sol"><p>مع 102 تذكرة: $P(X > 100) \approx 0{,}034$، ومع 103 يصبح $\approx 0{,}106$. <span class="b-res">102 تذكرة على الأكثر.</span></p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: لوح غالتون" data-toc-k="X" data-toc-short="غالتون">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">توزيع ذي الحدين في متناول اليد</span></div>
+    <h2>لوح غالتون</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>بنى العالم الإنجليزي فرانسيس غالتون لوحًا فيه صفوف كثيرة من المسامير. والكرات التي تسقط من الأعلى تقفز عند كل مسمار عشوائيًا إلى اليسار أو إلى اليمين. وفي الأسفل تتجمّع في خانات، فينشأ في كل مرة الشكل نفسه الذي يشبه الجرس.</p>
+            <p>التفسير بتوزيع ذي الحدين: مع $n$ صفًا من المسامير تكون كل كرة سلسلة برنولي طولها $n$ مع $p = 0{,}5$، و«إلى اليمين» نجاح. ويُوصَل إلى الخانة $k$ عبر $\binom{n}{k}$ طريقًا. مع 10 صفوف يقع في الخانة الوسطى نحو $\binom{10}{5} \cdot 0{,}5^{10} \approx 24{,}6\,\%$ من الكرات، وفي كل من الخانتين الطرفيتين أقل من 0,1٪ بقليل فقط.</p>
+            <p>سمّى غالتون لوحه «Quincunx»، واستعمله ليفسّر لماذا تتوزّع صفات كثيرة في الطبيعة توزيعًا متشابهًا.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Francis Galton: Natural Inheritance. Macmillan, London 1889.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · لوح غالتون</div>
+        <p class="b-help" style="margin:0 0 12px">أسقِط الكرات وقارن الخانات بتوزيع ذي الحدين. ماذا يتغيّر عندما $p \neq 0{,}5$، أي عندما يكون اللوح مائلًا؟</p>
+        <div data-widget="galton" data-n="8" data-p="0.5"></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لوح غالتون</span><span class="b-lab-what">أسقط الكرات وعُدّها</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>سلسلة برنولي</h4><p>$n$ تكرارًا مستقلًا، في كل منها نجاح باحتمال $p$.</p></div>
+        <div><p>رمي حجر نرد 20 مرة، النجاح: ستة</p></div></div>
+    <div class="b-rueck"><div><h4>معامل ذي الحدين</h4><p>$\binom{n}{k} = \dfrac{n!}{k!\,(n - k)!}$ مسارًا فيها $k$ نجاحًا بالضبط.</p></div>
+        <div><p>$\binom52 = 10$ · $\binom{49}{6} = 13\,983\,816$</p></div></div>
+    <div class="b-rueck"><div><h4>صيغة برنولي</h4><p>$P(X = k) = \binom{n}{k}\, p^k\, (1 - p)^{n - k}$</p></div>
+        <div><p>اختبار التخمين: $P(X = 3) \approx 0{,}250$</p></div></div>
+    <div class="b-rueck"><div><h4>التراكمي</h4><p>$P(X \ge k) = 1 - P(X \le k - 1)$ · $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p></div>
+        <div><p>الشحنة: $P(X \le 2) \approx 0{,}922$</p></div></div>
+    <div class="b-rueck"><div><h4>إيجاد n أو p</h4><p>كتابة متباينة: $1 - (1 - p)^n \ge c$، ثم أخذ اللوغاريتم (تنقلب الإشارة) أو التجريب بجدول.</p></div>
+        <div><p>ستة واحدة على الأقل باحتمال 90٪: $n \ge 13$</p></div></div>
+    <div class="b-rueck"><div><h4>المقاييس المميّزة</h4><p>$\mu = np$، $\sigma = \sqrt{np(1 - p)}$</p></div>
+        <div><p>رمي حجر نرد 60 مرة: $\mu = 10$، $\sigma \approx 2{,}89$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1</div>
+            <div class="b-q" data-ans="10" data-ph="عدد"><p class="b-q-text">احسب $\binom{5}{3}$.</p><div class="b-sol"><p>$\binom53 = \binom52 = 10$</p></div></div>
+            <div class="b-q" data-ans="0,2734" data-tol="0.0005" data-ph="P ="><p class="b-q-text">تُرمى قطعة نقدية 8 مرات. ما احتمال ظهور الصورة أربع مرات بالضبط؟</p><div class="b-sol"><p>$70 \cdot 0{,}5^8 = \tfrac{70}{256} \approx 0{,}2734$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="μ ="><p class="b-q-text">$n = 60$، $p = 0{,}25$. ما القيمة المتوقعة؟</p><div class="b-sol"><p>$60 \cdot 0{,}25 = 15$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="عدد"><p class="b-q-text">كم مسارًا فيه نجاحان بالضبط في سلسلة برنولي طولها 6؟</p><div class="b-sol"><p>$\binom62 = 15$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2</div>
+            <div class="b-q" data-ans="0,0781" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 10$، $p = 0{,}25$. ما $P(X \ge 5)$؟</p><div class="b-sol"><p>$1 - P(X \le 4) \approx 0{,}078$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">أي حالة <b>ليست</b> سلسلة برنولي؟</p>
+                <div class="b-mc"><button>رمي قطعة نقدية 10 مرات</button><button>سحب 3 أوراق من أوراق لعب Skat (32 ورقة) دون إرجاع، النجاح: الآس</button><button>رمي حجر نرد 20 مرة، النجاح: عدد زوجي</button></div>
+                <div class="b-sol"><p>دون إرجاع يتغيّر $p$ بعد كل سحبة.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="σ ="><p class="b-q-text">$n = 64$، $p = 0{,}5$. ما $\sigma$؟</p><div class="b-sol"><p>$\sqrt{64 \cdot 0{,}25} = 4$</p></div></div>
+            <div class="b-q" data-ans="26" data-ph="n ="><p class="b-q-text">كم مرة على الأقل يجب رمي حجر النرد حتى تظهر ستة واحدة على الأقل باحتمال لا يقل عن 99٪؟</p><div class="b-sol"><p>$\left(\tfrac56\right)^n \le 0{,}01 \Rightarrow n \ge \tfrac{\ln 0{,}01}{\ln (5/6)} \approx 25{,}3$، إذن 26</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">سلاسل برنولي</span><span class="b-lab-what">صيغة برنولي، الاحتمال التراكمي</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-kombination-variation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">التوافيق</span><span class="b-lab-what">المضروب ومعامل ذي الحدين</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 12، المقرّر المتقدّم · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا (2026).</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-ar/stochastik.js"></script>
+<script src="../../js/buch-gy11lk-stoch.js"></script>
+<script src="../../js/buch-ar/gy11lk-stoch.js"></script>
+</body>
+</html>

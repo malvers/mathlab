@@ -13,16 +13,32 @@ window.BuchAR && BuchAR.add('bgy12lk', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-22 mathe12lk-ar:
+        // verteilungsfunktion (lb1-2): Wahrscheinlichkeitsfunktion = دالة الاحتمال, Verteilungsfunktion = دالة التوزيع,
+        // Treppenfunktion = دالة درجية (ar-13), Stabdiagramm = مخطط الأعمدة; the seg buttons take the words of stochastik.js
+        'Gesuchte Wahrscheinlichkeit': 'الاحتمال المطلوب',
+        'Wahrscheinlichkeitsfunktion als Stabdiagramm': 'دالة الاحتمال في مخطط أعمدة',
+        'Verteilungsfunktion als Treppenfunktion': 'دالة التوزيع كدالة درجية',
         // (end ar-22)
     },
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-22 mathe12lk-ar:
+        // titelbildbgy12lk: the cover of the start page (an SVG aria-label matches only as a phrase)
+        ['Titelbild: eine Verteilungsfunktion als Treppe über ihren Stäben, eine Kurve mit der Tangente, die sie im Berührpunkt ersetzt, und eine dreiseitige Pyramide mit ihrem Schwerpunkt',
+            'صورة الغلاف: دالة توزيع على شكل درج فوق أعمدتها، ومنحنًى مع المماس الذي يحلّ محلّه عند نقطة التماس، وهرم ثلاثي القاعدة مع مركز ثقله'],
+        // verteilungsfunktion: "$X$ = <x>. Oben die …, unten die …"
+        ['Anzahl Wappen bei drei Münzwürfen', 'عدد مرات الصورة في ثلاث رميات لقطعة نقدية'], ['Augenzahl eines Würfels', 'عدد النقاط على حجر نرد'],
+        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'الربح باليورو (المبلغ المدفوع ناقص رهان 2 يورو)'],
+        ['. Oben die Wahrscheinlichkeitsfunktion', '. في الأعلى دالة الاحتمال'], [', unten die Verteilungsfunktion', '، وفي الأسفل دالة التوزيع'],
         // (end ar-22)
     ],
     rule: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-22 mathe12lk-ar:
+        // verteilungsfunktion: the die on its seg button (gy7 has the word 'Würfel' = مكعّب for the solid; gy6 the same rule)
+        [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(?=<)/g, '$1حجر النرد'],
+        // verteilungsfunktion: "$X$ = عدد …" → "ليكن $X$ …" (a definition, not an equation), before or after the phrases
+        [/^\$X\$ = (?=عدد مرات الصورة في|عدد النقاط على|الربح باليورو \(|Anzahl Wappen bei drei|Augenzahl eines Würfels|Gewinn in € \()/, 'ليكن $X$ '],
         // (end ar-22)
     ]
 });

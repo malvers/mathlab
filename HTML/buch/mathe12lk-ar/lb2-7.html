@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 12 المقرّر المتقدّم · الفصل 2.7 · تحديد الدالة من شروطها والانحدار | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="دوال من شروط معطاة، نماذج الانحدار بالأدوات المساعدة. الفصل 2.7 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 12 · المقرّر المتقدّم: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 12 · المقرّر المتقدّم</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 2.7 · مجال التعلّم 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="A" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 2.7 · مجال التعلّم 2 · أبريل</p>
+            <h1>تحديد الدالة من شروطها والانحدار</h1>
+            <p class="b-hero-lead">يجب أن يتّصل شارع بشارع آخر دون انكسار: أي دالة تصف القطعة الواصلة؟ وقيم القياس لمسافات الكبح تتشتّت: أي منحنى يناسبها أفضل؟ في الحالة الأولى تعرف <b>شروطًا دقيقة</b> وتبني منها دالة، وفي الثانية لديك <b>بيانات</b> وتترك CAS يبحث عن أفضل دالة من نوع تختاره. وكلتاهما تعني: الرياضيات تصف العالم بالدوال.</p>
+            <div class="b-chips"><span class="b-chip">9 حصص دراسية</span><span class="b-chip">درسان</span><span class="b-chip">النمذجة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x&lt;0?0:(x&gt;4?2:-0.0625*x^3+0.375*x^2)"]' data-labels='["سدّ الفجوة"]' data-lat="[4.6]" data-pts="[[0,0],[4,2]]" data-x="-2,6.5" data-y="-1,3" data-h="240" data-aria="قطعة واصلة دون انكسار بين شارعين أفقيين"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>ترجمة خصائص تمثيل بياني إلى <b>معادلات</b>، وإيجاد دوال من شروط (<b>تحديد الدالة من شروطها</b>)، أيضًا مع دوال $\mathrm{e}$</li>
+                <li>حلّ <b>أنظمة المعادلات</b> الناتجة، ومنها بأدوات رقمية مساعدة</li>
+                <li>إيجاد <b>دالة انحدار</b> لقيم قياس بـCAS، واختيار نوعها بتعليل، وتقييم التنبؤات بعين ناقدة</li>
+                <li>فهم <b>طريقة المربعات الصغرى</b> كمسألة قيم قصوى</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">حُلّ النظام $x + y = 5$، $x - y = -1$. ما $x$؟</p><div class="b-sol"><p>بالجمع: $2x = 4$، $x = 2$ (و$y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$f(x) = ax^2 + bx + c$ حيث $a = 1$، $b = 2$، $c = 2$. ما $f(1)$؟</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">عند أي نقطة تبلغ $f(x) = -x^2 + 6x$ قيمتها العظمى؟</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="سم²"><p class="b-q-text">طول مستطيل 6 سم، وعرضه نصف طوله. ما مساحته؟</p><div class="b-sol"><p>$6 \cdot 3 = 18$ سم²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="E" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">سدّ الفجوة</div>
+            <div class="b-text"><p>شارعان مستقيمان ينتهيان متباعدين: أحدهما عند $(0;\ 0)$ في اتجاه محور $x$، والآخر عند $(4;\ 2)$ أفقيًا أيضًا.</p>
+                <ul><li>ارسموا رسمًا تقريبيًا لقطعة وصل دون انكسار. ما الشروط التي يجب أن تحقّقها؟</li><li>كم شرطًا هي؟ أي نوع من الدوال يناسب؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">ما مسافة توقّف السيارة؟</div>
+            <div class="b-text"><p>مسافات الكبح المقيسة: 30 كم/ساعة: 9,5 م، 50 كم/ساعة: 24 م، 70 كم/ساعة: 50 م، 90 كم/ساعة: 80 م، 110 كم/ساعة: 122 م، 130 كم/ساعة: 168 م.</p>
+                <ul><li>مثّلوا القيم بيانيًا. أي نوع من الدوال يناسبها؟</li><li>ماذا تتوقّعون عند 150 كم/ساعة؟ ما مدى ثقتكم؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="تحديد الدالة من شروطها" data-toc-k="1" data-toc-short="1 الشروط">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">6 حصص</span></div>
+    <h2><span class="b-no">1</span>تحديد الدالة من شروطها: دوال من شروط</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>المطلوب قطع مكافئ يمرّ بالنقاط $(0;\ 1)$ و$(1;\ 0)$ و$(3;\ 4)$. الصيغة المفترضة: $f(x) = ax^2 + bx + c$ مع ثلاثة أعداد مجهولة.</p></div></div>
+            <div class="b-text"><p>كل نقطة تعطي معادلة: $f(0) = 1 \Rightarrow c = 1$؛ $f(1) = 0 \Rightarrow a + b + c = 0$؛ $f(3) = 4 \Rightarrow 9a + 3b + c = 4$. ونظام المعادلات (طريقة غاوس من الصف 11) يعطي $a = 1$، $b = -2$، $c = 1$، أي $f(x) = x^2 - 2x + 1 = (x - 1)^2$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · ترجمة الشروط إلى معادلات</div>
+                <div class="b-text">
+                    <p>لكثيرة الحدود من الدرجة $n$ عدد $n + 1$ من المعاملات. ولذلك نحتاج إلى $n + 1$ شرطًا.</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th>الخاصية</th><th>المعادلة</th></tr>
+                        <tr><td>النقطة $P(x_0;\ y_0)$ تقع على التمثيل البياني</td><td>$f(x_0) = y_0$</td></tr>
+                        <tr><td>موضع قيمة قصوى (مماس أفقي) عند $x_0$</td><td>$f'(x_0) = 0$</td></tr>
+                        <tr><td>موضع انعطاف عند $x_0$</td><td>$f''(x_0) = 0$</td></tr>
+                        <tr><td>الميل $m$ (المماس) عند $x_0$</td><td>$f'(x_0) = m$</td></tr>
+                        <tr><td>متماثلة حول محور $y$ / حول نقطة الأصل</td><td>في الصيغة المفترضة أُسس زوجية فقط / فردية فقط</td></tr></table></div>
+                    <p>الطريقة: الصيغة المفترضة مع $f$ و$f'$ و$f''$، ثم ترجمة الشروط، ثم حلّ نظام المعادلات، ثم <b>التحقّق</b> من تحقّق كل الشروط.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>النقطة العظمى شرطان:</b> $H(2;\ 4)$ تعني $f(2) = 4$ <b>و</b>$f'(2) = 0$.</p>
+            <p class="b-note"><b>الأدوات الرقمية المساعدة:</b> ابتداءً من أربعة مجاهيل تستحق الآلة الحاسبة الاستعمال (دالة أنظمة المعادلات أو دالة المصفوفات).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · دالة من شروط</div>
+        <p class="b-help" style="margin:0 0 12px">اختر مجموعة شروط واسحب النقاط. يتكيّف نظام المعادلات والحل فورًا.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · نقطة عظمى ونقطة صغرى</div>
+            <div class="b-text"><p>دالة من الدرجة الثالثة تمرّ بنقطة الأصل، ولها النقطة العظمى $H(1;\ 2)$، وموضع قيمة قصوى عند $x = 3$. أوجد $f$.</p></div>
+            <div class="b-sol"><p>$f(0) = 0 \Rightarrow d = 0$ · $f(1) = 2$: $a + b + c = 2$ · $f'(1) = 0$: $3a + 2b + c = 0$ · $f'(3) = 0$: $27a + 6b + c = 0$.</p>
+                <p>الحل: $a = 0{,}5$، $b = -3$، $c = 4{,}5$. <span class="b-res">$f(x) = 0{,}5x^3 - 3x^2 + 4{,}5x$</span>. التحقّق: $f'(x) = 1{,}5(x - 1)(x - 3)$، $f''(1) = -3 < 0$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · مع التماثل</div>
+            <div class="b-text"><p>دالة من الدرجة الرابعة متماثلة حول محور $y$ تقطع محور $y$ عند 2، ولها نقطة صغرى عند $(1;\ 0)$.</p></div>
+            <div class="b-sol"><p>الصيغة المفترضة $f(x) = ax^4 + bx^2 + c$. $c = 2$، $f(1) = a + b + 2 = 0$، $f'(1) = 4a + 2b = 0$. إذن $b = -2a$، $a = 2$، $b = -4$.
+                <span class="b-res">$f(x) = 2x^4 - 4x^2 + 2 = 2(x^2 - 1)^2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>ترجم إلى معادلات: للتمثيل البياني لدالة من الدرجة الثالثة نقطة الانعطاف $W(1;\ 3)$، وهو يقطع محور $y$ عند $-1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 3$، $f''(1) = 0$، $f(0) = -1$. هذه ثلاثة شروط، وللدرجة 3 ينقص شرط واحد.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>أوجد القطع المكافئ المارّ بالنقاط $(0;\ 3)$ و$(1;\ 2)$ و$(2;\ 3)$.</p></div>
+            <div class="b-sol"><p>$c = 3$، $a + b = -1$، $4a + 2b = 0$: $a = 1$، $b = -2$. $f(x) = x^2 - 2x + 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>حُلّ الاستكشاف «سدّ الفجوة»: أوجد دالة من الدرجة الثالثة حيث $f(0) = 0$، $f'(0) = 0$، $f(4) = 2$، $f'(4) = 0$.</p></div>
+            <div class="b-sol"><p>$d = 0$، $c = 0$؛ $64a + 16b = 2$، $48a + 8b = 0$ ⇒ $b = -6a$، $64a - 96a = 2$، $a = -\tfrac{1}{16}$، $b = \tfrac38$.
+                <span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>، ونقطة الانعطاف تقع في المنتصف تمامًا عند $(2;\ 1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>لدالة من الدرجة الثالثة متماثلة حول نقطة الأصل نقطة صغرى عند $(1;\ -2)$. أوجدها.</p></div>
+            <div class="b-sol"><p>الصيغة المفترضة $f(x) = ax^3 + cx$. $a + c = -2$، $3a + c = 0$: $a = 1$، $c = -3$. $f(x) = x^3 - 3x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>يُراد أن يمتدّ جسر على شكل قوس قطع مكافئ فوق نهر عرضه 40 م، وارتفاعه في المنتصف 8 م. أوجد معادلة له إذا كانت نقطة الأصل في المنتصف عند سطح الماء. ما شدّة انحدار القوس عند الضفّة؟</p></div>
+            <div class="b-sol"><p>متماثل: $f(x) = ax^2 + 8$، $f(20) = 0 \Rightarrow a = -0{,}02$. $f'(x) = -0{,}04x$، $f'(-20) = 0{,}8$: الميل 80٪، والزاوية $\arctan 0{,}8 \approx 38{,}7°$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>ليس كل تحديد للدالة من شروطها يؤدّي إلى كثيرة حدود. ينمو مخزون وفق $f(x) = a \cdot \mathrm{e}^{bx}$. يبلغ في البداية 3 وبعد سنتين 12 (بالآلاف). أوجد $a$ و$b$. بعد كم سنة ينمو بمقدار 10&nbsp;000 في السنة؟</p></div>
+            <div class="b-hint"><p>نظام المعادلات ليس خطيًا. اقسم إحدى المعادلتين على الأخرى.</p></div>
+            <div class="b-sol"><p>$f(0) = a = 3$. $f(2) = 3\,\mathrm{e}^{2b} = 12 \iff \mathrm{e}^{2b} = 4 \iff b = \ln 2 \approx 0{,}693$. إذن $f(x) = 3\,\mathrm{e}^{x \ln 2} = 3 \cdot 2^x$.</p>
+                <p>$f'(x) = 3 \ln 2 \cdot 2^x = 10 \iff 2^x = \tfrac{10}{3\ln 2} \approx 4{,}81 \iff x \approx 2{,}27$. <span class="b-res">بعد أكثر قليلًا من 2,2 سنة.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="4" data-ph="العدد"><p class="b-q-text">كم شرطًا نحتاج لدالة من الدرجة الثالثة؟</p><div class="b-sol"><p>أربعة معاملات $a, b, c, d$.</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="العدد"><p class="b-q-text">كم معادلة تعطي عبارة «النقطة العظمى $H(2;\ 5)$»؟</p><div class="b-sol"><p>$f(2) = 5$ و$f'(2) = 0$</p></div></div>
+        <div class="b-q" data-ans="-0,02" data-tol="0.0001" data-ph="a ="><p class="b-q-text">يُراد أن تمرّ $f(x) = ax^2 + 8$ بالنقطة $(20;\ 0)$. ما $a$؟</p><div class="b-sol"><p>$400a = -8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الانحدار" data-toc-k="2" data-toc-short="2 الانحدار">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">3 حصص دراسية</span></div>
+    <h2><span class="b-no">2</span>انحدارًا</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مسافات الكبح لا تقع تمامًا على منحنى، فقيم القياس تتشتّت دائمًا. المطلوب هو الدالة من نوع مختار التي تناسب <b>إجمالًا</b> بأفضل شكل. ولذلك يأخذ CAS الدالة التي يكون عندها مجموع مربعات الانحرافات الرأسية أصغر ما يمكن: <b>طريقة المربعات الصغرى</b>. لماذا المربعات بالذات؟ لأن الانحرافات الموجبة والسالبة لا تلغي عندئذ بعضها بعضًا، ولأننا نجد القيمة الصغرى بالمشتقة (المثال 4).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الانحدار</div>
+                <div class="b-text">
+                    <p>في <b>الانحدار</b> يحدّد CAS لنقاط القياس $(x_i;\ y_i)$ الدالة من نوع معطى التي تكون عندها $\sum (y_i - f(x_i))^2$ أصغر ما يمكن.</p>
+                    <p><b>النوع</b> تختاره بتعليل: من سياق المسألة (مثلًا $s \sim v^2$ في مسافة الكبح) ومن صورة النقاط، لا بحسب المؤشر وحده.</p>
+                    <p><b>معامل التحديد</b> $r^2$ يقع بين 0 و1. القرب من 1 يعني: النقاط قريبة من المنحنى. لكنه لا يبرهن أن النموذج صحيح.</p>
+                    <p>التنبؤات خارج قيم القياس (<b>الاستقراء الخارجي</b>) غير مؤكدة، وكلما ابتعدنا زاد ذلك.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>في CAS:</b> <code>LinReg</code>، <code>QuadReg</code>، <code>CubicReg</code>، <code>ExpReg</code>، <code>PowerReg</code>. القيم في قائمتين.</p>
+            <p class="b-note"><b>ابقَ ناقدًا:</b> كثيرة حدود من درجة عالية تمر تقريبًا بكل نقطة، و$r^2 \approx 1$، ومع ذلك تتنبأ بهراء.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · أفضل منحنى</div>
+        <p class="b-help" style="margin:0 0 12px">اختر سلسلة قياسات ونوع نموذج. قارن $r^2$ والتنبؤ. ويمكنك تحريك النقاط.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · خطي أم تربيعي؟</div>
+            <div class="b-text"><p>ادرس مسافات الكبح من الاستكشاف بالانحدار الخطي والتربيعي. أيهما أفضل تنبؤًا عند 150 كم/ساعة؟</p></div>
+            <div class="b-sol"><p>الخطي: $y \approx 1{,}595x - 52{,}0$ مع $r^2 \approx 0{,}968$، والتنبؤ 187 م. التربيعي: $y \approx 0{,}00989x^2 + 0{,}0129x - 0{,}27$ مع $r^2 \approx 0{,}9997$، والتنبؤ 224 م.</p>
+                <p>حتى 0,968 تبدو جيدة، لكن النقاط تقع أولًا فوق المستقيم ثم تحته ثم فوقه من جديد: إنها تنحني. وفيزيائيًا تنمو طاقة الحركة مع $v^2$.
+                    <span class="b-res">النموذج التربيعي معلَّل، نحو 224 م.</span> بل إن المستقيم يتنبأ عند 30 كم/ساعة بمسافة كبح سالبة.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · لماذا المربعات الصغرى؟</div>
+            <div class="b-text"><p>المطلوب هو المستقيم المار بنقطة الأصل $y = mx$ الأنسب للنقاط $(1;\ 2)$ و$(2;\ 3)$ و$(3;\ 7)$. استنتج صيغة $m$.</p></div>
+            <div class="b-sol"><p>$S(m) = \sum (y_i - m x_i)^2$. بقاعدة السلسلة: $S'(m) = -2 \sum x_i (y_i - m x_i) = 0 \iff m = \dfrac{\sum x_i y_i}{\sum x_i^2}$. ولأن $S''(m) = 2 \sum x_i^2 > 0$ فهذه قيمة صغرى.</p>
+                <p>هنا: <span class="b-res">$m = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14} \approx 2{,}07$</span>. فالانحدار إذن مسألة قيم قصوى.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أي نوع من الدوال يناسب؟ علّل من سياق المسألة. أ) شمعة تحترق &nbsp; ب) مسافة كبح &nbsp; ج) شاي ساخن يبرد إلى حرارة الغرفة &nbsp; د) قرض بمعدل فائدة ثابت</p></div>
+            <div class="b-sol"><p>أ) خطي، الكمية نفسها من الشمع في كل ساعة &nbsp; ب) تربيعي، $s \sim v^2$ &nbsp; ج) أسّي لفرق درجة الحرارة، فهو يتناقص في كل دقيقة بالعامل نفسه &nbsp; د) أسّي، نمو بعامل ثابت</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد بـCAS مستقيم الانحدار للنقاط $(1;\ 2{,}1)$ و$(2;\ 3{,}9)$ و$(3;\ 6{,}2)$ و$(4;\ 7{,}8)$ ومعامل التحديد $r^2$. بماذا يتنبأ عند $x = 10$؟</p></div>
+            <div class="b-sol"><p>$y = 1{,}94x + 0{,}15$، $r^2 \approx 0{,}996$. عند $x = 10$: 19,55، بحذر، لأن 10 بعيدة جدًا عن قيم القياس.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>عدد سكان العالم (بالمليار): 1950: 2,5؛ 1970: 3,7؛ 1990: 5,32؛ 2010: 6,99؛ 2020: 7,84، والسنوات البينية في الجزء التفاعلي. أوجد مع $x$ = عدد السنوات منذ 1950 انحدارًا أسّيًا وآخر خطيًا. قارن تنبؤاتهما لعام 2050 بتوقّع الأمم المتحدة البالغ نحو 9,7 مليار.</p></div>
+            <div class="b-sol"><p>الأسّي (بكل القيم الثماني): $y \approx 2{,}61 \cdot 1{,}0167^x$، ولعام 2050 نحو 13,7 مليار. الخطي: $y \approx 0{,}078x + 2{,}27$، ولعام 2050 نحو 10,1 مليار. معدل النمو يتناقص منذ عقود، والدالة الأسّية تبالغ كثيرًا. ولا يعرف أي من المنحنيين أسباب هذا التطوّر.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>لمسافات الكبح يناسب أيضًا قطع مكافئ يمر بنقطة الأصل $y = ax^2$. أوجد $a$ بالصيغة من المثال 4 بعد تكييفها لـ$y = a \cdot x^2$، وقارن التنبؤ عند 150 كم/ساعة.</p></div>
+            <div class="b-sol"><p>مع $u_i = x_i^2$ يصبح هذا مستقيمًا مارًا بنقطة الأصل في $u$: $a = \tfrac{\sum x_i^2 y_i}{\sum x_i^4} \approx 0{,}00998$. التنبؤ $0{,}00998 \cdot 150^2 \approx 225$ م، تقريبًا مثل الانحدار التربيعي الكامل.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أي ثابت $c$ هو الأنسب بمعنى المربعات الصغرى لقيم القياس $y_1, \ldots, y_n$؟ برهن ذلك بمشتقة $S(c) = \sum (y_i - c)^2$.</p></div>
+            <div class="b-sol"><p>$S'(c) = -2 \sum (y_i - c) = -2\left(\sum y_i - nc\right) = 0 \iff c = \tfrac1n \sum y_i = \bar{y}$، و$S''(c) = 2n > 0$. الوسط الحسابي هو أفضل ثابت.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="2,214" data-tol="0.001" data-ph="m ="><p class="b-q-text">أوجد $m$ لأفضل مستقيم مار بنقطة الأصل للنقاط $(1;\ 2)$ و$(2;\ 4)$ و$(3;\ 7)$ (بثلاثة أرقام بعد الفاصلة).</p><div class="b-sol"><p>$\tfrac{2 + 8 + 21}{14} = \tfrac{31}{14} \approx 2{,}214$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="c ="><p class="b-q-text">أي ثابت هو الأنسب بمعنى المربعات الصغرى للقيم 3 و5 و10؟</p><div class="b-sol"><p>الوسط الحسابي: 6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">يعطي انحدار $r^2 = 0{,}99$. ماذا ينتج عن ذلك؟</p><div class="b-mc"><button>النموذج صحيح بالتأكيد.</button><button>النقاط قريبة من المنحنى.</button><button>التنبؤات البعيدة جدًا موثوقة.</button></div><div class="b-sol"><p>قرب النقاط من المنحنى فقط. أما عن النموذج والاستقراء الخارجي فلا يقول $r^2$ شيئًا.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="W" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>أوجد الدالة من الدرجة الثانية التي رأسها $S(2;\ -1)$ وتمرّ بالنقطة $(0;\ 3)$.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 - 1$، $f(0) = 4a - 1 = 3 \Rightarrow a = 1$. $f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>دالة من الدرجة الثالثة متماثلة حول نقطة الأصل، لها موضع قيمة قصوى عند $x = 1$ وتمر بـ$(2;\ 4)$. أوجدها واذكر نوع القيمة القصوى عند $x = 1$.</p></div>
+            <div class="b-sol"><p>$f(x) = ax^3 + cx$: $3a + c = 0$، $8a + 2c = 4$، إذن $2a = 4$، $a = 2$، $c = -6$: $f(x) = 2x^3 - 6x$. $f''(1) = 12 > 0$: نقطة صغرى $T(1;\ -4)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>ربط بالصف 11:</b> اكتب نظام المعادلات لدالة من الدرجة الثالثة تمر بـ$(0;\ 1)$ و$(1;\ 0)$ و$(-1;\ 4)$ و$(2;\ 7)$ على شكل مصفوفة، وحلّه بطريقة غاوس أو ببرنامج CAS.</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cccc|c} 0 & 0 & 0 & 1 & 1 \\ 1 & 1 & 1 & 1 & 0 \\ -1 & 1 & -1 & 1 & 4 \\ 8 & 4 & 2 & 1 & 7 \end{array}\right)$ لـ$(a, b, c, d)$. الحل $f(x) = x^3 + x^2 - 3x + 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>لتحديد دالة من الدرجة الرابعة من شروطها يذكر شخص أربعة شروط فقط. علّل أنه توجد عندئذ حلول لا نهائية العدد، واشرح كيف يمكن للتماثل أن يقلّل عدد المجاهيل.</p></div>
+            <div class="b-sol"><p>خمسة معاملات، لكن أربع معادلات فقط: يبقى معامل واحد حرّ الاختيار، وللنظام عائلة حلول. وإذا كان التمثيل البياني متماثلًا حول المحور $y$، يسقط $b$ و$d$ ($f(x) = ax^4 + cx^2 + e$)، وعندئذ تكفي ثلاثة شروط.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: غاوس يعثر على سيريس" data-toc-k="X" data-toc-short="سيريس">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">تاريخ</span></div>
+    <h2>كيف عثر غاوس على كوكب ضائع من جديد</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>في 1 يناير 1801 اكتشف جوزيبي بيازي في باليرمو نقطة ضوء خافتة تتحرّك بين النجوم: سيريس، التي تُصنَّف اليوم كوكبًا قزمًا. ولم يستطع أن يرصدها إلا أسابيع قليلة، ثم اختفت في ضوء الشمس. وبدا حساب مدارها من قيم قياس قليلة كهذه مستحيلًا.</p>
+            <p>جرّب كارل فريدريش غاوس، ابن الرابعة والعشرين من براونشفايغ، فكرة جديدة: بحث عن المدار الذي يكون عنده مجموع مربعات الانحرافات عن كل القياسات <b>أصغر ما يمكن</b>. وبحسب تنبؤه عثر فرانتس كسافر فون تساخ وهاينريش أولبرس على سيريس من جديد عند مطلع عام 1802، في الموضع المحسوب تقريبًا بالضبط.</p>
+            <p><b>طريقة المربعات الصغرى</b> موجودة حتى اليوم في كل انحدار يجريه برنامج CAS الذي تستعمله.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> Carl Friedrich Gauß: «Theoria motus corporum coelestium in sectionibus conicis solem ambientium»، Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="R" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الدالة من الشروط</h4><p>الدرجة $n$: $n + 1$ شرطًا. نقطة ← $f(x_0) = y_0$، قيمة قصوى ← $f'(x_0) = 0$، موضع انعطاف ← $f''(x_0) = 0$.</p></div>
+        <div><p>سدّ الفجوة: $f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>التحقق</h4><p>تحقّق من كل الشروط، ومن نوع القيمة القصوى أيضًا.</p></div>
+        <div><p>$f''(1) = -3 < 0$: نقطة عظمى فعلًا</p></div></div>
+    <div class="b-rueck"><div><h4>الانحدار</h4><p>اختر النوع بتعليل، وCAS يجعل $\sum (y_i - f(x_i))^2$ أصغر ما يمكن. $r^2$ قريب من 1: النقاط قريبة من المنحنى، لكن هذا ليس برهانًا على صحّة النموذج.</p></div>
+        <div><p>مسافة الكبح: تربيعية، نحو 224 م عند 150 كم/ساعة</p></div></div>
+    <div class="b-rueck"><div><h4>المربعات الصغرى</h4><p>مسألة قيم قصوى: $S'(m) = 0$ يعطي أفضل مستقيم مار بنقطة الأصل $m = \tfrac{\sum x_i y_i}{\sum x_i^2}$.</p></div>
+        <div><p>أفضل ثابت: الوسط الحسابي</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="T" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="3" data-ph="العدد"><p class="b-q-text">كم شرطًا نحتاج لقطع مكافئ؟</p><div class="b-sol"><p>$a$، $b$، $c$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">القطع المكافئ $f(x) = ax^2 + bx + c$ يمرّ بالنقاط $(0;\ 0)$ و$(1;\ 1)$ و$(2;\ 4)$. ما $a$؟</p><div class="b-sol"><p>إنه القطع المكافئ الأساسي: $a = 1$، $b = c = 0$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">أي ثابت هو الأنسب بمعنى المربعات الصغرى لقيم القياس 2 و4 و9؟</p><div class="b-sol"><p>الوسط الحسابي $\tfrac{15}{3} = 5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بأدوات مساعدة</div>
+            <div class="b-q" data-ans="1,571" data-tol="0.001" data-ph="m ="><p class="b-q-text">أوجد $m$ لأفضل مستقيم مار بنقطة الأصل للنقاط $(1;\ 1)$ و$(2;\ 3)$ و$(3;\ 5)$ (بثلاثة أرقام بعد الفاصلة).</p><div class="b-sol"><p>$\tfrac{1 + 6 + 15}{1 + 4 + 9} = \tfrac{22}{14} \approx 1{,}571$</p></div></div>
+            <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="b ="><p class="b-q-text">الدالة $f(x) = a \cdot \mathrm{e}^{bx}$ تمر بـ$(0;\ 5)$ و$(1;\ 10)$. كم تساوي $b$ (بثلاثة أرقام بعد الفاصلة)؟</p><div class="b-sol"><p>$a = 5$، $\mathrm{e}^b = 2$، $b = \ln 2 \approx 0{,}693$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">يعطي انحدار $r^2 = 0{,}99$. ماذا ينتج عن ذلك؟</p><div class="b-mc"><button>النموذج صحيح بالتأكيد.</button><button>النقاط قريبة من المنحنى.</button><button>التنبؤات البعيدة جدًا موثوقة.</button></div><div class="b-sol"><p>قرب النقاط من المنحنى فقط.</p></div></div>
+        </div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مسائل تحديد الدالة</span><span class="b-lab-what">دوال من شروط</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الانحدار</span><span class="b-lab-what">نماذج لقيم القياس</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 12، المقرّر المتقدّم · مجال التعلّم 2 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا (2026).</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+    
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-ar/analysis.js"></script>
+</body>
+</html>
