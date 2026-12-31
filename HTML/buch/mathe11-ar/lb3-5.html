@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات BGY 11 · الفصل 3.5 · الانحدار | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="تحليل سلاسل القياس بالأدوات الرقمية. الفصل 3.5 من الكتاب المدرسي التفاعلي الرياضيات · Berufliches Gymnasium 11: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 3.5 · مجال التعلّم 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 3.5 · مجال التعلّم 3 · ديسمبر</p>
+            <h1>الانحدار: دوال من قيم القياس</h1>
+            <p class="b-hero-lead">في المختبر وفي الاقتصاد وفي الرياضة: نقيس قيمًا ونبحث عن الدالة التي تناسبها أفضل مناسبة.
+                هذا يُسمّى <b>الانحدار</b>. تجد الآلة الحاسبة المنحنى في ثوانٍ. أما العمل الحقيقي فيبقى عليك:
+                أن تختار النموذج الصحيح وأن تفحص بعين ناقدة ما يقوله.</p>
+            <div class="b-chips"><span class="b-chip">5 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبران</span><span class="b-chip">بأدوات مساعدة</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.00989*x^2+0.0129*x-0.267"]' data-labels='["الانحدار"]' data-lat="[120]" data-x="0,160" data-y="0,260" data-pts="[[30,9.5],[50,24],[70,50],[90,80],[110,122],[130,168]]" data-xl="كم/سا" data-yl="م" data-h="240" data-aria="مسافات الكبح ومنحنى الانحدار التربيعي"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن توجد لسلاسل القياس بالأدوات الرقمية دالة انحدار <b>خطية</b> أو <b>تربيعية</b> أو <b>أسّية</b></li>
+                <li>أن <b>تختار النموذج المناسب مع التعليل</b></li>
+                <li>أن تضع تنبّؤات وتتعرّف على حدودها (<b>نقد النموذج</b>)</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">القيم $2;\ 6;\ 18;\ 54$ تنمو نموًا …</p><div class="b-mc"><button>خطيًا</button><button>أسّيًا</button><button>تربيعيًا</button></div><div class="b-sol"><p>العامل نفسه 3.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">كم الوسط الحسابي للأعداد $3$ و$5$ و$7$؟</p><div class="b-sol"><p>$15 \div 3 = 5$</p></div></div>
+            <div class="b-q" data-ans="-1,5" data-tol="0.001" data-ph="m ="><p class="b-q-text">طول شمعة في البداية 20 سم، وبعد ساعتين 17 سم. كم الميل (سم لكل ساعة)؟</p><div class="b-sol"><p>$\tfrac{17 - 20}{2} = -1{,}5$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">المستقيم بالمسطرة</div>
+            <div class="b-text"><p>عيّنوا قيم قياس الشمعة من الدرس 1 في نظام إحداثيات، وضعوا بالمسطرة المستقيم الذي يناسبها أفضل مناسبة.</p>
+                <ul><li>قارنوا مستقيماتكم. مَن «على حق»؟ كيف يمكن أن نحدّد «الأفضل» بدقة؟</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مستقيم المواءمة</span><span class="b-lab-what">المستقيم الذي يناسب أفضل مناسبة</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">قياس التبريد</div>
+            <div class="b-text"><p>قيسوا بميزان حرارة درجة حرارة كوب شاي كل 5 دقائق، مدة نصف ساعة. وسجّلوا أيضًا حرارة الغرفة.</p>
+                <ul><li>أيّ نموذج يناسب: خطي أم تربيعي أم أسّي؟ وأيّها يبقى معقولًا بعد ساعة؟</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="حساب الانحدار" data-toc-k="1" data-toc-short="1 الانحدار">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">بأدوات مساعدة · 3 حصص</span></div>
+    <h2><span class="b-no">1</span>الدالة التي تناسب أفضل مناسبة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تُقاس شمعة كل ساعة: 20، 18,4، 16,9، 15,2، 13,8، 12,1، 10,6 سم. تقع النقاط تقريبًا على مستقيم، لكن ليس تمامًا.
+                فأيّ مستقيم هو الأفضل؟</p></div></div>
+            <div class="b-text"><p>تختار الآلة الحاسبة الدالة التي يكون عندها مجموع <b>مربعات الأبعاد</b> بين نقاط القياس والمنحنى أصغر ما يمكن
+                (طريقة المربعات الصغرى). وللشمعة تعطي $f(t) \approx -1{,}568\,t + 19{,}99$. فتحترق الشمعة كليًا بعد نحو $12{,}7$ ساعة.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الانحدار</div>
+                <div class="b-text">
+                    <p><b>دالة الانحدار</b> هي الدالة من نوع مختار التي تناسب قيم القياس أفضل مناسبة.</p>
+                    <p><b>خطية</b> $f(x) = mx + n$؛ <b>تربيعية</b> $f(x) = ax^2 + bx + c$؛ <b>أسّية</b> $f(x) = a \cdot q^x$</p>
+                    <p><b>معامل التحديد</b> $R^2$ يقع بين 0 و1. وكلما اقترب من 1، وصفت الدالة قيم القياس وصفًا أفضل.</p>
+                    <p><b>الخطوات:</b> أدخل قيم القياس، انظر إلى سحابة النقاط، اختر نوع الدالة مع التعليل، احسب الانحدار، فسّر النتيجة وافحصها.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>GeoGebra:</b> النقاط قائمةً <code>L = {(0,20), (1,18.4), …}</code>، ثم <code>TrendLin(L)</code> أو <code>TrendPoly(L, 2)</code> أو <code>TrendExp(L)</code> (بالإنجليزية: FitLine وFitPoly وFitExp).</p>
+            <p class="b-note"><b>الآلة الحاسبة البيانية:</b> أدخل القيم في قوائم، واختر من قائمة الإحصاء LinReg أو QuadReg أو ExpReg.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · مختبر الانحدار</div>
+        <p class="b-help" style="margin:0 0 12px">اختر سلسلة قياس ونموذجًا. يمكن تحريك نقاط القياس، فيُعاد حساب المنحنى فورًا. والخط المتقطّع يعلّم موضع التنبّؤ.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">مثال 1 · مسافة الكبح</div>
+        <div class="b-text"><p>مسافات الكبح المقيسة: 30 كم/سا: 9,5 م؛ 50: 24 م؛ 70: 50 م؛ 90: 80 م؛ 110: 122 م؛ 130: 168 م. أيّ نموذج يناسب؟ وكم مسافة الكبح عند 150 كم/سا؟</p></div>
+        <div class="b-sol">
+            <p>خطي: $R^2 \approx 0{,}968$، لكن النقاط تقع بوضوح على منحنى. تربيعي: $f(v) \approx 0{,}00989\,v^2 + 0{,}013\,v - 0{,}27$ مع $R^2 \approx 0{,}9997$.
+                وهذا يناسب فيزيائيًا أيضًا: طاقة الحركة تنمو مع مربع السرعة.</p>
+            <p>التنبّؤ: $f(150) \approx 224$ م. والقاعدة التقريبية لمدارس تعليم القيادة $\left(\tfrac{v}{10}\right)^2 = 225$ م تعطي النتيجة نفسها تقريبًا.</p>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أوجد في مختبر الانحدار الانحدار الخطي للشمعة. فسّر الميل والمقطع الصادي.</p></div>
+            <div class="b-sol"><p>$f(t) \approx -1{,}568t + 19{,}99$: الطول الابتدائي نحو 20 سم، وتقصر الشمعة نحو 1,57 سم في الساعة.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أيّ نوع من الانحدار مناسب في كل حالة؟ أ) رصيد حساب بمعدل فائدة ثابت &nbsp; ب) تكاليف برسم أساسي وسعر لكل وحدة &nbsp; ج) ارتفاع كرة مرمية بدلالة الزمن</p></div>
+            <div class="b-sol"><p>أ) أسّي &nbsp; ب) خطي &nbsp; ج) تربيعي</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حرّك في المختبر نقطة واحدة فقط من نقاط الشمعة بعيدًا إلى الأعلى («خطأ قياس»). كيف يتغيّر المستقيم و$R^2$؟</p></div>
+            <div class="b-sol"><p>يميل المستقيم نحو القيمة الشاذة، وينخفض $R^2$ بوضوح. للقيم الشاذة تأثير كبير لأن الأبعاد تُربَّع. لذلك افحص أخطاء القياس دائمًا.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أدخل قيم قياس الشمعة في GeoGebra أو في آلة حاسبة بيانية، وقارن النتيجة بالمختبر. احسب بالمعادلة متى يصبح طول الشمعة 5 سم.</p></div>
+            <div class="b-sol"><p>النتيجة نفسها. $-1{,}568t + 19{,}99 = 5 \Rightarrow t \approx 9{,}6$ ساعة.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">أيّ معامل تحديد يدلّ على أفضل مواءمة؟</p><div class="b-mc"><button>$R^2 = 0{,}62$</button><button>$R^2 = 0{,}93$</button><button>$R^2 = 0{,}998$</button></div><div class="b-sol"><p>كلما اقترب من 1، كان أفضل.</p></div></div>
+        <div class="b-q" data-ans="224" data-tol="2" data-ph="متر"><p class="b-q-text">كم مسافة الكبح عند 150 كم/سا وفق النموذج التربيعي من المثال 1 (بالأمتار الكاملة)؟</p><div class="b-sol"><p>$f(150) \approx 224$ م</p></div></div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="ساعة"><p class="b-q-text">بعد كم ساعة تحترق الشمعة كليًا وفق $f(t) = -1{,}568t + 19{,}99$ (منزلة عشرية واحدة)؟</p><div class="b-sol"><p>$t = 19{,}99 \div 1{,}568 \approx 12{,}7$ ساعة</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="فحص النماذج بعين ناقدة" data-toc-k="2" data-toc-short="2 نقد النموذج">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">حصتان</span></div>
+    <h2><span class="b-no">2</span>فحص النماذج بعين ناقدة</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في الشاي الذي يبرد يناسب النموذج التربيعي والنموذج الأسّي بالقدر نفسه: كلاهما $R^2 \approx 0{,}9995$.
+                بعد 45 دقيقة يتنبّأ النموذج الأسّي بفرق 6,8 °س عن حرارة الغرفة، والنموذج التربيعي بفرق 17,6 °س. فمَن على حق؟</p></div></div>
+            <div class="b-text"><p>للمنحنى التربيعي نقطة صغرى عند نحو 36 دقيقة، ثم يرتفع من جديد: أي إن الشاي سيسخن من تلقاء نفسه. وهذا هراء فيزيائيًا.
+                فقيمة $R^2$ العالية وحدها لا تكفي. يجب أن يناسب النموذج <b>سياق المسألة</b> أيضًا.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · نقد النموذج</div>
+                <div class="b-text">
+                    <p><b>الاستيفاء الداخلي</b> (التنبّؤ داخل مدى قيم القياس) موثوق في الغالب. <b>الاستقراء الخارجي</b> (بعيدًا خارجها) غير مضمون.</p>
+                    <p>أسئلة لكل نموذج: هل يناسب نوع الدالة الموضوع؟ ماذا يحدث لقيم $x$ الكبيرة جدًا أو الصغيرة جدًا؟ هل توجد قيم شاذة؟ هل قيس في مدة قصيرة فقط؟</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>نظرة إلى الأمام:</b> توجد نماذج أخرى، مثل دوال القوة، والنمو اللوجستي بحدّ إشباع، وانحدار الجيب للبيانات الدورية.</p></aside>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">مثال 2 · سكان العالم</div>
+        <div class="b-text"><p>سكان العالم (بالمليار): 1950: 2,50؛ 1960: 3,02؛ 1970: 3,70؛ 1980: 4,44؛ 1990: 5,32؛ 2000: 6,15؛ 2010: 6,99؛ 2020: 7,84.
+            قارن النماذج في مختبر الانحدار (سلسلة القياس «سكان العالم»). ماذا تقول عن عام 2050؟</p></div>
+        <div class="b-sol">
+            <p>أسّي: $R^2 \approx 0{,}986$، والتنبّؤ لعام 2050 نحو <b>13,7</b> مليار؛ خطي: $R^2 \approx 0{,}995$، نحو <b>10,1</b> مليار؛ تربيعي: $R^2 \approx 0{,}999$، نحو <b>11,0</b> مليار.</p>
+            <p>المفاجئ: منذ نحو 1970 ينمو عدد السكان نموًا أقرب إلى الخطي منه إلى الأسّي، ومعدل النمو يتناقص. وتقدّر الأمم المتحدة عدد السكان في 2050 بنحو 9,7 مليار.
+                ولا يستطيع نموذج بسيط أن يتنبّأ بمعدلات الولادة والتعليم والرخاء.</p>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اشرح الفرق بين الاستيفاء الداخلي والاستقراء الخارجي بمثال الشمعة.</p></div>
+            <div class="b-sol"><p>الطول بعد 2,5 ساعة (بين القياسات): استيفاء داخلي، موثوق. الطول بعد 20 ساعة: استقراء خارجي، يعطي النموذج طولًا سالبًا، وهذا هراء.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اختبر في المختبر النماذج الثلاثة للشاي. أيّها الأنسب للتنبّؤ بعد ساعة؟ علّل.</p></div>
+            <div class="b-sol"><p>الأسّي: فرق الحرارة يتناقص ببطء متزايد ويقترب من 0. أما الخطي فسيهبط تحت 0، والتربيعي سيرتفع من جديد.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>زادت شركة مبيعاتها في السنوات الأربع الأخيرة بنسبة 30٪ كل سنة، وتحسب بالنموذج الأسّي 20 سنة في المستقبل. قيّم ذلك.</p></div>
+            <div class="b-sol"><p>$1{,}3^{20} \approx 190$: ستتضاعف المبيعات نحو مئتي مرة تقريبًا. لكن الأسواق محدودة، والمنافسة تنشأ. وبيانات أربع سنوات لا تحمل تنبّؤًا لعشرين سنة.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">التنبّؤ بعيدًا خارج مدى قيم القياس يُسمّى …</p><div class="b-mc"><button>استقراءً خارجيًا</button><button>استيفاءً داخليًا</button><button>انحدارًا</button></div><div class="b-sol"><p>الاستقراء الخارجي، وهو غير مضمون.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">لنموذجين القيمة نفسها تقريبًا لـ$R^2$. على أي أساس تقرّر؟</p><div class="b-mc"><button>بحسب العدد الأكبر بعد الفاصلة</button><button>بحسب النموذج الذي يناسب الموضوع</button><button>بحسب طريقة الحساب الأبسط</button></div><div class="b-sol"><p>سياق المسألة هو الذي يقرّر.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: رباعية أنسكومب" data-toc-k="ر" data-toc-short="أنسكومب">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">انظر أولًا دائمًا</span></div>
+    <h2>أربع مجموعات بيانات، ومستقيم واحد</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>قدّم الإحصائي فرانسيس أنسكومب عام 1973 أربع مجموعات بيانات لها تقريبًا مستقيم الانحدار نفسه $y \approx 3 + 0{,}5x$ والقيمة نفسها $R^2 \approx 0{,}67$.
+                لكن إذا نظرنا إليها، وجدناها مختلفة تمامًا: مرة سحابة نقاط، ومرة منحنى، ومرة مستقيم مع قيمة شاذة، ومرة قيمة واحدة تقريبًا لـ$x$.</p>
+            <p>العبرة: الأعداد مثل $R^2$ لا تغني أبدًا عن النظر إلى البيانات.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصدر:</b> F. J. Anscombe، «Graphs in Statistical Analysis»، The American Statistician 27 (1973)، ص 17–21.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · رباعية أنسكومب</div>
+        <div data-widget="anscombe"></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="kovarianz" href="../../kovarianz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">التغاير</span><span class="b-lab-what">كيف ترتبط سحب النقاط</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>الانحدار</h4><p>الدالة من نوع مختار التي تناسب قيم القياس أفضل مناسبة (المربعات الصغرى).</p></div><div><p>الشمعة: $f(t) \approx -1{,}568t + 19{,}99$</p></div></div>
+    <div class="b-rueck"><div><h4>اختيار النموذج</h4><p>زيادة متساوية: خطي؛ عامل متساوٍ: أسّي؛ الحركة والمساحة والطاقة: تربيعي في الغالب</p></div><div><p>مسافة الكبح تربيعية، والتبريد أسّي</p></div></div>
+    <div class="b-rueck"><div><h4>معامل التحديد</h4><p>$0 \leq R^2 \leq 1$، والقرب من 1 يعني مواءمة جيدة. لكنه ليس برهانًا على أن النموذج صحيح.</p></div><div><p>أنسكومب: أربع صور، وقيمة واحدة لـ$R^2$</p></div></div>
+    <div class="b-rueck"><div><h4>نقد النموذج</h4><p>الاستيفاء الداخلي موثوق في الغالب، والاستقراء الخارجي غير مضمون. اسأل دائمًا: هل يناسب النموذج الموضوع؟</p></div><div><p>سكان العالم 2050: من 10 إلى 14 مليارًا بحسب النموذج</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">تصحيح فوري</span></div>
+    <div class="b-box b-check" data-check="test1">
+        <div class="b-box-title">اختبار · بأدوات مساعدة</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">قيم القياس $100;\ 80;\ 64;\ 51{,}2$ على فترات متساوية تناسب أفضل مناسبة نموذجًا …</p><div class="b-mc"><button>خطيًا</button><button>أسّيًا</button><button>تربيعيًا</button></div><div class="b-sol"><p>العامل نفسه 0,8.</p></div></div>
+        <div class="b-q" data-ans="6,8" data-tol="0.1" data-ph="°س"><p class="b-q-text">النموذج الأسّي للشاي هو $f(t) \approx 70{,}7 \cdot 0{,}9494^t$. بأيّ فرق في الحرارة يتنبّأ بعد 45 دقيقة؟</p><div class="b-sol"><p>$70{,}7 \cdot 0{,}9494^{45} \approx 6{,}8$ °س</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">نموذج فيه $R^2 = 0{,}999$ يتنبّأ بطول سالب للشمعة. ما الذي يحدث؟</p><div class="b-mc"><button>خطأ في الحساب</button><button>الشمعة معطوبة.</button><button>استقراء خارجي يتجاوز مجال الصلاحية</button></div><div class="b-sol"><p>النموذج لا يصلح إلا ما دامت الشمعة موجودة.</p></div></div>
+    </div>
+    <h3>تمارين إضافية على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs"><a class="b-lab" href="../../mathetest11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">الانحدار</span><span class="b-lab-what">20 تمرينًا بتصحيح فوري</span></span></a></div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Berufliches Gymnasium الصف 11 · مجال التعلّم 3 وفق منهاج الرياضيات لمدارس Berufliches Gymnasium في ساكسونيا.</p>
+    <p>سكان العالم: قيم مقرّبة وفق الأمم المتحدة (World Population Prospects 2022). الشمعة ومسافة الكبح والشاي بيانات توضيحية. جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+</body>
+</html>
