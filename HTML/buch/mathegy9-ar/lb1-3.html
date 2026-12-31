@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات GY 9 · الفصل 1.3 · المعلَمات والدوال التربيعية | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="التمديد والانسحاب والانعكاس، الصيغة العامة وصيغة الرأس، إكمال المربع. الفصل 1.3 من الكتاب المدرسي التفاعلي الرياضيات · Gymnasium 9: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-ar.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">الرياضيات · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="الفصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوى الفصل">
+        <p class="b-toc-title">الفصل 1.3 · مجال التعلّم 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="تمهيد" data-toc-k="ت" data-toc-short="تمهيد" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">الفصل 1.3 · مجال التعلّم 1 · أكتوبر</p>
+            <h1>المعلَمات والدوال التربيعية</h1>
+            <p class="b-hero-lead">يمكن أن نمدّد التمثيل البياني أو نضغطه أو نسحبه أو نعكسه، وقاعدة الدالة تبيّن بالضبط كيف.
+                ستتعلّم ماذا تفعل <b>المعلَمات</b> بالتمثيل البياني، وتطبّق ذلك على أهم دالة في هذا العام: <b>الدالة التربيعية</b>
+                في <b>الصيغة العامة</b> و<b>صيغة الرأس</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 حصص</span><span class="b-chip">درسان</span><span class="b-chip">مختبر واحد</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2","(x-2)^2-1","-0.5*(x+1)^2+3"]' data-labels='["y = x²","منسحب","مضغوط ومنعكس"]' data-lat="[-2.2,3.1,-3.6]" data-x="-4,4.5" data-y="-2,5" data-pts="[[0,0],[2,-1],[-1,3]]" data-h="240" data-aria="القطع المكافئ الأساسي وقطعان مكافئان منسحبان مع رأسيهما"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ما ستتعلّمه في هذا الفصل</div>
+            <div class="b-text"><ul>
+                <li>أن تصف كيف <b>تمدّد</b> المعلَمات التمثيل البياني و<b>تضغطه</b> و<b>تسحبه</b> و<b>تعكسه</b></li>
+                <li>أن تعلّل أثر ذلك في الأصفار والخطوط المقاربة والتماثل</li>
+                <li>أن تحوّل الدوال التربيعية بين <b>الصيغة العامة</b> و<b>صيغة الرأس</b></li>
+                <li>أن تحدّد الرأس بـ<b>إكمال المربع</b> وأن ترسم التمثيل البياني</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">اختبار البداية: هل تعرف هذا؟</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">ما ناتج $(x - 3)^2$؟</p><div class="b-mc"><button>$x^2 - 9$</button><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button></div><div class="b-sol"><p>المتطابقة الشهيرة الثانية</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="عدد"><p class="b-q-text">أكمل إلى مربع: $x^2 + 8x + \ldots = (x + 4)^2$</p><div class="b-sol"><p>$4^2 = 16$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="f(2) ="><p class="b-q-text">$f(x) = (x - 3)^2$. احسب $f(2)$.</p><div class="b-sol"><p>$(-1)^2 = 1$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">أين أخفض نقطة في $y = x^2$؟ اكتب إحداثيها $x$.</p><div class="b-sol"><p>في الرأس $(0;\ 0)$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="استكشاف" data-toc-k="س" data-toc-short="استكشاف">
+    <div class="b-band"><span class="b-band-tag">استكشاف</span><span class="b-band-sub">للبداية · في مجموعات</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">السحب بالـCAS</div>
+            <div class="b-text"><p>دعوا الـCAS يرسم $y = x^2$ و$y = x^2 + 3$ و$y = (x + 3)^2$ و$y = 3x^2$.</p>
+                <ul><li>صِفوا في جملة واحدة لكل منها كيف ينشأ التمثيل البياني من القطع المكافئ الأساسي.</li><li>مفاجأة: لماذا يسحب $+3$ داخل القوس إلى <b>اليسار</b>؟</li></ul></div>
+            <span class="b-pair">الدرس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">قالب</div>
+            <div class="b-text"><p>قصّوا قطعًا مكافئًا أساسيًا من الورق المقوّى. به يمكن رسم كل قطع مكافئ $y = (x - d)^2 + e$.</p>
+                <ul><li>أين يجب أن يوضع رأس القالب لرسم $y = (x - 2)^2 - 1$؟</li><li>هل يصلح القالب أيضًا لـ$y = x^2 - 4x + 3$؟ تحقّقوا بالحساب.</li></ul></div>
+            <span class="b-pair">الدرس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">قطوع مكافئة حسب الطلب</div>
+            <div class="b-text"><p>في المختبر يمكنكم تغيير قطع مكافئ بالمنزلقات.</p>
+                <ul><li>اضبطوا قطعًا مكافئًا يمرّ بـ$(0;\ 3)$ ورأسه $(2;\ -1)$. ما المعادلة التي يعرضها المختبر؟</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القطع المكافئ</span><span class="b-lab-what">معلَمات الدوال التربيعية</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="تأثير المعلَمات" data-toc-k="1" data-toc-short="1 المعلَمات">
+    <div class="b-band"><span class="b-band-tag">الدرس 1</span><span class="b-band-sub">بالـCAS · 4 حصص</span></div>
+    <h2><span class="b-no">1</span>تأثير المعلَمات</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>في $y = (x + 3)^2$ يقع رأس التمثيل البياني حيث يصبح القوس صفرًا، أي عند $x = -3$.
+                فما كان يحدث من قبل عند $x = 0$ يحدث الآن عند $x = -3$: لقد انتقل التمثيل البياني مسافة 3 إلى <b>اليسار</b>.
+                إذن إشارة الزائد داخل القوس تسحب إلى اليسار، وإشارة الناقص تسحب إلى اليمين.</p></div></div>
+            <div class="b-text"><p>انطلاقًا من دالة أساسية $f$ يؤثّر كل معلَم بطريقته الخاصة. ويمكن تنفيذ الخطوات واحدة بعد الأخرى:
+                أولًا في اتجاه $x$، ثم التمديد أو الانعكاس، وأخيرًا السحب في اتجاه $y$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · المعلَمات</div>
+                <div class="b-text">
+                    <p>$y = a \cdot f(x)$: <b>تمديد</b> في اتجاه $y$ بالمعامل $a$. إذا كان $|a| > 1$ فهو تمديد، وإذا كان $0 < |a| < 1$ فهو ضغط، وإذا كان $a < 0$ فهناك أيضًا انعكاس في محور $x$.</p>
+                    <p>$y = f(x) + e$: <b>انسحاب</b> مسافة $e$ في اتجاه $y$ (إلى الأعلى عندما $e > 0$).</p>
+                    <p>$y = f(x - d)$: <b>انسحاب</b> مسافة $d$ في اتجاه $x$ (إلى اليمين عندما $d > 0$). إذن: $f(x + 3)$ تسحب مسافة 3 إلى اليسار.</p>
+                    <p>$y = f(b \cdot x)$: ضغط في اتجاه $x$ بالمعامل $\tfrac{1}{b}$. و$y = f(-x)$ تعكس في محور $y$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>ما ينتقل معه:</b> إذا سحبنا مسافة $d$ إلى اليمين انتقلت معه الأصفار والأقطاب والخطوط المقاربة الرأسية ومحور التماثل. أما الخطوط المقاربة الأفقية فتنسحب مع $e$.</p>
+            <p class="b-note"><b>ما يبقى:</b> التمديد بـ$a$ يُبقي الأصفار والأقطاب في أماكنها.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · أربع معلَمات</div>
+        <p class="b-help" style="margin:0 0 12px">اختر دالة أساسية وغيّر المنزلقات واحدًا واحدًا. انتبه إلى اتجاه حركة التمثيل البياني عندما يكون $c$ داخل القوس.</p>
+        <div data-widget="parameter"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · خطوة خطوة</div>
+            <div class="b-text"><p>كيف ينشأ التمثيل البياني لـ$g(x) = -2(x - 1)^3 + 3$ من تمثيل $f(x) = x^3$؟</p></div>
+            <div class="b-sol"><p>مسافة 1 إلى اليمين، ثم تمديد بالمعامل 2 في اتجاه $y$، ثم انعكاس في محور $x$، ثم مسافة 3 إلى الأعلى.</p>
+                <p>ينتقل مركز التماثل من $(0;\ 0)$ إلى <span class="b-res">$(1;\ 3)$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · قطع زائد منسحب</div>
+            <div class="b-text"><p>ادرس الدالة $h(x) = \dfrac{1}{x + 2} - 1$.</p></div>
+            <div class="b-sol"><p>$\tfrac1x$ مسافة 2 إلى اليسار و1 إلى الأسفل: القطب $-2$، والخطان المقاربان $x = -2$ و$y = -1$.</p>
+                <p>صفر الدالة: $\tfrac{1}{x + 2} = 1 \Rightarrow x + 2 = 1 \Rightarrow$ <span class="b-res">$x = -1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>صِف كيف ينشأ التمثيل البياني من تمثيل الدالة الأساسية: أ) $(x - 3)^2$ &nbsp; ب) $x^3 + 2$ &nbsp; ج) $-x^2$ &nbsp; د) $0{,}5\sqrt{x}$ &nbsp; هـ) $\tfrac{1}{x - 4}$</p></div>
+            <div class="b-sol"><p>أ) 3 إلى اليمين &nbsp; ب) 2 إلى الأعلى &nbsp; ج) انعكاس في محور $x$ &nbsp; د) ضغط في اتجاه $y$ (المعامل $\tfrac12$) &nbsp; هـ) 4 إلى اليمين</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب قاعدة الدالة: أ) القطع المكافئ الأساسي مسافة 2 إلى اليسار و3 إلى الأسفل &nbsp; ب) $y = \tfrac1x$ مسافة 1 إلى اليمين &nbsp; ج) $y = x^4$ منعكسًا في محور $x$ ومسافة 5 إلى الأعلى</p></div>
+            <div class="b-sol"><p>أ) $y = (x + 2)^2 - 3$ &nbsp; ب) $y = \tfrac{1}{x - 1}$ &nbsp; ج) $y = -x^4 + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>اذكر الخطوط المقاربة وصفر الدالة $f(x) = \dfrac{2}{x - 1} + 1$.</p></div>
+            <div class="b-sol"><p>الخطان المقاربان $x = 1$ و$y = 1$. $\tfrac{2}{x - 1} = -1 \Rightarrow x - 1 = -2 \Rightarrow$ <span class="b-res">$x = -1$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> كيف يؤثّر المعلَم $a$ في $y = a\,x^4$ في الأصفار والتماثل، وكيف يؤثّر المعلَم $d$ في $y = (x - d)^4$؟</p></div>
+            <div class="b-sol"><p>$a$: يبقى صفر الدالة $0$، ويبقى التمثيل البياني متماثلًا حول محور $y$، وعندما $a < 0$ يكون مفتوحًا إلى الأسفل.
+                $d$: يصبح صفر الدالة $d$، ومحور التماثل هو المستقيم $x = d$، ولا يبقى متماثلًا حول محور $y$ إلا عندما $d = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ارسم مخطّطًا لـ$g(x) = \sqrt{-x}$. اذكر المجال. كيف ينشأ التمثيل البياني من $y = \sqrt{x}$؟ وماذا عن $k(x) = -\sqrt{-x}$؟</p></div>
+            <div class="b-sol"><p>$g$: انعكاس في محور $y$، $D = \{\, x \mid x \leq 0 \,\}$. $k$: وانعكاس إضافي في محور $x$، أي انعكاس في نقطة الأصل.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">كيف ينشأ $y = (x + 4)^2$ من القطع المكافئ الأساسي؟</p><div class="b-mc"><button>4 إلى اليمين</button><button>4 إلى اليسار</button><button>4 إلى الأعلى</button></div><div class="b-sol"><p>الرأس عند $x = -4$.</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">ما الخط المقارب الأفقي لـ$y = \tfrac{1}{x - 2} + 3$؟ اكتب $c$ في $y = c$.</p><div class="b-sol"><p>$y = 3$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">أين صفر الدالة $y = (x - 5)^3$؟</p><div class="b-sol"><p>$x = 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="الدوال التربيعية" data-toc-k="2" data-toc-short="2 القطوع المكافئة">
+    <div class="b-band"><span class="b-band-tag">الدرس 2</span><span class="b-band-sub">4 حصص</span></div>
+    <h2><span class="b-no">2</span>الصيغة العامة وصيغة الرأس</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>هل يصلح القالب لـ$y = x^2 - 4x + 3$؟ بالمتطابقة الشهيرة يكون $x^2 - 4x + 4 = (x - 2)^2$.
+                إذن $x^2 - 4x + 3 = (x - 2)^2 - 1$: رأس القالب يوضع عند $(2;\ -1)$. وتُسمّى هذه الحيلة <b>إكمال المربع</b>.</p></div></div>
+            <div class="b-text"><p>كل دالة تربيعية يمكن أن تُكتب بصيغتين. <b>الصيغة العامة</b> تُظهر نقطة التقاطع مع محور $y$،
+                و<b>صيغة الرأس</b> تُظهر الرأس. وتمثيلها البياني قطع مكافئ متماثل حول المستقيم الرأسي المارّ بالرأس.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">تذكّر · الدوال التربيعية</div>
+                <div class="b-text">
+                    <p><b>صيغة الرأس:</b> $f(x) = a(x - d)^2 + e$ ورأسها $S(d;\ e)$.</p>
+                    <p><b>الصيغة العامة:</b> $f(x) = x^2 + px + q$ · <b>الصيغة القياسية:</b> $f(x) = ax^2 + bx + c$ حيث $a \neq 0$.</p>
+                    <p><b>إكمال المربع:</b> $x^2 + px + q = \left(x + \tfrac{p}{2}\right)^2 - \left(\tfrac{p}{2}\right)^2 + q$، إذن $S\!\left(-\tfrac{p}{2};\ q - \tfrac{p^2}{4}\right)$.</p>
+                    <p>في $ax^2 + bx + c$ نُخرج $a$ أولًا عاملًا مشتركًا من الحدّين الأولين.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>الوصفة:</b> نصف العدد الذي قبل $x$، ثم ربّعه، ثم أضفه واطرحه فورًا: $x^2 + 6x = (x + 3)^2 - 9$.</p>
+            <p class="b-note"><b>الرسم:</b> عيّن الرأس، ثم من الرأس 1 إلى اليمين و$a$ إلى الأعلى، و2 إلى اليمين و$4a$ إلى الأعلى، وبالتماثل إلى اليسار.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تفاعلي · صيغة الرأس</div>
+        <p class="b-help" style="margin:0 0 12px">اسحب الرأس أو استعمل المنزلقات. تحت التمثيل البياني تجد الدالة نفسها بالصيغة القياسية.</p>
+        <div data-widget="parabel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · الصيغة العامة</div>
+            <div class="b-text"><p>حدّد رأس $f(x) = x^2 - 6x + 5$.</p></div>
+            <div class="b-sol"><p>$x^2 - 6x + 9 - 9 + 5 = (x - 3)^2 - 4$.</p>
+                <p><span class="b-res">$S(3;\ -4)$</span>، مفتوح إلى الأعلى، بشكل القطع المكافئ الأساسي.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · مع معامل</div>
+            <div class="b-text"><p>حدّد رأس $f(x) = 2x^2 + 8x + 3$.</p></div>
+            <div class="b-sol"><p>$2(x^2 + 4x) + 3 = 2\left[(x + 2)^2 - 4\right] + 3 = 2(x + 2)^2 - 5$.</p>
+                <p><span class="b-res">$S(-2;\ -5)$</span>، مفتوح إلى الأعلى، وأضيق من القطع المكافئ الأساسي.</p></div>
+        </div>
+    </div>
+
+    <h3>تمارين</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اذكر الرأس واتجاه الفتحة: أ) $(x - 4)^2 + 1$ &nbsp; ب) $-(x + 1)^2 - 2$ &nbsp; ج) $3x^2 - 5$ &nbsp; د) $0{,}5(x - 2)^2$</p></div>
+            <div class="b-sol"><p>أ) $S(4;\ 1)$، إلى الأعلى &nbsp; ب) $S(-1;\ -2)$، إلى الأسفل &nbsp; ج) $S(0;\ -5)$، إلى الأعلى، ضيّق &nbsp; د) $S(2;\ 0)$، إلى الأعلى، عريض</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>اكتب بالصيغة العامة: أ) $(x + 3)^2 - 7$ &nbsp; ب) $(x - 1)^2 + 4$ &nbsp; ج) $-(x - 2)^2 + 1$</p></div>
+            <div class="b-sol"><p>أ) $x^2 + 6x + 2$ &nbsp; ب) $x^2 - 2x + 5$ &nbsp; ج) $-x^2 + 4x - 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>حدّد الرأس بإكمال المربع: أ) $x^2 + 4x - 1$ &nbsp; ب) $x^2 - 5x + 4$ &nbsp; ج) $-x^2 + 6x$</p></div>
+            <div class="b-hint"><p>في ج) أخرج $-1$ أولًا عاملًا مشتركًا: $-(x^2 - 6x)$.</p></div>
+            <div class="b-sol"><p>أ) $(x + 2)^2 - 5$، $S(-2;\ -5)$ &nbsp; ب) $(x - 2{,}5)^2 - 2{,}25$، $S(2{,}5;\ -2{,}25)$ &nbsp; ج) $-(x - 3)^2 + 9$، $S(3;\ 9)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>يتبع تيار ماء المنحنى $y = -0{,}5x^2 + 2x + 1$ ($x$ و$y$ بالمتر). إلى أيّ ارتفاع يصعد، وعلى أيّ بعد من الفوهة؟</p></div>
+            <div class="b-sol"><p>$-0{,}5(x^2 - 4x) + 1 = -0{,}5(x - 2)^2 + 3$: أعلى نقطة <span class="b-res">على ارتفاع 3 م، وعلى بعد 2 م من الفوهة</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>أ) لقطع مكافئ الرأس $S(2;\ -1)$ وهو يمرّ بـ$P(4;\ 3)$. حدّد معادلته. &nbsp; ب) عند أيّ أعداد $p$ يقع رأس $y = x^2 + px + 4$ على محور $x$؟</p></div>
+            <div class="b-sol"><p>أ) $a(4 - 2)^2 - 1 = 3 \Rightarrow a = 1$: $y = (x - 2)^2 - 1$ &nbsp; ب) $4 - \tfrac{p^2}{4} = 0 \Rightarrow p = \pm 4$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">اختبر نفسك!</div>
+        <div class="b-q" data-ans="-4" data-ph="e ="><p class="b-q-text">ما الإحداثي $y$ لرأس $f(x) = x^2 - 6x + 5$؟</p><div class="b-sol"><p>$(x - 3)^2 - 4$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="d ="><p class="b-q-text">ما الإحداثي $x$ لرأس $f(x) = x^2 + 8x$؟</p><div class="b-sol"><p>$(x + 4)^2 - 16$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">ما صيغة الرأس لـ$x^2 + 2x - 3$؟</p><div class="b-mc"><button>$(x + 1)^2 - 4$</button><button>$(x - 1)^2 - 4$</button><button>$(x + 1)^2 - 3$</button></div><div class="b-sol"><p>$x^2 + 2x + 1 - 1 - 3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="مراجعة · تعمّق · ربط" data-toc-k="د" data-toc-short="تدريب">
+    <div class="b-band"><span class="b-band-tag">مراجعة · تعمّق · ربط</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>أيّ القطوع المكافئة $y = -2x^2$ و$y = 0{,}5(x - 1)^2$ و$y = -0{,}25x^2 + 3$ و$y = 4(x + 2)^2 - 1$ مفتوح إلى الأسفل وأضيق من القطع المكافئ الأساسي؟</p></div>
+            <div class="b-sol"><p>$y = -2x^2$ فقط: $a$ سالب و$|a| > 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>ربط بالفصل 1.2:</b> اسحب $y = x^{-2}$ بحيث يكون القطب عند $x = 3$ والخط المقارب الأفقي عند $y = 1$. هل للتمثيل البياني الجديد أصفار؟</p></div>
+            <div class="b-sol"><p>$y = \dfrac{1}{(x - 3)^2} + 1$. لا أصفار، لأن الحدّين كليهما موجبان.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>تطير كرة على المسار $h(x) = -0{,}05x^2 + x + 1{,}5$ ($x$ البعد الأفقي و$h$ الارتفاع، وكلاهما بالمتر). ما أقصى ارتفاع تبلغه؟</p></div>
+            <div class="b-sol"><p>$-0{,}05(x^2 - 20x) + 1{,}5 = -0{,}05(x - 10)^2 + 6{,}5$: <span class="b-res">6,5 م</span> بعد مسافة طيران 10 م.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>بيّن بإكمال المربع: رأس $f(x) = ax^2 + bx + c$ يقع عند $S\!\left(-\tfrac{b}{2a};\ c - \tfrac{b^2}{4a}\right)$.</p></div>
+            <div class="b-sol"><p>$a\left(x^2 + \tfrac{b}{a}x\right) + c = a\left[\left(x + \tfrac{b}{2a}\right)^2 - \tfrac{b^2}{4a^2}\right] + c = a\left(x + \tfrac{b}{2a}\right)^2 + c - \tfrac{b^2}{4a}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="رحلة معرفية: قطع مكافئ أم منحنى السلسلة؟" data-toc-k="ر" data-toc-short="منحنى السلسلة">
+    <div class="b-band"><span class="b-band-tag">رحلة معرفية</span><span class="b-band-sub">التاريخ والعمارة</span></div>
+    <h2>قطع مكافئ أم منحنى السلسلة؟</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>علّق سلسلة على مسمارين. ستبدو مثل قطع مكافئ مفتوح إلى الأعلى، وقد وصفها غاليليو غاليلي عام 1638 بأنها قريبة من شكل القطع المكافئ.
+                وبيّن يواخيم يونغيوس أنها ليست قطعًا مكافئًا؛ وقد نُشرت نتيجته عام 1669 بعد وفاته. أما المنحنى الصحيح، <b>منحنى السلسلة</b>،
+                فقد وجده عام 1691 يوهان برنولي وغوتفريد فيلهلم لايبنتس وكريستيان هويغنز كلٌّ منهم مستقلًا عن الآخرين.</p>
+            <p>إذا قلبنا منحنى السلسلة حصلنا على قوس يحمل نفسه فقط ولا ينبعج إلى الجانب في أيّ مكان.
+                وقوس البوابة (Gateway Arch) في سانت لويس مبنيّ بهذه الطريقة: ارتفاعه 192 م وعرضه عند الأرض 192 م. والقطع المكافئ المارّ بالنقاط الثلاث نفسها هو $y = 192 - \tfrac{x^2}{48}$.
+                قرب الرأس يتشابه المنحنيان كثيرًا، أما نحو القدمين فيصبح منحنى السلسلة أشدّ انحدارًا.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>المصادر:</b> Galileo Galilei، Discorsi، ليدن 1638. Joachim Jungius، Geometria empirica، هامبورغ 1669.
+            Johann Bernoulli وG. W. Leibniz وC. Huygens في Acta Eruditorum، يونيو 1691. أبعاد Gateway Arch: U.S. National Park Service.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="ملخّص" data-toc-k="ص" data-toc-short="ملخّص">
+    <div class="b-band"><span class="b-band-tag">ملخّص</span><span class="b-band-sub">أهم الأفكار بنظرة واحدة</span></div>
+    <div class="b-rueck"><div><h4>التمديد والانعكاس</h4><p>$a \cdot f(x)$: المعامل $a$ في اتجاه $y$، وعندما $a < 0$ انعكاس في محور $x$.</p></div>
+        <div><p>$-2x^2$: إلى الأسفل، ضيّق</p></div></div>
+    <div class="b-rueck"><div><h4>الانسحاب</h4><p>$f(x - d) + e$: مسافة $d$ إلى اليمين، ومسافة $e$ إلى الأعلى.</p></div>
+        <div><p>$(x + 4)^2$: 4 إلى اليسار</p></div></div>
+    <div class="b-rueck"><div><h4>صيغة الرأس</h4><p>$a(x - d)^2 + e$ ورأسها $S(d;\ e)$</p></div>
+        <div><p>$2(x + 2)^2 - 5$: $S(-2;\ -5)$</p></div></div>
+    <div class="b-rueck"><div><h4>الصيغة العامة</h4><p>$x^2 + px + q$، ونقطة التقاطع مع محور $y$ هي $(0;\ q)$</p></div>
+        <div><p>$(x - 1)^2 + 4 = x^2 - 2x + 5$</p></div></div>
+    <div class="b-rueck"><div><h4>إكمال المربع</h4><p>ربّع نصف العدد الذي قبل $x$، ثم أضفه واطرحه.</p></div>
+        <div><p>$x^2 - 6x + 5 = (x - 3)^2 - 4$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="اختبار" data-toc-k="خ" data-toc-short="اختبار">
+    <div class="b-band"><span class="b-band-tag">اختبار</span><span class="b-band-sub">جولتان · تصحيح فوري</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">الجولة 1 · دون أدوات مساعدة</div>
+            <div class="b-q" data-ans="-3" data-ph="d ="><p class="b-q-text">ما الإحداثي $x$ لرأس $y = (x + 3)^2 - 2$؟</p><div class="b-sol"><p>$S(-3;\ -2)$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="q ="><p class="b-q-text">اكتب $(x - 1)^2 + 4$ على الشكل $x^2 + px + q$. ما قيمة $q$؟</p><div class="b-sol"><p>$x^2 - 2x + 1 + 4$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">كيف ينشأ $y = -x^2 + 1$ من القطع المكافئ الأساسي؟</p><div class="b-mc"><button>1 إلى اليمين، منعكس</button><button>1 إلى اليسار، منعكس</button><button>منعكس، 1 إلى الأعلى</button></div><div class="b-sol"><p>انعكاس في محور $x$، ثم مسافة 1 إلى الأعلى.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">الجولة 2 · بالـCAS</div>
+            <div class="b-q" data-ans="3" data-ph="متر"><p class="b-q-text">إلى أيّ ارتفاع يصعد تيار الماء $y = -0{,}5x^2 + 2x + 1$؟</p><div class="b-sol"><p>$-0{,}5(x - 2)^2 + 3$</p></div></div>
+            <div class="b-q" data-ans="-5" data-ph="e ="><p class="b-q-text">ما الإحداثي $y$ لرأس $y = 2x^2 + 8x + 3$؟</p><div class="b-sol"><p>$2(x + 2)^2 - 5$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">أين صفر الدالة $h(x) = \tfrac{1}{x + 2} - 1$؟</p><div class="b-sol"><p>$x + 2 = 1$</p></div></div>
+        </div>
+    </div>
+    <h3>جرّب المزيد على الإنترنت (باللغة الألمانية)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر القطع المكافئ</span><span class="b-lab-what">الرأس والتمديد والانسحاب</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">مختبر المتطابقات الشهيرة</span><span class="b-lab-what">إكمال المربع على شكل صورة</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · الرياضيات، Gymnasium الصف 9 · مجال التعلّم 1 وفق منهاج الرياضيات لمدارس Gymnasium في ساكسونيا.</p>
+    <p>جميع النصوص والتمارين والرسوم محتوى خاص بنا.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-ar.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-ar/funktionen.js"></script>
+</body>
+</html>
