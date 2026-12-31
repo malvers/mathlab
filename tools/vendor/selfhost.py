@@ -51,8 +51,14 @@ SOURCES = [
     (r'cdn\.jsdelivr\.net/npm/pagedjs@0\.4\.3/dist/', 'pagedjs-0.4.3', False),
     (r'cdnjs\.cloudflare\.com/ajax/libs/three\.js/r128/', 'three-0.128.0', False),   # = npm build/
     (r'cdn\.jsdelivr\.net/npm/three@0\.128\.0/(?=examples/)', 'three-0.128.0', False),
+    (r'unpkg\.com/three@0\.149\.0/build/', 'three-0.149.0', False),
     (r'unpkg\.com/three@0\.160\.0/build/', 'three-0.160.0', True),
     (r'unpkg\.com/three@0\.160\.0/(?=examples/)', 'three-0.160.0', True),
+    (r'unpkg\.com/three-globe@2\.27\.0/dist/', 'three-globe-2.27.0', False),
+    (r'unpkg\.com/three-globe@2\.27\.0/(?=example/)', 'three-globe-2.27.0', False),
+    (r'unpkg\.com/globe\.gl@2\.30\.0/dist/', 'globe.gl-2.30.0', False),
+    (r'unpkg\.com/satellite\.js@5\.0\.0/dist/', 'satellite.js-5.0.0', False),
+    (r'cdnjs\.cloudflare\.com/ajax/libs/pako/2\.1\.0/', 'pako-2.1.0', False),   # = npm dist/
 ]
 FILE = rb'([A-Za-z0-9_./-]*)'   # a file (no quote, space, bracket or query), or a folder ending in /
 RULES = [(re.compile(rb'(?:https?:)?//' + s.encode('ascii') + FILE), folder, module) for s, folder, module in SOURCES]

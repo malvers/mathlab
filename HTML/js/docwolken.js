@@ -14,7 +14,8 @@
  * cover only GOES and Himawari - Europe and Africa (Meteosat) are missing.
  *
  * Earth: NASA Blue Marble (day), Black Marble (city lights) and a water mask for the sun glint,
- * the copies three-globe ships on unpkg (version pinned, CORS open, as worldclock uses them).
+ * the copies three-globe 2.27.0 ships, served by the site itself (HTML/vendor/, no CDN request - DSGVO, 31.12.2026;
+ * worldclock uses the same files).
  *
  * Rotation: CyberTrackball like every 3D lab, with its shared idle turn. The globe never moves;
  * the camera does, so the sun direction can stay in world = earth-fixed coordinates.
@@ -29,7 +30,7 @@ const EUM_WMS = 'https://view.eumetsat.int/geoserver/wms';
 const EUM_LAYER = 'mumi:worldcloudmap_ir108';
 // layer-scoped capabilities: 6 KB instead of the 280 KB of the whole server
 const EUM_CAPS = 'https://view.eumetsat.int/geoserver/mumi/worldcloudmap_ir108/ows?service=WMS&version=1.3.0&request=GetCapabilities';
-const EARTH_IMG = 'https://unpkg.com/three-globe@2.27.0/example/img/';
+const EARTH_IMG = new URL('../vendor/three-globe-2.27.0/example/img/', import.meta.url).href;
 
 const HOUR = 3600e3;
 const STEP = 3 * HOUR;                 // the composite comes every 3 hours

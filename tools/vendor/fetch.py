@@ -34,8 +34,13 @@ PACKAGES = {
     'katex-0.16.11': ('https://cdn.jsdelivr.net/npm/katex@0.16.11/', 'dist/', 'LICENSE'),
     'katex-0.16.21': ('https://cdn.jsdelivr.net/npm/katex@0.16.21/', 'dist/', 'LICENSE'),
     'three-0.128.0': ('https://cdn.jsdelivr.net/npm/three@0.128.0/', 'build/', 'LICENSE', ['examples/']),
+    'three-0.149.0': ('https://cdn.jsdelivr.net/npm/three@0.149.0/', 'build/', 'LICENSE'),
     'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE', ['examples/']),
     'pagedjs-0.4.3': ('https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/', 'dist/', 'LICENSE.md'),
+    'three-globe-2.27.0': ('https://cdn.jsdelivr.net/npm/three-globe@2.27.0/', 'dist/', 'LICENSE', ['example/']),
+    'globe.gl-2.30.0': ('https://cdn.jsdelivr.net/npm/globe.gl@2.30.0/', 'dist/', 'LICENSE'),
+    'satellite.js-5.0.0': ('https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/', 'dist/', 'LICENSE.md'),
+    'pako-2.1.0': ('https://cdn.jsdelivr.net/npm/pako@2.1.0/', 'dist/', 'LICENSE'),
 }
 
 
