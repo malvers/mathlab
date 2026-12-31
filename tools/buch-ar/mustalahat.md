@@ -824,3 +824,20 @@ Decided in mathe13-ar (31.12.2026, Berufliches Gymnasium 13, Grundkurs); §5–�
 | units | ل/د، م/ث، كم/سا، كيلوواط، كيلوواط ساعة، نيوتن/م، جول، °س | |
 | row vectors and points in the chapter TeX | $(1;\ -1;\ 2)$, $P(1;\ 2;\ 3)$ | a comma between Arabic-Indic digits reads like the decimal comma ($(10;\ 5;\ 0{,}5)$) |
 | German words in TeX ($P_{H_0}(\text{Ablehnung})$) | a letter and the word before it: $P_{H_0}(R)$ (R: رفض $H_0$) | |
+
+### ar-22 mathe12lk-ar
+
+Decided in mathe12lk-ar (31.12.2026, Berufliches Gymnasium 12, Leistungskurs = المقرّر المتقدّم); most sentences come from
+mathe12-ar (same chapters, Grundkurs) and mathegy11lk-ar / mathegy12lk-ar. Widget words: js/buch-ar/bgy12lk.js (ar-22).
+
+| German | Arabic | why / note |
+|---|---|---|
+| Wahrscheinlichkeitsfunktion · Verteilungsfunktion · Treppenfunktion · Treppe | دالة الاحتمال · دالة التوزيع · دالة درجية · درج | Treppenfunktion as mathegy11-ar |
+| Satz von der totalen Wahrscheinlichkeit · Zerlegung (der Ergebnismenge) · Zulieferer | مبرهنة الاحتمال الكلي · تجزئة · المورّد | |
+| Verschiebungssatz · Bonus (game) | مبرهنة الإزاحة · مكافأة | |
+| Sprungstelle · stetig ergänzen · abschnittsweise definiert · Nahtstelle | نقطة قفز · سدّها بحيث تصبح متصلة · معرّفة على فترات · نقطة الالتقاء | |
+| glatt / knickfrei zusammensetzen · Knick | تركيب أملس / دون انكسار · انكسار | |
+| Bateman-Funktion · ausklammern | دالة باتمان · إخراج العامل المشترك | |
+| dreiseitige Pyramide · Seitenhalbierende · Schwerpunkt | هرم ثلاثي القاعدة · القطعة المتوسّطة · مركز الثقل | |
+| Lückenschluss (graph label) | سدّ الفجوة | |
+| row vectors in the chapter TeX | $(t;\ 2;\ -1)$ | as ar-21 |
