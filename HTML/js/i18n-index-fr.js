@@ -118,7 +118,7 @@
                 "differentiallabor": { title: "Labo Différentiel", description: "Maîtrisez le calcul différentiel. Relation entre la fonction et la dérivée." },
                 "parabellabor": { title: "Paraboles", description: "Manipulation de fonctions quadratiques. Comprenez l'influence des paramètres." },
                 "potenzlabor": { title: "Labo de Puissances", description: "Explorez le comportement des fonctions puissance et racine de manière interactive." },
-                "steigung": { title: "Labo de Pente", description: "Comprenez la pente en tout point d'une courbe. Base de l'analyse." },
+                "steigung": { title: "Labo de Pente", description: "Comprenez le coefficient directeur de la tangente en tout point d'une courbe. Base de l'analyse." },
                 "winkellabor": { title: "Labo d'Angles", description: "Investigation interactive des sommes d'angles et des types de triangles." },
                 "uhrzeitwinkel": { title: "Labo Horloge", description: "Examinez l'angle entre les aiguilles d'une horloge à n'importe quelle heure." },
                 "rechenrallye": { title: "Rallye du calcul", description: "Un jeu de course pour le calcul mental : d’abord les tables de multiplication ou de division – 20 bonnes réponses en 2 minutes –, puis en route sur une route alpine sinueuse en 3D. Aux portiques, la bonne voie est la réponse ; trois bonnes portes d’affilée allument le nitro, et dès le niveau 3 on roule vers le coucher du soleil. Avec tableau des records – et une course libre pour essayer." },
