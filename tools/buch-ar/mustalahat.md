@@ -824,3 +824,23 @@ Decided in mathe13-ar (31.12.2026, Berufliches Gymnasium 13, Grundkurs); §5–�
 | units | ل/د، م/ث، كم/سا، كيلوواط، كيلوواط ساعة، نيوتن/م، جول، °س | |
 | row vectors and points in the chapter TeX | $(1;\ -1;\ 2)$, $P(1;\ 2;\ 3)$ | a comma between Arabic-Indic digits reads like the decimal comma ($(10;\ 5;\ 0{,}5)$) |
 | German words in TeX ($P_{H_0}(\text{Ablehnung})$) | a letter and the word before it: $P_{H_0}(R)$ (R: رفض $H_0$) | |
+
+### ar-24b pruefung-ar (BLF and Vergleichsarbeit half, start page)
+
+| German | Arabic | why |
+|---|---|---|
+| BLF (Besondere Leistungsfeststellung) · Vergleichsarbeit | stay German, explained once: «تقييم الأداء الخاص» · «الامتحان المقارن» | exam names stay German like Abitur; no parenthesis right after a Latin name (the bracket pair flips) – «امتحان BLF، واسمه الكامل …، أي «…»، …» |
+| Teil A / Teil B · Aufgabe (exam) · Teilaufgabe | الجزء A / الجزء B · السؤال · جزء من السؤال | Latin A / B as in the German exam; «السؤال 1» also in the beverteilung labels (block ar-24b) |
+| BE (Bewertungseinheit) | نقطة تقييم, pl. نقاط التقييم; in a task «(4 نقاط)»، «(نقطتان)»، «(14 نقطة)» | counting forms; «BE» only once in brackets |
+| AFB I · II · III (reproduzieren · Zusammenhänge · beurteilen) | مستوى المتطلبات I · II · III (الاسترجاع · الربط · التقييم) | §1 |
+| Ankreuzaufgabe · Satz (a set of tasks) · Generalprobe | سؤال اختيار من متعدد · المجموعة · امتحان تجريبي | |
+| Werkzeugkasten (toc key W) · Falle | صندوق الأدوات (key أ) · الفخّ | |
+| Formelsammlung · Tabellen- und Formelsammlung · Zeichengeräte | كتيّب الصيغ · كتيّب الجداول والصيغ · أدوات الرسم | |
+| MMS | stays MMS, explained: النظام الرياضي الحاسوبي المسموح به في الامتحان (آلة حاسبة متطوّرة) | |
+| Notenskala · Klassenarbeit · Note 4 | سلّم العلامات · الاختبار الصفّي · العلامة 4 (explained once: 1 best, 6 worst) | |
+| Rechenweg · Näherungswert | خطوات الحل · القيمة التقريبية | |
+| Steigung in % (Rampe) · Neigungswinkel · Höhenwinkel · Peilung · Nebenwinkel | الانحدار · زاوية الميل · زاوية الارتفاع · الرصد · الزاوية المجاورة على المستقيم | |
+| Riesenrad · Gondel | دولاب الهواء · العربة | as mathe10-ar |
+| LE · FE | وحدة طول · وحدة مساحة | |
+| Pasch · Losbude · Gewinnlos (G) · Niete (N) · Lostrommel | زوج متماثل · كشك اليانصيب · ورقة رابحة · ورقة خاسرة · أسطوانة اليانصيب | G / N stay as letters, explained |
+| Bezugsgruppe · Mantellinie · Öffnungswinkel (Kegel / Kamera) · Diskriminante · Berührpunkt | المجموعة المرجعية · المولّد · زاوية الرأس / زاوية الرؤية · المميّز · نقطة التماس | |
