@@ -16,6 +16,12 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-3)
 
         // book ar-8 mathegy8-ar:
+        // verteilung (Zufallsgröße = متغيّر عشوائي, Augenzahl = عدد النقاط, Stabdiagramm = مخطط الأعمدة)
+        'Zufallsgröße': 'المتغيّر العشوائي', 'Augensumme': 'مجموع النقاط', 'Maximum': 'القيمة العظمى', 'Anzahl Sechsen': 'عدد الستّات',
+        'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'التوزيع الاحتمالي على شكل مخطط أعمدة',
+        'Die 36 Ergebnisse zweier Würfel mit dem Wert der Zufallsgröße': 'النواتج الـ36 لحجرَي نرد مع قيمة المتغيّر العشوائي',
+        // spielstreuung (helpers of the module)
+        'Münzwette': 'رهان القطعة النقدية', 'Glücksrad': 'عجلة الحظ', 'Los': 'ورقة اليانصيب',
         // (end ar-8)
 
         // book ar-11 mathe10-ar:
@@ -30,6 +36,15 @@ window.BuchAR && BuchAR.add('spiele', {
         // (end ar-3)
 
         // book ar-8 mathegy8-ar:
+        ['die Summe der beiden Augenzahlen', 'مجموع عددَي النقاط'],
+        ['der Abstand der beiden Augenzahlen, die größere minus die kleinere', 'الفرق بين عددَي النقاط، الأكبر ناقص الأصغر'],
+        ['die größere der beiden Augenzahlen', 'الأكبر من عددَي النقاط'], ['wie viele der beiden Würfel eine Sechs zeigen', 'كم حجرًا من الحجرين يُظهر ستة'],
+        ['. Tippe auf ein Feld oder einen Wert.', '. انقر على خانة أو على قيمة.'], ['2. Würfel →', 'الحجر الثاني →'],
+        [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.',
+            ' من النواتج الـ36 المتساوية الاحتمال تنتمي إليه. ومجموع كل الاحتمالات $1$.'],
+        ['Einsatz 1 €. Wappen: 2 € zurück, Zahl: nichts.', 'الرهان 1 يورو. الصورة: يعود إليك 2 يورو، الكتابة: لا شيء.'],
+        ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{10}$ gibt es 10 € zurück, sonst nichts.', 'الرهان 1 يورو. باحتمال $\\tfrac{1}{10}$ يعود إليك 10 يورو، وإلا فلا شيء.'],
+        ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{100}$ gibt es 100 € zurück, sonst nichts.', 'الرهان 1 يورو. باحتمال $\\tfrac{1}{100}$ يعود إليك 100 يورو، وإلا فلا شيء.'],
         // (end ar-8)
 
         // book ar-11 mathe10-ar:

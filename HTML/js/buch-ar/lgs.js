@@ -13,6 +13,9 @@ window.BuchAR && BuchAR.add('lgs', {
     word: {
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-8 mathegy8-ar:
+        // geraden (LGS = نظام معادلات خطية, Lösung = حل, Gleichung = معادلة)
+        'eine Lösung': 'حل واحد', 'keine Lösung': 'لا يوجد حل', 'unendlich viele': 'عدد لا نهائي', 'Zwei Geraden': 'مستقيمان',
+        'Gleichung I ist fest: $x + y = 4$. Verändere Gleichung II: $a\\,x + b\\,y = c$.': 'المعادلة I ثابتة: $x + y = 4$. غيّر المعادلة II: $a\\,x + b\\,y = c$.',
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
@@ -33,6 +36,10 @@ window.BuchAR && BuchAR.add('lgs', {
     phrase: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-8 mathegy8-ar:
+        ['Gleichung II lautet $0 = 0$, sie schränkt nichts ein.', 'المعادلة II تصبح $0 = 0$، فهي لا تقيّد شيئًا.'],
+        ['Gleichung II lautet $', 'المعادلة II تصبح $'], ['$: ein Widerspruch, keine Lösung.', '$: تناقض، لا يوجد حل.'],
+        ['<b>Unendlich viele Lösungen</b>: Beide Gleichungen beschreiben dieselbe Gerade.', '<b>عدد لا نهائي من الحلول</b>: المعادلتان تصفان المستقيم نفسه.'],
+        ['<b>Keine Lösung</b>: Die Geraden sind parallel und verschieden.', '<b>لا يوجد حل</b>: المستقيمان متوازيان ومختلفان.'],
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
@@ -53,6 +60,8 @@ window.BuchAR && BuchAR.add('lgs', {
     rule: [
         // ar0: (shared words of this module, by the orchestrator)
         // book ar-8 mathegy8-ar:
+        // geraden: the point at the end of the sentence
+        [/<b>Genau eine Lösung<\/b>: Die Geraden schneiden sich in (\$S\([^$]*\)\$)\./g, '<b>حل واحد بالضبط</b>: يتقاطع المستقيمان في $1.'],
         // (end ar-8)
 
         // book ar-13 mathegy11-ar:
