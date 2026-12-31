@@ -36,6 +36,8 @@ window.BuchZH && BuchZH.add('analysis', {
         'Steigung im Wendepunkt $m$': '拐点处的斜率 $m$', 'Funktion aus Bedingungen': '由条件确定函数',
         'Schachtel': '盒子', 'Dose': '罐头', 'Problem': '问题', 'Zielfunktion': '目标函数', 'Lösung mit der Ableitung': '用导数求解',
         'x in cm': 'x/cm', 'V in cm³': 'V/cm³', 'r in cm': 'r/cm', 'O in cm²': 'O/cm²', 'x in m': 'x/m', 'A in m²': 'A/m²',
+        // zh-2 lb2-6 (31.12.2026): optimieren (the kind of the optimum; in the sentence the rule below writes it)
+        'Maximum': '最大值', 'Minimum': '最小值',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -97,6 +99,11 @@ window.BuchZH && BuchZH.add('analysis', {
         [' Die zweite Lösung $x \\approx ', ' 第二个解 $x \\approx '], ['$ liegt außerhalb von $0 < x < 10$.', '$ 不在 $0 < x < 10$ 的范围内。'],
         [' Dann ist $h = ', ' 此时 $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '\\,\\text{cm} = 2r$：最省材料的罐头，高度等于底面直径。'],
         [' Die Seite parallel zur Mauer ist dann $60 - 2 \\times 15 = 30\\,\\text{m}$ lang.', ' 这时与墙平行的一边长 $60 - 2 \\times 15 = 30\\,\\text{m}$。'],
+        // zh-2 lb2-6 (31.12.2026): steckbrief (full-width commas between the formulas of the ansatz); optimieren (the
+        // sentence after "（最大值）。", whose space the rule below has taken)
+        [', $f\'(x) = 3ax^2 + 2bx + c$, $f\'\'(x) = 6ax + 2b$', '，$f\'(x) = 3ax^2 + 2bx + c$，$f\'\'(x) = 6ax + 2b$'],
+        ['Die zweite Lösung $x \\approx ', '第二个解 $x \\approx '], ['Dann ist $h = ', '此时 $h = '],
+        ['Die Seite parallel zur Mauer ist dann $60 - 2 \\times 15 = 30\\,\\text{m}$ lang.', '这时与墙平行的一边长 $60 - 2 \\times 15 = 30\\,\\text{m}$。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -109,5 +116,7 @@ window.BuchZH && BuchZH.add('analysis', {
         [/ · (\d+) von (\d+) gelöst/g, (m, a, b) => ' · ' + b + ' 题中已做对 ' + a + ' 题'],
         // optimieren: "Bei $x = 2 cm$: $V ≈ …$" → "当 $x = 2 cm$ 时：$V ≈ …$"
         [/>Bei (\$[^$]*\$): /g, '>当 $1 时：'],
+        // zh-2 lb2-6 (31.12.2026): optimieren: "$V ≈ 1056.3$ (Maximum). Die zweite …" → "$V ≈ 1056.3$（最大值）。第二个……"
+        [/ ?\((Maximum|Minimum)\)\. ?/g, (m, k) => k === 'Maximum' ? '（最大值）。' : '（最小值）。'],
     ]
 });
