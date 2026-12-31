@@ -78,6 +78,9 @@ window.BuchAR && BuchAR.add('numerik', {
         // (end ar-15)
 
         // book ar-20 mathefos12-ar:
+        // flaeche (FOS 12 lb3): next to Arabic-Indic digits the middle dot between two formulas reads like a zero, so the
+        // separators of the result line become «،» (the same Arabic as the ar-15 phrases)
+        [/\$ · genauer Wert \$/g, '$، القيمة الدقيقة $'], [/\$ · Fehler \$/g, '$، الخطأ $'],
         // (end ar-20)
 
         // book ar-21 mathe13-ar:
