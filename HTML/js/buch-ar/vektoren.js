@@ -51,6 +51,9 @@ window.BuchAR && BuchAR.add('vektoren', {
         // (end ar-14)
 
         // book ar-18 mathegy12lk-ar:
+        // zentralprojektion (mathe12, mathefos12): Zentralprojektion = الإسقاط المركزي, Fluchtpunkt = نقطة التلاشي, Horizont = الأفق, Bildebene = مستوى الصورة
+        'Abstand des Auges $a$': 'بُعد العين $a$', 'Horizont': 'الأفق',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'اسحب نقطة التلاشي V. إنها تقع على الأفق في مستوى العين.',
         // (end ar-18)
 
         // book ar-21 mathe13-ar:
@@ -148,6 +151,14 @@ window.BuchAR && BuchAR.add('vektoren', {
         // (end ar-14)
 
         // book ar-18 mathegy12lk-ar:
+        // zentralprojektion (mathe12, mathefos12)
+        [' Fluchtlinien zeigen', ' إظهار خطوط التلاشي'],
+        ['Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt', 'الإسقاط المركزي لمتوازي مستطيلات ولصفّ من الأعمدة مع نقطة التلاشي'],
+        ['Fluchtpunkt $V(', 'نقطة التلاشي $V('], [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · مستوى الصورة أمام متوازي المستطيلات، والعين على بُعد $a = '], ['$ davor', '$ أمامه'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+        'كل الأحرف التي تمتد في العمق تلتقي في $V$. والأحرف الموازية لمستوى الصورة تبقى متوازية وتحافظ على نسبتها.'],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{', 'العمود في العمق $z$ يظهر بالعامل $\\dfrac{a}{a + z}$: فعند $z = 8$ يظهر بنسبة $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ من ارتفاع العمود الأمامي.'],
         // (end ar-18)
 
         // book ar-21 mathe13-ar:
