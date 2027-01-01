@@ -232,3 +232,32 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
 11. Coordinate planes: we keep the German letters "$xy$ 平面"; 人教A版 2019 says "Oxy 平面" (older editions "xOy 平面"). Switch?
 12. Vectors: `\vec{AB}` (a short arrow) as in the German book; Chinese books print $\overrightarrow{AB}$ for two letters and bold **a** for one. Change the TeX in the zh edition?
 13. The angle between two vectors is φ in the widget and the text (German); Chinese textbooks write θ or ⟨a, b⟩.
+
+## Open questions for a native speaker (go-live, 01.01.2027: BGY 13, LK 12, LK 13, FOS 11, FOS 12, exam book)
+
+14. Produktregel / Kettenregel: 积的法则 (as mathe12-zh) and 链式法则 (once with 复合函数的求导法则) – or 乘积法则?
+15. Lücke vs. hebbare Unstetigkeit (mathe12lk 2.1): 定义缺口（图象上的“洞”） vs. 可去间断点 – Chinese books call both 可去间断点;
+    mathe13/FOS use 极点 / 空洞（可去间断点）/ 无定义点 for Polstelle / Loch / Definitionslücke. One set of words?
+16. Linearfaktorform = 交点式 (the factors 一次因式).
+17. LGS methods: Gleichsetzungsverfahren = 等值法 (no 人教 term), Einsetzungs- = 代入消元法, Additionsverfahren = 加减消元法.
+18. Urnenmodell = 袋子模型; Variation = 排列, Permutation = 全排列, Kombination = 组合 (人教 has no own word for Variation).
+19. Finance: Annuitätentilgung = 等额本息还款, Ratentilgung = 等额本金还款, Tilgung = 还本, Barwert = 现值, Aufzinsungsfaktor = 复利因子.
+20. Ergebnis / Ergebnismenge = 样本点 / 样本空间; Ereignismenge = 事件的全体.
+21. Switching algebra: Öffner = 常闭触点, Wechselschaltung = 双控开关电路.
+22. School words: Leistungskurs = 高水平课程, Fachoberschule = 面向职业领域的专科高中, Fachhochschulreife = 进入应用科学大学学习的资格,
+    Wahlpflicht = 限定选修, Klassenarbeit = 课堂测验, grades 等级 1–6 (explained once: 1 best, 4 pass, 6 worst).
+23. Discriminant of the pq-formula D = (p/2)² − q kept (with "即 Δ/4" once) – or Δ = b² − 4ac throughout?
+24. Vector geometry: 迹点 / 迹线 (Spurpunkt / Spurgerade), 坐标方程 (Koordinatengleichung), 定点 / 方向向量 (Stütz- / Spannvektor),
+    点的检验 (Punktprobe), 黑塞法线式 (Hessesche Normalform), 正四棱锥, 斜高 h_s, 端坡三角形 (Walmdreieck).
+25. Testing: 拒绝域 with the letter $\overline{A}$ kept from German.
+26. Economics: 盈亏平衡点 / 盈利上限点 (Gewinnschwelle / Gewinngrenze), 边际贡献 (Deckungsbeitrag), 零件需求图 (Gozintograph).
+27. 总量 for Bestand (growth); 函数族 / 轨迹 for Schar / Ortskurve; 无折点 for knickfrei; 配方 (quadratische Ergänzung); 平方差公式
+    (3rd binomial formula); 基准量 / 比较量 / 百分率 (Grundwert / Prozentwert / Prozentsatz); 进一 / 去尾 (auf-/abrunden);
+    邻补角 (Nebenwinkel); 古典概型（拉普拉斯试验）; 参照组 (Bezugsgruppe); SSA for the German SSW.
+28. Lab names: 积分反应堆, 幂实验室 – keep the German lab names as elsewhere?
+29. Sample variance: Chinese textbooks define it with 1/n, the book uses n − 1 – explain once?
+30. Units: LE / FE written out as 长度单位 / 面积单位; axis labels "t in h" → "t/h".
+31. Saxon words with a gloss: Striezelmarkt（圣诞市场）, Erzgebirge（厄尔士山脉）, Moritzburg 宫, Königstein 要塞, 易北河,
+    Schwibbogen = 烛光拱架, Weihnachtspyramide = 圣诞塔, Skatblatt = 斯卡特牌 – fine?
+32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
+    `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
