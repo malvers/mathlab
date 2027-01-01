@@ -17,10 +17,7 @@ window.BUCH = {
         { file: 'abi-ueberblick.html', lb: 'Abitur · 概览', k: '1', title: 'Abitur 的结构',
           sub: 'A 部分和 B 部分，分值，题型，指令词，练习顺序', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-teila.html', lb: 'Abitur · A 部分', k: '2', title: 'A 部分：不用辅助工具',
-          sub: '选择题，关于面积、平面、棱锥和不放回抽取的简答题', when: 'GK 与 LK', ustd: 0 }
-    ]
-};
-/* still to translate (the entries are ready):
+          sub: '选择题，关于面积、平面、棱锥和不放回抽取的简答题', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-analysis.html', lb: 'Abitur · 分析', k: '3', title: '分析',
           sub: '函数研究，平行切线，实际情境中的 e 函数', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-analysis-lk.html', lb: 'Abitur · 分析', k: '4', title: 'Leistungskurs 中的分析',
@@ -87,4 +84,5 @@ window.BUCH = {
           sub: '开往 Pillnitz 的明轮船，用高斯消元法计算莱比锡动物园的饲料，有自由参数的自行车租赁', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-simulation.html', lb: 'Vergleichsarbeit · 全真模拟', k: '35', title: 'B 部分全真模拟',
           sub: 'B 部分，时间和辅助工具与正式考试相同：8 + 7 + 15 分', when: 'BGY 11 年级', ustd: 0 }
- */
+    ]
+};
