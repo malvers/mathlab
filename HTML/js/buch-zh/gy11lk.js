@@ -88,5 +88,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
         [/(<\/span> [^<,]*), (<span style="color:rgb\(160,200,90\)">)/g, '$1，$2'],
         // rettung: the full stop after the formula of T(x)
         [/(\$T\(x\) = \\dfrac\{\\sqrt\{30\^2 \+ x\^2\}\}[^$]*)\$\. /g, '$1$。'],
+        // linapprox: the full stop after "$f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$."
+        [/(f'\(x_0\) \\cdot h)\$\.<\/p>/g, '$1$。</p>'],
     ]
 });
