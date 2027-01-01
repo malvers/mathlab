@@ -103,7 +103,72 @@
     // sign in a right-to-left line jumps to the other side of the number
     // (also right after an isolate or a mark around a number: "⁦−30⁩ %" → "⁦−30⁩٪", the sign outside, where it stands after
     // every other number of the line)
-    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
+    // (first of all: a middle dot that separates two parts of the sentence becomes the Arabic comma, see commas below)
+    const POST = [[/^[\s\S]*$/, s => commas(s)], [/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
+
+    // A middle dot that separates two parts of a widget sentence ("$P \approx 16,7\,\%$ · 6 من النواتج", "U₁ ≈ 0 · المجموع
+    // العلوي", "$a < b$ · $b = 2$", "+4 · −2 · −14 يورو") is the Arabic comma «، » (ar-engine2, 01.01.2027): between
+    // Arabic-Indic digits a "·" reads like the ٠ (zero). It is turned where it stands next to a number or a formula, and then
+    // every separating dot of the same line (so a line never mixes · and ،). A product keeps its dot: a "·" inside a
+    // calculation with = < > ≈ ≤ ≥ and something on both sides ("2 · x = 6"; a product of numbers is × already, RULE above),
+    // unless both sides are statements of their own ("a < b · b = 2"), and a "·" named as a sign ("+ − · :"). Never in TeX, a
+    // tag or its attributes, a label between tags, between two Latin words (the photo credits "CC BY 2.0 · Wikimedia
+    // Commons"), and only in a string with Arabic letters - a dot between two Arabic words ("→ السابق · الفصل 2.3",
+    // «مراجعة · تعمّق · ربط») stays as the German design has it.
+    const MID = /[ \u00a0]\u00b7[ \u00a0]/;
+    const REL = /[=<>≈≤≥≠]/;
+    const LAT = 'A-Za-zÄÖÜäöüß\\u00C0-\\u024F', ARL = '\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06FA-\\u06FF\\u0750-\\u077F';
+    const LAT_BEFORE = new RegExp('[' + LAT + ']{2,}[^' + LAT + ARL + '\\ue000]*$'), LAT_AFTER = new RegExp('^[^' + LAT + ARL + '\\ue000]*[' + LAT + ']{2}');
+    const RUN_STOP = new RegExp('[' + ARL + '\\n]');
+    const LIST = /^[-+−]?\d[\d\u00a0,]*(?:[ \u00a0]\u00b7[ \u00a0][-+−]?\d[\d\u00a0,]*)+$/;
+    function commas(s) {
+        if (!MID.test(s) || !AR_LETTER.test(s)) return s;
+        // a shadow of the string: TeX and isolates one neutral operand (U+E000), a tag of a new line a line break, a label
+        // between tags an Arabic letter, every other tag nothing (<b>, a parked <span>)
+        const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<(?=[A-Za-z\/!])[^>]*>|\u2066[^\u2069]*\u2069)/);
+        // a list of signed numbers a block rule put into one left-to-right isolate ("الأرصدة: ⁦+6 · −8 · +16⁩ يورو") is a
+        // list of the sentence as well: it reads from the right, each number its own unit (signed, isolate below)
+        for (let i = 1; i < parts.length; i += 2) {
+            if (parts[i][0] === '\u2066' && LIST.test(parts[i].slice(1, -1))) { parts[i - 1] += parts[i].slice(1, -1) + parts[i + 1]; parts.splice(i, 2); i -= 2; }
+        }
+        const start = [];
+        let sh = '';
+        parts.forEach((p, i) => {
+            start.push(sh.length);
+            if (!(i % 2)) { sh += p; return; }
+            const tag = p[0] === '<' ? p : p[0] === '\u0001' && PARKED ? PARKED[+p.slice(1, -1)] || '' : '';
+            sh += p[0] === '$' || p[0] === '\u2066' ? '\ue000' : p[0] === '\u0003' ? '\u0628' : BLOCK.test(tag) ? '\n' : '';
+        });
+        const cand = [];                       // [part, offset, shadow index, next to a number]
+        parts.forEach((p, i) => {
+            if (i % 2) return;
+            const re = new RegExp(MID.source, 'g');
+            for (let m; (m = re.exec(p));) {
+                const o = m.index, k = start[i] + o + 1, left = sh.slice(0, k - 1), right = sh.slice(k + 2);
+                const l = left.replace(/[\s\u00a0]+$/, '').slice(-1), r = right.replace(/^[\s\u00a0]+/, '');
+                // a sign named in the sentence ("+ − · :"), not a separator
+                if (/[-+−×÷=<>≈≤≥:*\/·]/.test(l) || /^(?:[×÷=<>≈≤≥:*\/·]|[-+−](?!\d))/.test(r)) continue;
+                if (LAT_BEFORE.test(left) && LAT_AFTER.test(right)) continue;
+                // the calculation around the dot (no Arabic letter, no new line): a product or a list?
+                let a = k; while (a > 0 && !RUN_STOP.test(sh[a - 1])) a--;
+                let b = k; while (b < sh.length && !RUN_STOP.test(sh[b])) b++;
+                const run = sh.slice(a, b);
+                if (REL.test(run)) {
+                    const L = left.slice(a).split(MID).pop().trim(), R = right.slice(0, b - k - 2).split(MID)[0].trim();
+                    if (L && R && !(REL.test(L) && REL.test(R))) continue;
+                }
+                cand.push([i, o, k, /[\d%\u066a\ue000)\]²³¹⁰-⁹₀-₉]/.test(l) || /^[\d\ue000(\[]|^[-+−]\d/.test(r)]);
+            }
+        });
+        if (!cand.length) return s;
+        // one line (between two tags of a new line) turns all its separating dots, if one of them stands next to a number
+        const line = k => sh.slice(0, k).split('\n').length;
+        const hot = new Set(cand.filter(c => c[3]).map(c => line(c[2])));
+        cand.filter(c => hot.has(line(c[2]))).reverse().forEach(([i, o]) => {
+            parts[i] = parts[i].slice(0, o) + '\u060c ' + parts[i].slice(o + 3);
+        });
+        return parts.join('');
+    }
 
     // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □, ☐) joined by operators
     const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□☐])';
@@ -114,8 +179,9 @@
     // unit it reads −٢, as in the formulas. Only a minus that is a sign: not after a digit, a Latin letter, a bracket or a
     // decimal mark (5−2, x-2, (a)−1 are differences, 2026-12 a date), not at a "$" (a piece of a sentence around TeX), and
     // after an Arabic letter only after the one-letter words و ف ب ل ك («و−0,5»; «الكربون-14» is a name with a hyphen).
-    // A letter right after the number belongs to it («−2x» is a term: −٢x, not x−٢).
-    const SIGNED = /(?<![\dA-Za-zÄÖÜäöüß)\]}\u2069,.$])[-−]\d+(?:[\u00a0\u202f]\d{3})*(?:,\d+)?(?:[a-z][²³]?(?![A-Za-z]))?(?![\d\u00a0\u202f,.]*\$)/g;
+    // A letter right after the number belongs to it («−2x» is a term: −٢x, not x−٢). A plus sign the same way (ar-engine2:
+    // the balances «+6، −8، +16» of spielstreuung read +٦, not ٦+).
+    const SIGNED = /(?<![\dA-Za-zÄÖÜäöüß)\]}\u2069,.$])[-−+]\d+(?:[\u00a0\u202f]\d{3})*(?:,\d+)?(?:[a-z][²³]?(?![A-Za-z]))?(?![\d\u00a0\u202f,.]*\$)/g;
     const AR_LETTER = /[\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06FA-\u06FF\u0750-\u077F]/;
     // the strong letters for the look-back: left to right (Latin, Greek, Cyrillic, U+200E) and Arabic (U+200F, U+061C)
     const STRONG_L = /[A-Za-zÄÖÜäöüß\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u200E]/;
@@ -171,7 +237,7 @@
             const tex0 = i > 0 && parts[i - 1][0] === '$', tex1 = i + 1 < parts.length && parts[i + 1][0] === '$';
             part = part.split(/(\u2066[^\u2069]*\u2069)/).map((seg, j, a) => {
                 if (j % 2) return seg;
-                const v = /[-−]\d/.test(seg) ? signed(seg, prev, svg > 0, tex0 && j === 0, tex1 && j === a.length - 1) : seg;
+                const v = /[-−+]\d/.test(seg) ? signed(seg, prev, svg > 0, tex0 && j === 0, tex1 && j === a.length - 1) : seg;
                 if (v !== seg) marked = true;
                 prev = lastStrong(seg) || prev;
                 return v;

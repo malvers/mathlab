@@ -44,6 +44,14 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   hyphen), and not after a Latin letter as the last strong letter («x = −2» is already right, an isolate would split it).
   A number in a list keeps its place («−٢، ١» reads from the right). TeX and attributes (`d=`, `points=`) are never touched.
   In the chapter text `$-2$` stays the rule; the engine catches the raw ones that are left.
+- **The separating middle dot** (ar-engine2, 01.01.2027): the German widgets join the parts of a line with " · "
+  («$P \approx 16,7\,\%$ · 6 من النواتج», «U₁ ≈ 0 · المجموع العلوي», «$a < b$ · $b = 2$»); next to Arabic-Indic digits
+  that dot reads like ٠. `js/buch-ar.js` (`commas`, first step of POST, every widget string with Arabic letters) writes
+  «، » instead – where the dot stands next to a number or a formula, and then for every separating dot of that line.
+  A product keeps its dot (a "·" in a calculation with = < ≈ … and something on both sides, «2 · x = 6», unless both
+  sides are statements of their own), and so does a dot named as a sign, between two Latin words (photo credits), between
+  two Arabic words («→ السابق · الفصل 2.3»), in TeX and in tags. A list of signed numbers that a block rule put into one
+  isolate («⁦+6 · −8⁩») becomes a list of the sentence («+٦، −٨», reading from the right); `+2` is a signed number now.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).

@@ -54,7 +54,7 @@ Placeholders (`data-ph`): "z. B. 3/4" → «مثلًا 3/4», "Zahl" → «عد�
 
 | What | German book | Arabic edition |
 |---|---|---|
-| multiplication | `\cdot`, 3 · 4 | **×** next to a number: `\cdot` beside a digit is drawn as × (**engine**, KaTeX preProcess in js/buch.js – a dot between Arabic-Indic digits reads like their zero ٠); in the text write ×; widget labels "3 · 4 = 12" get × (**engine**). A product of letters or vectors keeps its dot (`a \cdot b`, $\vec a \cdot \vec b$) |
+| multiplication | `\cdot`, 3 · 4 | **×** next to a number: `\cdot` beside a digit is drawn as × (**engine**, KaTeX preProcess in js/buch.js – a dot between Arabic-Indic digits reads like their zero ٠); in the text write ×; widget labels "3 · 4 = 12" get × (**engine**). A product of letters or vectors keeps its dot (`a \cdot b`, $\vec a \cdot \vec b$); a dot that only separates two parts of a widget line becomes «، » (**engine**, README Decisions) |
 | division | `:`, 84 : 4 | **÷** for a division in the text and in TeX (`84 \div 4`); a ratio or a scale stays `1 : 100` |
 | fraction | `\frac{3}{4}`, 3/4 | the same (stacked: البسط over المقام); mixed numbers `2\tfrac{1}{3}` |
 | formulas | | **left to right** with Latin letters, exactly as in the German book (2 + 3 = 5, $f(x) = 2x + 1$), with Arabic-Indic digits (**engine**). The Mashreq books write some formulas right to left with Arabic letters (س، ص) – these editions do not: the pupils use them beside the German book and the German lessons, and every widget draws Latin letters. Never reverse a formula for the right-to-left page |
