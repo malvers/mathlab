@@ -7,8 +7,54 @@
  */
 window.BuchZH && BuchZH.add('gy11lk-stoch', {
     word: {
+        // book zh-4 mathe12lk-zh:
+        // zh0 helpers of the module (outside every widget): the three examples of umkehrbaum (PRESETS)
+        'Schnelltest': '快速检测', 'Spamfilter': '垃圾邮件过滤器', 'Zwei Maschinen': '两台机器', 'Spam': '垃圾邮件',
+        // umkehrbaum (lb1-1): the tree and the inverted tree
+        'von 10 000': '每 10 000 个', 'Beispiel': '例子', 'Baumdiagramm: erst A, dann B': '树状图：先 A，后 B',
+        'Umgekehrtes Baumdiagramm: erst B, dann A': '反过来的树状图：先 B，后 A',
+        'Dieses Bild braucht js/buch-stochastik.js.': '这幅图需要 js/buch-stochastik.js。',
+        // a class name that check.mjs takes for text (identity, no known.json entry needed)
+        'b-svgbox b-scroll': 'b-svgbox b-scroll',
+        // galton (lb1-3): Galtonbrett = 高尔顿板, Nagelreihe = 钉子的排数, Fach = 格子, Kugel = 小球
+        'Nagelreihen $n$': '钉子排数 $n$', 'nach rechts mit $p$': '以概率 $p$ 向右', 'Leeren': '清空',
+        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': '各格子的频率与二项分布的比较',
     },
     phrase: [
+        // book zh-4 mathe12lk-zh:
+        // zh0 helpers: the pieces of the example names that the legend rule below translates as a whole
+        ['kein Spam', '非垃圾邮件'], ['enthält „Gratis“', '含有“免费”'], ['ohne „Gratis“', '不含“免费”'], ['Maschine 1', '机器 1'],
+        ['Maschine 2', '机器 2'], ['in Ordnung', '合格'],
+        // umkehrbaum
+        ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
+            '第一个树状图给出分子和分母，反过来的树状图在它上面的分支中 $B$ 的后面显示结果。'],
+        ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$：在条件 $B$ 下什么也算不出来。'],
+        ['In Zahlen: Von ', '用数字表示：在 '], [' Fällen mit „', ' 个“'], ['“ sind ', '”的情形中，有 '],
+        // galton
+        ['$ für $X \\sim B(', '$，其中 $X \\sim B('], ['Mittleres Fach $', '平均格子 $'], ['$, Erwartungswert $n \\cdot p = ', '$，期望 $n \\cdot p = '],
+        ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
+            '让小球落下：每个小球碰到 $n$ 颗钉子，每次以概率 $p$ 向右弹。'],
+        ['Galtonbrett mit ', '高尔顿板，'], [' Nagelreihen', ' 排钉子'],
+        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' 个小球。柱：各格子的频率，点：$P(X = k)$，其中 $X \\sim B('],
     ],
-    rule: []
+    rule: [
+        // book zh-4 mathe12lk-zh:
+        // umkehrbaum: the legend "$A$: krank, $\overline{A}$: gesund, $B$: positiv, $\overline{B}$: negativ." with the names of the three examples
+        [/\$A\$: (.+?), \$\\overline\{A\}\$: (.+?), \$B\$: (.+?), \$\\overline\{B\}\$: (.+?)\.$/, (m, a, na, b, nb) => {
+            const T = { 'krank': '患病', 'gesund': '健康', 'positiv': '阳性', 'negativ': '阴性', 'Spam': '垃圾邮件', 'kein Spam': '非垃圾邮件',
+                'enthält „Gratis“': '含有“免费”', 'ohne „Gratis“': '不含“免费”', 'Maschine 1': '机器 1', 'Maschine 2': '机器 2',
+                'defekt': '次品', 'in Ordnung': '合格' }, t = x => T[x] || x;
+            return '$A$：' + t(a) + '，$\\overline{A}$：' + t(na) + '，$B$：' + t(b) + '，$\\overline{B}$：' + t(nb) + '。';
+        }],
+        // umkehrbaum: "In Zahlen: Von 680 Fällen mit „positiv“ sind 190 „krank“." - a Chinese sentence for each of the three examples
+        [/In Zahlen: Von (\d[\d\u202f\u00a0 ]*?) Fällen mit „(.+?)“ sind (\d[\d\u202f\u00a0 ]*?) „(.+?)“\./g, (m, all, b, hit, a) => {
+            const T = { 'positiv': ['检测呈阳性', '患病'], 'enthält „Gratis“': ['含有“免费”一词', '是垃圾邮件'],
+                'defekt': ['是次品', '来自机器 1'] }[b];
+            return T ? '用数字表示：在 ' + all + ' 个' + T[0] + '的情形中，有 ' + hit + ' 个' + T[1] + '。'
+                : '用数字表示：在 ' + all + ' 个“' + b + '”的情形中，有 ' + hit + ' 个“' + a + '”。';
+        }],
+        // galton: the board in the aria label and the count of balls
+        [/Galtonbrett mit (\d+) Nagelreihen/g, '高尔顿板，$1 排钉子'],
+        [/(\d[\d\u202f\u00a0 ]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, '$1 个小球。柱：各格子的频率，点：$P(X = k)$，其中 $'],
+    ]
 });
