@@ -61,12 +61,12 @@ window.BUCH = {
         { file: 'blf-trigonometrie.html', lb: 'BLF · B 部分', k: '23', title: '三角学',
           sub: '正弦定理，余弦定理，面积，测方位与拍照', when: '10 年级', ustd: 0 },
         { file: 'blf-koerper.html', lb: 'BLF · B 部分', k: '24', title: '几何体与面积',
-          sub: '温室，玻璃屋顶，蛋筒：体积，表面积，比较', when: '10 年级', ustd: 0 }
+          sub: '温室，玻璃屋顶，蛋筒：体积，表面积，比较', when: '10 年级', ustd: 0 },
+        { file: 'blf-stochastik.html', lb: 'BLF · B 部分', k: '25', title: '数据与随机',
+          sub: '扇形图，加权平均数，不放回抽取，公平游戏', when: '10 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'blf-stochastik.html', lb: 'BLF · B 部分', k: '25', title: '数据与随机',
-          sub: '扇形图，加权平均数，不放回抽取，公平游戏', when: '10 年级', ustd: 0 },
         { file: 'blf-simulation.html', lb: 'BLF · 全真模拟', k: '26', title: 'B 部分全真模拟',
           sub: 'B 部分，时间和辅助工具与正式考试相同：10 + 6 + 14 分', when: '10 年级', ustd: 0 },
         { file: 'va-ueberblick.html', lb: 'Vergleichsarbeit · 概览', k: '27', title: 'Vergleichsarbeit 的结构',
