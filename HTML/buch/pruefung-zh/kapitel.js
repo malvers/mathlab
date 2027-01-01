@@ -31,12 +31,12 @@ window.BUCH = {
         { file: 'abi-modellieren.html', lb: 'Abitur · 分析', k: '8', title: '建模',
           sub: '由条件求函数，无折角的过渡，导函数图象透露的信息', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-wachstum.html', lb: 'Abitur · 分析', k: '9', title: '增长与衰减',
-          sub: '指数函数，半衰期，有限增长，比较模型', when: 'GK 与 LK', ustd: 0 }
+          sub: '指数函数，半衰期，有限增长，比较模型', when: 'GK 与 LK', ustd: 0 },
+        { file: 'abi-geometrie.html', lb: 'Abitur · 解析几何', k: '10', title: '解析几何',
+          sub: '空间中的几何体，平面，倾角，距离，投影', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-geometrie.html', lb: 'Abitur · 解析几何', k: '10', title: '解析几何',
-          sub: '空间中的几何体，平面，倾角，距离，投影', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-geometrie-lk.html', lb: 'Abitur · 解析几何', k: '11', title: 'Leistungskurs 中的几何',
           sub: '四坡屋顶，向量积，直线与平面的夹角，平面族', when: '仅 LK', ustd: 0 },
         { file: 'abi-matrizen.html', lb: 'Abitur · 线性代数', k: '12', title: '线性代数',
