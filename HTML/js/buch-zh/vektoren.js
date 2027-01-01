@@ -38,6 +38,9 @@ window.BuchZH && BuchZH.add('vektoren', {
         'Pyramide': '棱锥', 'Prisma (schief möglich)': '棱柱（可以是斜棱柱）', 'Körper': '几何体', 'Grundkante $a$': '底面边长 $a$',
         'Höhe $h$': '高 $h$', 'Verschiebung der Spitze in $x$': '顶点沿 $x$ 方向的平移',
         // book zh-7 mathefos12-zh:
+        // kreuzprodukt (FOS 12, 1.3): presets and the area switch (Vektorprodukt = 向量积)
+        'zwei Vektoren': '两个向量', 'Dachfläche': '屋顶', 'in der x-y-Ebene': '在 xy 平面内', 'Dreieck': '三角形', 'Parallelogramm': '平行四边形',
+        'Welche Fläche?': '哪种图形？',
         // kreuzprodukt (FOS 12, 1.3): the area switch
         'Flächeneinheiten': '面积单位',
         // zentralprojektion (FOS 12, W): Zentralprojektion = 中心投影, Fluchtpunkt = 灭点, Horizont = 视平线
@@ -100,6 +103,15 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$（祖暅原理：斜棱柱也成立）· 侧面积 $M$（4 个平行四边形，每个 $|\\vec{a} \\times \\vec{w}|$）$\\approx '],
         ['Oberfläche $O = 2G + M \\approx ', '表面积 $O = 2G + M \\approx '],
         // book zh-7 mathefos12-zh:
+        // kreuzprodukt (FOS 12, 1.3): the result lines under the picture (the triangle line in both forms: the number rule of
+        // js/buch-zh.js writes "\tfrac12 \times 5" when a number follows)
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.',
+            '$\\vec{u}$ 与 $\\vec{v}$ 平行：向量积是零向量，它们张不成图形，面积为零。'],
+        ['Probe: $(', '检验：$('], ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$：向量积与这两个向量都垂直'],
+        [' (im Bild verkürzt gezeichnet)', '（图中缩短画出）'],
+        ['Dreieck: $A = \\tfrac12\\,|\\vec{u} \\times \\vec{v}| = \\tfrac12 \\cdot ', '三角形：$A = \\tfrac12\\,|\\vec{u} \\times \\vec{v}| = \\tfrac12 \\cdot '],
+        ['Dreieck: $A = \\tfrac12\\,|\\vec{u} \\times \\vec{v}| = \\tfrac12 \\times ', '三角形：$A = \\tfrac12\\,|\\vec{u} \\times \\vec{v}| = \\tfrac12 \\times '],
+        ['Parallelogramm: $A = |\\vec{u} \\times \\vec{v}| = ', '平行四边形：$A = |\\vec{u} \\times \\vec{v}| = '], ['$ Flächeneinheiten', '$ 面积单位'],
         // lot3d (FOS 12, 1.4): the switch
         [' Spiegelpunkt P′ zeigen', ' 显示对称点 P′'],
         // zentralprojektion (FOS 12, W): the switch and the result lines
@@ -135,5 +147,8 @@ window.BuchZH && BuchZH.add('vektoren', {
         [/(\$t = [^$]*\$): (\$X\()/g, '$1：$2'],
         // ebene3d: a result line that ends with the distance: "Abstand $\approx 1.23$." → "…$。"
         [/(Abstand \$\\approx [^$]*\$)\./g, '$1。'],
+        // book zh-7 mathefos12-zh:
+        // kreuzprodukt: "… auf beiden Vektoren (im Bild …).</p>" → "…。</p>"
+        [/(auf beiden Vektoren(?: \(im Bild verkürzt gezeichnet\))?)\.<\/p>/g, '$1。</p>'],
     ]
 });

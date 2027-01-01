@@ -150,7 +150,7 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Schnittpunkt mit der $y$-Achse: $', '与 $y$ 轴的交点：$'], [' · Nullstelle: ', ' · 零点：'],
         ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', '无，因为 $\\mathrm{e}^{bx} > 0$ 不可能等于 $'],
         ['$: waagerechte Asymptote $y = ', '$：水平渐近线 $y = '],
-        ['Ein Euro, 100 % Zinsen im Jahr, ', '1 欧元，年利率 100%，'], ['-mal $\\tfrac{', ' 次，每次 $\\tfrac{'], ['$ €</p>', '$ 欧元</p>'],
+        ['Ein Euro, 100 % Zinsen im Jahr, ', '1 欧元，年利率 100%，'], ['-mal $\\tfrac{', ' 次，每次 $\\tfrac{'], ['$ €', '$ 欧元'],
         // the frequency inside the sentence (a word only translates a whole label)
         ['jährlich verzinst: ', '每年计息一次：'], ['halbjährlich verzinst: ', '每半年计息一次：'], ['vierteljährlich verzinst: ', '每季度计息一次：'], ['monatlich verzinst: ', '每月计息一次：'],
         ['wöchentlich verzinst: ', '每周计息一次：'], ['täglich verzinst: ', '每天计息一次：'], ['stündlich verzinst: ', '每小时计息一次：'], ['minütlich verzinst: ', '每分钟计息一次：'],
