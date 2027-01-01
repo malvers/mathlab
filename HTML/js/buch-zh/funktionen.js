@@ -103,6 +103,19 @@ window.BuchZH && BuchZH.add('funktionen', {
         'Faktor $a$': '系数 $a$', 
         'einfach': '一重', 'doppelt': '二重', 'dreifach': '三重', 'vierfach': '四重', 'fünffach': '五重', 'sechsfach': '六重',
         'siebenfach': '七重', 'achtfach': '八重', 'neunfach': '九重',
+        // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
+        // potenzfunktion (blf-funktionen): 幂函数; 递增 / 递减; 极点（变号 / 不变号）
+        'Exponent': '指数', 'Verwandte zeigen': '显示同类', 'Graph einer Potenzfunktion': '一个幂函数的图象',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': '无，$f$ 只在 $x \\geq 0$ 时有定义',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': '关于 $y$ 轴对称，因为 $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': '关于原点中心对称，因为 $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': '当 $x \\geq 0$ 时递增', 'steigt überall': '处处递增',
+        'fällt für $x < 0$, steigt für $x > 0$': '当 $x < 0$ 时递减，当 $x > 0$ 时递增',
+        'steigt für $x < 0$, fällt für $x > 0$': '当 $x < 0$ 时递增，当 $x > 0$ 时递减',
+        'fällt für $x < 0$ und fällt für $x > 0$': '当 $x < 0$ 时递减，当 $x > 0$ 时也递减',
+        'Nullstelle': '零点', 'Polstelle': '极点', 'Gemeinsame Punkte': '公共点',
+        '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$，不变号', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$，变号',
+        'senkrecht $x = 0$, waagerecht $y = 0$': '竖直 $x = 0$，水平 $y = 0$',
     },
     phrase: [
         // zh0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)

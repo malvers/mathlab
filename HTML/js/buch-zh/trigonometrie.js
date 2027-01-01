@@ -49,7 +49,7 @@ window.BuchZH && BuchZH.add('trigonometrie', {
         // pyramidekegel: Seitenhöhe = 斜高 h_s, Seitenkante = 侧棱 s, Mantellinie = 母线 s, apex S, M, O (shuyu.md)
         'Quadratische Pyramide': '正四棱锥', 'Kegel': '圆锥', 'Körper': '几何体',
         'Höhe – Seitenhöhe': '高 – 斜高', 'Höhe – Seitenkante': '高 – 侧棱', 'Höhe – Mantellinie': '高 – 母线',
-        'Rechtwinkliges Dreieck': '直角三角形', 'Grundkante $a$': '底棱长 $a$', 'Radius $r$': '半径 $r$', 'Höhe $h$': '高 $h$',
+        'Rechtwinkliges Dreieck': '直角三角形', 'Grundkante $a$': '底面边长 $a$', 'Radius $r$': '半径 $r$', 'Höhe $h$': '高 $h$',
     },
     phrase: [
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -82,7 +82,7 @@ window.BuchZH && BuchZH.add('trigonometrie', {
         '恰有<b>一个</b>三角形：这个角是<b>较长</b>（或等长）边的对角，这时 SSA 是唯一确定的。'],
         ['Genau <b>ein</b> Dreieck: Hier berührt $a$ die Schenkellinie nur, das Dreieck ist rechtwinklig.', '恰有<b>一个</b>三角形：这里 $a$ 与角的另一边只相切，三角形是直角三角形。'],
         // dreiecksflaeche
-        ['Höhe $h = ', '高 $h = '], ['$ Flächeneinheiten', '$ 个面积单位'],
+        ['Höhe $h = ', '高 $h = '], ['$ Flächeneinheiten', '$ 面积单位'],
         [' · Bei $90^\\circ$ ist die Fläche am größten.', ' · 在 $90^\\circ$ 时面积最大。'], [' · Derselbe Flächeninhalt bei $', ' · 在 $'],
         ['^\\circ$, denn $', '^\\circ$ 时面积相同，因为 $'],
         // tangensfunktion

@@ -98,6 +98,8 @@ window.BuchZH && BuchZH.add('gy11lk', {
         [/(<\/span> [^<,]*), (<span style="color:rgb\(160,200,90\)">)/g, '$1，$2'],
         // rettung: the full stop after the formula of T(x)
         [/(\$T\(x\) = \\dfrac\{\\sqrt\{30\^2 \+ x\^2\}\}[^$]*)\$\. /g, '$1$。'],
+        // linapprox: the full stop after "$f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$."
+        [/(f'\(x_0\) \\cdot h)\$\.<\/p>/g, '$1$。</p>'],
         // book zh-5 mathe13lk-zh:
         // verflechtung (wp2-2): the order sentence in Chinese word order
         [/Für ([\d.,  ]+) Tafeln und ([\d.,  ]+) Boxen braucht man <b>([\d.,  ]+) ME Kakao, ([\d.,  ]+) ME Zucker und ([\d.,  ]+) ME Milch<\/b>\./g, '生产 $1 块巧克力板和 $2 个礼盒，需要 <b>$3 ME 可可、$4 ME 糖和 $5 ME 牛奶</b>。'],

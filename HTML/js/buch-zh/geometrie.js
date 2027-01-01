@@ -22,7 +22,7 @@ window.BuchZH && BuchZH.add('geometrie', {
         'Ecken verdoppeln': '顶点数加倍', 'Zurück auf 6': '回到 6', 'Anzahl der Ecken $n$': '顶点数 $n$', 'innen': '内接', 'außen': '外切',
         // spitzkoerper: Seitenhöhe h_s = 斜高, Seitenkante = 侧棱 s, Mantellinie = 母线 s
         'Quadratische Pyramide': '正四棱锥', 'Kreiskegel': '圆锥', 'Körper': '几何体', 'Seitenhöhe': '斜高',
-        'Seitenkante': '侧棱', 'Hilfsdreieck': '辅助三角形', 'Grundkante $a$': '底棱长 $a$', 'Höhe $h$': '高 $h$',
+        'Seitenkante': '侧棱', 'Hilfsdreieck': '辅助三角形', 'Grundkante $a$': '底面边长 $a$', 'Höhe $h$': '高 $h$',
         // goldenerschnitt: goldener Schnitt = 黄金分割, goldenes Rechteck = 黄金矩形, goldene Spirale = 黄金螺线
         'Strecke teilen': '分割线段', 'Goldenes Rechteck': '黄金矩形', 'Pentagramm': '五角星', 'Ansicht': '视图',
         'Golden teilen': '黄金分割', 'Quadrate abschneiden': '切去正方形', 'Ganzes : größerer Teil': '全长 : 较长部分',

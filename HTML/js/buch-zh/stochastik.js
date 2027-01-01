@@ -226,6 +226,8 @@ window.BuchZH && BuchZH.add('stochastik', {
         [/^(\$X\$ = [^.<$]+)\.(?= |$)/, '$1。'],
         // binomial: "… und $p = 0.3$." with a Chinese full stop
         [/(binomialverteilt mit \$n = \d+\$ und \$p = [^$]+)\$\./g, '$1$。'],
+        // venn: "$A \cup B$ (A oder B …) $= …$" with full-width brackets around the words
+        [/\$ \(((?:(?!\) \$=)[^])*)\) \$= /g, '$（$1）$= '],
         // book zh-5 mathe13lk-zh:
         // stichprobe: "5 Stichproben vom Umfang 50" → "5 个容量为 50 的样本"
         [/(\d{1,3}(?:[.\s   ]\d{3})*) Stichproben? vom Umfang (\d+)/g, '$1 个容量为 $2 的样本'],
