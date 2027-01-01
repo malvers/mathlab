@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 12 · 第 4.1 章 · 分式函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="极点与可去间断点、渐近线、商的求导法则、完整的研究。第 4.1 章，互动教科书《数学 · Fachoberschule 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 4.1 章 · 学习领域 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 4.1 章 · 学习领域 4 · 3月</p>
+            <h1>分式函数</h1>
+            <p class="b-hero-lead">合租公寓里每人分摊的房租，透镜的像距，酶的反应速度：凡是除以某个量的地方，就会出现<b>分母中含 $x$ 的分式</b>。它们的图象有<b>极点</b>，在那里冲向无穷；还有<b>渐近线</b>，图象紧贴着它们延伸。你将学习研究这类函数，并用<b>商的求导法则</b>求导。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">生物</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["10*x/(2+x)","10"]' data-labels='["v",""]' data-lat="[14]" data-x="-0.5,20" data-y="-0.5,11.5" data-pts="[[2,5]]" data-xl="S" data-yl="v" data-h="240" data-aria="酶的饱和曲线，逐渐接近水平渐近线 v = 10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>求<b>定义域</b>，区分<b>极点</b>与<b>可去间断点</b></li>
+                <li>研究<b>当 x 趋于无穷时的变化趋势</b>，写出<b>竖直</b>和<b>水平渐近线</b></li>
+                <li>用<b>积</b>和<b>商的求导法则</b>求导</li>
+                <li><b>全面研究</b>分式函数，求它的值域并计算面积</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x$ 取何值时 $\tfrac{1}{x - 3}$ 没有定义？</p><div class="b-sol"><p>分母为零。</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="值"><p class="b-q-text">约分 $\tfrac{x^2 - 1}{x - 1}$⁠，再代入 $x = 4$⁠。</p><div class="b-sol"><p>$x + 1 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="g ="><p class="b-q-text">当 $x \to \infty$ 时，$\tfrac{3x^2 + 1}{x^2 + 2}$ 趋于多少？</p><div class="b-sol"><p>分子分母同除以 $x^2$⁠：3</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 \cdot x^3$ 的导数是什么？</p><div class="b-mc"><button>$6x^3$</button><button>$5x^4$</button><button>$x^5$</button></div><div class="b-sol"><p>先合并：$(x^5)' = 5x^4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">合租的房租</div>
+            <div class="b-text"><p>一套公寓每月租金 600 欧元，由 $x$ 个人平均分摊。</p>
+                <ul><li>写出每人房租的函数，并画出 $x = 1$ 到 10 的图象。</li><li>人数非常多时会怎样？如果单纯从计算上让 $x$ 趋于 0 又会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">吃饱了的酶</div>
+            <div class="b-text"><p>一种酶在底物量为 $S$ 时每秒转化 $v(S) = \dfrac{10S}{2 + S}$ 个分子，这就是上面的图象。</p>
+                <ul><li>计算 $S = 1$⁠、2、10 和 100 时的 $v$⁠。你们发现了什么？</li><li>存在最大速度吗？为什么永远达不到？</li></ul></div>
+            <span class="b-pair">→ 阅读与拓展</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">分式求导</div>
+            <div class="b-text"><p>求 $f(x) = \dfrac{x}{x + 1}$ 的导数。</p>
+                <ul><li>证明 $f(x) = 1 - \dfrac{1}{x + 1}$⁠，并由此求导。</li><li>分别对分子和分母求导再相除，是个好办法吗？试一试。</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">包括负指数</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="极点、间断点、渐近线" data-toc-k="1" data-toc-short="1 渐近线">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>无定义点、极点与渐近线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>每人的房租是 $k(x) = \tfrac{600}{x}$⁠。人数越多，它越接近 0，但永远达不到：$x$ 轴是一条<b>水平渐近线</b>。当 $x \to 0$ 时，$k(x)$ 无限增大。在 $x = 0$ 处 $k$ 没有定义，图象紧贴 $y$ 轴：这是一条<b>竖直渐近线</b>。</p></div></div>
+            <div class="b-text"><p><b>分式函数</b>是两个整式函数之商，$f(x) = \tfrac{Z(x)}{N(x)}$⁠。分母为零处它没有定义。如果那里分子也为零，往往可以约分，图象上只留下一个空洞。否则图象在那里有一个极点。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 极点、间断点、渐近线</div>
+                <div class="b-text">
+                    <p><b>无定义点：</b>分母的零点。先把分子和分母<b>因式分解</b>并约分。</p>
+                    <p>若该因式仍留在分母中：<b>极点</b>，有竖直渐近线；奇数重变号，偶数重不变号。若它被约去：<b>可去间断点</b>。</p>
+                    <p><b>水平渐近线：</b>分子次数小于分母次数：$y = 0$ · 次数相等：$y = \tfrac{a}{b}$⁠，$a$⁠、$b$ 为最高次项系数 · 分子次数更大：没有水平渐近线</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>零点</b>是分子的零点中那些不同时为无定义点的点。</p>
+            <p class="b-note"><b>展望：</b>若分子次数大 1，图象会接近一条斜直线。互动组件借助多项式除法把它画出来。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 分子与分母</div>
+        <p class="b-help" style="margin:0 0 12px">用一次因式搭建函数。把分子的一个零点恰好移到分母的一个零点上，看看极点如何变成空洞。</p>
+        <div data-widget="bruchfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 极点与渐近线</div>
+            <div class="b-text"><p>研究 $f(x) = \dfrac{2x + 1}{x - 1}$ 的定义域、零点、极点和渐近线。</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R} \setminus \{1\}$⁠，零点 $x = -0.5$⁠。在 $x = 1$ 处分子为 3：变号的极点，渐近线 $x = 1$⁠。</p>
+                <p>次数相等：<span class="b-res">水平渐近线 $y = 2$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 间断点与极点</div>
+            <div class="b-text"><p>研究 $f(x) = \dfrac{x^2 - x - 2}{x^2 - 4}$⁠。</p></div>
+            <div class="b-sol"><p>$\dfrac{(x - 2)(x + 1)}{(x - 2)(x + 2)} = \dfrac{x + 1}{x + 2}$⁠，$x \neq 2$⁠。$x = 2$ 处为可去间断点：<span class="b-res">空洞 $(2, 0.75)$</span>。</p>
+                <p>极点 $x = -2$⁠，变号；零点 $x = -1$⁠；渐近线 $y = 1$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求定义域和极点：a) $\dfrac{3}{x + 4}$ &nbsp; b) $\dfrac{x}{x^2 - 9}$ &nbsp; c) $\dfrac{5}{x^2 + 1}$</p></div>
+            <div class="b-sol"><p>a) $\mathbb{R} \setminus \{-4\}$⁠，极点在 $-4$ &nbsp; b) $\mathbb{R} \setminus \{-3, 3\}$⁠，两个极点 &nbsp; c) $D = \mathbb{R}$⁠，没有极点</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出水平渐近线：a) $\dfrac{4x - 1}{2x + 3}$ &nbsp; b) $\dfrac{x + 1}{x^2 + 1}$ &nbsp; c) $\dfrac{3x^2}{x^2 - 1}$</p></div>
+            <div class="b-sol"><p>a) $y = 2$ &nbsp; b) $y = 0$ &nbsp; c) $y = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>研究 $f(x) = \dfrac{x^2 + 2x}{x^2 - 4}$ 的间断点、极点、零点和渐近线。</p></div>
+            <div class="b-sol"><p>$\dfrac{x(x + 2)}{(x - 2)(x + 2)} = \dfrac{x}{x - 2}$⁠：空洞 $(-2, 0.5)$⁠，极点在 2，零点 0，渐近线 $y = 1$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>比较 $f(x) = \dfrac{1}{x - 2}$ 和 $g(x) = \dfrac{1}{(x - 2)^2}$ 在 $x = 2$ 附近的变化情况。</p></div>
+            <div class="b-sol"><p>$f$⁠：左侧 $-\infty$⁠，右侧 $+\infty$⁠，变号。$g$⁠：两侧都是 $+\infty$⁠，不变号，因为分母是平方。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>写出一个分式函数，使它在 3 处有变号的极点，零点为 $-1$⁠，水平渐近线为 $y = 2$⁠。</p></div>
+            <div class="b-sol"><p>例如 <span class="b-res">$f(x) = \dfrac{2(x + 1)}{x - 3}$</span>：最高次项系数为 2 和 1。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">$\dfrac{2x + 1}{x - 1}$ 的极点在哪里？</p><div class="b-sol"><p>$x = 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$\dfrac{4x - 1}{2x + 3}$ 的水平渐近线是什么？</p><div class="b-sol"><p>$\tfrac42$</p></div></div>
+        <div class="b-q" data-ans="0,75" data-ph="y ="><p class="b-q-text">$\dfrac{x^2 - x - 2}{x^2 - 4}$ 在 $x = 2$ 处的空洞位于什么高度？</p><div class="b-sol"><p>$\tfrac{2 + 1}{2 + 2}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="积与商的求导法则" data-toc-k="2" data-toc-short="2 商的法则">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>积与商的求导法则</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(x^2 \cdot x^3)' = (x^5)' = 5x^4$⁠。如果逐个因式求导，会得到 $2x \cdot 3x^2 = 6x^3$⁠，这是错的。正确的是：$2x \cdot x^3 + x^2 \times 3x^2 = 5x^4$⁠。每个因式各求导一次，另一个保持不变。这就是<b>积的求导法则</b>。</p></div></div>
+            <div class="b-text"><p>分式 $\tfrac{u}{v}$ 可以写成乘积 $u \cdot v^{-1}$⁠。由积的求导法则和链式法则得到
+                $u' \cdot v^{-1} + u \cdot (-1) v^{-2} \cdot v' = \dfrac{u'v - uv'}{v^2}$⁠，即<b>商的求导法则</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 积与商的求导法则</div>
+                <div class="b-text">
+                    <p><b>积的求导法则：</b>$(u \cdot v)' = u' \cdot v + u \cdot v'$</p>
+                    <p><b>商的求导法则：</b>$\left(\dfrac{u}{v}\right)' = \dfrac{u' \cdot v - u \cdot v'}{v^2}$⁠，$v \neq 0$</p>
+                    <p>分母 $v^2$ <b>不要展开</b>，只化简分子。这样 $f'$ 的符号只取决于分子。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记忆口诀：</b>“上导乘下，减上乘下导，除以下的平方”。</p>
+            <p class="b-note"><b>捷径：</b>若分子只是一个常数，则 $\left(\tfrac{c}{v}\right)' = -\tfrac{c \cdot v'}{v^2}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 求导训练</div>
+        <p class="b-help" style="margin:0 0 12px">选择“积”或“根式与分式”。分式要用括号输入，例如 <code>-3/(x-1)^2</code>。</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 处处递减</div>
+            <div class="b-text"><p>求 $f(x) = \dfrac{2x + 1}{x - 1}$ 的导数，并描述它的单调性。</p></div>
+            <div class="b-sol"><p>$f'(x) = \dfrac{2(x - 1) - (2x + 1) \times 1}{(x - 1)^2} = \dfrac{-3}{(x - 1)^2}$</p>
+                <p>始终为负：<span class="b-res">$f$ 在 $(-\infty, 1)$ 和 $(1, \infty)$ 上单调递减</span>，没有极值点。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 化简分子</div>
+            <div class="b-text"><p>求 $f(x) = \dfrac{4x}{x^2 + 1}$ 的导数。</p></div>
+            <div class="b-sol"><p>$u = 4x$⁠，$v = x^2 + 1$⁠：$f'(x) = \dfrac{4(x^2 + 1) - 4x \cdot 2x}{(x^2 + 1)^2}$</p>
+                <p><span class="b-res">$f'(x) = \dfrac{4 - 4x^2}{(x^2 + 1)^2}$</span>，在 $x = \pm 1$ 处为零。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用积的求导法则求导：a) $x^2 (x + 3)$ &nbsp; b) $(2x - 1)(x^2 + 1)$</p></div>
+            <div class="b-sol"><p>a) $2x(x + 3) + x^2 = 3x^2 + 6x$ &nbsp; b) $2(x^2 + 1) + (2x - 1) \times 2x = 6x^2 - 2x + 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用商的求导法则求导：a) $\dfrac{1}{x + 2}$ &nbsp; b) $\dfrac{x}{x + 1}$</p></div>
+            <div class="b-sol"><p>a) $-\dfrac{1}{(x + 2)^2}$ &nbsp; b) $\dfrac{(x + 1) - x}{(x + 1)^2} = \dfrac{1}{(x + 1)^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $f(x) = \dfrac{x^2 + 1}{x - 2}$ 的导数。</p></div>
+            <div class="b-sol"><p>$\dfrac{2x(x - 2) - (x^2 + 1)}{(x - 2)^2} = \dfrac{x^2 - 4x - 1}{(x - 2)^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $f(x) = \dfrac{4}{x^2 + 1}$ 在 $x_0 = 1$ 处的切线方程。</p></div>
+            <div class="b-sol"><p>$f(1) = 2$⁠，$f'(x) = -\dfrac{8x}{(x^2 + 1)^2}$⁠，$f'(1) = -2$⁠：$t(x) = -2x + 4$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>研究 $f(x) = \dfrac{x^2}{x^2 - 4}$ 的单调性和极值点。</p></div>
+            <div class="b-sol"><p>$f'(x) = \dfrac{2x(x^2 - 4) - x^2 \times 2x}{(x^2 - 4)^2} = \dfrac{-8x}{(x^2 - 4)^2}$⁠。$x < 0$ 时递增，$x > 0$ 时递减（均不含 $\pm 2$⁠）：<span class="b-res">$H(0, 0)$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-3" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \dfrac{2x + 1}{x - 1}$⁠：$f'(0)$ 等于多少？</p><div class="b-sol"><p>$\tfrac{-3}{1}$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \dfrac{x}{x + 1}$⁠：$f'(0)$ 等于多少？</p><div class="b-sol"><p>$\tfrac{1}{(0 + 1)^2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$\left(\dfrac{u}{v}\right)' = \ldots$</p><div class="b-mc"><button>$\dfrac{u'v - uv'}{v^2}$</button><button>$\dfrac{u'v + uv'}{v^2}$</button><button>$\dfrac{u'}{v'}$</button></div><div class="b-sol"><p>商的求导法则</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="全面研究" data-toc-k="3" data-toc-short="3 研究函数">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>极值点、值域与面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \tfrac{4x}{x^2 + 1}$ 没有极点，因为 $x^2 + 1$ 永远不为零。由 $f'(x) = \tfrac{4 - 4x^2}{(x^2 + 1)^2}$ 得到极大值点 $H(1, 2)$ 和极小值点 $T(-1, -2)$⁠。当 $x \to \pm\infty$ 时 $f(x) \to 0$⁠。所以 $f$ 永远不会大于 2，也不会小于 $-2$⁠：<b>值域</b>是 $[-2, 2]$⁠。</p></div></div>
+            <div class="b-text"><p>全面研究的步骤与整式函数相同，只多了两点：一开始就处理间断点和极点，渐近线取代了简单的无穷远处变化趋势。二阶导数常常很长，这时图形计算器和 $f'$ 图象的极值会有帮助。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 研究分式函数</div>
+                <div class="b-text">
+                    <p>1. 定义域、间断点和极点 · 2. 对称性：$f(-x) = f(x)$ 或 $f(-x) = -f(x)$ · 3. 零点和 $y$ 轴截距</p>
+                    <p>4. 渐近线和极点附近的变化情况 · 5. 用商的求导法则求极值点 · 6. 拐点，常借助图形计算器</p>
+                    <p>7. 由极值、渐近线和极点得出<b>值域</b> · 8. 图象 · <b>面积：</b>原函数，否则用图形计算器</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>注意极点：</b>单调性只在不含极点的区间上成立。$-\tfrac{3}{(x - 1)^2}$ 在 1 的左侧和右侧分别递减，但不是“处处”递减。</p>
+            <p class="b-note"><b>延伸到无穷的面积：</b>一块无界区域也可能有有限的面积，见练习 14。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">插图 · 一个没有极点的函数</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = \tfrac{4x}{x^2 + 1}$⁠，标出极大值点、极小值点和三个拐点。图象始终位于 $y = -2$ 与 $y = 2$ 之间的带状区域内。</p>
+        <div data-widget="graph" data-fns='["4*x/(x^2+1)"]' data-labels='["f"]' data-lat="[4.2]" data-x="-6,6" data-y="-2.6,2.6" data-pts="[[1,2],[-1,-2],[0,0],[1.7321,1.7321],[-1.7321,-1.7321]]" data-h="260" data-aria="关于原点对称的图象，有极大值点、极小值点和三个拐点，并逐渐接近 x 轴"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 全面研究</div>
+            <div class="b-text"><p>全面研究 $f(x) = \dfrac{4x}{x^2 + 1}$⁠。已知 $f''(x) = \dfrac{8x(x^2 - 3)}{(x^2 + 1)^3}$⁠。</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R}$⁠，没有极点。$f(-x) = -f(x)$⁠：关于原点对称。零点 0，渐近线 $y = 0$⁠。$H(1, 2)$⁠，$T(-1, -2)$⁠。</p>
+                <p>$f''(x) = 0$ 于 $0$ 和 $\pm\sqrt3$⁠：<span class="b-res">$W(0, 0)$⁠，$W(\pm\sqrt3, \pm\sqrt3)$</span>。值域 $[-2, 2]$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 用幂法则求面积</div>
+            <div class="b-text"><p>计算 $f(x) = \dfrac{x^2 + 4}{x^2}$ 在 $[1, 4]$ 上图象下方的面积。</p></div>
+            <div class="b-sol"><p>拆开：$f(x) = 1 + 4x^{-2}$⁠，原函数 $F(x) = x - \tfrac4x$⁠。</p>
+                <p>$F(4) - F(1) = 3 - (-3)$⁠：<span class="b-res">$A = 6$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>研究对称性：a) $f(x) = \dfrac{x}{x^2 - 1}$ &nbsp; b) $g(x) = \dfrac{1}{x^2 + 2}$</p></div>
+            <div class="b-sol"><p>a) $f(-x) = -f(x)$⁠：关于原点对称 &nbsp; b) $g(-x) = g(x)$⁠：关于 $y$ 轴对称</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出 $f(x) = \dfrac{2}{x^2 + 1}$ 的值域。</p></div>
+            <div class="b-sol"><p>最大值 $f(0) = 2$⁠，当 $x \to \pm\infty$ 时趋于 0，但永远不等于 0：$W = (0, 2]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $f(x) = \dfrac{x^2 + 1}{x} = x + \dfrac1x$ 的极值点和渐近线。</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 - \tfrac{1}{x^2} = 0$⁠：$T(1, 2)$⁠，$H(-1, -2)$⁠。竖直渐近线 $x = 0$⁠，斜渐近线 $y = x$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算 $f(x) = \dfrac{2}{x^2}$ 在 $[1, 4]$ 上和在 $[1, b]$ 上图象下方的面积。当 $b \to \infty$ 时会怎样？</p></div>
+            <div class="b-sol"><p>$\left[-\tfrac2x\right]_1^4 = 1.5$ 和 $2 - \tfrac2b$⁠。当 $b \to \infty$ 时：$2$⁠。这块无界区域的面积是有限的 2。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>全面研究 $f(x) = \dfrac{x^2}{x^2 - 4}$⁠，并写出它的值域。二阶导数为 $f''(x) = \dfrac{8(3x^2 + 4)}{(x^2 - 4)^3}$⁠。</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R} \setminus \{\pm 2\}$⁠，关于 $y$ 轴对称，二重零点 0，极点 $\pm 2$ 变号，渐近线 $y = 1$⁠。$H(0, 0)$⁠，没有拐点，因为 $3x^2 + 4 > 0$⁠。当 $|x| < 2$ 时 $f(x) \le 0$⁠，当 $|x| > 2$ 时 $f(x) > 1$⁠：<span class="b-res">$W = (-\infty, 0] \cup (1, \infty)$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$\dfrac{4x}{x^2 + 1}$ 的极大值点的 $y$ 坐标是多少？</p><div class="b-sol"><p>$f(1) = 2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="面积"><p class="b-q-text">$1 + \tfrac{4}{x^2}$ 在 $[1, 4]$ 上图象下方的面积是多少？</p><div class="b-sol"><p>$\left[x - \tfrac4x\right]_1^4$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="值"><p class="b-q-text">$\dfrac{2}{x^2 + 1}$ 的最大值是多少？</p><div class="b-sol"><p>在 $x = 0$ 处</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 $f(x) = \dfrac{3x - 6}{x + 1}$ 的定义域、零点和渐近线。</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R} \setminus \{-1\}$⁠，零点 2，极点 $-1$⁠，渐近线 $x = -1$⁠，水平渐近线 $y = 3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 2.1 章联系：</b>在第 2.1 章中 $\lim\limits_{x \to 2} \tfrac{x^2 - 4}{x - 2} = 4$⁠。用本章的概念描述 $f(x) = \tfrac{x^2 - 4}{x - 2}$ 的图象。</p></div>
+            <div class="b-sol"><p>在 2 处为可去间断点：图象是直线 $y = x + 2$⁠，在 $(2, 4)$ 处有一个空洞。没有极点，没有水平渐近线。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个焦距为 5 cm 的凸透镜，物距为 $g$ 时像距为 $b(g) = \dfrac{5g}{g - 5}$（单位：cm）。计算 $b(10)$ 和 $b(15)$⁠。从物理上解释极点和渐近线。</p></div>
+            <div class="b-sol"><p>$b(10) = 10$⁠，$b(15) = 7.5$⁠。物体位于焦点上（$g = 5$⁠）时不再成像：极点。物体非常远时，像位于焦点：$b \to 5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>对这种酶有 $v(S) = \dfrac{10S}{2 + S}$⁠。底物量为多少时达到最大速度的 90%？$v$ 在开始时上升得有多陡？</p></div>
+            <div class="b-sol"><p>$\tfrac{10S}{2 + S} = 9$⁠：$S = 18$⁠。$v'(S) = \tfrac{20}{(2 + S)^2}$⁠，所以 $v'(0) = 5$⁠。达到 90% 所需的底物是达到 50% 时的九倍。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：米氏与门滕" data-toc-k="X" data-toc-short="酶">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">生物化学</span></div>
+    <h2>米氏、门滕与吃饱了的酶</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1913 年，柏林医生 Leonor Michaelis（米凯利斯）和加拿大女医生 Maud Menten（门滕）研究了转化酶分解糖的速度。他们的结果至今仍写在每一本生物化学教科书中：$v(S) = \dfrac{V_{\max} \cdot S}{K_m + S}$⁠。这是一个分式函数，水平渐近线为 $v = V_{\max}$⁠。</p>
+            <p>常数 $K_m$ 恰好是使酶的工作速度为最大可能速度一半时的底物量：$v(K_m) = \tfrac12 V_{\max}$⁠。在上面的图象中 $V_{\max} = 10$⁠，$K_m = 2$⁠。底物越多，帮助越小，酶终究会“吃饱”。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>L. Michaelis、M. L. Menten《转化酶作用的动力学》，Biochemische Zeitschrift 49（1913），第 333–369 页；英译本由 K. A. Johnson 和 R. S. Goody 翻译，Biochemistry 50（2011）。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>间断点</h4><p>分母的零点。因式分解并约分：极点或空洞。</p></div>
+        <div><p>$\tfrac{(x - 2)(x + 1)}{(x - 2)(x + 2)}$⁠：空洞在 2，极点在 $-2$</p></div></div>
+    <div class="b-rueck"><div><h4>极点</h4><p>奇数重变号，偶数重不变号</p></div>
+        <div><p>$\tfrac{1}{x - 2}$ 和 $\tfrac{1}{(x - 2)^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>渐近线</h4><p>分子次数更小：$y = 0$ · 相等：最高次项系数之商</p></div>
+        <div><p>$\tfrac{2x + 1}{x - 1}$⁠：$x = 1$ 和 $y = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>商的求导法则</h4><p>$\left(\tfrac{u}{v}\right)' = \tfrac{u'v - uv'}{v^2}$⁠，积的求导法则 $(uv)' = u'v + uv'$</p></div>
+        <div><p>$\left(\tfrac{4x}{x^2 + 1}\right)' = \tfrac{4 - 4x^2}{(x^2 + 1)^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>值域</h4><p>由极值、渐近线和极点读出。</p></div>
+        <div><p>$\tfrac{4x}{x^2 + 1}$⁠：$[-2, 2]$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">$\dfrac{3}{x + 4}$ 的极点在哪里？</p><div class="b-sol"><p>$x = -4$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">$\dfrac{3x^2}{x^2 - 1}$ 的水平渐近线是什么？</p><div class="b-sol"><p>$y = 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = \dfrac{1}{(x - 2)^2}$ 在 $x = 2$ 处有……</p><div class="b-mc"><button>一个变号的极点。</button><button>一个不变号的极点。</button><button>一个可去间断点。</button></div><div class="b-sol"><p>分母中有二重因式</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="7,5" data-ph="cm"><p class="b-q-text">透镜 $b(g) = \tfrac{5g}{g - 5}$⁠：$g = 15$ cm 时像距是多少？</p><div class="b-sol"><p>$\tfrac{75}{10}$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="S ="><p class="b-q-text">$v(S) = \tfrac{10S}{2 + S}$⁠：$S$ 为多少时 $v = 9$⁠？</p><div class="b-sol"><p>$10S = 18 + 9S$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$x + \tfrac1x$ 在 $x > 0$ 时的极小值点的 $y$ 坐标是多少？</p><div class="b-sol"><p>$T(1, 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">分式函数 I</span><span class="b-lab-what">极点、间断点、渐近线</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">分式函数 II</span><span class="b-lab-what">商的求导法则、单调性、对称性</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational3.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">分式函数 III</span><span class="b-lab-what">极值、值域、面积</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Fachoberschule 12 年级 · 学习领域 4，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
