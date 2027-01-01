@@ -137,7 +137,10 @@ the scratchpad: seg.py/tm.json).
 
 What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, for Doc to decide):
 - A widget line that starts with a formula runs left to right – the blocks put U+200F in front by hand; a general rule in
-  the engine would be cleaner.
+  the engine would be cleaner. Checked (ar-engine, 01.01.2027): in Chromium and WebKit (Playwright's) such a line already
+  runs right to left – the formula is an isolate (`.katex`), which the first-strong rule of `unicode-bidi: plaintext`
+  skips; «$y = …$ · التمثيل البياني …» of linearos8 without its hand U+200F is right to left too. So no engine rule (a
+  sketch was tested: it changed nothing in either browser); the hand marks are harmless. Firefox not tested.
 - Long inline formulas inside widget sentences break at 390 px and read in pieces in a right-to-left line (no nowrap there).
 - ~~A raw negative number written by a widget ("−2") shows as «٢−»~~ – done (ar-engine, 01.01.2027), see Decisions.
 - ~~The subscript ٠ (x₀, H₀) looks like a dot~~ – done (ar-engine, 01.01.2027): a larger index zero, see Decisions.
