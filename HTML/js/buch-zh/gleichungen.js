@@ -15,6 +15,12 @@ window.BuchZH && BuchZH.add('gleichungen', {
         'Länge $a$': '长度 $a$', 'Länge $b$': '长度 $b$', 'Quadrat mit Seitenlänge a + b': '边长为 a + b 的正方形',
         'Zylinder': '圆柱', 'Kegel': '圆锥', 'Kugel': '球', 'Körper': '几何体', 'Radius $r$ in cm': '半径 $r$/cm',
         'Höhe $h$ in cm': '高 $h$/cm', 'Skizze des Körpers': '几何体示意图',
+        // book zh-6 mathefos11-zh:
+        // ungleichung
+        'Relationszeichen': '不等号', '$a$ (Zahl vor dem $x$)': '$a$（$x$ 的系数）', '$c$ (rechte Seite)': '$c$（右边）',
+        'Zahlenstrahl mit der Lösungsmenge': '数轴上的解集', 'wahr': '成立', 'falsch': '不成立', 'Probe': '检验',
+        // ungleichung: class names that check.mjs takes for text (identity)
+        'b-out ug-steps': 'b-out ug-steps', 'b-svgbox ug-line': 'b-svgbox ug-line',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -33,6 +39,13 @@ window.BuchZH && BuchZH.add('gleichungen', {
         // binom, koerper
         ['Der häufigste Fehler: ', '最常见的错误：'], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '。这样图中就少了两个蓝色矩形，这里是 '],
         ['Mantellinie $s = ', '母线 $s = '],
+        // book zh-6 mathefos11-zh:
+        // ungleichung
+        ['heißt $', '即 $'], ['Das stimmt für jede Zahl: ', '这对任何数都成立：'], ['Das stimmt für keine Zahl: ', '这对任何数都不成立：'],
+        ['durch eine negative Zahl: Das Zeichen dreht sich um!', '除以一个负数：不等号改变方向！'],
+        ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', '沿数轴拖动<b>检验</b>点。$x = '],
+        [': Die Zahl gehört zur Lösungsmenge.', '：这个数属于解集。'], [': Die Zahl gehört nicht dazu.', '：这个数不属于解集。'],
+        ['$ ist ', '$，'], ['aria-label="Zahlenstrahl mit der Lösungsmenge"', 'aria-label="数轴上的解集"'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -46,5 +59,9 @@ window.BuchZH && BuchZH.add('gleichungen', {
         // book zh-6 mathefos11-zh:
         // binom: the full stop after the last formula "… hier $2 \cdot 3 = 6$." (after the number rule: \cdot → \times)
         [/(Rechtecke, hier \$[^$]*)\$\./g, '$1$。'],
+        // ungleichung: "… = 3 < 5$ ist <b class="ug-yes">wahr</b>" → "… = 3 < 5$，<b class="ug-yes">成立</b>"
+        [/\$ ist (<b class="ug-(?:yes|no)">)/g, (m, b) => '$，' + b],
+        // ungleichung: the division step "| : (−2)" with the sign of Chinese schools, "| ÷ (−2)"
+        [/\\big\|\\; : /g, '\\big|\\; \\div '],
     ]
 });
