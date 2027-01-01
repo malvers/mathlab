@@ -87,7 +87,8 @@ window.BuchAR && BuchAR.add('gy7', {
         'Vieleck': 'المضلّع', 'Anzahl an der Ecke': 'العدد عند الرأس', 'flach': 'مستوٍ',
         'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
             'الأعمدة: كم مضلّعًا عند رأس واحد. خمس خانات بالضبط فيها علامة ✓: يوجد خمسة مجسّمات أفلاطونية بالضبط.',
-        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Fünfecke': 'أشكال خماسية', 'Sechsecke': 'أشكال سداسية', 'Vierecke': 'أشكال رباعية',
+        // w390: «خماسيات، سداسيات» as in js/buch-ar/os7.js - the long forms made the table of eckenwinkel7 wider than a phone
+        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Fünfecke': 'خماسيات', 'Sechsecke': 'سداسيات', 'Vierecke': 'أشكال رباعية',
         // kreisgerade7 (Passante = المستقيم الخارجي, Sekante = القاطع, Tangente = المماس, Sehne = وتر, Berührungspunkt = نقطة التماس)
         'Passante': 'المستقيم الخارجي', 'Sekante': 'القاطع', 'Tangente': 'المماس',
         'Zieh an den beiden Punkten der Geraden. Kommt der Abstand $d$ nahe an den Radius $r$, rastet die Gerade als Tangente ein.':

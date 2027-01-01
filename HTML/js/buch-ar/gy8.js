@@ -52,7 +52,8 @@ window.BuchAR && BuchAR.add('gy8', {
         'Kantenlänge': 'طول الحرف', 'Oberfläche': 'المساحة الكلية', 'Volumen': 'الحجم',
         // schatten8 (Försterdreieck = مثلث حارس الغابة)
         'Schattenmethode': 'طريقة الظل', 'Försterdreieck': 'مثلث حارس الغابة', 'Methode': 'الطريقة', 'Sonnenhöhe': 'ارتفاع الشمس', 'Abstand $d$ zum Baum': 'البعد $d$ عن الشجرة',
-        'Höhe ausrechnen': 'احسب الارتفاع', 'Neuer Baum': 'شجرة جديدة', 'Stab 2 m': 'عصا طولها 2 م', 'Treffer!': 'أصبت!',
+        // w390: «عصا 2 م» as the German "Stab 2 m" - «عصا طولها 2 م» ran out of the picture on the left (its «م» cut off)
+        'Höhe ausrechnen': 'احسب الارتفاع', 'Neuer Baum': 'شجرة جديدة', 'Stab 2 m': 'عصا 2 م', 'Treffer!': 'أصبت!',
         'Baum und Stab mit ihren Schatten': 'الشجرة والعصا مع ظلّيهما', 'Höhenmessung mit dem Försterdreieck': 'قياس الارتفاع بمثلث حارس الغابة',
         'Deine Peillinie geht über die Spitze hinweg: Geh näher heran.': 'خط تسديدك يمرّ فوق القمة: اقترب أكثر.',
         // sammel8 (Sammelbild = بطاقة, Tüte = كيس, Album = ألبوم)

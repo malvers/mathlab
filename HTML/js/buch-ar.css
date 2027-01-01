@@ -134,3 +134,13 @@
 /* code and typed answers stay as they are */
 [dir="rtl"] :is(pre, code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .b-in { unicode-bidi: plaintext; }
+
+/* ---- 390 px (w390, 01.01.2027) ---- */
+/* Widgets on a phone where only the Arabic overflows (longer labels, «يورو» for €); the German pages are fine there.
+ * Found with a measurement of every widget at 390 px in both editions (the w390 pass). */
+/* mittel5 (OS 5 2.3, GY 5 2.3, OS 6 1.3): «الوسط الحسابي» beside the dashed mean line is wider than the room the picture
+ * keeps for "Mittelwert" - its first letters were cut off on the right; a little smaller, at every width */
+[dir="rtl"] [data-widget="mittel5"] svg text.g-small[text-anchor="start"] { font-size: 12.5px; }
+/* stromos8 (OS 8 6, the electricity bill): «يورو» for € makes the two formulas of a value cell wider than a phone - the
+ * last «يورو» went under the edge of the table box; there the cell may break between its two formulas */
+@media (max-width: 480px) { [dir="rtl"] [data-widget="stromos8"] .g-tab td + td { white-space: normal; } }
