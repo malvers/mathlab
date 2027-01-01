@@ -152,7 +152,8 @@
         if (!ARABIC.test(s) && !(ctx && prev0 !== 'L')) return s;
         const onlySigned = !ARABIC.test(s);                // a text node of the chapter with a number only ("<b>−3</b>")
         let prev = ctx ? prev0 : null, svg = MODE === 's' ? 1 : 0, marked = false;
-        const parts = s.split(/(\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/);
+        // (a display formula $$…$$ first: its inside is TeX as well)
+        const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/);
         const out = parts.map((part, i) => {
             if (i % 2) {
                 // a tag: SVG text opens or closes, a block starts the look-back again; TeX, labels and isolates are neutral
