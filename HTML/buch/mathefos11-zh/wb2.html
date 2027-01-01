@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 11 · 第 W 章 · 金融数学 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="复利、储蓄计划、等额本金还款与等额本息还款。第 W 章，互动教科书《数学 · Fachoberschule 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 W 章 · 选修领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 W 章 · 选修领域 2 · 5月</p>
+            <h1>金融数学</h1>
+            <p class="b-hero-lead">储蓄、借款、分期还款：每个人迟早都会签一份储蓄合同、一份分期付款的手机合约或者一笔贷款。在这一章里，你会看到<b>复利</b>为什么有那么大的威力，<b>储蓄计划</b>怎样增长，以及一笔<b>贷款</b>怎样一年一年地还清。学完之后，你就能在签字之前比较各种方案了。</p>
+            <div class="b-chips"><span class="b-chip">6 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">电子表格</span><span class="b-chip">经济</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5000*1.03^x","5000*(1+0.03*x)"]' data-labels='["复利","单利"]' data-lat="[24, 30]" data-x="-1.5,40" data-y="-500,17500" data-pts="[[20,9030.56],[20,8000]]" data-xl="岁" data-yl="欧元" data-h="240" data-aria="40 年间按复利和按单利计算的本金"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>按年和按天计算利息，用增长因子 $q$ 描述<b>复利</b></li>
+                <li>求本利和、<b>现值</b>、利率和期限</li>
+                <li>计算定期付款：<b>储蓄计划</b>、<b>等额本金还款</b>和<b>等额本息还款</b></li>
+                <li>用电子表格制作<b>还款计划表</b>，并比较各种方案</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="1,03" data-ph="因子"><p class="b-q-text">增加 3% 时要乘以哪个因子？</p><div class="b-sol"><p>$1 + \tfrac{3}{100} = 1.03$</p></div></div>
+            <div class="b-q" data-ans="1,21" data-ph="数"><p class="b-q-text">计算 $1.1^2$⁠。</p><div class="b-sol"><p>$1.21$</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="欧元"><p class="b-q-text">3000 欧元的 1.5% 是多少？</p><div class="b-sol"><p>$3000 \times 0.015 = 45$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="数"><p class="b-q-text">计算 $4^{\frac12}$⁠。</p><div class="b-sol"><p>$\sqrt4 = 2$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">奶奶的礼物</div>
+            <div class="b-text"><p>孙子出生时，奶奶把 5000 欧元按 3% 的利率存起来。到 20 岁时支取。</p>
+                <ul><li>如果每年把利息取出来，到时有多少钱？如果利息也一起计息，又有多少？</li><li>要多长时间钱才能翻一番？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">每月 100 欧元</div>
+            <div class="b-text"><p>有人每年从学徒工资中存下 1200 欧元，按 3% 的利率存起来。</p>
+                <ul><li>估计一下：10 年后有多少钱？多于还是少于 13 000 欧元？</li><li>列一张表：年份、年初本金、利息、存入金额、年末本金。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">两种贷款</div>
+            <div class="b-text"><p>一笔 10 000 欧元、利率 6%、期限 5 年的贷款有两种方式：每年还本 2000 欧元再加利息，或者每年还款金额相同。</p>
+                <ul><li>哪种方式总利息更少？哪种一开始更容易负担？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="利息计算与复利" data-toc-k="1" data-toc-short="1 利息">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">1</span>利息计算与复利</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>奶奶的礼物：如果每年把利息取出来，每年得 150 欧元，20 年后共得 3000 欧元利息，合计 8000 欧元。如果利息留在账上，每年就乘以 $1.03$⁠：$5000 \times 1.03^{20} \approx 9030.56$ 欧元。多了 1000 多欧元，只因为利息又生了利息。</p></div></div>
+            <div class="b-text"><p>复利是以固定<b>因子</b>进行的增长。第 1.1 章中百分数和幂的计算就是所需要的全部知识。对于不满一年的期限，银行常常按每月 30 天、每年 360 天计算。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 利息与复利</div>
+                <div class="b-text">
+                    <p><b>年利息：</b>$Z = K \cdot \tfrac{p}{100}$ · <b>日利息：</b>$Z = K \cdot \tfrac{p}{100} \cdot \tfrac{t}{360}$（$t$ 天）</p>
+                    <p><b>复利：</b>$K_n = K_0 \cdot q^n$⁠，其中<b>复利因子</b> $q = 1 + \tfrac{p}{100}$</p>
+                    <p><b>现值</b>（贴现）：$K_0 = \dfrac{K_n}{q^n}$ · <b>利率</b>由 $q = \sqrt[n]{\dfrac{K_n}{K_0}}$ 求出 · <b>期限</b>用图形计算器（数值表）或 $n = \dfrac{\log\left(\frac{K_n}{K_0}\right)}{\log q}$ 求出</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>72 法则：</b>利率为 $p$% 时，本金大约 $72 \div p$ 年翻一番。</p>
+            <p class="b-note"><b>与经济学和法律的联系：</b>银行必须标明实际年利率。它包含所有费用，使各种方案可以比较。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 复利还是单利</div>
+        <p class="b-help" style="margin:0 0 12px">设定初始本金、利率和期限。黄色柱和青色柱之间的差距就是利息生出的利息。</p>
+        <div data-widget="zins"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 本利和</div>
+            <div class="b-text"><p>5000 欧元按 3% 的利率存 20 年。分别按复利和不按复利计算本利和。</p></div>
+            <div class="b-sol"><p>解：按复利：$K_{20} = 5000 \times 1.03^{20} \approx$ <span class="b-res">$9030.56$ 欧元</span>。</p>
+                <p>不按复利：$5000 + 20 \times 150 = 8000$ 欧元。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 利率与期限</div>
+            <div class="b-text"><p>a) 什么样的利率能使本金在 12 年内翻一番？b) 利率为 4% 时，要多长时间翻一番？</p></div>
+            <div class="b-sol"><p>解：a) $q^{12} = 2 \Rightarrow q = \sqrt[12]{2} \approx 1.0595$⁠，所以<span class="b-res">约为 5.95%</span>。</p>
+                <p>b) $1.04^n = 2$⁠：图形计算器的数值表显示 $1.04^{17} \approx 1.95$⁠，$1.04^{18} \approx 2.03$⁠。<span class="b-res">18 年后</span>翻一番（$n \approx 17.7$⁠）。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>2400 欧元按 2.5% 的利率存起来。第一年有多少利息？按复利计算，5 年后本金有多少？</p></div>
+            <div class="b-sol"><p>$Z = 60$ € · $K_5 = 2400 \times 1.025^5 \approx 2715.38$ €</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>3000 欧元按 4% 的利率存 90 天，有多少利息？</p></div>
+            <div class="b-sol"><p>$3000 \times 0.04 \times \tfrac{90}{360} = 30$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>按 3.5% 的利率，今天要存多少钱，才能在 10 年后得到 10 000 欧元？</p></div>
+            <div class="b-sol"><p>$K_0 = \dfrac{10\,000}{1.035^{10}} \approx 7089.19$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一笔本金在 8 年内从 4000 欧元增长到 5000 欧元。它的利率是多少？</p></div>
+            <div class="b-sol"><p>$q = \sqrt[8]{1.25} \approx 1.0283$⁠，所以约为 2.83%。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>银行 A 每年支付 3% 的利息。银行 B 每月支付 0.25%，利息每月入账并一起计息。哪个方案更好？</p></div>
+            <div class="b-sol"><p>B：$1.0025^{12} \approx 1.0304$⁠，所以实际年利率为 3.04%。<span class="b-res">B 稍好一些。</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="9030,56" data-tol="0.01" data-ph="欧元"><p class="b-q-text">5000 欧元按 3% 复利存 20 年，会增长到多少？</p><div class="b-sol"><p>$5000 \times 1.03^{20}$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="欧元"><p class="b-q-text">3000 欧元按 4% 的利率存 90 天，有多少利息？</p><div class="b-sol"><p>30 €</p></div></div>
+        <div class="b-q" data-ans="7089,19" data-tol="0.01" data-ph="欧元"><p class="b-q-text">按 3.5% 的利率，多少钱在 10 年后会增长到 10 000 欧元？</p><div class="b-sol"><p>$\tfrac{10\,000}{1.035^{10}}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="储蓄计划与还款" data-toc-k="2" data-toc-short="2 还款">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>储蓄计划、等额本金还款与等额本息还款</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在探究中的储蓄计划里，第一笔存款计息 9 年，第二笔 8 年，依此类推，最后一笔不计息。合计：$1200 \times (1.03^9 + 1.03^8 + \ldots + 1.03 + 1)$⁠。这个和有一个简短的公式：$1200 \times \tfrac{1.03^{10} - 1}{0.03} \approx 13\,756.66$ 欧元。</p></div></div>
+            <div class="b-text"><p>贷款则正好相反：每期还款都由剩余本金的<b>利息</b>和减少剩余本金的<b>还本</b>两部分组成。等额本金还款每年还的本金相同，等额本息还款每年还的总额相同。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 定期付款</div>
+                <div class="b-text">
+                    <p><b>储蓄计划</b>（每年年末存入 $R$⁠）：$K_n = R \cdot \dfrac{q^n - 1}{q - 1}$</p>
+                    <p><b>等额本金还款：</b>每年还本相同，$T = \tfrac{S_0}{n}$⁠，剩余本金的利息减少，所以还款额也减少。</p>
+                    <p><b>等额本息还款：</b>每年还款额（年金）相同，$A = S_0 \times \dfrac{q^n \cdot (q - 1)}{q^n - 1}$⁠。利息部分减少，还本部分增加。</p>
+                    <p><b>还款计划表</b>逐年列出剩余本金、利息、还本和还款额。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note">一笔贷款的<b>总成本</b>：所有还款之和减去贷款金额，也就是利息之和。</p>
+            <p class="b-note"><b>分期付款购物：</b>“每月只需 105 欧元”听起来很便宜。一定要把所有分期款之和与现金价格比较。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 还款计划表与储蓄计划</div>
+        <p class="b-help" style="margin:0 0 12px">选择一种方式并设定数值。计划表逐年计算，柱形图显示每笔付款是怎样组成的。</p>
+        <div data-widget="tilgung"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">用电子表格 · 还款计划表</div>
+        <div class="b-text"><p>贷款金额放在 <code>B1</code>，利率放在 <code>B2</code>（写成小数），年金放在 <code>B3</code>。从第 6 行起：A 列是年份，B 列是年初剩余本金（<code>B6 = B1</code>），利息 <code>C6 = B6*$B$2</code>，还本 <code>D6 = $B$3-C6</code>，年末剩余本金 <code>E6 = B6-D6</code>。下一行 <code>B7 = E6</code>，然后全部向下拖动填充。</p>
+            <p>年金本身：<code class="b-codeline">=B1*(1+B2)^5*B2/((1+B2)^5-1)</code></p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 储蓄计划</div>
+            <div class="b-text"><p>每年年末存入 1200 欧元，利率 3%，存 10 年。本利和是多少？其中利息有多少？</p></div>
+            <div class="b-sol"><p>$K_{10} = 1200 \times \dfrac{1.03^{10} - 1}{0.03} \approx 13\,756.66$ €.</p>
+                <p>答：共存入 12 000 欧元，所以<span class="b-res">利息约为 1756.66 欧元</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 两种贷款方式</div>
+            <div class="b-text"><p>10 000 欧元，利率 6%，期限 5 年：比较等额本金还款和等额本息还款。</p></div>
+            <div class="b-sol"><p>解：等额本金：每年还本 2000 欧元，利息分别为 600、480、360、240、120 欧元，合计 1800 欧元。第一年还款 2600 欧元。</p>
+                <p>等额本息：$A = 10\,000 \times \tfrac{1.06^5 \times 0.06}{1.06^5 - 1} \approx 2373.96$ 欧元，利息合计 $\approx 1869.82$ 欧元。<span class="b-res">答：更均匀，但稍贵一些。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一笔 6000 欧元的贷款按等额本金方式在 3 年内还清，利率为 5%。制作还款计划表。</p></div>
+            <div class="b-sol"><p>每年还本 2000 欧元。利息 300、200、100 欧元。还款额 2300、2200、2100 欧元。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>有人连续 5 年每年年末存入 500 欧元，利率 2%。本利和是多少？</p></div>
+            <div class="b-sol"><p>$500 \times \tfrac{1.02^5 - 1}{0.02} \approx 2602.02$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算 20 000 欧元、利率 4%、期限 10 年的年金。总共要付多少利息？</p></div>
+            <div class="b-sol"><p>$A \approx 2465.82$ 欧元。利息：$10 \times 2465.82 - 20\,000 = 4658.20$ 欧元</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一台电视机售价 1200 欧元。现金支付可享受 3% 的现金折扣，或者分 12 个月付款，每月 105 欧元。比较一下。</p></div>
+            <div class="b-sol"><p>现金：$1200 \times 0.97 = 1164$ 欧元。分期：$12 \times 105 = 1260$ 欧元。分期付款要多花 96 欧元。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>例 4 中的等额本息贷款在 2 年后剩余本金是多少？用互动工具或电子表格验算。</p></div>
+            <div class="b-sol"><p>第 1 年：利息 600 欧元，还本 1773.96 欧元，剩余 8226.04 欧元。第 2 年：利息 493.56 欧元，还本 1880.40 欧元，<span class="b-res">剩余 6345.64 欧元</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="13756,66" data-tol="0.01" data-ph="欧元"><p class="b-q-text">储蓄计划的本利和：10 年每年年末存入 1200 欧元，利率 3%？</p><div class="b-sol"><p>$\approx 13\,756.66$ €</p></div></div>
+        <div class="b-q" data-ans="2373,96" data-tol="0.01" data-ph="欧元"><p class="b-q-text">10 000 欧元、利率 6%、期限 5 年，年金是多少？</p><div class="b-sol"><p>$\approx 2373.96$ €</p></div></div>
+        <div class="b-q" data-ans="1800" data-ph="欧元"><p class="b-q-text">10 000 欧元、利率 6%、5 年期的等额本金还款，总共要付多少利息？</p><div class="b-sol"><p>$600 + 480 + 360 + 240 + 120$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>1000 欧元按 5% 复利存 2 年，会增长到多少？</p></div>
+            <div class="b-sol"><p>$1000 \times 1.05^2 = 1102.50$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.1 章：</b>对 6% 检验 72 法则。它有多准确？</p></div>
+            <div class="b-sol"><p>72 法则：$72 \div 6 = 12$ 年。精确值：$1.06^{12} \approx 2.012$⁠，所以不到 12 年（$n \approx 11.9$⁠）。非常准确。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.2 章：</b>证明按单利计算时，本金是时间的一次函数。斜率和截距各是什么？</p></div>
+            <div class="b-sol"><p>$K(n) = K_0 + K_0 \times \tfrac{p}{100} \cdot n$⁠：斜率 $K_0 \times \tfrac{p}{100}$（每年的利息），截距 $K_0$⁠。按复利计算时，$K_0 \cdot q^n$ 不是一次函数。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个活期账户透支 1500 欧元，为期 30 天。透支年利率为 12%。要付多少钱？</p></div>
+            <div class="b-sol"><p>$1500 \times 0.12 \times \tfrac{30}{360} = 15$ 欧元。按整年算就是 180 欧元。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：每时每刻都计息" data-toc-k="X" data-toc-short="数 e">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">一个著名的数</span></div>
+    <h2>每时每刻都计息</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>雅各布·伯努利提出了一个奇怪的问题：一家银行每年支付 100% 的利息。1 欧元变成 2 欧元。如果改为每半年支付 50%，会怎样？那就是 $1.5^2 = 2.25$ 欧元。每月支付 $\tfrac{1}{12}$⁠：$\left(1 + \tfrac{1}{12}\right)^{12} \approx 2.613$ 欧元。每天支付：$\left(1 + \tfrac{1}{365}\right)^{365} \approx 2.715$ 欧元。</p>
+            <p>计息越频繁，钱就越多，但不会无限多：这些金额趋近于一个固定的数 $e = 2.71828\ldots$⁠，即<b>欧拉数</b>（自然对数的底）。你在 12 年级会遇到它，凡是连续增长或衰减的地方都有它。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Jakob Bernoulli, “Quaestiones nonnullae de usuris, cum solutione problematis de sorte alearum”, Acta Eruditorum，莱比锡 1690。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>利息</h4><p>$Z = K \cdot \tfrac{p}{100}$⁠，$t$ 天时再乘以 $\tfrac{t}{360}$⁠。</p></div>
+        <div><p>3000 欧元按 4% 存 90 天：30 欧元</p></div></div>
+    <div class="b-rueck"><div><h4>复利</h4><p>$K_n = K_0 \cdot q^n$⁠，$q = 1 + \tfrac{p}{100}$⁠。现值 $\tfrac{K_n}{q^n}$⁠，利率由 $\sqrt[n]{\tfrac{K_n}{K_0}}$ 求出。</p></div>
+        <div><p>$5000 \times 1.03^{20} \approx 9030.56$</p></div></div>
+    <div class="b-rueck"><div><h4>储蓄计划</h4><p>$K_n = R \cdot \tfrac{q^n - 1}{q - 1}$</p></div>
+        <div><p>10 次 × 1200 欧元，利率 3%：13 756.66 欧元</p></div></div>
+    <div class="b-rueck"><div><h4>等额本金还款</h4><p>每年还本相同 $\tfrac{S_0}{n}$⁠，还款额递减。</p></div>
+        <div><p>10 000 欧元，6%，5 年：利息 1800 欧元</p></div></div>
+    <div class="b-rueck"><div><h4>年金</h4><p>每年还款额相同 $A = S_0 \times \tfrac{q^n (q - 1)}{q^n - 1}$⁠，利息部分减少，还本部分增加。</p></div>
+        <div><p>10 000 €, 6%, 5 J.: $A \approx 2373.96$ €</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="1102,5" data-ph="欧元"><p class="b-q-text">1000 欧元按 5% 复利存 2 年，会增长到多少？</p><div class="b-sol"><p>$1000 \times 1.1025$</p></div></div>
+            <div class="b-q" data-ans="2000" data-ph="欧元"><p class="b-q-text">10 000 欧元按等额本金方式在 5 年内还清，每年还本多少？</p><div class="b-sol"><p>$\tfrac{10\,000}{5}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">等额本息还款中，每年保持不变的是……</p><div class="b-mc"><button>还本</button><button>利息</button><button>还款额</button></div><div class="b-sol"><p>年金就是固定不变的还款额。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="2,83" data-tol="0.01" data-ph="百分比"><p class="b-q-text">4000 欧元在 8 年内增长到 5000 欧元。利率是多少（保留两位小数）？</p><div class="b-sol"><p>$\sqrt[8]{1.25} \approx 1.0283$</p></div></div>
+            <div class="b-q" data-ans="2465,82" data-tol="0.01" data-ph="欧元"><p class="b-q-text">20 000 欧元、利率 4%、期限 10 年的年金是多少？</p><div class="b-sol"><p>$\approx 2465.82$ €</p></div></div>
+            <div class="b-q" data-ans="3,04" data-tol="0.01" data-ph="百分比"><p class="b-q-text">每月 0.25% 的利息并每月入账：实际年利率是多少（保留两位小数）？</p><div class="b-sol"><p>$1.0025^{12} \approx 1.0304$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-finanzmathematik1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">利息计算</span><span class="b-lab-what">利息、复利、期限</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-finanzmathematik2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">分期与还款</span><span class="b-lab-what">储蓄计划、还款计划表、方案比较</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Fachoberschule 11 年级 · 选修领域 2，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-zh/finanz.js"></script>
+</body>
+</html>
