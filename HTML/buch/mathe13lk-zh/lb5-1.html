@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 13 LK · 第 5.1 章 · 总体与样本 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="估计与检验、样本均值与样本方差。第 5.1 章，互动教科书《数学 · Berufliches Gymnasium 13 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 5.1 章 · 学习领域 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 5.1 章 · 学习领域 5 · 12月</p>
+            <h1>总体与样本</h1>
+            <p class="b-hero-lead">没有人会在发布预测之前去问所有的选民。也没有人会打开每一个包装去检查灌装量。人们抽取一个<b>样本</b>，再由它推断整体。推断得好不好，取决于样本是怎样抽取的，以及样本有多大。<b>统计推断</b>就从这里开始：用概率进行估计和检验。</p>
+            <div class="b-chips"><span class="b-chip">5 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">由样本推断整体</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.4" data-lo="6" data-hi="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>区分<b>总体</b>和<b>样本</b>，检查样本是否具有代表性</li>
+                <li>通过实例区分<b>估计问题</b>和<b>检验问题</b></li>
+                <li>计算<b>样本均值</b>和<b>样本方差</b></li>
+                <li>理解样本结果<b>波动</b>有多大，以及样本容量怎样影响波动</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="20" data-ph="μ ="><p class="b-q-text">$X$ 服从 $n = 50$⁠、$p = 0.4$ 的二项分布。$\mu$ 是多少？</p><div class="b-sol"><p>$50 \times 0.4 = 20$</p></div></div>
+            <div class="b-q" data-ans="0,42" data-tol="0.0001" data-ph="比例"><p class="b-q-text">1000 名受访者中有 420 人赞成。这个比例写成小数是多少？</p><div class="b-sol"><p>0.42</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="平均值"><p class="b-q-text">2、3、5、6 的平均值是多少？</p><div class="b-sol"><p>$\tfrac{16}{4} = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">全校调查</div>
+            <div class="b-text"><p>你们想知道全校有多少学生骑自行车上学。</p>
+                <ul><li>只问你们自己班就够了吗？还是问早上站在自行车棚旁边的所有人？</li><li>你们会怎样抽取一个好的样本？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">十个包装</div>
+            <div class="b-text"><p>十个标称 500 g 的包装分别重 498、502、500、497、503、501、499、500、504、496 g。</p>
+                <ul><li>平均重量是多少？这些值的离散程度有多大？</li><li>你们会信任这台灌装机吗？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">估计还是判断？</div>
+            <div class="b-text"><p>a) 百分之多少的选民会投票给 X 党？b) 这颗骰子被做过手脚吗？c) 新药效果更好吗？</p>
+                <ul><li>哪个问题要求给出一个数，哪个问题要求作出“是或否”的判断？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="总体、样本、估计" data-toc-k="1" data-toc-short="1 样本">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>总体、样本、估计与检验</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在一次对 1000 名随机选出的选民的调查中，有 420 人表示会投票给 X 党。在全体选民中这个比例是百分之多少？</p></div></div>
+            <div class="b-text"><p>最好的估计是样本比例 $h = 0.42$⁠。但另一个样本会给出稍有不同的结果。这样的结果波动有多大，是可以计算的。当 $n = 1000$ 时，典型的偏差为 $\sqrt{\tfrac{0.42 \times 0.58}{1000}} \approx 0.016$⁠，也就是约 1.6 个百分点。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 基本概念</div>
+                <div class="b-text">
+                    <p><b>总体</b>是我们想要了解的全部对象组成的集合。<b>样本</b>是从中选出的一部分，它的容量为 $n$⁠。</p>
+                    <p>如果样本能很好地反映总体，它就具有<b>代表性</b>。最可靠的是<b>随机</b>抽样，这时每个个体被抽到的机会都相同。</p>
+                    <p><b>估计问题：</b>由样本确定一个未知的值（例如一个比例 $p$⁠）。<b>检验问题：</b>用样本检验一个关于 $p$ 的猜想并作出判断。</p>
+                    <p>样本比例围绕 $p$ 波动，标准差为 $\sqrt{\tfrac{p(1-p)}{n}}$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>偏差：</b>只调查自愿者，或者只在某个时间段调查，就会漏掉某些群体。样本容量大也无济于事。</p>
+            <p class="b-note"><b>根号 n：</b>受访者增加到四倍，离散程度减半，和 12 年级学过的二项分布完全一样。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从一个总体中抽取许多样本</div>
+        <p class="b-help" style="margin:0 0 12px">设定 $p$ 和 $n$⁠，抽取许多个样本。每个样本给出一个比例 $h$⁠。观察 $h$ 的分布有多宽，然后增大 $n$⁠。</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 有代表性吗？</div>
+            <div class="b-text"><p>一家报社想了解全市居民对新自行车道的看法，让读者在网上投票。共 2400 票，70% 反对。这个结果有说服力吗？</p></div>
+            <div class="b-sol"><p>解：没有。只有读这份报纸并且觉得与自己有关的人才会回答，往往是特别不满的人。尽管样本很大，它却<b>不是随机的</b>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · n 必须多大？</div>
+            <div class="b-text"><p>当 $p = 0.5$ 时，$n = 100$ 和 $n = 400$ 的样本比例的典型波动各是多少？</p></div>
+            <div class="b-sol"><p>解：$\sqrt{\tfrac{0.25}{100}} = 0.05$ 和 $\sqrt{\tfrac{0.25}{400}} = 0.025$⁠。<span class="b-res">样本容量变为四倍，离散程度减半。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>指出总体和样本：a) 一家工厂每小时测量 20 颗螺丝。b) 选举前给 1200 名选民打电话。</p></div>
+            <div class="b-sol"><p>a) 生产出的全部螺丝 / 被测量的 20 颗 &nbsp; b) 全体选民 / 1200 名受访者</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>是估计问题还是检验问题？a) 这颗骰子公平吗？b) 次品的比例是多少？c) 新肥料有效吗？</p></div>
+            <div class="b-sol"><p>a) 检验 &nbsp; b) 估计 &nbsp; c) 检验</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>在一次对 1000 人的调查中，42% 的人选择 X 党。给出一个范围，使真实比例以很大的把握落在其中（两倍标准差）。</p></div>
+            <div class="b-sol"><p>$0.42 \pm 2 \times 0.016 = [0.389, 0.451]$⁠，也就是约 39% 到 45%。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>当 $p = 0.5$ 时，要调查多少人，才能使比例的标准差不超过 1 个百分点？</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0.25}{n}} \le 0.01 \Rightarrow n \ge 2500$⁠。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">当 $p = 0.5$⁠、$n = 100$ 时，比例的典型波动是多少？</p><div class="b-sol"><p>0.05</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">一次有 10 000 人参加的网上投票……</p>
+            <div class="b-mc"><button>因为规模大，肯定有代表性</button><button>通常没有代表性，因为参加者是自己选择参加的</button><button>总是比随机样本更精确</button></div>
+            <div class="b-sol"><p>自我选择会造成偏差，不论规模多大。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="样本均值与样本方差" data-toc-k="2" data-toc-short="2 均值">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>样本均值与样本方差</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>这十个包装的平均重量正好是 500 g。但一台交替灌装 480 g 和 520 g 的机器也会有同样的平均值。怎样度量离散程度？</p></div></div>
+            <div class="b-text"><p>和 12 年级的随机变量一样：通过与平均值之差的平方。对样本来说，要除以 $n - 1$ 而不是 $n$⁠，因为平均值本身就是由这些数据估计出来的。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 样本的数字特征</div>
+                <div class="b-text">
+                    <p><b>样本均值：</b>$\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$</p>
+                    <p><b>样本方差：</b>$s^2 = \dfrac{1}{n - 1} \left((x_1 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2\right)$ &nbsp; · &nbsp; <b>标准差</b> $s = \sqrt{s^2}$</p>
+                    <p>$\bar{x}$ 和 $s$ 分别估计总体的平均值 $\mu$ 和标准差 $\sigma$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>计算器：</b>许多计算器同时显示两个值，$s_{n-1}$（样本）和 $\sigma_n$（除以 $n$⁠）。对样本用 $s_{n-1}$⁠。</p>
+            <p class="b-note"><b>电子表格：</b><code>AVERAGE(…)</code>、<code>VAR.S(…)</code> 和 <code>STDEV.S(…)</code> 按 $n - 1$ 计算，<code>VAR.P</code> 按 $n$ 计算。</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 估计均值和方差</div>
+        <p class="b-help" style="margin:0 0 12px">一台灌装机在灌装瓶子。抽取样本，把 $\bar x$ 与标准值作比较。点击“+1000”，你会看到：用 $\tfrac{1}{n-1}$ 计算的 $s^2$ 平均来说正好等于真实的方差，而用 $\tfrac1n$ 计算就偏小。</p>
+        <div data-widget="schaetzen"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 十个包装</div>
+            <div class="b-text"><p>对 498、502、500、497、503、501、499、500、504、496 g，计算 $\bar{x}$ 和 $s$⁠。</p></div>
+            <div class="b-sol"><p>解：$\bar{x} = 500$ g。偏差为 $-2, 2, 0, -3, 3, 1, -1, 0, 4, -4$⁠，平方和为 60。$s^2 = \tfrac{60}{9} \approx 6.67$⁠，<span class="b-res">$s \approx 2.58$ g</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 两台机器</div>
+            <div class="b-text"><p>机器 B 灌装出 480、520、490、510、500 g。与例 3 作比较。</p></div>
+            <div class="b-sol"><p>解：$\bar{x} = 500$ g，平方和 $400 + 400 + 100 + 100 + 0 = 1000$⁠，$s^2 = 250$⁠，$s \approx 15.8$ g。平均值相同，但 B 的离散程度是前者的六倍。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>对测量值 12、15、11、14、13，计算 $\bar{x}$ 和 $s$⁠。</p></div>
+            <div class="b-sol"><p>$\bar{x} = 13$⁠，平方和 $1 + 4 + 4 + 1 + 0 = 10$⁠，$s^2 = 2.5$⁠，$s \approx 1.58$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>把一颗骰子掷 40 次，点数的平均值为 3.9。对一颗公平的骰子来说，这不寻常吗？（掷一次的 $\sigma \approx 1.71$⁠，40 次的平均值的标准差为 $\tfrac{1.71}{\sqrt{40}}$⁠。）</p></div>
+            <div class="b-sol"><p>平均值的标准差 $\approx 0.27$⁠。3.9 比 3.5 大 0.4，约为 1.5 个标准差：引人注意，但还没有不寻常到令人怀疑的程度。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>为什么计算 $s^2$ 时要除以 $n - 1$⁠？想一想只有一个值的样本。</p></div>
+            <div class="b-sol"><p>当 $n = 1$ 时，$\bar{x} = x_1$⁠，每个偏差都是 0。如果除以 $n$⁠，方差就是 0，好像根本没有离散。而 $n - 1 = 0$ 时，$s^2$ 根本没有定义：由一个值无法说出任何关于离散程度的信息。一般地，$n - 1$ 弥补了 $\bar{x}$ 比真实的 $\mu$ 更靠近数据这一点。</p></div>
+        </div>
+    </div>
+
+    <h3>Leistungskurs 拓展 · 证明</h3>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>证明：与样本均值的偏差总是互相抵消，$\sum\limits_{i=1}^{n} (x_i - \bar{x}) = 0$⁠。为什么因此不能简单地用平均偏差来度量离散程度？</p></div>
+            <div class="b-sol"><p>$\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$⁠。正负偏差相互抵消，所以要把它们平方（或者取绝对值）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>证明<b>移位公式</b> $\sum\limits_{i=1}^{n} (x_i - \bar{x})^2 = \sum\limits_{i=1}^{n} x_i^2 - n\,\bar{x}^2$⁠，并用它再算一次 12、15、11、14、13 的 $s^2$⁠。</p></div>
+            <div class="b-hint"><p>在求和号下用完全平方公式展开，再利用 $\sum x_i = n\bar{x}$⁠。</p></div>
+            <div class="b-sol"><p>$\sum (x_i^2 - 2\bar{x}x_i + \bar{x}^2) = \sum x_i^2 - 2\bar{x} \cdot n\bar{x} + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2$⁠。$\square$</p>
+                <p>$\sum x_i^2 = 144 + 225 + 121 + 196 + 169 = 855$⁠，$n\bar{x}^2 = 5 \times 169 = 845$⁠：平方和为 10，<span class="b-res">$s^2 = \tfrac{10}{4} = 2.5$</span>，与上面相同。</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="13" data-ph="x̄ ="><p class="b-q-text">12、15、11、14、13 的平均值是多少？</p><div class="b-sol"><p>13</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="s² ="><p class="b-q-text">数据 12、15、11、14、13 的样本方差是多少？</p><div class="b-sol"><p>$\tfrac{10}{4} = 2.5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>一所学校想了解学生对食堂的满意程度。描述一种好的和一种不好的抽样方式。</p></div>
+            <div class="b-sol"><p>好的：从学生名单中随机选取，覆盖所有年级。不好的：只调查中午坐在食堂里的人；不满意的人也许在别处吃饭。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与 12 年级的联系：</b>左撇子的比例约为 10%。在 50 人的样本中，你预计有多少个左撇子？$\sigma$ 是多少？有 10 个或更多的概率有多大？</p></div>
+            <div class="b-sol"><p>$\mu = 5$⁠，$\sigma = \sqrt{4.5} \approx 2.12$⁠。$P(X \ge 10) \approx 0.025$⁠：很少见，但有可能。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>开放性问题：</b>从一天生产的 20 000 件产品中检查了 500 件，其中 12 件有缺陷。估计有缺陷产品的件数，并说明这个估计有多精确。要检查多少件，才能使推算结果只在 50 件左右波动？</p></div>
+            <div class="b-hint"><p>推算值为 $N \cdot h$⁠，它的离散程度为 $N \cdot \sqrt{\tfrac{h(1-h)}{n}}$⁠。</p></div>
+            <div class="b-sol"><p>$h = 0.024$⁠：约 480 件，离散程度 $20\,000 \cdot \sqrt{\tfrac{0.024 \times 0.976}{500}} \approx 137$ 件。</p>
+                <p>$20\,000 \cdot \sqrt{\tfrac{0.0234}{n}} \le 50$ 得 $n \ge 0.0234 \times 400^2 \approx 3750$⁠。<span class="b-res">大约要检查 3750 件。</span>占一天产量这么大的比例，只有在缺陷代价很高时才值得。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：史上最大却失准的调查" data-toc-k="X" data-toc-short="1936">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">规模代替不了随机抽样</span></div>
+    <h2>1936 年的选举</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>在 1936 年美国总统选举之前，杂志 Literary Digest（《文学文摘》）寄出了大约一千万份问卷，收回了两百多万份。它的预测是：挑战者阿尔夫·兰登将大胜富兰克林·D·罗斯福总统。实际上罗斯福以巨大优势获胜。</p>
+            <p>这些地址部分来自电话簿和汽车登记记录，在当时这些人大多比较富裕。而且回信的主要是对政府不满的人。年轻的民意调查专家乔治·盖洛普用一个小得多、但挑选得更仔细的样本作出了正确的预测，并因此出名。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>Peverill Squire：Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly 52 (1)，1988。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>总体与样本</h4><p>随机抽取，才有代表性。</p></div>
+        <div><p>1936 年的 Literary Digest：规模大，但有偏差</p></div></div>
+    <div class="b-rueck"><div><h4>估计与检验</h4><p>估计：一个数。检验：对一个猜想作出判断。</p></div>
+        <div><p>选举预测 · 骰子公平吗？</p></div></div>
+    <div class="b-rueck"><div><h4>比例的离散程度</h4><p>$\sqrt{\tfrac{p(1-p)}{n}}$⁠，$n$ 变为四倍时减半。</p></div>
+        <div><p>$n = 1000$⁠，$p = 0.42$⁠：1.6 个百分点</p></div></div>
+    <div class="b-rueck"><div><h4>数字特征</h4><p>$\bar{x}$ 和 $s^2 = \tfrac{1}{n-1} \sum (x_i - \bar{x})^2$</p></div>
+        <div><p>包装：$\bar{x} = 500$ g，$s \approx 2.58$ g</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="2500" data-ph="n ="><p class="b-q-text">当 $p = 0.5$ 时，$n$ 至少要多大，才能使比例的离散程度不超过 0.01？</p><div class="b-sol"><p>2500</p></div></div>
+            <div class="b-q" data-ans="500" data-ph="x̄ ="><p class="b-q-text">480、520、490、510、500 的平均值是多少？</p><div class="b-sol"><p>500</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="250" data-ph="s² ="><p class="b-q-text">480、520、490、510、500 的样本方差是多少？</p><div class="b-sol"><p>$\tfrac{1000}{4} = 250$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">“新的学习方法更好吗？”是……</p>
+                <div class="b-mc"><button>一个检验问题</button><button>一个估计问题</button><button>根本不是统计问题</button></div>
+                <div class="b-sol"><p>要检验的是一个猜想。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 13 年级，Leistungskurs · 学习领域 5，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-zh/gy12.js"></script>
+</body>
+</html>
