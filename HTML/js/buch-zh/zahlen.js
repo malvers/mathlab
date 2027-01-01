@@ -26,6 +26,8 @@ window.BuchZH && BuchZH.add('zahlen', {
         'Schaltung': '电路', 'Schalter $a$ umlegen': '拨动开关 $a$', 'Schalter $b$ umlegen': '拨动开关 $b$',
         'Schalter a': '开关 a', 'Schalter b': '开关 b', 'Quelle': '电源',
         'Stromkreis mit zwei Schaltern und einer Lampe': '有两个开关和一盏灯的电路',
+        // schaltung: the pieces of "→ Lampe <b>an</b>" for check.mjs (at run time the rule above has turned the whole)
+        'aus': '关', 'an': '开',
     },
     phrase: [
         // book zh-6 mathefos11-zh:
@@ -50,6 +52,7 @@ window.BuchZH && BuchZH.add('zahlen', {
         ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.', '因为 $\\mathrm{i}^2 = -1$，最后一项变成了实数。模相乘，辐角相加。'],
         // schaltung: L is the lamp
         ['Term: $L = ', '式子：$L = '], ['$ · jetzt: $a = ', '$ · 现在：$a = '],
+        ['$ → Lampe <b>', '$ → 灯<b>'],
     ],
     rule: [
         // book zh-6 mathefos11-zh:
