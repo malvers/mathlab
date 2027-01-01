@@ -38,6 +38,9 @@ window.BuchZH && BuchZH.add('analysis', {
         'x in cm': 'x/cm', 'V in cm³': 'V/cm³', 'r in cm': 'r/cm', 'O in cm²': 'O/cm²', 'x in m': 'x/m', 'A in m²': 'A/m²',
         // zh-2 lb2-6 (31.12.2026): optimieren (the kind of the optimum; in the sentence the rule below writes it)
         'Maximum': '最大值', 'Minimum': '最小值',
+        // book zh-5 mathe13lk-zh:
+        // integrieren (lb3-1): the kind "Lineare Verkettung" and the placeholder
+        'Lineare Verkettung': '线性复合', 'z. B. x^3/3 - 2x oder -cos(2x)/2': '例如 x^3/3 - 2x 或 -cos(2x)/2',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -104,6 +107,10 @@ window.BuchZH && BuchZH.add('analysis', {
         [', $f\'(x) = 3ax^2 + 2bx + c$, $f\'\'(x) = 6ax + 2b$', '，$f\'(x) = 3ax^2 + 2bx + c$，$f\'\'(x) = 6ax + 2b$'],
         ['Die zweite Lösung $x \\approx ', '第二个解 $x \\approx '], ['Dann ist $h = ', '此时 $h = '],
         ['Die Seite parallel zur Mauer ist dann $60 - 2 \\times 15 = 30\\,\\text{m}$ lang.', '这时与墙平行的一边长 $60 - 2 \\times 15 = 30\\,\\text{m}$。'],
+        // book zh-5 mathe13lk-zh:
+        // integrieren (lb3-1); "· 3 von 5 gelöst" is the rule of zh-1 (ableiten)
+        ['Bestimme eine Stammfunktion: $f(x) = ', '求一个原函数：$f(x) = '],
+        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', '还不对。对你的答案求导来检验。提示：'],
     ],
     rule: [
         // zh0: notation of the module, for every book
