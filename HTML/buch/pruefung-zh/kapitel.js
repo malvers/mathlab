@@ -59,12 +59,12 @@ window.BUCH = {
         { file: 'blf-wachstum.html', lb: 'BLF · B 部分', k: '22', title: '增长与周期现象',
           sub: '指数函数，摩天轮，变凉的茶', when: '10 年级', ustd: 0 },
         { file: 'blf-trigonometrie.html', lb: 'BLF · B 部分', k: '23', title: '三角学',
-          sub: '正弦定理，余弦定理，面积，测方位与拍照', when: '10 年级', ustd: 0 }
+          sub: '正弦定理，余弦定理，面积，测方位与拍照', when: '10 年级', ustd: 0 },
+        { file: 'blf-koerper.html', lb: 'BLF · B 部分', k: '24', title: '几何体与面积',
+          sub: '温室，玻璃屋顶，蛋筒：体积，表面积，比较', when: '10 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'blf-koerper.html', lb: 'BLF · B 部分', k: '24', title: '几何体与面积',
-          sub: '温室，玻璃屋顶，蛋筒：体积，表面积，比较', when: '10 年级', ustd: 0 },
         { file: 'blf-stochastik.html', lb: 'BLF · B 部分', k: '25', title: '数据与随机',
           sub: '扇形图，加权平均数，不放回抽取，公平游戏', when: '10 年级', ustd: 0 },
         { file: 'blf-simulation.html', lb: 'BLF · 全真模拟', k: '26', title: 'B 部分全真模拟',
