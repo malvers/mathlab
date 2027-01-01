@@ -25,12 +25,12 @@ window.BUCH = {
         { file: 'abi-schar.html', lb: 'Abitur · 分析', k: '5', title: '函数族',
           sub: '依赖于 t 的零点、极值点和面积，轨迹曲线', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-integral.html', lb: 'Abitur · 分析', k: '6', title: '积分学',
-          sub: '面积，分割面积，平均值，由变化率求总量', when: 'GK 与 LK', ustd: 0 }
+          sub: '面积，分割面积，平均值，由变化率求总量', when: 'GK 与 LK', ustd: 0 },
+        { file: 'abi-extremwert.html', lb: 'Abitur · 分析', k: '7', title: '最值问题',
+          sub: '目标函数，约束条件，端点值，实际情境中的最优值', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-extremwert.html', lb: 'Abitur · 分析', k: '7', title: '最值问题',
-          sub: '目标函数，约束条件，端点值，实际情境中的最优值', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-modellieren.html', lb: 'Abitur · 分析', k: '8', title: '建模',
           sub: '由条件求函数，无折角的过渡，导函数图象透露的信息', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-wachstum.html', lb: 'Abitur · 分析', k: '9', title: '增长与衰减',
