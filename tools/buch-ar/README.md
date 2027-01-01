@@ -36,7 +36,8 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   Arabic word the bidi algorithm makes the digits Arabic numbers and sets the minus on their right («٢−»). `js/buch-ar.js`
   (`isolate`, for every widget string and once for the chapter text) gives such a number its own left-to-right unit, so it
   reads «−٢» as in the formulas, the minus on the left: in HTML an isolate U+2066 … U+2069, in the text of an SVG `<text>`
-  (isolates tear its digits apart in Chrome) U+200E before the minus and U+200F after the number, on a canvas an isolate
+  (isolates tear its digits apart in Chrome) U+200E before the minus and U+200F after the number – only with an Arabic
+  letter before or after it, an axis label «−2» alone finds its own direction –, on a canvas an isolate
   and, when the label starts with an Arabic word, a right-to-left isolate around the whole label (a widget's canvas runs
   left to right). Only a sign: not after a digit, a Latin letter or a bracket (5−2, x-2 are differences), not next to
   `$…$`, not after an Arabic letter except the one-letter words و ف ب ل ك (so «الكربون-14», «اليود-131» keep their

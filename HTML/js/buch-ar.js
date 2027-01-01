@@ -139,8 +139,12 @@
             const before = lastStrong(seg.slice(0, off)) || prev;
             if (before === 'L') return m;
             if (!svg) return '\u2066' + m + '\u2069';
-            // a label that starts with the number keeps its right-to-left direction (a first U+200E would turn it round)
-            return (before === null && firstStrong(seg.slice(off)) === 'R' ? '\u200f' : '') + '\u200e' + m + '\u200f';
+            // an SVG label finds its own direction (plaintext): one without an Arabic letter before or after the number
+            // ("−2" on an axis) is left to right already; one that starts with the number ("−3 م") keeps its right-to-left
+            // direction (a first U+200E would turn it round)
+            const after = firstStrong(seg.slice(off + m.length));
+            if (before === null && after !== 'R') return m;
+            return (before === null ? '\u200f' : '') + '\u200e' + m + '\u200f';
         });
     }
     function isolate(s, prev0) {
