@@ -71,12 +71,12 @@ window.BUCH = {
         { file: 'va-teila.html', lb: 'Vergleichsarbeit · A 部分', k: '28', title: 'A 部分，第 1 套',
           sub: '选择题，两条平行直线和一个菱形，不放回的抽奖', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-teila2.html', lb: 'Vergleichsarbeit · A 部分', k: '29', title: 'A 部分，第 2 套',
-          sub: '再做六道选择题，以 2 为底的指数函数，双曲线下的矩形', when: 'BGY 11 年级', ustd: 0 }
+          sub: '再做六道选择题，以 2 为底的指数函数，双曲线下的矩形', when: 'BGY 11 年级', ustd: 0 },
+        { file: 'va-funktionen.html', lb: 'Vergleichsarbeit · B 部分', k: '30', title: '函数',
+          sub: '带三角形和垂线的抛物线，幂函数与直线，桥拱', when: 'BGY 11 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'va-funktionen.html', lb: 'Vergleichsarbeit · B 部分', k: '30', title: '函数',
-          sub: '带三角形和垂线的抛物线，幂函数与直线，桥拱', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-exponential.html', lb: 'Vergleichsarbeit · B 部分', k: '31', title: '指数函数、正弦函数与根式函数',
           sub: '有渐近线的指数函数，药物在体内分解，观景摩天轮', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-geometrie.html', lb: 'Vergleichsarbeit · B 部分', k: '32', title: '三角学与几何体',
