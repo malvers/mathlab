@@ -157,3 +157,21 @@
 /* stromos8 (OS 8 6, the electricity bill): «يورو» for € makes the two formulas of a value cell wider than a phone - the
  * last «يورو» went under the edge of the table box; there the cell may break between its two formulas */
 @media (max-width: 480px) { [dir="rtl"] [data-widget="stromos8"] .g-tab td + td { white-space: normal; } }
+/* ---- controls in right-to-left order (w390b, 01.01.2027) ---- */
+/* A widget runs left to right, so its control rows did too: the label stood left of its stepper, field or checkbox, and
+ * the first group (Zähler before Nenner, the first button) stood on the left - read from the right, a child met the
+ * stepper of «المقام» first and took «البسط» for its label. The rows and the groups in them are laid out from the right
+ * (label right of its control, the first group rightmost, as in the German reading order); the stepper itself (− left,
+ * + right), sliders, segmented buttons and the pictures keep their left-to-right drawing. Only the order of the flex
+ * items changes, never their content. */
+[dir="rtl"] [data-widget] :is(.b-ctrls, .b-ctrl) { flex-direction: row-reverse; }
+/* a row that is itself a formula keeps its order: "f′(x) = [field]" (ableiten, integrieren), "[a] × [b]" (schriftlichos5) */
+[dir="rtl"] :is([data-widget="ableiten"], [data-widget="integrieren"], [data-widget="schriftlichos5"]) .b-ctrl:has(> input) { flex-direction: row; }
+/* winkel5 «تقديرك [field] °»: the degree sign stays right of the typed number (٣٠°) */
+[dir="rtl"] [data-widget="winkel5"] .b-ctrl > input { order: 1; }
+/* matrizen «حيث r = [field]»: the label opens into the row, so «حيث» stands on the right and "r = ٣" left of it reads
+ * left to right as a formula (without this the field came before "r =") */
+[dir="rtl"] [data-widget="matrizen"] .b-ctrls > label.b-ctrl { display: contents; }
+[dir="rtl"] [data-widget="matrizen"] .b-ctrls > label.b-ctrl + input { order: 1; }
+[dir="rtl"] [data-widget="matrizen"] .b-ctrls > label.b-ctrl > span { order: 2; }
+[dir="rtl"] [data-widget="matrizen"] .b-ctrls > label.b-ctrl + input ~ * { order: 3; }

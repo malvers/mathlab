@@ -151,9 +151,13 @@ window.BuchAR && BuchAR.add('os9', {
                 // label right to left, so it reads «12 م» from the right (an isolate U+2067 breaks the first digit in Chrome's SVG text)
                 [/(<text\b[^>]*>)([^<]*?\d) (mm|cm|dm|km|m)([²³]?)(<\/text>)/g, (m, t, a, u, p, e) => t + '\u200f' + a + ' ' + U[u] + pw(p) + e],
                 [/^([\d.,]+) (mm|cm|dm|km|m)([²³]?)$/, (m, n, u, p) => n.replace(/\.(?=\d{3}(?!\d))/g, '\u00a0') + '\u00a0' + U[u] + pw(p)],
-                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body, at, all) => {
                     let last = null;
                     body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
+                    // w390b: an equation that is a whole line or cell ("<td>$O = 4\pi r^2 \approx 50{,}27$ سم²</td>") and its unit in
+                    // one left-to-right isolate after an RLM (as in ar-2): the unit right of the result, not left of "O"; a formula
+                    // in a sentence or a " · " list as before (the rule at the end of this block needs "$ سم · $")
+                    if (/=|\\approx/.test(body) && /(^|>)\s*$/.test(all.slice(0, at)) && /^\s*(<|$)/.test(all.slice(at + m.length))) return '\u200F\u2066$' + body + '$\u00A0' + last + '\u2069';
                     return '$' + body + '$ ' + last;
                 }],
                 [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + pw(p)],
