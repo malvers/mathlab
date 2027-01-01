@@ -79,6 +79,11 @@ window.BuchZH && BuchZH.add('funktionen', {
         'Grundfunktion': '基本函数', 'Grundfunktion und veränderte Funktion': '基本函数与变换后的函数',
         'Das ist die Grundfunktion selbst.': '这就是基本函数本身。',
         'Graph, zu dem der Term gesucht ist': '要求出解析式的图象', 'Nächster Graph': '下一个图象',
+        // book zh-7 mathefos12-zh:
+        // ganzrational (FOS 12, 2.3): Vielfachheit = 重数, einfach / doppelt / dreifach = 单重 / 二重 / 三重 (零点)
+        'Vielfachheit': '重数', 'Vielfachheit kleiner': '减小重数', 'Vielfachheit größer': '增大重数',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': '在 $x$ 轴上拖动零点。重数为 0 时去掉这个一次因式。',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': '零点可以移动的多项式函数',
     },
     phrase: [
         // zh0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -126,6 +131,14 @@ window.BuchZH && BuchZH.add('funktionen', {
         // parameter: the slider labels "$c \cdot f(x)$: strecken in $y$-Richtung" (the sentence "Der Graph ist …": rules below)
         [': strecken in $y$-Richtung', '：沿 $y$ 方向伸缩'], [': verschieben in $y$-Richtung', '：沿 $y$ 方向平移'],
         [': stauchen in $x$-Richtung', '：沿 $x$ 方向伸缩'], [': verschieben in $x$-Richtung', '：沿 $x$ 方向平移'],
+        // book zh-7 mathefos12-zh:
+        // ganzrational (FOS 12, 2.3): the list of the zeros and the end behaviour (the rule below has turned "Für $x \to …$ geht" first)
+        ['$: einfach → ', '$：单重零点 → '], ['$: doppelt → ', '$：二重零点 → '], ['$: dreifach → ', '$：三重零点 → '], ['$: vierfach → ', '$：四重零点 → '], ['$: fünffach → ', '$：五重零点 → '], ['$: sechsfach → ', '$：六重零点 → '], ['$: siebenfach → ', '$：七重零点 → '], ['$: achtfach → ', '$：八重零点 → '], ['$: neunfach → ', '$：九重零点 → '],
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', '变号，图象与 $x$ 轴<b>相交</b>'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', '变号，图象<b>平缓地</b>穿过 $x$ 轴（鞍点）'],
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', '不变号，图象与 $x$ 轴<b>相切</b>'],
+        ['$ · Grad $', '$ · 次数 $'], ['$, 当 $', '$；当 $'],
+        ['$. Es entscheidet nur der Summand mit der höchsten Potenz: $', '$。只有最高次项起决定作用：$'], ['Es entscheidet nur der Summand mit der höchsten Potenz: $', '只有最高次项起决定作用：$'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -161,5 +174,10 @@ window.BuchZH && BuchZH.add('funktionen', {
         [/Der Graph ist ([^<]+)\.(?=<\/p>)/g, (m, t) => '与基本函数相比，图象' + t.split(', ').join('，') + '。'],
         // graphquiz score: "3 richtig" → "答对 3 题"
         [/^(\d+) richtig$/, '答对 $1 题'],
+        // book zh-7 mathefos12-zh:
+        // ganzrational: "Für $x \to +\infty$ geht $f(x) \to …$, für $x \to -\infty$ geht …" → "当 $x \to +\infty$ 时，$f(x) \to …$；当 …"
+        [/[Ff]ür (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '当 $1 时，$2'],
+        // ganzrational: the last sentence ends with the leading term: "… höchsten Potenz: $2x^{3}$.</p>" → "…$。</p>"
+        [/(höchsten Potenz: \$[^$]*\$)\.<\/p>/g, '$1。</p>'],
     ]
 });

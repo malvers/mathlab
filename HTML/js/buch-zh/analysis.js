@@ -204,7 +204,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // bruchfunktion: "Nullstellen: keine", "Polstellen: keine"; the lists of zeros and poles with a full-width comma
         [/Nullstellen: keine(?![a-zäöüß])/g, '零点：无'], [/Polstellen: keine(?![a-zäöüß])/g, '极点：无'],
         [/(\$x = [^$]*\$(?: (?:mit|ohne) Vorzeichenwechsel)?), (?=\$x = )/g, '$1，'],
-        // a result line that ends with a formula ends with a full stop: "… $y = x + 1$.</p>" → "…$。</p>"
-        [/\$\.<\/p>/g, '$。</p>'],
+        // bruchfunktion, efunktion: a result line that ends with a formula ends with a full stop: "… schiefe Asymptote $y = x + 1$.</p>",
+        // "… = \mathrm{e}$.</p>" → "…$。</p>"
+        [/(schiefe Asymptote \$y = [^$]*\$|\\mathrm\{e\}\$)\.<\/p>/g, '$1。</p>'],
     ]
 });
