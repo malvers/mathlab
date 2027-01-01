@@ -56,5 +56,9 @@ window.BuchZH && BuchZH.add('gy11lk-stoch', {
         // galton: the board in the aria label and the count of balls
         [/Galtonbrett mit (\d+) Nagelreihen/g, '高尔顿板，$1 排钉子'],
         [/(\d[\d\u202f\u00a0 ]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, '$1 个小球。柱：各格子的频率，点：$P(X = k)$，其中 $'],
+        // umkehrbaum: the full stop after the formula of P(A | B), before the sentence that follows it
+        [/\$\. (?=用数字表示|In Zahlen: |Der erste Baum liefert)/g, '$。'],
+        // galton: the binomial distribution written B(n, p) as in Chinese textbooks, and the full stop after it
+        [/\\sim B\((\d+);\\,([^)]*)\)\$\. ?/g, '\\sim B($1, $2)$。'],
     ]
 });

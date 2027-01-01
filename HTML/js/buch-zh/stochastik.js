@@ -178,5 +178,13 @@ window.BuchZH && BuchZH.add('stochastik', {
         // pascal: "so many ways to choose k of n" and the symmetry, in Chinese word order
         [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => '：从 $' + n + '$ 个中选出 $' + k + '$ 个，共有这么多种选法。'],
         [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$，因为选出 $' + k + '$ 个就是去掉 $' + r + '$ 个。'],
+        // book zh-4 mathe12lk-zh:
+        // umkehrbaum, unabhaengig: the conditional probability with a bar in the index, P_{\overline{A}}(B) → P(B | \overline{A})
+        // (the zh0 rule above takes only an index without inner braces)
+        [/P_\{\\overline\{([A-Z])\}\}\(([^()]+)\)/g, 'P($2 \\mid \\overline{$1})'],
+        // zufallsgroesse: "$X$ = Augenzahl." with a Chinese full stop
+        [/^(\$X\$ = [^.<$]+)\.(?= |$)/, '$1。'],
+        // binomial: "… und $p = 0.3$." with a Chinese full stop
+        [/(binomialverteilt mit \$n = \d+\$ und \$p = [^$]+)\$\./g, '$1$。'],
     ]
 });

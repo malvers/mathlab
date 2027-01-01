@@ -84,5 +84,9 @@ window.BuchZH && BuchZH.add('gy11lk', {
         [/\) weicht die Tangente höchstens um ([^ <]+) ab, das sind ([^ <]+) pro Einheit von \$h\$/g, (m, e, q) => '），切线的偏差至多为 ' + e + '，即 $h$ 每单位 ' + q],
         // randextrema: the German interval with a thin space and a space after the semicolon → [0, 6], [0.5, 6]
         [/\[([-−]?\d+(?:\.\d+)?);\\, ([-−]?\d+(?:\.\d+)?)\]/g, '[$1, $2]'],
+        // randextrema: "Globales Maximum 18, globales Minimum −2" with a full-width comma between the two parts
+        [/(<\/span> [^<,]*), (<span style="color:rgb\(160,200,90\)">)/g, '$1，$2'],
+        // rettung: the full stop after the formula of T(x)
+        [/(\$T\(x\) = \\dfrac\{\\sqrt\{30\^2 \+ x\^2\}\}[^$]*)\$\. /g, '$1$。'],
     ]
 });
