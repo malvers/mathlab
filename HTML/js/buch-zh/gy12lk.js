@@ -42,7 +42,7 @@ window.BuchZH && BuchZH.add('gy12lk', {
         ['$, Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$，标准差 $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
         ['Laplace-Bedingung $\\sigma > 3$: ', '拉普拉斯条件 $\\sigma > 3$：'],
         // hesse2d
-        ['Hessesche Normalform: $', '黑塞法线式：$'], ['mit $|\\vec n_0| = 1$.', '，其中 $|\\vec n_0| = 1$。'], ['Punkt einsetzen: $', '代入点的坐标：$'],
+        ['Hessesche Normalform: $', '黑塞法线式：$'], ['mit $|\\vec n_0| = 1$.', '，其中 $|\\vec n_0| = 1$。'], ['mit $|\\vec n_0| = 1$。', '，其中 $|\\vec n_0| = 1$。'], ['Punkt einsetzen: $', '代入点的坐标：$'],
         ['Abstand $d(P, g) \\approx ', '距离 $d(P, g) \\approx '],
         ['$. P liegt auf der Geraden.', '$。P 在直线上。'], ['$. Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.', '$。为正：P 在 $\\vec n_0$ 所指的一侧。'],
         ['$. Negativ: P liegt auf der anderen Seite.', '$。为负：P 在另一侧。'],
@@ -50,7 +50,7 @@ window.BuchZH && BuchZH.add('gy12lk', {
         ['$, Abweichung $', '$，偏差 $'],
         // abstand3d
         ['Lotfußpunkt: $', '垂足：$'], ['$ gibt $t = ', '$ 得 $t = '], ['Kontrolle mit dem Vektorprodukt: $', '用向量积检验：$'],
-        ['. $P$ liegt auf $g$.', '。$P$ 在 $g$ 上。'],
+        ['. $P$ liegt auf $g$.', '。$P$ 在 $g$ 上。'], ['. $P$ liegt auf $g$。', '。$P$ 在 $g$ 上。'],
         ['$: Die Geraden sind parallel. Dann ist ihr Abstand der Abstand des Punktes $Q$ von $g$: $d ', '$：两条直线平行。它们之间的距离就是点 $Q$ 到 $g$ 的距离：$d '],
         [', sie sind identisch.', '，两条直线重合。'], ['$ steht auf beiden Geraden senkrecht, $', '$ 与两条直线都垂直，$'],
         // integralfunktion
@@ -67,8 +67,8 @@ window.BuchZH && BuchZH.add('gy12lk', {
         // rotation: "Summe der 12 Kreisscheiben (Radius in der Mitte jedes Streifens): "
         [/Summe der (\d+) Kreisscheiben \(Radius in der Mitte jedes Streifens\): /g, '$1 个圆片的体积之和（半径取每个窄条中点处的值）：'],
         // abstand3d: intersection point S, skew lines with the feet F and G
-        [/\. Abstand \$0\$: Die Geraden <b>schneiden<\/b> sich in \$S\(([^)]*)\)\$\./g, '。距离为 $$0$$：两条直线<b>相交</b>于 $$S($1)$$。'],
-        [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$\./g, '。两条直线<b>异面</b>；最短的连接线段（粉色）连接 $$F($1)$$ 和 $$G($2)$$。'],
+        [/\. Abstand \$0\$: Die Geraden <b>schneiden<\/b> sich in \$S\(([^)]*)\)\$[.。]/g, '。距离为 $$0$$：两条直线<b>相交</b>于 $$S($1)$$。'],
+        [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$[.。]/g, '。两条直线<b>异面</b>；最短的连接线段（粉色）连接 $$F($1)$$ 和 $$G($2)$$。'],
         // integralfunktion: "An der Stelle $x = 2$: "
         [/An der Stelle \$x = ([^$]*)\$: /g, '在 $$x = $1$$ 处：'],
     ]
