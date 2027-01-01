@@ -11,6 +11,8 @@
 // or more that is no allowed name ("Latin:") - German left over shows up there even without an umlaut.
 // A Dari one (<book>-prs, package PRS0, 25.12.2026, right to left) the same, plus "Latin digits:" - text with a digit in a
 // font that js/buch-prs.css does not give Persian digits (a system font) - and overflow to the left counts as well.
+// A Chinese edition (<book>-zh, package ZH0, 20.12.2026): decimal point as in English, so a decimal comma on a canvas is wrong;
+// it lists the "Latin:" lines as Ukrainian does (names and school names stay Latin there).
 // needs the local server (python3 serve.py, http://localhost:8765; PORT=… to change)
 import pw from '../../videopipeline/node_modules/playwright/index.js';
 import fs from 'fs';
@@ -22,7 +24,7 @@ const given = args.filter(a => !a.startsWith('--'));
 const files = given.length ? given : fs.readdirSync(new URL('../../HTML/buch/' + book + '/', import.meta.url)).filter(f => f.endsWith('.html') && f !== 'druck.html').sort();
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const LANG = book.endsWith('-es') ? 'es' : book.endsWith('-it') ? 'it' : book.endsWith('-fr') ? 'fr' : book.endsWith('-sw') ? 'sw' :
-  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : book.endsWith('-prs') ? 'prs' : book.endsWith('-ar') ? 'ar' : 'en';
+  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : book.endsWith('-prs') ? 'prs' : book.endsWith('-ar') ? 'ar' : book.endsWith('-zh') ? 'zh' : 'en';
 // Every language: the Saxon places of the training book (Prüfungstraining, 28.11.2026) - Görlitz, Königstein, Kriebstein,
 // Bastei, Lilienstein - are names, not German words (in capitals too: the review headings are set in upper case)
 // Spanish: the names of the other editions, names and titles quoted on purpose (Graßmann, mathe12-es 5.1), and Spanish words
@@ -36,12 +38,12 @@ const ALLOW_FR = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(
 const ALLOW_SW = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(?:, ein neuer Zweig der Mathematik)?|Süßen|Mücke|Müngsten|Franz Xaver von Zach|Edition allemande|Toleo la Kijerumani|Deutsche Ausgabe|English edition|Edición española|Edizione italiana|Édition française|Türkçe baskı|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Möbius|Schütz|Müller/g;
 // Portuguese, Dutch, Turkish (package arch3): the same names and photo credits, the buttons of the other editions
 const ALLOW_PT = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(?:, ein neuer Zweig der Mathematik)?|Süßen|Mücke|Müngsten|Franz Xaver von Zach|English edition|Edición española|Edizione italiana|Édition française|Toleo la Kiswahili|Edição portuguesa|Nederlandse editie|Türkçe baskı|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Möbius|Schütz|Müller/g;
-// Ukrainian (package UK0): the same names, the buttons of the other editions
+// Ukrainian (package UK0) and Chinese (package ZH0): the same names, the buttons of the other editions
 const ALLOW_UK = new RegExp(ALLOW_PT.source.replace('|Türkçe baskı|', '|Türkçe baskı|Deutsche Ausgabe|Українське видання|'), 'g');
 // Dari (package PRS0): the same names, the buttons of the other editions
 const ALLOW_PRS = new RegExp(ALLOW_UK.source.replace('|Українське видання|', '|Українське видання|Ukrainian edition|'), 'g');
-// Arabic (package AR0): as Dari
-const ALLOW = (LANG === 'prs' || LANG === 'ar') ? ALLOW_PRS : LANG === 'uk' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
+// Arabic (package AR0): as Dari; Chinese (package ZH0): as Ukrainian (names and school names stay Latin)
+const ALLOW = (LANG === 'prs' || LANG === 'ar') ? ALLOW_PRS : LANG === 'uk' || LANG === 'zh' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
 const GERMAN_DE = /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?|einer|wird|sind|oder|zum|zur|bei|wie|auch|noch|nach|aus|Lösung|Aufgabe|Ergebnis|Zeile|Schritt|Funktion|Gerade|Seite|Zurück|Neue|keine|Anzahl|Summe|Wahrscheinlichkeit)\b/;
 // French: word boundaries that know accented letters (\b alone finds "mit" in "extrémités" and "der" in "procéder")
 // Swahili: "bei" is a Swahili word (bei ya tiketi, the price of the ticket)
@@ -118,7 +120,7 @@ for (const f of files) {
         }
       }
       return { ld, ldk: [...keys.values()], lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
-    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' || LANG === 'prs' || LANG === 'ar', rtl: LANG === 'prs' || LANG === 'ar' });
+    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw' || LANG === 'zh', uk: LANG === 'uk' || LANG === 'prs' || LANG === 'ar' || LANG === 'zh', rtl: LANG === 'prs' || LANG === 'ar' });
     // Dari: the probes (above) - which face draws 0-9 in each font group of the page
     if ((LANG === 'prs' || LANG === 'ar') && w === 1280 && r.ldk.length) {
       await page.evaluate(async () => {
