@@ -169,7 +169,7 @@ window.BuchZH && BuchZH.add('analysis', {
         ['}$, schiefe Asymptote $y = ', '}$，斜渐近线 $y = '],
         ['$ · hebbare Lücken', '$ · 空洞（可去间断点）'], ['$ · hebbare Lücke', '$ · 空洞（可去间断点）'],
         [' · Polstellen: ', ' · 极点：'], ['Nullstellen: ', '零点：'],
-        ['$ mit Vorzeichenwechsel', '$（变号）'], ['$ ohne Vorzeichenwechsel', '$（不变号）'], [' (senkrechte Asymptote)', '（竖直渐近线）'],
+        ['$ mit Vorzeichenwechsel', '$，变号'], ['$ ohne Vorzeichenwechsel', '$，不变号'], [' (senkrechte Asymptote)', '（竖直渐近线）'],
     ],
     rule: [
         // zh0: notation of the module, for every book
