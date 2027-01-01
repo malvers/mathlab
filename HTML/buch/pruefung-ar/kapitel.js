@@ -9,7 +9,7 @@
 window.BUCH = {
     lang: 'ar',
     druck: false,
-    title: 'التدريب على امتحانات الرياضيات · Abitur و BLF و Vergleichsarbeit',
+    title: 'التدريب على امتحانات الرياضيات · Abitur وBLF وVergleichsarbeit',
     short: 'التدريب على الامتحانات',
     // the dedication page at the front of the print edition (js/buch-druck.js), kapitel.py WIDMUNG
     widmung: 'إلى فرانتسيسكا وفرانتس',
