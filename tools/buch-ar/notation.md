@@ -19,7 +19,9 @@ The rules marked **engine** are done by `js/buch-ar.js`, `js/buch-ar.css` or `js
 - **Direction (engine):** the page is `dir="rtl"`; formulas, widgets and the digit tables run left to right by themselves.
   In the text you write nothing for the direction. Latin words inside an Arabic line (Oberschule, Solita, PDF) are fine.
   A calculation written as plain text in an Arabic sentence (4700 + 1300 = 6000, 7 × 8 = ?) is put into a left-to-right
-  isolate by `js/buch-ar.js` (chapter text and widget text alike) – write it plainly. Only if a mixed line still comes out
+  isolate by `js/buch-ar.js` (chapter text and widget text alike) – write it plainly. A signed number in the running text
+  stays TeX (`$-5$`); a raw «−5» (a widget's «الأصفار: −2، 1», one left in a chapter) is made a left-to-right unit by the
+  engine as well, so the minus stands on its left (−٥, never ٥−) – **engine**. Only if a mixed line still comes out
   wrong: `<bdi>…</bdi>` or `dir="ltr"` on that one element (wrap.py ignores both). A table with the class `os5-sw` that is
   **no** place-value table (angle types, percent) gets `dir="rtl"` – the digit tables run left to right by themselves.
 - Arrows: "back" is **→** and "next/forward" is **←** in a right-to-left book (Start: «ابدأ بالفصل 1.1 ←»).

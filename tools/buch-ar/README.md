@@ -23,6 +23,17 @@ The second right-to-left language of the books after Dari: package AR0 builds on
 - **Formulas left to right with Latin letters** as in the German book (the Mashreq books write some right to left with
   س، ص – KaTeX cannot, the widgets draw Latin letters, and the pupils sit in German lessons). × instead of a "·" next to a
   digit (a dot between Arabic-Indic digits reads like ٠), ÷ for a division.
+- **Signed numbers as plain text** (ar-engine, 01.01.2027): «الأصفار: −2، 1», «الخطأ −0,9167», «مضروبًا في −2» – after an
+  Arabic word the bidi algorithm makes the digits Arabic numbers and sets the minus on their right («٢−»). `js/buch-ar.js`
+  (`isolate`, for every widget string and once for the chapter text) gives such a number its own left-to-right unit, so it
+  reads «−٢» as in the formulas, the minus on the left: in HTML an isolate U+2066 … U+2069, in the text of an SVG `<text>`
+  (isolates tear its digits apart in Chrome) U+200E before the minus and U+200F after the number, on a canvas an isolate
+  and, when the label starts with an Arabic word, a right-to-left isolate around the whole label (a widget's canvas runs
+  left to right). Only a sign: not after a digit, a Latin letter or a bracket (5−2, x-2 are differences), not next to
+  `$…$`, not after an Arabic letter except the one-letter words و ف ب ل ك (so «الكربون-14», «اليود-131» keep their
+  hyphen), and not after a Latin letter as the last strong letter («x = −2» is already right, an isolate would split it).
+  A number in a list keeps its place («−٢، ١» reads from the right). TeX and attributes (`d=`, `points=`) are never touched.
+  In the chapter text `$-2$` stays the rule; the engine catches the raw ones that are left.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).
@@ -43,8 +54,9 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   formulas (`.katex`), widgets (`[data-widget]`, their Arabic sentences `unicode-bidi: plaintext`), the digit tables
   (`.os5-sw`, `.os5-calc`, `.os5-magic`, `.g5-div`) and code stay left to right. No letter-spacing.
 - **Engine:** `js/buch-ar.js` (`window.BuchAR`), the copy of `js/buch-prs.js` with the Arabic shared words: points
-  `P(2; 5)`, × between numbers in a calculation, isolates around plain-text calculations, `30 %` → `30٪`, U+202F → U+00A0,
-  the Arabic-Indic digits through the FontFace API and 'Arabic Ziffern' in front of system fonts, canvas redraw.
+  `P(2; 5)`, × between numbers in a calculation, isolates around plain-text calculations and signed numbers, `30 %` →
+  `30٪`, U+202F → U+00A0, the Arabic-Indic digits through the FontFace API and 'Arabic Ziffern' in front of system
+  fonts, canvas redraw.
 - **`js/buch.js`:** `Buch.lang` = … `| 'ar'`, `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs, ar)`, the **twelfth**
   word (the `zh-pilot` branch: zh takes the next free slot when it is merged); `MATH_OPTS.preProcess` × next to a digit;
   level names; abjad letters for data-abc; the arrows turn round (`RTL`).
@@ -118,7 +130,7 @@ What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, 
 - A widget line that starts with a formula runs left to right – the blocks put U+200F in front by hand; a general rule in
   the engine would be cleaner.
 - Long inline formulas inside widget sentences break at 390 px and read in pieces in a right-to-left line (no nowrap there).
-- A raw negative number written by a widget ("−2") shows as «٢−»; the chapter text uses `$-2$`.
+- ~~A raw negative number written by a widget ("−2") shows as «٢−»~~ – done (ar-engine, 01.01.2027), see Decisions.
 - The subscript ٠ (x₀, H₀) looks like a dot – accepted (Arabic books write س٠), or Latin digits in subscripts.
 - `30\,\%` in TeX keeps the Latin % (the text writes ٪).
 - The QA pass did not reach all books: raw negative numbers in the text and number groups with plain spaces may be left in GY 9+ and the upper grades.

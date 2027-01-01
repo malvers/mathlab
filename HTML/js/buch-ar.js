@@ -101,20 +101,80 @@
     // both are bidi class CS) - only here, at the end: the module rules still see the German string as it was written
     // and a percent sign the German way ("30 %") becomes the Arabic one right after the number (٣٠٪, U+066A) - with a space a
     // sign in a right-to-left line jumps to the other side of the number
-    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d)[ \u00a0\u202f]?%/g, '$1\u066a']];
+    // (also right after an isolate or a mark around a number: "⁦−30⁩ %" → "⁦−30⁩٪", the sign outside, where it stands after
+    // every other number of the line)
+    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
 
     // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □, ☐) joined by operators
     const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□☐])';
     const CALC = new RegExp('(?<![\\d\\u2066])' + OPND + '(?:[ \\u00a0]?[-+−×÷=<>≈≤≥·:][ \\u00a0]?' + OPND + ')+', 'g');
     const ARABIC = /[\u0600-\u06FF]/;
-    function isolate(s) {
-        if (!ARABIC.test(s)) return s;
-        return s.split(/(\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/).map((part, i) =>
-            i % 2 ? part : part.replace(CALC, m => {
+    // a signed number written as plain text ("Nullstellen: −2, 1", "Fehler −0,9167", "مضروبًا في −2"): after an Arabic
+    // word the bidi algorithm makes its digits Arabic numbers and puts the minus on their right (٢−); as one left-to-right
+    // unit it reads −٢, as in the formulas. Only a minus that is a sign: not after a digit, a Latin letter, a bracket or a
+    // decimal mark (5−2, x-2, (a)−1 are differences, 2026-12 a date), not at a "$" (a piece of a sentence around TeX), and
+    // after an Arabic letter only after the one-letter words و ف ب ل ك («و−0,5»; «الكربون-14» is a name with a hyphen).
+    // A letter right after the number belongs to it («−2x» is a term: −٢x, not x−٢).
+    const SIGNED = /(?<![\dA-Za-zÄÖÜäöüß)\]}\u2069,.$])[-−]\d+(?:[\u00a0\u202f]\d{3})*(?:,\d+)?(?:[a-z][²³]?(?![A-Za-z]))?(?![\d\u00a0\u202f,.]*\$)/g;
+    const AR_LETTER = /[\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06FA-\u06FF\u0750-\u077F]/;
+    // the strong letters for the look-back: left to right (Latin, Greek, Cyrillic, U+200E) and Arabic (U+200F, U+061C)
+    const STRONG_L = /[A-Za-zÄÖÜäöüß\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u200E]/;
+    const STRONG_R = /[\u061B\u061C\u061F\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06FA-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200F]/;
+    const lastStrong = s => { for (let i = s.length - 1; i >= 0; i--) { if (STRONG_R.test(s[i])) return 'R'; if (STRONG_L.test(s[i])) return 'L'; } return null; };
+    const firstStrong = s => { for (let i = 0; i < s.length; i++) { if (STRONG_R.test(s[i])) return 'R'; if (STRONG_L.test(s[i])) return 'L'; } return null; };
+    // where the string is going: 'h' HTML (isolates), 's' the text of an SVG <text> (Chrome tears the digits of an
+    // isolate apart there - README round 2 - so U+200E before the minus and U+200F after the number: the minus joins
+    // the digits, a number after it stays an Arabic number of the sentence), 'c' a canvas (isolates; the canvas line of
+    // a widget runs left to right, so a label that starts with an Arabic word gets a right-to-left isolate around it,
+    // as unicode-bidi: plaintext gives its HTML sentence). Set by tr() for one string; the tags html() parks are in PARKED.
+    let MODE = 'h', PARKED = null;
+    const SVG_TEXT_OPEN = /^<(?:text|tspan|textPath)\b/i, SVG_TEXT_CLOSE = /^<\/(?:text|tspan|textPath)\s*>/i;
+    // a new line or box of its own: the look-back starts again
+    const BLOCK = /^<\/?(?:p|div|li|ul|ol|td|th|tr|table|h[1-6]|dd|dt|dl|figcaption|caption|label|button|output|legend|summary|text|br)\b/i;
+    // prev0: the strong direction of the text before s ('L', 'R', null) when s is one text node of the chapter
+    function signed(seg, prev, svg, tex0, tex1) {
+        return seg.replace(SIGNED, (m, off) => {
+            if ((off === 0 && tex0) || (off + m.length === seg.length && tex1)) return m;      // right at a formula: its own
+            if (AR_LETTER.test(seg[off - 1] || '') && !(/[وفبلك]/.test(seg[off - 1]) && !AR_LETTER.test(seg[off - 2] || ''))) return m;
+            const before = lastStrong(seg.slice(0, off)) || prev;
+            if (before === 'L') return m;
+            if (!svg) return '\u2066' + m + '\u2069';
+            // a label that starts with the number keeps its right-to-left direction (a first U+200E would turn it round)
+            return (before === null && firstStrong(seg.slice(off)) === 'R' ? '\u200f' : '') + '\u200e' + m + '\u200f';
+        });
+    }
+    function isolate(s, prev0) {
+        const ctx = prev0 !== undefined;
+        if (!ARABIC.test(s) && !(ctx && prev0 !== 'L')) return s;
+        const onlySigned = !ARABIC.test(s);                // a text node of the chapter with a number only ("<b>−3</b>")
+        let prev = ctx ? prev0 : null, svg = MODE === 's' ? 1 : 0, marked = false;
+        const parts = s.split(/(\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/);
+        const out = parts.map((part, i) => {
+            if (i % 2) {
+                // a tag: SVG text opens or closes, a block starts the look-back again; TeX, labels and isolates are neutral
+                const tag = part[0] === '<' ? part : part[0] === '\u0001' && PARKED ? PARKED[+part.slice(1, -1)] || '' : '';
+                if (SVG_TEXT_OPEN.test(tag)) svg++; else if (SVG_TEXT_CLOSE.test(tag) && svg > 0) svg--;
+                if (BLOCK.test(tag)) prev = null;
+                return part;
+            }
+            if (!onlySigned) part = part.replace(CALC, m => {
                 if (!/[-+−×÷=<>≈≤≥·:]/.test(m.replace(/^[-−]/, ''))) return m;
                 const end = (/[,.\u00a0\u202f]+$/.exec(m) || [''])[0];          // a full stop or comma after it belongs to the sentence
                 return '\u2066' + m.slice(0, m.length - end.length) + '\u2069' + end;
-            })).join('');
+            });
+            // the signed numbers outside the calculations just isolated
+            const tex0 = i > 0 && parts[i - 1][0] === '$', tex1 = i + 1 < parts.length && parts[i + 1][0] === '$';
+            part = part.split(/(\u2066[^\u2069]*\u2069)/).map((seg, j, a) => {
+                if (j % 2) return seg;
+                const v = /[-−]\d/.test(seg) ? signed(seg, prev, svg > 0, tex0 && j === 0, tex1 && j === a.length - 1) : seg;
+                if (v !== seg) marked = true;
+                prev = lastStrong(seg) || prev;
+                return v;
+            }).join('');
+            return part;
+        }).join('');
+        // a canvas: a label with a marked number that starts with an Arabic word runs right to left as a whole
+        return MODE === 'c' && marked && firstStrong(s) === 'R' ? '\u2067' + out + '\u2069' : out;
     }
     // the chapter text itself (not written by a widget): the same isolates, once, when the page is read; never inside
     // a widget, a formula, a <bdi> or an element that already says dir="ltr"
@@ -123,8 +183,24 @@
             n.parentElement && !n.parentElement.closest('[data-widget], .katex, script, style, bdi, [dir="ltr"], pre, code, textarea')
                 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
         const todo = [];
-        for (let n; (n = tw.nextNode());) if (ARABIC.test(n.data) && /\d/.test(n.data)) todo.push(n);
-        todo.forEach(n => { const v = isolate(n.data); if (v !== n.data) n.data = v; });
+        for (let n; (n = tw.nextNode());) if ((ARABIC.test(n.data) && /\d/.test(n.data)) || SIGNED1.test(n.data)) todo.push(n);
+        todo.forEach(n => {
+            // a signed number: the strong letters before it in its block decide (a raw "−3" in "<b>−3</b>" or in a cell
+            // of a right-to-left table shows «٣−» just as well); a label of an SVG figure gets the marks, no isolates
+            const ctx = SIGNED1.test(n.data) ? before(n) : undefined;
+            MODE = n.parentElement.closest('text') ? 's' : 'h';
+            try { const v = isolate(n.data, ctx); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
+        });
+    }
+    const SIGNED1 = new RegExp(SIGNED.source);
+    // the strong direction of the text before node n in its block (TeX not rendered yet: $…$ is neutral, a formula)
+    function before(n) {
+        const blk = n.parentElement.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, figcaption, caption, summary, label, text, div') || n.parentElement;
+        const tw = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, { acceptNode: t =>
+            t.parentElement && !t.parentElement.closest('.katex, script, style, bdi, [dir="ltr"], math') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+        let s = '';
+        for (let t; (t = tw.nextNode()) && t !== n;) s += t.data;
+        return lastStrong(s.replace(/\$[^$]*\$/g, ' ').replace(/\u2066[^\u2069]*\u2069/g, ' '));
     }
     if (typeof NodeFilter === 'undefined' || !document.createTreeWalker) { /* tools/buch-en/check.mjs reads the rules only */ }
     else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
@@ -187,7 +263,8 @@
         s = run(s, RULES);
         const tags = [];
         s = s.replace(TAG, t => '\u0001' + (tags.push(t) - 1) + '\u0002');
-        s = run(pieces(s), POST);
+        PARKED = tags;
+        try { s = run(pieces(s), POST); } finally { PARKED = null; }
         s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => done[+i]);
         // whole labels: the text between two tags, and the words in title, aria-label, placeholder, alt
         return s.split(SPLIT).map(part => {
@@ -201,7 +278,8 @@
     const THOU = /^\s*[-−]?\d{1,3}(?:\.\d{3})+(?:,\d+)?\s*(?:€|%)?\s*$/;
     const thou = s => s.length < 40 ? s.replace(/\.(?=\d{3}(?!\d))/g, '\u00a0') : s;
     // remembered: a widget draws the same labels again and again
-    const memo = { p: new Map(), h: new Map() };
+    // (one map per kind: 'h' HTML, 'p' plain text, 'hs' / 's' the same written into an SVG <text>, 'c' a canvas label)
+    const memo = { p: new Map(), h: new Map(), hs: new Map(), s: new Map(), c: new Map() };
     function tr(s, kind) {
         // a bare number with German thousands dots, as the money sliders write it with toLocaleString('de-DE')
         // ("5.000", "10.000 €", "2.400,50 €"), gets a no-break space U+00A0 (5 000; bidi class CS, so the groups keep their
@@ -213,11 +291,12 @@
         if (dirty) compile();
         // a very long string (OS 5 1.3: the picture of 12 by 12 tiles is longer than 20 000 characters): only the labels
         // in its tags - title, aria-label, placeholder, alt - go through the words, the full pass would cost too much
-        if (s.length > 20000) return kind === 'h' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
+        if (s.length > 20000) return kind === 'h' || kind === 'hs' ? s.replace(/<[A-Za-z][^>]*>/g, t => t.replace(ATTR, (all, a, v, b) => a + plain(v) + b)) : s;
         const m = memo[kind];
         let r = m.get(s);
         if (r === undefined) {
-            r = kind === 'h' ? html(s) : plain(s);
+            MODE = kind === 'hs' || kind === 's' ? 's' : kind === 'c' ? 'c' : 'h';
+            try { r = kind === 'h' || kind === 'hs' ? html(s) : plain(s); } finally { MODE = 'h'; }
             if (m.size > 5000) m.clear();
             m.set(s, r);
             if (DEBUG && /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?)\b/.test(r.replace(/<[^>]*>/g, ' ').replace(/\$[^$]*\$/g, ' '))) {
@@ -235,10 +314,13 @@
     window.BuchAR = { tr: s => tr(s, 'h'), plain: s => tr(s, 'p'), add, dicts: DICTS };
 
     // ---------- where the widgets write ----------
+    // the text of an SVG <text> (or <tspan>) gets no isolates (see isolate)
+    const SVGT = typeof SVGTextContentElement !== 'undefined' ? SVGTextContentElement : null;
+    const inSvgText = el => !!SVGT && (el instanceof SVGT || (el instanceof Element && el.parentNode instanceof SVGT));
     function hookSetter(proto, prop, kind) {
         const d = Object.getOwnPropertyDescriptor(proto, prop);
         if (!d || !d.set) return;
-        Object.defineProperty(proto, prop, Object.assign({}, d, { set(v) { d.set.call(this, tr(v, kind)); } }));
+        Object.defineProperty(proto, prop, Object.assign({}, d, { set(v) { d.set.call(this, tr(v, inSvgText(this) ? (kind === 'h' ? 'hs' : 's') : kind)); } }));
     }
     hookSetter(Element.prototype, 'innerHTML', 'h');
     hookSetter(Node.prototype, 'textContent', 'p');
@@ -247,7 +329,7 @@
     hookSetter(HTMLInputElement.prototype, 'placeholder', 'p');
     hookSetter(HTMLTextAreaElement.prototype, 'placeholder', 'p');
     const insertHTML = Element.prototype.insertAdjacentHTML;
-    Element.prototype.insertAdjacentHTML = function (pos, s) { return insertHTML.call(this, pos, tr(s, 'h')); };
+    Element.prototype.insertAdjacentHTML = function (pos, s) { return insertHTML.call(this, pos, tr(s, inSvgText(this) && /^(?:afterbegin|beforeend)$/i.test(pos) ? 'hs' : 'h')); };
     const setAttr = Element.prototype.setAttribute;
     const TEXT_ATTR = { title: 1, 'aria-label': 1, placeholder: 1, alt: 1 };
     Element.prototype.setAttribute = function (name, v) { return setAttr.call(this, name, TEXT_ATTR[name] ? tr(String(v), 'p') : v); };
@@ -354,7 +436,7 @@
     }
 
     // canvas: labels drawn by the widgets; numbers keep their decimal comma (unlike the English editions)
-    const canvas = s => typeof s === 'string' ? tr(s, 'p') : s;
+    const canvas = s => typeof s === 'string' ? tr(s, 'c') : s;
     // A canvas keeps what it drew: a label drawn before its Vazirmatn face had loaded stays in the fallback face, with
     // Latin digits (B.Plot's axis numbers, now and then on a first visit). So the first time a font draws digits or Arabic
     // letters while it is not loaded yet, it is loaded and the page then gets one 'resize' - B.Plot and the other canvas
