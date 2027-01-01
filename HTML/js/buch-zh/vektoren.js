@@ -42,7 +42,7 @@ window.BuchZH && BuchZH.add('vektoren', {
         'Punkt über E': '平面上方的点', 'Ursprung': '原点', 'Punkt unter E': '平面下方的点', 'Punkt in E': '平面内的点',
         'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '常数 $d$（$\\vec{n} \\cdot \\vec{x} = d$）', 'Konstante $d$ in $\\vec{n} \\cdot \\vec{x} = d$': '常数 $d$（$\\vec{n} \\cdot \\vec{x} = d$）',
         // kreuzprodukt (FOS 12, 1.3): presets and the area switch (Vektorprodukt = 向量积)
-        'zwei Vektoren': '两个向量', 'Dachfläche': '屋顶', 'in der x-y-Ebene': '在 xy 平面内', 'Dreieck': '三角形', 'Parallelogramm': '平行四边形',
+        'zwei Vektoren': '两个向量', 'Dachfläche': '屋顶', 'in der x-y-Ebene': '在 xy 平面内', 'Dreieck': '三角形', 
         'Welche Fläche?': '哪种图形？',
         // kreuzprodukt (FOS 12, 1.3): the area switch
         'Flächeneinheiten': '面积单位',
@@ -53,19 +53,12 @@ window.BuchZH && BuchZH.add('vektoren', {
         // book zh-5 mathe13lk-zh:
         // gerade3d, ebene3d (wp1-1, wp1-2): Stützpunkt = 定点, Richtungsvektor = 方向向量, Spannvektor = 方向向量 (of a plane), Punktprobe = 代入检验,
         // Spurpunkt = 迹点 S (the letters stay), Koordinatenform = 坐标方程
-        'Parameter $t$': '参数 $t$', 'keine': '无', 'Ebene und Normalenvektor': '平面与法向量', 'Liegt der Punkt in E?': '点在 E 上吗？',
-        'Gerade schneidet Ebene': '直线与平面相交',
         // geradenlage (wp1-2): identisch = 重合, schneidend = 相交, windschief = 异面
-        'identisch': '重合', 'schneidend': '相交', 'windschief': '异面',
         // pyramide (wp1-3): Grundfläche = 底面积 G, Mantel = 侧面积 M, Oberfläche = 表面积 O, Spitze = 顶点 S
-        'Pyramide': '棱锥', 'Prisma (schief möglich)': '棱柱（可以是斜棱柱）', 'Körper': '几何体', 'Grundkante $a$': '底棱长 $a$',
-        'Höhe $h$': '高 $h$', 'Verschiebung der Spitze in $x$': '顶点沿 $x$ 方向的平移',
         // lot3d (wp1-3): Lotgerade = 垂线, Lotfußpunkt = 垂足, Spiegelpunkt = 对称点
         'Spiegelpunkt P′ zeigen': '显示对称点 P′',
         'Der Normalenvektor darf nicht der Nullvektor sein.': '法向量不能是零向量。',
         // lot3d (wp1-3): the examples and the slider
-        'Punkt über E': 'E 上方的点', 'Ursprung': '原点', 'Punkt unter E': 'E 下方的点', 'Punkt in E': 'E 上的点',
-        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ 中的常数 $d$',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -149,41 +142,14 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['$ so hoch wie vorn.', '$ 倍。'],
         // book zh-5 mathe13lk-zh:
         // gerade3d (wp1-1)
-        ['Der Richtungsvektor darf nicht der Nullvektor sein.', '方向向量不能是零向量。'],
-        ['Alle Zeilen liefern $t = ', '三行都给出 $t = '], ['$, also <b>$Q \\in g$</b>.', '$，所以 <b>$Q \\in g$</b>。'],
-        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', '三行给出的 $t$ 值不同，所以 <b>$Q \\notin g$</b>。'],
-        ['Spurpunkte: ', '迹点：'],
         // ebene3d (wp1-1, wp1-2)
-        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ 和 $\\vec{v}$ 平行，它们确定不了一个平面。'],
-        ['Normalenvektor $\\vec{n} = ', '法向量 $\\vec{n} = '], ['$ · Koordinatenform: $', '$ · 坐标方程：$'],
-        ['Spurpunkte mit den Achsen: ', '与坐标轴的交点（迹点）：'], ['Punktprobe: $', '代入检验：$'], ['$: <b>$Q$ liegt in $E$</b>.', '$：<b>$Q$ 在 $E$ 上</b>。'],
-        ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$：<b>$Q$ 不在 $E$ 上</b>。距离 $\\approx '],
-        [': Die Gerade ist parallel zur Ebene ', '：直线与平面平行'], ['und liegt in ihr.', '，并且在平面内。'], ['und schneidet sie nicht.', '，并且与平面不相交。'],
-        ['Einsetzen von $g$ in $E$: $t = ', '把 $g$ 代入 $E$：$t = '], ['$, Schnittpunkt $S(', '$，交点 $S('], [' · Schnittwinkel: $', ' · 夹角：$'],
         // geradenlage (wp1-2)
-        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', '方向向量不能是零向量。'],
-        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', '两个方向向量平行（$\\vec{v} = '],
-        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', '定点 $Q$ 在 $g$ 上：<b>重合</b>。'],
-        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', '定点 $Q$ 不在 $g$ 上：<b>平行</b>（不重合）。'],
-        ['Nicht parallel. Gleichsetzen ergibt $t = ', '不平行。联立方程得 $t = '],
-        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
-        '不平行，并且方程组无解：<b>异面</b>。最短距离（红色虚线）$\\approx '],
         // pyramide (wp1-3)
-        ['Grundfläche $G = ', '底面积 $G = '], ['$, Spitze $S(', '$，顶点 $S('], ['$, Höhe $h = ', '$，高 $h = '], ['$ (rot)', '$（红色）'],
-        ['Volumen $V = ', '体积 $V = '], ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · 侧面积（4 个三角形，每个为 $\\tfrac12 |\\vec{a} \\times \\vec{b}|$）$\\approx '],
-        ['Oberfläche $O = G + M \\approx ', '表面积 $O = G + M \\approx '],
-        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · 把顶点水平移动，体积不变，侧面积却会变。'],
-        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$，顶面的平移 $\\vec{w} = '],
-        ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$（祖暅原理：斜棱柱也一样）· 侧面积（4 个平行四边形，每个为 $|\\vec{a} \\times \\vec{w}|$）$\\approx '],
-        ['Oberfläche $O = 2G + M \\approx ', '表面积 $O = 2G + M \\approx '],
         // lot3d (wp1-3)
-        ['$l$ in $E$ einsetzen: $', '把 $l$ 代入 $E$：$'],
         ['Spiegelpunkt: $t$ verdoppeln, $', '对称点：把 $t$ 加倍，$'], ['Abstand: $|\\vec{PF}| = ', '距离：$|\\vec{PF}| = '],
         // lot3d (wp1-3): the rule "$.</p>" → "$。</p>" of zh0 runs before the pieces, so the sentence ends with "。"
-        ['$ · Lotfußpunkt $F(', '$ · 垂足 $F('], ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$。', '$t = 0$：点 $P$ 本身就在平面上，它的距离为 $0$。'],
-        ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · 不用垂足：$\\dfrac{|'],
+        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$。', '$t = 0$：点 $P$ 本身就在平面上，它的距离为 $0$。'],
         ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', '对称点：把 $t$ 加倍，$\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$，所以 $P\'('],
-        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · 垂线 $l\\colon \\vec{x} = '],
     ],
     rule: [
         // zh0: notation of the module, for every book

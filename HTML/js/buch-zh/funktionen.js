@@ -100,9 +100,7 @@ window.BuchZH && BuchZH.add('funktionen', {
         // parabelschar (the cases and reasons are zh0 helpers)
         'Funktionenschar': '函数族', 'Parameter': '参数', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': '一族抛物线，其中一条被突出显示',
         // ganzrational: Vielfachheit = 重数 of a zero, einfach / doppelt … = 一重 / 二重 …
-        'Faktor $a$': '系数 $a$', 'Vielfachheit größer': '重数加 1', 'Vielfachheit kleiner': '重数减 1', 'Vielfachheit': '重数',
-        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': '在 $x$ 轴上拖动零点。重数为 0 时去掉这个一次因式。',
-        'Ganzrationale Funktion mit verschiebbaren Nullstellen': '零点可以移动的多项式函数',
+        'Faktor $a$': '系数 $a$', 
         'einfach': '一重', 'doppelt': '二重', 'dreifach': '三重', 'vierfach': '四重', 'fünffach': '五重', 'sechsfach': '六重',
         'siebenfach': '七重', 'achtfach': '八重', 'neunfach': '九重',
     },
@@ -178,14 +176,8 @@ window.BuchZH && BuchZH.add('funktionen', {
         // parabelschar: the vertex; "für $a = …$" is a rule below
         ['Nullstellen: $', '零点：$'], ['$ · keine Nullstelle', '$ · 没有零点'], [' · Scheitel $(', ' · 顶点 $('],
         // ganzrational
-        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', '变号，图象<b>穿过</b> $x$ 轴'],
-        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', '变号，图象<b>平缓地</b>穿过 $x$ 轴（鞍点）'],
-        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', '不变号，图象与 $x$ 轴<b>相切</b>'],
-        ['$ · Grad $', '$ · 次数 $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', '当 $x \\to +\\infty$ 时 $f(x) \\to '],
+        ['Für $x \\to +\\infty$ geht $f(x) \\to ', '当 $x \\to +\\infty$ 时 $f(x) \\to '],
         ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$，当 $x \\to -\\infty$ 时 $f(x) \\to '],
-        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', '只由最高次项决定：$'],
-        ['$: einfach → ', '$：一重 → '], ['$: doppelt → ', '$：二重 → '], ['$: dreifach → ', '$：三重 → '], ['$: vierfach → ', '$：四重 → '],
-        ['$: fünffach → ', '$：五重 → '], ['$: sechsfach → ', '$：六重 → '], ['$: siebenfach → ', '$：七重 → '], ['$: achtfach → ', '$：八重 → '], ['$: neunfach → ', '$：九重 → '],
         // parabelschar: the piece of "… für $a = 2$ · " for check.mjs (the sentence has its rule)
         ['$ für $', '$，$'],
         // ganzrational: the aria-label inside the button string (check.mjs reads it as a piece)
