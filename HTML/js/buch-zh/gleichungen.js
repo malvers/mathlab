@@ -43,5 +43,8 @@ window.BuchZH && BuchZH.add('gleichungen', {
         // koerper: the volume, the lateral area M and the surface area O get their Chinese names in front (the letters stay,
         // as in the chapter text: 侧面积 M, 表面积 O)
         [/^\$V = /, () => '体积 $V = '], [/<br>\$M = (?=2\\pi r h)/g, () => '<br>侧面积 $M = '], [/<br>\$O = /g, () => '<br>表面积 $O = '],
+        // book zh-6 mathefos11-zh:
+        // binom: the full stop after the last formula "… hier $2 \cdot 3 = 6$." (after the number rule: \cdot → \times)
+        [/(Rechtecke, hier \$[^$]*)\$\./g, '$1$。'],
     ]
 });
