@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 13 LK · 第 W1.3 章 · 距离、棱柱与棱锥 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="点到平面、直线到平面、平面到平面的距离，表面积与体积。第 W1.3 章，互动教科书《数学 · Berufliches Gymnasium 13 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 W1.3 章 · 限定选修 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 W1.3 章 · 限定选修 1 · 2月</p>
+            <h1>距离、棱柱与棱锥</h1>
+            <p class="b-hero-lead">一盏灯离倾斜的屋面有多远？一个底面倾斜地放在空间中的棱锥有多高？一座玻璃金字塔需要多少玻璃，里面有多少空气？用<b>垂足</b>和<b>黑塞法线式</b>，你可以计算点、直线和平面到平面的距离；用向量积，可以计算只用坐标给出顶点的立体的<b>表面积</b>和<b>体积</b>。</p>
+            <div class="b-chips"><span class="b-chip">7 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">真正的三维</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>求一个点在平面上的<b>垂足</b></li>
+                <li>计算点到平面、直线到平面和平面到平面的<b>距离</b></li>
+                <li>用向量积计算棱柱和棱锥的<b>表面积</b></li>
+                <li>由底面积和高求<b>体积</b>，包括高是到一个倾斜平面的距离的情况</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="距离"><p class="b-q-text">原点到 $2x + y + 2z = 6$ 的距离是多少？（第 W1.1 章的黑塞法线式）</p><div class="b-sol"><p>$\tfrac{6}{3} = 2$</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="V ="><p class="b-q-text">底面积为 16、高为 6 的棱锥的体积是多少？</p><div class="b-sol"><p>$\tfrac13 \times 16 \times 6 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="长度"><p class="b-q-text">$(0, 3, 4)$ 的长度是多少？</p><div class="b-sol"><p>5</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">屋顶下的灯</div>
+            <div class="b-text"><p>一盏灯挂在点 $P(4, 3, 2)$⁠，屋面在 $2x + y + 2z = 6$ 内。</p>
+                <ul><li>屋面上哪一点离灯最近？最短的连线指向哪个方向？</li><li>到那里有多远？找出两种方法。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">玻璃金字塔</div>
+            <div class="b-text"><p>一个棱锥的底面是 4 m × 4 m 的正方形，高 4 m。</p>
+                <ul><li>四个侧面需要多少玻璃？</li><li>把顶点向旁边移动，玻璃的用量会变吗？体积呢？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="到平面的距离" data-toc-k="1" data-toc-short="1 距离">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>点、直线与平面到平面的距离</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>两点之间的距离就是连接它们的向量的长度。难一些的问题是：一个点 $P$ 到一个平面有多远？平面上有无穷多个点。最近的是<b>垂足</b> $F$⁠，因为最短的连线垂直于平面，也就是沿着法向量的方向。</p></div></div>
+            <div class="b-text"><p>作出经过 $P$⁠、方向向量为 $\vec n$ 的<b>垂线</b>，求它与平面的交点。交点对应的参数 $t$ 同时也给出了距离：$d = |t| \cdot |\vec n|$⁠。把计算合并起来，就得到一个根本不需要垂足的公式。绝对值里面的式子的符号还能说明点在平面的哪一侧。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 距离</div>
+                <div class="b-text">
+                    <p><b>点到点：</b>$d(P, Q) = |\vec{PQ}| = \sqrt{(q_1 - p_1)^2 + (q_2 - p_2)^2 + (q_3 - p_3)^2}$</p>
+                    <p>$P$ 在 $E\colon \vec n \cdot \vec x = d$ 上的<b>垂足</b>：把垂线 $\vec x = \vec p + t \cdot \vec n$ 代入 $E$⁠，求出 $t$⁠，再算出 $F$⁠。</p>
+                    <p><b>距离公式：</b>$d(P, E) = \dfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$ · $\vec n \cdot \vec p - d$ 的符号相同：在平面的同一侧。</p>
+                    <p><b>直线与平面</b>平行（$\vec u \cdot \vec n = 0$⁠，定点 $A$ 不在 $E$ 内）：$d(g, E) = d(A, E)$⁠。<b>平面与平面</b>平行：取其中一个平面上任意一点到另一个平面的距离。如果它们相交，距离为 0。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>黑塞法线式</b>（第 W1.1 章）：把坐标方程除以 $|\vec n|$⁠，即 $\tfrac{1}{|\vec n|}(\vec n \cdot \vec x - d) = 0$⁠，代入一个点就直接得到它的带符号的距离。</p>
+            <p class="b-note"><b>平行平面</b>，法向量 $\vec n$ 相同：$d = \tfrac{|d_1 - d_2|}{|\vec n|}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 点与点之间的距离</div>
+        <p class="b-help" style="margin:0 0 12px">两个点、连接它们的向量、向量的长度以及中点。拖动可以旋转坐标系。</p>
+        <div data-widget="raum3d" data-mode="punkte"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 到平面的垂线</div>
+        <p class="b-help" style="margin:0 0 12px">输入平面和点：组件作出垂线，求出垂足 $F$⁠，并用两种方法求出距离。利用垂足，你还可以作出 $P$ 关于平面的对称点：$\vec{OP'} = \vec{OP} + 2\,\vec{PF}$⁠。</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 两个点</div>
+            <div class="b-text"><p>$A(2, -1, 3)$ 和 $B(4, 1, 4)$ 相距多远？线段的中点在哪里？</p></div>
+            <div class="b-sol"><p>解：$\vec{AB} = (2, 2, 1)$⁠，$|\vec{AB}| = \sqrt{4 + 4 + 1} = 3$⁠。</p>
+                <p><span class="b-res">$d = 3$⁠，$M(3, 0, 3.5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 垂足与距离</div>
+            <div class="b-text"><p>求 $P(4, 3, 2)$ 在 $E\colon 2x + y + 2z = 6$ 上的垂足和 $P$ 到 $E$ 的距离。</p></div>
+            <div class="b-sol"><p>解：把垂线 $(4 + 2t, 3 + t, 2 + 2t)$ 代入 $E$⁠：$15 + 9t = 6$⁠，$t = -1$⁠，所以 $F(2, 2, 0)$⁠。</p>
+                <p><span class="b-res">$d = |t| \cdot |\vec n| = 3$</span>。用公式检验：$\tfrac{|15 - 6|}{3} = 3$ ✔</p></div>
+        </div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 与平面平行的直线</div>
+            <div class="b-text"><p>证明 $g\colon \vec x = (1, 1, 4) + t \cdot (1, 0, -1)$ 与 $E\colon 2x + y + 2z = 6$ 平行，并求出它们之间的距离。</p></div>
+            <div class="b-sol"><p>解：$(1, 0, -1) \cdot (2, 1, 2) = 2 - 2 = 0$⁠，而且 $A(1, 1, 4)$ 不在 $E$ 内（$2 + 1 + 8 = 11 \ne 6$⁠）：平行。</p>
+                <p><span class="b-res">$d(g, E) = \tfrac{|11 - 6|}{3} = \tfrac53$</span></p></div>
+        </div>
+        <div class="b-box">
+            <div class="b-box-title">先看位置关系，再求距离</div>
+            <div class="b-text"><p>如果直线与平面或者两个平面相交，距离就是 0。所以一定要先检验 $\vec u \cdot \vec n$⁠，或者检验两个法向量是否平行。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求距离：a) $(1, 2, 3)$ 与 $(3, 4, 4)$ &nbsp; b) $(2, 3, 6)$ 到原点。</p></div>
+            <div class="b-sol"><p>a) $\sqrt{4 + 4 + 1} = 3$ &nbsp; b) $\sqrt{49} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用距离公式计算：a) $O$ 到 $2x + y + 2z = 6$ &nbsp; b) $(1, 1, 1)$ 到 $2x - y + 2z = 9$⁠。</p></div>
+            <div class="b-sol"><p>a) $\tfrac{6}{3} = 2$ &nbsp; b) $\tfrac{|3 - 9|}{3} = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>平面 $2x + y + 2z = 9$ 上哪一点离原点最近？</p></div>
+            <div class="b-sol"><p>垂线 $t \cdot (2, 1, 2)$⁠：$9t = 9$⁠，$t = 1$⁠：$F(2, 1, 2)$⁠，距离为 3。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>平行平面 $2x + y + 2z = 3$ 与 $2x + y + 2z = 12$ 相距多远？</p></div>
+            <div class="b-sol"><p>$\tfrac{|12 - 3|}{3} = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求平行平面 $x - 2y + 2z = 1$ 与 $x - 2y + 2z = 13$ 之间的距离，以及 $g\colon \vec x = (0, 0, 2) + t \cdot (2, 1, 0)$ 到第一个平面的距离。</p></div>
+            <div class="b-sol"><p>两平面：$\tfrac{|13 - 1|}{3} = 4$⁠。直线：$(2, 1, 0) \cdot (1, -2, 2) = 0$⁠，平行；$A(0, 0, 2)$⁠：$\tfrac{|4 - 1|}{3} = 1$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z$ 轴上哪些点到 $E\colon 2x + y + 2z = 6$ 的距离为 3？与原点相比，它们各在 $E$ 的哪一侧？</p></div>
+            <div class="b-sol"><p>$\tfrac{|2z - 6|}{3} = 3$⁠：$z = 7.5$ 或 $z = -1.5$⁠。$2z - 6$ 的符号：在 7.5 处为正（与 $O$ 在不同侧，$O$ 处为 −6），在 −1.5 处为负（与 $O$ 在同一侧）。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$P(4, 3, 2)$ 到 $2x + y + 2z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{|15 - 6|}{3}$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="d ="><p class="b-q-text">原点到 $2x + y + 2z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac63$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">过 $P$ 作平面 $E$ 的垂线，它的方向向量是……</p><div class="b-mc"><button>$E$ 的一个方向向量。</button><button>$E$ 的法向量。</button><button>$P$ 的位置向量。</button></div><div class="b-sol"><p>它垂直于 $E$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="棱柱与棱锥" data-toc-k="2" data-toc-short="2 立体">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>棱柱与棱锥的表面积和体积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>玻璃金字塔的底面为 $A(0, 0, 0)$⁠、$B(4, 0, 0)$⁠、$C(4, 4, 0)$⁠、$D(0, 4, 0)$⁠，顶点为 $S(2, 2, 4)$⁠。</p></div></div>
+            <div class="b-text"><p>每个侧面都是一个三角形。它的面积是由两条棱的向量张成的平行四边形面积的一半，即 $\tfrac12 |\vec{a} \times \vec{b}|$⁠。求体积只需要底面积和高，这在初中就学过了。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 用向量求面积和体积</div>
+                <div class="b-text">
+                    <p>由 $\vec{a}$⁠、$\vec{b}$ 张成的<b>平行四边形</b>：$A = |\vec{a} \times \vec{b}|$ · <b>三角形</b>：$A = \tfrac12 |\vec{a} \times \vec{b}|$</p>
+                    <p><b>表面积</b> = 所有面的面积之和。棱柱：2 × 底面积 + 侧面积（平行四边形）。棱锥：底面积 + 侧面积（三角形）。</p>
+                    <p><b>体积：</b>棱柱 $V = G \cdot h$⁠，棱锥 $V = \tfrac13 G \cdot h$⁠。高 $h$ 是顶点（或顶面）到底面所在平面的垂直距离，也就是像学习单元 1 那样求出的 $h = d(S, E_G)$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>祖暅原理（卡瓦列里原理）：</b>一个斜棱柱与底面积和高都相同的直棱柱体积相同。但表面积不同。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 棱锥与棱柱</div>
+        <p class="b-help" style="margin:0 0 12px">改变底棱长和高，并移动顶点。注意体积和侧面积怎样变化。</p>
+        <div data-widget="pyramide"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 玻璃金字塔</div>
+            <div class="b-text"><p>求顶点为 $S(2, 2, 4)$ 的棱锥的侧面积、表面积和体积。</p></div>
+            <div class="b-sol"><p>解：$\vec{AB} \times \vec{AS} = (4, 0, 0) \times (2, 2, 4) = (0, -16, 8)$⁠，三角形面积 $\tfrac12 \sqrt{320} \approx 8.94$⁠。侧面积 $4 \times 8.94 \approx 35.8$ m²。表面积 $\approx 51.8$ m²，体积 $\tfrac13 \times 16 \times 4 \approx 21.3$ m³。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 三棱锥</div>
+            <div class="b-text"><p>求顶点为 $A(0, 0, 0)$⁠、$B(4, 0, 0)$⁠、$C(0, 4, 0)$⁠、$D(0, 0, 4)$ 的棱锥的体积。</p></div>
+            <div class="b-sol"><p>解：底面 $ABC$ 在 $xy$ 平面内：$\tfrac12 \times 4 \times 4 = 8$⁠，高为 4。$V = \tfrac13 \times 8 \times 4 = \tfrac{32}{3} \approx 10.7$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求三角形 $A(1, 0, 0)$⁠、$B(0, 2, 0)$⁠、$C(0, 0, 2)$ 的面积。</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (-1, 2, 0)$⁠，$\vec{AC} = (-1, 0, 2)$⁠，向量积 $(4, 2, 2)$⁠，面积 $\tfrac12 \sqrt{24} \approx 2.45$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一个棱柱的底面为 $A(0, 0, 0)$⁠、$B(3, 0, 0)$⁠、$C(0, 4, 0)$⁠，顶面是底面平移 $(0, 0, 5)$ 得到的。求体积和表面积。</p></div>
+            <div class="b-sol"><p>$G = 6$⁠，$V = 30$⁠。侧面：矩形 $3 \times 5$⁠、$4 \times 5$⁠、$5 \times 5$（棱 $BC$ 长 5）$= 60$⁠。$O = 2 \times 6 + 60 = 72$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>用互动组件演示并说明理由：把棱锥的顶点平行于底面移动，体积不变，侧面积变大。</p></div>
+            <div class="b-sol"><p>底面积和高都不变，所以 $V = \tfrac13 G h$ 也不变。侧面变得更斜，有些三角形明显变大：顶点在底面中心正上方时，侧面积最小。</p></div>
+        </div>
+    </div>
+
+    <h3>Leistungskurs 拓展 · 倾斜的底面</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一个棱锥的底面为 $A(4, 0, 0)$⁠、$B(0, 3, 0)$⁠、$C(0, 0, 2)$⁠，顶点为 $S(4, 3, 2)$⁠。求底面积、高和体积。用以原点为顶点的棱锥 $OABC$ 检验：你发现了什么？</p></div>
+            <div class="b-hint"><p>$\vec{AB} \times \vec{AC}$ 给出面积和法向量，高用黑塞法线式求出 $d(S, E)$⁠。</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (-4, 3, 0) \times (-4, 0, 2) = (6, 8, 12)$⁠，$G = \tfrac12 \sqrt{244} \approx 7.81$⁠。平面 $3x + 4y + 6z = 12$⁠，$|\vec n| = \sqrt{61}$⁠。</p>
+                <p>$h = \tfrac{|12 + 12 + 12 - 12|}{\sqrt{61}} = \tfrac{24}{\sqrt{61}} \approx 3.07$⁠，$V = \tfrac13 \times \tfrac{\sqrt{244}}{2} \cdot \tfrac{24}{\sqrt{61}} = \tfrac{24 \times 2\sqrt{61}}{6\sqrt{61}} = $ <span class="b-res">8</span>。</p>
+                <p>以原点为顶点：底面 $OAB$ 在 $xy$ 平面内（$\tfrac12 \times 4 \times 3 = 6$⁠），高为 2，$V = 4$⁠。$S$ 到 $E$ 的距离是 $O$ 的两倍（分子是 24 对 12），所以体积也是两倍。</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="64/3" data-tol="0.01" data-ph="V ="><p class="b-q-text">玻璃金字塔（底棱长 4，高 4）的体积是多少？</p><div class="b-sol"><p>$\tfrac{64}{3} \approx 21.33$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="V ="><p class="b-q-text">$G = 6$⁠、$h = 5$ 的棱柱的体积是多少？</p><div class="b-sol"><p>30</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>玻璃金字塔的一个侧面与底面成多大的角？</p></div>
+            <div class="b-sol"><p>侧面 $ABS$ 的法向量：$(0, -16, 8) \parallel (0, -2, 1)$⁠，底面 $(0, 0, 1)$⁠：$\cos \varphi = \tfrac{1}{\sqrt5}$⁠，$\varphi \approx 63.4°$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一根无线电天线立在点 $P(10, 5, 20)$（单位 m）。一面山坡用 $E\colon x + 2y + 2z = 30$ 描述。天线离山坡有多远？山坡上离它最近的点在哪里？</p></div>
+            <div class="b-sol"><p>$\tfrac{|10 + 10 + 40 - 30|}{3} = 10$ m。垂线 $(10 + t, 5 + 2t, 20 + 2t)$⁠：$60 + 9t = 30$⁠，$t = -\tfrac{10}{3}$⁠：<span class="b-res">$F\left(\tfrac{20}{3}, -\tfrac53, \tfrac{40}{3}\right)$</span>。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>与第 3.4 章的联系：</b>用“面积乘厚度”的原理说明为什么棱锥的体积是棱柱的 $\tfrac13$⁠。高度 $z$ 处的横截面面积为 $G \cdot \left(1 - \tfrac{z}{h}\right)^2$⁠。</p></div>
+            <div class="b-sol"><p>$V = \int_0^h G\left(1 - \tfrac{z}{h}\right)^2 \mathrm{d}z = G \cdot \Big[-\tfrac{h}{3}\left(1 - \tfrac{z}{h}\right)^3\Big]_0^h = \tfrac13 G h$⁠。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：古埃及的一座棱锥" data-toc-k="X" data-toc-short="埃及">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">3800 年前的体积计算</span></div>
+    <h2>莫斯科纸草书</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>莫斯科的普希金博物馆收藏着一份约公元前 1850 年的古埃及纸草书。其中第 14 题计算的是一个棱台的体积：也就是一个顶部被水平截去的棱锥。底面是边长 4 肘尺的正方形，顶面边长 2 肘尺，高 6 肘尺。</p>
+            <p>书写者这样计算：$\tfrac63 \cdot (4^2 + 4 \times 2 + 2^2) = 2 \times 28 = 56$⁠。这正是今天的公式 $V = \tfrac{h}{3}\left(a^2 + ab + b^2\right)$⁠。古埃及人是怎样得出它的，我们不知道。今天你可以用第 3.4 章的积分来证明它。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>莫斯科数学纸草书，第 14 题（约公元前 1850 年），莫斯科普希金博物馆。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>垂足</h4><p>把垂线 $\vec p + t\,\vec n$ 代入 $E$⁠。</p></div>
+        <div><p>$P(4, 3, 2)$⁠，$2x + y + 2z = 6$⁠：$F(2, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>到平面的距离</h4><p>$d(P, E) = \tfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$⁠；平行的直线或平面：取一个点。</p></div>
+        <div><p>$d = 3$ · 平行平面：$\tfrac{|d_1 - d_2|}{|\vec n|}$</p></div></div>
+    <div class="b-rueck"><div><h4>面积</h4><p>平行四边形 $|\vec{a} \times \vec{b}|$⁠，三角形 $\tfrac12 |\vec{a} \times \vec{b}|$</p></div>
+        <div><p>玻璃金字塔：侧面积 $\approx 35.8$ m²</p></div></div>
+    <div class="b-rueck"><div><h4>体积</h4><p>棱柱 $Gh$⁠，棱锥 $\tfrac13 Gh$</p></div>
+        <div><p>$\tfrac{64}{3}$ · 纸草书：56</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="3" data-ph="距离"><p class="b-q-text">$P(4, 3, 2)$ 到 $2x + y + 2z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{|8 + 3 + 4 - 6|}{3}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="距离"><p class="b-q-text">平面 $x - 2y + 2z = 1$ 与 $x - 2y + 2z = 13$ 之间的距离是多少？</p><div class="b-sol"><p>$\tfrac{12}{3}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">一条直线与一个平面相交。它们之间的距离……</p><div class="b-mc"><button>是定点的距离。</button><button>没有定义。</button><button>是 0。</button></div><div class="b-sol"><p>它们有一个公共点。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="8" data-ph="V ="><p class="b-q-text">底面为 $A(4, 0, 0)$⁠、$B(0, 3, 0)$⁠、$C(0, 0, 2)$⁠，顶点为 $S(4, 3, 2)$ 的棱锥：体积是多少？</p><div class="b-sol"><p>$\tfrac13 \times \tfrac{\sqrt{244}}{2} \cdot \tfrac{24}{\sqrt{61}} = 8$</p></div></div>
+            <div class="b-q" data-ans="56" data-ph="V ="><p class="b-q-text">棱台 $a = 4$⁠，$b = 2$⁠，$h = 6$⁠：体积是多少？</p><div class="b-sol"><p>56</p></div></div>
+            <div class="b-q" data-ans="32/3" data-tol="0.01" data-ph="V ="><p class="b-q-text">棱锥 $A(0, 0, 0)$⁠、$B(4, 0, 0)$⁠、$C(0, 4, 0)$⁠、$D(0, 0, 4)$ 的体积是多少？</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-abstaende-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">到平面的距离</span><span class="b-lab-what">垂足与距离公式</span></span></a>
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">立体</span><span class="b-lab-what">多面体、展开图、表面积</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 13 年级，Leistungskurs · 限定选修 1，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+</body>
+</html>

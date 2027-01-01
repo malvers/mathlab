@@ -40,6 +40,9 @@ window.BuchZH && BuchZH.add('vektoren', {
         // lot3d (wp1-3): Lotgerade = 垂线, Lotfußpunkt = 垂足, Spiegelpunkt = 对称点
         'Spiegelpunkt P′ zeigen': '显示对称点 P′',
         'Der Normalenvektor darf nicht der Nullvektor sein.': '法向量不能是零向量。',
+        // lot3d (wp1-3): the examples and the slider
+        'Punkt über E': 'E 上方的点', 'Ursprung': '原点', 'Punkt unter E': 'E 下方的点', 'Punkt in E': 'E 上的点',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ 中的常数 $d$',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -98,6 +101,11 @@ window.BuchZH && BuchZH.add('vektoren', {
         // lot3d (wp1-3)
         ['$l$ in $E$ einsetzen: $', '把 $l$ 代入 $E$：$'],
         ['Spiegelpunkt: $t$ verdoppeln, $', '对称点：把 $t$ 加倍，$'], ['Abstand: $|\\vec{PF}| = ', '距离：$|\\vec{PF}| = '],
+        // lot3d (wp1-3): the rule "$.</p>" → "$。</p>" of zh0 runs before the pieces, so the sentence ends with "。"
+        ['$ · Lotfußpunkt $F(', '$ · 垂足 $F('], ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$。', '$t = 0$：点 $P$ 本身就在平面上，它的距离为 $0$。'],
+        ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · 不用垂足：$\\dfrac{|'],
+        ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', '对称点：把 $t$ 加倍，$\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$，所以 $P\'('],
+        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · 垂线 $l\\colon \\vec{x} = '],
     ],
     rule: [
         // zh0: notation of the module, for every book
