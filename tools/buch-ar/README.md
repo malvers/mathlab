@@ -104,3 +104,21 @@ of a chapter to a sister book go to its Arabic edition once it exists (the orche
 
 The pilot (31.12.2026): ar-1 mathe5 and ar-2 mathegy5, with ar-3 mathe6 beside them; then up to three translators at a time
 in the order of the table. A widget of a block that is not merged yet stays German on your pages until the merge – leave it.
+
+## Done (31.12.2026 – 01.01.2027): all 24 books live
+
+Pushed ff to main as b91878709 (Doc, 01.01.2027: "Ja, Arabisch darf bitte live gehen"): 24 editions, 324 pages, 932
+widgets, check.mjs ✓ in all languages. Rounds: pilot OS 5/GY 5/OS 6 → OS 7–9, GY 6–8 → GY 9–12, OS 10, GY 11 LK →
+BGY 11–13, FOS 11/12, GY 12 LK → BGY 12 LK, BGY 13 LK (two halves), Prüfungstraining (two halves + two for the rest), a
+term pass (ar-unify) and a QA pass (ar-qa, partly: middle dots beside digits, German left in OS/GY 5–8). Up to six
+translators at a time, ~0.3–0.7 million tokens per book (later books much cheaper with the translation memory tools in
+the scratchpad: seg.py/tm.json).
+
+What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, for Doc to decide):
+- A widget line that starts with a formula runs left to right – the blocks put U+200F in front by hand; a general rule in
+  the engine would be cleaner.
+- Long inline formulas inside widget sentences break at 390 px and read in pieces in a right-to-left line (no nowrap there).
+- A raw negative number written by a widget ("−2") shows as «٢−»; the chapter text uses `$-2$`.
+- The subscript ٠ (x₀, H₀) looks like a dot – accepted (Arabic books write س٠), or Latin digits in subscripts.
+- `30\,\%` in TeX keeps the Latin % (the text writes ٪).
+- The QA pass did not reach all books: raw negative numbers in the text and number groups with plain spaces may be left in GY 9+ and the upper grades.
