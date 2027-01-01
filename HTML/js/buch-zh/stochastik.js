@@ -81,6 +81,18 @@ window.BuchZH && BuchZH.add('stochastik', {
         '$n$ (Zeile)': '$n$（行）', '$k$ (Stelle)': '$k$（位置）', 'Pascalsches Dreieck bis zur Zeile 10': '到第 10 行的杨辉三角（帕斯卡三角）',
         // urne: a class name that check.mjs takes for text (identity)
         'ur-list b-scroll': 'ur-list b-scroll',
+        // book zh-5 mathe13lk-zh:
+        // stichprobe (lb5-1): Grundgesamtheit = 总体, Stichprobe = 样本, Stichprobenumfang = 样本容量, Anteil = 比例
+        'Anteil in der Grundgesamtheit $p$': '总体中的比例 $p$', 'Stichprobenumfang $n$': '样本容量 $n$',
+        'Verteilung der relativen Häufigkeiten vieler Stichproben': '许多样本的频率的分布',
+        'Noch keine Stichprobe gezogen.': '还没有抽取样本。',
+        // signifikanztest (lb5-2): Nullhypothese = 原假设, Signifikanzniveau = 显著性水平, Ablehnungsbereich = 拒绝域 K (as the chapter text),
+        // Fehler 1./2. Art = 第一类错误 / 第二类错误, links-/rechts-/zweiseitig = 左侧 / 右侧 / 双侧, Treffer = 成功
+        'Nullhypothese $p_0$': '原假设 $p_0$', 'Art des Tests': '检验的类型', 'Signifikanzniveau': '显著性水平',
+        'Beobachtete Trefferzahl $k$': '观测到的成功次数 $k$', 'linksseitig': '左侧', 'rechtsseitig': '右侧', 'zweiseitig': '双侧',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': '原假设下的二项分布及其拒绝域',
+        // signifikanztest: the label of the side selector
+        'Test:': '检验：',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -158,6 +170,18 @@ window.BuchZH && BuchZH.add('stochastik', {
         ['aria-label="Pascalsches Dreieck bis zur Zeile ', 'aria-label="杨辉三角，行数 '],
         [': So viele Möglichkeiten gibt es, $', '：选法的个数，$'], ['$ auszuwählen.', '$。'], [' von ', ' / '],
         ['$ auswählen heißt $', '$ 个就是去掉 $'],
+        // book zh-5 mathe13lk-zh:
+        // stichprobe (lb5-1)
+        ['Stichproben ziehen:', '抽取样本：'], ['Noch keine Stichprobe gezogen.', '还没有抽取样本。'], [' · letzte: $h = ', ' · 最后一个：$h = '], ['$ (gold)', '$（金色）'],
+        ['Mittelwert der $h$: $', '$h$ 的平均值：$'], ['$ · Standardabweichung der $h$: $', '$ · $h$ 的标准差：$'],
+        ['Theorie: $', '理论值：$'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$。$n$ 变为四倍，离散程度减半。'],
+        // signifikanztest (lb5-2)
+        ['Signifikanzniveau $\\alpha$:', '显著性水平 $\\alpha$：'], [' Fehler 2. Art zeigen: wahres $p$ =', ' 显示第二类错误：真实的 $p$ ='],
+        ['$ gegen $H_1\\colon ', '$，备择假设 $H_1\\colon '], ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · 实际的犯错概率 $\\approx '],
+        ['Beobachtet $k = ', '观测到 $k = '], ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>拒绝 $H_0$。</b>结果是显著的。'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>不拒绝 $H_0$。</b>但这并不能证明 $H_0$ 成立。'],
+        ['Ist in Wahrheit $p = ', '如果实际上 $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$（紫色），那么会以 $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ 的概率错误地保留 $H_0$（第二类错误）。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -217,5 +241,10 @@ window.BuchZH && BuchZH.add('stochastik', {
         [/^(\$X\$ = [^.<$]+)\.(?= |$)/, '$1。'],
         // binomial: "… und $p = 0.3$." with a Chinese full stop
         [/(binomialverteilt mit \$n = \d+\$ und \$p = [^$]+)\$\./g, '$1$。'],
+        // book zh-5 mathe13lk-zh:
+        // stichprobe: "5 Stichproben vom Umfang 50" → "5 个容量为 50 的样本"
+        [/(\d{1,3}(?:[.\s   ]\d{3})*) Stichproben? vom Umfang (\d+)/g, '$1 个容量为 $2 的样本'],
+        // signifikanztest: the rejection region is K as in the chapter text, not the complement of the acceptance region
+        [/Ablehnungsbereich \(rot\): \$(?:\\overline\{A\}|A') = /g, '拒绝域（红色）：$$K = '],
     ]
 });
