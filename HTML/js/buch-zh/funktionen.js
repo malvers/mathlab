@@ -173,6 +173,8 @@ window.BuchZH && BuchZH.add('funktionen', {
         ['Es entscheidet nur der Summand mit der höchsten Potenz: $', '只由最高次项决定：$'],
         ['$: einfach → ', '$：一重 → '], ['$: doppelt → ', '$：二重 → '], ['$: dreifach → ', '$：三重 → '], ['$: vierfach → ', '$：四重 → '],
         ['$: fünffach → ', '$：五重 → '], ['$: sechsfach → ', '$：六重 → '], ['$: siebenfach → ', '$：七重 → '], ['$: achtfach → ', '$：八重 → '], ['$: neunfach → ', '$：九重 → '],
+        // parabelschar: the piece of "… für $a = 2$ · " for check.mjs (the sentence has its rule)
+        ['$ für $', '$，$'],
     ],
     rule: [
         // zh0: notation of the module, for every book

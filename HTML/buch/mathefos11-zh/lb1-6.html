@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 11 · 第 1.6 章 · 量身定做的抛物线 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="一次因式、由条件求函数表达式、含参数的分类讨论。第 1.6 章，互动教科书《数学 · Fachoberschule 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.6 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.6 章 · 学习领域 1 · 1月</p>
+            <h1>量身定做的抛物线</h1>
+            <p class="b-hero-lead">一股水流要正好落进水池里，一段拱要经过三个给定的点，一条直线要与抛物线只相切。现在你要反过来做：由条件得出<b>函数表达式</b>。你还将学习处理<b>参数</b>，这时结果取决于代入的是哪个数。</p>
+            <div class="b-chips"><span class="b-chip">6 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">图形计算器（无 CAS）</span><span class="b-chip">分类讨论</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*(x-1)*(x-5)","x^2-2*x+0.5"]' data-labels='["水流","函数族"]' data-lat="[4.3, -0.8]" data-x="-1.5,6" data-y="-1.2,4" data-pts="[[1,0],[5,0],[3,2]]" data-h="240" data-aria="经过两个零点和一个点的抛物线，以及另一条抛物线"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用<b>交点式</b>写出并读懂二次函数</li>
+                <li>由<b>已知条件</b>求函数表达式：选择合适的形式</li>
+                <li>用<b>图形计算器</b>解三元方程组</li>
+                <li>研究<b>函数族</b>，并按参数进行<b>分类讨论</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 4$ 的正零点是多少？</p><div class="b-sol"><p>$x = 2$（还有 $x = -2$⁠）</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="D ="><p class="b-q-text">$x^2 - 6x + 9 = 0$ 的判别式 $\left(\tfrac{p}{2}\right)^2 - q$ 是多少？</p><div class="b-sol"><p>$9 - 9 = 0$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$(x - 2)(x + 3)$ 等于什么？</p><div class="b-mc"><button>$x^2 - 6$</button><button>$x^2 + x - 6$</button><button>$x^2 - x - 6$</button></div><div class="b-sol"><p>$x^2 + 3x - 2x - 6$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="数"><p class="b-q-text">解方程组 $a + b = 4$⁠，$a - b = 2$⁠。$a$ 等于多少？</p><div class="b-sol"><p>相加：$2a = 6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">喷泉</div>
+            <div class="b-text"><p>一股水流在距池边 1 m 和 5 m 处落到水面上。在这两点正中间，它高 2 m。</p>
+                <ul><li>在坐标系中画出水流的草图。你们知道哪些点？</li><li>找出一个方程。抛物线方程的哪种形式最方便？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">三个点，一条抛物线</div>
+            <div class="b-text"><p>画出三个不在同一条直线上的点，例如 $(0, 1)$⁠、$(1, 0)$ 和 $(3, 7)$⁠。</p>
+                <ul><li>经过它们的抛物线总是恰好有一条吗？如果两个点上下排列，会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">相切、相交、相离</div>
+            <div class="b-text"><p>画出标准抛物线 $y = x^2$⁠，以及 $c = 1$⁠、$c = 0$⁠、$c = -1$ 和 $c = -2$ 时的直线 $y = 2x + c$⁠。</p>
+                <ul><li>每种情况下各有几个公共点？</li><li>$c$ 为何值时，直线与抛物线只相切？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="一次因式与由条件求函数" data-toc-k="1" data-toc-short="1 条件">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">1</span>一次因式与由条件求函数表达式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>喷泉的零点是 $x = 1$ 和 $x = 5$⁠。所以 $f(x) = a(x - 1)(x - 5)$ 合适：对每个 $a$⁠，这个式子都正好在这两处为零。点 $(3, 2)$ 确定了 $a$⁠：$a \times 2 \times (-2) = 2$⁠，所以 $a = -0.5$⁠，$f(x) = -0.5(x - 1)(x - 5)$⁠。</p></div></div>
+            <div class="b-text"><p>二次函数有三个系数。因此需要<b>三个条件</b>才能确定它。聪明地选择从哪种形式开始，可以省去很多计算：已知顶点，就把两个条件放进顶点式；已知两个零点，就把两个条件放进交点式。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 交点式与条件</div>
+                <div class="b-text">
+                    <p><b>交点式：</b>$f(x) = a(x - x_1)(x - x_2)$⁠，零点为 $x_1$⁠、$x_2$⁠。有二重零点时 $f(x) = a(x - x_1)^2$⁠。没有零点时，就不能分解为一次因式。</p>
+                    <p><b>选择合适的形式：</b>已知顶点 → $a(x - h)^2 + k$ · 已知零点 → $a(x - x_1)(x - x_2)$ · 任意三个点 → $ax^2 + bx + c$⁠。</p>
+                    <p>把三个点代入 $ax^2 + bx + c$⁠，得到一个关于未知数 $a$⁠、$b$⁠、$c$ 的<b>三元方程组</b>。较大的方程组用图形计算器求解。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>提取公因式有帮助：</b>$2x^2 - 4x - 6 = 2(x^2 - 2x - 3) = 2(x - 3)(x + 1)$⁠。</p>
+            <p class="b-note"><b>$y$ 轴上的一个点</b>直接给出 $c$⁠：$f(0) = c$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 过三点的抛物线</div>
+        <p class="b-help" style="margin:0 0 12px">拖动这三个点。下面会显示关于 $a$⁠、$b$⁠、$c$ 的方程组及其解。</p>
+        <div data-widget="steckbrief" data-modes="p3"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">用图形计算器 · 三元方程组</div>
+        <div class="b-text"><p>把系数作为增广矩阵输入，对于 $(0, 1)$⁠、$(1, 0)$⁠、$(3, 7)$⁠，就是 $0\;0\;1\;|\;1$⁠、$\;1\;1\;1\;|\;0$⁠、$\;9\;3\;1\;|\;7$ 这三行。然后调用方程求解功能或“rref”（简化阶梯形）。最后一列给出 $a = 1.5$⁠，$b = -2.5$⁠，$c = 1$⁠。</p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 分解为一次因式</div>
+            <div class="b-text"><p>把 $f(x) = 2x^2 - 4x - 6$ 写成交点式。</p></div>
+            <div class="b-sol"><p>解：提取 $2$⁠：$2(x^2 - 2x - 3)$⁠。$x^2 - 2x - 3$ 的零点：$x = 1 \pm 2$⁠，即 $3$ 和 $-1$⁠。</p>
+                <p><span class="b-res">$f(x) = 2(x - 3)(x + 1)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 三个点</div>
+            <div class="b-text"><p>求经过 $A(0, 1)$⁠、$B(1, 0)$ 和 $C(3, 7)$ 的抛物线。</p></div>
+            <div class="b-sol"><p>解：$A$⁠：$c = 1$⁠。$B$⁠：$a + b + 1 = 0$⁠。$C$⁠：$9a + 3b + 1 = 7$⁠，即 $3a + b = 2$⁠。</p>
+                <p>相减：$2a = 3$⁠，$a = 1.5$⁠，$b = -2.5$⁠。<span class="b-res">$f(x) = 1.5x^2 - 2.5x + 1$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>如果可能，写成交点式：a) $x^2 - 5x + 6$ &nbsp; b) $2x^2 - 8$ &nbsp; c) $-x^2 + 2x - 1$ &nbsp; d) $x^2 + 4$</p></div>
+            <div class="b-sol"><p>a) $(x - 2)(x - 3)$ &nbsp; b) $2(x - 2)(x + 2)$ &nbsp; c) $-(x - 1)^2$ &nbsp; d) 不可能，没有零点</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一条抛物线的零点为 $-2$ 和 $4$⁠，并经过 $(0, -4)$⁠。求它的解析式。</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 2)(x - 4)$⁠，$f(0) = -8a = -4$⁠，所以 $a = 0.5$⁠：$f(x) = 0.5(x + 2)(x - 4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一条抛物线的顶点为 $S(2, -1)$⁠，并经过 $P(4, 3)$⁠。求它的一般式。</p></div>
+            <div class="b-sol"><p>$a(x - 2)^2 - 1$⁠，由 $4a - 1 = 3$ 得 $a = 1$⁠。$f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>分别不用和用图形计算器，求经过 $(-1, 6)$⁠、$(1, 2)$ 和 $(2, 3)$ 的抛物线。</p></div>
+            <div class="b-hint"><p>把前两个方程相减，$a$ 和 $c$ 就消去了。</p></div>
+            <div class="b-sol"><p>$a - b + c = 6$⁠，$a + b + c = 2$⁠，$4a + 2b + c = 3$⁠。先得 $b = -2$⁠，再由 $a + c = 4$ 和 $4a + c = 7$ 得 $a = 1$⁠，$c = 3$⁠。<span class="b-res">$f(x) = x^2 - 2x + 3$</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>喷泉的喷嘴在水面上方 0.5 m 处。水流在水平距离 2 m 处达到最高点，高 2.5 m。它落到水面上的地方离喷嘴多远？</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 + 2.5$⁠，$f(0) = 4a + 2.5 = 0.5$⁠：$a = -0.5$⁠。$f(x) = 0 \Rightarrow (x - 2)^2 = 5 \Rightarrow x = 2 + \sqrt5 \approx$ <span class="b-res">4.24 m</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x - 1)(x - 5)$ 的图象经过 $(3, 2)$⁠。$a$ 等于多少？</p><div class="b-sol"><p>$-4a = 2$⁠，$a = -0.5$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">哪个式子<b>不能</b>分解为一次因式？</p><div class="b-mc"><button>$x^2 - 9$</button><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button></div><div class="b-sol"><p>$x^2 + 9 = 0$ 无解。</p></div></div>
+        <div class="b-q" data-ans="1,5" data-ph="a ="><p class="b-q-text">经过 $(0, 1)$⁠、$(1, 0)$ 和 $(3, 7)$ 的抛物线，系数 $a$ 是多少？</p><div class="b-sol"><p>$a = 1.5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="参数与分类讨论" data-toc-k="2" data-toc-short="2 参数">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>函数族与分类讨论</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>直线 $y = 2x + c$ 什么时候与抛物线 $y = x^2$ 相交？令两式相等，得 $x^2 - 2x - c = 0$⁠，判别式为 $D = 1 + c$⁠。当 $c > -1$ 时有两个交点，当 $c = -1$ 时恰有一个，这时直线与抛物线<b>相切</b>；当 $c < -1$ 时没有交点。</p></div></div>
+            <div class="b-text"><p>如果一个式子中含有<b>参数</b>，它描述的就不是一个函数，而是一整<b>族</b>函数。像“有几个零点？”这样的问题就没有单一的答案，而是对参数的每个范围各有一个答案。把这些范围整理清楚，就是<b>分类讨论</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 函数族与分类讨论</div>
+                <div class="b-text">
+                    <p><b>函数族</b> $f_a$ 是含有一个参数 $a$ 的函数解析式。$a$ 取每一个数，都得到族中的一个函数。</p>
+                    <p>如果结果取决于参数，就要分情况讨论。典型的情形：</p>
+                    <p>· <b>判别式</b>的符号（$D > 0$⁠，$D = 0$⁠，$D < 0$⁠） · <b>除以</b>一个含参数的式子（它可以为零吗？） ·
+                        参数在 <b>$x^2$ 前面</b>：参数为零时，它就不再是抛物线了。</p>
+                    <p>像 $D = 0$ 这样的<b>临界情况</b>，总要单独考虑。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>提示：</b>先把各种情况收集起来，再逐一求解，最后写出包含所有情况的总结。</p>
+            <p class="b-note"><b>轨迹：</b>一族抛物线的顶点本身常常也在一条曲线上。对于 $x^2 + ax$⁠，这条曲线是抛物线 $y = -x^2$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三个函数族</div>
+        <p class="b-help" style="margin:0 0 12px">灰色：参数取整数时的各个函数。黄色：滑块对应的函数。表格显示你现在处于哪种情况。</p>
+        <div data-widget="parabelschar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 零点的个数</div>
+            <div class="b-text"><p>研究 $f_a(x) = x^2 - 2x + a$ 的零点。</p></div>
+            <div class="b-sol"><p>解：$x^2 - 2x + a = 0$⁠：$x = 1 \pm \sqrt{1 - a}$⁠，判别式为 $D = 1 - a$⁠。</p>
+                <p><span class="b-res">$a < 1$⁠：两个零点 · $a = 1$⁠：一个零点，$x = 1$ · $a > 1$⁠：没有零点</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 参数在 $x^2$ 前面</div>
+            <div class="b-text"><p>$k\,x^2 + 4x + 2 = 0$ 的解的个数怎样随 $k$ 变化？</p></div>
+            <div class="b-sol"><p>解：$k = 0$⁠：剩下 $4x + 2 = 0$⁠，恰有一个解 $x = -0.5$⁠。</p>
+                <p>$k \neq 0$⁠：两边除以 $k$⁠，$D = \tfrac{4}{k^2} - \tfrac{2}{k} = \tfrac{4 - 2k}{k^2}$⁠。$k < 2$（$k \neq 0$⁠）时有两个解，$k = 2$ 时有一个解，<span class="b-res">$k > 2$ 时无解</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$a$ 取哪些值时，$f_a(x) = x^2 + a$ 有两个、恰有一个或没有零点？</p></div>
+            <div class="b-sol"><p>$a < 0$⁠：两个（$\pm\sqrt{-a}$⁠） · $a = 0$⁠：一个（$x = 0$⁠） · $a > 0$⁠：没有</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$a$ 为何值时，$f_a(x) = a\,x^2 + 3$ 的图象经过 $P(2, -5)$⁠？</p></div>
+            <div class="b-sol"><p>$4a + 3 = -5 \Rightarrow a = -2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$c$ 为何值时，直线 $y = 2x + c$ 与标准抛物线相切？切点是哪个点？</p></div>
+            <div class="b-sol"><p>$D = 1 + c = 0 \Rightarrow c = -1$⁠。于是 $x^2 - 2x + 1 = (x - 1)^2 = 0$⁠：切点 $(1, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>对 $f_t(x) = x^2 - t\,x + 4$ 的零点个数进行分类讨论。</p></div>
+            <div class="b-sol"><p>$D = \tfrac{t^2}{4} - 4$⁠。$t < -4$ 或 $t > 4$ 时有两个零点，$t = \pm 4$ 时有一个，$-4 < t < 4$ 时没有。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>证明：抛物线 $f_a(x) = x^2 + a\,x$ 的顶点都在曲线 $y = -x^2$ 上。</p></div>
+            <div class="b-sol"><p>配方：$f_a(x) = \left(x + \tfrac{a}{2}\right)^2 - \tfrac{a^2}{4}$⁠，所以 $S\left(-\tfrac{a}{2}, -\tfrac{a^2}{4}\right)$⁠。由 $x = -\tfrac{a}{2}$ 得 $a = -2x$⁠，$y = -\tfrac{4x^2}{4} = -x^2$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">$a$ 为何值时，$x^2 - 2x + a$ 恰有一个零点？</p><div class="b-sol"><p>$D = 1 - a = 0$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="c ="><p class="b-q-text">$c$ 为何值时，$y = 2x + c$ 与抛物线 $y = x^2$ 相切？</p><div class="b-sol"><p>$c = -1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">当 $a = -4$ 时，$f_a(x) = x^2 + a$ 有几个零点？</p><div class="b-mc"><button>没有</button><button>一个</button><button>两个</button></div><div class="b-sol"><p>$x^2 = 4$⁠：$\pm 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>读出 $f(x) = -2(x + 3)(x - 1)$ 的零点和开口方向。顶点在哪里？</p></div>
+            <div class="b-sol"><p>零点为 $-3$ 和 $1$⁠，开口向下。顶点在正中间 $x = -1$ 处：$f(-1) = -2 \times 2 \times (-2) = 8$⁠，所以 $S(-1, 8)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>抛物线 $f(x) = ax^2 + bx + c$ 与 $y$ 轴交于 3，顶点为 $S(2, -1)$⁠。用两种方法求 $a$⁠、$b$⁠、$c$⁠。</p></div>
+            <div class="b-sol"><p>顶点式：$a(x - 2)^2 - 1$⁠，$f(0) = 4a - 1 = 3$⁠，所以 $a = 1$⁠：$x^2 - 4x + 3$⁠。或者列方程：$c = 3$⁠，由对称性 $b = -4a$⁠，$f(2) = -1$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.4 章：</b>$a$ 取哪些值时，方程组 $y = x^2$⁠，$y = a$ 有两个、一个或没有解？从图象上解释。</p></div>
+            <div class="b-sol"><p>$x^2 = a$⁠：$a > 0$ 时有两个解，$a = 0$ 时有一个，$a < 0$ 时没有。水平直线 $y = a$ 与抛物线相交、相切或相离。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a$ 取哪些值时，$a\,x^2 - 2x + 1 = 0$ 恰有两个解？注意 $a = 0$ 的情况。</p></div>
+            <div class="b-sol"><p>$a = 0$⁠：$-2x + 1 = 0$⁠，只有一个解。$a \neq 0$⁠：当 $a < 1$ 时 $D = \tfrac{1}{a^2} - \tfrac{1}{a} = \tfrac{1 - a}{a^2} > 0$⁠。所以当 $a < 1$ 且 $a \neq 0$ 时恰有两个解。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：悬链线还是抛物线？" data-toc-k="X" data-toc-short="悬链线">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">一个影响深远的错误</span></div>
+    <h2>悬链线还是抛物线？</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>把一条链子挂在两个点上，它看起来像一条抛物线。伽利略·伽利莱在 1638 年就认为它是抛物线。直到 1691 年，戈特弗里德·威廉·莱布尼茨、克里斯蒂安·惠更斯和约翰·伯努利才各自独立地证明：这条曲线是另一种曲线，即<b>悬链线</b>。在最低点附近两者几乎没有区别，但离得越远差别越明显。</p>
+            <p>而对于<b>悬索桥</b>，抛物线却非常准确：那里的钢索主要承受均匀分布的桥面的重量，而不是它自身的重量。在这种载荷下，它正好呈抛物线形。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Galileo Galilei, “Discorsi e dimostrazioni matematiche intorno a due nuove scienze”（1638），第二天。 · 莱布尼茨、惠更斯和约翰·伯努利的解答于 1691 年 6 月发表在《学者学报》（Acta Eruditorum，莱比锡）上。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>交点式</h4><p>$a(x - x_1)(x - x_2)$⁠：可以直接读出零点。没有零点就不能分解。</p></div>
+        <div><p>$2x^2 - 4x - 6 = 2(x - 3)(x + 1)$</p></div></div>
+    <div class="b-rueck"><div><h4>合适的形式</h4><p>顶点 → 顶点式 · 零点 → 交点式 · 三个点 → 一般式，列方程组</p></div>
+        <div><p>喷泉：$-0.5(x - 1)(x - 5)$</p></div></div>
+    <div class="b-rueck"><div><h4>三个点</h4><p>代入 $ax^2 + bx + c$⁠，得三个方程，用图形计算器求解。</p></div>
+        <div><p>$(0, 1)$⁠，$(1, 0)$⁠，$(3, 7)$⁠：$1.5x^2 - 2.5x + 1$</p></div></div>
+    <div class="b-rueck"><div><h4>函数族</h4><p>含参数的式子描述许多函数。</p></div>
+        <div><p>$f_a(x) = x^2 - 2x + a$</p></div></div>
+    <div class="b-rueck"><div><h4>分类讨论</h4><p>判别式、除以含参数的式子、参数在 $x^2$ 前面——临界情况单独考虑。</p></div>
+        <div><p>$a < 1$⁠：两个 · $a = 1$⁠：一个 · $a > 1$⁠：没有零点</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = 2(x - 3)(x + 1)$ 较大的零点是多少？</p><div class="b-sol"><p>$x = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$a$ 取哪些值时，$x^2 + a$ 没有零点？</p><div class="b-mc"><button>$a < 0$</button><button>$a = 0$</button><button>$a > 0$</button></div><div class="b-sol"><p>当 $a > 0$ 时，$x^2 = -a$ 无解。</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="a ="><p class="b-q-text">$a$ 为何值时，$a\,x^2 + 3$ 的图象经过 $(2, -5)$⁠？</p><div class="b-sol"><p>$4a = -8$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="4,24" data-tol="0.01" data-ph="米"><p class="b-q-text">一股水流为 $f(x) = -0.5(x - 2)^2 + 2.5$⁠。它落在哪里（$f(x) = 0$⁠，取正解，保留两位小数）？</p><div class="b-sol"><p>$2 + \sqrt5 \approx 4.24$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="k ="><p class="b-q-text">$k \neq 0$ 取何值时，$k\,x^2 + 4x + 2 = 0$ 恰有一个解？</p><div class="b-sol"><p>$4 - 2k = 0$⁠，$k = 2$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="c ="><p class="b-q-text">经过 $(-1, 6)$⁠、$(1, 2)$⁠、$(2, 3)$ 的抛物线，$c$ 的值是多少？</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-linearfaktoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">一次因式</span><span class="b-lab-what">由条件求函数表达式</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-parameter-fallunterscheidung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">参数</span><span class="b-lab-what">函数族与分类讨论</span></span></a>
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">抛物线</span><span class="b-lab-what">研究二次函数的参数</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Fachoberschule 11 年级 · 学习领域 1，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
