@@ -527,6 +527,57 @@
             });
         });
     }
+    // ---------- formulas in a widget sentence in one piece, the sentence scrolls (ar-engine2, 01.01.2027) ----------
+    // At 390 px a long formula in a widget sentence («الكمية المتراكمة بعد $t = 4$: $20 + \int_0^4 r(s)\,ds \approx 33,33$
+    // لتر») broke after "+" and stood in pieces in the right-to-left line. js/buch-ar.css keeps every inline formula of a
+    // widget sentence in one piece (.b-ar-nowrap: <p>, <li>, the output boxes - not in a table cell or a button); a
+    // formula wider than its sentence then starts a line of its own, and a sentence that is still too wide (one formula
+    // wider than the phone) scrolls sideways (.b-ar-scroll, only that sentence, only while it is too wide) - from the
+    // right when the sentence has Arabic words, so its overflow on the left can be reached. Nothing is cut off, the page
+    // keeps its width.
+    const WBLOCK = 'p, li, dd, dt, output, figcaption, .b-out, .b-help';
+    function nowrap(nodes) {
+        const blocks = new Set();
+        nodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            (n.matches('.katex') ? [n] : n.querySelectorAll('.katex')).forEach(k => {
+                if (!k.closest('[data-widget]') || k.closest('.katex-display, td, th, button, svg, [dir="ltr"]')) return;
+                const blk = k.parentElement && k.parentElement.closest(WBLOCK);
+                if (!blk || !blk.closest('[data-widget]')) return;
+                k.classList.add('b-ar-nowrap'); blocks.add(blk);
+            });
+        });
+        if (blocks.size) wide(blocks);
+    }
+    // the text of a block without its formulas: with Arabic letters it scrolls from the right (its Arabic stays in view),
+    // a line that is only a formula from the left (its start in view)
+    const bare = el => { let s = ''; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: t => t.parentElement.closest('.katex') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); for (let t; (t = tw.nextNode());) s += t.data; return s; };
+    function wide(blocks) {
+        // all reads first, then all writes
+        const todo = [], ks = [];
+        blocks.forEach(blk => {
+            if (!blk.isConnected) return;
+            const r = blk.getBoundingClientRect(), cw = blk.clientWidth;
+            if (!r.width) return;
+            let over = false;
+            blk.querySelectorAll('.katex.b-ar-nowrap').forEach(k => {
+                // a formula wider than the whole sentence box scrolls by itself, from its start (.b-ar-kscroll); it stands
+                // on a line of its own anyway
+                const on = k.classList.contains('b-ar-kscroll'), w = on ? k.scrollWidth : k.getBoundingClientRect().width;
+                if ((w > cw + 1) !== on) ks.push([k, !on]);
+                if (on || w > cw + 1) return;
+                const q = k.getBoundingClientRect();
+                if (q.left < r.left - 1 || q.right > r.right + 1) over = true;
+            });
+            if (over !== blk.classList.contains('b-ar-scroll')) todo.push([blk, over, over && AR_LETTER.test(bare(blk))]);
+        });
+        ks.forEach(([k, on]) => k.classList.toggle('b-ar-kscroll', on));
+        todo.forEach(([blk, over, rtl]) => { blk.classList.toggle('b-ar-scroll', over); blk.classList.toggle('b-ar-scroll-rtl', rtl); });
+    }
+    let wideT = 0;
+    const wideAll = () => { clearTimeout(wideT); wideT = setTimeout(() => nowrap([document.body]), 120); };
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', wideAll);
+    if (FONTS && FONTS.addEventListener) FONTS.addEventListener('loadingdone', wideAll);
     if (SEEN && typeof MutationObserver !== 'undefined' && document.body) {
         new MutationObserver(recs => {
             const nodes = [];
@@ -534,8 +585,9 @@
             digitFonts(nodes);
             shortFormulas(nodes);
             fieldDir(nodes);
+            nowrap(nodes);
         }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
-        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); fieldDir([document.body]); };
+        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); fieldDir([document.body]); nowrap([document.body]); };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all);
         else all();
     }

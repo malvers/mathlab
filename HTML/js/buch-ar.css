@@ -117,6 +117,15 @@
 /* a short inline formula is never broken after "=", "+" or "≤" (js/buch-ar.js marks those of 15 signs or fewer in the
  * running text): broken, its second half starts the next right-to-left line on the right and reads backwards */
 [dir="rtl"] .katex.b-ar-short { white-space: nowrap; }
+/* a formula in a widget sentence in one piece as well (js/buch-ar.js marks them: <p>, <li>, the output boxes, not a table
+ * cell or a button) - broken at 390 px, its pieces stood in the wrong order; a sentence that is still too wide (a formula
+ * wider than the phone) scrolls sideways, from the right when it is Arabic (only while it is too wide) */
+[dir="rtl"] .katex.b-ar-nowrap { white-space: nowrap; }
+/* (position: relative - KaTeX's hidden MathML is absolutely positioned: so it is clipped here and does not widen the page) */
+[dir="rtl"] .b-ar-scroll { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; position: relative; }
+[dir="rtl"] .b-ar-scroll.b-ar-scroll-rtl { direction: rtl; }
+/* one formula wider than its whole sentence box: that formula scrolls by itself, from its start on the left */
+[dir="rtl"] .katex.b-ar-kscroll { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; position: relative; padding-bottom: 4px; }
 /* cells the German chapter aligns left by hand (style="text-align:left", mathe11 lb3-7) start on the right in an
  * Arabic table - not in a widget or a digit table, which run left to right */
 [dir="rtl"] :is(td, th):is([style*="text-align:left" i], [style*="text-align: left" i]):not([data-widget] *, :is(.os5-sw:not([dir]), .os5-calc, .os5-magic, .g5-div) *) {

@@ -65,6 +65,14 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   ¹ ² ³), ₀ as the index zero `uni0660.sub` at the same scale (the large rhombus of ss20, never a dot); every digit face
   of `js/buch-ar.css` has U+2080-2089 in its unicode-range, and `js/buch-ar.js` gives a system-font label with them the
   'Arabic Ziffern' face as for 0-9.
+- **Formulas in widget sentences in one piece** (ar-engine2, 01.01.2027): at 390 px KaTeX broke a long inline formula of
+  a widget sentence after "+" or "=", and its pieces stood in the wrong order in the right-to-left line («٢٠ +» above
+  «∫ … ≈ ٣٣,٣٣»). `js/buch-ar.js` marks every inline formula of a widget `<p>`, `<li>` or output box `.b-ar-nowrap`
+  (not in a table cell, a button or SVG): it never breaks and starts a line of its own when it does not fit. A formula
+  wider than its whole box scrolls by itself from its start (`.b-ar-kscroll`, an inline-block scroll box); a sentence
+  that still overflows scrolls sideways (`.b-ar-scroll`, from the right when it has Arabic words). Both only while
+  they are too wide (measured again on resize and when the fonts load); `position: relative` keeps KaTeX's hidden MathML
+  inside the scroll box – without it the page grew to 543 px.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).
@@ -163,7 +171,7 @@ What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, 
   runs right to left – the formula is an isolate (`.katex`), which the first-strong rule of `unicode-bidi: plaintext`
   skips; «$y = …$ · التمثيل البياني …» of linearos8 without its hand U+200F is right to left too. So no engine rule (a
   sketch was tested: it changed nothing in either browser); the hand marks are harmless. Firefox not tested.
-- Long inline formulas inside widget sentences break at 390 px and read in pieces in a right-to-left line (no nowrap there).
+- ~~Long inline formulas inside widget sentences break at 390 px~~ – done (ar-engine2, 01.01.2027), see Decisions.
 - ~~A raw negative number written by a widget ("−2") shows as «٢−»~~ – done (ar-engine, 01.01.2027), see Decisions.
 - ~~The subscript ٠ (x₀, H₀) looks like a dot~~ – done (ar-engine, 01.01.2027): a larger index zero, see Decisions.
 - `30\,\%` in TeX keeps the Latin % (the text writes ٪).
