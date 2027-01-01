@@ -64,6 +64,8 @@ window.BuchZH && BuchZH.add('stochastik', {
         'Nullhypothese $p_0$': '原假设 $p_0$', 'Art des Tests': '检验的类型', 'Signifikanzniveau': '显著性水平',
         'Beobachtete Trefferzahl $k$': '观测到的成功次数 $k$', 'linksseitig': '左侧', 'rechtsseitig': '右侧', 'zweiseitig': '双侧',
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': '原假设下的二项分布及其拒绝域',
+        // signifikanztest: the label of the side selector
+        'Test:': '检验：',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
