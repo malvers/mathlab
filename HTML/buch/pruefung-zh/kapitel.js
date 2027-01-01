@@ -29,12 +29,12 @@ window.BUCH = {
         { file: 'abi-extremwert.html', lb: 'Abitur · 分析', k: '7', title: '最值问题',
           sub: '目标函数，约束条件，端点值，实际情境中的最优值', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-modellieren.html', lb: 'Abitur · 分析', k: '8', title: '建模',
-          sub: '由条件求函数，无折角的过渡，导函数图象透露的信息', when: 'GK 与 LK', ustd: 0 }
+          sub: '由条件求函数，无折角的过渡，导函数图象透露的信息', when: 'GK 与 LK', ustd: 0 },
+        { file: 'abi-wachstum.html', lb: 'Abitur · 分析', k: '9', title: '增长与衰减',
+          sub: '指数函数，半衰期，有限增长，比较模型', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-wachstum.html', lb: 'Abitur · 分析', k: '9', title: '增长与衰减',
-          sub: '指数函数，半衰期，有限增长，比较模型', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-geometrie.html', lb: 'Abitur · 解析几何', k: '10', title: '解析几何',
           sub: '空间中的几何体，平面，倾角，距离，投影', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-geometrie-lk.html', lb: 'Abitur · 解析几何', k: '11', title: 'Leistungskurs 中的几何',
