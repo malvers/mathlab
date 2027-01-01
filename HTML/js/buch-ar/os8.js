@@ -238,7 +238,9 @@ window.BuchAR && BuchAR.add('os8', {
                 [/(<b>(?:Nachzahlung|Guthaben)<\/b>: \$[^$]*?)\\,\\text\{€\}\$/g, (m, a) => a + '$ يورو'],
                 // the value of a slider ("3 cm", "4,2 m", "2500 kWh", "37 mm") stays on one line: no-break space before the unit;
                 // kWh as «ك.و.س», the short form of the Arab electricity bills (the long one runs into the slider track)
-                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + (u === 'kWh' ? 'ك.و.س' : U[u])],
+                // w390: before «ك.و.س» a plain space - the value breaks onto two lines as the German "2500 kWh" does (on one
+                // line it ran 17 px into the slider track at 390 px)
+                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + (u === 'kWh' ? ' ك.و.س' : '\u00a0' + U[u])],
                 // the labels in the pictures of raumos8 and reifenos8: "a = 4,2 m", "d = 696 mm", "37 mm"
                 [/(<text[^>]*>)([^<]*?\d) (mm|cm|m)(<\/text>)/g, (m, a, t, u, b) => a + t + ' ' + U[u] + b],
             ];
