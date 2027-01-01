@@ -53,12 +53,12 @@ window.BUCH = {
         { file: 'blf-teila.html', lb: 'BLF · A 部分', k: '19', title: 'A 部分，第 1 套',
           sub: '选择题，直线与圆锥，不用计算器的幸运转盘', when: '10 年级', ustd: 0 },
         { file: 'blf-teila2.html', lb: 'BLF · A 部分', k: '20', title: 'A 部分，第 2 套',
-          sub: '三角学，圆与泰勒斯定理，不用计算器解方程', when: '10 年级', ustd: 0 }
+          sub: '三角学，圆与泰勒斯定理，不用计算器解方程', when: '10 年级', ustd: 0 },
+        { file: 'blf-funktionen.html', lb: 'BLF · B 部分', k: '21', title: '函数',
+          sub: '平移抛物线，有极点的幂函数，喷泉', when: '10 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'blf-funktionen.html', lb: 'BLF · B 部分', k: '21', title: '函数',
-          sub: '平移抛物线，有极点的幂函数，喷泉', when: '10 年级', ustd: 0 },
         { file: 'blf-wachstum.html', lb: 'BLF · B 部分', k: '22', title: '增长与周期现象',
           sub: '指数函数，摩天轮，变凉的茶', when: '10 年级', ustd: 0 },
         { file: 'blf-trigonometrie.html', lb: 'BLF · B 部分', k: '23', title: '三角学',
