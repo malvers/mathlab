@@ -16,7 +16,9 @@ window.BuchAR && BuchAR.add('os7', {
         // the helpers of the module (outside every widget; check.mjs os7/*): the materials of dichteos7 (STOFF; Dichte = الكثافة,
         // Masse = الكتلة) and the tilings of parkettos7 (PARK; Parkett = التبليط, Kachel = بلاطة, Sechseck = سداسي)
         'Holz': 'الخشب', 'Fichtenholz': 'خشب التنّوب', 'Eis': 'الجليد', 'Aluminium': 'الألومنيوم', 'Eisen': 'الحديد', 'Gold': 'الذهب',
-        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Sechsecke': 'أشكال سداسية', 'Fünfecke': 'أشكال خماسية',
+        // w390: the short plurals of mustalahat.md (سداسيات، خماسيات, as the tilings beside them) - the long «أشكال سداسية»
+        // made the table of eckenwinkel7 wider than a phone (its last column under the edge)
+        'Dreiecke': 'مثلثات', 'Quadrate': 'مربعات', 'Sechsecke': 'سداسيات', 'Fünfecke': 'خماسيات',
         'Achtecke und Quadrate': 'ثمانيات ومربعات', 'Sechsecke und Dreiecke': 'سداسيات ومثلثات',
         // titelbildos7
         'Titelbild: ein Hunderterfeld mit 25 hellen Feldern, ein Parkett aus Sechsecken, ein Zahlenstrahl von minus 3 bis 3, ein Prisma und ein Kreisdiagramm':
