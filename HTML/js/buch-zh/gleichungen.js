@@ -63,5 +63,7 @@ window.BuchZH && BuchZH.add('gleichungen', {
         [/\$ ist (<b class="ug-(?:yes|no)">)/g, (m, b) => '$，' + b],
         // ungleichung: the division step "| : (−2)" with the sign of Chinese schools, "| ÷ (−2)"
         [/\\big\|\\; : /g, '\\big|\\; \\div '],
+        // ungleichung: "… $x = 1$: $\;-2 \cdot 1 + 3 = …$" with a full-width colon
+        [/(Probe<\/b> über den Zahlenstrahl\. \$x = [^$]*\$): \$/g, '$1：$'],
     ]
 });

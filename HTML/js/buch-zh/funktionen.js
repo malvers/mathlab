@@ -228,5 +228,11 @@ window.BuchZH && BuchZH.add('funktionen', {
             (n === 'gar nicht' ? '没有交点' : n === 'genau einmal' ? '恰好相交一次' : '相交 ' + n.replace('-mal', '') + ' 次') + '</b>' + (c ? '：' : '') + rest.replace(/^ /, '') + '。</p>'],
         // parabelschar: "$f_a(x) = …$ für $a = 2$ · " → "$f_a(x) = …$（$a = 2$）· "
         [/\$ für \$([ak]) = ([^$]*)\$ · (keine Nullstelle)?/g, (m, p, v, k) => '$（$' + p + ' = ' + v + '$）· ' + (k ? '没有零点' : '')],
+        // lage: "$g$: $y = …$ · $\tan \alpha = 0.5$, $\alpha \approx 26.6^\circ$" with full-width signs between the formulas
+        [/(\$[gh]\$<\/span>): \$/g, '$1：$'], [/(\$\\tan \\alpha = [^$]*)\$, \$\\alpha/g, '$1$，$\\alpha'],
+        // ganzrational: the full stops after "… für $x \to -\infty$ geht $f(x) \to …$." and "… der höchsten Potenz: $…$."
+        [/(für \$x \\to -\\infty\$ geht \$f\(x\) \\to [^$]*)\$\. ?/g, '$1$。'], [/(Summand mit der höchsten Potenz: \$[^$]*)\$\./g, '$1$。'],
+        // parabel, parabelschar: "Nullstellen: $x_1 = …$, $x_2 = …$" with a full-width comma
+        [/(Nullstellen: \$[^$]*)\$, \$/g, '$1$，$'],
     ]
 });
