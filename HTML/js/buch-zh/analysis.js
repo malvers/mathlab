@@ -43,6 +43,9 @@ window.BuchZH && BuchZH.add('analysis', {
         'Lineare Verkettung': '线性复合', 'z. B. x^3/3 - 2x oder -cos(2x)/2': '例如 x^3/3 - 2x 或 -cos(2x)/2',
         // schar (lb7-1): Funktionenschar = 函数族, Ortskurve = 轨迹
         'Funktionenschar': '函数族', 'Funktionenschar mit Ortskurve': '函数族及其轨迹', 'Parameter $a$': '参数 $a$',
+        // gewinn (lb7-2): Kosten K = 成本, Erlös E = 收入, Gewinn G = 利润 (the letters stay), Gewinnschwelle = 盈亏平衡点, Gewinngrenze = 利润界限
+        'Verkaufspreis $p$ (€ pro Stück)': '售价 $p$（欧元/件）', 'x in Stück': 'x（件）', 'Kosten, Erlös und Gewinn': '成本、收入与利润',
+        'Bei diesem Preis wird nie Gewinn gemacht.': '在这个价格下永远不会盈利。', 'Kein positives Gewinnmaximum.': '没有正的最大利润。',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -118,6 +121,10 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.', '当 $a \\le 0$ 时没有极值点：这时 $f_a\'(x) = 3x^2 - a$ 没有变号的零点。'],
         ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', '函数族中的每条抛物线都经过原点，因为对所有 $a$ 都有 $f_a(0) = 0$。'],
         [' Ortskurve der Extrempunkte zeigen', ' 显示极值点的轨迹'], ['Ortskurve aller Extrempunkte (violett): $', '所有极值点的轨迹（紫色）：$'],
+        ['Gewinnschwelle bei $x \\approx ', '盈亏平衡点 $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$，利润界限 $x \\approx '], ['$ Stück.', '$ 件。'],
+        ['Bei diesem Preis wird nie Gewinn gemacht.', '在这个价格下永远不会盈利。'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', '最大利润：$G\'(x) = 0$，$x \\approx '], ['$ Stück, $G \\approx ', '$ 件，$G \\approx '],
+        ['Kein positives Gewinnmaximum.', '没有正的最大利润。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -135,5 +142,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // book zh-5 mathe13lk-zh:
         // schar: the full stop after the formula of the locus
         [/(Ortskurve aller Extrempunkte \(violett\): \$[^$]*\$)\. /g, '$1。'],
+        // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
+        [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
+        [/\$ €\.(?=<\/p>|$)/g, '$$ 欧元。'],
     ]
 });
