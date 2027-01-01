@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 11 · 第 E 章 · 复数与开关代数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="以阅读与拓展的形式介绍选修领域 1 和 3：复平面、真值表、电路。第 E 章，互动教科书《数学 · Fachoberschule 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">展望</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">展望 · 选修领域 1 和 3 · 6月</p>
+            <h1>复数与开关代数</h1>
+            <p class="b-hero-lead">学年末的两次远足。第一次再一次扩充数：突然之间 $x^2 = -1$ 有了解，数变成了平面上的箭头。第二次走进每部手机、每台计算机都在用的逻辑：只认得<b>开</b>或<b>关</b>的开关，以及你在概率论中已经认识的规则。</p>
+            <div class="b-chips"><span class="b-chip">阅读与拓展</span><span class="b-chip">2 个学习单元</span><span class="b-chip">3 个实验室</span><span class="b-chip">信息技术</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["sqrt(4-x^2)","-sqrt(4-x^2)"]' data-labels='["",""]' data-x="-3.5,3.5" data-y="-2.4,2.4" data-pts="[[2,0],[0,2],[-2,0],[0,-2],[1.4142,1.4142]]" data-xl="Re" data-yl="Im" data-h="240" data-equal data-aria="复平面：所有模为 2 的复数都在一个圆上"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">在这两次展望中你将学到</div>
+            <div class="b-text"><ul>
+                <li>理解为什么数集一直扩充到了<b>复数</b></li>
+                <li>用虚数单位 $\mathrm{i}$ 进行计算，并在<b>复平面</b>上表示复数</li>
+                <li>用<b>与</b>、<b>或</b>、<b>非</b>描述命题和电路，并列出真值表</li>
+                <li>用运算律化简开关式</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 + 4 = 0$ 有几个实数解？</p><div class="b-mc"><button>两个</button><button>一个</button><button>没有</button></div><div class="b-sol"><p>平方永远不是负数。</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">从 $(0, 0)$ 到 $(3, 4)$ 的线段有多长？</p><div class="b-sol"><p>勾股定理：$\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">由德摩根定律，$\overline{A \cup B}$ 是什么？</p><div class="b-mc"><button>$\overline{A} \cup \overline{B}$</button><button>$\overline{A} \cap \overline{B}$</button><button>$A \cap B$</button></div><div class="b-sol"><p>“既不是 $A$ 也不是 $B$⁠”，见第 2.1 章</p></div></div>
+            <div class="b-q" data-ans="0,81" data-ph="小数"><p class="b-q-text">两个串联的部件各自正常工作的概率为 0.9。这个串联电路正常工作的概率有多大？</p><div class="b-sol"><p>$0.9^2$⁠，见第 2.2 章</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">把十分成两部分</div>
+            <div class="b-text"><p>把数 10 分成两个加数，使它们的积为 40。</p>
+                <ul><li>列出一个一元二次方程并求解。发生了什么？</li><li>仍然用 $5 + \sqrt{-15}$ 和 $5 - \sqrt{-15}$ 继续计算，就当什么都没发生。和与积对吗？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">楼梯间</div>
+            <div class="b-text"><p>楼梯的下面和上面各有一个电灯开关。不管另一个开关处于什么位置，每个开关都应该能开灯和关灯。</p>
+                <ul><li>画出一个能做到这一点的电路。两个开关之间需要几根导线？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">计算机中的 1 + 1</div>
+            <div class="b-text"><p>计算机只认得 0 和 1。在二进制中 $1 + 1 = 10$⁠。</p>
+                <ul><li>把两个一位二进制数相加时，哪个数字留在后面，哪个作为进位移到前面？列一张表。</li></ul></div>
+            <a class="b-lab" data-lab="binaer" href="../../binaer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">二进制数</span><span class="b-lab-what">二进制的计算板</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="复数" data-toc-k="1" data-toc-short="1 复数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">选修领域 1 · 阅读与拓展</span></div>
+    <h2><span class="b-no">1</span>复数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把十分成积为 40 的两部分：$x(10 - x) = 40$ 化为 $x^2 - 10x + 40 = 0$⁠，$x = 5 \pm \sqrt{-15}$⁠。不是实数。但如果继续计算，和是 $10$⁠，积是 $25 - (-15) = 40$⁠。这些“不可能”的数遵守运算法则。</p></div></div>
+            <div class="b-text"><p>和第 1.1 章一样，因为某种运算在原来的数集中无法进行，数集被扩充了。人们引入一个数 $\mathrm{i}$⁠，使 $\mathrm{i}^2 = -1$⁠。有了它，每个一元二次方程都有解。从卡尔·弗里德里希·高斯起，人们把这样的数表示为平面上的点。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 复数</div>
+                <div class="b-text">
+                    <p><b>虚数单位</b> $\mathrm{i}$ 由 $\mathrm{i}^2 = -1$ 确定。</p>
+                    <p><b>复数</b>是 $z = a + b\,\mathrm{i}$⁠，其中 $a$ 是<b>实部</b>，$b$ 是<b>虚部</b>。所有复数组成 $\mathbb{C}$⁠，且 $\mathbb{R} \subset \mathbb{C}$⁠。</p>
+                    <p>像式子一样<b>计算</b>，再把 $\mathrm{i}^2$ 换成 $-1$⁠：$(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\,\mathrm{i}$⁠。</p>
+                    <p><b>复平面：</b>$z = a + b\mathrm{i}$ 对应点 $(a, b)$⁠。<b>模</b> $|z| = \sqrt{a^2 + b^2}$⁠，<b>共轭复数</b> $\overline{z} = a - b\mathrm{i}$⁠，$\;z \cdot \overline{z} = a^2 + b^2$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>i 的幂：</b>$\mathrm{i}^1 = \mathrm{i}$⁠，$\mathrm{i}^2 = -1$⁠，$\mathrm{i}^3 = -\mathrm{i}$⁠，$\mathrm{i}^4 = 1$⁠，然后循环。</p>
+            <p class="b-note"><b>在技术中</b>，电气工程师用复数描述交流电。在那里，虚数单位常写作 $\mathrm{j}$⁠。</p>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">IMAGINARY NUMBERS</span><span class="b-lab-what">动手体验复平面</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 在复平面上计算</div>
+        <p class="b-help" style="margin:0 0 12px">拖动 $z_1$ 和 $z_2$⁠。加法就是把箭头首尾相接。乘法时，长度相乘，角度相加。</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 加法与乘法</div>
+            <div class="b-text"><p>计算 $(3 + 2\mathrm{i}) + (1 - 4\mathrm{i})$ 和 $(3 + 2\mathrm{i}) \cdot (1 - 4\mathrm{i})$⁠。</p></div>
+            <div class="b-sol"><p>解：和：$4 - 2\mathrm{i}$⁠。</p>
+                <p>积：$3 - 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 = 3 - 10\mathrm{i} + 8 = $ <span class="b-res">$11 - 10\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 一个一元二次方程</div>
+            <div class="b-text"><p>在 $\mathbb{C}$ 中解方程 $x^2 + 2x + 5 = 0$⁠。</p></div>
+            <div class="b-sol"><p>$x = -1 \pm \sqrt{1 - 5} = -1 \pm \sqrt{-4} = $ <span class="b-res">$-1 \pm 2\mathrm{i}$</span>.</p>
+                <p>检验：$(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $(2 + \mathrm{i}) + (3 - 5\mathrm{i})$ &nbsp; b) $(4 - 2\mathrm{i}) - (1 + 3\mathrm{i})$ &nbsp; c) $\mathrm{i}^3$ &nbsp; d) $\mathrm{i}^4$</p></div>
+            <div class="b-sol"><p>a) $5 - 4\mathrm{i}$ &nbsp; b) $3 - 5\mathrm{i}$ &nbsp; c) $-\mathrm{i}$ &nbsp; d) $1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求模：a) $|3 + 4\mathrm{i}|$ &nbsp; b) $|-5\mathrm{i}|$ &nbsp; c) $|1 + \mathrm{i}|$</p></div>
+            <div class="b-sol"><p>a) $5$ &nbsp; b) $5$ &nbsp; c) $\sqrt2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算：a) $(2 + 3\mathrm{i})(2 - 3\mathrm{i})$ &nbsp; b) $(1 + \mathrm{i})^2$</p></div>
+            <div class="b-sol"><p>a) $4 - 9\mathrm{i}^2 = 13$⁠，是一个实数，因为 $z \cdot \overline{z} = |z|^2$ &nbsp; b) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在 $\mathbb{C}$ 中解方程：$x^2 - 4x + 13 = 0$⁠。</p></div>
+            <div class="b-sol"><p>$x = 2 \pm \sqrt{4 - 13} = 2 \pm 3\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>把 $z = 1 + \mathrm{i}$ 连续四次乘以 $\mathrm{i}$⁠，并画出结果。在复平面上乘以 $\mathrm{i}$ 有什么作用？</p></div>
+            <div class="b-sol"><p>$1 + \mathrm{i} \to -1 + \mathrm{i} \to -1 - \mathrm{i} \to 1 - \mathrm{i} \to 1 + \mathrm{i}$⁠。每次都绕原点逆时针旋转 $90^\circ$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-1" data-ph="数"><p class="b-q-text">$\mathrm{i}^2$ 等于多少？</p><div class="b-sol"><p>$-1$⁠，$\mathrm{i}$ 就是这样规定的。</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">$|3 + 4\mathrm{i}|$ 是多少？</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+        <div class="b-q" data-ans="13" data-ph="数"><p class="b-q-text">计算 $(2 + 3\mathrm{i})(2 - 3\mathrm{i})$⁠。</p><div class="b-sol"><p>$4 + 9$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="开关代数" data-toc-k="2" data-toc-short="2 开关">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">选修领域 3 · 阅读与拓展</span></div>
+    <h2><span class="b-no">2</span>开关代数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>两个开关串联：只有<b>两个</b>都闭合时灯才亮。两个开关并联：只要<b>至少一个</b>闭合，灯就亮。这正是“且”和“或”这两个词。用 1 表示“闭合，有电流”，用 0 表示“断开”，每个电路就都变成了一个算式。</p></div></div>
+            <div class="b-text"><p>这种只有两个值的运算叫作<b>开关代数</b>或布尔代数。它的规则看起来和事件的规则一样：$\cup$ 变成 $\vee$⁠，$\cap$ 变成 $\wedge$⁠，对立事件变成否定。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 与、或、非</div>
+                <div class="b-text">
+                    <p><b>合取</b> $a \wedge b$（与，<b>串联</b>）：只有当 $a = 1$ 且 $b = 1$ 时为 $1$⁠。</p>
+                    <p><b>析取</b> $a \vee b$（或，<b>并联</b>）：至少有一个为 $1$ 时为 $1$⁠。</p>
+                    <p><b>否定</b> $\overline{a}$（非）：把值反过来。作为开关，它是一个常闭触点，一按下就断开电路。</p>
+                    <p><b>规则：</b>$a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ · $a \vee \overline{a} = 1$ · $a \wedge \overline{a} = 0$ · 德摩根定律：$\overline{a \vee b} = \overline{a} \wedge \overline{b}$⁠，$\overline{a \wedge b} = \overline{a} \vee \overline{b}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>真值表：</b>有 $n$ 个开关时有 $2^n$ 种状态，也就是 $2^n$ 行。这就是第 2.3 章的计数原理。</p>
+            <a class="b-lab" data-lab="einsundeins" href="../../einsundeinsgleichzwei.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">1 + 1 = 2</span><span class="b-lab-what">从程序到全加器</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三种电路</div>
+        <p class="b-help" style="margin:0 0 12px">点开关或按钮。当前成立的那一行真值表会突出显示。双控开关电路就是探究中的楼梯间。</p>
+        <div data-widget="schaltung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 一张真值表</div>
+            <div class="b-text"><p>列出 $(a \wedge b) \vee \overline{a}$ 的真值表。</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>$a$</th><th>$b$</th><th>$a \wedge b$</th><th>$\overline{a}$</th><th>结果</th></tr>
+                <tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="b-hot">1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="b-hot">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td class="b-hot">1</td></tr></table></div>
+                <p><span class="b-res">$\overline{a} \vee b$</span> 的值与它相同：只有当 $a = 1$ 且 $b = 0$ 时为 $0$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 化简</div>
+            <div class="b-text"><p>化简 $(a \wedge b) \vee (a \wedge \overline{b})$⁠。这对电路意味着什么？</p></div>
+            <div class="b-sol"><p>解：逆用分配律：$a \wedge (b \vee \overline{b}) = a \wedge 1 = $ <span class="b-res">$a$</span>。</p>
+                <p>这个有两个支路、四个触点的电路可以用一个开关 $a$ 代替。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>列出 $a \vee \overline{b}$ 的真值表。</p></div>
+            <div class="b-sol"><p>$a, b = 0, 0$⁠：1 · $0, 1$⁠：0 · $1, 0$⁠：1 · $1, 1$⁠：1</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>与还是或？a) 当门或一扇窗户被打开时，报警器就会响。b) 当水箱里有水并且按下开关时，咖啡机才工作。</p></div>
+            <div class="b-sol"><p>a) 或，并联 &nbsp; b) 与，串联</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用真值表检验德摩根定律 $\overline{a \wedge b} = \overline{a} \vee \overline{b}$⁠。</p></div>
+            <div class="b-sol"><p>对于 $00, 01, 10, 11$⁠，两边都给出值 $1, 1, 1, 0$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>化简 $(a \vee b) \wedge (a \vee \overline{b})$⁠。</p></div>
+            <div class="b-sol"><p>$a \vee (b \wedge \overline{b}) = a \vee 0 = a$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>当三个开关 $a$⁠、$b$⁠、$c$ 中至少有两个打开时，灯要亮。写出开关式并列出真值表。</p></div>
+            <div class="b-sol"><p>$(a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$⁠。8 行中恰好有 4 行结果为 1：$011$⁠、$101$⁠、$110$⁠、$111$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">两个开关的串联相当于……</p><div class="b-mc"><button>与</button><button>或</button><button>非</button></div><div class="b-sol"><p>只有两个都闭合时才有电流。</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="0 或 1"><p class="b-q-text">不管 $a$ 处于什么状态，$a \vee \overline{a}$ 的值是多少？</p><div class="b-sol"><p>总是 $1$⁠。</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="个数"><p class="b-q-text">在“三个中至少两个”的真值表中，有几行是 1？</p><div class="b-sol"><p>4</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $(1 + 2\mathrm{i}) + (3 - \mathrm{i})$ 和 $(1 + 2\mathrm{i}) \cdot (3 - \mathrm{i})$⁠。</p></div>
+            <div class="b-sol"><p>$4 + \mathrm{i}$ 和 $3 - \mathrm{i} + 6\mathrm{i} - 2\mathrm{i}^2 = 5 + 5\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.5 章：</b>在 $\mathbb{C}$ 中解方程 $x^2 + 9 = 0$⁠。判别式说明了什么？这与 $y = x^2 + 9$ 的图象有什么关系？</p></div>
+            <div class="b-sol"><p>$x = \pm 3\mathrm{i}$⁠。判别式为负，抛物线与 $x$ 轴不相交。解不在实轴上。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 2.1 章：</b>把 $A \cup B$⁠、$A \cap B$⁠、$\overline{A}$ 和德摩根定律翻译成开关代数的语言。</p></div>
+            <div class="b-sol"><p>$a \vee b$⁠，$a \wedge b$⁠，$\overline{a}$⁠，$\overline{a \vee b} = \overline{a} \wedge \overline{b}$⁠，$\overline{a \wedge b} = \overline{a} \vee \overline{b}$⁠。结构相同。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>半加器</b>把两个二进制数字 $a$ 和 $b$ 相加。和数字为 $s = (a \wedge \overline{b}) \vee (\overline{a} \wedge b)$⁠，进位为 $c = a \wedge b$⁠。列出真值表，并检验 $1 + 1 = 10$⁠。</p></div>
+            <div class="b-sol"><p>$00$⁠：$s = 0$⁠，$c = 0$ · $01$ 和 $10$⁠：$s = 1$⁠，$c = 0$ · $11$⁠：$s = 0$⁠，$c = 1$⁠。所以对于 $1 + 1$⁠，进位为 1，和为 0，二进制写作 $10$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：从布尔到香农" data-toc-k="X" data-toc-short="布尔">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">信息科学史</span></div>
+    <h2>从布尔到香农</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1854 年，英国数学家乔治·布尔出版了一本书，书中他把逻辑思维归纳成运算规则：命题只有两个值，“且”“或”“非”变成了运算符号。八十多年来，这一直被看作哲学家的游戏。</p>
+            <p>1937 年，学生克劳德·香农在他的硕士论文中证明，布尔代数恰好描述了继电器和开关是怎样连接的。这样人们就能在建造电路之前先计算并化简它。今天，每个处理器都由数十亿个这样的开关组成，它们就是晶体管。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>George Boole, “An Investigation of the Laws of Thought”（伦敦 1854）。 · Claude E. Shannon, “A Symbolic Analysis of Relay and Switching Circuits”，麻省理工学院硕士论文，1937 年，发表于 Transactions of the AIEE 57（1938）。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>虚数单位</h4><p>$\mathrm{i}^2 = -1$⁠。复数 $a + b\mathrm{i}$⁠，$\mathbb{R} \subset \mathbb{C}$⁠。</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$⁠：$x = -1 \pm 2\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>运算</h4><p>像式子一样计算，把 $\mathrm{i}^2$ 换成 $-1$⁠。</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 4\mathrm{i}) = 11 - 10\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>复平面</h4><p>$a + b\mathrm{i}$ 是点 $(a, b)$⁠，模为 $\sqrt{a^2 + b^2}$⁠。乘以 $\mathrm{i}$⁠：旋转 $90^\circ$⁠。</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>与、或、非</h4><p>串联 $= a \wedge b$⁠，并联 $= a \vee b$⁠，常闭触点 $= \overline{a}$⁠。真值表有 $2^n$ 行。</p></div>
+        <div><p>楼梯间：$(a \wedge b) \vee (\overline{a} \wedge \overline{b})$</p></div></div>
+    <div class="b-rueck"><div><h4>化简</h4><p>分配律，$a \vee \overline{a} = 1$⁠，$a \wedge \overline{a} = 0$⁠，德摩根定律。</p></div>
+        <div><p>$(a \wedge b) \vee (a \wedge \overline{b}) = a$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="7" data-ph="实部"><p class="b-q-text">$(2 + \mathrm{i})(3 - \mathrm{i})$ 的实部是多少？</p><div class="b-sol"><p>$6 - 2\mathrm{i} + 3\mathrm{i} + 1 = 7 + \mathrm{i}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 + 4 = 0$ 在 $\mathbb{C}$ 中的解是什么？</p><div class="b-mc"><button>$\pm 2$</button><button>$\pm 2\mathrm{i}$</button><button>没有</button></div><div class="b-sol"><p>$(2\mathrm{i})^2 = -4$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="0 或 1"><p class="b-q-text">$a \wedge \overline{a}$ 的值是多少？</p><div class="b-sol"><p>总是 $0$⁠。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="13" data-ph="数"><p class="b-q-text">$|5 + 12\mathrm{i}|$ 是多少？</p><div class="b-sol"><p>$\sqrt{25 + 144} = 13$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$(a \wedge b) \vee (a \wedge \overline{b})$ 等于……</p><div class="b-mc"><button>$a$</button><button>$b$</button><button>$a \vee b$</button></div><div class="b-sol"><p>$a \wedge 1 = a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="个数"><p class="b-q-text">在半加器的真值表中，有几行的和数字 $s = 1$⁠？</p><div class="b-sol"><p>在 $01$ 和 $10$ 时。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-komplexe-zahlen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">复数</span><span class="b-lab-what">虚数单位、复平面</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-schaltalgebra.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">开关代数</span><span class="b-lab-what">真值表与电路</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-vertiefung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">深化</span><span class="b-lab-what">全年的综合练习</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ausblick-klasse12.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">展望 12 年级</span><span class="b-lab-what">向量与变化率</span></span></a>
+        <a class="b-lab" data-lab="neuroaddierer" href="../../neuroaddierer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">学会加法的网络</span><span class="b-lab-what">一个神经网络学会全加器</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Fachoberschule 11 年级 · 选修领域 1 和 3，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-zh/zahlen.js"></script>
+</body>
+</html>

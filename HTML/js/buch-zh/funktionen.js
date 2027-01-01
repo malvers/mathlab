@@ -84,6 +84,27 @@ window.BuchZH && BuchZH.add('funktionen', {
         'Vielfachheit': '重数', 'Vielfachheit kleiner': '减小重数', 'Vielfachheit größer': '增大重数',
         'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': '在 $x$ 轴上拖动零点。重数为 0 时去掉这个一次因式。',
         'Ganzrationale Funktion mit verschiebbaren Nullstellen': '零点可以移动的多项式函数',
+        // book zh-6 mathefos11-zh:
+        // funktion: the vertical line test (竖直线检验; the curve names are zh0)
+        'Kurve': '曲线', 'keine Funktion': '不是函数', 'Richtig.': '正确。', 'Nicht ganz.': '不完全对。',
+        'Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?': '拖动下面的青色点：竖直线随之移动。它与曲线相交几次？',
+        'Kurve mit verschiebbarer senkrechter Gerade': '曲线和一条可以移动的竖直线',
+        'Ist die Kurve der Graph einer Funktion?': '这条曲线是函数的图象吗？',
+        'Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.': '用按钮作出判断。之后你会看到定义域和值域。',
+        // lage: y = mx + n (斜率 m, 纵截距 n); the example buttons are seg labels
+        '$g$: Anstieg $m_1$': '$g$：斜率 $m_1$', '$g$: Achsenabschnitt $n_1$': '$g$：纵截距 $n_1$',
+        '$h$: Anstieg $m_2$': '$h$：斜率 $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$：纵截距 $n_2$',
+        'Zwei Geraden und ihre Lage zueinander': '两条直线及其位置关系',
+        'schneidend': '相交', 'identisch': '重合',
+        'orthogonal': '垂直', 'parallel': '平行',
+        // parabelschar (the cases and reasons are zh0 helpers)
+        'Funktionenschar': '函数族', 'Parameter': '参数', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': '一族抛物线，其中一条被突出显示',
+        // ganzrational: Vielfachheit = 重数 of a zero, einfach / doppelt … = 一重 / 二重 …
+        'Faktor $a$': '系数 $a$', 'Vielfachheit größer': '重数加 1', 'Vielfachheit kleiner': '重数减 1', 'Vielfachheit': '重数',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': '在 $x$ 轴上拖动零点。重数为 0 时去掉这个一次因式。',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': '零点可以移动的多项式函数',
+        'einfach': '一重', 'doppelt': '二重', 'dreifach': '三重', 'vierfach': '四重', 'fünffach': '五重', 'sechsfach': '六重',
+        'siebenfach': '七重', 'achtfach': '八重', 'neunfach': '九重',
     },
     phrase: [
         // zh0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -139,6 +160,36 @@ window.BuchZH && BuchZH.add('funktionen', {
         ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', '不变号，图象与 $x$ 轴<b>相切</b>'],
         ['$ · Grad $', '$ · 次数 $'], ['$, 当 $', '$；当 $'],
         ['$. Es entscheidet nur der Summand mit der höchsten Potenz: $', '$。只有最高次项起决定作用：$'], ['Es entscheidet nur der Summand mit der höchsten Potenz: $', '只有最高次项起决定作用：$'],
+        // book zh-6 mathefos11-zh:
+        // funktion: "$y = …$ und $y = …$" (the sentence itself is a rule below)
+        ['$ und $y = ', '$ 和 $y = '],
+        ['Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion. ', '每条竖直线与曲线至多相交一次：是函数。'],
+        ['$ · Bei $x = ', '$ · 在 $x = '], ['$ trifft die Senkrechte die Kurve <b>', '$ 处，竖直线与曲线<b>'], ['gar nicht', '没有交点'], ['genau einmal', '恰好相交一次'],
+        ['<b class="ug-yes">Richtig.</b> ', '<b class="ug-yes">正确。</b>'], ['<b class="ug-no">Nicht ganz.</b> ', '<b class="ug-no">不完全对。</b>'],
+        ['Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.', '用按钮作出判断。之后你会看到定义域和值域。'],
+        ['Ist die Kurve der Graph einer Funktion?', '这条曲线是函数的图象吗？'], ['>keine Funktion<', '>不是函数<'],
+        // lage
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.', '斜率相同，纵截距也相同：<b>重合</b>。每个点都是公共点。'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.', '斜率相同 $m_1 = m_2$，纵截距不同：<b>平行</b>。没有交点。'],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$：两条直线<b>垂直</b>。'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', '斜率不同：两条直线<b>相交</b>。'],
+        ['Gleichsetzen: $', '令两式相等：$'], ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$，得 $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = '],
+        ['$, also ', '$，所以 '], [' · Schnittwinkel $', ' · 夹角 $'], ['parallel zur $x$-Achse', '与 $x$ 轴平行'],
+        // parabelschar: the vertex; "für $a = …$" is a rule below
+        ['Nullstellen: $', '零点：$'], ['$ · keine Nullstelle', '$ · 没有零点'], [' · Scheitel $(', ' · 顶点 $('],
+        // ganzrational
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', '变号，图象<b>穿过</b> $x$ 轴'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', '变号，图象<b>平缓地</b>穿过 $x$ 轴（鞍点）'],
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', '不变号，图象与 $x$ 轴<b>相切</b>'],
+        ['$ · Grad $', '$ · 次数 $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', '当 $x \\to +\\infty$ 时 $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$，当 $x \\to -\\infty$ 时 $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', '只由最高次项决定：$'],
+        ['$: einfach → ', '$：一重 → '], ['$: doppelt → ', '$：二重 → '], ['$: dreifach → ', '$：三重 → '], ['$: vierfach → ', '$：四重 → '],
+        ['$: fünffach → ', '$：五重 → '], ['$: sechsfach → ', '$：六重 → '], ['$: siebenfach → ', '$：七重 → '], ['$: achtfach → ', '$：八重 → '], ['$: neunfach → ', '$：九重 → '],
+        // parabelschar: the piece of "… für $a = 2$ · " for check.mjs (the sentence has its rule)
+        ['$ für $', '$，$'],
+        // ganzrational: the aria-label inside the button string (check.mjs reads it as a piece)
+        ['aria-label="Vielfachheit größer"', 'aria-label="重数加 1"'], ['aria-label="Vielfachheit kleiner"', 'aria-label="重数减 1"'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -179,5 +230,11 @@ window.BuchZH && BuchZH.add('funktionen', {
         [/[Ff]ür (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '当 $1 时，$2'],
         // ganzrational: the last sentence ends with the leading term: "… höchsten Potenz: $2x^{3}$.</p>" → "…$。</p>"
         [/(höchsten Potenz: \$[^$]*\$)\.<\/p>/g, '$1。</p>'],
+        // book zh-6 mathefos11-zh:
+        // funktion: "Bei $x = 1$ trifft die Senkrechte die Kurve <b>genau einmal</b>: $y = …$." → "在 $x = 1$ 处，竖直线与曲线<b>恰好相交一次</b>：$y = …$。"
+        [/Bei \$x = ([^$]*)\$ trifft die Senkrechte die Kurve <b>(gar nicht|genau einmal|\d+-mal)<\/b>(:?)((?:(?!<\/p>)[\s\S])*)\.<\/p>/g, (m, x, n, c, rest) => '在 $x = ' + x + '$ 处，竖直线与曲线<b>' +
+            (n === 'gar nicht' ? '没有交点' : n === 'genau einmal' ? '恰好相交一次' : '相交 ' + n.replace('-mal', '') + ' 次') + '</b>' + (c ? '：' : '') + rest.replace(/^ /, '') + '。</p>'],
+        // parabelschar: "$f_a(x) = …$ für $a = 2$ · " → "$f_a(x) = …$（$a = 2$）· "
+        [/\$ für \$([ak]) = ([^$]*)\$ · (keine Nullstelle)?/g, (m, p, v, k) => '$（$' + p + ' = ' + v + '$）· ' + (k ? '没有零点' : '')],
     ]
 });

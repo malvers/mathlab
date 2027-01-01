@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 11 · 第 2.2 章 · 多步随机试验 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="独立性、树状图与路径法则、应用。第 2.2 章，互动教科书《数学 · Fachoberschule 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.2 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.2 章 · 学习领域 2 · 3月</p>
+            <h1>多步随机试验</h1>
+            <p class="b-hero-lead">一个零件要经过三个检验站，从袋子里摸两次球，一项检测决定是否剔除。这样的试验是分<b>步</b>进行的。借助<b>树状图</b>和两条简单的<b>路径法则</b>，你就能把握全局。此外，你还将学习两个事件什么时候<b>相互独立</b>，以及为什么这与互斥不是一回事。</p>
+            <div class="b-chips"><span class="b-chip">9 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">树状图</span><span class="b-chip">质量检验</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>对相互独立的事件运用<b>乘法公式</b>，并通过计算证明事件的<b>相互独立性</b></li>
+                <li>用<b>树状图</b>表示多步随机试验</li>
+                <li>用<b>路径乘法法则</b>和<b>路径加法法则</b>计算，包括有放回和不放回的情况</li>
+                <li>解质量检验、检测和选拔中的问题</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="3/10" data-ph="分数"><p class="b-q-text">计算 $\tfrac35 \times \tfrac24$⁠。</p><div class="b-sol"><p>$\tfrac{6}{20} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="0,12" data-ph="小数"><p class="b-q-text">计算 $0.4 \times 0.3$⁠。</p><div class="b-sol"><p>$0.12$</p></div></div>
+            <div class="b-q" data-ans="1/2" data-ph="分数"><p class="b-q-text">掷骰子时，掷出偶数的概率有多大？</p><div class="b-sol"><p>$\tfrac36$</p></div></div>
+            <div class="b-q" data-ans="0,7" data-ph="小数"><p class="b-q-text">$P(E) = 0.3$⁠。$P(\overline{E})$ 是多少？</p><div class="b-sol"><p>$1 - 0.3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">硬币与骰子</div>
+            <div class="b-text"><p>同时掷一枚硬币和一枚骰子。</p>
+                <ul><li>写出所有的结果。一共有多少个？</li><li>“正面朝上且掷出 6 点”的概率有多大？找一种不用数的算法。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">摸两次</div>
+            <div class="b-text"><p>一个袋子里有 3 个红球和 2 个蓝球。不放回地先后摸出两个。</p>
+                <ul><li>摸到两个红球的概率有多大？两种颜色各一个呢？</li><li>如果把第一个球放回去，有什么变化？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">被剔除</div>
+            <div class="b-text"><p>一台机器生产的零件中有 5% 有缺陷。一台检测仪能查出 98% 的有缺陷零件，但也会把 1% 的合格零件剔除。</p>
+                <ul><li>估计一下：被剔除的零件中有多少是真正有缺陷的？然后用 10 000 个零件来计算。</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="乘法公式与独立性" data-toc-k="1" data-toc-short="1 独立">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">1</span>乘法公式与独立性</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>硬币和骰子一共有 $2 \times 6 = 12$ 个等可能的结果。“正面朝上且掷出 6 点”是其中之一，所以 $P = \tfrac{1}{12}$⁠。这正好是 $\tfrac12 \times \tfrac16$⁠。硬币对骰子一无所知：概率直接相乘。</p></div></div>
+            <div class="b-text"><p>两个互不影响的事件叫作<b>相互独立</b>的。是不是这样，并不总能一眼看出。计算上用乘法公式来检验。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 事件的相互独立性</div>
+                <div class="b-text">
+                    <p>如果 $P(A \cap B) = P(A) \cdot P(B)$（<b>乘法公式</b>），就称两个事件 $A$ 和 $B$ <b>相互独立</b>。</p>
+                    <p>直观地说：$A$ 是否发生，不改变 $B$ 的概率。如果这个等式不成立，$A$ 和 $B$ 就是<b>不独立</b>的。</p>
+                    <p><b>独立不是互斥：</b>概率都为正的互斥事件总是不独立的，因为 $P(A \cap B) = 0 \neq P(A) \cdot P(B)$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>典型的独立：</b>用不同器具的投掷、重复投掷、<b>有</b>放回的抽取。</p>
+            <p class="b-note"><b>典型的不独立：</b><b>不</b>放回的抽取，同一个人的特征，例如年龄和身高。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 独立还是不独立？</div>
+        <p class="b-help" style="margin:0 0 12px">设定 $P(A)$⁠、$P(B)$ 和 $P(A \cap B)$⁠。在左边的正方形中：如果 $A$ 在 $B$ 内所占的比例与在 $B$ 外一样大，这两个事件就相互独立。</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 出人意料的独立</div>
+            <div class="b-text"><p>掷骰子：$A$⁠：“偶数”，$B$⁠：“至多为 4”。$A$ 与 $B$ 相互独立吗？</p></div>
+            <div class="b-sol"><p>解：$P(A) = \tfrac12$⁠，$P(B) = \tfrac46 = \tfrac23$⁠，$A \cap B = \{2, 4\}$⁠，所以 $P(A \cap B) = \tfrac26 = \tfrac13$⁠。</p>
+                <p>$\tfrac12 \times \tfrac23 = \tfrac13$⁠：<span class="b-res">相互独立</span>，尽管两者都取决于同一次投掷。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 不独立</div>
+            <div class="b-text"><p>掷骰子：$A$⁠：“偶数”，$C$⁠：“至多为 3”。$A$ 与 $C$ 相互独立吗？</p></div>
+            <div class="b-sol"><p>解：$P(A) = P(C) = \tfrac12$⁠，但 $A \cap C = \{2\}$⁠，所以 $P(A \cap C) = \tfrac16$⁠。</p>
+                <p>$\tfrac12 \times \tfrac12 = \tfrac14 \neq \tfrac16$⁠：<span class="b-res">不独立</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>a) 掷两枚硬币：“两个都正面朝上”的概率有多大？ &nbsp; b) 掷硬币和骰子：“反面朝上且点数为奇数”的概率有多大？</p></div>
+            <div class="b-sol"><p>a) $\tfrac12 \times \tfrac12 = \tfrac14$ &nbsp; b) $\tfrac12 \times \tfrac12 = \tfrac14$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>已知 $P(A) = 0.4$⁠，$P(B) = 0.5$⁠。在下列情况下 $A$ 与 $B$ 相互独立吗？a) $P(A \cap B) = 0.2$ &nbsp; b) $P(A \cap B) = 0.3$</p></div>
+            <div class="b-sol"><p>$P(A) \cdot P(B) = 0.2$⁠。a) 相互独立 &nbsp; b) 不独立</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一台设备由两个相互独立工作的部件组成，它们正常工作的概率分别为 98% 和 95%。两个都正常工作的概率有多大？至少一个出故障的概率有多大？</p></div>
+            <div class="b-sol"><p>$0.98 \times 0.95 = 0.931$⁠。至少一个出故障：$1 - 0.931 = 0.069$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>掷骰子：$A$⁠：“质数”和 $B$⁠：“偶数”相互独立吗？</p></div>
+            <div class="b-sol"><p>$A = \{2, 3, 5\}$⁠，$B = \{2, 4, 6\}$⁠，$A \cap B = \{2\}$⁠。$\tfrac16 \neq \tfrac12 \times \tfrac12$⁠：不独立。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>证明：如果 $A$ 与 $B$ 互斥，且 $P(A) > 0$⁠，$P(B) > 0$⁠，那么 $A$ 与 $B$ 不独立。再用文字解释这个结论。</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = P(\emptyset) = 0$⁠，但 $P(A) \cdot P(B) > 0$⁠。用文字说：如果 $A$ 发生了，就可以确定 $B$ 不发生。这是最强的一种不独立。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1/12" data-ph="分数"><p class="b-q-text">掷硬币和骰子时，“正面朝上且掷出 6 点”的概率有多大？</p><div class="b-sol"><p>$\tfrac12 \times \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="0,931" data-ph="小数"><p class="b-q-text">两个相互独立的部件正常工作的概率分别为 98% 和 95%。两个都正常工作的概率有多大？</p><div class="b-sol"><p>$0.98 \times 0.95$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$A$ 与 $B$ 互斥，概率都为正。那么它们……</p><div class="b-mc"><button>相互独立</button><button>不独立</button><button>无法判断。</button></div><div class="b-sol"><p>$0 \neq P(A) \cdot P(B)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="树状图与路径法则" data-toc-k="2" data-toc-short="2 树状图">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>树状图与路径法则</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>袋子里有 3 个红球和 2 个蓝球。第一个球是红球的概率为 $\tfrac35$⁠。之后袋子里还有 2 个红球和 2 个蓝球：第二个球是红球的概率就是 $\tfrac24$⁠。对于“两个都是红球”，就相乘：$\tfrac35 \times \tfrac24 = \tfrac{3}{10}$⁠。</p></div></div>
+            <div class="b-text"><p><b>树状图</b>把每一步画成一次分叉。从根到一片叶子的每条路都是一条<b>路径</b>，代表一个结果。在各个分支上写出在这种情况下成立的概率。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 路径法则</div>
+                <div class="b-text">
+                    <p>在每个结点处，从它引出的各分支的概率之和为 1。</p>
+                    <p><b>路径乘法法则：</b>一条路径的概率是这条路径上各概率的<b>积</b>。</p>
+                    <p><b>路径加法法则：</b>一个事件的概率是它的各条路径概率的<b>和</b>。</p>
+                    <p><b>有放回</b>时，各步的概率保持不变；<b>不放回</b>时，概率会改变。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>检验：</b>所有路径的概率之和为 1。</p>
+            <p class="b-note"><b>简化：</b>并不总要画出整个树状图。常常只画属于这个事件的路径，或者用对立事件，就够了。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 树状图工作台</div>
+        <p class="b-help" style="margin:0 0 12px">设定袋子，选择摸 2 次或 3 次，有放回或不放回。点路径的末端，或者选择一个事件：路径法则会一起计算。</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 不放回</div>
+            <div class="b-text"><p>3 个红球、2 个蓝球，不放回地摸两次。摸到两种不同颜色的概率有多大？</p></div>
+            <div class="b-sol"><p>解：两条路径：红–蓝 $\tfrac35 \times \tfrac24 = \tfrac{6}{20}$⁠，蓝–红 $\tfrac25 \times \tfrac34 = \tfrac{6}{20}$⁠。</p>
+                <p>路径加法：<span class="b-res">$\tfrac{12}{20} = \tfrac35$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 有放回</div>
+            <div class="b-text"><p>同一个袋子，有放回地摸两次。摸到两个红球的概率有多大？至少一个蓝球的概率有多大？</p></div>
+            <div class="b-sol"><p>解：$P(\text{红，红}) = \left(\tfrac35\right)^2 = \tfrac{9}{25} = 0.36$⁠。</p>
+                <p>至少一个蓝球是它的对立事件：<span class="b-res">$1 - \tfrac{9}{25} = \tfrac{16}{25} = 0.64$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>把一枚硬币掷三次。画出树状图。恰好两次正面朝上的概率有多大？</p></div>
+            <div class="b-sol"><p>三条路径 正正反、正反正、反正正，各为 $\tfrac18$⁠：$\tfrac38$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个袋子里有 4 个白球和 1 个黑球。不放回地摸两次。摸到黑球的概率有多大？</p></div>
+            <div class="b-sol"><p>先摸到黑球 $\tfrac15$⁠，或者先白后黑 $\tfrac45 \times \tfrac14 = \tfrac15$⁠：合计 $\tfrac25$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个幸运转盘转到红色的概率为 0.3。转两次。恰好一次转到红色的概率有多大？</p></div>
+            <div class="b-sol"><p>$0.3 \times 0.7 + 0.7 \times 0.3 = 0.42$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>从一个有 10 名女生和 15 名男生的班级中抽签选出两人。两人都是女生的概率有多大？一男一女的概率有多大？</p></div>
+            <div class="b-sol"><p>两名女生：$\tfrac{10}{25} \cdot \tfrac{9}{24} = 0.15$⁠。一男一女：$2 \times \tfrac{10}{25} \cdot \tfrac{15}{24} = 0.5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>至少要掷多少次骰子，才能使至少出现一次 6 点的概率大于 90%？利用图形计算器的数值表。</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac56\right)^n > 0.9$⁠。数值表：$n = 12$ 时约为 $0.888$⁠，$n = 13$ 时约为 $0.907$⁠。所以<span class="b-res">至少 13 次</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3/10" data-ph="分数"><p class="b-q-text">3 个红球、2 个蓝球，不放回地摸两次：两个都是红球的概率有多大？</p><div class="b-sol"><p>$\tfrac35 \times \tfrac24$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="分数"><p class="b-q-text">掷三次硬币：恰好两次正面朝上的概率有多大？</p><div class="b-sol"><p>$3 \times \tfrac18$</p></div></div>
+        <div class="b-q" data-ans="0,42" data-ph="小数"><p class="b-q-text">$P(\text{红}) = 0.3$⁠，转两次：恰好一次红色的概率有多大？</p><div class="b-sol"><p>$2 \times 0.21$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="应用" data-toc-k="3" data-toc-short="3 应用">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>质量检验、检测与选拔</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>设想有 10 000 个零件。其中 500 个有缺陷，检测仪查出 $0.98 \times 500 = 490$ 个。在 9500 个合格零件中，它误剔除了
+                $0.01 \times 9500 = 95$ 个。所以一共剔除 585 个零件，其中只有 $\tfrac{490}{585} \approx 84\%$ 是真正有缺陷的。</p></div></div>
+            <div class="b-text"><p>用这样的<b>自然频数</b>计算，常常比用百分数容易。它们正好对应路径法则：树状图中的每个数都是这条路径上的个数。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 策略</div>
+                <div class="b-text">
+                    <p>过程分步进行时，用<b>树状图</b>。同时考虑两个特征时，用<b>四格表</b>。</p>
+                    <p><b>自然频数：</b>设想 1000 或 10 000 个情形来计算，然后再求比例。</p>
+                    <p><b>“至少一个”</b>几乎总是通过对立事件“一个也没有”来计算。</p>
+                    <p>对于“被剔除的零件中有缺陷的占多大比例？”这样的问题，分母中<b>只</b>放被剔除的那一组。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>串联与并联：</b>两个串联的部件都正常工作时才能工作。并联时有一个就够了。更多内容见“展望”一章中的开关代数。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 阳性检测结果有多可靠？</div>
+        <p class="b-help" style="margin:0 0 12px">设定某个特征有多常见，以及检测的效果有多好。四格表和树状图显示，检测呈阳性的人中有多大比例真正具有这个特征。</p>
+        <div data-widget="schnelltest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 检测仪</div>
+            <div class="b-text"><p>用概率解探究中的“被剔除”问题。</p></div>
+            <div class="b-sol"><p>解：被剔除：$0.05 \times 0.98 + 0.95 \times 0.01 = 0.049 + 0.0095 = 0.0585$⁠。</p>
+                <p>被剔除的零件中有缺陷的比例：<span class="b-res">$\tfrac{0.049}{0.0585} \approx 0.838$</span>，约为 84%。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 三轮选拔</div>
+            <div class="b-text"><p>一项选拔分三轮，分别有 60%、50% 和 80% 的参加者通过，各轮相互独立。200 人中有多少人能全部通过？</p></div>
+            <div class="b-sol"><p>$0.6 \times 0.5 \times 0.8 = 0.24$⁠。</p>
+                <p>$200 \times 0.24 = $ <span class="b-res">48 人</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一辆汽车的漆面有缺陷的概率为 2%，发动机有缺陷的概率为 1%，两者相互独立。一辆汽车没有缺陷的概率有多大？</p></div>
+            <div class="b-sol"><p>$0.98 \times 0.99 = 0.9702$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一次测验有 4 道题，每题有 3 个选项，其中恰有一个是正确的。全靠猜的人：全部猜对的概率有多大？至少猜对一道的概率有多大？</p></div>
+            <div class="b-sol"><p>全部猜对：$\left(\tfrac13\right)^4 = \tfrac{1}{81}$⁠。至少猜对一道：$1 - \left(\tfrac23\right)^4 = \tfrac{65}{81} \approx 0.80$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>人群中有 1% 的人患有某种疾病。一种检测能查出 90% 的患者，但对 5% 的健康者也呈阳性。检测呈阳性的人真正患病的概率有多大？用 10 000 人来计算。</p></div>
+            <div class="b-sol"><p>100 人患病，其中 90 人呈阳性。9900 人健康，其中 495 人呈阳性。$\tfrac{90}{90 + 495} = \tfrac{90}{585} \approx$ <span class="b-res">15%</span>。用互动工具检验。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一名篮球运动员罚球的命中率为 70%。罚两次时至少命中一次的概率有多大？</p></div>
+            <div class="b-sol"><p>$1 - 0.3^2 = 0.91$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>两个部件各自以 90% 的概率正常工作，相互独立。串联电路的可靠性是多少？并联电路呢？</p></div>
+            <div class="b-sol"><p>串联：两个都必须正常工作，$0.9^2 = 0.81$⁠。并联：只有两个都出故障时才会失效，$1 - 0.1^2 = 0.99$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,838" data-tol="0.002" data-ph="比例"><p class="b-q-text">在例 5 中，被剔除的零件中真正有缺陷的比例是多少（保留三位小数）？</p><div class="b-sol"><p>$\tfrac{490}{585} \approx 0.838$</p></div></div>
+        <div class="b-q" data-ans="1/81" data-ph="分数"><p class="b-q-text">4 道题每题 3 个选项，全部猜对的概率有多大？</p><div class="b-sol"><p>$\left(\tfrac13\right)^4$</p></div></div>
+        <div class="b-q" data-ans="0,99" data-ph="小数"><p class="b-q-text">两个各为 90% 的部件组成的并联电路，可靠性是多少？</p><div class="b-sol"><p>$1 - 0.01$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>掷两枚骰子：得到两个 6 点的概率有多大？用乘法公式计算，并用第 2.1 章的表格检验。</p></div>
+            <div class="b-sol"><p>$\tfrac16 \times \tfrac16 = \tfrac{1}{36}$⁠，在表格中是 36 格中的 1 格。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 2.1 章：</b>一个袋子里有 2 个红球和 3 个绿球。有放回地摸两次。两个球颜色相同的概率有多大？</p></div>
+            <div class="b-sol"><p>$0.4^2 + 0.6^2 = 0.16 + 0.36 = 0.52$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>掷一枚骰子，直到出现 6 点为止，但最多掷三次。出现 6 点的概率有多大？</p></div>
+            <div class="b-sol"><p>对立事件：三次都不是 6 点，$\left(\tfrac56\right)^3 = \tfrac{125}{216}$⁠。所以 $1 - \tfrac{125}{216} = \tfrac{91}{216} \approx 0.42$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>五张奖券，一张中奖。两个人不放回地先后抽取。先抽有优势吗？</p></div>
+            <div class="b-sol"><p>第一个人：$\tfrac15$⁠。第二个人：第一个人抽到未中奖的（$\tfrac45$⁠），然后她抽到中奖的（$\tfrac14$⁠）：$\tfrac45 \times \tfrac14 = \tfrac15$⁠。没有优势。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：三门问题" data-toc-k="X" data-toc-short="山羊">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">一场著名的争论</span></div>
+    <h2>三门问题（山羊问题）</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>在一档电视游戏节目中有三扇门。一扇门后是一辆汽车，另外两扇门后各有一只山羊。你选了一扇门。知道汽车在哪里的主持人打开另一扇后面是山羊的门，然后问：“您要换吗？”</p>
+            <p>专栏作家玛丽莲·沃斯·莎凡特在 1990 年回答说：换门会使获胜的机会从 $\tfrac13$ 翻倍到 $\tfrac23$⁠。成千上万的读者反驳她，其中还有拥有博士学位的人。但她是对的。树状图说明了这一点：有 $\tfrac23$ 的概率一开始站在山羊前面，这时换门就一定能得到汽车。试一试吧。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Marilyn vos Savant，专栏“Ask Marilyn”，Parade Magazine，1990 年 9 月 9 日。</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三扇门</div>
+        <div data-widget="ziegen"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>相互独立</h4><p>$P(A \cap B) = P(A) \cdot P(B)$⁠。概率都为正的互斥事件一定不独立。</p></div>
+        <div><p>掷骰子：“偶数”和“至多为 4”相互独立</p></div></div>
+    <div class="b-rueck"><div><h4>树状图</h4><p>每一步是一次分叉，一个结点处的各分支之和为 1。</p></div>
+        <div><p>袋子：$\tfrac35$ 红，然后 $\tfrac24$ 红</p></div></div>
+    <div class="b-rueck"><div><h4>路径法则</h4><p>沿一条路径相乘，一个事件的各条路径相加。</p></div>
+        <div><p>颜色不同：$\tfrac{6}{20} + \tfrac{6}{20} = \tfrac35$</p></div></div>
+    <div class="b-rueck"><div><h4>有放回与不放回</h4><p>有放回：每一步的概率相同。不放回：概率会改变。</p></div>
+        <div><p>两个都是红球：有放回为 $0.36$⁠，不放回为 $0.3$</p></div></div>
+    <div class="b-rueck"><div><h4>应用</h4><p>自然频数，“至少”用对立事件，分母用正确的参照组。</p></div>
+        <div><p>检测仪：$\tfrac{490}{585} \approx 84\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="1/4" data-ph="分数"><p class="b-q-text">掷两枚硬币：两次都正面朝上的概率有多大？</p><div class="b-sol"><p>$\tfrac12 \times \tfrac12$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$P(A) = 0.4$⁠，$P(B) = 0.5$⁠，$P(A \cap B) = 0.2$⁠。那么 $A$ 与 $B$……</p><div class="b-mc"><button>相互独立</button><button>不独立</button><button>互斥</button></div><div class="b-sol"><p>$0.4 \times 0.5 = 0.2$</p></div></div>
+            <div class="b-q" data-ans="3/5" data-ph="分数"><p class="b-q-text">3 个红球、2 个蓝球，不放回地摸两次：颜色不同的概率有多大？</p><div class="b-sol"><p>$\tfrac{12}{20}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="13" data-ph="次"><p class="b-q-text">至少要掷多少次骰子，才能以大于 90% 的概率至少出现一次 6 点？</p><div class="b-sol"><p>13 次</p></div></div>
+            <div class="b-q" data-ans="0,154" data-tol="0.002" data-ph="比例"><p class="b-q-text">1% 的人患病，检测能查出 90% 的患者，假阳性率为 5%。检测呈阳性的人中患病的比例是多少（保留三位小数）？</p><div class="b-sol"><p>$\tfrac{90}{585} \approx 0.154$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="人"><p class="b-q-text">三轮相互独立的选拔，通过率分别为 60%、50% 和 80%：200 名参加者中有多少人能全部通过？</p><div class="b-sol"><p>$200 \times 0.24$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-unabhaengigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">独立性</span><span class="b-lab-what">乘法公式</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-baumdiagramme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">树状图</span><span class="b-lab-what">路径法则，有放回与不放回</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-mehrstufig-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">应用</span><span class="b-lab-what">质量检验、检测、选拔</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">用钉子做成的树状图</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Fachoberschule 11 年级 · 学习领域 2，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+</body>
+</html>
