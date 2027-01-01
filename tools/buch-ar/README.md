@@ -16,13 +16,22 @@ The second right-to-left language of the books after Dari: package AR0 builds on
 - **Font: Vazirmatn** (already self-hosted for Dari, OFL 1.1 without a Reserved Font Name), in a new cut
   **"Vazirmatn AD NL"** (`HTML/fonts/vazirmatn-ad-nl-*.woff2`): static instances (400/500/600/700) of the variable
   non-Latin cut with 0-9 mapped to Vazirmatn's own Arabic-Indic glyphs (٤ ٥ ٦ in their Arabic shapes – the Farsi-digit cut
-  draws even U+0664-0666 the Persian way, so it is not the source) and ¹ ² ³ as small raised ١ ٢ ٣ for «سم²»
-  (`make_ad_fonts.py`). Why not Noto Naskh/Sans Arabic: Vazirmatn draws Arabic fully (ي ك ة ى، hamza forms, marks), matches the sans
-  look of Raleway/Orbitron, is ~22 KB per weight, and every right-to-left rule of the books is already tested with it. A
+  draws even U+0664-0666 the Persian way, so it is not the source), ¹ ² ³ as small raised ١ ٢ ٣ for «سم²», and an index
+  zero behind the feature `ss20` (`make_ad_fonts.py`, below). Why not Noto Naskh/Sans Arabic: Vazirmatn draws Arabic
+  fully (ي ك ة ى، hamza forms, marks), matches the sans look of Raleway/Orbitron, is ~22 KB per weight, and every right-to-left rule of the books is already tested with it. A
   Naskh face would look more like a printed school book but needs new line metrics everywhere – not clearly better on screen.
 - **Formulas left to right with Latin letters** as in the German book (the Mashreq books write some right to left with
   س، ص – KaTeX cannot, the widgets draw Latin letters, and the pupils sit in German lessons). × instead of a "·" next to a
   digit (a dot between Arabic-Indic digits reads like ٠), ÷ for a division.
+- **The zero in indices** (ar-engine, 01.01.2027): at index size the ٠ of the text – a rhombus of 0.2 em, low in the line –
+  is a dot: «x٠», «H٠», «p٠» read as «x.», «H.». The cut has a second ٠ (`uni0660.sub`): the same rhombus, twice as large
+  and raised to the middle of the digits; `js/buch-ar.css` swaps it in with `font-feature-settings: "ss20"` in KaTeX's
+  script sizes (`.katex .mtight`: indices x₀ H₀ a₁₀, the limits of a sum, exponents 10⁰, a small fraction) and in
+  `<sub>`/`<sup>`. So the Arabic-Indic digits stay everywhere (no Latin 0 in an index, which would break «arabisch-indische
+  Ziffern überall» just where the pupils read formulas most) and the zero reads as a zero. Not an open circle, as some
+  books print it: at index size a ring looks like the ٥ (five) of the Arabic-Indic digits. A feature and not a second font
+  family: KaTeX sets the letters of an index in KaTeX_Math – a feature leaves every font choice as it is, and only our
+  cut has an `ss20` (Raleway, Outfit, Orbitron and the KaTeX fonts have none). The full-size ٠ of the text is unchanged.
 - **Signed numbers as plain text** (ar-engine, 01.01.2027): «الأصفار: −2، 1», «الخطأ −0,9167», «مضروبًا في −2» – after an
   Arabic word the bidi algorithm makes the digits Arabic numbers and sets the minus on their right («٢−»). `js/buch-ar.js`
   (`isolate`, for every widget string and once for the chapter text) gives such a number its own left-to-right unit, so it
@@ -131,6 +140,6 @@ What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, 
   the engine would be cleaner.
 - Long inline formulas inside widget sentences break at 390 px and read in pieces in a right-to-left line (no nowrap there).
 - ~~A raw negative number written by a widget ("−2") shows as «٢−»~~ – done (ar-engine, 01.01.2027), see Decisions.
-- The subscript ٠ (x₀, H₀) looks like a dot – accepted (Arabic books write س٠), or Latin digits in subscripts.
+- ~~The subscript ٠ (x₀, H₀) looks like a dot~~ – done (ar-engine, 01.01.2027): a larger index zero, see Decisions.
 - `30\,\%` in TeX keeps the Latin % (the text writes ٪).
 - The QA pass did not reach all books: raw negative numbers in the text and number groups with plain spaces may be left in GY 9+ and the upper grades.

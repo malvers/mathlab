@@ -62,6 +62,7 @@ Placeholders (`data-ph`): "z. B. 3/4" → «مثلًا 3/4», "Zahl" → «عد�
 | letters | A, B, x, □ | the Latin letters of the German book stay (the widgets draw them): points A, B, C, unknown x or □ |
 | task parts | a) b) c) | **أ) ب) ج) د) هـ) و) ز) ح)** in the chapter text, in the order of the Arabic books (أبجد). The training book's numbered parts (data-abc) count 3أ، 3ب … by themselves (**engine**). In a solution: «أ) 99 و101» |
 | angle, degree | ∠ABC, 30° | the same (30° shows as ٣٠°) |
+| index | `x_0`, `H_0`, `a_{10}` | the same TeX; the index digits are Arabic-Indic too, and the **zero of an index** (and of an exponent, a sum's limits, a small fraction, `<sub>`) is drawn as a larger ٠ – the ٠ of the text would be a dot there («x.») (**engine**, font feature `ss20`, README Decisions) |
 | written calculation | German layout | the German layout of the widgets and tables (left to right); where the German book introduces written division, name once that the Arab books set it differently (the divisor beside the dividend) |
 
 Names of mathematicians in Arabic: فيثاغورس، إقليدس، أرخميدس، إراتوستينس، فيبوناتشي، غاوس، الخوارزمي (al-Khwarizmi –

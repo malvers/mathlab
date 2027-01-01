@@ -97,6 +97,10 @@
  * isolate, so the signs around a formula never move into the Arabic sentence */
 [dir="rtl"] .katex { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .katex-display { direction: ltr; }
+/* indices: at index size the ٠ of the text (a rhombus of 0.2 em) is a dot - "x٠" reads "x." - so KaTeX's script sizes
+ * (.mtight: x₀, H₀, a₁₀, the limits of a sum, a small fraction, an exponent) and <sub>/<sup> draw the larger ٠ of the cut
+ * (feature ss20, tools/buch-ar/make_ad_fonts.py; tools/buch-ar/notation.md 3) - still the Arabic-Indic zero */
+[dir="rtl"] .katex .mtight, [dir="rtl"] :is(sub, sup) { font-feature-settings: "ss20"; }
 /* widgets: number lines, coordinate systems, sliders (right = more), place-value tables - mathematics runs left to right.
  * Their Arabic sentences, buttons and labels find their own direction (plaintext: the first letter decides), so an
  * Arabic sentence inside a widget still reads right to left with its full stop on the left */
