@@ -134,6 +134,9 @@
 /* code and typed answers stay as they are */
 [dir="rtl"] :is(pre, code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .b-in { unicode-bidi: plaintext; }
+/* a field whose placeholder starts with a Latin letter or a digit ("x =", "f(−3) =", js/buch-ar.js marks it): left to
+ * right, or the "=" jumps to the other side («= f(−٣)»); a field with an Arabic placeholder stays right to left */
+[dir="rtl"] :is(input, textarea).b-ar-ltr { direction: ltr; unicode-bidi: isolate; }
 
 /* ---- 390 px (w390, 01.01.2027) ---- */
 /* Widgets on a phone where only the Arabic overflows (longer labels, «يورو» for €); the German pages are fine there.

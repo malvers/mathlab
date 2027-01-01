@@ -57,6 +57,9 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   left-to-right isolate too – before, only text nodes with Arabic letters did, and «6 + 9» in a table cell read «9 + 6».
   An operator at the edge of such a node goes inside («÷ 7 = 136»), a colon stays outside («3-4-5:»). Not in widgets,
   KaTeX, SVG, code, `<bdi>`, `dir="ltr"`. `OPND` knows ° and the superscript digits.
+- **Fields with a Latin placeholder** (ar-engine2): «x =», «f(−3) =», «σ =» in a right-to-left field read «= x»; `js/buch-ar.js`
+  gives every field whose placeholder starts with a Latin or Greek letter or a digit the class `b-ar-ltr` (left to right,
+  `js/buch-ar.css`), also when a widget changes the placeholder; Arabic placeholders («عدد», «سم²») stay right to left.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).

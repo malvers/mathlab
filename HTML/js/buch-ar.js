@@ -511,14 +511,30 @@
             });
         });
     }
+    // ---------- a field with a Latin placeholder runs left to right (ar-engine2, 01.01.2027) ----------
+    // "x =", "f(−3) =", "P =", "σ =" in a right-to-left field read «= x», «= f(−٣)»: the sign jumps to the other side. A
+    // field whose placeholder starts with a Latin or Greek letter or a digit gets js/buch-ar.css .b-ar-ltr (left to
+    // right), an Arabic one («عدد», «سم²», «مثلًا 3/10») stays right to left. Again when a widget changes the placeholder.
+    const LTR_PH = /^[\s\u00a0]*[(−-]?[\s\u00a0]*[A-Za-z\u00C0-\u024F\u0370-\u03FF\d]/;
+    const FIELDS = 'input:not([type]), input[type="text"], input[type="number"], input[type="search"], textarea';
+    function fieldDir(nodes) {
+        nodes.forEach(n => {
+            if (n.nodeType !== 1) return;
+            (n.matches(FIELDS) ? [n] : n.querySelectorAll(FIELDS)).forEach(f => {
+                const on = LTR_PH.test(f.getAttribute('placeholder') || '');
+                if (on !== f.classList.contains('b-ar-ltr')) f.classList.toggle('b-ar-ltr', on);
+            });
+        });
+    }
     if (SEEN && typeof MutationObserver !== 'undefined' && document.body) {
         new MutationObserver(recs => {
             const nodes = [];
-            recs.forEach(r => { if (r.type === 'characterData') nodes.push(r.target); else r.addedNodes.forEach(n => nodes.push(n)); });
+            recs.forEach(r => { if (r.type === 'characterData' || r.type === 'attributes') nodes.push(r.target); else r.addedNodes.forEach(n => nodes.push(n)); });
             digitFonts(nodes);
             shortFormulas(nodes);
-        }).observe(document.body, { childList: true, subtree: true, characterData: true });
-        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); };
+            fieldDir(nodes);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
+        const all = () => { digitFonts([document.body]); shortFormulas([document.body]); fieldDir([document.body]); };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all);
         else all();
     }
