@@ -29,7 +29,7 @@ window.BuchZH && BuchZH.add('vektoren', {
         'Parallelogramm': '平行四边形', 'Rechteck': '矩形', 'Raute': '菱形', 'Quadrat': '正方形', 'Trapez': '梯形',
         // book zh-3 mathe13-zh:
         // gerade3d, ebene3d (wp1-1, wp1-2): Stützpunkt = 定点, Richtungs-/Spannvektor = 方向向量, Punktprobe = 点的检验,
-        // Spurpunkt = 与坐标平面 / 坐标轴的交点, Koordinatenform = 坐标方程; the letters (S for an intersection point) stay
+        // Spurpunkt = 迹点 (与坐标平面 / 坐标轴的交点), Koordinatenform = 坐标方程; the letters (S for an intersection point) stay
         'Parameter $t$': '参数 $t$', 'keine': '无', 'Ebene und Normalenvektor': '平面与法向量', 'Liegt der Punkt in E?': '点在平面 E 内吗？',
         'Gerade schneidet Ebene': '直线与平面相交',
         // geradenlage (wp1-2): identisch = 重合, schneidend = 相交, windschief = 异面
@@ -68,11 +68,11 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['Der Richtungsvektor darf nicht der Nullvektor sein.', '方向向量不能是零向量。'],
         ['Alle Zeilen liefern $t = ', '每一行都得到 $t = '], ['$, also <b>$Q \\in g$</b>.', '$，所以 <b>$Q \\in g$</b>。'],
         ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', '各行得到的 $t$ 值不同，所以 <b>$Q \\notin g$</b>。'],
-        ['Spurpunkte: ', '与坐标平面的交点：'],
+        ['Spurpunkte: ', '迹点：'],
         // ebene3d (wp1-1, wp1-2)
         ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ 与 $\\vec{v}$ 平行，它们不能确定一个平面。'],
         ['Normalenvektor $\\vec{n} = ', '法向量 $\\vec{n} = '], ['$ · Koordinatenform: $', '$ · 坐标方程：$'],
-        ['Spurpunkte mit den Achsen: ', '与坐标轴的交点：'], ['Punktprobe: $', '点的检验：$'], ['$: <b>$Q$ liegt in $E$</b>.', '$：<b>点 $Q$ 在平面 $E$ 内</b>。'],
+        ['Spurpunkte mit den Achsen: ', '迹点（与坐标轴的交点）：'], ['Punktprobe: $', '点的检验：$'], ['$: <b>$Q$ liegt in $E$</b>.', '$：<b>点 $Q$ 在平面 $E$ 内</b>。'],
         ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$：<b>点 $Q$ 不在平面 $E$ 内</b>。距离 $\\approx '],
         [': Die Gerade ist parallel zur Ebene ', '：直线与平面平行，'], ['und liegt in ihr.', '并且在平面内。'], ['und schneidet sie nicht.', '并且与平面没有公共点。'],
         ['Einsetzen von $g$ in $E$: $t = ', '把 $g$ 代入 $E$：$t = '], ['$, Schnittpunkt $S(', '$，交点 $S('], [' · Schnittwinkel: $', ' · 夹角：$'],
