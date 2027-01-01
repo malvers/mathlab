@@ -133,6 +133,8 @@ window.BuchAR && BuchAR.add('analysis', {
         // bruchfunktion (lb1-4)
         ['Nullstelle des Zählers $z_', 'صفر البسط $z_'], ['Nullstelle des Nenners $p_', 'صفر المقام $p_'],
         ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist ', 'بعد الاختصار لا يبقى $x$ في المقام: التمثيل البياني '],
+        // qa: in the widget's <p> the funktionen rule "Der Graph ist … .</p>" takes the end of the sentence first, so the start needs its own piece
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: ', 'بعد الاختصار لا يبقى $x$ في المقام: '],
         ['eine waagerechte Gerade', 'مستقيم أفقي'], ['eine Gerade', 'مستقيم'],
         ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'درجة البسط أصغر من درجة المقام: خط مقارب أفقي $y = 0$، وهو محور $x$.'],
         ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'درجة البسط تساوي درجة المقام: خط مقارب أفقي $y = '],
