@@ -95,8 +95,11 @@
         [/^Es antwortet (.+)$/, (m, w) => (/ und /.test(w) ? 'Er antwoorden ' : 'Er antwoordt ') + w.replace(/ und /g, ' en ')]
     ];
     // after the pieces: Dutch keeps the decimal comma, but writes percent without a space ("30 %" → "30%", "30\,\%" → "30\%")
-    // and thousands with a dot (Doc/Marie 30.12.2026, as the pages): "4\,700\,000" in TeX and the narrow space → 4.700.000
-    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d)(?:\\,|\u202f)(?=\d{3}(?!\d))/g, '$1.']];
+    // and thousands with a dot (Doc/Marie 30.12.2026, as the pages): "4\,700\,000" in TeX and the narrow space → 4.700.000;
+    // the normal space of the German widgets too ("Schritt 1 000", "von 1 bis 999 999 999", int() of the simulations; Mega-Check
+    // fix 31.12.2026) - but not a sub- or superscript before a number ("$\log_3 243$") and not a row of numbers ("1 000 2 000")
+    const POST = [[/(\d)[ \u00a0\u202f]%/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d)(?:\\,|\u202f)(?=\d{3}(?!\d))/g, '$1.'],
+        [/(?<![\d.,_^]|\d )(\d{1,3})((?: \d{3})+)(?!\d)(?! \d)/g, (m, a, g) => a + g.replace(/ /g, '.')]];
 
     // ---------- the module files ----------
     const DICTS = [];

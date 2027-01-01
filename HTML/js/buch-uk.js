@@ -102,8 +102,12 @@
         [/^Es antwortet (.+)$/, (m, w) => 'Відповідає: ' + w.replace(/ und /g, ' і ')],
         [/^Vorlesen ist aus – Rechtsklick auf (.+) schaltet es ein\.$/, 'Читання вголос вимкнено — клацни правою кнопкою на $1, щоб увімкнути.']
     ];
-    // after the pieces: nothing for Ukrainian (Turkish moves the percent sign here)
-    const POST = [];
+    // after the pieces: only the thousands for Ukrainian (Turkish moves the percent sign here)
+    // - the German widgets group them with a normal space ("Schritt 1 000", int() of the simulations), the pages with the
+    // narrow no-break space U+202F (Mega-Check, 31.12.2026); outside $…$ only, not after _ or ^ ("$\log_3 243$"), not in a row
+    // of numbers ("1 000 2 000")
+    const POST = [[/\$\$[\s\S]*?\$\$|\$[^$]*\$|[^$]+/g, t => t[0] === '$' ? t :
+        t.replace(/(?<![\d.,_^]|\d )(\d{1,3})((?: \d{3})+)(?!\d)(?! \d)/g, (m, a, g) => a + g.replace(/ /g, '\u202f'))]];
     // Ukrainian plural after a number, for the module rules: BuchUK.plural(n, 'день', 'дні', 'днів') → 1 день, 2 дні, 5 днів,
     // 11 днів, 21 день; a decimal number takes the genitive singular ("1,5 дня") - give it as the fourth form, else the third
     const plural = (n, one, few, many, frac) => {

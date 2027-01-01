@@ -95,8 +95,12 @@
         // the AI marks in Solita's field (js/solita-frage.js): "Es antwortet Claude Haiku und DeepSeek"
         [/^Es antwortet (.+)$/, (m, w) => (/ und /.test(w) ? 'Respondem ' : 'Responde ') + w.replace(/ und /g, ' e ')]
     ];
-    // after the pieces: nothing - Portuguese keeps the German typography of numbers and percent ("30 %")
-    const POST = [];
+    // after the pieces: only the thousands - Portuguese keeps the German typography of numbers and percent ("30 %")
+    // - the German widgets group them with a normal space ("Schritt 1 000", int() of the simulations), the pages with the
+    // narrow no-break space U+202F (Mega-Check, 31.12.2026); outside $…$ only, not after _ or ^ ("$\log_3 243$"), not in a row
+    // of numbers ("1 000 2 000")
+    const POST = [[/\$\$[\s\S]*?\$\$|\$[^$]*\$|[^$]+/g, t => t[0] === '$' ? t :
+        t.replace(/(?<![\d.,_^]|\d )(\d{1,3})((?: \d{3})+)(?!\d)(?! \d)/g, (m, a, g) => a + g.replace(/ /g, '\u202f'))]];
 
     // ---------- the module files ----------
     const DICTS = [];

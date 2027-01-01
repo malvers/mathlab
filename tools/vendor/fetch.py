@@ -6,10 +6,14 @@ jsDelivr for them (Doc/Marie, 30.12.2026, DSGVO: as the fonts in HTML/fonts/, se
     python3 tools/vendor/fetch.py --check    no network: every file of sha256sums.txt is there with its sha256 (exit 1 if not)
 
 The files are the unmodified ones of the npm packages, byte for byte as cdn.jsdelivr.net serves them: sha256sums.txt
-was taken from the jsDelivr copies on 30.12.2026 and equals the files in the npm tarballs (npm pack <package>@<version>).
+was taken from the jsDelivr copies on 30.12.2026 and equals the files in the npm tarballs (npm pack <package>@<version>);
+the lines added on 31.12.2026 were taken from the npm tarballs (registry integrity checked) and equal the jsDelivr copies.
 One folder per package and version, lowercase <package>-<version>; inside, the files keep the names the package gives
 them (KaTeX's style sheet asks for fonts/KaTeX_*.woff2 - renamed, the CSS would no longer be the original one), the
 package licence lies next to them as license.txt.
+A file of another folder of the package (three's examples/jsm/..., three-globe's example/img/...) keeps its path from the
+package root: those folders are named in PACKAGES. A package without a licence file in its npm tarball (@tensorflow/tfjs)
+takes it from the package's GitHub tag, via jsDelivr's GitHub mirror (an absolute address in PACKAGES).
 A new version is a new folder: add it to PACKAGES and its files to sha256sums.txt (shasum -a 256 of the jsDelivr copy),
 run this, then teach tools/vendor/selfhost.py the version.
 """
@@ -22,10 +26,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VENDOR = os.path.normpath(os.path.join(HERE, '..', '..', 'HTML', 'vendor'))
 SUMS = os.path.join(HERE, 'sha256sums.txt')
 UA = 'Mozilla/5.0 (vendor fetch)'
-PACKAGES = {   # folder -> (package root on jsDelivr, folder of the files in the package, the package's licence file)
+# folder -> (package root on jsDelivr, folder of the files in the package, the package's licence file[,
+#            folders of the package whose files keep their path from the package root])
+PACKAGES = {
+    'katex-0.16.0': ('https://cdn.jsdelivr.net/npm/katex@0.16.0/', 'dist/', 'LICENSE'),
+    'katex-0.16.8': ('https://cdn.jsdelivr.net/npm/katex@0.16.8/', 'dist/', 'LICENSE'),
     'katex-0.16.9': ('https://cdn.jsdelivr.net/npm/katex@0.16.9/', 'dist/', 'LICENSE'),
-    'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE'),
+    'katex-0.16.11': ('https://cdn.jsdelivr.net/npm/katex@0.16.11/', 'dist/', 'LICENSE'),
+    'katex-0.16.21': ('https://cdn.jsdelivr.net/npm/katex@0.16.21/', 'dist/', 'LICENSE'),
+    'three-0.128.0': ('https://cdn.jsdelivr.net/npm/three@0.128.0/', 'build/', 'LICENSE', ['examples/']),
+    'three-0.149.0': ('https://cdn.jsdelivr.net/npm/three@0.149.0/', 'build/', 'LICENSE'),
+    'three-0.160.0': ('https://cdn.jsdelivr.net/npm/three@0.160.0/', 'build/', 'LICENSE', ['examples/']),
+    'three-0.180.0': ('https://cdn.jsdelivr.net/npm/three@0.180.0/', 'build/', 'LICENSE', ['examples/']),
     'pagedjs-0.4.3': ('https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/', 'dist/', 'LICENSE.md'),
+    'three-globe-2.27.0': ('https://cdn.jsdelivr.net/npm/three-globe@2.27.0/', 'dist/', 'LICENSE', ['example/']),
+    'globe.gl-2.30.0': ('https://cdn.jsdelivr.net/npm/globe.gl@2.30.0/', 'dist/', 'LICENSE'),
+    'satellite.js-5.0.0': ('https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/', 'dist/', 'LICENSE.md'),
+    'pako-2.1.0': ('https://cdn.jsdelivr.net/npm/pako@2.1.0/', 'dist/', 'LICENSE'),
+    'camera-controls-3.1.2': ('https://cdn.jsdelivr.net/npm/camera-controls@3.1.2/', 'dist/', 'LICENSE'),
+    'tfjs-4.20.0': ('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/', 'dist/',
+                    'https://cdn.jsdelivr.net/gh/tensorflow/tfjs@tfjs-v4.20.0/LICENSE'),
+    'html2canvas-1.4.1': ('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/', 'dist/', 'LICENSE'),
+    'talkinghead-1.7.0': ('https://cdn.jsdelivr.net/npm/@met4citizen/talkinghead@1.7.0/', 'modules/', 'LICENSE'),
 }
 
 
@@ -41,8 +63,11 @@ def sums():
 
 def source(name):
     folder, rest = name.split('/', 1)
-    root, sub, lic = PACKAGES[folder]
-    return root + (lic if rest == 'license.txt' else sub + rest)
+    root, sub, lic = PACKAGES[folder][:3]
+    keep = tuple(PACKAGES[folder][3]) if len(PACKAGES[folder]) > 3 else ()
+    if rest == 'license.txt':
+        return lic if lic.startswith('https://') else root + lic
+    return root + (rest if rest.startswith(keep) else sub + rest)
 
 
 def sha(path):

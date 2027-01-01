@@ -87,7 +87,7 @@
             'Durch 0 kann man nicht teilen.': 'No se puede dividir entre 0.',
             // zehnerpotenzos5
             'Zehnerpotenzen': 'Potencias de diez', 'Nullen abtrennen': 'Separar ceros', 'Hochzahl': 'Exponente',
-            'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.': 'Escribe un número natural de 15 cifras como mucho, por ejemplo 4 700 000.',
+            'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.': 'Escribe un número natural de 15 cifras como mucho, por ejemplo 4 700 000.',
             'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.': 'El número no tiene ningún cero final. Aquí no se puede separar ninguna potencia de diez.',
             'Vor dem Malpunkt steht keine Endnull mehr: Das ist die kürzeste Schreibweise.': 'Delante del punto de multiplicar ya no queda ningún cero final: es la forma más corta.',
             'So zeigt ein Taschenrechner mit 10 Stellen die Zahl:': 'Así muestra el número una calculadora de 10 posiciones:',
@@ -101,7 +101,7 @@
             'stimmt!': '¡es correcto!', 'Nimm eine größere Zahl.': 'Toma un número mayor.', 'Nimm eine kleinere Zahl.': 'Toma un número menor.',
             'erfüllt die Ungleichung.': 'cumple la inecuación.', 'erfüllt sie nicht.': 'no la cumple.',
             // teilbarkeitos5
-            'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Escribe un número natural del 1 al 999 999 999, por favor.',
+            'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Escribe un número natural del 1 al 999 999 999, por favor.',
             'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': 'El 1 solo tiene un divisor. No es un número primo.',
             // bruchteilos5
             'Ganzes': 'Todo',

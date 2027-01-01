@@ -100,8 +100,10 @@ professionale: tre anni, dall’11ª alla 13ª classe, che si concludono con l�
 
 ## 4. Numbers, notation, tools
 
-- Decimal comma as in German: `0,5`; thousands with a point (`10.000`) or a thin space in TeX (`10\,000`). `data-ans`
-  exactly as in the German book.
+- Decimal comma as in German: `0,5`; thousands with the narrow no-break space U+202F in the page text (`10 000`, the
+  character itself; Doc/Marie 31.12.2026, Mega-Check: all pages and the dictionary sentences aligned), a thin space in TeX
+  (`10\,000`). `data-ans` exactly as in the German book; the answer check takes "10000", "10 000" and "10.000" alike.
+  The widgets: the POST rule of the engine turns the normal space of the German widgets into U+202F (31.12.2026).
 - Percent with a space as in the German book: `30 %`.
 - Points and intervals as in Spanish: `P(2, 3)`, `[a, b]`; as soon as a coordinate has a decimal comma, a semicolon:
   `P(1,5; 2)`, `[0,5; 3]`; in TeX `P(1{,}5;\, 2)`. `js/buch-it.js` does it for what widgets write; the page text is
