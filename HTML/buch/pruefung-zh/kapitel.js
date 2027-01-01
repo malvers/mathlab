@@ -75,12 +75,12 @@ window.BUCH = {
         { file: 'va-funktionen.html', lb: 'Vergleichsarbeit · B 部分', k: '30', title: '函数',
           sub: '带三角形和垂线的抛物线，幂函数与直线，桥拱', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-exponential.html', lb: 'Vergleichsarbeit · B 部分', k: '31', title: '指数函数、正弦函数与根式函数',
-          sub: '有渐近线的指数函数，药物在体内分解，观景摩天轮', when: 'BGY 11 年级', ustd: 0 }
+          sub: '有渐近线的指数函数，药物在体内分解，观景摩天轮', when: 'BGY 11 年级', ustd: 0 },
+        { file: 'va-geometrie.html', lb: 'Vergleichsarbeit · B 部分', k: '32', title: '三角学与几何体',
+          sub: 'Kriebstein 的船台滑道，向 Bastei 测方位，Görlitz 的一个塔顶', when: 'BGY 11 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'va-geometrie.html', lb: 'Vergleichsarbeit · B 部分', k: '32', title: '三角学与几何体',
-          sub: 'Kriebstein 的船台滑道，向 Bastei 测方位，Görlitz 的一个塔顶', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-stochastik.html', lb: 'Vergleichsarbeit · B 部分', k: '33', title: '多步随机试验',
           sub: '中奖机会相同的三张彩票，不放回地取杯子，食堂的四格表', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-lgs.html', lb: 'Vergleichsarbeit · B 部分', k: '34', title: '线性方程组',
