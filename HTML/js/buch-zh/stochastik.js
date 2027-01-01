@@ -54,6 +54,20 @@ window.BuchZH && BuchZH.add('stochastik', {
         'Trefferwahrscheinlichkeit $p$': '成功概率 $p$', 'Genau $k$ Treffer:': '恰好 $k$ 次成功：', 'Anzahl der Treffer': '成功次数',
         'Baumdiagramm einer Bernoulli-Kette': 'n 重伯努利试验的树状图', 'Anzahl der Versuche $n$': '试验次数 $n$', 'Was wird berechnet?': '计算什么？',
         'Histogramm der Binomialverteilung': '二项分布的直方图',
+        // book zh-6 mathefos11-zh:
+        // venn: the wheel with 12 fields; the examples and the edit buttons are seg labels
+        'Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.':
+            '一个幸运转盘有 12 个大小相同的格子：$\\Omega = \\{1, 2, \\ldots, 12\\}$。选择一个现成的例子，或者自己组成 $A$ 和 $B$：先选择事件，再点数字。',
+        'Vorlage': '例子', 'Ereignis bearbeiten': '编辑事件', 'Verknüpfung:': '运算：', 'Verknüpfung': '运算',
+        'Mengendiagramm der Ereignisse A und B': '事件 A 和 B 的韦恩图', 'Die Zahlen, die in beiden Ereignissen liegen.': '同时属于两个事件的数。',
+        '$A$ bearbeiten': '编辑 $A$', '$B$ bearbeiten': '编辑 $B$',
+        // urne: 袋子, 有序 / 无序; "mit/ohne Zurücklegen" are zh-1 words
+        'Kugeln $n$': '球数 $n$', 'Ziehungen $k$': '抽取次数 $k$',
+        'n kleiner': 'n 减 1', 'n größer': 'n 加 1', 'k kleiner': 'k 减 1', 'k größer': 'k 加 1',
+        'mit Reihenfolge': '有序', 'ohne Reihenfolge': '无序', 'Reihenfolge': '顺序', 'Zurücklegen': '放回',
+        'Einmal ziehen': '抽取一次', 'URNE': '袋子',
+        // pascal: 杨辉三角（帕斯卡三角）
+        '$n$ (Zeile)': '$n$（行）', '$k$ (Stelle)': '$k$（位置）', 'Pascalsches Dreieck bis zur Zeile 10': '到第 10 行的杨辉三角（帕斯卡三角）',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -91,6 +105,23 @@ window.BuchZH && BuchZH.add('stochastik', {
         ['$ · jeder hat die Wahrscheinlichkeit $', '$ · 每种结果的概率都是 $'], ['Formel von Bernoulli: $', '伯努利公式：$'],
         ['$X$ ist binomialverteilt mit $n = ', '$X$ 服从二项分布，$n = '], ['$ und $p = ', '$，$p = '],
         ['Erwartungswert $\\mu', '期望 $\\mu'], [' · Standardabweichung $\\sigma', ' · 标准差 $\\sigma'],
+        // book zh-6 mathefos11-zh:
+        // venn: the addition rule, the complement, De Morgan (what the operation says is zh0)
+        ['Additionssatz: $', '加法公式：$'], ['Gegenereignis: $P(', '对立事件：$P('],
+        [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ 与 $B$ <b>互斥</b>（$A \\cap B = \\emptyset$），没有重复计算。'],
+        ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$：这两个事件<b>互斥</b>，不能同时发生。'],
+        ['Regel von de Morgan: $', '德摩根定律：$'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$。选择另一边比较一下：是同一个集合。'],
+        ['<span class="b-ctrl">Verknüpfung:</span>', '<span class="b-ctrl">运算：</span>'], ['aria-label="Mengendiagramm der Ereignisse A und B"', 'aria-label="事件 A 和 B 的韦恩图"'],
+        // urne: the four basic cases (the examples with their numbers are rules below)
+        ['Variation mit Wiederholung', '可重复排列'], ['Permutation (alle Kugeln, mit Reihenfolge)', '全排列（所有的球，有序）'],
+        ['Variation ohne Wiederholung', '排列（不重复）'], ['Kombination ohne Wiederholung', '组合（不重复）'],
+        ['Kombination mit Wiederholung', '可重复组合'], ['</b> · Beispiel: ', '</b> · 例子：'], ['Anzahl der Möglichkeiten: ', '可能的个数：'],
+        ['Gezogen: <b>', '抽到：<b>'], ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', '结果是有序组 $(\\ldots)$：顺序有关。'],
+        ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', '结果是集合 $\\{\\ldots\\}$：顺序无关。'],
+        [' Genau dafür gibt es die Formel.', '公式正是为此而有的。'],
+        // pascal
+        ['Summenregel (grün umrandet): $', '加法规律（绿色框）：$'], ['Symmetrie (gestrichelt): $', '对称性（虚线）：$'],
+        ['Die Mitte der Zeile: $', '这一行的中间：$'], ['}$ ist hier sein eigenes Spiegelbild.', '}$ 在这里是它自己的对称项。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -120,5 +151,20 @@ window.BuchZH && BuchZH.add('stochastik', {
             (m, w, x) => ' · 从长远看，你平均每局<b>' + (w === 'verlierst' ? '输掉' : '赢得') + '</b> ' + x + ' 欧元。'],
         // bernoulli-baum: "Pfade mit genau 2 Treffern: …" → "恰好 2 次成功的路径：…" (the letters T/N of the tree stay: 成功 T, 失败 N)
         [/Pfade mit genau (\d+) Treffern: /g, '恰好 $1 次成功的路径：'],
+        // book zh-6 mathefos11-zh:
+        // venn: the sets of numbers {2;\,4;\,6} → {2, 4, 6}
+        [/\\\{(\d+(?:;\\,\d+)+)\\\}/g, (m, s) => '\\{' + s.split(';\\,').join(', ') + '\\}'],
+        // urne: the examples with their numbers, in Chinese word order
+        [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => '一把有 ' + k + ' 个转轮、每个转轮有 ' + n + ' 个数字的密码锁'],
+        [/(\d+) Personen stellen sich in eine Reihe/g, (m, n) => n + ' 个人排成一排'],
+        [/ein Siegerpodest: (\d+) von (\d+) Startern auf die Plätze 1 bis (\d+)/g, (m, k, n, p) => '领奖台：' + n + ' 名选手中的 ' + k + ' 人站上第 1 至第 ' + p + ' 名'],
+        [/Lotto: (\d+) aus (\d+) Zahlen, die Reihenfolge der Ziehung zählt nicht/g, (m, k, n) => '乐透：从 ' + n + ' 个数中选 ' + k + ' 个，开奖顺序无关'],
+        [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => '从 ' + n + ' 种口味中选 ' + k + ' 个冰淇淋球，同一种口味可以选多次'],
+        [/(\d[\d\u202f\u00a0 .]*) Möglichkeiten sind zu viele zum Auflisten\./g, '$1 种可能太多了，无法一一列出。'],
+        // urne: the outcomes as tuples and sets with a comma, (1, 2) and {1, 2}
+        [/(class="ur-chip[^"]*">|Gezogen: <b>)([({])([\d; ]+)([)}])/g, (m, a, o, s, c) => a + o + s.replace(/; /g, ', ') + c],
+        // pascal: "so many ways to choose k of n" and the symmetry, in Chinese word order
+        [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => '：从 $' + n + '$ 个中选出 $' + k + '$ 个，共有这么多种选法。'],
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$，因为选出 $' + k + '$ 个就是去掉 $' + r + '$ 个。'],
     ]
 });
