@@ -47,12 +47,12 @@ window.BUCH = {
         { file: 'abi-stochastik-lk.html', lb: 'Abitur · 概率统计', k: '16', title: 'Leistungskurs 中的概率统计',
           sub: '多步检查，贝叶斯公式，含第一类和第二类错误的检验', when: '仅 LK', ustd: 0 },
         { file: 'abi-simulation.html', lb: 'Abitur · 全真模拟', k: '17', title: 'B 部分全真模拟',
-          sub: '一整场考试，时间和辅助工具与正式考试相同：25 + 15 + 15 分', when: 'Grundkurs', ustd: 0 }
+          sub: '一整场考试，时间和辅助工具与正式考试相同：25 + 15 + 15 分', when: 'Grundkurs', ustd: 0 },
+        { file: 'blf-ueberblick.html', lb: 'BLF · 概览', k: '18', title: 'BLF 的结构',
+          sub: '90 分钟，45 分，A 部分不用辅助工具，B 部分使用 MMS，评分表', when: '10 年级', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'blf-ueberblick.html', lb: 'BLF · 概览', k: '18', title: 'BLF 的结构',
-          sub: '90 分钟，45 分，A 部分不用辅助工具，B 部分使用 MMS，评分表', when: '10 年级', ustd: 0 },
         { file: 'blf-teila.html', lb: 'BLF · A 部分', k: '19', title: 'A 部分，第 1 套',
           sub: '选择题，直线与圆锥，不用计算器的幸运转盘', when: '10 年级', ustd: 0 },
         { file: 'blf-teila2.html', lb: 'BLF · A 部分', k: '20', title: 'A 部分，第 2 套',
