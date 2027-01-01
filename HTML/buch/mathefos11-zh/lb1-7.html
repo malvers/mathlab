@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 11 · 第 1.7 章 · 多项式函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="分解为一次因式、换元、重数、图象的走势。第 1.7 章，互动教科书《数学 · Fachoberschule 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.7 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.7 章 · 学习领域 1 · 1月</p>
+            <h1>多项式函数</h1>
+            <p class="b-hero-lead">用一张纸板折成一个盒子，盒子的容积与折边长度的三次方有关。含 $x^3$⁠、$x^4$ 和更高次幂的函数叫作<b>多项式函数</b>。你将学习求它们的零点，根据零点的<b>重数</b>和<b>无穷远处的变化趋势</b>识别它们的图象，并且不用计算器画出草图。</p>
+            <div class="b-chips"><span class="b-chip">3 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">画草图</span><span class="b-chip">学习领域 1 总结</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.5*(x+2)*(x-1)^2*(x-3)"]' data-labels='["f"]' data-lat="[3.4]" data-x="-3,4" data-y="-6,6" data-pts="[[-2,0],[1,0],[3,0]]" data-h="240" data-aria="一个四次函数的图象，有一个二重零点和两个一重零点"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>识别多项式函数，并写出它的<b>次数</b></li>
+                <li>通过<b>提取公因式</b>、利用积为零的性质和<b>换元</b>求零点</li>
+                <li>写出<b>一次因式分解式</b>，并在图象上解释零点的<b>重数</b></li>
+                <li>确定<b>对称性</b>和<b>无穷远处的变化趋势</b>，并画出图象的草图</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="-8" data-ph="数"><p class="b-q-text">计算 $(-2)^3$⁠。</p><div class="b-sol"><p>$-8$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="数"><p class="b-q-text">计算 $(-2)^4$⁠。</p><div class="b-sol"><p>$16$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">对 $x^3 - 4x$ 提取公因式得到什么？</p><div class="b-mc"><button>$x(x^2 - 4)$</button><button>$x^2(x - 4)$</button><button>$4x(x^2 - 1)$</button></div><div class="b-sol"><p>公因式是 $x$⁠。</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$z^2 - 6z + 5 = 0$ 较大的解是多少？</p><div class="b-sol"><p>$z = 3 \pm 2$⁠：$5$ 和 $1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">做盒子</div>
+            <div class="b-text"><p>从一张长 16 cm、宽 10 cm 的纸板的四个角各剪去一个边长为 $x$ 的正方形，折成一个无盖盒子。</p>
+                <ul><li>写出容积 $V(x)$ 的式子。$x$ 取哪些值有意义？</li><li>$x$ 为多少时盒子最大？用表格试一试。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">上上下下</div>
+            <div class="b-text"><p>用图形计算器画出 $y = x^2$⁠、$y = x^3$⁠、$y = x^4$⁠、$y = x^5$⁠，再分别画出前面加负号的图象。</p>
+                <ul><li>图象在最左边和最右边各趋向哪里？</li><li>找一条只用指数和符号就能判断的规律。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">相交还是相切</div>
+            <div class="b-text"><p>画出 $y = (x - 1)(x + 2)$⁠、$y = (x - 1)^2(x + 2)$ 和 $y = (x - 1)^3(x + 2)$⁠。</p>
+                <ul><li>在 $x = 1$ 处各发生了什么？图象什么时候穿到 $x$ 轴的另一侧？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="求零点" data-toc-k="1" data-toc-short="1 零点">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>零点与一次因式分解</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>盒子的底面积为 $(16 - 2x)(10 - 2x)$⁠，高为 $x$⁠：$V(x) = x(16 - 2x)(10 - 2x)$⁠。展开后最高次项是 $4x^3$⁠，这是一个三次函数。从一次因式可以看出零点为 $0$⁠、$5$ 和 $8$⁠。只有 $0 < x < 5$ 才有意义。</p></div></div>
+            <div class="b-text"><p>对于更高的次数，求零点没有像一元二次方程那样简单的公式。但用两个技巧，在中学里几乎总能解决：<b>提取公因式</b>，再利用积为零的性质；或者对含 $x^4$ 和 $x^2$ 的方程进行<b>换元</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 多项式函数及其零点</div>
+                <div class="b-text">
+                    <p>$f(x) = a_n x^n + a_{n-1} x^{n-1} + \ldots + a_1 x + a_0$（$a_n \neq 0$⁠）叫作 <b>$n$ 次多项式函数</b>。它至多有 $n$ 个零点。</p>
+                    <p><b>提取公因式：</b>如果没有常数项 $a_0$⁠，就可以提取 $x$⁠：$x^3 - 4x = x(x^2 - 4)$⁠。</p>
+                    <p>对 $ax^4 + bx^2 + c = 0$ <b>换元</b>：令 $z = x^2$⁠，解 $az^2 + bz + c = 0$⁠，再对每个 $z \geq 0$ 求出 $x = \pm\sqrt{z}$⁠。</p>
+                    <p><b>一次因式分解：</b>$f(x) = a_n (x - x_1)(x - x_2) \cdots$⁠，其中 $x_1, x_2, \ldots$ 是零点，可能还剩下一个没有零点的因式。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>换元时要注意：</b>负的 $z$ 不给出零点，因为 $x^2$ 永远不是负数。</p>
+            <p class="b-note"><b>用图形计算器：</b>让计算器在图象上求零点，对不能分解的式子也可以。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">插图 · 盒子的容积</div>
+        <p class="b-help" style="margin:0 0 12px">$V(x) = x(16 - 2x)(10 - 2x)$⁠，零点为 $0$⁠、$5$⁠、$8$⁠。图形计算器在有意义的范围 $0 < x < 5$ 内找出最高点。</p>
+        <div data-widget="graph" data-fns='["x*(16-2*x)*(10-2*x)"]' data-labels='["V"]' data-lat="[6.3]" data-x="-1,9" data-y="-70,170" data-pts="[[0,0],[5,0],[8,0],[2,144]]" data-xl="x/cm" data-yl="V/cm³" data-h="280" data-aria="盒子的容积随折边长度变化，在 x 等于 2 处取得最大值"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 提取公因式</div>
+            <div class="b-text"><p>求 $f(x) = x^3 - 4x$ 的零点，并分解为一次因式。</p></div>
+            <div class="b-sol"><p>$x(x^2 - 4) = x(x - 2)(x + 2) = 0$⁠。</p>
+                <p><span class="b-res">$x_1 = 0$⁠，$x_2 = 2$⁠，$x_3 = -2$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 换元</div>
+            <div class="b-text"><p>解方程 $x^4 - 5x^2 + 4 = 0$⁠。</p></div>
+            <div class="b-sol"><p>解：令 $z = x^2$⁠：$z^2 - 5z + 4 = 0$⁠，所以 $z = 1$ 或 $z = 4$⁠。回代：$x = \pm 1$ 和 $x = \pm 2$⁠。</p>
+                <p><span class="b-res">$x^4 - 5x^2 + 4 = (x - 1)(x + 1)(x - 2)(x + 2)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求零点：a) $x^3 - 9x$ &nbsp; b) $x^3 + 2x^2$ &nbsp; c) $(x - 1)(x + 2)(x - 4)$ &nbsp; d) $x^4 - 16$</p></div>
+            <div class="b-sol"><p>a) $0$⁠、$\pm 3$ &nbsp; b) $x^2(x + 2)$⁠：$0$（二重）和 $-2$ &nbsp; c) $1$⁠、$-2$⁠、$4$ &nbsp; d) $(x^2 - 4)(x^2 + 4)$⁠：$\pm 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出次数和最高次项系数 $a_n$⁠：a) $3x^4 - x + 2$ &nbsp; b) $-x^3 + 5x^2$ &nbsp; c) $(2x - 1)(x + 3)^2$</p></div>
+            <div class="b-sol"><p>a) 4 次，$a_4 = 3$ &nbsp; b) 3 次，$a_3 = -1$ &nbsp; c) 3 次，$a_3 = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用换元法解方程：a) $x^4 - 10x^2 + 9 = 0$ &nbsp; b) $x^4 - 3x^2 - 4 = 0$ &nbsp; c) $2x^4 - 8x^2 = 0$</p></div>
+            <div class="b-sol"><p>a) $z = 1$⁠，$z = 9$⁠：$x = \pm 1$⁠、$\pm 3$ &nbsp; b) $z = 4$⁠，$z = -1$⁠：只有 $x = \pm 2$ &nbsp; c) 提取公因式更简单：$2x^2(x^2 - 4)$⁠，$x = 0$（二重）、$\pm 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>分解为一次因式：$f(x) = x^3 - x^2 - 6x$⁠。</p></div>
+            <div class="b-sol"><p>$x(x^2 - x - 6) = x(x - 3)(x + 2)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>研究探究中的盒子：写出有意义的定义域，并用图形计算器求出最大容积。</p></div>
+            <div class="b-sol"><p>长、宽、高都必须为正：$0 < x < 5$⁠。图形计算器求得最大值在 $x = 2$ 处：<span class="b-res">$V = 2 \times 12 \times 6 = 144\,\text{cm}^3$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x^3 - 9x$ 最大的零点是多少？</p><div class="b-sol"><p>$x(x - 3)(x + 3)$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="个数"><p class="b-q-text">$x^4 - 10x^2 + 9$ 有几个零点？</p><div class="b-sol"><p>$\pm 1$ 和 $\pm 3$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(2x - 1)(x + 3)^2$ 是几次的？</p><div class="b-mc"><button>2</button><button>3</button><button>4</button></div><div class="b-sol"><p>$x \cdot x^2 = x^3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="图象的走势" data-toc-k="2" data-toc-short="2 走势">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">1 课时</span></div>
+    <h2><span class="b-no">2</span>重数、对称性与无穷远处的变化趋势</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>导入中的图象属于 $f(x) = 0.5(x + 2)(x - 1)^2(x - 3)$⁠。它在 $-2$ 和 $3$ 处穿过 $x$ 轴，在 $1$ 处只与 $x$ 轴相切。原因是：$(x - 1)^2$ 永远不是负数，所以 $f$ 的符号在那里不改变。</p></div></div>
+            <div class="b-text"><p>在很远的地方，也就是 $x$ 很大或很小时，只有最高次的那一项才重要。对于
+                $f(x) = 0.5x^4 + \ldots$⁠，两端都向上，因为无论 $x$ 为正还是为负，$x^4$ 都是正的。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 读懂图象</div>
+                <div class="b-text">
+                    <p>零点的<b>重数</b> = 它的一次因式的指数。奇数重：<b>变号</b>，图象穿过 $x$ 轴（3 重及以上时平缓地穿过）。偶数重：不变号，图象与 $x$ 轴<b>相切</b>。</p>
+                    <p><b>无穷远处的变化趋势</b>由 $a_n x^n$ 决定：$n$ 为偶数且 $a_n > 0$⁠：两端都向上 · $n$ 为奇数且 $a_n > 0$⁠：从左下到右上 ·
+                        $a_n < 0$ 时分别相反。</p>
+                    <p><b>对称性：</b>只有偶次幂 → 关于 $y$ 轴对称，$f(-x) = f(x)$ · 只有奇次幂 → 关于原点对称，$f(-x) = -f(x)$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>常数项</b>算作 $x^0$⁠，也就是偶次幂：$x^4 + 3$ 关于 $y$ 轴对称，$x^3 + 1$ 两种对称性都没有。</p>
+            <p class="b-note"><b>画草图：</b>标出零点及其重数，画出两端，再从左到右连起来。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 带重数的零点</div>
+        <p class="b-help" style="margin:0 0 12px">三个重数可以调节的一次因式和一个系数 $a$⁠。把两个零点拖到一起：它们的重数相加。</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 不用计算器画草图</div>
+            <div class="b-text"><p>画出 $f(x) = x^3 - 4x$ 的草图。</p></div>
+            <div class="b-sol"><p>解：零点为 $-2$⁠、$0$⁠、$2$⁠，都是一重的。只有奇次幂：关于原点对称。</p>
+                <p>3 次，$a_3 = 1 > 0$⁠：<span class="b-res">从左下到右上</span>，中间有一段弧在 $x$ 轴上方，一段在下方。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 由图象求方程</div>
+            <div class="b-text"><p>一个三次函数的图象在 $-1$ 处穿过 $x$ 轴，在 $2$ 处与 $x$ 轴相切，并经过 $(0, -2)$⁠。写出它的方程。</p></div>
+            <div class="b-sol"><p>解：设 $f(x) = a(x + 1)(x - 2)^2$⁠，则 $f(0) = 4a = -2$⁠。</p>
+                <p><span class="b-res">$a = -0.5$</span>，所以 $f(x) = -0.5(x + 1)(x - 2)^2$⁠。右端向下。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>图象有什么对称性？a) $x^4 - 3x^2 + 1$ &nbsp; b) $x^3 + x$ &nbsp; c) $x^3 + 1$ &nbsp; d) $x^2 - x$</p></div>
+            <div class="b-sol"><p>a) 关于 $y$ 轴对称 &nbsp; b) 关于原点对称 &nbsp; c) 没有 &nbsp; d) 没有</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>两端各趋向哪里？a) $2x^3 - x$ &nbsp; b) $-x^4 + 5x$ &nbsp; c) $-3x^5 + x^2$</p></div>
+            <div class="b-sol"><p>a) 左端 $-\infty$⁠，右端 $+\infty$ &nbsp; b) 两端都是 $-\infty$ &nbsp; c) 左端 $+\infty$⁠，右端 $-\infty$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>描述 $f(x) = (x - 1)^2 (x + 2)^3$ 的图象在零点处和无穷远处的情况。</p></div>
+            <div class="b-sol"><p>在 $1$ 处二重：相切。在 $-2$ 处三重：平缓地穿过。5 次，$a_5 = 1$⁠：左端 $-\infty$⁠，右端 $+\infty$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出一个以 $-1$ 和 $3$ 为二重零点、与 $y$ 轴交于 $1.8$ 的四次函数。</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 1)^2 (x - 3)^2$⁠，$f(0) = 9a = 1.8$⁠：$f(x) = 0.2(x + 1)^2 (x - 3)^2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>不用计算器画出 $f(x) = -0.5x(x - 2)^2(x + 3)$ 的草图，并说明每一步的理由。然后用互动工具检验。</p></div>
+            <div class="b-sol"><p>4 次，$a_4 = -0.5$⁠：两端都向下。在 $-3$ 和 $0$ 处是一重零点，在 $2$ 处是二重。图象从左下方上升，在 $-3$ 处穿过，到 $0$ 之前一直在 $x$ 轴上方，在 $0$ 处穿过，然后在下方，在 $2$ 处从下方与 $x$ 轴相切，然后下降。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(x - 1)^2(x + 2)$ 的零点 $x = 1$ 是……</p><div class="b-mc"><button>一重的</button><button>二重的，图象与 $x$ 轴相切</button><button>三重的</button></div><div class="b-sol"><p>指数为 2</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x + 1)(x - 2)^2$ 的图象经过 $(0, -2)$⁠。$a$ 等于多少？</p><div class="b-sol"><p>$4a = -2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">哪个函数关于 $y$ 轴对称？</p><div class="b-mc"><button>$x^3 - x$</button><button>$x^4 + 2x^2$</button><button>$x^2 + x$</button></div><div class="b-sol"><p>只有偶次幂。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>哪个函数在 $0$ 处有二重零点：$x^3 - x$⁠、$x^3 - x^2$ 还是 $x^3 + x$⁠？</p></div>
+            <div class="b-sol"><p>$x^3 - x^2 = x^2(x - 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.6 章：</b>求零点为 $-2$⁠、$1$⁠、$4$ 且经过 $(0, 4)$ 的三次函数。</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 2)(x - 1)(x - 4)$⁠，$f(0) = 8a = 4$⁠：$a = 0.5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>研究 $f(x) = x^4 - 2x^2$⁠：零点及其重数、对称性、无穷远处的变化趋势。</p></div>
+            <div class="b-sol"><p>$x^2(x^2 - 2)$⁠：$0$ 是二重的，$\pm\sqrt2$ 是一重的。关于 $y$ 轴对称。两端都向上。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用合适的换元解方程 $x^6 - 9x^3 + 8 = 0$⁠。</p></div>
+            <div class="b-sol"><p>令 $z = x^3$⁠：$z^2 - 9z + 8 = 0$⁠，$z = 1$ 或 $z = 8$⁠。所以 $x = 1$ 或 $x = 2$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：公式之争" data-toc-k="X" data-toc-short="卡尔达诺">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>公式之争</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>一元二次方程的求根公式几百年前就有了。三次方程的求根公式直到 16 世纪才由意大利的算术大师们找到：希皮奥内·德尔·费罗，以及与他各自独立发现的尼科洛·塔尔塔利亚。塔尔塔利亚只在吉罗拉莫·卡尔达诺保证保密的条件下才把方法告诉了他。卡尔达诺还是把它发表了，并提到了他们两人。从那以后，这个公式就以卡尔达诺的名字命名。</p>
+            <p>不久，四次方程的公式也找到了。而对于五次及更高次的方程，则没有用根式表示的一般求根公式。这是尼尔斯·亨里克·阿贝尔在 1824 年证明的。所以今天我们用提取公因式这样的技巧来计算，如果技巧不管用，就借助计算器。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Girolamo Cardano, “Ars Magna”（纽伦堡 1545），第 11 章：形如“立方与若干个未知数等于一个数”的方程，即 $x^3 + px = q$⁠。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>多项式函数</h4><p>$a_n x^n + \ldots + a_0$⁠，$n$ 次，至多 $n$ 个零点。</p></div>
+        <div><p>$V(x) = x(16 - 2x)(10 - 2x)$⁠：3 次</p></div></div>
+    <div class="b-rueck"><div><h4>提取公因式</h4><p>没有 $a_0$ 时提取 $x$⁠，再利用积为零的性质。</p></div>
+        <div><p>$x^3 - 4x = x(x - 2)(x + 2)$</p></div></div>
+    <div class="b-rueck"><div><h4>换元</h4><p>含 $x^4$ 和 $x^2$ 时令 $z = x^2$⁠，舍去负的 $z$⁠。</p></div>
+        <div><p>$x^4 - 5x^2 + 4$⁠：$z = 1, 4$⁠，$x = \pm 1, \pm 2$</p></div></div>
+    <div class="b-rueck"><div><h4>重数</h4><p>奇数重：变号，穿过。偶数重：相切。</p></div>
+        <div><p>$(x - 1)^2(x + 2)$⁠：在 1 处相切</p></div></div>
+    <div class="b-rueck"><div><h4>两端与对称性</h4><p>最高次项决定两端的走向。只有偶次幂：关于 $y$ 轴对称；只有奇次幂：关于原点对称。</p></div>
+        <div><p>$-x^4 + 5x$⁠：两端都向下</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="-2" data-ph="x ="><p class="b-q-text">$x^4 - 5x^2 + 4$ 最小的零点是多少？</p><div class="b-sol"><p>$-2$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">对于 $f(x) = -2x^3 + x$⁠，当 $x \to +\infty$ 时……</p><div class="b-mc"><button>$f(x) \to +\infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>由 $-2x^3$ 决定。</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">$x^3 + 2x^2$ 在哪里有二重零点？</p><div class="b-sol"><p>$x^2(x + 2)$⁠：在 $0$ 处</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="144" data-ph="cm³"><p class="b-q-text">当 $0 < x < 5$ 时，盒子 $V(x) = x(16 - 2x)(10 - 2x)$ 的最大容积是多少？</p><div class="b-sol"><p>在 $x = 2$ 处：144 cm³</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="a ="><p class="b-q-text">$f(x) = a(x + 2)(x - 1)(x - 4)$ 的图象经过 $(0, 4)$⁠。$a$ 等于多少？</p><div class="b-sol"><p>$8a = 4$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x^6 - 9x^3 + 8 = 0$ 的哪个解大于 1？</p><div class="b-sol"><p>$x^3 = 8$⁠，$x = 2$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-ganzrationale.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">多项式函数</span><span class="b-lab-what">分解、换元、图象走势</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ka2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">第 2 次考试准备</span><span class="b-lab-what">整个学习领域 1</span></span></a>
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">幂函数及其图象</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Fachoberschule 11 年级 · 学习领域 1，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>

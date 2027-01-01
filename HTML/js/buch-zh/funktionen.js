@@ -175,6 +175,8 @@ window.BuchZH && BuchZH.add('funktionen', {
         ['$: fünffach → ', '$：五重 → '], ['$: sechsfach → ', '$：六重 → '], ['$: siebenfach → ', '$：七重 → '], ['$: achtfach → ', '$：八重 → '], ['$: neunfach → ', '$：九重 → '],
         // parabelschar: the piece of "… für $a = 2$ · " for check.mjs (the sentence has its rule)
         ['$ für $', '$，$'],
+        // ganzrational: the aria-label inside the button string (check.mjs reads it as a piece)
+        ['aria-label="Vielfachheit größer"', 'aria-label="重数加 1"'], ['aria-label="Vielfachheit kleiner"', 'aria-label="重数减 1"'],
     ],
     rule: [
         // zh0: notation of the module, for every book
