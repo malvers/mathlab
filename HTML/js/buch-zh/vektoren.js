@@ -37,6 +37,13 @@ window.BuchZH && BuchZH.add('vektoren', {
         // pyramide (wp1-3): Grundfläche = 底面积 G, Mantel = 侧面积 M, Oberfläche = 表面积 O, Spitze = 顶点 S
         'Pyramide': '棱锥', 'Prisma (schief möglich)': '棱柱（可以是斜棱柱）', 'Körper': '几何体', 'Grundkante $a$': '底面边长 $a$',
         'Höhe $h$': '高 $h$', 'Verschiebung der Spitze in $x$': '顶点沿 $x$ 方向的平移',
+        // book zh-7 mathefos12-zh:
+        // kreuzprodukt (FOS 12, 1.3): the area switch
+        'Flächeneinheiten': '面积单位',
+        // zentralprojektion (FOS 12, W): Zentralprojektion = 中心投影, Fluchtpunkt = 灭点, Horizont = 视平线
+        'Abstand des Auges $a$': '眼睛的距离 $a$', 'Horizont': '视平线',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': '拖动灭点 V。它位于与眼睛等高的视平线上。',
+        'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': '一个长方体和一排立柱的中心投影及其灭点',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -92,6 +99,17 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$，上底面的平移 $\\vec{w} = '],
         ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$（祖暅原理：斜棱柱也成立）· 侧面积 $M$（4 个平行四边形，每个 $|\\vec{a} \\times \\vec{w}|$）$\\approx '],
         ['Oberfläche $O = 2G + M \\approx ', '表面积 $O = 2G + M \\approx '],
+        // book zh-7 mathefos12-zh:
+        // lot3d (FOS 12, 1.4): the switch
+        [' Spiegelpunkt P′ zeigen', ' 显示对称点 P′'],
+        // zentralprojektion (FOS 12, W): the switch and the result lines
+        [' Fluchtlinien zeigen', ' 显示消失线'], ['Fluchtpunkt $V(', '灭点 $V('],
+        [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · 画面在长方体前方，眼睛在画面前方 $a = '], ['$ davor', '$ 处'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+            '所有伸向纵深的棱都交于 $V$。与画面平行的棱仍然平行，并且保持原来的比例。'],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
+            '深度为 $z$ 处的立柱按系数 $\\dfrac{a}{a + z}$ 缩小：$z = 8$ 时，它的高度是最前面立柱的 $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ 倍。'],
     ],
     rule: [
         // zh0: notation of the module, for every book

@@ -45,6 +45,18 @@ window.BuchZH && BuchZH.add('analysis', {
         // Gewinngrenze = 盈利上限点
         'Verkaufspreis $p$ (€ pro Stück)': '售价 $p$（欧元/件）', 'x in Stück': 'x/件', 'Kosten, Erlös und Gewinn': '成本、收入与利润', '€': '欧元',
         'Bei diesem Preis wird nie Gewinn gemacht.': '按这个价格永远不会盈利。', 'Kein positives Gewinnmaximum.': '没有为正的最大利润。',
+        // book zh-7 mathefos12-zh:
+        // efunktion (FOS 12, 2.1 and 4.2): modes, sliders, how often the interest is paid (Verzinsung = 计息方式)
+        'Welche Basis?': '哪个底数？', 'a = e setzen': '令 a = e', 'Zinseszins': '复利', 'Was wird gezeigt?': '显示内容',
+        'Exponentialfunktionen und die Eulersche Zahl e': '指数函数与欧拉数 e', 'Basis $a$': '底数 $a$', 'Faktor $a$': '系数 $a$',
+        'im Exponenten $b$': '指数中的 $b$', 'Verschiebung $c$': '平移量 $c$', 'Verzinsung': '计息方式',
+        'jährlich': '每年', 'halbjährlich': '每半年', 'vierteljährlich': '每季度', 'monatlich': '每月', 'wöchentlich': '每周',
+        'täglich': '每天', 'stündlich': '每小时', 'minütlich': '每分钟',
+        // bruchfunktion (FOS 12, 4.1): Polstelle = 极点 (无穷间断点), (hebbare) Lücke = 空洞 (可去间断点), Zählergrad = 分子的次数
+        'Polstelle': '极点', 'Lücke': '空洞', 'ohne Vorzeichenwechsel': '不变号', 'schiefe Asymptote': '斜渐近线',
+        'Beispiele:': '示例：', 'Zähler:': '分子：', 'Nenner:': '分母：', 'Grad 0': '0 次', 'Grad 1': '1 次', 'Grad 2': '2 次',
+        'Grad des Zählers': '分子的次数', 'Grad des Nenners': '分母的次数', 'Faktor $k$': '系数 $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': '分式函数的图象，含极点、空洞和渐近线',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -123,6 +135,41 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Bei diesem Preis wird nie Gewinn gemacht.', '按这个价格永远不会盈利。'],
         ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', '最大利润：$G\'(x) = 0$，$x \\approx '], ['$ Stück, $G \\approx ', '$ 件，$G \\approx '], ['$ €.', '$ 欧元。'],
         ['Kein positives Gewinnmaximum.', '没有为正的最大利润。'],
+        // book zh-7 mathefos12-zh:
+        // the cover of the start page (FOS 12), inside a longer string: a phrase
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            '封面图：带极大值点、拐点切线和下方矩形的指数曲线，带渐近线的双曲线，以及空间中的一个平行四边形及其向量积'],
+        // efunktion (FOS 12, 2.1 and 4.2): the result lines (the phrases run after the rules: "(0 \mid 1)" is "(0, 1)" and
+        // "2{,}71828" is "2.71828" by then)
+        [' · Steigung in $(0, 1)$: $', ' · 在 $(0, 1)$ 处的斜率：$'],
+        ["<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2.71828$ ist die Steigung genau $1$ und $f'(x) = f(x)$: Die Graphen von $f$ und $f'$ liegen aufeinander.",
+            "<b>找到了！</b>当 $a = \\mathrm{e} \\approx 2.71828$ 时，斜率恰好为 $1$，并且 $f'(x) = f(x)$：$f$ 和 $f'$ 的图象重合。"],
+        ["Die Ableitung ist $f'(x) = ", "导数为 $f'(x) = "],
+        [" \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?", " \\cdot f(x)$，是 $f$ 的倍数。底数为多少时，这个系数恰好为 $1$？"],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · 当 $a = 0$ 或 $b = 0$ 时，$f$ 是常数函数。'],
+        ['Schnittpunkt mit der $y$-Achse: $', '与 $y$ 轴的交点：$'], [' · Nullstelle: ', ' · 零点：'],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', '无，因为 $\\mathrm{e}^{bx} > 0$ 不可能等于 $'],
+        ['$: waagerechte Asymptote $y = ', '$：水平渐近线 $y = '],
+        ['Ein Euro, 100 % Zinsen im Jahr, ', '1 欧元，年利率 100%，'], ['-mal $\\tfrac{', ' 次，每次 $\\tfrac{'], ['$ €</p>', '$ 欧元</p>'],
+        // the frequency inside the sentence (a word only translates a whole label)
+        ['jährlich verzinst: ', '每年计息一次：'], ['halbjährlich verzinst: ', '每半年计息一次：'], ['vierteljährlich verzinst: ', '每季度计息一次：'], ['monatlich verzinst: ', '每月计息一次：'],
+        ['wöchentlich verzinst: ', '每周计息一次：'], ['täglich verzinst: ', '每天计息一次：'], ['stündlich verzinst: ', '每小时计息一次：'], ['minütlich verzinst: ', '每分钟计息一次：'],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2.718281\\ldots$ heran, aber nie darüber: $',
+            '计息越频繁，存款就越接近 $\\mathrm{e} = 2.718281\\ldots$，但永远不会超过它：$'],
+        // bruchfunktion (FOS 12, 4.1): the slider labels and the result lines
+        ['Nullstelle des Zählers $z_', '分子的零点 $z_'], ['Nullstelle des Nenners $p_', '分母的零点 $p_'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit einem Loch.', '约分后分母中不再含有 $x$：图象是一条直线，上面有一个空洞。'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit Löchern.', '约分后分母中不再含有 $x$：图象是一条直线，上面有几个空洞。'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit einem Loch.', '约分后分母中不再含有 $x$：图象是一条水平直线，上面有一个空洞。'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit Löchern.', '约分后分母中不再含有 $x$：图象是一条水平直线，上面有几个空洞。'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', '分子次数小于分母次数：水平渐近线为 $y = 0$，即 $x$ 轴。'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', '分子次数等于分母次数：水平渐近线 $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$（最高次项系数之比）。'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', '分子次数比分母次数大 1：由多项式除法得 $f(x) = '],
+        ['}$, schiefe Asymptote $y = ', '}$，斜渐近线 $y = '],
+        ['$ · hebbare Lücken', '$ · 空洞（可去间断点）'], ['$ · hebbare Lücke', '$ · 空洞（可去间断点）'],
+        [' · Polstellen: ', ' · 极点：'], ['Nullstellen: ', '零点：'],
+        ['$ mit Vorzeichenwechsel', '$（变号）'], ['$ ohne Vorzeichenwechsel', '$（不变号）'], [' (senkrechte Asymptote)', '（竖直渐近线）'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -142,5 +189,22 @@ window.BuchZH && BuchZH.add('analysis', {
         [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
         // schar: the sentence after the formula of the locus: "$y = x^2$. Jede …" → "$y = x^2$。这一族……"
         [/(Ortskurve aller Extrempunkte \(violett\): \$[^$]*\$)\. /g, '$1。'],
+        // book zh-7 mathefos12-zh:
+        // efunktion: the sentences of the graph mode, before the rule below: "… $y = 1$. Für $x \to +\infty$ …" → "…$。Für …"
+        [/\$\. Für (\$x \\to )/g, '$。Für $1'],
+        // efunktion: "Für $x \to -\infty$ geht $f(x) \to 1$" → "当 $x \to -\infty$ 时，$f(x) \to 1$"
+        [/Für (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '当 $1 时，$2'],
+        // efunktion: "… kann nicht $0.5$ sein" → "… 不可能等于 $0.5$" (the beginning is a phrase)
+        [/kann nicht (\$[^$]*\$) sein/g, 'kann nicht $1'],
+        // efunktion: "$. $f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." in one piece
+        [/\$\.? ?\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$。因为 $f\'(x)$ 恒为' + (b === 'positiv' ? '正' : '负') + '，所以 $f$ 在整个定义域上单调' + (a === 'steigend' ? '递增' : '递减') + '。'],
+        // bruchfunktion: "Kürzen: $f(x) = …$ für $x \neq 2$" → "约分：当 $x \neq 2$ 时，$f(x) = …$"
+        [/Kürzen: (\$f\(x\) = [^$]*\$) für (\$x \\neq [^$]*\$)/g, '约分：当 $2 时，$1'],
+        // bruchfunktion: "Nullstellen: keine", "Polstellen: keine"; the lists of zeros and poles with a full-width comma
+        [/Nullstellen: keine(?![a-zäöüß])/g, '零点：无'], [/Polstellen: keine(?![a-zäöüß])/g, '极点：无'],
+        [/(\$x = [^$]*\$(?: (?:mit|ohne) Vorzeichenwechsel)?), (?=\$x = )/g, '$1，'],
+        // a result line that ends with a formula ends with a full stop: "… $y = x + 1$.</p>" → "…$。</p>"
+        [/\$\.<\/p>/g, '$。</p>'],
     ]
 });

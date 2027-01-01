@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 12 · 第 1.1 章 · 向量与数量积 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="空间中的箭头、模、向量的运算、夹角与垂直。第 1.1 章，互动教科书《数学 · Fachoberschule 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.1 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.1 章 · 学习领域 1 · 8月 · 9月</p>
+            <h1>向量与数量积</h1>
+            <p class="b-hero-lead">一架无人机斜穿过教室，一台起重机顶着风吊起重物，一架雪橇被斜着拉动：要描述空间中的运动和力，就需要<b>向量</b>。你将学习怎样用向量计算、怎样求长度，以及怎样用<b>数量积</b>求角、识别直角。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">真正的三维</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>在空间直角坐标系中表示点和向量，求<b>位置向量和两点间的向量</b></li>
+                <li>计算向量的<b>模</b>、距离和中点</li>
+                <li>进行向量的<b>加法、减法和数乘</b>运算，也从几何上理解</li>
+                <li>用<b>数量积</b>求角，检验<b>垂直</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="10" data-ph="cm"><p class="b-q-text">一个矩形长 6 cm，宽 8 cm。它的对角线有多长？</p><div class="b-sol"><p>勾股定理：$\sqrt{36 + 64} = 10$</p></div></div>
+            <div class="b-q" data-mc="3"><p class="b-q-text">点 $(3, -2)$ 在第几象限？</p><div class="b-mc"><button>I</button><button>II</button><button>III</button><button>IV</button></div><div class="b-sol"><p>右下方：第四象限。</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="数"><p class="b-q-text">$\cos 60^\circ$ 等于多少？</p><div class="b-sol"><p>$\cos 60^\circ = 0.5$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">解方程 $2x - 4 = 0$⁠。</p><div class="b-sol"><p>$x = 2$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">教室里的无人机</div>
+            <div class="b-text"><p>你们的教室长 8 m，宽 6 m，高 3 m。一架无人机从地面的一个角落起飞，沿直线飞到天花板上相对的角落。</p>
+                <ul><li>怎样用三个数分别描述起点和终点？你们把原点放在哪里？</li><li>飞行路程有多长？提示：用两次勾股定理。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">两根绳子，一个钩子</div>
+            <div class="b-text"><p>两个人拉一个钩子，一个向右拉，另一个向前拉，两人用力相同。</p>
+                <ul><li>把这两个力画成箭头。钩子会向哪个方向移动？</li><li>合力是单个力的两倍大吗？说明理由。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">什么时候互相垂直？</div>
+            <div class="b-text"><p>在平面上，箭头 $(3, 4)$ 和 $(-4, 3)$ 都从原点出发。</p>
+                <ul><li>画出这两个箭头。它们互相垂直吗？</li><li>计算 $3 \cdot (-4) + 4 \times 3$⁠。对两个不垂直的箭头做同样的计算。你们发现了什么？</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">向量</span><span class="b-lab-what">把箭头相加并测量</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="空间中的点与向量" data-toc-k="1" data-toc-short="1 向量">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">1</span>空间中的点与向量</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>如果把原点放在无人机起飞的角落，终点就在 $C(8, 6, 3)$⁠。飞行路线是从原点到 $C$ 的箭头，即向量 $\vec{OC} = \begin{pmatrix} 8 \\ 6 \\ 3 \end{pmatrix}$⁠。它的长度为 $\sqrt{8^2 + 6^2 + 3^2} = \sqrt{109} \approx 10.44$ m。</p></div></div>
+            <div class="b-text"><p>在<b>空间直角坐标系</b>中，$x$ 轴指向前方，$y$ 轴指向右方，$z$ 轴指向上方。一个点有三个坐标，$P(p_1, p_2, p_3)$⁠。一个<b>向量</b>描述一次平移：所有长度相等、方向相同的箭头都表示同一个向量。从原点到一个点的箭头叫作这个点的<b>位置向量</b>，从 $A$ 到 $B$ 的箭头叫作<b>两点间的向量</b> $\vec{AB}$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 空间向量</div>
+                <div class="b-text">
+                    <p><b>两点间的向量：</b>“终点减起点”，$\vec{AB} = \vec{OB} - \vec{OA} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}$</p>
+                    <p><b>模</b>（长度）：$|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$⁠。两点之间的距离是 $|\vec{AB}|$⁠。</p>
+                    <p><b>单位向量</b>（长度为 1，方向相同）：$\vec{a}_0 = \dfrac{1}{|\vec{a}|} \cdot \vec{a}$</p>
+                    <p>线段 $AB$ 的<b>中点</b>：$\vec{OM} = \tfrac12\,(\vec{OA} + \vec{OB})$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>斜二测图：</b>在纸上画图时，把 $x$ 轴画成斜向左下方并缩短，通常缩短为 $\tfrac12\sqrt2$ 倍，约 0.7。</p>
+            <p class="b-note"><b>记法：</b>向量写成列的形式，点的坐标写在括号中。点 $P(2, 1, 3)$ 的位置向量是 $\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三维空间中的点与向量</div>
+        <p class="b-help" style="margin:0 0 12px">输入 $A$ 和 $B$ 的坐标，用鼠标或手指旋转坐标系。虚线表示怎样从 $xy$ 平面出发到达这个点。</p>
+        <div data-widget="raum3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 距离与中点</div>
+            <div class="b-text"><p>已知 $A(1, 2, -1)$ 和 $B(4, -2, 11)$⁠。计算两点之间的距离以及线段 $AB$ 的中点。</p></div>
+            <div class="b-sol"><p>解：$\vec{AB} = \begin{pmatrix} 3 \\ -4 \\ 12 \end{pmatrix}$⁠，$|\vec{AB}| = \sqrt{9 + 16 + 144} = \sqrt{169}$⁠：<span class="b-res">距离为 13</span>。</p>
+                <p>$\vec{OM} = \tfrac12 \begin{pmatrix} 5 \\ 0 \\ 10 \end{pmatrix}$⁠：<span class="b-res">$M(2.5, 0, 5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 单位向量</div>
+            <div class="b-text"><p>求与 $\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ 同方向的单位向量。</p></div>
+            <div class="b-sol"><p>解：$|\vec{a}| = \sqrt{4 + 1 + 4} = 3$⁠，所以 <span class="b-res">$\vec{a}_0 = \tfrac13 \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$</span>。</p>
+                <p>检验：$\sqrt{\tfrac49 + \tfrac19 + \tfrac49} = 1$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $A(2, 0, 1)$ 和 $B(5, 4, 1)$⁠，求 $\vec{AB}$ 和 $|\vec{AB}|$⁠。</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$⁠，$|\vec{AB}| = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算模：a) $\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} -6 \\ 2 \\ 3 \end{pmatrix}$ &nbsp; c) $\begin{pmatrix} 0 \\ -5 \\ 12 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>a) $3$ &nbsp; b) $\sqrt{49} = 7$ &nbsp; c) $\sqrt{169} = 13$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>对 $P(-3, 5, 2)$ 和 $Q(1, -1, 6)$⁠，计算线段 $PQ$ 的长度和它的中点。</p></div>
+            <div class="b-sol"><p>$\vec{PQ} = \begin{pmatrix} 4 \\ -6 \\ 4 \end{pmatrix}$⁠，$|\vec{PQ}| = \sqrt{68} \approx 8.25$⁠；$M(-1, 2, 4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>当 $t$ 取哪些值时，向量 $\begin{pmatrix} t \\ 2 \\ 4 \end{pmatrix}$ 的长度为 6？</p></div>
+            <div class="b-hint"><p>把方程 $\sqrt{t^2 + 4 + 16} = 6$ 两边平方。</p></div>
+            <div class="b-sol"><p>$t^2 + 20 = 36 \Rightarrow t^2 = 16$⁠：<span class="b-res">$t = 4$ 或 $t = -4$</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个长方体的一个顶点在原点，沿坐标轴的三条棱长分别为 4、3 和 2。计算体对角线的长度和底面对角线的长度。再用这种方法不借助向量解决探究“教室里的无人机”。</p></div>
+            <div class="b-sol"><p>相对的顶点 $G(4, 3, 2)$⁠：体对角线 $\sqrt{16 + 9 + 4} = \sqrt{29} \approx 5.39$⁠，底面对角线 $\sqrt{16 + 9} = 5$⁠。无人机：地面对角线 $\sqrt{64 + 36} = 10$⁠，然后 $\sqrt{10^2 + 3^2} = \sqrt{109} \approx 10.44$ m。用两次勾股定理得到的公式与模的公式相同。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="7" data-ph="长度"><p class="b-q-text">向量 $\begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix}$ 的长度是多少？</p><div class="b-sol"><p>$\sqrt{4 + 9 + 36} = 7$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="长度"><p class="b-q-text">$A(1, 1, 1)$ 与 $B(3, 5, 5)$ 相距多远？</p><div class="b-sol"><p>$\vec{AB} = (2, 4, 4)$⁠，长度 $\sqrt{36} = 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">哪个向量是单位向量？</p><div class="b-mc"><button>$\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$</button><button>$\begin{pmatrix} 0.6 \\ 0 \\ 0.8 \end{pmatrix}$</button><button>$\begin{pmatrix} 0.5 \\ 0.5 \\ 0.5 \end{pmatrix}$</button></div><div class="b-sol"><p>$0.36 + 0.64 = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="向量的运算" data-toc-k="2" data-toc-short="2 运算">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>向量的运算</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一台起重机用力 $\vec{F}_1 = \begin{pmatrix} 0 \\ 0 \\ 5 \end{pmatrix}$ kN 吊起重物，风以 $\vec{F}_2 = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}$ kN 的力推它。作用在重物上的是合力 $\vec{F}_1 + \vec{F}_2 = \begin{pmatrix} 2 \\ 1 \\ 5 \end{pmatrix}$ kN，大小为 $\sqrt{30} \approx 5.48$ kN，小于 $5 + \sqrt5 \approx 7.24$ kN。</p></div></div>
+            <div class="b-text"><p>向量相加时，把箭头首尾相接。用坐标表示就是：逐行相加。数乘 $r \cdot \vec{a}$ 把箭头伸长或缩短，$r$ 为负数时还要把方向反过来。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 运算法则</div>
+                <div class="b-text">
+                    <p>$\vec{a} + \vec{b} = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \\ a_3 + b_3 \end{pmatrix}$⁠，&nbsp; $r \cdot \vec{a} = \begin{pmatrix} r a_1 \\ r a_2 \\ r a_3 \end{pmatrix}$⁠，&nbsp; $\vec{a} - \vec{b} = \vec{a} + (-\vec{b})$</p>
+                    <p>和数的运算一样，交换律、结合律和分配律都成立。</p>
+                    <p>如果一个向量是另一个向量的倍数，即 $\vec{b} = r \cdot \vec{a}$⁠，这两个向量就叫作<b>共线向量</b>（平行向量）。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>平行四边形法则：</b>$\vec{a} + \vec{b}$ 是由 $\vec{a}$ 和 $\vec{b}$ 构成的平行四边形的一条对角线，$\vec{a} - \vec{b}$ 是另一条对角线。</p>
+            <p class="b-note"><b>零向量：</b>$\vec{a} + (-\vec{a}) = \vec{0}$⁠。它的长度为 0，没有确定的方向。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 和、差、数乘</div>
+        <p class="b-help" style="margin:0 0 12px">在上方可以在“点”“和与差”“数乘”之间切换。改变坐标，看平行四边形怎样随之移动。</p>
+        <div data-widget="raum3d" data-mode="summe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 第四个顶点</div>
+            <div class="b-text"><p>$A(1, 0, 2)$⁠、$B(4, 1, 2)$ 和 $C(5, 5, 3)$ 是平行四边形 $ABCD$ 的顶点。求 $D$⁠。</p></div>
+            <div class="b-sol"><p>解：在平行四边形中，$\vec{AD} = \vec{BC} = \begin{pmatrix} 1 \\ 4 \\ 1 \end{pmatrix}$⁠。</p>
+                <p>$\vec{OD} = \vec{OA} + \vec{BC}$⁠：<span class="b-res">$D(2, 4, 3)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 共线吗？</div>
+            <div class="b-text"><p>$\vec{a} = \begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix}$ 和 $\vec{b} = \begin{pmatrix} -3 \\ 6 \\ -9 \end{pmatrix}$ 共线吗？</p></div>
+            <div class="b-sol"><p>解：由第一行得 $r = -1.5$⁠。检验：$-1.5 \cdot (-4) = 6$⁠，$-1.5 \times 6 = -9$⁠。</p>
+                <p><span class="b-res">共线，$\vec{b} = -1.5 \cdot \vec{a}$</span>：两者平行，但方向相反。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ 5 \\ -2 \end{pmatrix}$ &nbsp; b) $3 \cdot \begin{pmatrix} 1 \\ -2 \\ 0 \end{pmatrix} - \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>a) $\begin{pmatrix} 6 \\ 4 \\ 1 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 1 \\ -7 \\ -4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>检验是否共线：a) $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$⁠，$\begin{pmatrix} 3 \\ 6 \\ 9 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$⁠，$\begin{pmatrix} -4 \\ 0 \\ 3 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>a) 共线，系数为 3 &nbsp; b) 不共线：由第一行得 $r = -2$⁠，由第三行得 $r = -3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>三角形的重心为 $\vec{OS} = \tfrac13\,(\vec{OA} + \vec{OB} + \vec{OC})$⁠。对 $A(1, 2, 0)$⁠、$B(5, 0, 3)$⁠、$C(3, 7, 6)$ 求重心。</p></div>
+            <div class="b-sol"><p>$\tfrac13 \begin{pmatrix} 9 \\ 9 \\ 9 \end{pmatrix}$⁠：$S(3, 3, 3)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $r$ 和 $s$⁠，使 $r \cdot \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ -2 \\ 4 \end{pmatrix}$ 成立。</p></div>
+            <div class="b-hint"><p>由前两行可以直接得到 $r$ 和 $s$⁠，第三行用来检验。</p></div>
+            <div class="b-sol"><p>$r = 3$⁠，$s = -2$⁠，检验：$2 \times 3 + (-2) = 4$ ✔</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一架无人机从原点起飞，每 10 秒移动向量 $\vec{v} = \begin{pmatrix} 4 \\ 3 \\ 1.2 \end{pmatrix}$（单位：m）。25 秒后它在哪里？它飞得有多快？</p></div>
+            <div class="b-sol"><p>25 s 后：$2.5 \cdot \vec{v} = \begin{pmatrix} 10 \\ 7.5 \\ 3 \end{pmatrix}$⁠，即在点 $(10, 7.5, 3)$⁠。速度：10 s 内飞行 $|\vec{v}| = \sqrt{26.44} \approx 5.14$ m，<span class="b-res">约 0.51 m/s</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1" data-ph="z ="><p class="b-q-text">$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + 2 \cdot \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}$ 的第三个坐标是多少？</p><div class="b-sol"><p>$3 + 2 \cdot (-1) = 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$ABCD$ 是平行四边形，$A(0, 0, 0)$⁠，$B(2, 0, 0)$⁠，$C(3, 2, 1)$⁠。$D$ 的 $y$ 坐标是多少？</p><div class="b-sol"><p>$\vec{OD} = \vec{OA} + \vec{BC} = (1, 2, 1)$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">哪个向量与 $\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$ 共线？</p><div class="b-mc"><button>$\begin{pmatrix} 4 \\ 2 \\ 8 \end{pmatrix}$</button><button>$\begin{pmatrix} -6 \\ 3 \\ -12 \end{pmatrix}$</button><button>$\begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}$</button></div><div class="b-sol"><p>系数为 $-3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="数量积与夹角" data-toc-k="3" data-toc-short="3 数量积">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>数量积、夹角与垂直</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一辆小车向前滚动 20 m，$\vec{s} = \begin{pmatrix} 20 \\ 0 \\ 0 \end{pmatrix}$ m。绳子斜向上以 $\vec{F} = \begin{pmatrix} 30 \\ 0 \\ 15 \end{pmatrix}$ N 的力拉它。只有沿运动方向的分力做功：$W = 30 \times 20 + 0 \times 0 + 15 \times 0 = 600$ J。这个计算就叫作<b>数量积</b>。</p></div></div>
+            <div class="b-text"><p>两个向量的数量积是一个<b>数</b>。它可以用坐标计算，同时还有一个含两向量夹角的几何公式。把公式变形，就能计算空间中的角。因为 $\cos 90^\circ = 0$⁠，所以数量积为零就说明是直角。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 数量积</div>
+                <div class="b-text">
+                    <p>$\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec{a}| \cdot |\vec{b}| \cdot \cos \varphi$</p>
+                    <p><b>夹角：</b>$\cos \varphi = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}$⁠，其中 $0^\circ \le \varphi \le 180^\circ$</p>
+                    <p><b>垂直：</b>$\vec{a} \perp \vec{b} \iff \vec{a} \cdot \vec{b} = 0$（对非零向量）</p>
+                    <p>$\vec{a} \cdot \vec{b} > 0$⁠：锐角 · $\vec{a} \cdot \vec{b} < 0$⁠：钝角 · $\vec{a} \cdot \vec{a} = |\vec{a}|^2$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记法：</b>德文原版和互动工具把数量积写作 $\vec{a} \circ \vec{b}$⁠，以免与数乘 $r \cdot \vec{a}$ 混淆。中国教材写作 $\vec{a} \cdot \vec{b}$⁠，本书中文版也这样写。</p>
+            <p class="b-note"><b>用图形计算器：</b>用 $\cos^{-1}$ 求角。计算前先检查计算器是否设置为角度制（DEG）。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 数量积与夹角</div>
+        <p class="b-help" style="margin:0 0 12px">试一试这些例子和你自己的向量。虚线是从 $\vec{b}$ 的终点向 $\vec{a}$ 所作的垂线：它显示了 $\vec{b}$ 在 $\vec{a}$ 方向上的分量。</p>
+        <div data-widget="skalarprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 向量的夹角</div>
+            <div class="b-text"><p>计算 $\vec{a} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ 与 $\vec{b} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ 的夹角。</p></div>
+            <div class="b-sol"><p>解：$\vec{a} \cdot \vec{b} = 2 - 2 + 4 = 4$⁠，$|\vec{a}| = |\vec{b}| = 3$⁠。</p>
+                <p>$\cos \varphi = \tfrac49$⁠：<span class="b-res">$\varphi \approx 63.6^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 直角三角形</div>
+            <div class="b-text"><p>证明三角形 $A(1, 0, 0)$⁠、$B(3, 2, 1)$⁠、$C(0, 2, -2)$ 在 $A$ 处是直角，并计算 $B$ 处的角。</p></div>
+            <div class="b-sol"><p>解：$\vec{AB} = \begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}$⁠，$\vec{AC} = \begin{pmatrix} -1 \\ 2 \\ -2 \end{pmatrix}$⁠，$\vec{AB} \cdot \vec{AC} = -2 + 4 - 2 = 0$ ✔</p>
+                <p>在 $B$ 处：$\vec{BA} \cdot \vec{BC} = 9$⁠，$|\vec{BA}| = 3$⁠，$|\vec{BC}| = \sqrt{18}$⁠，$\cos \beta = \tfrac{9}{3\sqrt{18}} \approx 0.707$⁠：<span class="b-res">$\beta = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算数量积：a) $\begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 4 \\ -1 \\ 5 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 3 \\ 1 \end{pmatrix}$⁠。b) 的结果意味着什么？</p></div>
+            <div class="b-sol"><p>a) $8 - 3 + 5 = 10$ &nbsp; b) $3 - 6 + 3 = 0$⁠：这两个向量互相垂直。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>当 $t$ 取什么值时，$\begin{pmatrix} 2 \\ t \\ 1 \end{pmatrix}$ 与 $\begin{pmatrix} 3 \\ -1 \\ 4 \end{pmatrix}$ 垂直？</p></div>
+            <div class="b-sol"><p>$6 - t + 4 = 0$⁠：$t = 10$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算 $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ 与 $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ 的夹角。</p></div>
+            <div class="b-sol"><p>$\cos \varphi = \dfrac{1}{\sqrt2 \cdot \sqrt2} = \tfrac12$⁠：$\varphi = 60^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出两个都与 $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ 垂直、但彼此不共线的向量。</p></div>
+            <div class="b-hint"><p>令一个坐标为零，交换另外两个坐标，再改变其中一个的符号。</p></div>
+            <div class="b-sol"><p>例如 $\begin{pmatrix} 2 \\ -1 \\ 0 \end{pmatrix}$ 和 $\begin{pmatrix} 3 \\ 0 \\ -1 \end{pmatrix}$⁠：$2 - 2 = 0$⁠，$3 - 3 = 0$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在一个正方体中：体对角线与一条棱所成的角是多少？两条体对角线所成的角是多少？</p></div>
+            <div class="b-hint"><p>把棱长为 1 的正方体放在原点：体对角线 $\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ 和 $\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}$⁠，棱 $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$⁠。</p></div>
+            <div class="b-sol"><p>与棱：$\cos \varphi = \tfrac{1}{\sqrt3}$⁠，$\varphi \approx 54.7^\circ$⁠。两条体对角线：$\cos \varphi = \tfrac13$⁠，<span class="b-res">$\varphi \approx 70.5^\circ$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0" data-ph="数"><p class="b-q-text">计算 $\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 0 \\ 3 \end{pmatrix}$⁠。</p><div class="b-sol"><p>$3 + 0 - 3 = 0$⁠：垂直</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="t ="><p class="b-q-text">当 $t$ 取什么值时，$\begin{pmatrix} t \\ 1 \\ 2 \end{pmatrix} \perp \begin{pmatrix} 2 \\ 4 \\ -3 \end{pmatrix}$⁠？</p><div class="b-sol"><p>$2t + 4 - 6 = 0$⁠：$t = 1$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="度"><p class="b-q-text">$\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ 与 $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ 的夹角是多少？</p><div class="b-sol"><p>$\cos \varphi = \tfrac{1}{\sqrt2}$⁠：$45^\circ$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>点 $P(2, -3, 6)$ 到原点的距离是多少？</p></div>
+            <div class="b-sol"><p>$\sqrt{4 + 9 + 36} = 7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与 11 年级的联系：</b>平面上斜率为 $m_1$ 和 $m_2$ 的两条直线，当 $m_1 \cdot m_2 = -1$ 时互相垂直。用方向向量 $\begin{pmatrix} 1 \\ m_1 \end{pmatrix}$ 和 $\begin{pmatrix} 1 \\ m_2 \end{pmatrix}$ 的数量积说明理由。</p></div>
+            <div class="b-sol"><p>垂直意味着 $1 \times 1 + m_1 m_2 = 0$⁠，即 $m_1 m_2 = -1$⁠。例如 $m_1 = 2$⁠，$m_2 = -0.5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>证明 $A(2, 0, 1)$⁠、$B(4, 3, 1)$⁠、$C(1, 5, 1)$⁠、$D(-1, 2, 1)$ 构成一个正方形。</p></div>
+            <div class="b-hint"><p>平行四边形（$\vec{AB} = \vec{DC}$⁠），直角（$\vec{AB} \cdot \vec{AD} = 0$⁠），邻边相等。</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \vec{DC} = \begin{pmatrix} 2 \\ 3 \\ 0 \end{pmatrix}$⁠，$\vec{AD} = \begin{pmatrix} -3 \\ 2 \\ 0 \end{pmatrix}$⁠，$\vec{AB} \cdot \vec{AD} = -6 + 6 = 0$⁠，$|\vec{AB}| = |\vec{AD}| = \sqrt{13}$⁠：是正方形。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一架雪橇被拉动 50 m。绳子以 120 N 的力、与路面成 30° 角拉雪橇。用数量积计算所做的功。</p></div>
+            <div class="b-sol"><p>$\vec{s} = \begin{pmatrix} 50 \\ 0 \\ 0 \end{pmatrix}$⁠，$\vec{F} = \begin{pmatrix} 120 \cos 30^\circ \\ 0 \\ 120 \sin 30^\circ \end{pmatrix} \approx \begin{pmatrix} 103.9 \\ 0 \\ 60 \end{pmatrix}$⁠，$W = \vec{F} \cdot \vec{s} \approx 5196$ J，<span class="b-res">约 5.2 kJ</span>。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：格拉斯曼" data-toc-k="X" data-toc-short="格拉斯曼">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>发明向量的中学老师</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>赫尔曼·格拉斯曼（1809–1877）是什切青的一名文理中学教师。1844 年，他出版了一本名为《线性扩张论：数学的一个新分支》的书。他在书中对有向线段进行运算，就像你在本章中所做的一样：把它们相加、数乘，还把它们相乘，而且不仅在三维空间中，而是在任意多维的空间中。</p>
+            <p>几乎没有人读懂这本书。格拉斯曼始终没有得到教授职位，后来转向了语言学。直到几十年后，数学家们才认识到，他奠定了线性代数的基础，而今天的计算机图形学、机器人技术和人工智能都建立在线性代数之上。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>赫尔曼·格拉斯曼：《线性扩张论：数学的一个新分支》，莱比锡，1844 年。生平与前言摘录：MacTutor History of Mathematics, University of St Andrews。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>两点间的向量</h4><p>终点减起点：$\vec{AB} = \vec{OB} - \vec{OA}$</p></div>
+        <div><p>$A(1, 2, -1)$⁠，$B(4, -2, 11)$⁠：$\vec{AB} = (3, -4, 12)$</p></div></div>
+    <div class="b-rueck"><div><h4>模</h4><p>$|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$⁠，两点之间的距离 $= |\vec{AB}|$</p></div>
+        <div><p>$|(3, -4, 12)| = 13$</p></div></div>
+    <div class="b-rueck"><div><h4>运算</h4><p>逐行相加、数乘 · 共线：$\vec{b} = r \cdot \vec{a}$</p></div>
+        <div><p>中点 $\vec{OM} = \tfrac12(\vec{OA} + \vec{OB})$</p></div></div>
+    <div class="b-rueck"><div><h4>数量积</h4><p>$\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec{a}|\,|\vec{b}| \cos \varphi$</p></div>
+        <div><p>$(1, 2, 2) \cdot (2, -1, 2) = 4$⁠，$\varphi \approx 63.6^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>垂直</h4><p>数量积为零，就是直角。</p></div>
+        <div><p>$(1, -2, 3) \cdot (3, 3, 1) = 0$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="9" data-ph="长度"><p class="b-q-text">$\begin{pmatrix} 4 \\ -4 \\ 7 \end{pmatrix}$ 的长度是多少？</p><div class="b-sol"><p>$\sqrt{16 + 16 + 49} = 9$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="z ="><p class="b-q-text">$A(2, 1, 3)$ 与 $B(0, 5, -5)$ 的中点的 $z$ 坐标是多少？</p><div class="b-sol"><p>$\tfrac12(3 - 5) = -1$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$\vec{a} \cdot \vec{b} = -5$⁠。哪种说法正确？</p><div class="b-mc"><button>两个向量垂直。</button><button>夹角是锐角。</button><button>夹角是钝角。</button></div><div class="b-sol"><p>数量积为负：$\cos \varphi < 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="63,6" data-tol="0.2" data-ph="度"><p class="b-q-text">$\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ 与 $\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ 的夹角是多少（保留一位小数）？</p><div class="b-sol"><p>$\cos^{-1}\tfrac49 \approx 63.6^\circ$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="t ="><p class="b-q-text">当 $t$ 取什么值时，$\begin{pmatrix} 2 \\ t \\ 1 \end{pmatrix}$ 与 $\begin{pmatrix} 3 \\ -1 \\ 4 \end{pmatrix}$ 垂直？</p><div class="b-sol"><p>$10 - t = 0$</p></div></div>
+            <div class="b-q" data-ans="5196" data-tol="5" data-ph="焦耳"><p class="b-q-text">力 120 N，与路面成 30° 角，路程 50 m：做了多少焦耳的功（取整数）？</p><div class="b-sol"><p>$120 \times 50 \cdot \cos 30^\circ \approx 5196$ J</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-auftakt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">开学准备</span><span class="b-lab-what">回顾 11 年级，检查图形计算器</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">空间向量</span><span class="b-lab-what">表示、模、运算</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-skalarprodukt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">数量积</span><span class="b-lab-what">夹角与垂直</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Fachoberschule 12 年级 · 学习领域 1，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
