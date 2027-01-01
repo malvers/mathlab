@@ -170,8 +170,9 @@
         return parts.join('');
     }
 
-    // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □, ☐) joined by operators
-    const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□☐])';
+    // a calculation as plain text: operands (numbers with decimal comma and groups, an angle in degrees «60°», a power
+    // «10¹¹», brackets, ?, □, ☐) joined by operators
+    const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*[°\\u00b2\\u00b3\\u00b9\\u2070-\\u2079]*\\)?|[?□☐])';
     const CALC = new RegExp('(?<![\\d\\u2066])' + OPND + '(?:[ \\u00a0]?[-+−×÷=<>≈≤≥·:][ \\u00a0]?' + OPND + ')+', 'g');
     const ARABIC = /[\u0600-\u06FF]/;
     // a signed number written as plain text ("Nullstellen: −2, 1", "Fehler −0,9167", "مضروبًا في −2"): after an Arabic
@@ -213,10 +214,11 @@
             return (before === null ? '\u200f' : '') + '\u200e' + m + '\u200f';
         });
     }
-    function isolate(s, prev0) {
+    // calc: a text node of the chapter without an Arabic letter that is a calculation (see isolateText)
+    function isolate(s, prev0, calc) {
         const ctx = prev0 !== undefined;
-        if (!ARABIC.test(s) && !(ctx && prev0 !== 'L')) return s;
-        const onlySigned = !ARABIC.test(s);                // a text node of the chapter with a number only ("<b>−3</b>")
+        if (!ARABIC.test(s) && !(ctx && prev0 !== 'L') && !calc) return s;
+        const onlySigned = !ARABIC.test(s) && !calc;       // a text node of the chapter with a number only ("<b>−3</b>")
         let prev = ctx ? prev0 : null, svg = MODE === 's' ? 1 : 0, marked = false;
         // (a display formula $$…$$ first: its inside is TeX as well)
         const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/);
@@ -233,6 +235,9 @@
                 const end = (/[,.\u00a0\u202f]+$/.exec(m) || [''])[0];          // a full stop or comma after it belongs to the sentence
                 return '\u2066' + m.slice(0, m.length - end.length) + '\u2069' + end;
             });
+            // a node that is a piece of a calculation ("÷ 7 = 136", "3 + 4 =") keeps its operator at the numbers
+            // (a colon after it belongs to the sentence: «3-4-5:»)
+            if (calc) part = part.replace(/^([\s\u00a0]*)([+×÷=<>≈≤≥·][\s\u00a0]*)\u2066/, '$1\u2066$2').replace(/\u2069([\s\u00a0]*[-+−×÷=<>≈≤≥·])([\s\u00a0]*)$/, '$1\u2069$2');
             // the signed numbers outside the calculations just isolated
             const tex0 = i > 0 && parts[i - 1][0] === '$', tex1 = i + 1 < parts.length && parts[i + 1][0] === '$';
             part = part.split(/(\u2066[^\u2069]*\u2069)/).map((seg, j, a) => {
@@ -254,14 +259,26 @@
             n.parentElement && !n.parentElement.closest('[data-widget], .katex, script, style, bdi, [dir="ltr"], pre, code, textarea')
                 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
         const todo = [];
-        for (let n; (n = tw.nextNode());) if ((ARABIC.test(n.data) && /\d/.test(n.data)) || SIGNED1.test(n.data)) todo.push(n);
+        for (let n; (n = tw.nextNode());) if ((ARABIC.test(n.data) && /\d/.test(n.data)) || SIGNED1.test(n.data) || calcNode(n)) todo.push(n);
         todo.forEach(n => {
             // a signed number: the strong letters before it in its block decide (a raw "−3" in "<b>−3</b>" or in a cell
             // of a right-to-left table shows «٣−» just as well); a label of an SVG figure gets the marks, no isolates
             const ctx = SIGNED1.test(n.data) ? before(n) : undefined;
             MODE = n.parentElement.closest('text') ? 's' : 'h';
-            try { const v = isolate(n.data, ctx); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
+            try { const v = isolate(n.data, ctx, calcNode(n)); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
         });
+    }
+    // a text node without an Arabic letter that is a calculation ("<span class="b-res">100 000 ÷ 100 = 1000</span>" in an
+    // Arabic sentence, a <p> of a solution, "60° + 60° = 120°") runs backwards in a right-to-left line just as well
+    // (ar-engine2, 01.01.2027): it gets its isolate when its block has Arabic letters or the page runs right to left - not
+    // in an SVG label (no isolates there, see isolate) and not in TeX (the formulas are their own isolates)
+    function calcNode(n) {
+        if (ARABIC.test(n.data) || !/\d/.test(n.data) || n.parentElement.closest('svg')) return false;
+        const t = n.data.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ');
+        if (!(t.match(CALC) || []).some(m => /[-+−×÷=<>≈≤≥·:]/.test(m.replace(/^[-−]/, '')))) return false;
+        if (/\brtl\b/i.test(document.documentElement.dir || '')) return true;
+        const blk = n.parentElement.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, figcaption, caption, summary, label, div');
+        return !!blk && ARABIC.test(blk.textContent);
     }
     const SIGNED1 = new RegExp(SIGNED.source);
     // the strong direction of the text before node n in its block (TeX not rendered yet: $…$ is neutral, a formula)

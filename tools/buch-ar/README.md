@@ -52,6 +52,11 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   sides are statements of their own), and so does a dot named as a sign, between two Latin words (photo credits), between
   two Arabic words («→ السابق · الفصل 2.3»), in TeX and in tags. A list of signed numbers that a block rule put into one
   isolate («⁦+6 · −8⁩») becomes a list of the sentence («+٦، −٨», reading from the right); `+2` is a signed number now.
+- **Calculations as plain text in the chapter** (ar-engine2, 01.01.2027): a text node without an Arabic letter that is a
+  calculation (`<td>6 + 9</td>`, a `<span class="b-res">` in an Arabic sentence, «60° + 60° = 120°», «1.23×10¹¹») gets its
+  left-to-right isolate too – before, only text nodes with Arabic letters did, and «6 + 9» in a table cell read «9 + 6».
+  An operator at the edge of such a node goes inside («÷ 7 = 136»), a colon stays outside («3-4-5:»). Not in widgets,
+  KaTeX, SVG, code, `<bdi>`, `dir="ltr"`. `OPND` knows ° and the superscript digits.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).
