@@ -38,6 +38,13 @@ window.BuchZH && BuchZH.add('analysis', {
         'x in cm': 'x/cm', 'V in cm³': 'V/cm³', 'r in cm': 'r/cm', 'O in cm²': 'O/cm²', 'x in m': 'x/m', 'A in m²': 'A/m²',
         // zh-2 lb2-6 (31.12.2026): optimieren (the kind of the optimum; in the sentence the rule below writes it)
         'Maximum': '最大值', 'Minimum': '最小值',
+        // book zh-3 mathe13-zh:
+        // schar (lb6): Funktionenschar = 函数族, Ortskurve = 轨迹（曲线）
+        'Funktionenschar': '函数族', 'Funktionenschar mit Ortskurve': '函数族及其极值点的轨迹', 'Parameter $a$': '参数 $a$',
+        // gewinn (lb6): Kosten K = 成本, Erlös E = 收入, Gewinn G = 利润 (the letters of the widget stay), Gewinnschwelle = 盈亏平衡点,
+        // Gewinngrenze = 盈利上限点
+        'Verkaufspreis $p$ (€ pro Stück)': '售价 $p$（欧元/件）', 'x in Stück': 'x/件', 'Kosten, Erlös und Gewinn': '成本、收入与利润', '€': '欧元',
+        'Bei diesem Preis wird nie Gewinn gemacht.': '按这个价格永远不会盈利。', 'Kein positives Gewinnmaximum.': '没有为正的最大利润。',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -104,6 +111,18 @@ window.BuchZH && BuchZH.add('analysis', {
         [', $f\'(x) = 3ax^2 + 2bx + c$, $f\'\'(x) = 6ax + 2b$', '，$f\'(x) = 3ax^2 + 2bx + c$，$f\'\'(x) = 6ax + 2b$'],
         ['Die zweite Lösung $x \\approx ', '第二个解 $x \\approx '], ['Dann ist $h = ', '此时 $h = '],
         ['Die Seite parallel zur Mauer ist dann $60 - 2 \\times 15 = 30\\,\\text{m}$ lang.', '这时与墙平行的一边长 $60 - 2 \\times 15 = 30\\,\\text{m}$。'],
+        // book zh-3 mathe13-zh:
+        // schar (lb6)
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            '当 $a \\le 0$ 时没有极值点：这时 $f_a\'(x) = 3x^2 - a$ 没有变号零点。'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', '这一族中的每条抛物线都经过原点，因为对所有 $a$ 都有 $f_a(0) = 0$。'],
+        [' Ortskurve der Extrempunkte zeigen', ' 显示极值点的轨迹'], ['Ortskurve aller Extrempunkte (violett): $', '所有极值点的轨迹（紫色）：$'],
+        ['Hochpunkt $(', '极大值点 $H('], ['Tiefpunkt $(', '极小值点 $T('],
+        // gewinn (lb6)
+        ['Gewinnschwelle bei $x \\approx ', '盈亏平衡点：$x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$，盈利上限点：$x \\approx '], ['$ Stück.', '$ 件。'],
+        ['Bei diesem Preis wird nie Gewinn gemacht.', '按这个价格永远不会盈利。'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', '最大利润：$G\'(x) = 0$，$x \\approx '], ['$ Stück, $G \\approx ', '$ 件，$G \\approx '], ['$ €.', '$ 欧元。'],
+        ['Kein positives Gewinnmaximum.', '没有为正的最大利润。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -118,5 +137,10 @@ window.BuchZH && BuchZH.add('analysis', {
         [/>Bei (\$[^$]*\$): /g, '>当 $1 时：'],
         // zh-2 lb2-6 (31.12.2026): optimieren: "$V ≈ 1056.3$ (Maximum). Die zweite …" → "$V ≈ 1056.3$（最大值）。第二个……"
         [/ ?\((Maximum|Minimum)\)\. ?/g, (m, k) => k === 'Maximum' ? '（最大值）。' : '（最小值）。'],
+        // book zh-3 mathe13-zh:
+        // gewinn: "Gewinn ab $x \approx 14.9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
+        [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
+        // schar: the sentence after the formula of the locus: "$y = x^2$. Jede …" → "$y = x^2$。这一族……"
+        [/(Ortskurve aller Extrempunkte \(violett\): \$[^$]*\$)\. /g, '$1。'],
     ]
 });

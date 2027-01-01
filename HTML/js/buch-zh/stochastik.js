@@ -54,6 +54,17 @@ window.BuchZH && BuchZH.add('stochastik', {
         'Trefferwahrscheinlichkeit $p$': '成功概率 $p$', 'Genau $k$ Treffer:': '恰好 $k$ 次成功：', 'Anzahl der Treffer': '成功次数',
         'Baumdiagramm einer Bernoulli-Kette': 'n 重伯努利试验的树状图', 'Anzahl der Versuche $n$': '试验次数 $n$', 'Was wird berechnet?': '计算什么？',
         'Histogramm der Binomialverteilung': '二项分布的直方图',
+        // book zh-3 mathe13-zh:
+        // stichprobe (lb4-1): Grundgesamtheit = 总体, Stichprobe = 样本, Stichprobenumfang = 样本容量, Anteil = 比例
+        'Anteil in der Grundgesamtheit $p$': '总体中的比例 $p$', 'Stichprobenumfang $n$': '样本容量 $n$',
+        'Verteilung der relativen Häufigkeiten vieler Stichproben': '许多样本的频率分布',
+        'Noch keine Stichprobe gezogen.': '还没有抽取样本。',
+        // signifikanztest (lb4-2): Nullhypothese = 原假设, Signifikanzniveau = 显著性水平, Ablehnungsbereich = 拒绝域 (the letter
+        // $\overline{A}$ of the German book stays, as in the chapter text), Fehler 1./2. Art = 第一类 / 第二类错误,
+        // links-/rechts-/zweiseitig = 左侧 / 右侧 / 双侧检验, Treffer = 成功
+        'Nullhypothese $p_0$': '原假设 $p_0$', 'Art des Tests': '检验类型', 'Signifikanzniveau': '显著性水平',
+        'Beobachtete Trefferzahl $k$': '观测到的成功次数 $k$', 'linksseitig': '左侧', 'rechtsseitig': '右侧', 'zweiseitig': '双侧',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': '原假设下的二项分布及拒绝域',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -91,6 +102,20 @@ window.BuchZH && BuchZH.add('stochastik', {
         ['$ · jeder hat die Wahrscheinlichkeit $', '$ · 每种结果的概率都是 $'], ['Formel von Bernoulli: $', '伯努利公式：$'],
         ['$X$ ist binomialverteilt mit $n = ', '$X$ 服从二项分布，$n = '], ['$ und $p = ', '$，$p = '],
         ['Erwartungswert $\\mu', '期望 $\\mu'], [' · Standardabweichung $\\sigma', ' · 标准差 $\\sigma'],
+        // book zh-3 mathe13-zh:
+        // stichprobe (lb4-1)
+        ['Stichproben ziehen:', '抽取样本：'], ['Noch keine Stichprobe gezogen.', '还没有抽取样本。'], [' · letzte: $h = ', ' · 最近一个：$h = '], ['$ (gold)', '$（金色）'],
+        ['Mittelwert der $h$: $', '$h$ 的平均值：$'], ['$ · Standardabweichung der $h$: $', '$ · $h$ 的标准差：$'],
+        ['Theorie: $', '理论值：$'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$。$n$ 变为原来的 4 倍，离散程度减半。'],
+        // signifikanztest (lb4-2)
+        ['>Test:<', '>检验：<'],
+        ['Signifikanzniveau $\\alpha$:', '显著性水平 $\\alpha$：'], [' Fehler 2. Art zeigen: wahres $p$ =', ' 显示第二类错误：真实的 $p$ ='],
+        ['$ gegen $H_1\\colon ', '$，备择假设 $H_1\\colon '], ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · 实际犯第一类错误的概率 $\\approx '],
+        ['Ablehnungsbereich (rot): $', '拒绝域（红色）：$'], ['$, $\\alpha = ', '$，$\\alpha = '],
+        ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>拒绝 $H_0$。</b>结果是显著的。'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>不拒绝 $H_0$。</b>但这并不能证明 $H_0$ 是正确的。'],
+        ['Ist in Wahrheit $p = ', '如果实际上 $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$（紫色），那么 $H_0$ 以 $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ 的概率被错误地保留（第二类错误）。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -120,5 +145,12 @@ window.BuchZH && BuchZH.add('stochastik', {
             (m, w, x) => ' · 从长远看，你平均每局<b>' + (w === 'verlierst' ? '输掉' : '赢得') + '</b> ' + x + ' 欧元。'],
         // bernoulli-baum: "Pfade mit genau 2 Treffern: …" → "恰好 2 次成功的路径：…" (the letters T/N of the tree stay: 成功 T, 失败 N)
         [/Pfade mit genau (\d+) Treffern: /g, '恰好 $1 次成功的路径：'],
+        // book zh-3 mathe13-zh:
+        // signifikanztest: "Beobachtet $k = 31$: …" → "观测值 $k = 31$：…"
+        [/Beobachtet (\$k = [^$]*\$): /g, '观测值 $1：'],
+        // signifikanztest: "$H_0\colon p = 0.5$ gegen …" → "原假设 $H_0\colon p = 0.5$，备择假设 …"
+        [/^(<p style="margin:0 0 6px">)(\$H_0\\colon )/, '$1原假设 $2'],
+        // stichprobe: "5 Stichproben vom Umfang 50" → "5 个容量为 50 的样本"
+        [/(\d{1,3}(?:[.\s   ]\d{3})*) Stichproben? vom Umfang (\d+)/g, '$1 个容量为 $2 的样本'],
     ]
 });

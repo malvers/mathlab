@@ -27,6 +27,16 @@ window.BuchZH && BuchZH.add('vektoren', {
         // 钝角, Raute = 菱形, Rechteck = 矩形, Viereck = 四边形
         'spitzer Winkel': '锐角', 'orthogonal': '垂直', 'stumpfer Winkel': '钝角', 'parallel': '平行',
         'Parallelogramm': '平行四边形', 'Rechteck': '矩形', 'Raute': '菱形', 'Quadrat': '正方形', 'Trapez': '梯形',
+        // book zh-3 mathe13-zh:
+        // gerade3d, ebene3d (wp1-1, wp1-2): Stützpunkt = 定点, Richtungs-/Spannvektor = 方向向量, Punktprobe = 点的检验,
+        // Spurpunkt = 与坐标平面 / 坐标轴的交点, Koordinatenform = 坐标方程; the letters (S for an intersection point) stay
+        'Parameter $t$': '参数 $t$', 'keine': '无', 'Ebene und Normalenvektor': '平面与法向量', 'Liegt der Punkt in E?': '点在平面 E 内吗？',
+        'Gerade schneidet Ebene': '直线与平面相交',
+        // geradenlage (wp1-2): identisch = 重合, schneidend = 相交, windschief = 异面
+        'identisch': '重合', 'schneidend': '相交', 'windschief': '异面',
+        // pyramide (wp1-3): Grundfläche = 底面积 G, Mantel = 侧面积 M, Oberfläche = 表面积 O, Spitze = 顶点 S
+        'Pyramide': '棱锥', 'Prisma (schief möglich)': '棱柱（可以是斜棱柱）', 'Körper': '几何体', 'Grundkante $a$': '底面边长 $a$',
+        'Höhe $h$': '高 $h$', 'Verschiebung der Spitze in $x$': '顶点沿 $x$ 方向的平移',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -53,6 +63,35 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['ein allgemeines Viereck', '是一般四边形。'], ['$: gegenüberliegende Seiten parallel und gleich lang', '$：对边平行且相等'],
         ['$: rechter Winkel bei $A$', '$：$A$ 处是直角'], ['$: benachbarte Seiten gleich lang', '$：邻边相等'],
         ['$: Diagonalen senkrecht zueinander', '$：对角线互相垂直'], ['$ABCD$ ist ', '$ABCD$ '],
+        // book zh-3 mathe13-zh:
+        // gerade3d (wp1-1)
+        ['Der Richtungsvektor darf nicht der Nullvektor sein.', '方向向量不能是零向量。'],
+        ['Alle Zeilen liefern $t = ', '每一行都得到 $t = '], ['$, also <b>$Q \\in g$</b>.', '$，所以 <b>$Q \\in g$</b>。'],
+        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', '各行得到的 $t$ 值不同，所以 <b>$Q \\notin g$</b>。'],
+        ['Spurpunkte: ', '与坐标平面的交点：'],
+        // ebene3d (wp1-1, wp1-2)
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ 与 $\\vec{v}$ 平行，它们不能确定一个平面。'],
+        ['Normalenvektor $\\vec{n} = ', '法向量 $\\vec{n} = '], ['$ · Koordinatenform: $', '$ · 坐标方程：$'],
+        ['Spurpunkte mit den Achsen: ', '与坐标轴的交点：'], ['Punktprobe: $', '点的检验：$'], ['$: <b>$Q$ liegt in $E$</b>.', '$：<b>点 $Q$ 在平面 $E$ 内</b>。'],
+        ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$：<b>点 $Q$ 不在平面 $E$ 内</b>。距离 $\\approx '],
+        [': Die Gerade ist parallel zur Ebene ', '：直线与平面平行，'], ['und liegt in ihr.', '并且在平面内。'], ['und schneidet sie nicht.', '并且与平面没有公共点。'],
+        ['Einsetzen von $g$ in $E$: $t = ', '把 $g$ 代入 $E$：$t = '], ['$, Schnittpunkt $S(', '$，交点 $S('], [' · Schnittwinkel: $', ' · 夹角：$'],
+        // geradenlage (wp1-2)
+        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', '方向向量不能是零向量。'],
+        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', '两个方向向量平行（$\\vec{v} = '],
+        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', '定点 $Q$ 在 $g$ 上：<b>重合</b>。'],
+        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', '定点 $Q$ 不在 $g$ 上：<b>平行</b>（不重合）。'],
+        ['Nicht parallel. Gleichsetzen ergibt $t = ', '不平行。联立方程得 $t = '],
+        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
+            '不平行，并且方程组无解：<b>异面</b>。最短距离（红色虚线）$\\approx '],
+        // pyramide (wp1-3)
+        ['Grundfläche $G = ', '底面积 $G = '], ['$, Spitze $S(', '$，顶点 $S('], ['$, Höhe $h = ', '$，高 $h = '], ['$ (rot)', '$（红色）'],
+        ['Volumen $V = ', '体积 $V = '], ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · 侧面积 $M$（4 个三角形，每个 $\\tfrac12 |\\vec{a} \\times \\vec{b}|$）$\\approx '],
+        ['Oberfläche $O = G + M \\approx ', '表面积 $O = G + M \\approx '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · 把顶点水平移动，体积不变，侧面积却会改变。'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$，上底面的平移 $\\vec{w} = '],
+        ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$（祖暅原理：斜棱柱也成立）· 侧面积 $M$（4 个平行四边形，每个 $|\\vec{a} \\times \\vec{w}|$）$\\approx '],
+        ['Oberfläche $O = 2G + M \\approx ', '表面积 $O = 2G + M \\approx '],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -67,5 +106,16 @@ window.BuchZH && BuchZH.add('vektoren', {
         // a result line that ends with a formula ends with a full stop: "… \approx 6.633$.</p>" → "…$。</p>"
         [/\$\.<\/p>/g, '$。</p>'],
         // book zh-2 mathe12-zh:
+        // book zh-3 mathe13-zh:
+        // gerade3d: "Punktprobe für $Q(1, 2, 3)$: …" → "点 $Q(1, 2, 3)$ 的检验：…"
+        [/Punktprobe für (\$Q\([^$]*\)\$): /g, '点 $1 的检验：'],
+        // geradenlage: "… $s = 1$: <b>schneidend</b> im Punkt $S(3, 2, 1)$." → "… $s = 1$：<b>相交</b>，交点为 $S(3, 2, 1)$。"
+        [/\$: <b>schneidend<\/b> im Punkt (\$S\([^$]*\)\$)\./g, '$：<b>相交</b>，交点为 $1。'],
+        // geradenlage: the sentence after the bracket "($\vec{v} = 2 \cdot \vec{u}$). Der …" → "（…）。定点……"
+        [/( \\cdot \\vec\{u\}\$)\)\. /g, '$1）。'],
+        // the trace points of a line: their pieces are joined with " · "; "$t = 0.5$: $X(…)$" in gerade3d
+        [/(\$t = [^$]*\$): (\$X\()/g, '$1：$2'],
+        // ebene3d: a result line that ends with the distance: "Abstand $\approx 1.23$." → "…$。"
+        [/(Abstand \$\\approx [^$]*\$)\./g, '$1。'],
     ]
 });
