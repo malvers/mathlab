@@ -476,13 +476,14 @@
     const OURS = /^["']?(?:Raleway|Orbitron|Outfit|Lab Ziffern|Arabic Ziffern|KaTeX_\w+)["']?$/i;
     const NOFIX = 'script, style, pre, code, kbd, samp, textarea, .katex, title, desc, metadata';
     const SEEN = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    const DIGITS = /[\d\u00b2\u00b3\u00b9\u2080-\u2089]/;        // 0-9, ¹ ² ³ and the subscripts ₀-₉ (the faces of js/buch-ar.css)
     function digitFonts(nodes) {
         const els = new Set();
         nodes.forEach(n => {
-            if (n.nodeType === 3) { if (/\d/.test(n.data) && n.parentElement) els.add(n.parentElement); return; }
-            if (n.nodeType !== 1 || !/\d/.test(n.textContent)) return;
+            if (n.nodeType === 3) { if (DIGITS.test(n.data) && n.parentElement) els.add(n.parentElement); return; }
+            if (n.nodeType !== 1 || !DIGITS.test(n.textContent)) return;
             const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
-            for (let t; (t = tw.nextNode());) if (/\d/.test(t.data) && t.parentElement) els.add(t.parentElement);
+            for (let t; (t = tw.nextNode());) if (DIGITS.test(t.data) && t.parentElement) els.add(t.parentElement);
         });
         // all reads first, then all writes: one style recalculation, not one per label
         const todo = [];

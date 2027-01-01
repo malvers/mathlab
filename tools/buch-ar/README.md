@@ -60,6 +60,11 @@ The second right-to-left language of the books after Dari: package AR0 builds on
 - **Fields with a Latin placeholder** (ar-engine2): «x =», «f(−3) =», «σ =» in a right-to-left field read «= x»; `js/buch-ar.js`
   gives every field whose placeholder starts with a Latin or Greek letter or a digit the class `b-ar-ltr` (left to right,
   `js/buch-ar.css`), also when a widget changes the placeholder; Arabic placeholders («عدد», «سم²») stay right to left.
+- **Subscript digits ₀-₉** (ar-engine2, 01.01.2027): twelve widget modules write U+2080-2089 as text («B₀ B₁», «z₁ z₂»,
+  «f(x₀)», canvas labels too), which drew Latin digits. The cut has them now as small lowered ١ ٢ ٣ … (composites, like
+  ¹ ² ³), ₀ as the index zero `uni0660.sub` at the same scale (the large rhombus of ss20, never a dot); every digit face
+  of `js/buch-ar.css` has U+2080-2089 in its unicode-range, and `js/buch-ar.js` gives a system-font label with them the
+  'Arabic Ziffern' face as for 0-9.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).

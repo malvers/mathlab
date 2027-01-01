@@ -4,7 +4,9 @@ the glyphs of the Arabic-Indic digits U+0660-U+0669 (٠١٢٣٤٥٦٧٨٩ - with
 Farsi-digit cut, whose U+0664-0666 show the Persian forms), ¹ ² ³ as small raised ١ ٢ ٣ (for «سم²»), and a larger ٠ for
 the indices behind the feature 'ss20' (js/buch-ar.css turns it on in KaTeX's script sizes, .mtight, and in <sub>/<sup>):
 at index size the ٠ of the text - a rhombus of 0.2 em, low in the line - is a dot, "x٠" read as "x."; scaled by Z and
-raised to the middle of the digits it reads as a zero again (tools/buch-ar/README.md, Decisions).
+raised to the middle of the digits it reads as a zero again (tools/buch-ar/README.md, Decisions), and the subscript
+digits ₀-₉ (U+2080-2089, which twelve widget modules write as text: B₀ B₁, z₁ z₂) as small lowered ١ ٢ ٣ … - their ₀ is
+the index zero at the same scale, so it never shrinks to a dot (ar-engine2, 01.01.2027).
 Vazirmatn is OFL 1.1 without a Reserved Font Name; the cut is renamed "Vazirmatn AD NL".
     python3 tools/buch-ar/make_ad_fonts.py HTML/fonts        (needs fonttools and brotli)"""
 import sys
@@ -16,6 +18,7 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from copy import deepcopy
 D = sys.argv[1]
 S, DY = 0.6, 820                     # superscripts: scale and raise (units per em 2048)
+SY = -300                            # subscripts: the same scale, lowered (the digits stand from 0 to 1337)
 Z, ZY, ZTAG = 2.0, 600, 'ss20'       # the index zero: scale, height of its centre (the ٠ of the text: 489 - low, where a full stop
                                      # sits), the feature that swaps it in (no other font of the books has an ss20)
 
@@ -59,6 +62,18 @@ for w, wght in (('regular', 400), ('medium', 500), ('semibold', 600), ('bold', 7
     g.coordinates = GlyphCoordinates([(round(x * Z + dx), round(y * Z + dy)) for x, y in zg.coordinates]); g.recalcBounds(glyf)
     t.setGlyphOrder(t.getGlyphOrder() + [zname + '.sub']); glyf[zname + '.sub'] = g; hmtx[zname + '.sub'] = (round(adv + grow), lsb)
     add_single_subst(t, ZTAG, {zname: zname + '.sub'})
+    # the subscripts ₀-₉: composites of ٠-٩ like ¹ ² ³, lowered; ₀ of the index zero, its centre at the middle of the others
+    one = glyf[best[0x661]]; one.recalcBounds(glyf); dmid = (one.yMin + one.yMax) / 2
+    for i in range(10):
+        cp, bname = 0x2080 + i, zname + '.sub' if i == 0 else best[0x660 + i]
+        name = 'uni%04X.ar' % cp
+        adv, lsb = hmtx[bname]
+        c = GlyphComponent(); c.glyphName = bname; c.x = 30; c.flags = 0x4; c.transform = [[S, 0], [0, S]]
+        c.y = SY + (round((dmid - ZY) * S) if i == 0 else 0)
+        g = Glyph(); g.numberOfContours = -1; g.components = [c]
+        t.setGlyphOrder(t.getGlyphOrder() + [name]); glyf[name] = g; hmtx[name] = (int(adv * S) + 60, int(lsb * S) + 30)
+        for sub in t['cmap'].tables:
+            if sub.isUnicode(): sub.cmap[cp] = name
     sty = {'regular': 'Regular', 'medium': 'Medium', 'semibold': 'SemiBold', 'bold': 'Bold'}[w]
     nm = t['name']
     for rec in list(nm.names):
@@ -72,4 +87,5 @@ for w, wght in (('regular', 400), ('medium', 500), ('semibold', 600), ('bold', 7
     t2 = TTFont(f'{D}/vazirmatn-ad-nl-{w}.woff2'); c2 = t2.getBestCmap(); g2 = t2['glyf']
     same = g2[c2[0x34]].getCoordinates(g2)[0] == g2[c2[0x6F4]].getCoordinates(g2)[0] if 0x6F4 in c2 else None
     feats = sorted(set(r.FeatureTag for r in t2['GSUB'].table.FeatureList.FeatureRecord))
-    print(w, c2[0x34], 'Arabic ٤ differs from Persian ۴:', not same, t2['name'].getDebugName(4), '·', ZTAG in feats, len(feats), 'features')
+    print(w, c2[0x34], 'Arabic ٤ differs from Persian ۴:', not same, t2['name'].getDebugName(4), '·', ZTAG in feats, len(feats), 'features',
+          '· subscripts:', all(0x2080 + i in c2 for i in range(10)))
