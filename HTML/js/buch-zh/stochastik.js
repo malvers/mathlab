@@ -64,7 +64,7 @@ window.BuchZH && BuchZH.add('stochastik', {
         // links-/rechts-/zweiseitig = 左侧 / 右侧 / 双侧检验, Treffer = 成功
         'Nullhypothese $p_0$': '原假设 $p_0$', 'Art des Tests': '检验类型', 'Signifikanzniveau': '显著性水平',
         'Beobachtete Trefferzahl $k$': '观测到的成功次数 $k$', 'linksseitig': '左侧', 'rechtsseitig': '右侧', 'zweiseitig': '双侧',
-        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': '原假设下的二项分布及拒绝域',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': '原假设下的二项分布及拒绝域', 'Test:': '检验：',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -108,7 +108,6 @@ window.BuchZH && BuchZH.add('stochastik', {
         ['Mittelwert der $h$: $', '$h$ 的平均值：$'], ['$ · Standardabweichung der $h$: $', '$ · $h$ 的标准差：$'],
         ['Theorie: $', '理论值：$'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$。$n$ 变为原来的 4 倍，离散程度减半。'],
         // signifikanztest (lb4-2)
-        ['>Test:<', '>检验：<'],
         ['Signifikanzniveau $\\alpha$:', '显著性水平 $\\alpha$：'], [' Fehler 2. Art zeigen: wahres $p$ =', ' 显示第二类错误：真实的 $p$ ='],
         ['$ gegen $H_1\\colon ', '$，备择假设 $H_1\\colon '], ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · 实际犯第一类错误的概率 $\\approx '],
         ['Ablehnungsbereich (rot): $', '拒绝域（红色）：$'], ['$, $\\alpha = ', '$，$\\alpha = '],
