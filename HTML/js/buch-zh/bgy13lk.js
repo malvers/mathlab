@@ -74,5 +74,8 @@ window.BuchZH && BuchZH.add('bgy13lk', {
         // biquadratisch: the list of the z values with a Chinese semicolon, the solution set with commas
         [/\$; \$z = /g, '$$；$$z = '],
         [/x \\in \\\{([^}]*)\\\}/g, (m, l) => 'x \\in \\{' + l.replace(/;\\ /g, ', ') + '\\}'],
+        // uebergang: full-width punctuation around the Chinese class names (the phrases run after the rules, so the rules match the German words)
+        [/\$, &nbsp; \$\\vec\{x\}_\{/g, '$$，$$\\vec{x}_{'], [/ \(Eier ([^,]*), Larven ([^,]*), Käfer ([^)]*)\)\./g, '（卵 $1，幼虫 $2，甲虫 $3）。'],
+        [/(\d) ?%, (?=Anbieter [BC] )/g, '$1%，'],
     ]
 });
