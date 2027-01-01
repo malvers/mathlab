@@ -41,12 +41,12 @@ window.BUCH = {
         { file: 'abi-leontief.html', lb: 'Abitur · 线性代数', k: '13', title: '里昂惕夫模型',
           sub: '技术矩阵，里昂惕夫逆矩阵，含参数的矩阵', when: '仅 LK', ustd: 0 },
         { file: 'abi-stochastik.html', lb: 'Abitur · 概率统计', k: '14', title: '概率统计',
-          sub: '四格表，独立性，二项分布，假设检验', when: 'GK 与 LK', ustd: 0 }
+          sub: '四格表，独立性，二项分布，假设检验', when: 'GK 与 LK', ustd: 0 },
+        { file: 'abi-erwartungswert.html', lb: 'Abitur · 概率统计', k: '15', title: '数学期望与公平游戏',
+          sub: '分布，不放回抽取，幸运转盘，解释式子的含义', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-erwartungswert.html', lb: 'Abitur · 概率统计', k: '15', title: '数学期望与公平游戏',
-          sub: '分布，不放回抽取，幸运转盘，解释式子的含义', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-stochastik-lk.html', lb: 'Abitur · 概率统计', k: '16', title: 'Leistungskurs 中的概率统计',
           sub: '多步检查，贝叶斯公式，含第一类和第二类错误的检验', when: '仅 LK', ustd: 0 },
         { file: 'abi-simulation.html', lb: 'Abitur · 全真模拟', k: '17', title: 'B 部分全真模拟',
