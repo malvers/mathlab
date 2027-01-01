@@ -44,7 +44,8 @@ window.BuchZH && BuchZH.add('gy11lk', {
         ['. Stetig wird $f$ nur für $', '。只有当 $'], ['<b>Hebbare Unstetigkeit:</b> Der Grenzwert ', '<b>可去间断点：</b>极限 '],
         [' existiert, aber der Funktionswert ist ', ' 存在，但函数值是 '], ['. Mit $b = ', '。取 $b = '], ['$ wird die Lücke geschlossen.', '$，“洞”就被填上了。'],
         // linapprox ("Tangente in $x_0 = …$:" and "weicht … ab, das sind … pro Einheit von $h$" have their rules below)
-        ['$, also $f(x_0 + h)', '$，所以 $f(x_0 + h)'], ['Am Rand des Ausschnitts ($h = \\pm', '在窗口的边缘（$h = \\pm'],
+        ['$, also $f(x_0 + h)', '$，所以 $f(x_0 + h)'], ['$, Tangente in $x_0 = ', '$，切线：$x_0 = '],
+        ['$) weicht die Tangente höchstens um ', '$），切线的偏差至多为 '], [' ab, das sind ', '，即 '], ['Am Rand des Ausschnitts ($h = \\pm', '在窗口的边缘（$h = \\pm'],
         [' pro Einheit von $h$. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
             '。缩小 $r$：误差比 $h$ 缩小得更快，在很小的范围内，曲线看起来就像它的切线。'],
         ['. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
