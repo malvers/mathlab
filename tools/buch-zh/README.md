@@ -70,6 +70,13 @@ language list (check.mjs, encheck.mjs, wrap.py, make-og.mjs, buch-feedback.js, b
 buttons are on every start page of the books that have a Chinese edition, the zh start pages link every edition incl.
 العربية; BOOK_LANGS in index.html lists zh. Preview cards and page pictures: made on Doc's Mac after landing.
 
+Same day, six more books (three translators in parallel, blocks = the Turkish ones): BGY 13 `mathe13-zh` (zh-3, 11 chapters),
+BGY 12 LK `mathe12lk-zh` (zh-4, 13), BGY 13 LK `mathe13lk-zh` (zh-5, 16), FOS 11 `mathefos11-zh` (zh-6, 12), FOS 12
+`mathefos12-zh` (zh-7, 13) and the exam book `pruefung-zh` (zh-24 / zh-24b, 35) – each with its start page, 中文版 buttons on
+all its editions, BOOK_LANGS and zh photo alts. Dictionary modules new for zh: integral, bgy12lk, bgy13lk, gy11, gy11lk,
+gy11lk-stoch, gy11lk-vek, gy12, gy12lk, finanz, zahlen, daten, exponential, geometrie, pruefung, spiele, trigonometrie.
+A German key that two books' blocks translate keeps the word of the first block (check.mjs: one Chinese per German key).
+
 ## Not yet
 
 Print edition, a native speaker's review (open questions at the end of `shuyu.md`).

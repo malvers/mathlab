@@ -24,6 +24,8 @@ window.BuchZH && BuchZH.add('bgy12lk', {
         ['Anzahl Wappen bei drei Münzwürfen', '掷三次硬币时正面朝上的次数'], ['Augenzahl eines Würfels', '掷一枚骰子的点数'],
         ['Gewinn in € (Auszahlung minus 2 € Einsatz)', '净收益（单位：欧元，奖金减去 2 欧元赌注）'],
         ['. Oben die Wahrscheinlichkeitsfunktion', '。上面是概率函数'], [', unten die Verteilungsfunktion', '，下面是分布函数'],
+        // the same after a random variable whose sentence already ends with 。 (the 'X = …' word of stochastik)
+        ['。 Oben die Wahrscheinlichkeitsfunktion', '。上面是概率函数'],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
