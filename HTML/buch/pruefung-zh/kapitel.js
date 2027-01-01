@@ -81,10 +81,8 @@ window.BUCH = {
         { file: 'va-stochastik.html', lb: 'Vergleichsarbeit · B 部分', k: '33', title: '多步随机试验',
           sub: '中奖机会相同的三张彩票，不放回地取杯子，食堂的四格表', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-lgs.html', lb: 'Vergleichsarbeit · B 部分', k: '34', title: '线性方程组',
-          sub: '开往 Pillnitz 的明轮船，用高斯消元法计算莱比锡动物园的饲料，有自由参数的自行车租赁', when: 'BGY 11 年级', ustd: 0 }
-    ]
-};
-/* still to translate (the entries are ready):
+          sub: '开往 Pillnitz 的明轮船，用高斯消元法计算莱比锡动物园的饲料，有自由参数的自行车租赁', when: 'BGY 11 年级', ustd: 0 },
         { file: 'va-simulation.html', lb: 'Vergleichsarbeit · 全真模拟', k: '35', title: 'B 部分全真模拟',
           sub: 'B 部分，时间和辅助工具与正式考试相同：8 + 7 + 15 分', when: 'BGY 11 年级', ustd: 0 }
- */
+    ]
+};
