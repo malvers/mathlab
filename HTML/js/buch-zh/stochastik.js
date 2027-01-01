@@ -186,5 +186,7 @@ window.BuchZH && BuchZH.add('stochastik', {
         [/^(\$X\$ = [^.<$]+)\.(?= |$)/, '$1。'],
         // binomial: "… und $p = 0.3$." with a Chinese full stop
         [/(binomialverteilt mit \$n = \d+\$ und \$p = [^$]+)\$\./g, '$1$。'],
+        // venn: "$A \cup B$ (A oder B …) $= …$" with full-width brackets around the words
+        [/\$ \(((?:(?!\) \$=)[^])*)\) \$= /g, '$（$1）$= '],
     ]
 });

@@ -45,5 +45,10 @@ window.BuchZH && BuchZH.add('finanz', {
         [/^(\d+) J\.$/, '$1 年'],
         // zins, tilgung: an amount in a formula followed by the euro sign, "$9030.56$ €" → "$9030.56$ 欧元"
         [/\$ €/g, '$ 欧元'],
+        // zins, tilgung: the amounts of eur() are German numbers (toLocaleString('de-DE')): 1.030,56 € → 1 030.56 €, the euro rule
+        // of js/buch-zh.js then writes 欧元 (the slider values "5.000" never reach the dictionary: no letter in them)
+        [/(\d{1,3}(?:\.\d{3})*),(\d{2}) €/g, (m, a, b) => a.replace(/\./g, ' ') + '.' + b + ' €'],
+        // zins: the closing bracket of "(Faustregel $72 : p \approx 24$)" full-width, as the opening one of the piece above
+        [/(Faustregel \$72 : p \\approx [^$]*)\$\)/g, '$1$）'],
     ]
 });
