@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 12 · 第 2.2 章 · 导数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="导数的定义、求导法则、链式法则、切线与法线。第 2.2 章，互动教科书《数学 · Fachoberschule 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.2 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.2 章 · 学习领域 2 · 11月 · 12月</p>
+            <h1>导数</h1>
+            <p class="b-hero-lead">一条曲线恰好在某一点处有多陡？<b>导数</b>一下子就回答了每一点处的这个问题。你将学习把导数理解为极限，用少数几条<b>法则</b>快速计算它，并用它写出<b>切线</b>和<b>法线</b>。学完之后，你能对任何多项式函数求导，也能对负指数幂和分数指数幂以及像 $(2x + 1)^3$ 这样的复合函数求导。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">练习器</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+2*x+1","x+1.5","-x+3.5"]' data-labels='["f","切线","法线"]' data-lat="[3.7,3.3,-0.6]" data-x="-1,5" data-y="-1,4.6" data-pts="[[1,2.5]]" data-equal data-h="240" data-aria="抛物线及其在点 (1, 2.5) 处的切线和法线"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把<b>导数</b>作为极限来计算，并解释<b>导函数</b></li>
+                <li>用<b>幂法则、常数因子法则与和的法则</b>求导，也求高阶导数</li>
+                <li>用<b>链式法则</b>对复合函数 $(ax + b)^n$ 求导</li>
+                <li>写出<b>切线</b>和<b>法线</b>，计算图象与 $x$ 轴的夹角</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="数"><p class="b-q-text">把 $(x + h)^2$ 展开后，$xh$ 前面的数是多少？</p><div class="b-sol"><p>$x^2 + 2xh + h^2$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="指数"><p class="b-q-text">$x^5 \cdot x^2 = x^{?}$</p><div class="b-sol"><p>指数相加：7</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="度"><p class="b-q-text">一条直线的斜率为 1。它的倾斜角是多少？</p><div class="b-sol"><p>$\tan \alpha = 1$⁠：$45^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="指数"><p class="b-q-text">$\sqrt{x} = x^{?}$</p><div class="b-sol"><p>$x^{1/2}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">逐点测斜率</div>
+            <div class="b-text"><p>在方格纸上画一个大的标准抛物线 $y = x^2$⁠。</p>
+                <ul><li>在 $x = -2, -1, 0, 1, 2$ 处把直尺当作切线放上去，读出斜率。</li><li>把这些斜率填入表格。其中隐藏着什么公式？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">幂中的规律</div>
+            <div class="b-text"><p>用第 2.1 章中的 h 方法，计算 $x^2$⁠、$x^3$ 和 $x^4$ 在一般点 $x$ 处的斜率。</p>
+                <ul><li>提示：$(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$⁠。</li><li>对 $x^n$ 提出一个猜想。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">跳台滑雪台</div>
+            <div class="b-text"><p>跳台的起跳台要建造得让运动员恰好沿着曲线的方向起跳。</p>
+                <ul><li>“沿着曲线的方向”在数学上是什么意思？</li><li>在起跳点，哪条直线与曲线垂直？</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">微分实验室</span><span class="b-lab-what">看见并感受导数</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="导数与导函数" data-toc-k="1" data-toc-short="1 导数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>导数与导函数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对 $f(x) = x^2$⁠，在任意一点 $x_0$ 处的差商为 $\dfrac{(x_0 + h)^2 - x_0^2}{h} = \dfrac{2x_0 h + h^2}{h} = 2x_0 + h$⁠。当 $h \to 0$ 时剩下 $2x_0$⁠。所以在 1 处斜率为 2，在 $-2$ 处斜率为 $-4$⁠。每一点处的斜率构成了一个新的函数：$f'(x) = 2x$⁠。</p></div></div>
+            <div class="b-text"><p>差商的极限叫作 $f$ 在 $x_0$ 处的<b>微商</b>或<b>导数</b>。如果这个极限存在，就说 $f$ 在那里<b>可导</b>。把每一点对应到它的导数，就得到<b>导函数</b> $f'$⁠。它的图象显示出 $f$ 在哪里递增（$f' > 0$⁠）、在哪里递减（$f' < 0$⁠）、在哪里切线水平（$f' = 0$⁠）。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 导数</div>
+                <div class="b-text">
+                    <p>$$f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p><b>几何意义：</b>图象在点 $P(x_0, f(x_0))$ 处切线的斜率 · <b>作为变化率：</b>瞬时变化率</p>
+                    <p><b>导函数</b> $f'\colon x \mapsto f'(x)$⁠。记法：$f'(x)$⁠、$y'$⁠、$\tfrac{\mathrm{d}y}{\mathrm{d}x}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>并非处处可导：</b>$f(x) = |x|$ 在 0 处有一个尖角。左侧的斜率为 $-1$⁠，右侧为 $+1$⁠，极限不存在。</p>
+            <p class="b-note"><b>用 GeoGebra：</b>在图象上取一点，作切线，把斜率作为点 $(x, m)$ 并显示轨迹。这样 $f'$ 的图象就逐点产生了，和互动工具中一样。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 导函数的图象是怎样产生的</div>
+        <p class="b-help" style="margin:0 0 12px">在上面的图象上慢慢拖动点 $P$⁠。每一个切线斜率都变成下面图中的一个点。你画出的是哪个函数？</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 用 h 方法求 x³ 的导数</div>
+            <div class="b-text"><p>对 $f(x) = x^3$ 计算 $f'(1)$⁠。</p></div>
+            <div class="b-sol"><p>解：$\dfrac{(1 + h)^3 - 1}{h} = \dfrac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2$</p>
+                <p>当 $h \to 0$ 时：<span class="b-res">$f'(1) = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 用 h 方法求 1/x 的导数</div>
+            <div class="b-text"><p>对 $f(x) = \tfrac1x$ 计算 $f'(2)$⁠。</p></div>
+            <div class="b-sol"><p>解：$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)\,h} = \dfrac{-1}{2(2 + h)}$</p>
+                <p>当 $h \to 0$ 时：<span class="b-res">$f'(2) = -\tfrac14$</span>。双曲线在那里是下降的。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用 h 方法计算 $f(x) = 3x^2$ 在 $x_0 = 1$ 处的导数。</p></div>
+            <div class="b-sol"><p>$\dfrac{3(1 + h)^2 - 3}{h} = 6 + 3h \to 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>证明：对 $f(x) = 4x + 1$⁠，差商总是 4。这意味着什么？</p></div>
+            <div class="b-sol"><p>$\tfrac{4(x_0 + h) + 1 - 4x_0 - 1}{h} = 4$⁠。直线处处斜率相同，$f'(x) = 4$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>对 $f(x) = x^2 - 4x$⁠，求它在一般点 $x_0$ 处的导数。图象在哪里有水平切线？</p></div>
+            <div class="b-sol"><p>$\dfrac{(x_0 + h)^2 - 4(x_0 + h) - x_0^2 + 4x_0}{h} = 2x_0 + h - 4 \to 2x_0 - 4$⁠。在 $x_0 = 2$ 即顶点处切线水平。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个最高次项系数为正的三次函数在 $x = -1$ 处有极大值点，在 $x = 3$ 处有极小值点。画出 $f'$ 的图象草图。</p></div>
+            <div class="b-sol"><p>$f'$ 是一条开口向上、零点为 $-1$ 和 $3$ 的抛物线：在 $-1$ 左侧为正，中间为负，在 $3$ 右侧为正，顶点在 $x = 1$ 处。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用 h 方法对 $f(x) = \sqrt{x}$ 计算 $f'(4)$⁠。</p></div>
+            <div class="b-hint"><p>把 $\dfrac{\sqrt{4 + h} - 2}{h}$ 的分子分母同乘以 $\sqrt{4 + h} + 2$（平方差公式）。</p></div>
+            <div class="b-sol"><p>$\dfrac{(4 + h) - 4}{h\left(\sqrt{4 + h} + 2\right)} = \dfrac{1}{\sqrt{4 + h} + 2} \to$ <span class="b-res">$\tfrac14$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="10" data-ph="f′(5) ="><p class="b-q-text">$f(x) = x^2$⁠：$f'(5)$ 等于多少？</p><div class="b-sol"><p>$2 \times 5$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="f′(1) ="><p class="b-q-text">$f(x) = 3x^2$⁠：$f'(1)$ 等于多少？</p><div class="b-sol"><p>$6 + 3h \to 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">从几何上看，$f'(x_0)$ 是……</p><div class="b-mc"><button>一条割线的斜率。</button><button>在 $P$ 处切线的斜率。</button><button>在 $x_0$ 处的函数值。</button></div><div class="b-sol"><p>割线斜率的极限。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="求导法则" data-toc-k="2" data-toc-short="2 法则">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>求导法则与高阶导数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>用 h 方法：$(x^2)' = 2x$⁠，$(x^3)' = 3x^2$⁠，因为 $\dfrac{(x + h)^3 - x^3}{h} = 3x^2 + 3xh + h^2 \to 3x^2$⁠，同样有 $(x^4)' = 4x^3$⁠。指数作为因子移到前面，并且减小 1。这就是<b>幂法则</b>，有了它就不再需要 h 方法了。</p></div></div>
+            <div class="b-text"><p>再加上三条简单的法则，现在就可以对任何多项式函数逐项求导。对导数再求一次导，就得到<b>二阶导数</b> $f''$⁠。它描述斜率怎样变化，在第 2.3 章研究弯曲方向和拐点时很重要。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 求导法则</div>
+                <div class="b-text">
+                    <p><b>常数法则：</b>$(c)' = 0$ · <b>幂法则：</b>$(x^n)' = n \cdot x^{n - 1}$⁠，对负数和分数 $n$ 也成立</p>
+                    <p><b>常数因子法则：</b>$(c \cdot f)' = c \cdot f'$ · <b>和的法则：</b>$(f + g)' = f' + g'$</p>
+                    <p><b>高阶导数：</b>$f'' = (f')'$⁠，$f''' = (f'')'$⁠，依此类推</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>改写：</b>$\tfrac{1}{x^2} = x^{-2}$⁠，$\sqrt{x} = x^{1/2}$⁠。于是 $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$⁠，$(\sqrt{x})' = \tfrac{1}{2\sqrt{x}}$⁠。</p>
+            <p class="b-note"><b>在物理中：</b>位移 $s(t)$⁠，速度 $v(t) = s'(t)$⁠，加速度 $a(t) = s''(t)$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 求导练习器</div>
+        <p class="b-help" style="margin:0 0 12px">选择题型并输入导数，例如 <code>3x^2-4</code> 或 <code>-2/x^3</code>。练习器会在许多点处检验你的式子是否正确。</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 求三次导数</div>
+            <div class="b-text"><p>对 $f(x) = 2x^4 - 3x^2 + 5x - 7$ 求 $f'$⁠、$f''$ 和 $f'''$⁠。</p></div>
+            <div class="b-sol"><p>解：$f'(x) = 8x^3 - 6x + 5$⁠，&nbsp; $f''(x) = 24x^2 - 6$⁠，&nbsp; $f'''(x) = 48x$</p>
+                <p>常数 $-7$ 在第一次求导时消失，项 $5x$ 在第二次求导时消失。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 先改写</div>
+            <div class="b-text"><p>对 $f(x) = \dfrac{4}{x^2} + 3\sqrt{x}$ 求导。</p></div>
+            <div class="b-sol"><p>解：$f(x) = 4x^{-2} + 3x^{1/2}$⁠，所以 $f'(x) = -8x^{-3} + \tfrac32 x^{-1/2}$⁠。</p>
+                <p><span class="b-res">$f'(x) = -\dfrac{8}{x^3} + \dfrac{3}{2\sqrt{x}}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求导：a) $x^7$ &nbsp; b) $5x^3$ &nbsp; c) $-x^4 + 2x$ &nbsp; d) $12$</p></div>
+            <div class="b-sol"><p>a) $7x^6$ &nbsp; b) $15x^2$ &nbsp; c) $-4x^3 + 2$ &nbsp; d) $0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $f(x) = x^3 - 6x^2 + 9x$ 求 $f'$ 和 $f''$⁠。计算 $f'(1)$ 和 $f'(3)$⁠。</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9$⁠，$f''(x) = 6x - 12$⁠，$f'(1) = f'(3) = 0$⁠：有两条水平切线。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求导：a) $\dfrac{1}{x^3}$ &nbsp; b) $6\sqrt{x}$ &nbsp; c) $\dfrac{x^2 + 1}{x}$</p></div>
+            <div class="b-hint"><p>c) 先除以 $x$⁠：$x + \tfrac1x$⁠。</p></div>
+            <div class="b-sol"><p>a) $-\dfrac{3}{x^4}$ &nbsp; b) $\dfrac{3}{\sqrt{x}}$ &nbsp; c) $1 - \dfrac{1}{x^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个物体按 $s(t) = 2t^3 - 3t^2$ 运动（单位：m，$t$ 的单位为 s）。求 2 秒后的速度和加速度。</p></div>
+            <div class="b-sol"><p>$v(t) = 6t^2 - 6t$⁠，$v(2) = 12$ m/s · $a(t) = 12t - 6$⁠，$a(2) = 18$ m/s²</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^3 - 3x$ 的图象在哪些点处的斜率为 9？</p></div>
+            <div class="b-sol"><p>$3x^2 - 3 = 9$⁠，即 $x^2 = 4$⁠：<span class="b-res">$(2, 2)$ 和 $(-2, -2)$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">$f(x) = x^5$⁠：$f'(1)$ 等于多少？</p><div class="b-sol"><p>$5x^4$ 在 1 处</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="f′(0) ="><p class="b-q-text">$f(x) = 2x^4 - 3x^2 + 5x - 7$⁠：$f'(0)$ 等于多少？</p><div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$</p></div></div>
+        <div class="b-q" data-ans="18" data-ph="f″(1) ="><p class="b-q-text">对同一个函数：$f''(1)$ 等于多少？</p><div class="b-sol"><p>$24 - 6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="链式法则、切线、法线" data-toc-k="3" data-toc-short="3 切线">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>链式法则、切线与法线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = (2x + 1)^3$ 可以展开：$8x^3 + 12x^2 + 6x + 1$⁠，求导得 $24x^2 + 24x + 6 = 6(2x + 1)^2$⁠。更快的做法：把括号当作一个变量求导，得 $3(2x + 1)^2$⁠，再乘以括号的导数 2。这就是<b>链式法则</b>。</p></div></div>
+            <div class="b-text"><p>知道了斜率，就可以写出某一点处的<b>切线</b>：过 $P$⁠、斜率为 $f'(x_0)$ 的直线。<b>法线</b>也过 $P$⁠，并且与切线垂直。由 11 年级可知：互相垂直的两条直线的斜率满足 $m_1 \cdot m_2 = -1$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 链式法则、切线、法线</div>
+                <div class="b-text">
+                    <p><b>链式法则：</b>$\left[(ax + b)^n\right]' = n \cdot (ax + b)^{n - 1} \cdot a$⁠，一般地，“外层函数的导数乘以内层函数的导数”</p>
+                    <p>在 $P(x_0, f(x_0))$ 处的<b>切线</b>：$t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$</p>
+                    <p><b>法线：</b>$f'(x_0) \neq 0$ 时，$n(x) = -\dfrac{1}{f'(x_0)} \cdot (x - x_0) + f(x_0)$</p>
+                    <p>在零点 $x_0$ 处<b>与 $x$ 轴的夹角</b>：$\tan \alpha = |f'(x_0)|$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>f 与 f′ 的图象：</b>在 $f' > 0$ 的地方 $f$ 递增。$f$ 的水平切线对应 $f'$ 的零点。$f$ 最陡的地方是 $f'$ 的极值点。</p>
+            <p class="b-note"><b>如果 $f'(x_0) = 0$⁠，</b>切线是水平的，法线是竖直的直线 $x = x_0$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 切线与法线</div>
+        <p class="b-help" style="margin:0 0 12px">在图象上拖动这个点。下面显示切线和法线的方程。法线什么时候变成竖直的？</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 链式法则</div>
+            <div class="b-text"><p>对 $f(x) = (3x - 2)^4$ 求导，并计算 $f'(1)$⁠。</p></div>
+            <div class="b-sol"><p>解：外层 $4(\ldots)^3$⁠，内层 3：<span class="b-res">$f'(x) = 12(3x - 2)^3$</span>。</p>
+                <p>$f'(1) = 12 \times 1^3 = 12$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 切线、法线、夹角</div>
+            <div class="b-text"><p>$f(x) = 0.5x^2 - x$ 在 $x_0 = 2$ 处有一个零点。写出切线和法线，并计算图象与 $x$ 轴的夹角。</p></div>
+            <div class="b-sol"><p>解：$f'(x) = x - 1$⁠，$f'(2) = 1$⁠：切线 $y = x - 2$⁠，法线 $y = -x + 2$⁠。</p>
+                <p>$\tan \alpha = 1$⁠：<span class="b-res">$\alpha = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求导：a) $(2x + 5)^3$ &nbsp; b) $(1 - x)^4$ &nbsp; c) $\sqrt{4x + 1}$</p></div>
+            <div class="b-sol"><p>a) $6(2x + 5)^2$ &nbsp; b) $-4(1 - x)^3$ &nbsp; c) $\tfrac12 (4x + 1)^{-1/2} \cdot 4 = \dfrac{2}{\sqrt{4x + 1}}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出 $f(x) = x^3$ 在 $x_0 = 1$ 处的切线。</p></div>
+            <div class="b-sol"><p>$f(1) = 1$⁠，$f'(1) = 3$⁠：$t(x) = 3(x - 1) + 1 = 3x - 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出 $f(x) = x^2$ 在 $x_0 = 1$ 处的法线。它与抛物线的另一个交点在哪里？</p></div>
+            <div class="b-sol"><p>斜率 $-\tfrac12$⁠：$n(x) = -0.5x + 1.5$⁠。由 $x^2 = -0.5x + 1.5$ 得 $2x^2 + x - 3 = 0$⁠：$x = 1$ 或 $x = -1.5$⁠，所以是 $(-1.5, 2.25)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2 - 4$ 的图象与 $x$ 轴所成的角是多少？</p></div>
+            <div class="b-sol"><p>零点 $\pm 2$⁠，$|f'(\pm 2)| = 4$⁠：$\alpha = \tan^{-1} 4 \approx 76.0^\circ$⁠，两处都是如此。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>从点 $Q(0, -4)$ 向标准抛物线作切线。切点在哪里？切线的方程是什么？</p></div>
+            <div class="b-hint"><p>在未知点 $(a, a^2)$ 处写出切线，再代入 $Q$⁠。</p></div>
+            <div class="b-sol"><p>$t(x) = 2a(x - a) + a^2 = 2ax - a^2$⁠。过 $Q$⁠：$-a^2 = -4$⁠，$a = \pm 2$⁠。<span class="b-res">切点为 $(2, 4)$ 和 $(-2, 4)$</span>，切线为 $y = 4x - 4$ 和 $y = -4x - 4$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="6" data-ph="f′(0) ="><p class="b-q-text">$f(x) = (2x + 1)^3$⁠：$f'(0)$ 等于多少？</p><div class="b-sol"><p>$6(2x + 1)^2$ 在 0 处</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">$f(x) = x^2$ 在 $x_0 = 1$ 处法线的斜率是多少？</p><div class="b-sol"><p>$-\tfrac{1}{2}$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="度"><p class="b-q-text">$f(x) = 0.5x^2 - x$ 在 $x = 2$ 处与 $x$ 轴所成的角是多少？</p><div class="b-sol"><p>$\tan \alpha = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $f(x) = x^5 - 2x^3 + x$ 求 $f'$ 和 $f''$⁠。</p></div>
+            <div class="b-sol"><p>$f'(x) = 5x^4 - 6x^2 + 1$⁠，$f''(x) = 20x^3 - 12x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 2.1 章的联系：</b>一辆汽车按 $s(t) = 20t - 2t^2$ 制动（单位：m，$t$ 的单位为 s）。开始时它有多快？什么时候停下来？制动距离有多长？</p></div>
+            <div class="b-sol"><p>$v(t) = 20 - 4t$⁠：开始时 20 m/s = 72 km/h。$t = 5$ s 时 $v(t) = 0$⁠，制动距离 $s(5) = 50$ m。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f'$ 的图象是一条开口向上、零点为 $-1$ 和 $2$ 的抛物线。$f$ 在哪里有极大值点，在哪里有极小值点？</p></div>
+            <div class="b-sol"><p>在 $-1$ 处 $f'$ 由 $+$ 变为 $-$⁠：极大值点。在 $2$ 处由 $-$ 变为 $+$⁠：极小值点。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a$ 取什么值时，直线 $y = 2x - 1$ 与 $f(x) = ax^2$ 的图象相切？写出切点。</p></div>
+            <div class="b-hint"><p>相切意味着：在同一点处函数值相同<b>并且</b>斜率相同。</p></div>
+            <div class="b-sol"><p>$2ax_0 = 2$ 且 $ax_0^2 = 2x_0 - 1$⁠。由第一个方程得 $ax_0 = 1$⁠，代入得 $x_0 = 2x_0 - 1$⁠，所以 $x_0 = 1$⁠，<span class="b-res">$a = 1$</span>，切点为 $(1, 1)$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：牛顿与莱布尼茨之争" data-toc-k="X" data-toc-short="牛顿–莱布尼茨">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>牛顿与莱布尼茨之争</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>艾萨克·牛顿早在 1665 年和 1666 年就发展出了他的“流数术”，但很长时间没有发表。戈特弗里德·威廉·莱布尼茨独立地得到了同样的思想，并且率先发表：1684 年 10 月，他在莱比锡的《学者学报》（Acta Eruditorum）上以《一种求极大值与极小值的新方法》（Nova methodus pro maximis et minimis）为题发表了论文。</p>
+            <p>由此引发了科学史上最激烈的争论之一。1712 年，英国皇家学会的一份报告宣布牛顿是发明者，而牛顿本人参与了这份报告的撰写。今天公认：两人各自独立地发明了微积分。我们今天计算时所用的记号 $\tfrac{\mathrm{d}y}{\mathrm{d}x}$ 和 $\int$ 来自莱布尼茨。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>G. W. Leibniz: Nova methodus pro maximis et minimis. Acta Eruditorum, 1684 年 10 月，第 467–473 页；Royal Society: Commercium epistolicum. London 1712。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>导数</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$⁠，切线的斜率</p></div>
+        <div><p>$x^2$⁠：$2x_0 + h \to 2x_0$</p></div></div>
+    <div class="b-rueck"><div><h4>幂法则</h4><p>$(x^n)' = n\,x^{n-1}$⁠，对 $x^{-2}$ 和 $x^{1/2}$ 也成立</p></div>
+        <div><p>$\left(\tfrac{4}{x^2}\right)' = -\tfrac{8}{x^3}$</p></div></div>
+    <div class="b-rueck"><div><h4>常数因子与和</h4><p>逐项求导，常数因子保持不变。</p></div>
+        <div><p>$(2x^4 - 3x^2)' = 8x^3 - 6x$</p></div></div>
+    <div class="b-rueck"><div><h4>链式法则</h4><p>外层函数的导数乘以内层函数的导数</p></div>
+        <div><p>$\left[(3x - 2)^4\right]' = 12(3x - 2)^3$</p></div></div>
+    <div class="b-rueck"><div><h4>切线与法线</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$⁠，法线的斜率为 $-\tfrac{1}{f'(x_0)}$</p></div>
+        <div><p>$0.5x^2 - x$ 在 2 处：$y = x - 2$⁠，$y = -x + 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="32" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^4$⁠：$f'(2)$ 等于多少？</p><div class="b-sol"><p>$4 \times 2^3 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="m ="><p class="b-q-text">$f(x) = x^2 + 3x$ 在 $x_0 = 1$ 处切线的斜率是多少？</p><div class="b-sol"><p>$f'(x) = 2x + 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\left[(2x + 1)^3\right]' = \ldots$</p><div class="b-mc"><button>$3(2x + 1)^2$</button><button>$6(2x + 1)^2$</button><button>$6x + 3$</button></div><div class="b-sol"><p>不要忘记内层函数的导数 2。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="76" data-tol="0.1" data-ph="度"><p class="b-q-text">$f(x) = x^2 - 4$ 与 $x$ 轴的夹角是多少（取整数度）？</p><div class="b-sol"><p>$\tan^{-1} 4 \approx 75.96^\circ$</p></div></div>
+            <div class="b-q" data-ans="50" data-ph="m"><p class="b-q-text">$s(t) = 20t - 2t^2$⁠：制动距离有多长？</p><div class="b-sol"><p>$t = 5$ 时停止，$s(5) = 50$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">从 $Q(0, -4)$ 向 $y = x^2$ 作切线：一个切点的正的 $x$ 坐标是多少？</p><div class="b-sol"><p>$a^2 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-differenzialquotient.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">导数的定义</span><span class="b-lab-what">割线、切线、导函数</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">求导法则</span><span class="b-lab-what">幂法则、常数因子法则与和的法则</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-kettenregel-tangente.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">链式法则与切线</span><span class="b-lab-what">切线、法线、夹角</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Fachoberschule 12 年级 · 学习领域 2，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>

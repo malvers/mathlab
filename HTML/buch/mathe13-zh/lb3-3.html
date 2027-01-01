@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 13 · 第 3.3 章 · 面积 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="图象与 x 轴之间、两个图象之间。第 3.3 章，互动教科书《数学 · Berufliches Gymnasium 13》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.3 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.3 章 · 学习领域 3 · 9月底 · 10月</p>
+            <h1>面积</h1>
+            <p class="b-hero-lead">即使图象围成了一大块面积，积分也可能等于 0，因为 $x$ 轴下方的面积按负值计算。要求真正的<b>面积</b>，就必须在零点处把区间分开。要求<b>两条曲线之间</b>的面积，就需要它们的交点。用这两个想法，你能算出用几何公式永远算不出来的面积。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">借助与不借助 CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+4","x+2"]' data-labels='["f","g"]' data-lat="[1.6,-3]" data-pts="[[-2,0],[1,3]]" data-x="-3.5,2.5" data-y="-2,5" data-h="240" data-aria="抛物线与直线之间的面积"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>计算图象与 $x$ 轴之间的面积，包括 $x$ 轴<b>下方</b>的部分</li>
+                <li>在<b>零点处分段</b>，把绝对值相加</li>
+                <li>借助差函数和交点，计算<b>两个图象之间</b>的面积</li>
+                <li>借助 CAS 解决应用问题</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">方程 $x^2 - 4 = 0$ 有两个解。写出其中的正数解。</p><div class="b-sol"><p>$x = \pm 2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">$y = x^2$ 与 $y = x$ 在 $x > 0$ 的哪一点处相交？</p><div class="b-sol"><p>$x^2 = x \Rightarrow x(x - 1) = 0$⁠，所以 $x = 1$（以及 $x = 0$⁠）</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="值"><p class="b-q-text">计算 $\int_0^2 (x^3 - 4x)\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\Big[\tfrac14 x^4 - 2x^2\Big]_0^2 = 4 - 8 = -4$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="绝对值"><p class="b-q-text">$|-4|$ 等于多少？</p><div class="b-sol"><p>4</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">等于零，却不是什么都没有</div>
+            <div class="b-text"><p>计算 $\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$⁠，并画出图象。</p>
+                <ul><li>积分等于 0。围成的面积也等于 0 吗？</li><li>怎样得到真正的面积？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">叶子</div>
+            <div class="b-text"><p>$y = x^2$ 与 $y = \sqrt{x}$ 的图象在 0 和 1 之间围成一块叶子形状的区域。</p>
+                <ul><li>数小方格估计它的面积。</li><li>怎样用两个积分来计算它？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">隧道</div>
+            <div class="b-text"><p>一条隧道的横截面在地面上方用 $f(x) = -0.25x^2 + 4$（单位：m）来描述。</p>
+                <ul><li>隧道有多宽、多高？</li><li>它的横截面有多少平方米？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="图象与 x 轴" data-toc-k="1" data-toc-short="1 x 轴">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>图象与 $x$ 轴之间的面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x = 0$⁠。但是在 $-1$ 和 $1$ 之间图象位于 $x$ 轴下方，在 $1$ 和 $2$ 之间位于上方。两部分面积恰好相互抵消。</p></div></div>
+            <div class="b-text"><p>分开计算：$\int_{-1}^{1} (x^2 - 1)\,\mathrm{d}x = -\tfrac43$⁠，$\int_{1}^{2} (x^2 - 1)\,\mathrm{d}x = \tfrac43$⁠。面积是 $\tfrac43 + \tfrac43 = \tfrac83$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 图象与 x 轴之间的面积</div>
+                <div class="b-text">
+                    <p><b>1.</b> 求出 $f$ 在区间 $[a, b]$ 内的零点。</p>
+                    <p><b>2.</b> 在相邻的零点（以及区间端点）之间分别积分。</p>
+                    <p><b>3.</b> 把各段积分的<b>绝对值</b>相加：$A = \left|\int_a^{x_1} f\,\mathrm{d}x\right| + \left|\int_{x_1}^{b} f\,\mathrm{d}x\right| + \ldots$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>利用对称性：</b>图象关于原点对称时，左右两部分面积相等；图象关于 $y$ 轴对称时也是如此。</p>
+            <p class="b-note"><b>没有给出积分限：</b>“图象与 $x$ 轴围成的面积”指的是零点之间的面积。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 积分与面积</div>
+        <p class="b-help" style="margin:0 0 12px">把积分限拖过一个零点，比较积分值和面积。</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 两个相等的部分</div>
+            <div class="b-text"><p>$f(x) = x^3 - 4x$ 的图象与 $x$ 轴围成的面积是多少？</p></div>
+            <div class="b-sol"><p>解：零点为 $-2$⁠、$0$⁠、$2$⁠。$\int_0^2 (x^3 - 4x)\,\mathrm{d}x = -4$⁠，由对称性，$\int_{-2}^0 = 4$⁠。<span class="b-res">$A = 4 + 4 = 8$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 隧道</div>
+            <div class="b-text"><p>隧道 $f(x) = -0.25x^2 + 4$ 的横截面积是多少？</p></div>
+            <div class="b-sol"><p>解：零点为 $\pm 4$⁠：宽 8 m，高 4 m。$A = \int_{-4}^{4} (-0.25x^2 + 4)\,\mathrm{d}x = \Big[-\tfrac{1}{12}x^3 + 4x\Big]_{-4}^{4} = \tfrac{32}{3} + \tfrac{32}{3} \approx 21.3$ m²。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算图象与 $x$ 轴之间的面积：a) $f(x) = -x^2 + 4$ &nbsp; b) $f(x) = x^2 - 4$</p></div>
+            <div class="b-sol"><p>a) $\int_{-2}^{2} (-x^2 + 4)\,\mathrm{d}x = \tfrac{32}{3} \approx 10.67$ &nbsp; b) 与 a) 的图象关于 $x$ 轴对称，面积同样是 $\tfrac{32}{3}$（积分为 $-\tfrac{32}{3}$⁠）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $f(x) = \sin x$ 在区间 $[0, 2\pi]$ 上与 $x$ 轴围成的面积。</p></div>
+            <div class="b-sol"><p>零点 $\pi$⁠：$\int_0^{\pi} \sin x\,\mathrm{d}x = 2$⁠，$\int_{\pi}^{2\pi} \sin x\,\mathrm{d}x = -2$⁠。$A = 4$（积分为 0）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>计算 $f(x) = x^3 - x$ 的图象与 $x$ 轴围成的面积。</p></div>
+            <div class="b-sol"><p>零点为 $-1$⁠、$0$⁠、$1$⁠。$\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$⁠，由对称性：$A = 2 \times \tfrac14 = \tfrac12$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>当 $a > 0$ 取什么值时，$f(x) = -x^2 + a^2$ 的图象与 $x$ 轴围成的面积为 36？</p></div>
+            <div class="b-sol"><p>$A = \int_{-a}^{a} (a^2 - x^2)\,\mathrm{d}x = 2a^3 - \tfrac23 a^3 = \tfrac43 a^3 = 36 \Rightarrow a^3 = 27 \Rightarrow a = 3$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$f(x) = x^2 - 1$ 的图象在区间 $[-1, 2]$ 上与 $x$ 轴之间的面积是多少？</p><div class="b-sol"><p>$\tfrac43 + \tfrac43 = \tfrac83$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="A ="><p class="b-q-text">$\sin x$ 在区间 $[0, 2\pi]$ 上与 $x$ 轴之间的面积（取绝对值）是多少？</p><div class="b-sol"><p>$2 + 2 = 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="两个图象之间" data-toc-k="2" data-toc-short="2 两个图象">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>两个图象之间的面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>抛物线 $f(x) = -x^2 + 4$ 与直线 $g(x) = x + 2$ 相交于 $x = -2$ 和 $x = 1$⁠。在两者之间，抛物线在上方。</p></div></div>
+            <div class="b-text"><p>中间的面积等于“$f$ 下方的面积减去 $g$ 下方的面积”，也就是<b>差函数</b> $d(x) = f(x) - g(x) = -x^2 - x + 2$ 的积分。至于图象位于 $x$ 轴的上方还是下方，这并不重要。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 两个图象之间的面积</div>
+                <div class="b-text">
+                    <p><b>1.</b> 由 $f(x) = g(x)$ 求出交点的横坐标。</p>
+                    <p><b>2.</b> 在相邻的交点之间计算 $\int (f(x) - g(x))\,\mathrm{d}x$⁠。</p>
+                    <p><b>3.</b> 把绝对值相加：$A = \sum \left|\int_{x_i}^{x_{i+1}} (f(x) - g(x))\,\mathrm{d}x\right|$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>哪个在上面？</b>取了绝对值，这就无关紧要了。不取绝对值时，必须用上方的函数减去下方的函数。</p>
+            <p class="b-note"><b>CAS：</b>用方程求解功能求交点，用积分功能求积分。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 两个图象之间的面积</div>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 抛物线与直线</div>
+            <div class="b-text"><p>计算 $f(x) = -x^2 + 4$ 与 $g(x) = x + 2$ 之间的面积。</p></div>
+            <div class="b-sol"><p>解：$\int_{-2}^{1} (-x^2 - x + 2)\,\mathrm{d}x = \Big[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\Big]_{-2}^{1} = \tfrac76 - \left(-\tfrac{10}{3}\right) = $ <span class="b-res">$\tfrac92 = 4.5$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 三个交点</div>
+            <div class="b-text"><p>计算 $f(x) = x^3$ 与 $g(x) = x^2 + 2x$ 之间的面积。</p></div>
+            <div class="b-sol"><p>解：$d(x) = x^3 - x^2 - 2x = x(x + 1)(x - 2)$⁠，交点的横坐标为 $-1$⁠、$0$⁠、$2$⁠。$\int_{-1}^{0} d\,\mathrm{d}x = \tfrac{5}{12}$⁠，$\int_0^2 d\,\mathrm{d}x = -\tfrac83$⁠。<span class="b-res">$A = \tfrac{5}{12} + \tfrac83 = \tfrac{37}{12} \approx 3.08$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $f(x) = x$ 与 $g(x) = x^2$ 之间的面积。</p></div>
+            <div class="b-sol"><p>交点的横坐标为 0 和 1：$\int_0^1 (x - x^2)\,\mathrm{d}x = \tfrac12 - \tfrac13 = \tfrac16$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $f(x) = 2x$ 与 $g(x) = x^2$ 之间的面积。</p></div>
+            <div class="b-sol"><p>交点的横坐标为 0 和 2：$\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>完成探究“叶子”：计算 $y = x^2$ 与 $y = \sqrt{x}$ 之间的面积。</p></div>
+            <div class="b-sol"><p>$\int_0^1 (\sqrt{x} - x^2)\,\mathrm{d}x = \tfrac23 - \tfrac13 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>计算从 $x = \tfrac{\pi}{4}$ 到 $x = \tfrac{5\pi}{4}$ 之间 $\sin x$ 与 $\cos x$ 之间的面积（在这一段 $\sin x$ 在上方）。</p></div>
+            <div class="b-sol"><p>$\Big[-\cos x - \sin x\Big]_{\pi/4}^{5\pi/4} = \sqrt2 - (-\sqrt2) = 2\sqrt2 \approx 2.83$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一个标志由 $f(x) = -\tfrac12 x^2 + 2$ 与 $g(x) = \tfrac12 x^2 - 2$ 之间的区域构成（单位：cm）。需要涂多少平方厘米的颜色？</p></div>
+            <div class="b-sol"><p>交点的横坐标为 $\pm 2$⁠。$\int_{-2}^{2} (4 - x^2)\,\mathrm{d}x = \tfrac{32}{3} \approx 10.7$ cm²</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1/6" data-tol="0.0005" data-ph="A ="><p class="b-q-text">$y = x$ 与 $y = x^2$ 之间的面积是多少？</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">$f(x) = -x^2 + 4$ 与 $g(x) = x + 2$ 之间的面积是多少？</p><div class="b-sol"><p>$\tfrac92$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $f(x) = x^2 - 2x$ 的图象与 $x$ 轴之间的面积。</p></div>
+            <div class="b-sol"><p>零点为 0 和 2，$\int_0^2 (x^2 - 2x)\,\mathrm{d}x = \tfrac83 - 4 = -\tfrac43$⁠，$A = \tfrac43$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^2$ 在点 $(1, 1)$ 处的切线、$f$ 的图象和 $y$ 轴围成一块区域。计算它的面积。</p></div>
+            <div class="b-sol"><p>切线 $t(x) = 2x - 1$⁠。$\int_0^1 (x^2 - 2x + 1)\,\mathrm{d}x = \tfrac13 - 1 + 1 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与 12 年级的联系：</b>求经过 $f(x) = x^3 - 3x$ 的两个极值点的直线，以及这条直线与图象在两个极值点之间围成的面积。</p></div>
+            <div class="b-sol"><p>$H(-1, 2)$⁠，$T(1, -2)$⁠，直线 $g(x) = -2x$⁠。$d(x) = x^3 - x$⁠，交点的横坐标为 $-1$⁠、$0$⁠、$1$⁠，$A = 2 \times \tfrac14 = \tfrac12$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>当 $k > 0$ 取什么值时，直线 $y = k$ 把 $f(x) = -x^2 + 4$ 的图象与 $x$ 轴之间的面积平分？（借助 CAS。）</p></div>
+            <div class="b-sol"><p>$y = k$ 上方的面积为 $\tfrac43 (4 - k)^{3/2}$（抛物线弓形），它应等于 $\tfrac{16}{3}$⁠：$(4 - k)^{3/2} = 4 \Rightarrow k = 4 - 4^{2/3} \approx 1.48$⁠。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：阿基米德与抛物线" data-toc-k="X" data-toc-short="阿基米德">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">2200 年前的积分</span></div>
+    <h2>阿基米德与抛物线弓形</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>公元前 3 世纪，叙拉古的阿基米德计算出了抛物线弓形的面积，完全没有用到原函数。他用越来越小的三角形去填满这块区域，并证明了弓形的面积恰好是其中最大的内接三角形面积的 $\tfrac43$⁠。</p>
+            <p>来验证一下：$y = x^2$ 与 $y = 1$ 之间的面积是 $\int_{-1}^{1} (1 - x^2)\,\mathrm{d}x = \tfrac43$⁠。其中最大的三角形的顶点为 $(-1, 1)$⁠、$(1, 1)$ 和 $(0, 0)$⁠，面积是 1。两者之比恰好是 $\tfrac43$⁠，正如阿基米德在 2000 多年前所证明的那样。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>阿基米德：《抛物线求积》（Tetragonismos），公元前 3 世纪。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>与 x 轴之间</h4><p>在零点处分段，把绝对值相加。</p></div>
+        <div><p>$x^2 - 1$ 在 $[-1, 2]$ 上：积分为 0，面积为 $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>两个图象之间</h4><p>在交点之间计算 $A = \sum \left|\int (f - g)\,\mathrm{d}x\right|$⁠。</p></div>
+        <div><p>抛物线与直线：$\tfrac92$</p></div></div>
+    <div class="b-rueck"><div><h4>对称性</h4><p>相等的部分只算一次。</p></div>
+        <div><p>$x^3 - 4x$⁠：$2 \times 4 = 8$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="32/3" data-tol="0.002" data-ph="A ="><p class="b-q-text">$f(x) = -x^2 + 4$ 的图象与 $x$ 轴之间的面积是多少？</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="A ="><p class="b-q-text">$f(x) = x^3 - 4x$ 的图象与 $x$ 轴之间的面积是多少？</p><div class="b-sol"><p>8</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">$f(x) = x^3 - x$ 的图象与 $x$ 轴之间的面积是多少？</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="4/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$f(x) = 2x$ 与 $g(x) = x^2$ 之间的面积是多少？</p><div class="b-sol"><p>$\tfrac43$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$y = x^2$ 与 $y = \sqrt{x}$ 之间的面积是多少？</p><div class="b-sol"><p>$\tfrac13$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int_a^b f(x)\,\mathrm{d}x = 0$⁠。由此可以得出什么？</p>
+                <div class="b-mc"><button>面积为 0。</button><button>$x$ 轴上方和下方的部分面积相等，或者 $f$ 恒为 0。</button><button>$f$ 没有零点。</button></div>
+                <div class="b-sol"><p>正的部分和负的部分相互抵消。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">积分反应堆</span><span class="b-lab-what">曲线下方的面积</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 13 年级 · 学习领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-zh/integral.js"></script>
+</body>
+</html>

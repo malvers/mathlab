@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 FOS 12 · 第 3 章 · 积分学 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="原函数、定积分、微积分基本定理、图象之间的面积。第 3 章，互动教科书《数学 · Fachoberschule 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3 章 · 学习领域 3 · 2月 · 3月</p>
+            <h1>积分学</h1>
+            <p class="b-hero-lead">由速度求路程，由流入速率求水量，由曲线求它下方的面积：<b>积分学</b>沿着求导的路反向而行。你将学习求<b>原函数</b>，用矩形近似面积，并用<b>微积分基本定理</b>精确计算面积，包括两个图象之间的面积。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">4 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["4-x^2"]' data-labels='["f"]' data-lat="[1.4]" data-x="-3,3" data-y="-1,4.8" data-pts="[[-2,0],[2,0],[0,4]]" data-h="240" data-aria="x 轴上方的抛物线弧，标出了零点和顶点"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>求<b>原函数</b>，并用积分法则计算不定积分</li>
+                <li>用<b>矩形和</b>近似面积，并理解<b>定积分</b>的含义</li>
+                <li>应用<b>微积分基本定理</b></li>
+                <li>计算图象与 $x$ 轴之间以及两个图象之间的<b>面积</b>，包括积分限未知的情形</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^3$⁠：$f'(2)$ 等于多少？</p><div class="b-sol"><p>$3 \times 2^2 = 12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="面积"><p class="b-q-text">一个三角形的底为 4，高为 3。它的面积是多少？</p><div class="b-sol"><p>$\tfrac12 \times 4 \times 3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x^2 - 4$ 的正零点是多少？</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">哪个函数的导数是 $2x$⁠？</p><div class="b-mc"><button>$x^2$</button><button>$x^2 + 5$</button><button>两个都是</button></div><div class="b-sol"><p>求导时常数消失。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">反向求导</div>
+            <div class="b-text"><p>找出导数分别为 $3x^2$⁠、$2x$⁠、$5$ 和 $x$ 的函数。</p>
+                <ul><li>你们每次都能找到不止一个吗？它们有什么区别？</li><li>背后隐藏着关于 $x^n$ 的什么法则？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">水箱里的水</div>
+            <div class="b-text"><p>十分钟内，每分钟有 2 升水流入一个水箱。然后改装：流入速率从 0 开始，均匀增加，十分钟后达到每分钟 5 升。</p>
+                <ul><li>画出两种流入速率随时间变化的图象。两种情况下各流入多少水？</li><li>图中哪块面积对应水量？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">数方格</div>
+            <div class="b-text"><p>在方格纸上以每单位 1 cm 画出上面的弧 $f(x) = 4 - x^2$⁠。</p>
+                <ul><li>通过数方格估计弧与 $x$ 轴之间的面积。</li><li>与由三个标出的点构成的三角形比较。得到什么倍数？</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">积分</span><span class="b-lab-what">曲线下方的面积</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="原函数" data-toc-k="1" data-toc-short="1 原函数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>原函数与不定积分</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>哪个函数的导数是 $2x$⁠？$F(x) = x^2$⁠，但 $x^2 + 1$ 和 $x^2 - 7$ 也是。求导时每个常数都会消失，反过来计算时就无法知道它。所有解都具有 $x^2 + C$ 的形式，它们的图象彼此上下平移。</p></div></div>
+            <div class="b-text"><p>满足 $F' = f$ 的函数 $F$ 叫做 $f$ 的<b>原函数</b>。把求导法则反过来用就能找到它：指数加 1，再除以新的指数。全体原函数记作<b>不定积分</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 原函数</div>
+                <div class="b-text">
+                    <p>若 $F'(x) = f(x)$⁠，则 $F$ 是 $f$ 的原函数。全体原函数：$F(x) + C$⁠，其中 $C$ 为<b>积分常数</b>。</p>
+                    <p><b>不定积分：</b>$\displaystyle\int f(x)\,\mathrm{d}x = F(x) + C$</p>
+                    <p><b>基本积分：</b>$\displaystyle\int x^n\,\mathrm{d}x = \frac{x^{n+1}}{n+1} + C$⁠，$n \neq -1$ · <b>系数法则与求和法则</b>同求导一样</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>检验：</b>对原函数求导，结果必须是 $f$⁠。这总是很快就能完成。</p>
+            <p class="b-note"><b>负指数也可以：</b>$\int \tfrac{1}{x^2}\,\mathrm{d}x = \int x^{-2}\,\mathrm{d}x = \tfrac{x^{-1}}{-1} + C = -\tfrac1x + C$⁠。只有 $\tfrac1x$ 本身不能这样做。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · F 与它的原函数</div>
+        <p class="b-help" style="margin:0 0 12px">上方是常数 $C$ 可调的原函数 $F$ 及其切线，下方是 $f$⁠。$F$ 在每一点处的斜率就是 $f$ 在该点的值，无论 $C$ 取多少。</p>
+        <div data-widget="stammfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 逐项积分</div>
+            <div class="b-text"><p>计算 $\displaystyle\int \left(6x^2 - 4x + 3\right)\mathrm{d}x$⁠。</p></div>
+            <div class="b-sol"><p>$6 \times \tfrac{x^3}{3} - 4 \times \tfrac{x^2}{2} + 3x + C$</p>
+                <p><span class="b-res">$2x^3 - 2x^2 + 3x + C$</span>。检验：$(2x^3 - 2x^2 + 3x)' = 6x^2 - 4x + 3$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 经过一点</div>
+            <div class="b-text"><p>求 $f(x) = x^2 - 1$ 的图象经过 $P(3, 5)$ 的原函数。</p></div>
+            <div class="b-sol"><p>$F(x) = \tfrac13 x^3 - x + C$⁠，$F(3) = 9 - 3 + C = 5$⁠，所以 $C = -1$⁠。</p>
+                <p><span class="b-res">$F(x) = \tfrac13 x^3 - x - 1$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $\int x^4\,\mathrm{d}x$ &nbsp; b) $\int 3\,\mathrm{d}x$ &nbsp; c) $\int (2x + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac15 x^5 + C$ &nbsp; b) $3x + C$ &nbsp; c) $x^2 + x + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $\int (x^3 - 6x)\,\mathrm{d}x$ &nbsp; b) $\int \tfrac{1}{x^2}\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac14 x^4 - 3x^2 + C$ &nbsp; b) $-\tfrac1x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>通过求导检验：$F(x) = \tfrac13 (x - 1)^3$ 是 $f(x) = x^2 - 2x + 1$ 的原函数吗？</p></div>
+            <div class="b-sol"><p>链式法则：$F'(x) = (x - 1)^2 = x^2 - 2x + 1$ ✔，是。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $f(x) = 2x - 4$ 的图象经过 $(1, 0)$ 的原函数。</p></div>
+            <div class="b-sol"><p>$F(x) = x^2 - 4x + C$⁠，$F(1) = -3 + C = 0$⁠：$F(x) = x^2 - 4x + 3$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个物体从位置 0 出发，速度为 $v(t) = 2t + 1$（单位：m/s）。求它的位置 $s(t)$⁠。它在 5 秒内走了多远？</p></div>
+            <div class="b-hint"><p>位置是速度的一个原函数，因为 $s'(t) = v(t)$⁠。</p></div>
+            <div class="b-sol"><p>$s(t) = t^2 + t + C$⁠，由 $s(0) = 0$ 得 $s(t) = t^2 + t$⁠。5 s 后：<span class="b-res">30 m</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="F(1) ="><p class="b-q-text">$3x^2$ 的原函数 $F$ 经过 $(0, 2)$⁠。$F(1)$ 等于多少？</p><div class="b-sol"><p>$F(x) = x^3 + 2$</p></div></div>
+        <div class="b-q" data-ans="0,2" data-ph="系数"><p class="b-q-text">$\int x^4\,\mathrm{d}x = k \cdot x^5 + C$⁠。$k$ 等于多少？</p><div class="b-sol"><p>$\tfrac15$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">若 $F'(x) = f(x)$⁠，则 $F$ 是……</p><div class="b-mc"><button>$f$ 的导数。</button><button>$f$ 的一个原函数。</button><button>积分常数。</button></div><div class="b-sol"><p>原函数的定义</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="定积分与基本定理" data-toc-k="2" data-toc-short="2 基本定理">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>定积分与微积分基本定理</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>若流入速率按 $r(t) = 0.5t$（单位：L/min）均匀增加，则十分钟内流入的升数等于图象下方三角形的面积：$\tfrac12 \times 10 \times 5 = 25$⁠。值得注意的是：$R(t) = 0.25t^2$ 是 $r$ 的一个原函数，且 $R(10) - R(0) = 25$⁠。面积可以由原函数得到。</p></div></div>
+            <div class="b-text"><p>对于弯曲的图象，用窄矩形近似面积：<b>下和</b>在图象下方，<b>上和</b>在图象上方。条带越窄，两者越接近同一个极限，即<b>定积分</b>。<b>微积分基本定理</b>告诉我们不用条带如何计算它。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 微积分基本定理</div>
+                <div class="b-text">
+                    <p>$$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$ 对连续函数 $f$ 的任一原函数 $F$ 都成立</p>
+                    <p>积分是<b>有向面积</b>：$x$ 轴上方的面积记为正，下方的记为负。</p>
+                    <p>$\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b + \int_b^c = \int_a^c$ · $\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>符号：</b>莱布尼茨把 $\int$ 写成拉长的 S，代表“求和”（Summe）。$\mathrm{d}x$ 让人想起无限窄条带的宽度。</p>
+            <p class="b-note"><b>用图形计算器：</b>用积分命令（fnInt）计算。在 $F(b) - F(a)$ 中常数 $C$ 总会消去。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 曲线下方的条带</div>
+        <p class="b-help" style="margin:0 0 12px">增加条带数，并在左端矩形、中点矩形和梯形之间切换。和以多快的速度接近精确值？</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 下和、上和、基本定理</div>
+            <div class="b-text"><p>用四个宽为 0.5 的条带近似 $\int_0^2 x^2\,\mathrm{d}x$⁠，并计算精确值。</p></div>
+            <div class="b-sol"><p>下和 $0.5(0 + 0.25 + 1 + 2.25) = 1.75$⁠，上和 $0.5(0.25 + 1 + 2.25 + 4) = 3.75$⁠。</p>
+                <p>精确值：$\left[\tfrac13 x^3\right]_0^2 = \tfrac83$⁠，<span class="b-res">约为 2.67</span>，介于两者之间。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 面积相互抵消时</div>
+            <div class="b-text"><p>计算 $\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$⁠，并解释结果。</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 - x\right]_{-1}^{2} = \tfrac23 - \tfrac23 = 0$</p>
+                <p>在 $[-1, 1]$ 上轴下方有一块大小为 $\tfrac43$ 的部分，在 $[1, 2]$ 上轴上方同样有 $\tfrac43$⁠。<span class="b-res">两者相互抵消。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $\left[x^3 + x\right]_0^1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $\int_0^4 (4 - x)\,\mathrm{d}x$⁠，并用三角形面积验证。</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 8$⁠，三角形 $\tfrac12 \times 4 \times 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用四个条带计算 $f(x) = x$ 在 $[0, 1]$ 上的下和与上和，并与积分比较。</p></div>
+            <div class="b-sol"><p>下和 0.375，上和 0.625，积分 $\tfrac12$ 恰好在正中间。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>不计算，说明为什么 $\int_{-2}^{2} x^3\,\mathrm{d}x = 0$⁠。</p></div>
+            <div class="b-sol"><p>图象关于原点中心对称：左边轴下方的部分与右边轴上方的部分大小相同。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>水以速率 $r(t) = -0.5t^2 + 3t$（单位：L/min）流入水箱。前 6 分钟流入多少水？之后到 $t = 8$ 会发生什么？</p></div>
+            <div class="b-sol"><p>$\int_0^6 r(t)\,\mathrm{d}t = \left[-\tfrac16 t^3 + 1.5t^2\right]_0^6 = 18$ L。从 $t = 6$ 起 $r < 0$⁠：水流出，到 $t = 8$ 约流出 7.3 L。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="值"><p class="b-q-text">计算 $\int_0^2 x^2\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="值"><p class="b-q-text">计算 $\int_1^3 2x\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$9 - 1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$\int_{-1}^{2}(x^2 - 1)\,\mathrm{d}x = 0$ 表示……</p><div class="b-mc"><button>不存在面积。</button><button>轴上方和下方的面积一样大。</button><button>计算有误。</button></div><div class="b-sol"><p>有向面积</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="面积计算" data-toc-k="3" data-toc-short="3 面积">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">3</span>图象与坐标轴之间以及两个图象之间的面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 - 1$ 在 $[-1, 2]$ 上的积分为 0，但图象与坐标轴之间的面积却是 $\tfrac43 + \tfrac43 = \tfrac83$⁠。要计算面积，就必须在<b>零点</b>处分段，再把各部分的绝对值相加。</p></div></div>
+            <div class="b-text"><p>两个图象之间的面积用差函数 $f - g$ 计算。它的零点就是两图象交点的横坐标，它们构成积分限。如果已知面积而要求积分限，基本定理就变成关于积分限的方程。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 面积计算</div>
+                <div class="b-text">
+                    <p><b>图象与 $x$ 轴：</b>求出区间内的零点，在每一段上分别积分，把<b>绝对值</b>相加。</p>
+                    <p><b>两个图象之间：</b>由 $f(x) = g(x)$ 求出交点横坐标 $x_1 < x_2$⁠，则 $A = \left|\displaystyle\int_{x_1}^{x_2} \big(f(x) - g(x)\big)\,\mathrm{d}x\right|$⁠。交点更多时分段计算。</p>
+                    <p><b>求积分限：</b>由 $F(b) - F(a) = A$ 解出 $b$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>先画草图：</b>一个粗略的图象就能看出哪些部分在轴上方、哪些在下方，以及哪个图象在上面。</p>
+            <p class="b-note"><b>用图形计算器：</b>直接对绝对值积分，$\int |f(x) - g(x)|\,\mathrm{d}x$⁠，这样就不必分段。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 有向面积</div>
+        <p class="b-help" style="margin:0 0 12px">拖动积分限 $a$ 和 $b$⁠。黄色部分在轴上方，记为正；红色部分在下方，记为负。比较积分与面积。</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 两个图象之间的面积</div>
+        <p class="b-help" style="margin:0 0 12px">该组件求出交点横坐标，并在相邻交点之间对差函数积分。</p>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 在轴下方</div>
+            <div class="b-text"><p>计算 $f(x) = x^2 - 4$ 的图象与 $x$ 轴之间的面积。</p></div>
+            <div class="b-sol"><p>零点 $\pm 2$⁠：$\left[\tfrac13 x^3 - 4x\right]_{-2}^{2} = -\tfrac{32}{3}$⁠，面积完全在轴下方。</p>
+                <p><span class="b-res">$A = \tfrac{32}{3} \approx 10.67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 抛物线与直线</div>
+            <div class="b-text"><p>计算 $f(x) = -x^2 + 4$ 与 $g(x) = x + 2$ 之间的面积。</p></div>
+            <div class="b-sol"><p>$-x^2 + 4 = x + 2$⁠：$x^2 + x - 2 = 0$⁠，所以 $x_1 = -2$⁠，$x_2 = 1$⁠。</p>
+                <p>$\int_{-2}^{1} \left(-x^2 - x + 2\right)\mathrm{d}x = \left[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\right]_{-2}^{1} = \tfrac76 + \tfrac{10}{3}$⁠：<span class="b-res">$A = 4.5$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $f(x) = x^2 + 1$ 在 $[0, 3]$ 上图象下方的面积。</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 + x\right]_0^3 = 9 + 3 = 12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $f(x) = 3x - x^2$ 与 $x$ 轴之间的面积。</p></div>
+            <div class="b-sol"><p>零点 0 和 3：$\left[1.5x^2 - \tfrac13 x^3\right]_0^3 = 13.5 - 9 = 4.5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算 $f(x) = x^3 - x$ 在 $[-1, 1]$ 上与 $x$ 轴之间的面积。为什么在 $[-1, 1]$ 上的积分为零？</p></div>
+            <div class="b-sol"><p>在 0 处分段：$\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$⁠，左边同样有 $\tfrac14$ 在轴上方。面积为 $\tfrac12$⁠，由于中心对称，积分为 0。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>计算 $f(x) = x^2$ 与 $g(x) = 2x$ 之间的面积。</p></div>
+            <div class="b-sol"><p>交点横坐标 0 和 2：$\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>a) 当 $b > 0$ 取何值时，$\int_0^b x^2\,\mathrm{d}x = 9$⁠？ &nbsp; b) 竖直直线 $x = k$ 把 $f(x) = x^2$ 在 $[0, 3]$ 上图象下方的面积平分。求 $k$⁠。</p></div>
+            <div class="b-sol"><p>a) $\tfrac{b^3}{3} = 9$⁠：$b = 3$⁠。 &nbsp; b) 总面积为 9，所以 $\tfrac{k^3}{3} = 4.5$⁠：<span class="b-res">$k = \sqrt[3]{13.5} \approx 2.38$</span>。不是 1.5，因为曲线右边更高。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="10,67" data-tol="0.01" data-ph="面积"><p class="b-q-text">$x^2 - 4$ 与 $x$ 轴之间的面积（保留两位小数）是多少？</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-ph="面积"><p class="b-q-text">$3x - x^2$ 与 $x$ 轴之间的面积是多少？</p><div class="b-sol"><p>$13.5 - 9$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">当 $b > 0$ 取何值时，$\int_0^b x^2\,\mathrm{d}x = 9$⁠？</p><div class="b-sol"><p>$b^3 = 27$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $\int_1^2 \left(4x^3 - 2x\right)\mathrm{d}x$⁠。</p></div>
+            <div class="b-sol"><p>$\left[x^4 - x^2\right]_1^2 = 12 - 0 = 12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 2.2 章联系：</b>汽车以 $v(t) = 20 - 4t$（单位：m/s）制动直到停止。用积分计算制动距离，并与第 2.2 章的结果比较。</p></div>
+            <div class="b-sol"><p>在 $t = 5$ 时停止：$\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ m，与那里的结果相同。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>说明理由：对于递增函数，用左端矩形得到的下和总是偏小。对于递减函数情况如何？</p></div>
+            <div class="b-sol"><p>递增：每个条带的左端值是其中的最小值，矩形始终在图象下方。递减：恰好相反，左端矩形偏大。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = -x^2 + 4$ 在点 $(1, 3)$ 处的切线、$f$ 的图象和 $y$ 轴围成一个区域。计算它的面积。</p></div>
+            <div class="b-sol"><p>切线 $y = -2x + 5$⁠。它在抛物线上方：$\int_0^1 \left(-2x + 5 + x^2 - 4\right)\mathrm{d}x = \int_0^1 (x - 1)^2\,\mathrm{d}x = \tfrac13$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：阿基米德" data-toc-k="X" data-toc-short="阿基米德">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>阿基米德与抛物线弓形</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>早在公元前 3 世纪，阿基米德就算出了抛物线弧下方的面积，完全不用积分。他在里面放一个三角形，再在两个空隙中放两个较小的三角形，它们合起来只有前者的四分之一，然后是四个更小的，依此类推。和 $1 + \tfrac14 + \tfrac{1}{16} + \ldots$ 等于 $\tfrac43$⁠。</p>
+            <p>他的结论：抛物线弓形的面积是同底等高三角形面积的 $\tfrac43$⁠。对于上面的弧 $4 - x^2$⁠：三角形 $\tfrac12 \times 4 \times 4 = 8$⁠，弓形 $\tfrac43 \times 8 = \tfrac{32}{3}$⁠。用基本定理：$\int_{-2}^{2}(4 - x^2)\,\mathrm{d}x = \tfrac{32}{3}$⁠。两种计算之间相隔两千年。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>阿基米德《抛物线求积》，命题 24。解说：MacTutor History of Mathematics，“Archimedes: Quadrature of the parabola”，University of St Andrews。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>原函数</h4><p>$F' = f$⁠，全体原函数 $F + C$</p></div>
+        <div><p>$\int (6x^2 - 4x + 3)\,\mathrm{d}x = 2x^3 - 2x^2 + 3x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>基本积分</h4><p>$\int x^n\,\mathrm{d}x = \tfrac{x^{n+1}}{n+1} + C$⁠，$n \neq -1$</p></div>
+        <div><p>$\int x^{-2}\,\mathrm{d}x = -\tfrac1x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>基本定理</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$⁠，有向</p></div>
+        <div><p>$\int_0^2 x^2\,\mathrm{d}x = \tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>与坐标轴之间的面积</h4><p>在零点处分段，绝对值相加。</p></div>
+        <div><p>$x^2 - 1$ 在 $[-1, 2]$ 上：积分 0，面积 $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>两个图象之间</h4><p>在交点之间 $\left|\int_{x_1}^{x_2} (f - g)\,\mathrm{d}x\right|$</p></div>
+        <div><p>$-x^2 + 4$ 与 $x + 2$⁠：$A = 4.5$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="9" data-ph="值"><p class="b-q-text">计算 $\int_0^3 2x\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\left[x^2\right]_0^3 = 9$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="F(0) ="><p class="b-q-text">$F$ 是 $2x - 4$ 经过 $(1, 0)$ 的原函数。$F(0)$ 等于多少？</p><div class="b-sol"><p>$F(x) = x^2 - 4x + 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$\int_{-2}^{2} x^3\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$0$</button><button>$8$</button><button>$4$</button></div><div class="b-sol"><p>中心对称</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="4,5" data-ph="面积"><p class="b-q-text">$-x^2 + 4$ 与 $x + 2$ 之间的面积是多少？</p><div class="b-sol"><p>积分限 $-2$ 和 $1$</p></div></div>
+            <div class="b-q" data-ans="2,38" data-tol="0.01" data-ph="k ="><p class="b-q-text">$k$ 取何值时，$x = k$ 把 $x^2$ 在 $[0, 3]$ 上图象下方的面积平分（保留两位小数）？</p><div class="b-sol"><p>$k^3 = 13.5$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="升"><p class="b-q-text">流入速率 $-0.5t^2 + 3t$⁠：前 6 分钟流入多少升？</p><div class="b-sol"><p>$-36 + 54$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-stammfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">原函数</span><span class="b-lab-what">不定积分、积分法则</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">基本定理</span><span class="b-lab-what">上和与下和、定积分</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-flaechen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">面积</span><span class="b-lab-what">图象与坐标轴、两个图象、积分限</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Fachoberschule 12 年级 · 学习领域 3，依据萨克森州 Fachoberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-zh/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-zh/numerik.js"></script>
+</body>
+</html>
