@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 13 · 第 3.4 章 · 数值积分与应用 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="矩形法与梯形法、综合问题。第 3.4 章，互动教科书《数学 · Berufliches Gymnasium 13》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.4 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.4 章 · 学习领域 3 · 10月 · 11月</p>
+            <h1>数值积分与应用</h1>
+            <p class="b-hero-lead">并不是每个函数都有能写出来的原函数。而且常常根本没有函数，只有<b>测量值</b>：一份速度记录、一条温度曲线、电表读数。这时就用矩形或梯形<b>近似地</b>计算积分。作为积分学的收尾，你将把所学的一切应用到物理、经济和技术中去。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">衔接 11 年级的数值方法</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-(x^2))"]' data-labels='["e^(−x²)"]' data-lat="[1.3]" data-x="-2.5,2.5" data-y="-0.2,1.3" data-h="240" data-aria="钟形曲线，它的原函数无法用初等函数写出"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用<b>矩形法</b>和<b>梯形法</b>近似计算积分，也借助数字工具</li>
+                <li>估计数值方法的<b>精确度</b>及其局限</li>
+                <li>由<b>测量值</b>计算积分</li>
+                <li>用积分解决物理、经济和技术中的综合问题</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="值"><p class="b-q-text">精确计算 $\int_0^2 x^2\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\tfrac83 \approx 2.667$</p></div></div>
+            <div class="b-q" data-ans="7,5" data-tol="0.0001" data-ph="面积"><p class="b-q-text">一个梯形的两条平行边长为 2 和 3，宽为 3。它的面积是多少？</p><div class="b-sol"><p>$\tfrac{2 + 3}{2} \cdot 3 = 7.5$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-tol="0.0001" data-ph="f(0.5) ="><p class="b-q-text">$f(x) = x^2$⁠。$f(0.5)$ 等于多少？</p><div class="b-sol"><p>$0.25$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">速度记录</div>
+            <div class="b-text"><p>一辆汽车在加速。每隔 10 秒记录一次速度：0、8、14、17、18 m/s。</p>
+                <ul><li>画出这些点，并用线段把它们连起来。汽车行驶了多远？</li><li>你们的估计值偏大还是偏小？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">钟形曲线</div>
+            <div class="b-text"><p>函数 $f(x) = \mathrm{e}^{-x^2}$ 在统计学中非常重要。它的原函数无法用已知的函数写出来。</p>
+                <ul><li>用四个矩形估计 $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$⁠。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">电费账单</div>
+            <div class="b-text"><p>一台电器在一天中消耗的功率时大时小。</p>
+                <ul><li>以 kWh 为单位的耗电量与积分有什么关系？</li><li>功率图象下方的面积是什么单位？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="矩形法与梯形法" data-toc-k="1" data-toc-short="1 数值积分">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>矩形法与梯形法</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在速度记录中，用线段把各测量点连起来。每一段下方都是一个梯形：$10 \cdot \left(\tfrac{0 + 8}{2} + \tfrac{8 + 14}{2} + \tfrac{14 + 17}{2} + \tfrac{17 + 18}{2}\right) = 10 \times 48 = 480$ m。</p></div></div>
+            <div class="b-text"><p>用这种方法可以近似计算任何积分：把 $[a, b]$ 分成 $n$ 个等宽的窄条，宽度为 $h = \tfrac{b - a}{n}$⁠，再把每个窄条中的面积用一个矩形或梯形来代替。窄条越多，结果越精确。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 数值积分</div>
+                <div class="b-text">
+                    <p>分点 $x_k = a + k \cdot h$⁠，其中 $h = \tfrac{b - a}{n}$⁠。</p>
+                    <p><b>矩形法</b>（取中点）：$\int_a^b f\,\mathrm{d}x \approx h \cdot \left(f(m_1) + f(m_2) + \ldots + f(m_n)\right)$⁠，其中 $m_k$ 是各窄条的中点。</p>
+                    <p><b>梯形法：</b>$\int_a^b f\,\mathrm{d}x \approx h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + f(x_{n-1}) + \tfrac12 f(x_n)\right)$</p>
+                    <p>窄条数增加一倍，两种方法的误差都大约减小为原来的<b>四分之一</b>。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>左弯：</b>如果图象是左弯（下凸）的，梯形位于图象上方，梯形法给出的值偏大；右弯时偏小。</p>
+            <p class="b-note"><b>11 年级：</b>在选修领域“数值方法”中你已经用过矩形。现在你还知道了可以用来比较的精确值。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 窄条、矩形、梯形</div>
+        <p class="b-help" style="margin:0 0 12px">选择函数和方法，增加窄条的数量。与由微积分基本定理得到的精确值进行比较。</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 三种方法的比较</div>
+            <div class="b-text"><p>用 $n = 4$ 个窄条（$h = 0.5$⁠）近似计算 $\int_0^2 x^2\,\mathrm{d}x$⁠。</p></div>
+            <div class="b-sol"><p>解：左端点矩形：$0.5 \cdot (0 + 0.25 + 1 + 2.25) = 1.75$ · 中点矩形：$2.625$ · 梯形：$2.75$⁠。<span class="b-res">精确值为 $\tfrac83 \approx 2.667$</span>：中点法和梯形法要接近得多。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 钟形曲线</div>
+            <div class="b-text"><p>分别取 $n = 4$ 和 $n = 10$⁠，用梯形法近似计算 $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$⁠。</p></div>
+            <div class="b-sol"><p>解：$n = 4$⁠：$\approx 0.7430$ · $n = 10$⁠：$\approx 0.7462$ · CAS 给出 $0.7468$⁠。误差从 $0.004$ 减小到 $0.0006$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>取 $n = 4$⁠，用梯形法近似计算 $\int_0^{\pi} \sin x\,\mathrm{d}x$⁠，并与精确值比较。</p></div>
+            <div class="b-sol"><p>$h = \tfrac{\pi}{4}$⁠：$\tfrac{\pi}{4} \cdot \left(0 + \tfrac{\sqrt2}{2} + 1 + \tfrac{\sqrt2}{2} + 0\right) \approx 1.896$⁠。精确值为 2，梯形位于右弯曲线的下方。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>每隔两小时测量一次太阳能电池板的功率（单位：kW）：6 点 0，8 点 0.8，10 点 1.9，12 点 2.4，14 点 2.0，16 点 1.1，18 点 0.2。用梯形法估计它发出的电能（单位：kWh）。</p></div>
+            <div class="b-sol"><p>$h = 2$⁠：$2 \cdot (0 + 0.8 + 1.9 + 2.4 + 2.0 + 1.1 + 0.1) = 2 \times 8.3 = 16.6$ kWh。（两端的值只算一半：0 和 0.1。）</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>结合图象说明：为什么对 $\int_0^2 x^2\,\mathrm{d}x$⁠，无论 $n$ 取多大，梯形法给出的值总是偏大？</p></div>
+            <div class="b-sol"><p>$x^2$ 是左弯的：任意两点之间的弦都位于图象上方。所以梯形的面积总比图象下方的面积略大一些。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="480" data-ph="米"><p class="b-q-text">速度记录：每隔 10 s 为 0、8、14、17、18 m/s。按梯形法，行驶的路程是多少？</p><div class="b-sol"><p>480 m</p></div></div>
+        <div class="b-q" data-ans="2,75" data-tol="0.0001" data-ph="值"><p class="b-q-text">取 $n = 4$⁠，用梯形法计算 $\int_0^2 x^2\,\mathrm{d}x$ 的结果是多少？</p><div class="b-sol"><p>$0.5 \cdot (0 + 0.25 + 1 + 2.25 + 2) = 2.75$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="应用" data-toc-k="2" data-toc-short="2 应用">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>定积分的应用</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一天中的气温在变化。这一天<b>平均</b>有多暖和？要找的是一个矩形的高，这个矩形的面积与温度曲线下方的面积相同。</p></div></div>
+            <div class="b-text"><p>凡是一个量由许多小的部分累积而成的地方，都会出现积分：由速度得路程，由功率得能量，由力得功，由边际成本得成本。而一个函数的<b>平均值</b>就是积分除以区间长度。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 应用</div>
+                <div class="b-text">
+                    <p>函数在 $[a, b]$ 上的<b>平均值</b>：$\bar{f} = \dfrac{1}{b - a} \displaystyle\int_a^b f(x)\,\mathrm{d}x$</p>
+                    <p><b>物理：</b>路程 $= \int v\,\mathrm{d}t$⁠，能量 $= \int P\,\mathrm{d}t$⁠，功 $= \int F\,\mathrm{d}s$ · <b>经济：</b>成本 $=$ 固定成本 $+ \int K'\,\mathrm{d}x$</p>
+                    <p>步骤：识别总量和变化率，从题目中找出积分限，检查单位，结合实际情境解释结果。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>用单位检查：</b>kW 乘以 h 得到 kWh，N 乘以 m 得到 J（焦耳）。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 平均值</div>
+            <div class="b-text"><p>$f(x) = x^2$ 在 $[0, 3]$ 上的平均值是多少？$\sin x$ 在 $[0, \pi]$ 上的平均值是多少？</p></div>
+            <div class="b-sol"><p>解：$\tfrac13 \int_0^3 x^2\,\mathrm{d}x = \tfrac13 \times 9 = 3$ · $\tfrac{1}{\pi} \int_0^{\pi} \sin x\,\mathrm{d}x = \tfrac{2}{\pi} \approx 0.637$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 能量</div>
+            <div class="b-text"><p>一个电水壶在 4 分钟内消耗的功率为 $P(t) = 2 - 0.1t$ kW（$t$ 的单位为 min）。它消耗了多少电能？</p></div>
+            <div class="b-sol"><p>解：$\int_0^4 (2 - 0.1t)\,\mathrm{d}t = 8 - 0.8 = 7.2$ kW·min $= 0.12$ kWh。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $f(x) = 2x + 1$ 在 $[0, 4]$ 上的平均值。为什么这里它恰好就是区间中点处的函数值？</p></div>
+            <div class="b-sol"><p>$\tfrac14 \int_0^4 (2x + 1)\,\mathrm{d}x = \tfrac14 \times 20 = 5 = f(2)$⁠。对于直线，平均值就是区间中点处的函数值。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某天的气温为 $T(t) = 12 + 6\sin\left(\tfrac{\pi}{12}(t - 8)\right)$（°C，$t$ 的单位为小时）。借助 CAS 求 8 点到 20 点之间的平均气温。</p></div>
+            <div class="b-sol"><p>借助 CAS：$\tfrac{1}{12} \int_8^{20} T(t)\,\mathrm{d}t = 12 + \tfrac{12}{\pi} \approx 15.8$ °C。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一家公司的边际成本为 $K'(x) = 0.06x^2 - 2.4x + 30$（欧元/件）。如果把产量从 20 件提高到 40 件，成本增加多少？</p></div>
+            <div class="b-sol"><p>$\int_{20}^{40} K'(x)\,\mathrm{d}x = \Big[0.02x^3 - 1.2x^2 + 30x\Big]_{20}^{40} = 560 - 280 = 280$ 欧元（固定成本消掉了）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>在 $0 \le t \le 6$ 内，水以 $r(t) = 6t - t^2$（m³/h）流入一个水池。什么时候流入的水达到总量的一半？</p></div>
+            <div class="b-sol"><p>总量 $\int_0^6 r\,\mathrm{d}t = 36$ m³。由对称性，$3t^2 - \tfrac13 t^3 = 18$ 的解为 $t = 3$⁠：$r$ 的图象关于 $t = 3$ 对称。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="平均值"><p class="b-q-text">$x^2$ 在 $[0, 3]$ 上的平均值是多少？</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0,6366" data-tol="0.001" data-ph="平均值"><p class="b-q-text">$\sin x$ 在 $[0, \pi]$ 上的平均值是多少？</p><div class="b-sol"><p>$\tfrac{2}{\pi} \approx 0.6366$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>一名骑车人从静止出发，速度为 $v(t) = 0.5t$（m/s）。20 s 后他骑了多远？他的平均速度是多少？</p></div>
+            <div class="b-sol"><p>$\int_0^{20} 0.5t\,\mathrm{d}t = 100$ m，平均速度 $\tfrac{100}{20} = 5$ m/s。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与第 3.3 章的联系：</b>用四个梯形近似计算 $f(x) = \sqrt{x}$ 的图象在 $[0, 4]$ 上与 $x$ 轴之间的面积，并与精确值比较。</p></div>
+            <div class="b-sol"><p>$1 \cdot (0 + 1 + 1.414 + 1.732 + 1) = 5.146$⁠。精确值为 $\tfrac{16}{3} \approx 5.333$⁠：偏小，因为 $\sqrt{x}$ 是右弯的。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>对 $\int_0^2 x^2\,\mathrm{d}x$⁠，取 $n$ 个窄条的梯形法的误差为 $\tfrac{4}{3n^2}$⁠。要使误差小于 0.001，需要多少个窄条？</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{3n^2} < 0.001 \Rightarrow n^2 > 1333.3 \Rightarrow n \ge 37$⁠。用 $n = 4$ 检验这个公式：$\tfrac{4}{48} \approx 0.083 = 2.75 - 2.667$ ✓</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：开普勒的酒桶" data-toc-k="X" data-toc-short="开普勒">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">来自酒窖的数值方法</span></div>
+    <h2>开普勒的酒桶公式</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1613 年，天文学家约翰内斯·开普勒在林茨为自己的婚礼购买葡萄酒。商人用一根木杆斜插进桶的注酒孔来测量酒桶的容量。开普勒怀疑，对形状各不相同的酒桶，这样测量不可能都准确，于是写了一整本书来讨论酒桶容积的计算。</p>
+            <p>书中有一个近似公式，今天称为开普勒酒桶公式：$\int_a^b f(x)\,\mathrm{d}x \approx \tfrac{b - a}{6} \cdot \left(f(a) + 4f\left(\tfrac{a + b}{2}\right) + f(b)\right)$⁠。对 $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$⁠，它给出 $0.7472$⁠，只用了三个函数值，却比取十个窄条的梯形法还要精确。对三次及以下的多项式，它甚至是精确的：对 $\int_0^2 x^2\,\mathrm{d}x$⁠，它给出的恰好是 $\tfrac83$⁠。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Johannes Kepler: Nova stereometria doliorum vinariorum. Linz 1615.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>梯形法</h4><p>$h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + \tfrac12 f(x_n)\right)$</p></div>
+        <div><p>速度记录：480 m · $\int_0^2 x^2$⁠：2.75</p></div></div>
+    <div class="b-rueck"><div><h4>矩形法</h4><p>$h \cdot (f(m_1) + \ldots + f(m_n))$⁠，取各窄条的中点。</p></div>
+        <div><p>$\int_0^2 x^2$⁠：2.625</p></div></div>
+    <div class="b-rueck"><div><h4>精确度</h4><p>窄条数增加一倍，误差约为原来的四分之一。</p></div>
+        <div><p>左弯曲线：梯形偏大</p></div></div>
+    <div class="b-rueck"><div><h4>平均值</h4><p>$\bar{f} = \tfrac{1}{b - a} \int_a^b f\,\mathrm{d}x$</p></div>
+        <div><p>$\sin x$ 在 $[0, \pi]$ 上：$\tfrac{2}{\pi}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="2,625" data-tol="0.0001" data-ph="值"><p class="b-q-text">取 $n = 4$⁠，用矩形法（取中点）计算 $\int_0^2 x^2\,\mathrm{d}x$ 的结果是多少？</p><div class="b-sol"><p>$0.5 \cdot (0.0625 + 0.5625 + 1.5625 + 3.0625) = 2.625$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">图象是左弯的。梯形法给出的值……</p>
+                <div class="b-mc"><button>偏大</button><button>偏小</button><button>是精确值</button></div>
+                <div class="b-sol"><p>弦位于图象上方。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="5" data-ph="平均值"><p class="b-q-text">$2x + 1$ 在 $[0, 4]$ 上的平均值是多少？</p><div class="b-sol"><p>5</p></div></div>
+            <div class="b-q" data-ans="16,6" data-tol="0.01" data-ph="kWh"><p class="b-q-text">太阳能电池板（第 2 题）：发出的电能是多少 kWh？</p><div class="b-sol"><p>16.6 kWh</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">积分反应堆</span><span class="b-lab-what">积分与近似</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 13 年级 · 学习领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-zh/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-zh/numerik.js"></script>
+</body>
+</html>
