@@ -41,6 +41,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // book zh-5 mathe13lk-zh:
         // integrieren (lb3-1): the kind "Lineare Verkettung" and the placeholder
         'Lineare Verkettung': '线性复合', 'z. B. x^3/3 - 2x oder -cos(2x)/2': '例如 x^3/3 - 2x 或 -cos(2x)/2',
+        // schar (lb7-1): Funktionenschar = 函数族, Ortskurve = 轨迹
+        'Funktionenschar': '函数族', 'Funktionenschar mit Ortskurve': '函数族及其轨迹', 'Parameter $a$': '参数 $a$',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -111,6 +113,11 @@ window.BuchZH && BuchZH.add('analysis', {
         // integrieren (lb3-1); "· 3 von 5 gelöst" is the rule of zh-1 (ableiten)
         ['Bestimme eine Stammfunktion: $f(x) = ', '求一个原函数：$f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', '还不对。对你的答案求导来检验。提示：'],
+        // schar (lb7-1)
+        ['Hochpunkt $(', '极大值点 $('], ['Tiefpunkt $(', '极小值点 $('],
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.', '当 $a \\le 0$ 时没有极值点：这时 $f_a\'(x) = 3x^2 - a$ 没有变号的零点。'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', '函数族中的每条抛物线都经过原点，因为对所有 $a$ 都有 $f_a(0) = 0$。'],
+        [' Ortskurve der Extrempunkte zeigen', ' 显示极值点的轨迹'], ['Ortskurve aller Extrempunkte (violett): $', '所有极值点的轨迹（紫色）：$'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -125,5 +132,8 @@ window.BuchZH && BuchZH.add('analysis', {
         [/>Bei (\$[^$]*\$): /g, '>当 $1 时：'],
         // zh-2 lb2-6 (31.12.2026): optimieren: "$V ≈ 1056.3$ (Maximum). Die zweite …" → "$V ≈ 1056.3$（最大值）。第二个……"
         [/ ?\((Maximum|Minimum)\)\. ?/g, (m, k) => k === 'Maximum' ? '（最大值）。' : '（最小值）。'],
+        // book zh-5 mathe13lk-zh:
+        // schar: the full stop after the formula of the locus
+        [/(Ortskurve aller Extrempunkte \(violett\): \$[^$]*\$)\. /g, '$1。'],
     ]
 });
