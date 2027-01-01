@@ -208,7 +208,9 @@
     // digits reads like their zero ٠; a scalar product of two vectors (\vec a \cdot \vec b) keeps its dot
     // (not after a superscript or subscript group: A^{-1} \cdot A keeps its dot)
     if (AR) MATH_OPTS.preProcess = tex => tex.replace(/(?<![\^_]\{[^{}]*)(\d|\d\})(\s*)\\cdot(?![A-Za-z])(\s*)/g, '$1$2\\times$3')
-        .replace(/\\cdot(?![A-Za-z])(\s*)(?=\{?\d)/g, '\\times$1');
+        .replace(/\\cdot(?![A-Za-z])(\s*)(?=\{?\d)/g, '\\times$1')
+        // and the Arabic percent sign ٪ (U+066A) for \%, as the chapter text writes it (KaTeX_Main draws it with Vazirmatn)
+        .replace(/\\%/g, '\\char"066A ');
     if (UK) MATH_OPTS.macros = { '\\tan': '\\operatorname{tg}', '\\cot': '\\operatorname{ctg}', '\\arctan': '\\operatorname{arctg}',
         '\\arccot': '\\operatorname{arcctg}' };
     function math(el) {
