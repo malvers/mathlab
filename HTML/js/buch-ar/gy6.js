@@ -319,9 +319,12 @@ window.BuchAR && BuchAR.add('gy6', {
             return [
                 // the value of a slider ("4,5 cm", konstruktion6, flaeche6, prisma6) stays on one line: no-break space before the unit
                 [/^([\d,]+) (?:(mm|cm|dm|km|m)|(مم|سم|دسم|كم|م))$/, (m, n, u, d) => n + '\u00a0' + (u ? U[u] : d)],
-                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body, at, all) => {
                     let last = null;
                     body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
+                    // w390b: an equation that opens its line ("<br>$A = … = 18$ سم²", flaeche6) and its unit in one left-to-right
+                    // isolate (as in ar-2): the unit right of the result; inside a sentence as before (prisma6: its phrases need the "$")
+                    if (/=|\\approx/.test(body) && /(^|>)\s*$/.test(all.slice(0, at))) return '\u200F\u2066$' + body + '$\u00A0' + last + '\u2069';
                     return '$' + body + '$ ' + last;
                 }],
                 [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + pw(p)],

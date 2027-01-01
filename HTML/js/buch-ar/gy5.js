@@ -357,9 +357,15 @@ window.BuchAR && BuchAR.add('gy5', {
                 // a formula with units (rechteck5, quader5): the units leave the formula and the last one follows it -
                 // "$A = a \\cdot b = 4 \\text{ cm} \\cdot 3 \\text{ cm} = 12 \\text{ cm}^2$" → "$A = a \\cdot b = 4 \\cdot 3 = 12$ سم²"
                 // (Arabic inside a formula of a widget comes out right to left there)
-                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body, at, all) => {
                     let last = null;
                     body = body.replace(/\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + (p === '^2' ? '²' : p === '^3' ? '³' : ''); return ''; });
+                    // w390b: an equation that opens its line ("<p>$A = … = 24$ سم²") and its unit in one left-to-right isolate
+                    // after an RLM - the line stays right to left, the unit stands right of the result («= 24 سم²»), not left
+                    // of "A"; a no-break space keeps them together. A lone number ("الحجم $7$ سم³", wuerfelbauos6: no = or ≈)
+                    // keeps the Arabic order (the unit is already beside it), and so does a formula inside a sentence (its phrase
+                    // comes after the rules and needs the "$")
+                    if (/=|\\approx/.test(body) && /(^|>)\s*$/.test(all.slice(0, at))) return '\u200F\u2066$' + body + '$\u00A0' + last + '\u2069';
                     return '$' + body + '$ ' + last;
                 }],
             ];
