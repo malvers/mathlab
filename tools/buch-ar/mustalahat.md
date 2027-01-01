@@ -921,6 +921,23 @@ the blocks in exponential.js and spiele.js are empty, as in Dari). Terms of ar-1
 | Deckungsbeitrag · Walmdach · Pultdach | هامش المساهمة · السقف المنحدر من أربع جهات · سقف أحادي الميل | |
 | Mittellinie (sine) · Winkelhalbierende (y = x) | خطّ الوسط · منصّف الزاوية | |
 
+### ar-24d pruefung-ar (Abitur stochastics: abi-stochastik, abi-erwartungswert, abi-stochastik-lk, abi-simulation)
+
+Terms of §7, mathe12-ar, mathe13-ar and ar-24 wherever they have one; new here:
+
+| German | Arabic | why / note |
+|---|---|---|
+| Annahmebereich (beside Ablehnungsbereich منطقة الرفض) | منطقة القبول | no Arabic book had it yet |
+| linksseitiger Test · Gegenhypothese · Randwert ($p = p_0$) | الاختبار من اليسار · الفرضية البديلة · القيمة الحدّية | mathe13-ar (من اليسار) |
+| Einsatz · Auszahlung · Hauptgewinn · fair | الرهان · المبلغ المدفوع · الجائزة الكبرى · عادلة | mathe12-ar / mathegy10-ar |
+| Beanstandung · beanstandet werden (quality check) | إخفاق · يُخفق في الفحص | «إخفاق واحد بالضبط / على الأقل» |
+| Zulieferer · schadhaft · Ausschuss | المورّد · معيبة · نسبة المعيب | mathe13-ar |
+| trennscharf (a test) | قوي القدرة على التمييز («ضعيف القدرة على التمييز») | |
+| Versandhandel · Retoure | البيع عن بُعد · المرتجعات (مرتجع) | |
+| Reinschriftbogen | ورقة الإجابة النهائية | |
+| $P(\text{rot})$, $P(\text{rot, rot})$ in the text | احتمال الأحمر $P(R)$, احتمال كرتين حمراوين $P(RR)$; with three colours only words: احتمال الأحمر $\frac{1}{8}$ | brief round 3 (G is the Gewinn there) |
+| negative number in an SVG label | U+200E before the minus («القيمة المتوقعة ‎−0,25 يورو») | as the rule for raw negative numbers in the text; checked in Chrome (minus left of the digits) |
+
 ### ar-24b pruefung-ar (BLF and Vergleichsarbeit half, start page)
 
 | German | Arabic | why |
