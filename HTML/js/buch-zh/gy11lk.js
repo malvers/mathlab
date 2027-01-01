@@ -33,6 +33,8 @@ window.BuchZH && BuchZH.add('gy11lk', {
             '沙滩和水：救生员从 A 经过水边的点 P 到达游泳者 B 的路线',
         'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': '时间 T 随她入水点 x 的变化',
         'Sand': '沙滩', 'Wasser': '水', 'T in s': 'T/s',
+        // produktregel: class names that check.mjs takes for text (identity)
+        'b-svgbox lk-prod': 'b-svgbox lk-prod', 'lk-lab lk-small': 'lk-lab lk-small',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -55,7 +57,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
             '$，在 $x = 1.5$ 处。当 $x$ 增加 $h$ 时，面积 $u \\cdot v$ 增加两个窄条和一个角：'],
         ['Für $h \\to 0$ geht die Ecke $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ gegen $0 \\cdot v\'$, übrig bleibt $u\\,v\' + u\'\\,v = ',
             '当 $h \\to 0$ 时，角 $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ 趋近于 $0 \\cdot v\'$，剩下 $u\\,v\' + u\'\\,v = '],
-        ['$: die <b>Produktregel</b>.', '$：这就是<b>乘积的求导法则</b>。'],
+        ['$: die <b>Produktregel</b>.', '$：这就是<b>乘积法则</b>。'],
         // randextrema
         ['$ auf $[', '$，区间 $['],
         [']$. Kandidaten: die Stellen mit $f\'(x) = 0$ und Vorzeichenwechsel im Inneren, dazu die beiden Ränder.',
