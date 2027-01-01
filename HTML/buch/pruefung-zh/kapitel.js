@@ -17,12 +17,12 @@ window.BUCH = {
         { file: 'abi-ueberblick.html', lb: 'Abitur · 概览', k: '1', title: 'Abitur 的结构',
           sub: 'A 部分和 B 部分，分值，题型，指令词，练习顺序', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-teila.html', lb: 'Abitur · A 部分', k: '2', title: 'A 部分：不用辅助工具',
-          sub: '选择题，关于面积、平面、棱锥和不放回抽取的简答题', when: 'GK 与 LK', ustd: 0 }
+          sub: '选择题，关于面积、平面、棱锥和不放回抽取的简答题', when: 'GK 与 LK', ustd: 0 },
+        { file: 'abi-analysis.html', lb: 'Abitur · 分析', k: '3', title: '分析',
+          sub: '函数研究，平行切线，实际情境中的 e 函数', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-analysis.html', lb: 'Abitur · 分析', k: '3', title: '分析',
-          sub: '函数研究，平行切线，实际情境中的 e 函数', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-analysis-lk.html', lb: 'Abitur · 分析', k: '4', title: 'Leistungskurs 中的分析',
           sub: '含参数的 e 函数，正弦，两个模型之差', when: '仅 LK', ustd: 0 },
         { file: 'abi-schar.html', lb: 'Abitur · 分析', k: '5', title: '函数族',
