@@ -140,9 +140,12 @@ window.BuchAR && BuchAR.add('geometrie', {
         ...(() => {
             const U = { 'mm': 'مم', 'cm': 'سم', 'dm': 'دسم', 'km': 'كم', 'm': 'م' };
             const pw = p => p === '^2' ? '²' : p === '^3' ? '³' : '';
-            const units = s => s.replace(/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+            const units = s => s.replace(/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body, at, all) => {
                 let last = null;
                 body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
+                // w390b: an equation that is a whole line ("<br>$h_s = … \approx 8{,}54$ سم<br>", spitzkoerper) and its unit in one
+                // left-to-right isolate after an RLM (as in ar-2): the unit right of the result, not left of "h_s"; a " · " list as before
+                if (/=|\\approx/.test(body) && /(^|>)\s*$/.test(all.slice(0, at)) && /^\s*(<|$)/.test(all.slice(at + m.length))) return '\u200F\u2066$' + body + '$\u00A0' + last + '\u2069';
                 return '$' + body + '$ ' + last;
             }).replace(/\$ (مم|سم|دسم|كم|م)([²³]?) · \$/g, '$ $1$2، $').replace(/(^<p [^>]*>|<br>)(?=\$)/g, '$1\u200f');
             return [

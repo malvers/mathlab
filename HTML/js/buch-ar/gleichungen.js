@@ -80,9 +80,11 @@ window.BuchAR && BuchAR.add('gleichungen', {
         // "$V = \pi r^2 h \approx 226{,}19$ سم³"); every line that starts with a formula gets U+200F (right to left)
         ...(() => {
             const pw = p => p === '^2' ? '²' : p === '^3' ? '³' : '';
-            const units = s => s.replace(/\$([^$]*?\\text\{cm\}[^$]*)\$/g, (m, body) => {
+            const units = s => s.replace(/\$([^$]*?\\text\{cm\}[^$]*)\$/g, (m, body, at, all) => {
                 let last = null;
                 body = body.replace(/\s*(?:\\,)?\s*\\text\{cm\}(\^[23])?/g, (x, p) => { last = 'سم' + pw(p); return ''; });
+                // w390b: a formula line and its unit in one left-to-right isolate after an RLM (as in ar-2): «V = πr²h ≈ 226,19 سم³»
+                if (/=|\\approx/.test(body) && /(^|>)\s*$/.test(all.slice(0, at)) && /^\s*(<|$)/.test(all.slice(at + m.length))) return '\u200F\u2066$' + body + '$\u00A0' + last + '\u2069';
                 return '$' + body + '$ ' + last;
             }).replace(/(^<p [^>]*>|<br>)(?=\$)/g, '$1\u200f');
             return [[/^<p style="margin:0;line-height:2">\$V = \\(?:pi r\^2 h|tfrac13 \\pi r\^2 h|tfrac43 \\pi r\^3)[\s\S]*$/, units]];
