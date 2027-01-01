@@ -68,6 +68,8 @@ window.BuchZH && BuchZH.add('stochastik', {
         'Einmal ziehen': '抽取一次', 'URNE': '袋子',
         // pascal: 杨辉三角（帕斯卡三角）
         '$n$ (Zeile)': '$n$（行）', '$k$ (Stelle)': '$k$（位置）', 'Pascalsches Dreieck bis zur Zeile 10': '到第 10 行的杨辉三角（帕斯卡三角）',
+        // urne: a class name that check.mjs takes for text (identity)
+        'ur-list b-scroll': 'ur-list b-scroll',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -122,6 +124,16 @@ window.BuchZH && BuchZH.add('stochastik', {
         // pascal
         ['Summenregel (grün umrandet): $', '加法规律（绿色框）：$'], ['Symmetrie (gestrichelt): $', '对称性（虚线）：$'],
         ['Die Mitte der Zeile: $', '这一行的中间：$'], ['}$ ist hier sein eigenes Spiegelbild.', '}$ 在这里是它自己的对称项。'],
+        // urne, pascal: the pieces of the sentences that the rules above translate whole (for check.mjs; at run time the rules have
+        // already turned the sentence)
+        [' größer">', ' 加 1">'], ['ein Zahlenschloss mit ', '密码锁，转轮数 '], [' Rädern zu je ', '，每个转轮的数字个数 '], [' Ziffern', ''],
+        [' Personen stellen sich in eine Reihe', ' 个人排成一排'], ['ein Siegerpodest: ', '领奖台：'], [' Startern auf die Plätze 1 bis ', ' 名选手，名次 1 至 '],
+        ['Lotto: ', '乐透：'], [' aus ', ' 选 '], [' Zahlen, die Reihenfolge der Ziehung zählt nicht', ' 个数，开奖顺序无关'],
+        [' Kugeln Eis aus ', ' 个冰淇淋球，口味数 '], [' Sorten, eine Sorte darf mehrfach vorkommen', '，同一种口味可以选多次'],
+        [' Möglichkeiten sind zu viele zum Auflisten.', ' 种可能太多了，无法一一列出。'],
+        ['aria-label="Pascalsches Dreieck bis zur Zeile ', 'aria-label="杨辉三角，行数 '],
+        [': So viele Möglichkeiten gibt es, $', '：选法的个数，$'], ['$ auszuwählen.', '$。'], [' von ', ' / '],
+        ['$ auswählen heißt $', '$ 个就是去掉 $'],
     ],
     rule: [
         // zh0: notation of the module, for every book
