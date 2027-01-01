@@ -20,7 +20,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
         // linapprox (lb2-2): lineare Approximation = 线性近似, Ausschnitt = 窗口
         'Ausschnitt: halbe Breite $r$': '窗口：半宽 $r$',
         'Funktionsgraph und Tangente in einem Ausschnitt, der sich verkleinern lässt': '可以缩小的窗口中的函数图象和切线',
-        // produktregel (lb2-4): Produktregel = 乘积的求导法则, Zuwachs = 增量, Streifen = 窄条, Ecke = 角
+        // produktregel (lb2-4): Produktregel = 积的法则, Zuwachs = 增量, Streifen = 窄条, Ecke = 角
         'Zuwachs $h$ von $x$': '$x$ 的增量 $h$',
         'Rechteck mit den Seiten u und v und seinem Zuwachs aus zwei Streifen und einer Ecke': '边长为 u 和 v 的矩形，以及由两个窄条和一个角组成的增量',
         // randextrema (lb2-5): lokal / global = 极值 / 最值, Rand = 端点
@@ -57,7 +57,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
             '$，在 $x = 1.5$ 处。当 $x$ 增加 $h$ 时，面积 $u \\cdot v$ 增加两个窄条和一个角：'],
         ['Für $h \\to 0$ geht die Ecke $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ gegen $0 \\cdot v\'$, übrig bleibt $u\\,v\' + u\'\\,v = ',
             '当 $h \\to 0$ 时，角 $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ 趋近于 $0 \\cdot v\'$，剩下 $u\\,v\' + u\'\\,v = '],
-        ['$: die <b>Produktregel</b>.', '$：这就是<b>乘积法则</b>。'],
+        ['$: die <b>Produktregel</b>.', '$：这就是<b>积的法则</b>。'],
         // randextrema
         ['$ auf $[', '$，区间 $['],
         [']$. Kandidaten: die Stellen mit $f\'(x) = 0$ und Vorzeichenwechsel im Inneren, dazu die beiden Ränder.',
