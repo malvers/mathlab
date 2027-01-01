@@ -21,12 +21,12 @@ window.BUCH = {
         { file: 'abi-analysis.html', lb: 'Abitur · 分析', k: '3', title: '分析',
           sub: '函数研究，平行切线，实际情境中的 e 函数', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-analysis-lk.html', lb: 'Abitur · 分析', k: '4', title: 'Leistungskurs 中的分析',
-          sub: '含参数的 e 函数，正弦，两个模型之差', when: '仅 LK', ustd: 0 }
+          sub: '含参数的 e 函数，正弦，两个模型之差', when: '仅 LK', ustd: 0 },
+        { file: 'abi-schar.html', lb: 'Abitur · 分析', k: '5', title: '函数族',
+          sub: '依赖于 t 的零点、极值点和面积，轨迹曲线', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-schar.html', lb: 'Abitur · 分析', k: '5', title: '函数族',
-          sub: '依赖于 t 的零点、极值点和面积，轨迹曲线', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-integral.html', lb: 'Abitur · 分析', k: '6', title: '积分学',
           sub: '面积，分割面积，平均值，由变化率求总量', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-extremwert.html', lb: 'Abitur · 分析', k: '7', title: '最值问题',
