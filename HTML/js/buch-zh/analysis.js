@@ -194,6 +194,8 @@ window.BuchZH && BuchZH.add('analysis', {
         [/\$\. Für (\$x \\to )/g, '$。Für $1'],
         // efunktion: "Für $x \to -\infty$ geht $f(x) \to 1$" → "当 $x \to -\infty$ 时，$f(x) \to 1$"
         [/Für (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '当 $1 时，$2'],
+        // efunktion: same sentence when funktionen.js is loaded first and its rule has already turned "Für … geht" into "当 … 时，"
+        [/\$\. (当 \$x \\to )/g, '$。$1'],
         // efunktion: "… kann nicht $0.5$ sein" → "… 不可能等于 $0.5$" (the beginning is a phrase)
         [/kann nicht (\$[^$]*\$) sein/g, 'kann nicht $1'],
         // efunktion: "$. $f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." in one piece
