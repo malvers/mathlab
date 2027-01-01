@@ -957,3 +957,12 @@ Terms of §7, mathe12-ar, mathe13-ar and ar-24 wherever they have one; new here:
 | LE · FE | وحدة طول · وحدة مساحة | |
 | Pasch · Losbude · Gewinnlos (G) · Niete (N) · Lostrommel | زوج متماثل · كشك اليانصيب · ورقة رابحة · ورقة خاسرة · أسطوانة اليانصيب | G / N stay as letters, explained |
 | Bezugsgruppe · Mantellinie · Öffnungswinkel (Kegel / Kamera) · Diskriminante · Berührpunkt | المجموعة المرجعية · المولّد · زاوية الرأس / زاوية الرؤية · المميّز · نقطة التماس | |
+
+### ar-24 (continued: abi-geometrie-lk, abi-matrizen, abi-leontief)
+Walmdreieck = المثلث الطرفي · Firstlinie = خط قمة السقف (First = قمة السقف, as mathe13-ar) · Traufebene / Traufhöhe =
+مستوى / ارتفاع الحافة السفلى للسقف · Kompaktheit = الاكتناز · Hüllfläche = الغلاف الخارجي · Öffnungswinkel des Daches =
+زاوية الرأس · Nebenwinkel = الزاوية المكمّلة · Ebenenschar = عائلة مستويات · Gesamtproduktionsmatrix = مصفوفة الإنتاج الكلية ·
+Verflechtungsdiagramm = مخطط التشابك الإنتاجي · Fixkosten = التكاليف الثابتة · Erlös = الإيراد · Engpassrohstoff = المادة
+الخام الشحيحة · überbestimmt = زائد التحديد · Zeilenvektor = متّجه صفّي · Vorleistung = المدخلات الوسيطة · Eigenverbrauch =
+الاستهلاك الذاتي · Input-/Outputmatrix = مصفوفة المدخلات / المخرجات · Entwicklung nach der 1. Zeile = النشر وفق الصف الأول ·
+Gesamtproduktion = الإنتاج الكلي · ME (Mengeneinheit) = وحدة (with its counting form).
