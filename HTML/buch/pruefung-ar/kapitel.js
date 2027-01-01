@@ -9,7 +9,7 @@
 window.BUCH = {
     lang: 'ar',
     druck: false,
-    title: 'التدريب على امتحانات الرياضيات · Abitur و BLF و Vergleichsarbeit',
+    title: 'التدريب على امتحانات الرياضيات · Abitur وBLF وVergleichsarbeit',
     short: 'التدريب على الامتحانات',
     // the dedication page at the front of the print edition (js/buch-druck.js), kapitel.py WIDMUNG
     widmung: 'إلى فرانتسيسكا وفرانتس',
@@ -18,7 +18,7 @@ window.BUCH = {
         { file: 'abi-ueberblick.html', lb: 'Abitur · نظرة عامة', k: '1', title: 'هكذا يُبنى امتحان Abitur',
           sub: 'الجزء A والجزء B، نقاط التقييم، أنواع الأسئلة، أفعال الأمر، ترتيب التدرّب', when: 'المقرّر الأساسي والمتقدّم', ustd: 0 },
         { file: 'abi-teila.html', lb: 'Abitur · الجزء A', k: '2', title: 'الجزء A: دون أدوات مساعدة',
-          sub: 'أسئلة الاختيار، أسئلة قصيرة عن المساحة والمستوى والهرم، السحب دون إرجاع', when: 'المقرّر الأساسي والمتقدّم', ustd: 0 },
+          sub: 'أسئلة الاختيار من متعدد، أسئلة قصيرة عن المساحة والمستوى والهرم، السحب دون إرجاع', when: 'المقرّر الأساسي والمتقدّم', ustd: 0 },
         { file: 'abi-analysis.html', lb: 'Abitur · التحليل', k: '3', title: 'التحليل',
           sub: 'دراسة الدالة، مماسات متوازية، دالة e في سياق تطبيقي', when: 'المقرّر الأساسي والمتقدّم', ustd: 0 },
         { file: 'abi-analysis-lk.html', lb: 'Abitur · التحليل', k: '4', title: 'التحليل في المقرّر المتقدّم',
