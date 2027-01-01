@@ -62,6 +62,14 @@ Translated: the text, and the text attributes `data-toc`, `data-toc-short`, `dat
 There is no Chinese word list, so `check.mjs --lang zh` measures leftover Latin words only against the Chinese
 dictionaries; the GERMAN pattern works unchanged (Chinese characters are no word characters for `\b`).
 
+## Live (01.01.2027)
+
+Doc, 01.01.2027: "Ja, der chinesische Pilot darf live gehen". Branch `claude/zh-live` merged `zh-pilot` into main behind
+Arabic: `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs, ar, zh)`, zh the **thirteenth** word; zh after ar in every
+language list (check.mjs, encheck.mjs, wrap.py, make-og.mjs, buch-feedback.js, buch-gruss.js, buch-fotos.js). The 中文版
+buttons are on every start page of the books that have a Chinese edition, the zh start pages link every edition incl.
+العربية; BOOK_LANGS in index.html lists zh. Preview cards and page pictures: made on Doc's Mac after landing.
+
 ## Not yet
 
-Bookshelf entry, preview cards, print edition, a native speaker's review (open questions at the end of `shuyu.md`).
+Print edition, a native speaker's review (open questions at the end of `shuyu.md`).
