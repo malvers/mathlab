@@ -35,12 +35,12 @@ window.BUCH = {
         { file: 'abi-geometrie.html', lb: 'Abitur · 解析几何', k: '10', title: '解析几何',
           sub: '空间中的几何体，平面，倾角，距离，投影', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-geometrie-lk.html', lb: 'Abitur · 解析几何', k: '11', title: 'Leistungskurs 中的几何',
-          sub: '四坡屋顶，向量积，直线与平面的夹角，平面族', when: '仅 LK', ustd: 0 }
+          sub: '四坡屋顶，向量积，直线与平面的夹角，平面族', when: '仅 LK', ustd: 0 },
+        { file: 'abi-matrizen.html', lb: 'Abitur · 线性代数', k: '12', title: '线性代数',
+          sub: '生产关联，原材料需求，边际贡献，无解的方程组', when: 'GK 与 LK', ustd: 0 }
     ]
 };
 /* still to translate (the entries are ready):
-        { file: 'abi-matrizen.html', lb: 'Abitur · 线性代数', k: '12', title: '线性代数',
-          sub: '生产关联，原材料需求，边际贡献，无解的方程组', when: 'GK 与 LK', ustd: 0 },
         { file: 'abi-leontief.html', lb: 'Abitur · 线性代数', k: '13', title: '里昂惕夫模型',
           sub: '技术矩阵，里昂惕夫逆矩阵，含参数的矩阵', when: '仅 LK', ustd: 0 },
         { file: 'abi-stochastik.html', lb: 'Abitur · 概率统计', k: '14', title: '概率统计',
