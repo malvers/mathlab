@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 11 LK · 第 1.2 章 · 变化率与导数的概念 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="线性近似、差商与微商、由定义求导数、可导性。第 1.2 章，互动教科书《数学 · Gymnasium 11 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.2 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.2 章 · 学习领域 1 · 9月</p>
+            <h1>变化率与导数的概念</h1>
+            <p class="b-hero-lead">一块石头恰好在这一瞬间下落得有多快？一个细菌培养物此刻增长得有多快？答案是一个<b>瞬时变化率</b>：平均变化率的极限。在图象上，它是<b>切线</b>的斜率，而切线是能够紧贴曲线的最好的直线。在 Leistungskurs 中，你直接<b>由定义</b>推导导数，包括 $a^x$ 的导数，并在这个过程中遇到数 $e$⁠。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">4 个实验室和练习</span><span class="b-chip">数学史</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x+1","2*x-3"]' data-labels='["f","切线"]' data-lat="[2.2,-2.6]" data-x="-3,3.5" data-y="-3,4" data-pts="[[2,1]]" data-h="240" data-aria="一个函数图象及其在点 (2, 1) 处的切线"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把<b>差商</b>理解为割线的斜率和平均变化率</li>
+                <li>把<b>微商</b>理解为切线的斜率和瞬时变化率</li>
+                <li>在某一点附近用函数的切线对函数作<b>线性近似</b></li>
+                <li><b>由定义</b>求 $x^2$ 和 $a^x$ 的导数，画出导函数及其图象的草图，并检验<b>可导性</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">过点 $(1, 2)$ 和 $(3, 8)$ 的直线的斜率是多少？</p><div class="b-sol"><p>$\tfrac{8 - 2}{3 - 1} = 3$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{h \to 0} (6 + h)$⁠。</p><div class="b-sol"><p>6</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(2 + h)^2$ 等于什么？</p><div class="b-mc"><button>$4 + h^2$</button><button>$4 + 2h + h^2$</button><button>$4 + 4h + h^2$</button></div><div class="b-sol"><p>完全平方公式。</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3} + 1$⁠。</p><div class="b-sol"><p>$6 + 1 = 7$（第 1.1 章）</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">下落的石头</div>
+            <div class="b-text"><p>一块石头在 $t$ 秒内大约下落 $s(t) = 5t^2$ 米。</p>
+                <ul><li>在 1 秒到 2 秒之间、1.9 秒到 2 秒之间、1.99 秒到 2 秒之间，它的平均速度各是多少？</li><li>恰好在 2 秒时，它的速度是多少？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">放大图象</div>
+            <div class="b-text"><p>用图形计算器画出 $y = x^2$⁠，并不断放大点 $(1, 1)$ 附近的部分。</p>
+                <ul><li>放大几次之后你们看到了什么？你们看到的东西斜率是多少？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">斜率实验室</span><span class="b-lab-what">斜率与切线</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">2ˣ 在 0 处有多陡？</div>
+            <div class="b-text"><p>对 $h = 0.1$⁠；0.01；0.001 计算 $\tfrac{2^h - 1}{h}$⁠，并对 $3^h$ 做同样的计算。</p>
+                <ul><li>这些商趋于哪些数？是否存在一个底数，使结果恰好是 1？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="从割线到切线" data-toc-k="1" data-toc-short="1 切线">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">5 课时</span></div>
+    <h2><span class="b-no">1</span>从割线到切线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在 1 秒到 2 秒之间，石头下落了 $s(2) - s(1) = 15$ m，所以平均速度是 15 m/s。在 2 秒到 $2 + h$ 秒之间，平均速度是每秒 $\tfrac{5(2 + h)^2 - 20}{h} = 20 + 5h$ 米。时间间隔越来越短，这个数就越来越接近<b>瞬时速度</b> 20 m/s。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 差商与微商</div>
+                <div class="b-text">
+                    <p><b>差商</b> $\dfrac{f(x_0 + h) - f(x_0)}{h}$ 是过点 $(x_0, f(x_0))$ 和 $(x_0 + h, f(x_0 + h))$ 的割线的斜率，即<b>平均变化率</b>。</p>
+                    <p>如果当 $h \to 0$ 时它的极限存在，就说 $f$ 在 $x_0$ 处<b>可导</b>，而 $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$ 是<b>微商</b>：切线的斜率和<b>瞬时变化率</b>。</p>
+                    <p>切线 $t(x) = f(x_0) + f'(x_0)(x - x_0)$ 是最好的<b>线性近似</b>：$f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$⁠，而且误差比 $h$ 更快地变小。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记法：</b>$f'(x_0)$（拉格朗日）和 $\tfrac{\mathrm{d}f}{\mathrm{d}x}$（莱布尼茨）。物理学家对时间求导时在字母上加一个点：$\dot{s}$（牛顿）。</p>
+            <p class="b-note"><b>单位：</b>变化率的单位是“$y$ 的单位每 $x$ 的单位”：米每秒、度每分钟、欧元每件。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 割线变成切线</div>
+        <p class="b-help" style="margin:0 0 12px">把第二个点向第一个点拖动。差商越来越接近切线的斜率。</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 瞬时速度</div>
+            <div class="b-text"><p>石头的下落满足 $s(t) = 5t^2$⁠，求它在 2 秒时的速度。</p></div>
+            <div class="b-sol"><p>解：$\dfrac{s(2 + h) - s(2)}{h} = \dfrac{20 + 20h + 5h^2 - 20}{h} = 20 + 5h$⁠。</p>
+                <p>当 $h \to 0$ 时的极限：<span class="b-res">$s'(2) = 20$ m/s</span>，即 72 km/h。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 线性近似</div>
+            <div class="b-text"><p>用 $f(x) = \sqrt{x}$ 在 $x_0 = 4$ 处的切线近似计算 $\sqrt{4.1}$⁠。已知 $f'(4) = \tfrac14$⁠。</p></div>
+            <div class="b-sol"><p>解：$\sqrt{4 + h} \approx 2 + \tfrac14 h$⁠，取 $h = 0.1$⁠：$\sqrt{4.1} \approx 2.025$⁠。</p>
+                <p>精确值为 $2.024\,846$⁠：<span class="b-res">误差只有约 $0.000\,15$</span>。</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 局部看，每条曲线都是直的</div>
+        <p class="b-help" style="margin:0 0 12px">缩小窗口。曲线和切线变得无法区分，误差比 $h$ 缩小得更快。</p>
+        <div data-widget="linapprox"></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $f(x) = x^3$ 在 $[1, 3]$ 上和在 $[1, 2]$ 上的平均变化率。</p></div>
+            <div class="b-sol"><p>$\tfrac{27 - 1}{2} = 13$ 和 $\tfrac{8 - 1}{1} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>向一个水池注水：在第 0、2、5 和 10 分钟时，池中分别有 0、120、270 和 420 升水。计算三个时间段内的平均注水速度。你发现了什么？</p></div>
+            <div class="b-sol"><p>60 l/min、50 l/min、30 l/min。注水越来越慢。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用差商的极限求 $f(x) = \tfrac1x$ 在 $x_0 = 2$ 处的瞬时变化率。</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)h} = \dfrac{-1}{2(2 + h)} \to -\dfrac14$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>作线性近似，并与计算器的结果比较：a) 用 $e^x$ 在 0 处的切线近似 $e^{0.1}$ &nbsp; b) 用 $\sin x$ 在 0 处的切线近似 $\sin 0.2$⁠。写出相对误差。</p></div>
+            <div class="b-sol"><p>a) 用 1.1 代替 $1.105\,17$⁠，相对误差约 $0.47\%$ &nbsp; b) 用 0.2 代替 $0.198\,67$⁠，相对误差约 $0.67\%$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>对 $f(x) = x^2$ 和 $x_0 = 1$ 证明：切线的误差 $f(1 + h) - t(1 + h)$ 等于 $h^2$⁠。$\lim\limits_{h \to 0} \tfrac{h^2}{h} = 0$ 对近似的好坏意味着什么？</p></div>
+            <div class="b-sol"><p>$t(x) = 1 + 2(x - 1)$⁠，所以 $f(1 + h) - t(1 + h) = 1 + 2h + h^2 - 1 - 2h = h^2$⁠。误差与 $h$ 相比可以任意小：过 $(1, 1)$ 的其他任何直线都没有这个性质，切线是最好的线性近似。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="m ="><p class="b-q-text">$f(x) = x^2$ 的图象上过 $x = 1$ 和 $x = 3$ 处两点的割线斜率是多少？</p><div class="b-sol"><p>$\tfrac{9 - 1}{2} = 4$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="m/s"><p class="b-q-text">$s(t) = 5t^2$⁠。$s'(2)$ 是多少 m/s？</p><div class="b-sol"><p>$20 + 5h \to 20$</p></div></div>
+        <div class="b-q" data-ans="2,025" data-tol="0.0005" data-ph="数"><p class="b-q-text">在 $x_0 = 4$ 处的切线给出 $\sqrt{4.1}$ 的什么近似值？</p><div class="b-sol"><p>$2 + \tfrac14 \times 0.1 = 2.025$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="由定义求导数" data-toc-k="2" data-toc-short="2 定义">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">5 课时</span></div>
+    <h2><span class="b-no">2</span>由定义求导数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>探究中的商对底数 2 趋于约 0.693，对底数 3 趋于约 1.099。在它们之间一定有一个底数，使极限恰好是 1：这就是自然常数 $e \approx 2.718$⁠。0.693 和 1.099 这两个数就是 $\ln 2$ 和 $\ln 3$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 由定义求导函数</div>
+                <div class="b-text">
+                    <p>对 $f$ 可导的每一点 $x$⁠，都让它对应数 $f'(x)$⁠，就得到<b>导函数</b> $f'$⁠：$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+                    <p>$f(x) = x^2$⁠：$\dfrac{(x + h)^2 - x^2}{h} = 2x + h \to 2x$⁠，所以 $f'(x) = 2x$⁠。</p>
+                    <p>$f(x) = a^x$⁠：$\dfrac{a^{x + h} - a^x}{h} = a^x \cdot \dfrac{a^h - 1}{h} \to a^x \cdot \ln a$⁠，所以 $\left(a^x\right)' = \ln a \cdot a^x$⁠，$\left(e^x\right)' = e^x$⁠。</p>
+                    <p><b>可导 ⇒ 连续</b>，但反过来不成立：$|x|$ 在 0 处连续，但那里差商在左边是 −1，在右边是 1。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>画 $f'$ 的图象草图：</b>$f$ 递增的地方 $f' > 0$⁠，$f$ 递减的地方 $f' < 0$⁠。$f$ 的极大值点和极小值点变成 $f'$ 的零点，最陡的地方变成 $f'$ 的极值点。</p>
+            <p class="b-note"><b>为什么是 $e$⁠？</b>只有底数为 $e$ 时，指数函数才是它自己的导数。因此在自然科学和技术中，$e^x$ 是自然的选择。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · aˣ 的导数</div>
+        <p class="b-help" style="margin:0 0 12px">改变底数，并把 $h$ 变小。绿色的是过 $(0, 1)$ 的割线，虚线是切线。</p>
+        <div data-widget="ablnachdef"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 由定义求导</div>
+            <div class="b-text"><p>由定义求 $f(x) = \tfrac1x$ 的导函数。</p></div>
+            <div class="b-sol"><p>解：$\dfrac{\frac{1}{x + h} - \frac1x}{h} = \dfrac{x - (x + h)}{x(x + h)h} = \dfrac{-1}{x(x + h)}$</p>
+                <p>当 $h \to 0$ 时的极限：对所有 $x \neq 0$⁠，<span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 不可导</div>
+            <div class="b-text"><p>$f(x) = |x|$ 在 0 处可导吗？</p></div>
+            <div class="b-sol"><p>解：右边：当 $h > 0$ 时 $\tfrac{|h|}{h} = 1$⁠。左边：当 $h < 0$ 时 $\tfrac{|h|}{h} = -1$⁠。</p>
+                <p>两个单侧极限不相等：<span class="b-res">不可导</span>。图象在 0 处有一个折点，但没有跳跃。</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 导函数的图象是怎样产生的</div>
+        <p class="b-help" style="margin:0 0 12px">沿着曲线拖动这个点。它的切线斜率一点一点地画出 $f'$ 的图象。</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>由定义求导函数：a) $f(x) = 3x^2$ &nbsp; b) $f(x) = x^3$ &nbsp; c) $f(x) = 5x - 2$</p></div>
+            <div class="b-sol"><p>a) $\tfrac{3(2xh + h^2)}{h} = 6x + 3h \to 6x$ &nbsp; b) $\tfrac{3x^2 h + 3xh^2 + h^3}{h} \to 3x^2$ &nbsp; c) $\tfrac{5h}{h} = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $h = 0.001$ 时的 $\tfrac{10^h - 1}{h}$⁠，并与 $\ln 10$ 比较。写出 $10^x$ 的导数。</p></div>
+            <div class="b-sol"><p>$\approx 2.3052$⁠，$\ln 10 \approx 2.3026$⁠。$\left(10^x\right)' = \ln 10 \times 10^x$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>由定义求 $f(x) = \sqrt{x}$ 的导数。</p></div>
+            <div class="b-hint"><p>像第 1.1 章那样，分子分母同乘 $\sqrt{x + h} + \sqrt{x}$⁠。</p></div>
+            <div class="b-sol"><p>当 $x > 0$ 时，$\dfrac{\sqrt{x + h} - \sqrt{x}}{h} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}} \to \dfrac{1}{2\sqrt{x}}$⁠。$\sqrt{x}$ 在 0 处不可导。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>不计算 $f'$⁠，画出 $f(x) = x^3 - 3x$ 的导函数 $f'$ 的图象草图。然后用 $f'(x) = 3x^2 - 3$ 检验。</p></div>
+            <div class="b-sol"><p>$f$ 在 $x = -1$ 处有极大值点，在 $x = 1$ 处有极小值点：$f'$ 在这两处有零点，在两侧为正，在中间为负，极小值点在 0 处。这就是抛物线 $3x^2 - 3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>当 $x \leq 1$ 时 $f(x) = x^2$⁠，当 $x > 1$ 时 $g(x) = 3x - 2$⁠，二者合起来构成函数 $F$⁠。$F$ 在 1 处连续吗？可导吗？如果取 $g(x) = 2x - 1$⁠，会有什么变化？</p></div>
+            <div class="b-sol"><p>连续：两段都给出 1。左边的斜率是 $2 \times 1 = 2$⁠，右边是 3：有一个折点，所以不可导。取 $2x - 1$ 时，函数值和斜率都吻合：连续并且可导，这条直线就是抛物线的切线。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="6" data-ph="f'(3) ="><p class="b-q-text">$f(x) = x^2$⁠。计算 $f'(3)$⁠。</p><div class="b-sol"><p>$2 \times 3 = 6$</p></div></div>
+        <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="数"><p class="b-q-text">当 $h \to 0$ 时，$\tfrac{2^h - 1}{h}$ 趋于哪个数（保留三位小数）？</p><div class="b-sol"><p>$\ln 2 \approx 0.693$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">下列哪个说法是正确的？</p><div class="b-mc"><button>每个连续函数都可导。</button><button>每个可导函数都连续。</button><button>$|x|$ 在 0 处可导。</button></div><div class="b-sol"><p>第一个说法的反例：$|x|$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 $f(x) = x^2$ 的图象在点 $(3, 9)$ 处的切线方程。</p></div>
+            <div class="b-sol"><p>$f'(3) = 6$⁠：$t(x) = 9 + 6(x - 3) = 6x - 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 1.1 章的联系：</b>说明理由：如果 $f$ 在 $x_0$ 处可导，那么 $f$ 在那里连续。</p></div>
+            <div class="b-hint"><p>写成 $f(x_0 + h) - f(x_0) = \dfrac{f(x_0 + h) - f(x_0)}{h} \cdot h$⁠，并利用极限的运算法则。</p></div>
+            <div class="b-sol"><p>当 $h \to 0$ 时，第一个因子趋于 $f'(x_0)$⁠，第二个因子趋于 0。由积的极限法则，$f(x_0 + h) - f(x_0) \to f'(x_0) \times 0 = 0$⁠，所以 $f(x_0 + h) \to f(x_0)$⁠：连续。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个细菌培养物按 $N(t) = 1000 \times 2^t$ 增长（$t$ 的单位是小时）。3 小时后它增长得有多快？用 $\ln 2$ 和小数两种形式写出结果。</p></div>
+            <div class="b-sol"><p>$N'(t) = 1000 \cdot \ln 2 \times 2^t$⁠，$N'(3) = 8000 \ln 2 \approx 5545$ 个细菌每小时。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>当 $x \leq 1$ 时 $F(x) = ax^2$⁠，当 $x > 1$ 时 $F(x) = 2x + b$⁠。$a$ 和 $b$ 取何值时，$F$ 在 1 处连续并且可导？</p></div>
+            <div class="b-sol"><p>斜率：$2a = 2$⁠，所以 $a = 1$⁠。函数值：$a = 2 + b$⁠，所以 $b = -1$⁠。这时 $F(x)$ 分别为 $x^2$ 和 $2x - 1$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：是谁发明了微分学？" data-toc-k="X" data-toc-short="牛顿与莱布尼茨">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>是谁发明了微分学？</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>艾萨克·牛顿在 17 世纪 60 年代发展了他的“流数术”。他的论著《流数法》在 1671 年已经完成，但他没有发表。戈特弗里德·威廉·莱布尼茨独立地发现了微分学，并于 1684 年在莱比锡的杂志《学者学报》（Acta Eruditorum）上发表，使用的是我们至今仍在使用的符号 $\mathrm{d}x$ 和 $\tfrac{\mathrm{d}y}{\mathrm{d}x}$⁠。</p>
+            <p>由此引发了科学史上最激烈的优先权之争之一。1712 年，以牛顿为会长的英国皇家学会调查了这个问题。它的报告《通信集》（Commercium epistolicum）把发明权判给了牛顿，并指责莱布尼茨抄袭；而牛顿本人也参与了报告的撰写。今天的看法是：牛顿在先，莱布尼茨独立地得出了同样的成果，并且先发表。牛顿的《流数法》直到 1736 年才出版，那是他去世九年之后。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>G. W. Leibniz：《Nova methodus pro maximis et minimis》，Acta Eruditorum，1684 年 10 月，第 467–473 页 · I. Newton：《The Method of Fluxions and Infinite Series》，伦敦 1736（写于 1671 年）· Royal Society：《Commercium epistolicum D. Johannis Collins et aliorum de analysi promota》，伦敦 1712。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>差商</h4><p>$\tfrac{f(x_0 + h) - f(x_0)}{h}$⁠：割线的斜率，平均变化率。</p></div>
+        <div><p>$x^3$ 在 $[1, 3]$ 上：13</p></div></div>
+    <div class="b-rueck"><div><h4>微商</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$⁠：切线的斜率，瞬时变化率。</p></div>
+        <div><p>$s(t) = 5t^2$⁠：$s'(2) = 20$ m/s</p></div></div>
+    <div class="b-rueck"><div><h4>线性近似</h4><p>$f(x_0 + h) \approx f(x_0) + f'(x_0) h$⁠，误差比 $h$ 更快地变小。</p></div>
+        <div><p>$\sqrt{4.1} \approx 2.025$</p></div></div>
+    <div class="b-rueck"><div><h4>由定义求导</h4><p>$(x^2)' = 2x$⁠，$\left(\tfrac1x\right)' = -\tfrac{1}{x^2}$⁠，$(a^x)' = \ln a \cdot a^x$⁠，$(e^x)' = e^x$</p></div>
+        <div><p>$\tfrac{2^h - 1}{h} \to \ln 2 \approx 0.693$</p></div></div>
+    <div class="b-rueck"><div><h4>可导性</h4><p>差商的两个单侧极限相等。可导 ⇒ 连续，反之不成立。</p></div>
+        <div><p>$|x|$ 在 0 处：折点，不可导</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="7" data-ph="m ="><p class="b-q-text">$x^3$ 在 $[1, 2]$ 上的平均变化率是多少？</p><div class="b-sol"><p>$8 - 1 = 7$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2$⁠。计算 $f'(2)$⁠。</p><div class="b-sol"><p>$6 \times 2 = 12$</p></div></div>
+            <div class="b-q" data-ans="-1/4" data-ph="分数"><p class="b-q-text">$f(x) = \tfrac1x$⁠。计算 $f'(2)$⁠。</p><div class="b-sol"><p>$-\tfrac{1}{4}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 可用辅助工具</div>
+            <div class="b-q" data-ans="2,303" data-tol="0.001" data-ph="数"><p class="b-q-text">$\tfrac{10^h - 1}{h}$ 趋于哪个数（保留三位小数）？</p><div class="b-sol"><p>$\ln 10 \approx 2.303$</p></div></div>
+            <div class="b-q" data-ans="5545" data-tol="1" data-ph="每小时"><p class="b-q-text">$N(t) = 1000 \times 2^t$⁠。计算 $N'(3)$（取整数）。</p><div class="b-sol"><p>$8000 \ln 2 \approx 5545$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="b ="><p class="b-q-text">当 $x \leq 1$ 时为 $ax^2$⁠，当 $x > 1$ 时为 $2x + b$⁠，连续并且可导。$b$ 是多少？</p><div class="b-sol"><p>$a = 1$⁠，$b = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">变化率</span><span class="b-lab-what">20 道题，附解答</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-ableitung-definition.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">由定义求导数</span><span class="b-lab-what">20 道题，附解答</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">微分实验室</span><span class="b-lab-what">导数与切线</span></span></a>
+        <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">斜率实验室</span><span class="b-lab-what">斜率与切线</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 11 年级，Leistungskurs · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-zh/gy11lk.js"></script>
+</body>
+</html>

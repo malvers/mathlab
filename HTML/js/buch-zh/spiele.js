@@ -29,6 +29,9 @@ window.BuchZH && BuchZH.add('spiele', {
         'Fairen Einsatz einstellen': '设为公平赌注', '1000 Spiele': '1000 局', 'Ergebnis': '结果', 'Pasch': '对子', 'Summe 7': '和为 7', 'sonst': '其他',
         'Gewinn $x_i$ in €': '收益 $x_i$（欧元）', 'Das Spiel ist <b>fair</b>.': '这个游戏是 <b>公平的</b>。',
         'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': '让游戏运行 1000 次，把平均收益与数学期望比较。',
+        // book zh-12 mathegy8-zh:
+        // check helper: the class name check.mjs reads as text
+        'b-svgbox sp-grid': 'b-svgbox sp-grid',
     },
     phrase: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):

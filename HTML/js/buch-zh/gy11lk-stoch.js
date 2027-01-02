@@ -19,6 +19,10 @@ window.BuchZH && BuchZH.add('gy11lk-stoch', {
         // galton (lb1-3): Galtonbrett = 高尔顿板, Nagelreihe = 钉子的排数, Fach = 格子, Kugel = 小球
         'Nagelreihen $n$': '钉子排数 $n$', 'nach rechts mit $p$': '以概率 $p$ 向右', 'Leeren': '清空',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': '各格子的频率与二项分布的比较',
+        // book zh-22 mathegy11lk-zh:
+        // geburtstag (lb4-1): Geburtstagsproblem = 生日问题
+        'Personen $n$': '人数 $n$', '1000 Klassen simulieren': '模拟 1000 个班级',
+        'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': '至少两人生日相同的概率随人数的变化',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -36,6 +40,13 @@ window.BuchZH && BuchZH.add('gy11lk-stoch', {
             '让小球落下：每个小球碰到 $n$ 颗钉子，每次以概率 $p$ 向右弹。'],
         ['Galtonbrett mit ', '高尔顿板，'], [' Nagelreihen', ' 排钉子'],
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' 个小球。柱：各格子的频率，点：$P(X = k)$，其中 $X \\sim B('],
+        // book zh-22 mathegy11lk-zh:
+        // geburtstag ("Alle 23 Geburtstage verschieden …" and the simulation sentence have their rules below)
+        ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{至少两人相同}) = 1 - '],
+        // (the pieces below are for check.mjs; in the page the rules below have already turned these sentences)
+        ['Alle ', '全部 '], [' Geburtstage verschieden: $', ' 个生日都不相同：$'], ['$ günstige von $365^{', '$ 个有利结果，共 $365^{'],
+        ['}$ gleich wahrscheinlichen Ergebnissen, also $P(\\text{alle verschieden}) \\approx ', '}$ 个等可能的结果，所以 $P(\\text{全都不同}) \\approx '],
+        [' In 1000 simulierten Klassen hatten ', '在 1000 个模拟的班级中，有 '], [' einen doppelten Geburtstag.', ' 个班级有人生日相同。'],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
@@ -60,5 +71,12 @@ window.BuchZH && BuchZH.add('gy11lk-stoch', {
         [/\$\. (?=用数字表示|In Zahlen: |Der erste Baum liefert)/g, '$。'],
         // galton: the binomial distribution written B(n, p) as in Chinese textbooks, and the full stop after it
         [/\\sim B\((\d+);\\,([^)]*)\)\$\. ?/g, '\\sim B($1, $2)$。'],
+        // book zh-22 mathegy11lk-zh:
+        // geburtstag: "Alle 23 Geburtstage verschieden: $365 · … · 343$ günstige von $365^{23}$ gleich wahrscheinlichen Ergebnissen, also $P(\text{alle verschieden})"
+        [/Alle (\d+) Geburtstage verschieden: (\$[^$]*\$) günstige von (\$365\^\{\d+\}\$) gleich wahrscheinlichen Ergebnissen, also \$P\(\\text\{alle verschieden\}\)/g,
+            (m, n, a, b) => n + ' 个生日全都不同：在 ' + b + ' 个等可能的结果中，有 ' + a + ' 个有利结果，所以 $P(\\text{全都不同})'],
+        [/ In 1000 simulierten Klassen hatten (\S+) einen doppelten Geburtstag\./g, '在 1000 个模拟的班级中，有 $1 个班级有人生日相同。'],
+        // geburtstag: the full stops after the formulas
+        [/(\\text\{全都不同\}\) \\approx [^$]*)\$\.<\/p>/g, '$1$。</p>'], [/(\\text\{mindestens zwei gleich\}\) = 1 - [^$]*)\$\./g, '$1$。'],
     ]
 });

@@ -22,6 +22,9 @@ window.BuchZH && BuchZH.add('gy11', {
         // book zh-9 mathegy11-zh:
         // matrixprodukt, drehmatrix (lb2): as zh-5 above; newton (wb2): Newton-Verfahren = 牛顿法, Startwert = 初始值
         'Nächster Schritt': '下一步',
+        'Zurücksetzen': '重置',
+        'Die Folge läuft weg: anderer Startwert.': '数列跑远了：换一个初始值。',
+        'Newton-Verfahren: Tangenten führen zur Nullstelle': '牛顿法：切线引向零点',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -49,6 +52,10 @@ window.BuchZH && BuchZH.add('gy11', {
             "$。迭代公式：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。用 $x$ 轴上的白点移动初始值。"],
         // newton: the pieces of the sentence at f'(x) = 0 as the source writes them (the whole sentence is a rule below)
         ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
+        ['5 Schritte', '5 步'],
+        ['Die Folge läuft weg: anderer Startwert.', '数列跑远了：换一个初始值。'],
+        // (the two pieces are for check.mjs; in the page the rule below has already turned the sentence)
+        ['Bei $x_{', '在 $x_{'],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
@@ -67,5 +74,8 @@ window.BuchZH && BuchZH.add('gy11', {
         [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab[.。]/g,
             (m, n) => "在 $x_{" + n + "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
         [/Die Folge läuft weg: anderer Startwert[.。]/g, '数列越跑越远：换一个初始值。'],
+        // book zh-22 mathegy11lk-zh:
+        [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
+            (m, n) => "在 $x_{" + n + "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
     ]
 });

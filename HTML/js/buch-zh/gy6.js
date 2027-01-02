@@ -171,6 +171,9 @@ window.BuchZH && BuchZH.add('gy6', {
         '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0.\\overline{3}$ 在 0 和 1 之间。',
         '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4.0 = 4$。小数点后面的 0 不改变什么。',
         '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4.5$ 在 4 和 5 之间。',
+        // book zh-17 mathe8-zh (copied with this file from the branch that wrote it; own keys below):
+        // pfeile6: the name of the type the zh-10 rule consumes (check helper)
+        'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -322,6 +325,7 @@ window.BuchZH && BuchZH.add('gy6', {
             '最大公因数由在<b>两个</b>分解式中都出现的质因数组成。最小公倍数包含每个质因数，个数取它<b>最多</b>出现的次数。'],
         ['Damit kürzt man: $', '用它来约分：$'],
         ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', '这两个数除了 1 以外没有公因数。'],
+        ['Die Zuordnung ist ', '这个对应是'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -412,5 +416,6 @@ window.BuchZH && BuchZH.add('gy6', {
         [/(<\/span>), (?=<span)/g, '$1、'], [/(<\/span>)\.<\/p>/g, '$1。</p>'],
         [/(Damit kürzt man: \$[^$]*\$)\./g, '$1。'],
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
+        [/Gewählt: Uhrzeit /g, '已选：时刻 '],
     ]
 });

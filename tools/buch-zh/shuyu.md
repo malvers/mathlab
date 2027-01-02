@@ -503,3 +503,145 @@ Open questions for a native speaker (zh-18):
 44. 坡度 for "Steigung in Prozent" (Chinese 坡度 is usually a ratio i = h : l) – or 坡度百分比?
 45. D = (p/2)² − q called 判别式 like Δ = b² − 4ac – acceptable, or name it differently?
 46. 极差 for "Spannweite" (人教版 七年级 / 八年级) – fine for an Oberschule grade 9 pupil?
+## zh-rest-c (02.01.2027): mathegy11lk-zh (zh-22), mathegy8-zh (zh-12), mathe8-zh (zh-17)
+
+### Gymnasium 11 Leistungskurs (zh-22, mathegy11lk-zh)
+
+School words: Gymnasium = 文理高中 (explained once on the start page, as in pruefung-zh), Grundkurs = 基础课程, Klausur = 学期考试（Klausur）.
+
+| German | Chinese | note |
+|---|---|---|
+| ε-Definition · ε-δ-Definition | ε 定义 · ε-δ 定义 | |
+| Grenzwertsätze | 极限的运算法则 | 积的极限法则, 和的极限法则 for the single rules |
+| bestimmt divergent | 发散到无穷大 | |
+| h-Methode · einseitiger Grenzwert | h 方法 · 单侧极限（左极限 / 右极限） | |
+| schiefe Asymptote · Polynomdivision | 斜渐近线 · 多项式除法 | |
+| Sprungstelle · Polstelle · hebbare Unstetigkeit / Lücke | 跳跃间断点 · 极点 · 可去间断点（图象上的“洞”） | 极点 as mathe12lk-zh / mathe13-zh |
+| Zwischenwertsatz · Einschließung | 介值定理 · 夹逼准则 | 人教A版 calls the special case 零点存在定理 |
+| Nahtstelle (abschnittsweise definiert) | 分段点 | |
+| Differenzenquotient · Differentialquotient | 差商 · 微商 | |
+| differenzierbar · Ableitungsfunktion · Knick | 可导 · 导函数 · 折点 | |
+| Momentangeschwindigkeit · lokale / mittlere Änderungsrate | 瞬时速度 · 瞬时变化率 / 平均变化率 | |
+| Potenz-, Faktor-, Summenregel | 幂的求导法则 · 常数因子法则 · 和的求导法则 | |
+| Stammfunktion · Umkehrung des Differenzierens | 原函数 · 求导的逆运算 | |
+| Kettenregel · äußere / innere Ableitung | 链式法则 · 外层导数 / 内层导数 | |
+| Sattelpunkt · Wendetangente · Ortskurve · Schar | 鞍点 · 拐点切线 · 轨迹 · 函数族 | as the earlier books |
+| Vielfachheit (einfache / doppelte Nullstelle) | 重数（一重 / 二重零点） | |
+| Typ (m,n) einer Matrix · verkettet | 类型 (m,n) / (m,n) 型 · 可相乘 | widget (zh-5) says 型 |
+| Gauß-Jordan-Verfahren · elementare Zeilenumformungen | 高斯-若尔当消元法 · 初等行变换 | |
+| Drehmatrix · Verflechtung · Gozinto-Graph · ME | 旋转矩阵 · 生产关联 · 零件需求图 · ME（数量单位） | ME kept as in zh-5 |
+| Steckbrief / Funktion aus Bedingungen | 由条件求函数 / 由条件确定函数 | as zh-2 |
+| knickfrei · krümmungsruckfrei | 无折点 · 曲率无突变 | |
+| Methode der kleinsten Quadrate · Extrapolation | 最小二乘法 · 外推 | |
+| Bisektion · Newton-Verfahren · Heron-Verfahren | 二分法 · 牛顿法 · 海伦法 | |
+| Fixpunkt · Fixpunktiteration · anziehend / abstoßend · Spinnennetz | 不动点 · 不动点迭代 · 吸引的 / 排斥的 · 蛛网图 | |
+| Fixpunktsatz von Banach · kontrahierend | 巴拿赫不动点定理 · 压缩映射 | |
+| Zylinder- / Kugel- / Polarkoordinaten · Länge / Breite | 柱面坐标 / 球面坐标 / 极坐标 · 经度 / 纬度 | |
+| Oktant · Schrägbild | 卦限 · 直观图 | |
+| Verbindungsvektor · Gegenvektor · Nullvektor | 两点间的向量 · 相反向量 · 零向量 $\vec{0}$ | German $\vec{o}$ written $\vec{0}$ in the zh text and widgets |
+| linear (un)abhängig · komplanar · kollinear · Basis | 线性相关（无关）· 共面 · 共线 · 基底 | |
+| Teilpunkt · Teilverhältnis · geschlossener Vektorzug · Koeffizientenvergleich | 分点 · 分比 · 封闭向量链 · 比较系数 | |
+| Stützvektor · Spannvektor / Richtungsvektor | 定点向量 · 方向向量 | |
+| windschief | 异面（直线） | |
+| parameterfreie Form · Achsenabschnittsform | 不含参数的形式 · 截距式 | |
+| Durchstoßpunkt · Schnittgerade · Spurdreieck · First | 交点 · 交线 · 迹三角形 · 屋脊 | |
+| Streichen (Geologie) | 走向 | |
+| Kolmogorow-Axiome · Additionssatz · empirisches Gesetz der großen Zahlen | 柯尔莫哥洛夫公理 · 概率加法公式 · 经验的大数定律 | |
+| Fakultät · Binomialkoeffizient | 阶乘 · 组合数 $\mathrm{C}_n^k$ | |
+| Lotto 6 aus 49 · Skatblatt · Herz / Bube | 49 选 6 乐透 · 斯卡特牌 · 红心 / J | |
+| Multiplikationssatz · totale Wahrscheinlichkeit · natürliche Häufigkeiten · Basisrate | 乘法公式 · 全概率公式 · 自然频数 · 基础比率 | |
+| Ziegenproblem | 三门问题 | |
+| Bernoulli-Kette · Treffer / Niete · kumuliert | n 重伯努利试验 · 成功 / 失败 · 累积 | path letters T/N kept |
+| Galtonbrett | 高尔顿板 | |
+
+Conditional probabilities the German book writes $P_A(B)$, $P_{\overline{A}}(B)$, $P_+(K)$ are written $P(B \mid A)$, $P(B \mid \overline{A})$, $P(K \mid +)$ in the zh text (notation.py prep only turns $P_A(B)$); V(X) in the text → D(X). Spreadsheet formula in lb4-1: the German Excel names (GANZZAHL, ZUFALLSZAHL) → INT, RAND. Coin letters in lb4-2: Z (正面) / F (反面) instead of the German W / Z.
+
+### Gymnasium 8 (zh-12, mathegy8-zh)
+
+Words of the 人教版 初中 books where they exist; new module js/buch-zh/gy8.js.
+
+| German | Chinese | note |
+|---|---|---|
+| Gymnasium (start page) | Gymnasium（文理中学） | 5 to 12, grade 8 ≈ 初二; the LK book says 文理高中 |
+| Variable · Platzhalter / Unbekannte / Veränderliche | 字母（变量）· 占位符 / 未知数 / 变量 | |
+| Term (page text) · Term (widget label) · Teilterm | 代数式 · 式子 (as exponential.js) · 子式 | |
+| Rechenbaum · Knoten | 运算树 · 节点 | |
+| Summe / Differenz / Produkt / Quotient / Potenz | 和 / 差 / 积 / 商 / 乘方 | parts 加数, 被减数 / 减数, 因数, 被除数 / 除数, 底数 / 指数 |
+| zusammenfassen · ausmultiplizieren · ausklammern | 合并同类项 · 去括号（展开）· 提取公因式 | |
+| binomische Formeln (1., 2., 3.) | 乘法公式：完全平方公式 (1, 2)，平方差公式 (3) | labels 公式 1/2/3 |
+| Faktorisieren | 因式分解 | |
+| lineare Gleichung · Äquivalenzumformung · Probe | 一元一次方程 · 同解变形 · 检验 | |
+| Ungleichung · Zeichen dreht sich um | 不等式 · 不等号改变方向 | |
+| Zufallsversuch · Ergebnis · Ergebnismenge | 随机试验 · 结果 · 样本空间 | |
+| sicheres / unmögliches Ereignis · Gegenereignis | 必然事件 / 不可能事件 · 对立事件 | |
+| Vereinigung / Durchschnitt / Differenz (Mengen) | 并 / 交 / 差 | |
+| Venn-Diagramm | 韦恩图 | |
+| absolute / relative Häufigkeit | 频数 / 频率 | |
+| Laplace-Versuch · Laplace-Regel | 等可能试验（拉普拉斯试验）· 拉普拉斯公式 | zh-rest-d's gy8 block (mathe7) says 古典概型 — see question below |
+| Glücksrad · Feld | 转盘 · 扇区 | zh-rest-d: 幸运转盘 · 格 |
+| Urnenmodell · Baumdiagramm · Pfadregeln (Produkt-/Summenregel) | 袋子模型 · 树状图 · 路径的乘法法则 / 加法法则 | |
+| Produktregel (Zählen) | 乘法原理 | |
+| Funktion · Definitions- / Wertebereich · Senkrechten-Test | 函数 · 定义域 / 值域 · 竖线检验法 | |
+| Hochpunkt / Tiefpunkt (grade 8) | 极大值点 / 极小值点 | as the detektiv widget |
+| lineare Funktion · Anstieg · y-Achsenabschnitt | 一次函数 · 斜率 · y 轴上的截距 | letters m, n kept (widgets); MERKE notes 中国教材写作 y = kx + b |
+| Differenzenquotient · Steigungsdreieck | 差商 · 斜率三角形 | |
+| Regressionsgerade · Methode der kleinsten Quadrate | 回归直线 · 最小二乘法 | Excel STEIGUNG/ACHSENABSCHNITT → SLOPE/INTERCEPT |
+| lineares Gleichungssystem | 二元一次方程组 | |
+| Einsetzungs- / Gleichsetzungs- / Additionsverfahren | 代入消元法 / 等值法 / 加减消元法 | |
+| zentrische Streckung · Streckzentrum · Streckfaktor | 位似 · 位似中心 · 位似比 | negative k kept (位似中心另一侧); centre letter Z kept (widget draws Z) |
+| geraden-/parallelen-/winkeltreu | 把直线变成直线 / 保持平行 / 保角 | |
+| Strahlensätze | 平行线分线段成比例定理 | |
+| Ähnlichkeit · Hauptähnlichkeitssatz | 相似 · 相似三角形的判定定理（两角分别相等） | |
+| Hilfsfigur · Vorwärts- / Rückwärtsarbeiten | 辅助图形 · 顺推 / 逆推 | |
+| Försterdreieck · Schattenmethode · Daumensprung | 林务员三角板 · 影子法 · 拇指跳 | |
+| Storchschnabel (Pantograph) | 缩放仪 | |
+| heuristische Strategien · Lösungsplan | 解题策略 · 解题计划 | Pólya 《怎样解题》 |
+| strukturgleich · Monte-Carlo-Methode · Pseudozufall | 结构相同 · 蒙特卡洛方法 · 伪随机 | |
+| Sammelalbum · Bild · Tüte | 集卡册 · 卡片 · 包 | |
+| Fasane und Hasen (Sunzi) | 雉兔同笼（《孙子算经》） | original wording quoted |
+
+Notation: division in terms and in the arithmetic of the pages is ÷ / `\div` (not the colon); the widgets' colon by the zh0 rules of gy8.js. Solution sets: 解集为 $\{3\}$, empty set $\varnothing$. Coin letters Z (正面) / F (反面) as in mathegy11lk. `&lt;`/`&gt;` inside formulas written `\lt`/`\gt` (notation.py treats the entity's semicolon as a set separator, see the report).
+
+### Oberschule 8 (zh-17, mathe8-zh)
+
+Words of the 人教版 初中 books where they exist; new module js/buch-zh/os8.js; gy6.js and gy7.js came with the keys of the
+branches that wrote them (zh-rest-a, zh-rest-d), the mathe8 keys are zh-17 blocks in them.
+
+| German | Chinese | note |
+|---|---|---|
+| Oberschule · Realschulbildungsgang (start page, footers) | Oberschule（中间学校）· 实科方向 | as zh-rest-d's mathe7-zh |
+| Wahlpflichtbereich | 限定选修领域 | |
+| Tarif · Grundgebühr / Grundpreis · Arbeitspreis | 套餐 · 基本费 · 电量电价 (Strom), 单价 (general) | |
+| Abschlag · Nachzahlung · Guthaben | 预付款 · 补缴 · 退款 | |
+| Kaltmiete · Nebenkosten · Warmmiete | 基本租金 · 附加费 · 总租金 | |
+| Mehrwertsteuer · brutto / netto | 增值税 · 含税价 / 不含税价 | |
+| Rabatt · Skonto · Ratenkauf · Anzahlung | 折扣 · 现金折扣 · 分期付款 · 首付款 | |
+| Zinsen · Zinseszins | 利息 · 复利 (单利 for simple interest) | |
+| Verschnitt · aufrunden | 损耗 · 向上取整 | |
+| Laminat | 复合地板 | as the raumos8 rule |
+| Passante · Tangente · Sekante · Sehne | 与圆相离的直线（相离）· 切线 · 割线 · 弦 | 'Passante' as zh-rest-d's gy7.js |
+| Satz des Thales · Thaleskreis · Umkehrung | 泰勒斯定理 · 泰勒斯圆 · 逆定理 | as zh-rest-d's mathegy7-zh |
+| Kreiszahl · Umfang · Kreisring | 圆周率 · 周长 · 圆环 | letters u, A kept with a note (中国教材写作 C, S) |
+| Kreiszylinder · Hohlzylinder · Mantel(fläche) · Oberfläche | 圆柱 · 空心圆柱 · 侧面（积）· 表面积 | A_G, A_M, O kept |
+| Kongruenzsätze sss / sws / wsw / SsW / www | SSS / SAS / ASA / SSA（大边对角）/ AAA | as zh-rest-a's mathegy6-zh |
+| Maßstab | 比例尺 | ratios keep the colon (1 : 25 000), divisions are ÷ |
+| Zählprinzip · Fakultät · Anordnung | 分步乘法计数原理 · 阶乘 · 排列 | |
+| Galtonbrett | 高尔顿板 | paths written 左左右 …, coin sequences 正正反 … (no letters) |
+| Kettenblatt · Ritzel · Übersetzung(sverhältnis) · Trittfrequenz | 牙盘 · 飞轮 · 传动比 · 踏频 | Kurbelumdrehung 曲柄转一圈 |
+| Zoll | 英寸 | |
+| Laufmaschine (Drais) · Hochrad | 滑行车 · 高轮自行车 | |
+
+Notation as mathegy8-zh. js/buch-zh/finanz.js turns "21,90 €" into "21.90 €" before the os8 rules: rules on euro amounts
+in plain text accept both (`21[,.]90`).
+
+#### Open questions for the native speaker (zh-rest-c)
+
+1. Gymnasium: 文理中学 (grade 8 book) vs 文理高中 (LK book) — one word for all books?
+2. Laplace-Versuch: 等可能试验 (mine, gy8 zh-12, first pushed) vs 古典概型 (zh-rest-d); Feld 扇区 vs 格 — which for the gluecksrad8 keys?
+3. 介值定理 vs 零点存在定理 (gy11lk); 定点向量 for Stützvektor; 曲率无突变 for krümmungsruckfrei; 极点 for Polstelle.
+4. 斜率 for Anstieg already in grade 8 (人教 初中 only says k); keeping m, n instead of k, b.
+5. The German letter Z for the centre of zentrische Streckung kept (Chinese books use O).
+6. Widget label 式子 (shared key of exponential.js) vs 代数式 in the grade-8 page text.
+7. Oberschule: 中间学校 as the explanation (zh-rest-d) — or 中学 / 实科中学?
+8. Passante: 与圆相离的直线 in the text, 相离 on the widget button — is a short noun wanted?
+9. Laminat 复合地板 or 强化地板; Kaltmiete / Warmmiete 基本租金 / 总租金 — the usual words in a Chinese flat advert?

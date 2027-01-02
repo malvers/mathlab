@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 11 LK · 第 3.3 章 · 平面与位置关系 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="参数式与坐标方程、直线与平面、平面与平面、交线。第 3.3 章，互动教科书《数学 · Gymnasium 11 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.3 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.3 章 · 学习领域 3 · 3月 · 4月</p>
+            <h1>平面与位置关系</h1>
+            <p class="b-hero-lead">屋顶面、玻璃幕墙、坡道、地下深处的一个煤层：平面无处不在。你可以用一个定点和两个方向来描述平面（<b>参数式</b>），也可以用一个方程 $ax + by + cz = d$ 来描述（<b>坐标方程</b>），后者可以通过消去参数得到。然后你要弄清所有的位置关系：一条直线在哪里穿过一个平面？两个平面相交于哪条<b>交线</b>，例如屋顶的两个坡面相交于屋脊？</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">4 个学习单元</span><span class="b-chip">三维</span><span class="b-chip">地质学</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>由三个点、由一条直线和一个点或由两条直线写出平面的<b>参数式</b></li>
+                <li>通过消去参数写出平面<b>不含参数的形式</b>，并在两种形式之间转换</li>
+                <li>研究<b>直线与平面的位置关系</b>并计算交点</li>
+                <li>研究<b>两个平面的位置关系</b>并求交线；也用两个方程不含参数地描述空间中的直线</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">哪个方程表示 $xy$ 平面？</p><div class="b-mc"><button>$x = 0$</button><button>$z = 0$</button><button>$x = y$</button></div><div class="b-sol"><p>高度为零。</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">$(1, 2, 3) + t(2, 0, -1)$ 与 $xy$ 平面交于何处？写出 $x$⁠。</p><div class="b-sol"><p>$t = 3$⁠：$(7, 2, 0)$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">一个由两个方程组成、含三个未知数、没有矛盾的线性方程组有多少个解？</p><div class="b-mc"><button>恰好一个</button><button>没有</button><button>无穷多个</button></div><div class="b-sol"><p>至少有一个未知数是自由的。</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$(1, 2, 3)$ 和 $(2, 4, 6)$ 线性无关吗？</p><div class="b-mc"><button>不是</button><button>是</button><button>只在空间中是</button></div><div class="b-sol"><p>第二个向量是第一个的 2 倍。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">摇晃的桌子</div>
+            <div class="b-text"><p>三条腿的凳子从不摇晃，四条腿的桌子却常常摇晃。</p>
+                <ul><li>几个点确定一个平面？什么时候三个点不能确定一个平面？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">平面的一个方程</div>
+            <div class="b-text"><p>点 $(2, 0, 0)$⁠、$(0, 2, 0)$ 和 $(0, 0, 2)$ 确定一个平面。</p>
+                <ul><li>对平面上的几个点检验：$x + y + z$ 等于多少？找出一个恰好被这个平面上的点满足的方程。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">旗杆的影子</div>
+            <div class="b-text"><p>一根 6 m 高的旗杆的顶端在 $(0, 0, 6)$⁠，阳光的方向是 $(2, 1, -3)$⁠。</p>
+                <ul><li>顶端的影子落在地面上的哪里？落在一个斜坡上又在哪里？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">翻开的书</div>
+            <div class="b-text"><p>把一本书翻开一半，立在桌子上。</p>
+                <ul><li>两页有什么公共部分？桌面和一页呢？两个平面能恰好相交于一个点吗？</li></ul></div>
+            <span class="b-pair">→ 学习单元 4</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="平面的参数式" data-toc-k="1" data-toc-short="1 参数式">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">1</span>平面的参数式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>凳子的三条腿只要不在同一条直线上，就恰好确定一个平面。从第一条腿的着地点 $A$ 出发，沿 $\overrightarrow{AB}$ 方向走一段，再沿 $\overrightarrow{AC}$ 方向走一段，就能到达地面上的每一个点：$\vec{x} = \vec{a} + r \cdot \overrightarrow{AB} + s \cdot \overrightarrow{AC}$⁠。之所以有两个参数，是因为平面有两个线性无关的方向。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 平面的参数式</div>
+                <div class="b-text">
+                    <p>$E\colon \vec{x} = \vec{p} + r \cdot \vec{u} + s \cdot \vec{v}$⁠，其中 $\vec{p}$ 是定点向量，$\vec{u}$⁠、$\vec{v}$ 是两个<b>线性无关</b>的方向向量；$r, s \in \mathbb{R}$⁠。</p>
+                    <p>一个平面可以由下列条件确定：不在同一条直线上的三个点，一条直线和直线外的一个点，两条相交直线，或者两条不重合的平行直线。</p>
+                    <p><b>点的检验：</b>$\vec{p} + r\vec{u} + s\vec{v} = \vec{q}$ 是关于 $r$ 和 $s$ 的、含三个方程的方程组。用其中两个求出 $r$ 和 $s$⁠，用第三个检验。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>异面直线不行：</b>两条异面直线永远不在同一个平面内。</p>
+            <p class="b-note"><b>平面四边形？</b>作过三个顶点的平面，用第四个顶点进行点的检验。用这种方法可以检验一个玻璃屋顶能否由一整块玻璃板构成。</p>
+            <p class="b-note"><b>用线性相关：</b>$Q$ 在 $E$ 内，当且仅当 $\vec{u}$⁠、$\vec{v}$ 和 $\overrightarrow{PQ}$ 共面。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 点在平面内吗？</div>
+        <p class="b-help" style="margin:0 0 12px">移动点 $Q$⁠，转动视角。小工具用学习单元 2 中的坐标方程进行点的检验，对平面内的点还给出参数 $r$ 和 $s$⁠。</p>
+        <div data-widget="ebenelim" data-mode="punkt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 由三个点</div>
+            <div class="b-text"><p>写出过 $A(1, 0, 0)$⁠、$B(0, 1, 0)$⁠、$C(0, 0, 1)$ 的平面。$Q(1, 1, 1)$ 在这个平面内吗？</p></div>
+            <div class="b-sol"><p>解：$E\colon \vec{x} = (1, 0, 0) + r(-1, 1, 0) + s(-1, 0, 1)$⁠。</p>
+                <p>$Q$⁠：由 $y$ 和 $z$ 得 $r = 1$⁠，$s = 1$⁠，于是 $x = 1 - 1 - 1 = -1 \neq 1$⁠：<span class="b-res">$Q$ 不在 $E$ 内</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 屋顶是平的吗？</div>
+            <div class="b-text"><p>$A(0, 0, 3)$⁠、$B(4, 0, 3)$⁠、$C(4, 2, 5)$ 和 $D(0, 2, 5)$ 在同一个平面内吗？</p></div>
+            <div class="b-sol"><p>解：$\vec{x} = (0, 0, 3) + r(4, 0, 0) + s(4, 2, 2)$⁠；对于 $D$⁠：$2s = 2$⁠，所以 $s = 1$⁠；$3 + 2 = 5$ 成立；$4r + 4 = 0$⁠，所以 $r = -1$⁠。</p>
+                <p><span class="b-res">是的，$ABCD$ 是平面四边形</span>，甚至是一个矩形。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出参数式：a) $xy$ 平面 &nbsp; b) 过 $(0, 3, 0)$ 且与 $xz$ 平面平行的平面 &nbsp; c) 包含 $x$ 轴和点 $(0, 1, 1)$ 的平面</p></div>
+            <div class="b-sol"><p>a) $r(1, 0, 0) + s(0, 1, 0)$ &nbsp; b) $(0, 3, 0) + r(1, 0, 0) + s(0, 0, 1)$ &nbsp; c) $r(1, 0, 0) + s(0, 1, 1)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>例 1 中平面上对应于 $r = 1$⁠，$s = 2$ 的点是哪个点？$\left(\tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3}\right)$ 在这个平面内吗？</p></div>
+            <div class="b-sol"><p>$(-2, 1, 2)$⁠；在，对应于 $r = s = \tfrac{1}{3}$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出包含直线 $g\colon \vec{x} = (1, 2, 0) + t(1, 0, 1)$ 和点 $P(0, 0, 1)$ 的平面。</p></div>
+            <div class="b-sol"><p>$\vec{x} = (1, 2, 0) + r(1, 0, 1) + s(-1, -2, 1)$⁠，第二个方向向量是 $\overrightarrow{AP}$⁠，其中 $A(1, 2, 0)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>直线 $g\colon \vec{x} = t(1, 2, 3)$ 和 $h\colon \vec{x} = (2, 0, 0) + s(-1, 2, 3)$ 相交于 $S(1, 2, 3)$（第 3.2 章）。写出包含这两条直线的平面。</p></div>
+            <div class="b-sol"><p>$\vec{x} = (1, 2, 3) + r(1, 2, 3) + s(-1, 2, 3)$⁠；两个方向向量不平行，所以线性无关。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>证明 $\vec{x} = r(1, 0, -1) + s(0, 1, -1)$ 和 $\vec{x} = (1, 1, -2) + r(1, -1, 0) + s(2, 1, -3)$ 表示同一个平面。</p></div>
+            <div class="b-sol"><p>第二个平面的定点 $(1, 1, -2)$ 在第一个平面内（$r = s = 1$⁠），并且第二个平面的两个方向向量都是第一个平面方向向量的线性组合：$(1, -1, 0) = \vec{u} - \vec{v}$⁠，$(2, 1, -3) = 2\vec{u} + \vec{v}$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-1" data-ph="r ="><p class="b-q-text">在例 2 中，$r$ 为多少时 $D$ 在平面内？</p><div class="b-sol"><p>$r = -1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="个数"><p class="b-q-text">平面的参数式有几个参数？</p><div class="b-sol"><p>2</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪一对向量不能作为一个平面的方向向量？</p><div class="b-mc"><button>$(1, 0, 0)$ 和 $(0, 1, 0)$</button><button>$(1, 1, 0)$ 和 $(0, 1, 1)$</button><button>$(1, 2, 3)$ 和 $(2, 4, 6)$</button></div><div class="b-sol"><p>它们平行，所以线性相关。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="平面不含参数的形式" data-toc-k="2" data-toc-short="2 坐标方程">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>平面不含参数的形式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对于过 $(2, 0, 0)$⁠、$(0, 2, 0)$⁠、$(0, 0, 2)$ 的平面，所有检验过的点都满足 $x + y + z = 2$⁠。计算一下：$\vec{x} = (0, 0, 2) + r(1, 0, -1) + s(0, 1, -1)$ 表示 $x = r$⁠，$y = s$⁠，$z = 2 - r - s$⁠。把前两个式子代入第三个，参数就消去了：$z = 2 - x - y$⁠，即 $x + y + z = 2$⁠。只有一个方程，完全不含参数。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 坐标方程</div>
+                <div class="b-text">
+                    <p>每个平面都可以写成 $E\colon ax + by + cz = d$（$a$⁠、$b$⁠、$c$ 不全为零）。如果一个点的坐标满足这个方程，这个点就在 $E$ 内。</p>
+                    <p><b>消去参数：</b>把参数式按坐标写出，由两个方程求出 $r$ 和 $s$⁠，再代入第三个方程。等价的做法：把三行分别乘以适当的数再相加，使 $r$ 和 $s$ 消去（高斯消元法）。</p>
+                    <p><b>回到参数式：</b>解出一个变量，另外两个变量自由选取，$y = r$⁠，$z = s$⁠。</p>
+                    <p><b>截距（迹点）：</b>令两个坐标为零。<b>截距式：</b>$\dfrac{x}{p} + \dfrac{y}{q} + \dfrac{z}{r} = 1$（$p, q, r \neq 0$⁠），迹点为 $(p, 0, 0)$⁠、$(0, q, 0)$⁠、$(0, 0, r)$⁠。</p>
+                    <p><b>特殊位置：</b>缺少一个变量时，平面与这个变量的坐标轴平行（$3x + 2y = 6$ 与 $z$ 轴平行）；$d = 0$⁠：过原点；$y = 4$⁠：与 $xz$ 平面平行。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>许多方程，一个平面：</b>$2x - y + z = 3$ 和 $4x - 2y + 2z = 6$ 表示同一个平面。$4x - 2y + 2z = 10$ 与它平行。</p>
+            <p class="b-note"><b>检验：</b>定点必须满足这个方程，而方向向量不能改变左边：对于 $\vec{u} = (u_1, u_2, u_3)$⁠，有 $au_1 + bu_2 + cu_3 = 0$⁠。</p>
+            <p class="b-note"><b>展望：</b>数 $a$⁠、$b$⁠、$c$ 构成一个垂直于平面的向量。这个<b>法向量</b>你将在 12 年级使用。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从参数式到坐标方程</div>
+        <p class="b-help" style="margin:0 0 12px">设定平面的参数式。小工具把它按坐标写出，给出使 $r$ 和 $s$ 消去的各行乘数，并显示坐标方程和迹三角形。</p>
+        <div data-widget="ebenelim" data-mode="ebene"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 消去参数</div>
+            <div class="b-text"><p>求 $E\colon \vec{x} = (1, 0, 2) + r(1, 1, 0) + s(0, 1, -1)$ 的坐标方程。</p></div>
+            <div class="b-sol"><p>解：$x = 1 + r$⁠，$y = r + s$⁠，$z = 2 - s$⁠。由第一个方程得 $r = x - 1$⁠，由第三个方程得 $s = 2 - z$⁠，代入第二个方程：$y = (x - 1) + (2 - z)$⁠。</p>
+                <p><span class="b-res">$x - y - z = -1$</span>。用 $(1, 0, 2)$ 检验：$1 - 0 - 2 = -1$⁠；方向向量：$1 - 1 - 0 = 0$⁠，$0 - 1 + 1 = 0$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 截距</div>
+            <div class="b-text"><p>求 $E\colon 2x + 3y + 6z = 12$ 的迹点和一个参数式。</p></div>
+            <div class="b-sol"><p>解：$y = z = 0$⁠：$x = 6$⁠；同样得 $y = 4$ 和 $z = 2$⁠。截距式 $\tfrac{x}{6} + \tfrac{y}{4} + \tfrac{z}{2} = 1$⁠。</p>
+                <p>用迹点：<span class="b-res">$\vec{x} = (6, 0, 0) + r(-6, 4, 0) + s(-6, 0, 2)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>这些点在平面内吗？a) $(1, 2, 3)$⁠，$2x - y + z = 3$ &nbsp; b) $(3, 2, 0)$⁠，$2x + 3y + 6z = 12$ &nbsp; c) $(1, 1, 1)$⁠，$3x + 2y + z = 5$</p></div>
+            <div class="b-sol"><p>a) 在 &nbsp; b) 在 &nbsp; c) 不在，$6 \neq 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出过 $(2, 0, 0)$⁠、$(0, 3, 0)$⁠、$(0, 0, 6)$ 的平面的坐标方程。</p></div>
+            <div class="b-sol"><p>$\tfrac{x}{2} + \tfrac{y}{3} + \tfrac{z}{6} = 1$⁠，乘以 6：$3x + 2y + z = 6$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求过 $A(1, 0, 0)$⁠、$B(0, 2, 0)$ 和 $C(1, 1, 1)$ 的平面的坐标方程。</p></div>
+            <div class="b-sol"><p>$\vec{x} = (1, 0, 0) + r(-1, 2, 0) + s(0, 1, 1)$⁠：$x = 1 - r$⁠，$y = 2r + s$⁠，$z = s$⁠。所以 $r = 1 - x$⁠，$s = z$⁠，$y = 2 - 2x + z$⁠，即 $2x + y - z = 2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>描述位置：a) $z = 0$ &nbsp; b) $y = 4$ &nbsp; c) $3x + 2y = 6$ &nbsp; d) $x - y = 0$⁠。写出 $x + 2y + z = 4$ 的一个参数式。</p></div>
+            <div class="b-sol"><p>a) $xy$ 平面 &nbsp; b) 与 $xz$ 平面平行，距离为 4 &nbsp; c) 与 $z$ 轴平行 &nbsp; d) 包含 $z$ 轴。取 $y = r$⁠，$z = s$⁠，则 $x = 4 - 2r - s$⁠：$\vec{x} = (4, 0, 0) + r(-2, 1, 0) + s(-1, 0, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a$ 取何值时点 $(a, 1, 2)$ 在例 3 的平面内？$c$ 取何值时 $(1, 2, c)$ 是这个平面内的一个方向向量？</p></div>
+            <div class="b-sol"><p>$a - 1 - 2 = -1$⁠，所以 $a = 2$⁠。平面内的方向向量不改变左边：$1 - 2 - c = 0$⁠，所以 $c = -1$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">$2x + 3y + 6z = 12$ 与 $y$ 轴交于何处？</p><div class="b-sol"><p>$(0, 4, 0)$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">$a$ 取何值时 $(a, 1, 2)$ 在平面 $x - y - z = -1$ 内？</p><div class="b-sol"><p>$a = 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">哪个平面过原点？</p><div class="b-mc"><button>$2x - y + 3z = 0$</button><button>$x = 1$</button><button>$x + y + z = 2$</button></div><div class="b-sol"><p>$d = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="直线与平面" data-toc-k="3" data-toc-short="3 交点">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>直线与平面的位置关系</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>经过旗杆顶端的阳光是直线 $\vec{x} = (0, 0, 6) + t(2, 1, -3)$⁠。在地面上 $z = 0$⁠：$6 - 3t = 0$⁠，所以 $t = 2$⁠，影子的位置是 $(4, 2, 0)$⁠。如果在这个方向上有一个平面为 $x - 2z = 0$ 的斜坡，就把直线上的点代入它的方程：$2t - 2(6 - 3t) = 0$⁠，所以 $t = 1.5$⁠。这比到达地面要早：影子落在斜坡上，落在点 $(3, 1.5, 1.5)$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 直线与平面</div>
+                <div class="b-text">
+                    <p>一条直线可以与一个平面<b>相交</b>（恰好一个交点），与它<b>平行</b>（没有公共点），或者<b>在平面内</b>。</p>
+                    <p><b>用坐标方程：</b>把直线的坐标代入 $ax + by + cz = d$⁠。得到一个解 $t$⁠：有交点。得到像 $0 = 5$ 这样的矛盾：平行。得到像 $2 = 2$ 这样恒成立的式子：直线在平面内。</p>
+                    <p><b>用参数式：</b>令两式相等；得到关于 $t$⁠、$r$⁠、$s$ 的三个方程，用高斯消元法求解。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>提示：</b>如果平面已经是坐标方程的形式，代入法几乎总是比令两式相等更快。</p>
+            <p class="b-note"><b>平行还是相交？</b>代入后 $t$ 的系数是 $aw_1 + bw_2 + cw_3$⁠，其中 $\vec{w}$ 是方向向量。如果它为零，直线就与平面平行或在平面内。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 直线穿过平面</div>
+        <p class="b-help" style="margin:0 0 12px">设定一条直线，转动场景。小工具把直线代入坐标方程，报告交点、“平行”或“在平面内”。</p>
+        <div data-widget="ebenelim" data-mode="gerade"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 交点</div>
+            <div class="b-text"><p>$g\colon \vec{x} = (1, 0, 0) + t(1, 1, 1)$ 和 $E\colon x + y + z = 7$⁠。</p></div>
+            <div class="b-sol"><p>解：$(1 + t) + t + t = 7 \Rightarrow 3t = 6 \Rightarrow t = 2$⁠。</p>
+                <p><span class="b-res">$S(3, 2, 2)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 平行还是在平面内？</div>
+            <div class="b-text"><p>$g\colon \vec{x} = (0, 1, 2) + t(1, 0, -1)$⁠，与 $E\colon x + z = 2$ 以及与 $F\colon x + z = 5$⁠。</p></div>
+            <div class="b-sol"><p>解：$E$⁠：$t + 2 - t = 2$ 恒成立：$g$ 在 $E$ 内。</p>
+                <p>$F$⁠：$2 = 5$ 不成立：<span class="b-res">$g$ 与 $F$ 平行</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>判断位置关系，如果相交就求出交点：a) $(2, 0, 1) + t(1, 2, -1)$ 和 $2x - y + z = 5$ &nbsp; b) $t(1, -1, 0)$ 和 $x + y + z = 5$</p></div>
+            <div class="b-sol"><p>a) $5 - t = 5$⁠：$t = 0$⁠，$S(2, 0, 1)$ &nbsp; b) $0 = 5$⁠：平行</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一束激光从 $(0, 0, 10)$ 出发，方向为 $(1, 2, -5)$⁠。它在哪里照到地面 $z = 0$⁠？在哪里照到墙 $x = 1$⁠？它先照到哪个？</p></div>
+            <div class="b-sol"><p>地面：$t = 2$⁠，$(2, 4, 0)$⁠。墙：$t = 1$⁠，$(1, 2, 5)$⁠。它先照到墙。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a$ 取何值时 $g_a\colon \vec{x} = t(1, a, 1)$ 与平面 $x + y + z = 5$ 平行？$a$ 取何值时 $g_a$ 与平面的交点满足 $x = 1$⁠？</p></div>
+            <div class="b-sol"><p>代入：$(2 + a)\,t = 5$⁠。当 $a = -2$ 时平行。$x = 1$ 时 $t = 1$⁠，所以 $2 + a = 5$⁠，$a = 3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一架飞机从原点起飞，每分钟爬升 $(4, 3, 1)$（单位：km）。一个云层位于 2 km 到 3 km 的高度之间。一个山坡在平面 $x + z = 15$ 内。它什么时候飞进云层，什么时候飞出？它会撞上山坡吗？</p></div>
+            <div class="b-sol"><p>在 $t = 2$ 时于 $(8, 6, 2)$ 飞进，在 $t = 3$ 时于 $(12, 9, 3)$ 飞出。山坡：$4t + t = 15$⁠，所以 3 分钟后在 $(12, 9, 3)$⁠，恰好在飞出云层的时候。它必须事先爬升得更陡。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一束方向为 $(1, 2, -3)$ 的光线经过 $(0, 0, 6)$⁠，在地面 $z = 0$ 处发生反射。写出反射光线。它在哪里照到墙 $y = 8$⁠？</p></div>
+            <div class="b-sol"><p>入射点 $t = 2$⁠：$(2, 4, 0)$⁠。反射时只有 $z$ 分量变号：$\vec{x} = (2, 4, 0) + s(1, 2, 3)$⁠。墙：$4 + 2s = 8$⁠，$s = 2$⁠，点 $(4, 8, 6)$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">旗杆顶端的影子落在地面上的哪里？写出 $x$⁠。</p><div class="b-sol"><p>$(4, 2, 0)$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="a ="><p class="b-q-text">$a$ 取何值时 $t(1, a, 1)$ 与 $x + y + z = 5$ 平行？</p><div class="b-sol"><p>$a = -2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">代入后得到 $0 = 5$⁠。由此可以得出什么？</p><div class="b-mc"><button>直线在平面内。</button><button>直线与平面平行。</button><button>交点在 $t = 5$ 处。</button></div><div class="b-sol"><p>没有公共点。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="平面与平面" data-toc-k="4" data-toc-short="4 交线">
+    <div class="b-band"><span class="b-band-tag">学习单元 4</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">4</span>两个平面的位置关系，交线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>双坡屋顶的两个坡面在 $x + z = 4$ 和 $-x + z = 4$ 内。一个点如果同时满足这两个方程，它就同时在两个坡面上。两式相加得 $2z = 8$⁠；两式相减得 $2x = 0$⁠。所以 $x = 0$⁠，$z = 4$⁠，而 $y$ 可以任意取值：这就是<b>屋脊</b>，即直线 $\vec{x} = (0, 0, 4) + t(0, 1, 0)$⁠。含三个未知数的两个方程留下一个自由的未知数，它就成为交线的参数。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 两个平面</div>
+                <div class="b-text">
+                    <p>两个平面要么<b>平行</b>且不重合，要么<b>重合</b>，要么<b>相交</b>于一条直线。不存在只有一个公共点的情形。</p>
+                    <p><b>用坐标方程：</b>如果两个方程的左边成倍数关系，就由右边决定：右边也成同样的比例就重合，否则平行。否则两个平面相交。</p>
+                    <p><b>交线：</b>令一个变量等于 $t$⁠，由两个方程求出另外两个变量（高斯消元法）。如果一个平面以参数式给出，就把它代入另一个平面的坐标方程，解出一个参数再代回去。</p>
+                    <p><b>不含参数的直线：</b>空间中的一条直线是两个平面的交线，所以由<b>两个</b>方程给出，例如屋脊由 $x + z = 4$ 和 $-x + z = 4$ 给出。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>迹线：</b>一个平面与一个坐标平面的交线。对于 $x + 2y + 2z = 4$ 和 $z = 0$⁠：$xy$ 平面内的 $x + 2y = 4$⁠。</p>
+            <p class="b-note"><b>三个平面</b>可以恰好有一个公共点，例如 $x = 1$⁠，$y = 2$⁠，$z = 3$⁠：这是一个含三个未知数、有唯一解的方程组（第 2 章）。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 两个平面的位置关系怎样？</div>
+        <p class="b-help" style="margin:0 0 12px">输入两个平面的坐标方程，或者选择一个例子。小工具会识别平行和重合的平面，否则就用一个自由变量求出交线。</p>
+        <div data-widget="ebenenlage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 7 · 交线</div>
+            <div class="b-text"><p>求 $E\colon x + y + z = 6$ 与 $F\colon x - y = 0$ 的交线。</p></div>
+            <div class="b-sol"><p>解：左边不成倍数关系。令 $x = t$⁠。由 $F$⁠：$y = t$⁠。由 $E$⁠：$z = 6 - 2t$⁠。</p>
+                <p><span class="b-res">$g\colon \vec{x} = (0, 0, 6) + t(1, 1, -2)$</span>。如果取 $z = t$ 作为自由变量，就得到同一条直线的另一个方程。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 8 · 参数式遇上坐标方程</div>
+            <div class="b-text"><p>$E\colon \vec{x} = r(1, 0, 1) + s(0, 1, 0)$ 和 $F\colon x + y + z = 2$⁠。</p></div>
+            <div class="b-sol"><p>解：代入 $F$⁠：$r + s + r = 2$⁠，所以 $s = 2 - 2r$⁠。代回 $E$⁠：$\vec{x} = r(1, 0, 1) + (2 - 2r)(0, 1, 0)$⁠。</p>
+                <p><span class="b-res">$g\colon \vec{x} = (0, 2, 0) + r(1, -2, 1)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>两个平面的位置关系怎样？a) $2x - y + z = 3$ 和 $4x - 2y + 2z = 10$ &nbsp; b) $2x - y + z = 3$ 和 $-4x + 2y - 2z = -6$ &nbsp; c) $2x - y + z = 3$ 和 $x + y + z = 3$</p></div>
+            <div class="b-sol"><p>a) 平行且不重合 &nbsp; b) 重合 &nbsp; c) 相交，左边不成倍数关系</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 $x + 2y - z = 3$ 与 $2x + y + z = 6$ 的交线。</p></div>
+            <div class="b-sol"><p>两式相加消去 $z$⁠：$3x + 3y = 9$⁠。令 $y = t$⁠：$x = 3 - t$⁠，$z = x + 2y - 3 = t$⁠。所以 $\vec{x} = (3, 0, 0) + t(-1, 1, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求平面 $x + 2y + 2z = 4$ 与 $xy$ 平面以及与 $yz$ 平面的迹线。</p></div>
+            <div class="b-sol"><p>取 $z = 0$⁠：$x + 2y = 4$⁠，所以 $\vec{x} = (4, 0, 0) + t(-2, 1, 0)$⁠。取 $x = 0$⁠：$2y + 2z = 4$⁠，所以 $\vec{x} = (0, 2, 0) + t(0, -1, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a$ 取何值时 $x + ay + 2z = 1$ 与 $2x + 4y + 4z = 5$ 平行？是否存在使它们重合的 $a$⁠？</p></div>
+            <div class="b-sol"><p>恰好当 $a = 2$ 时，第二个方程的左边是第一个方程左边的 2 倍。右边是 5，而不是 $2 \times 1$⁠：平行且不重合。不存在使它们重合的 $a$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>直线 $g$ 不含参数地由 $x - y = 1$ 和 $z = 2x$ 给出。写出一个参数式。$P(3, 2, 6)$ 在 $g$ 上吗？$g$ 与平面 $x + y + z = 7$ 交于何处？</p></div>
+            <div class="b-sol"><p>令 $x = t$⁠：$y = t - 1$⁠，$z = 2t$⁠，所以 $\vec{x} = (0, -1, 0) + t(1, 1, 2)$⁠。$P$ 满足两个方程，所以在 $g$ 上。代入：$t + t - 1 + 2t = 7$⁠，$t = 2$⁠，交点 $(2, 1, 4)$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$x + y + z = 6$ 与 $x - y = 0$ 的交线上 $x = 1$ 的点的 $z$ 坐标是多少？</p><div class="b-sol"><p>$y = 1$⁠，$z = 4$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">$a$ 取何值时 $x + ay + 2z = 1$ 与 $2x + 4y + 4z = 5$ 平行？</p><div class="b-sol"><p>$a = 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">两个不同的平面没有公共点。它们的位置关系怎样？</p><div class="b-mc"><button>平行</button><button>异面</button><button>相交</button></div><div class="b-sol"><p>“异面”只用于直线。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对平面 $x + y + z = 2$⁠，写出一个点、三个迹点和一个与它平行且过原点的平面。</p></div>
+            <div class="b-sol"><p>例如 $(1, 1, 0)$⁠；$(2, 0, 0)$⁠、$(0, 2, 0)$⁠、$(0, 0, 2)$⁠；$x + y + z = 0$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 3.2 章的联系：</b>直线 $\vec{x} = (1, 2, 3) + t(2, 1, 0)$ 在高度 3 处。它与 $z = 3$ 以及与 $z = 0$ 的位置关系怎样？用两个方程不含参数地写出它。</p></div>
+            <div class="b-sol"><p>它在 $z = 3$ 内，与 $z = 0$ 平行。由 $x = 1 + 2t$⁠，$y = 2 + t$ 得 $x - 2y = -3$⁠；与 $z = 3$ 一起就描述了这条直线。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一顶帐篷的形状是一个棱锥，底面顶点为 $(\pm 2, \pm 2, 0)$⁠，顶点为 $(0, 0, 3)$⁠。位于 $x = 2$ 和 $y = 2$ 处底边上方的侧面分别在 $3x + 2z = 6$ 和 $3y + 2z = 6$ 内。求它们的公共棱（作为交线）。</p></div>
+            <div class="b-sol"><p>令 $x = t$⁠：$z = 3 - 1.5t$⁠，$y = t$⁠。所以 $\vec{x} = (0, 0, 3) + t(1, 1, -1.5)$⁠；当 $t = 2$ 时，这条棱到达底面顶点 $(2, 2, 0)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一束方向为 $(-1, -1, -1)$ 的阳光经过 $(4, 3, 5)$⁠。它会照到帐篷壁 $3x + 2z = 6$ 吗？如果会，照到的点在帐篷面以内吗？</p></div>
+            <div class="b-sol"><p>$3(4 - t) + 2(5 - t) = 6 \Rightarrow 22 - 5t = 6 \Rightarrow t = 3.2$⁠：点 $(0.8, -0.2, 1.8)$⁠。从上面看有 $0 \leq x \leq 2$ 且 $|y| \leq x$⁠：它在帐篷壁的三角形以内。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：地质学家怎样测量一个岩层" data-toc-k="X" data-toc-short="地质学">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">地质学</span></div>
+    <h2>地质学家怎样测量一个岩层</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>一个煤层深埋在地下，看不见。三个钻孔打到了它的底面：在 $A$ 处位于海平面以下 100 m，在 $A$ 以东 400 m 的 $B$ 处位于海平面以下 140 m，在 $A$ 以北 300 m 的 $C$ 处只有 70 m 深。取 $x$ 向东、$y$ 向北、$z$ 为高度，这三个点就是 $A(0, 0, -100)$⁠、$B(400, 0, -140)$⁠、$C(0, 300, -70)$⁠。如果这个煤层是平的，它就在过这三个点的平面内，消去参数得到 $x - y + 10z = -1000$⁠。</p>
+            <p>地质学家要问的是岩层的<b>走向</b>，即岩层中一条水平线的方向。这就是一条交线：与水平面 $z = -100$ 相交，剩下 $x - y = 0$⁠，方向为 $(1, 1, 0)$⁠，即东北方向。与此垂直，岩层向东南方向倾斜，每 100 m 下降约 14 m。这个“三点问题”是每一位地质学家的基本功。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>“Three-point problem”：West Virginia Geological and Economic Survey, Geology Handbook，第 5 章；SERC, Carleton College，《The Three-Point Problem, Vector Analysis and Extension to the N-Point Problem》。例子中的数据是虚构的。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>参数式</h4><p>$\vec{x} = \vec{p} + r\vec{u} + s\vec{v}$⁠，方向向量线性无关；点的检验。</p></div>
+        <div><p>屋顶 $ABCD$⁠：$r = -1$⁠，$s = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>坐标方程</h4><p>通过消去参数得到 $ax + by + cz = d$⁠；截距；特殊位置。</p></div>
+        <div><p>$x - y - z = -1$</p></div></div>
+    <div class="b-rueck"><div><h4>直线与平面</h4><p>代入：一个解、矛盾、恒成立。</p></div>
+        <div><p>影子 $(4, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>平面与平面</h4><p>左边成倍数关系？→ 平行/重合。否则求带自由变量的交线。</p></div>
+        <div><p>$(0, 0, 6) + t(1, 1, -2)$</p></div></div>
+    <div class="b-rueck"><div><h4>不含参数的直线</h4><p>两个方程，两个平面的交线。</p></div>
+        <div><p>屋脊：$x + z = 4$⁠，$-x + z = 4$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="2" data-ph="z ="><p class="b-q-text">$2x + 3y + 6z = 12$ 与 $z$ 轴交于何处？</p><div class="b-sol"><p>$(0, 0, 2)$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$(1, 0, 0) + t(1, 1, 1)$ 和 $x + y + z = 7$⁠：交点对应的 $t$ 是多少？</p><div class="b-sol"><p>$t = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$x + z = 4$ 与 $-x + z = 4$ 的位置关系怎样？</p><div class="b-mc"><button>它们相交于一条直线。</button><button>平行</button><button>重合</button></div><div class="b-sol"><p>左边不成倍数关系。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 可用辅助工具</div>
+            <div class="b-q" data-ans="3,2" data-tol="0.01" data-ph="t ="><p class="b-q-text">照到帐篷壁上的阳光（第 24 题）：$t$ 为多少时照到？</p><div class="b-sol"><p>3.2</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="z ="><p class="b-q-text">第 15 题中的反射光线照到墙 $y = 8$⁠。照到的高度是多少？</p><div class="b-sol"><p>$(4, 8, 6)$</p></div></div>
+            <div class="b-q" data-ans="-1000" data-ph="d ="><p class="b-q-text">阅读与拓展中的煤层在 $x - y + 10z = d$ 内。$d$ 是多少？</p><div class="b-sol"><p>用 $A(0, 0, -100)$⁠：$d = -1000$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-ebenen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">平面</span><span class="b-lab-what">参数式与坐标方程，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-gerade-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">直线与平面</span><span class="b-lab-what">交点与应用，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-ebene-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">平面与平面</span><span class="b-lab-what">交线与所有位置关系，20 道题</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 11 年级，Leistungskurs · 学习领域 3，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+<script src="../../js/buch-gy11lk-vek.js"></script>
+<script src="../../js/buch-zh/gy11lk-vek.js"></script>
+</body>
+</html>

@@ -41,6 +41,21 @@ window.BuchZH && BuchZH.add('gy11lk', {
         // verflechtung (wp2-2): the chocolate factory of the widget
         'Tafeln „Classic“ $e_1$': '“Classic”巧克力板 $e_1$', 'Boxen „Mix“ $e_2$': '“Mix”礼盒 $e_2$',
         'Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen': '零件需求图：三种原料、两种中间产品、两种最终产品，箭头上标有所需的数量',
+        // book zh-22 mathegy11lk-zh:
+        'Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz': '封面图：一条带切线的曲线、一个点周围的 epsilon-delta 带状区域，以及蛛网图形式的不动点迭代',
+        // epsdelta (lb1-1): Streifen = 带状区域, Behauptung = 断言
+        'Streifenbreite $\\varepsilon$': '带宽 $\\varepsilon$',
+        'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': '函数图象：极限周围有一条宽为 epsilon 的水平带状区域，该点周围有一条宽为 delta 的竖直带状区域',
+        // ablnachdef (lb1-2): Schrittweite = 步长, Sekante = 割线, Tangente = 切线 (the canvas label)
+        'Schrittweite $h = 10^{-k}$': '步长 $h = 10^{-k}$', '$a = e$ setzen': '令 $a = e$', 'Tangente': '切线',
+        'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'y = aˣ 的图象，以及过点 (0, 1) 的割线和切线',
+        // drehraum (lb2): Drehachse = 旋转轴, Drehmatrix = 旋转矩阵
+        'Dieses Bild braucht js/buch-vektoren.js.': '这张图需要 js/buch-vektoren.js。', 'Drehachse:': '旋转轴：', 'Drehachse': '旋转轴',
+        'x-Achse': 'x 轴', 'y-Achse': 'y 轴', 'z-Achse': 'z 轴',
+        'Ein Haus wird im Raum um eine Koordinatenachse gedreht': '空间中的一座房子绕一条坐标轴旋转',
+        // fixpunkt (wb2): Fixpunkt = 不动点, anziehend / abstoßend = 吸引的 / 排斥的, Spinnennetz = 蛛网图
+        'Nächster Schritt': '下一步', 'Zurücksetzen': '重置',
+        'Funktion φ': '函数 φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': '不动点迭代：φ 的图象与直线 y = x 之间的蛛网图',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -81,6 +96,44 @@ window.BuchZH && BuchZH.add('gy11lk', {
         // verflechtung (wp2-2)
         ['In einem Schritt: $C = A \\cdot B = ', '一步算出：$C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ 给出每种最终产品的原料需求量，而 $C \\cdot \\vec{e} = '],
         ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', '中间产品：$\\vec{z} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', '原料：$\\vec{r} = A \\cdot \\vec{z} = '],
+        // book zh-22 mathegy11lk-zh:
+        // titelbildgy11lk: the aria-label inside the picture's string (check.mjs reads it as a piece)
+        ['Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz', '封面图：一条带切线的曲线、一个点周围的 epsilon-delta 带状区域，以及蛛网图形式的不动点迭代'],
+        // epsdelta ("Orange: alle $y$ mit …" and "Blau: Für alle $x \neq …$ mit …" have their rules below)
+        // (the piece "Blau: Für alle $x \neq " is for check.mjs; in the page the rule below has already turned the sentence)
+        ['Blau: Für alle $x \\neq ', '蓝色：对所有 $x \\neq '],
+        ['$, Behauptung: $', '$，断言：$'], [' (exakt: $', '（精确值：$'],
+        ['\\text{ rechts, } ', '\\text{（右侧），} '], ['\\text{ links, also } ', '\\text{（左侧），所以 } '],
+        ['. Mach $\\varepsilon$ kleiner: Es gibt immer noch ein $\\delta > 0$. Genau das heißt „Grenzwert“.', '。缩小 $\\varepsilon$：仍然存在一个 $\\delta > 0$。这正是“极限”的含义。'],
+        ['$). Mach $\\varepsilon$ kleiner: Es gibt immer noch ein $\\delta > 0$. Genau das heißt „Grenzwert“.', '$）。缩小 $\\varepsilon$：仍然存在一个 $\\delta > 0$。这正是“极限”的含义。'],
+        ['Kein $\\delta$ passt:', '没有合适的 $\\delta$：'],
+        ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
+            '无论从左边多么接近 0，那里都有 $f(x) = -1$，与所断言的极限至少相差 2。当 $\\varepsilon < 2$ 时，任何选择都不行。这个函数在 0 处没有极限，只有单侧极限。'],
+        // ablnachdef ("Für $a = 2$ geht der Quotient gegen …" has its rule below)
+        // (the two pieces are for check.mjs; in the page the rule below has already turned the sentence)
+        ['Für $a = ', '当 $a = '], ['$ geht der Quotient gegen $\\ln a \\approx ', '$ 时，这个商趋于 $\\ln a \\approx '],
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0, 1)$.', '：只需知道当 $h \\to 0$ 时 $\\dfrac{a^h - 1}{h}$ 的极限，即在 $(0, 1)$ 处的斜率。'],
+        ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$，所以 $\\left(a^x\\right)\' = \\ln a \\cdot a^x$。'],
+        ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', '当 $a = e$ 时，极限恰好是 1：$\\left(e^x\\right)\' = e^x$。'],
+        ['Bei welcher Basis ist der Grenzwert genau 1?', '底数取多少时，极限恰好是 1？'],
+        // drehraum ("Drehung um die z-Achse um 90°:" has its rule below)
+        // (the two pieces are for check.mjs; in the page the rule below has already turned the heading)
+        ['Drehung um die ', '绕 '], ['-Achse um ', ' 轴旋转 '],
+        ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$。沿旋转轴方向的坐标保持不变，'], ['die beiden anderen werden wie in der Ebene gedreht.', '另外两个坐标像在平面中一样旋转。'],
+        // fixpunkt
+        ['10 Schritte', '10 步'],
+        ['Hier ist $\\varphi\'(x^*) = 0$: Die Folge konvergiert extrem schnell, die Zahl der richtigen Stellen verdoppelt sich etwa bei jedem Schritt (das ist das Newton-Verfahren für $x^2 - 2 = 0$).',
+            '这里 $\\varphi\'(x^*) = 0$：数列收敛得极快，正确的位数大约每一步翻一番（这就是求解 $x^2 - 2 = 0$ 的牛顿法）。'],
+        ['Wegen $|\\varphi\'(x^*)| < 1$ ist der Fixpunkt <b>anziehend</b>: Nahe bei $x^*$ schrumpft der Fehler bei jedem Schritt etwa um diesen Faktor.',
+            '由于 $|\\varphi\'(x^*)| < 1$，这个不动点是<b>吸引的</b>：在 $x^*$ 附近，误差每一步大约按这个因子缩小。'],
+        [' Weil $\\varphi\' < 0$ ist, springt die Folge um den Fixpunkt herum (Spirale).', '由于 $\\varphi\' < 0$，数列在不动点两侧来回跳动（螺旋形）。'],
+        [' Weil $\\varphi\' > 0$ ist, nähert sie sich von einer Seite (Treppe).', '由于 $\\varphi\' > 0$，数列从一侧逼近不动点（阶梯形）。'],
+        ['Hier ist $|\\varphi\'(x^*)| = 1$: Der Satz sagt nichts. Bei $\\varphi(x) = \\tfrac2x$ springt die Folge ewig zwischen zwei Werten hin und her, ein Zyklus.',
+            '这里 $|\\varphi\'(x^*)| = 1$：定理对此不作判断。对于 $\\varphi(x) = \\tfrac2x$，数列永远在两个值之间来回跳动，形成一个循环。'],
+        ['Wegen $|\\varphi\'(x^*)| > 1$ ist der Fixpunkt <b>abstoßend</b>: Selbst ganz nahe bei $x^*$ wächst der Fehler, die Folge läuft weg.',
+            '由于 $|\\varphi\'(x^*)| > 1$，这个不动点是<b>排斥的</b>：即使非常接近 $x^*$，误差也会增大，数列会远离它。'],
+        ['$ mit $\\varphi(x) = ', '$，其中 $\\varphi(x) = '], ['$, Fixpunkt $x^* \\approx ', '$，不动点 $x^* \\approx '], ['$ (grün), $|\\varphi\'(x^*)| \\approx ', '$（绿色），$|\\varphi\'(x^*)| \\approx '],
+        ['\\text{sehr groß}', '\\text{很大}'],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
@@ -105,5 +158,17 @@ window.BuchZH && BuchZH.add('gy11lk', {
         [/Für ([\d.,  ]+) Tafeln und ([\d.,  ]+) Boxen braucht man <b>([\d.,  ]+) ME Kakao, ([\d.,  ]+) ME Zucker und ([\d.,  ]+) ME Milch<\/b>\./g, '生产 $1 块巧克力板和 $2 个礼盒，需要 <b>$3 ME 可可、$4 ME 糖和 $5 ME 牛奶</b>。'],
         // verflechtung: full-width punctuation between the formulas and the next Chinese sentence
         [/\$, Rohstoffe: \$/g, '$$，Rohstoffe: $$'], [/\$\. (?=生产 )/g, '$$。'],
+        // book zh-22 mathegy11lk-zh:
+        // epsdelta: "Orange: alle $y$ mit $|y - 1| < \varepsilon = 0.5$." → "橙色：满足 $|y - 1| < … $ 的所有 $y$。"
+        [/\. Orange: alle \$y\$ mit (\$\|y - [^$]*\$)\./g, (m, c) => '。橙色：满足 ' + c + ' 的所有 $y$。'],
+        // epsdelta: "Blau: Für alle $x \neq 1$ mit $|x - 1| < \delta$ liegt $f(x)$ im orangen Streifen. Das größte passende $\delta$ ist hier etwa"
+        [/Blau: Für alle (\$x \\neq [^$]*\$) mit (\$\|x - [^$]*\| < \\delta\$) liegt \$f\(x\)\$ im orangen Streifen\. Das größte passende \$\\delta\$ ist hier etwa /g,
+            (m, a, b) => '蓝色：对所有满足 ' + b + ' 的 ' + a + '，$f(x)$ 都落在橙色带状区域内。这里合适的 $\\delta$ 最大约为 '],
+        // ablnachdef: "Für $a = 2$ geht der Quotient gegen $\ln a \approx 0.69315$" → "当 $a = 2$ 时，这个商趋于 $\ln a \approx …$"
+        [/Für (\$a = [^$]*\$) geht der Quotient gegen (\$\\ln a \\approx [^$]*)\$/g, (m, a, l) => '当 ' + a + ' 时，这个商趋于 ' + l + '$'],
+        // drehraum: "Drehung um die z-Achse um 90°:" → "绕 z 轴旋转 90°："
+        [/Drehung um die ([xyz])-Achse um (\d+)°:/g, '绕 $1 轴旋转 $2°：'],
+        // fixpunkt: the full stop after the first line
+        [/(\|\\varphi'\(x\^\*\)\| \\approx [^$]*)\$\.<\/p>/g, '$1$。</p>'],
     ]
 });
