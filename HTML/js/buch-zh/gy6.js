@@ -55,7 +55,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Umkreismittelpunkt': '外接圆的圆心', 'Inkreismittelpunkt': '内切圆的圆心', 'Höhenschnittpunkt': '垂心', 'Schwerpunkt': '重心',
         'gleichschenklige Trapez': '等腰梯形',
         // zufall6 (the die and the coin side "Zahl" are rules below; Kopf = 正面, Zahl = 反面 as stochastik.js)
-        'Münze': '硬币', 'Glücksrad': '幸运转盘', 'Versuch': '试验', 'Kopf': '正面', 'Blau': '蓝',
+        'Ergebnis': '结果', 'Münze': '硬币', 'Glücksrad': '幸运转盘', 'Versuch': '试验', 'Kopf': '正面', 'Blau': '蓝',
         '1-mal': '1 次', '10-mal': '10 次', '100-mal': '100 次', 'Löschen': '清除',
         'Säulendiagramm der relativen Häufigkeiten': '频率的条形统计图',
         'absolut': '频数', 'relativ': '频率', 'in %': '（%）',

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 OS 7 · 第 2 章 · 统计与概率初步 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="随机试验、结果与事件，频数与模拟，概率，批判地阅读统计。第 2 章，互动教科书《数学 · Oberschule 7》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · OBERSCHULE 7</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2 章 · 学习领域 2 · 11月</p>
+            <h1>统计与概率初步</h1>
+            <p class="b-hero-lead">明天下雨的概率是 70%。罚点球时，职业球员大约四次中有三次能罚进。报纸上有一根长条长高了很多，其实那个数几乎没有增长。在这一章里，你将准确地描述<b>随机试验</b>，统计<b>频数</b>，用计算机做模拟，估计<b>概率</b>——并<b>批判地</b>阅读统计图。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">2 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用<b>结果</b>、<b>样本空间</b>和<b>事件</b>描述随机试验</li>
+                <li>用<b>原始数据表</b>和<b>划记表</b>记录数据，计算频数和频率，进行<b>模拟</b></li>
+                <li>估计<b>概率</b>，在各结果可能性相同时计算概率</li>
+                <li>看出一幅统计图什么时候<b>歪曲</b>了事实</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="6" data-ph="人数"><p class="b-q-text">掷一次骰子有多少种可能的结果？</p><div class="b-sol"><p>1, 2, 3, 4, 5, 6</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="小数"><p class="b-q-text">50 中的 15 写成小数是多少？</p><div class="b-sol"><p>$\tfrac{15}{50} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="%"><p class="b-q-text">$\tfrac{2}{5}$ 是百分之几？</p><div class="b-sol"><p>$\tfrac{40}{100}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">是随机的吗？</div>
+            <div class="b-text"><p>收集一些过程：掷骰子、抽一张彩票、按电灯开关、一位新同学的生日、公共汽车晚点。</p>
+                <ul><li>其中哪些事先不知道结果？可能有哪些结果？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">乐高积木</div>
+            <div class="b-text"><p>🧱 把一块乐高积木抛 100 次。它可能以六个面中的任何一个着地。</p>
+                <ul><li>做一张划记表。它落在每个面上的次数一样多吗？你们估计抛 1000 次会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">统计图侦探</div>
+            <div class="b-text"><p>在报纸和广告中找一些统计图。</p>
+                <ul><li>每条坐标轴都从 0 开始吗？差别看起来比实际大还是小？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="随机试验" data-toc-k="1" data-toc-short="1 随机">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>随机试验、结果、事件</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一个<b>随机试验</b>有多个可能的结果，而且事先不知道会出现哪一个。掷骰子是随机试验，按电灯开关不是。所有可能出现的结果可以写成一个集合。</p></div></div>
+            <div class="b-text"><p>所有可能结果组成的集合叫做<b>样本空间</b> $\Omega$（读作 Omega）。掷骰子时 $\Omega = \{1, 2, 3, 4, 5, 6\}$⁠。把一些结果合在一起，就得到一个<b>事件</b> $E$⁠，例如“偶数”：$E = \{2, 4, 6\}$⁠。</p>
+                <p>各结果的可能性不一定相同。一枚硬币正面朝上和反面朝上的次数差不多一样多，而一块乐高积木落在宽面上的次数比落在窄面上多得多。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 随机试验</div>
+                <div class="b-text">
+                    <p><b>随机试验：</b>有多个可能的结果，事先不知道结果是什么</p>
+                    <p><b>样本空间</b> $\Omega$⁠：所有可能的结果 · <b>事件</b> $E$⁠：$\Omega$ 的一个子集</p>
+                    <p><b>古典概型（拉普拉斯试验）：</b>所有结果的可能性都相同，例如一枚均匀的骰子</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>对立事件：</b>“奇数”是“偶数”的对立事件。它们合起来就是 $\Omega$⁠。</p>
+            <p class="b-note"><b>皮埃尔–西蒙·拉普拉斯</b>（Pierre-Simon Laplace，1749–1827）把各种情况可能性相同时的概率描述为有利情况所占的比例。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 幸运转盘</div>
+        <p class="b-help" style="margin:0 0 12px">点一下扇区：它们组成一个事件。转动转盘并计数。切换到“大小不等”：这样它就不再是古典概型了。</p>
+        <div data-widget="gluecksrad8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 样本空间</div>
+            <div class="b-text"><p>把一枚硬币掷两次。写出 $\Omega$ 和事件“恰好一次正面朝上”。</p></div>
+            <div class="b-sol"><p>$\Omega = \{KK, KZ, ZK, ZZ\}$⁠，$E = \{KZ, ZK\}$</p>
+                <p><span class="b-res">4 个结果，其中 2 个属于 E（K = 正面，Z = 反面）</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 是不是古典概型？</div>
+            <div class="b-text"><p>a) 均匀的骰子 &nbsp; b) 图钉：钉帽着地还是侧面着地 &nbsp; c) 从一个装着 100 张相同彩票的抽签箱里抽一张</p></div>
+            <div class="b-sol"><p>a) 是 &nbsp; b) 不是，它的形状不对称 &nbsp; c) 是，每张彩票的机会都一样</p>
+                <p><span class="b-res">a 和 c 是古典概型</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>这是随机试验吗？a) 从一叠洗好的牌中抽一张 &nbsp; b) 计算 $3 \times 4$ &nbsp; c) 转动一个幸运转盘 &nbsp; d) 读出时间</p></div>
+            <div class="b-sol"><p>a) 是 &nbsp; b) 不是 &nbsp; c) 是 &nbsp; d) 不是</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>掷骰子：写成集合。a) 质数 &nbsp; b) 大于 4 &nbsp; c) 能被 3 整除 &nbsp; d) 小于 7</p></div>
+            <div class="b-sol"><p>a) $\{2, 3, 5\}$ &nbsp; b) $\{5, 6\}$ &nbsp; c) $\{3, 6\}$ &nbsp; d) $\{1, 2, 3, 4, 5, 6\} = \Omega$⁠，必然事件</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个袋子里有 3 个红球、2 个绿球和 1 个黄球。从中摸出一个。写出 $\Omega$⁠。结果“红”“绿”“黄”的可能性相同吗？</p></div>
+            <div class="b-sol"><p>$\Omega = \{\text{红}, \text{绿}, \text{黄}\}$⁠。不相同：摸到红球的可能性是黄球的三倍。如果给 6 个球编上号，它就成了有 6 个结果的古典概型。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>掷一红一蓝两颗骰子。$\Omega$ 有多少个结果？事件“对子”（两颗点数相同）有多少个结果？</p></div>
+            <div class="b-sol"><p>$6 \times 6 = 36$ 个结果。对子：(1, 1)、(2, 2)、…、(6, 6)，共 6 个。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="人数"><p class="b-q-text">掷两次硬币：$\Omega$ 有多少个结果？</p><div class="b-sol"><p>正正、正反、反正、反反</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="人数"><p class="b-q-text">掷骰子：事件“质数”有多少个结果？</p><div class="b-sol"><p>2, 3, 5</p></div></div>
+        <div class="b-q" data-ans="36" data-ph="人数"><p class="b-q-text">两颗骰子：结果的个数？</p><div class="b-sol"><p>$6 \times 6 = 36$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="频数与模拟" data-toc-k="2" data-toc-short="2 频数">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>频数与模拟</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把一个试验重复很多次的人，会按顺序记下结果：这就是<b>原始数据表</b>，例如 3, 6, 1, 1, 4, … 用<b>划记表</b>或表格记录会更清楚。</p></div></div>
+            <div class="b-text"><p><b>频数</b>表示一个结果出现了多少次。<b>频率</b>是它在全部试验中所占的比例。有了频率，长度不同的试验序列才能比较。</p>
+                <p>不必自己掷 1000 次骰子，可以<b>模拟</b>这个试验：计算器和计算机能产生随机数。在电子表格中，<b>=ZUFALLSBEREICH(1;6)</b>（中文版和英文版的程序中是 =RANDBETWEEN(1, 6)）给出一个骰子点数。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 频数与频率</div>
+                <div class="b-text">
+                    <p><b>频数</b> $H$⁠：一个结果出现的次数</p>
+                    <p><b>频率</b> $h = \dfrac{H}{n}$（$n$ = 试验次数）· 所有频率加起来是 $1 = 100\%$</p>
+                    <p><b>模拟：</b>用随机数来重现一个随机试验</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>计算器：</b>许多计算器有产生随机数的“Ran#”或“RanInt”键。</p>
+            <p class="b-note"><b>多次试验：</b>试验序列越长，频率的波动就越小。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 模拟</div>
+        <p class="b-help" style="margin:0 0 12px">让计算机掷 10 次或 100 次。把频率和虚线比较一下。</p>
+        <div data-widget="zufall6"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 从原始数据到表格</div>
+            <div class="b-text"><p>掷 20 次的原始数据：3, 6, 1, 1, 4, 2, 6, 5, 3, 6, 2, 4, 6, 1, 5, 3, 6, 2, 4, 6。6 出现了多少次？</p></div>
+            <div class="b-sol"><p>6 出现了 6 次。频率 $\tfrac{6}{20} = 0.3 = 30\%$——明显比 $\tfrac16$ 多，但 20 次太少了。</p>
+                <p><span class="b-res">H = 6, h = 30%</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 比较两个试验序列</div>
+            <div class="b-text"><p>A 组：抛图钉 80 次，钉帽着地 52 次。B 组：抛 200 次，钉帽着地 120 次。这两个结果一致吗？</p></div>
+            <div class="b-sol"><p>A：$\tfrac{52}{80} = 0.65$⁠，B：$\tfrac{120}{200} = 0.6$⁠。两者很接近。</p>
+                <p><span class="b-res">65% 和 60%</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>数一数例 3 原始数据中的所有点数，列一张频数表。检验：所有频数加起来是 20 吗？</p></div>
+            <div class="b-sol"><p>1：3 · 2：3 · 3：3 · 4：3 · 5：2 · 6：6。总和 20 ✓</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一块乐高积木抛了 250 次，其中 115 次落在宽面上。用分数、小数和百分数写出这个频率。</p></div>
+            <div class="b-sol"><p>$\tfrac{115}{250} = \tfrac{23}{50} = 0.46 = 46\%$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>把例 4 中的两个序列合在一起。“钉帽着地”的总频率是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac{52 + 120}{80 + 200} = \tfrac{172}{280} \approx 0.614 \approx 61\%$⁠。不要取 65% 和 60% 的平均数！</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>怎样用 1 到 6 的随机数模拟 a) 掷一次硬币 &nbsp; b) 一个一半红色、三分之一蓝色、六分之一绿色的幸运转盘？</p></div>
+            <div class="b-sol"><p>a) 1, 2, 3 → 正面；4, 5, 6 → 反面。&nbsp; b) 1, 2, 3 → 红；4, 5 → 蓝；6 → 绿。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用这个互动工具连续三次模拟掷 100 次。6 的频率波动有多大？掷 10 000 次时你预计会怎样？</p></div>
+            <div class="b-sol"><p>掷 100 次时，它大多在 10% 到 24% 左右。掷 10 000 次时，它的波动小得多，非常接近 $\tfrac16 \approx 16.7\%$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,46" data-ph="小数"><p class="b-q-text">250 中的 115 作为频率（小数）是多少？</p><div class="b-sol"><p>$115 \div 250 = 0.46$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="%"><p class="b-q-text">掷 20 次出现 6 次六点：频率是百分之几？</p><div class="b-sol"><p>$\tfrac{6}{20} = 0.3$</p></div></div>
+        <div class="b-q" data-ans="65" data-ph="%"><p class="b-q-text">80 中的 52 是百分之几？</p><div class="b-sol"><p>$\tfrac{52}{80} = 0.65$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="概率与批判地阅读统计" data-toc-k="3" data-toc-short="3 批判">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>概率与批判地阅读统计</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一枚均匀的骰子，每个点数出现的可能性都相同。我们说：掷出 6 的<b>概率</b>是 $\tfrac16$⁠。乐高积木的概率不能算出来——但可以估计：抛很多次以后的频率就是一个很好的<b>估计值</b>。</p></div></div>
+            <div class="b-text"><p>在<b>古典概型</b>中要数一数：概率 = 有利结果的个数除以所有结果的个数。否则就用一个长试验序列的频率来估计。</p>
+                <p>统计图也会骗人。坐标轴不从 0 开始时，很小的差别看起来也很大。一幅图画在高度<b>和</b>宽度上都变大时，它看起来比那个数大得多。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 概率</div>
+                <div class="b-text">
+                    <p><b>古典概型：</b>$P(E) = \dfrac{\text{有利结果的个数}}{\text{所有结果的个数}}$</p>
+                    <p><b>否则：</b>用多次试验的频率作为估计值 · $0 \le P(E) \le 1$</p>
+                    <p><b>检查统计图：</b>坐标轴从哪里开始？刻度均匀吗？图画在两个方向上变大了吗？</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>不可能事件与必然事件：</b>“掷出 7”的概率是 0，“掷出的点数不超过 6”的概率是 1。</p>
+            <p class="b-note"><b>媒体：</b>统计图从来不能完全准确地反映现实。一定要问一问：是谁做的？为什么做？</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 坐标轴的把戏</div>
+        <p class="b-help" style="margin:0 0 12px">把坐标轴的起点移到 0，再移回去：给人的印象有什么变化？也切换到“用图画代替柱子”看看。</p>
+        <div data-widget="achsentrick"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 古典概型</div>
+            <div class="b-text"><p>掷一枚均匀的骰子，点数大于 4 的概率是多少？</p></div>
+            <div class="b-sol"><p>有利结果：5 和 6，也就是 6 个中的 2 个。</p>
+                <p><span class="b-res">$P = \tfrac{2}{6} = \tfrac13 \approx 33\%$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 截断的坐标轴</div>
+            <div class="b-text"><p>A 公司卖了 520 辆自行车，B 公司卖了 500 辆。统计图中的坐标轴从 480 开始。A 的长条看起来大了多少？</p></div>
+            <div class="b-sol"><p>能看到的是 40 和 20——A 的长条看起来有两倍高。实际上只多了 $\tfrac{20}{500} = 4\%$⁠。</p>
+                <p><span class="b-res">看起来有两倍大，实际只大 4%</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>均匀的骰子：计算下列事件的概率：a) 偶数 &nbsp; b) 1 或 2 &nbsp; c) 不是 6 &nbsp; d) 7</p></div>
+            <div class="b-sol"><p>a) $\tfrac12$ &nbsp; b) $\tfrac13$ &nbsp; c) $\tfrac56$ &nbsp; d) 0</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个抽签箱里有 200 张彩票，其中 30 张中奖。中奖的概率是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac{30}{200} = 0.15 = 15\%$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一块乐高积木抛 1000 次，有 462 次落在宽面上。估计这个概率。抛 50 次时，你预计宽面朝下多少次？</p></div>
+            <div class="b-sol"><p>$P \approx 0.46$⁠。抛 50 次时大约 23 次。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一份报纸展示一个协会的会员人数：2024 年是 300 人，2025 年是 330 人。坐标轴从 290 开始。第二根长条看起来比第一根高多少？会员实际上多了百分之几？</p></div>
+            <div class="b-sol"><p>能看到的是 10 和 40：看起来有四倍高。实际上多了 $\tfrac{30}{300} = 10\%$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一份广告册用钱袋表示营业额。营业额翻了一番，第二个钱袋画得两倍高、两倍宽。它看起来大了多少？</p></div>
+            <div class="b-sol"><p>面积是原来的 $2 \times 2 = 4$ 倍。钱袋看起来有四倍大，而营业额只有两倍。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1/3" data-ph="分数"><p class="b-q-text">均匀的骰子：点数大于 4 的概率是多少？</p><div class="b-sol"><p>$\tfrac{2}{6} = \tfrac13$</p></div></div>
+        <div class="b-q" data-ans="15" data-ph="%"><p class="b-q-text">200 张彩票中有 30 张中奖：中奖概率是百分之几？</p><div class="b-sol"><p>$\tfrac{30}{200} = 0.15$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="%"><p class="b-q-text">520 而不是 500：多了百分之几？</p><div class="b-sol"><p>$\tfrac{20}{500} = 0.04$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>从单词 MATHEMATIK 的字母中随机抽一个。抽到 A 的概率是多少？抽到元音字母呢？</p></div>
+            <div class="b-sol"><p>10 个字母，A 有 2 个：$\tfrac{2}{10} = \tfrac15$⁠。元音 A、E、A、I：$\tfrac{4}{10} = \tfrac25$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>天气预报说：“降水概率 70%。”结果一直没下雨。预报错了吗？</p></div>
+            <div class="b-sol"><p>不一定。70% 的意思是：在大约 10 个这样的日子里，有 7 天会下雨，另外 3 天不下雨。预报好不好，要经过很多天才看得出来。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>两颗骰子：哪个点数之和的可能性最大？用 36 个结果说明理由，并写出它的概率。</p></div>
+            <div class="b-sol"><p>7：(1, 6)、(2, 5)、(3, 4)、(4, 3)、(5, 2)、(6, 1)，也就是 $\tfrac{6}{36} = \tfrac16$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：怎样用统计撒谎" data-toc-k="X" data-toc-short="统计">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">媒体</span></div>
+    <h2>怎样用统计撒谎</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1954 年，美国记者<b>达莱尔·哈夫</b>（Darrell Huff）写了一本书名很大胆的薄书：《How to Lie with Statistics》（《统计数字会撒谎》）。他在书中说明了怎样用正确的数字制造错误的印象。</p>
+            <p>书中的两个把戏你现在已经认识了：坐标轴不从 0 开始的“Gee-Whiz 图”（“哇塞图”），以及在两个方向上都变大的图画。哈夫还解释了为什么一定要问一问：是谁统计的？问了多少人？统计图里缺了什么？</p>
+            <p>这本书成了有史以来最畅销的统计书之一。它的目的不是教人撒谎，而是教人<b>识破</b>谎言。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>Darrell Huff，《How to Lie with Statistics》，Irving Geis 插图，纽约，1954 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>随机试验</h4><p>样本空间 $\Omega$⁠，事件 $E$</p></div>
+        <div><p>$\Omega = \{1, \ldots, 6\}$⁠，$E = \{2, 4, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>频数与频率</h4><p>频数 $H$⁠，频率 $h = H : n$</p></div>
+        <div><p>$\tfrac{6}{20} = 30\%$</p></div></div>
+    <div class="b-rueck"><div><h4>模拟</h4><p>用随机数重现试验</p></div>
+        <div><p>1–3 正面，4–6 反面</p></div></div>
+    <div class="b-rueck"><div><h4>概率</h4><p>古典概型：有利结果数除以所有结果数 · 否则就估计</p></div>
+        <div><p>$P(\text{大于 } 4) = \tfrac13$</p></div></div>
+    <div class="b-rueck"><div><h4>批判地阅读</h4><p>坐标轴从 0 开始吗？图画在两个方向上变大了吗？</p></div>
+        <div><p>520 而不是 500：只多了 4%</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第 1 轮 · 不用计算器</div>
+            <div class="b-q" data-ans="1/2" data-ph="分数"><p class="b-q-text">均匀的骰子：掷出偶数的概率是多少？</p><div class="b-sol"><p>$\tfrac36 = \tfrac12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="人数"><p class="b-q-text">两颗骰子：有多少个结果是对子？</p><div class="b-sol"><p>(1, 1) 到 (6, 6)</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="小数"><p class="b-q-text">200 中的 120 作为频率是多少？</p><div class="b-sol"><p>$120 \div 200 = 0.6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第 2 轮 · 动脑筋</div>
+            <div class="b-q" data-ans="5/6" data-ph="分数"><p class="b-q-text">均匀的骰子：“不是 6”的概率是多少？</p><div class="b-sol"><p>$\tfrac56$</p></div></div>
+            <div class="b-q" data-ans="23" data-ph="人数"><p class="b-q-text">$P \approx 0.46$⁠：抛 50 次大约多少次？</p><div class="b-sol"><p>$50 \times 0.46 = 23$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="%"><p class="b-q-text">330 人而不是 300 人：多了百分之几？</p><div class="b-sol"><p>$\tfrac{30}{300} = 0.1$</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">让小球落下并计数</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">骰子游戏</span><span class="b-lab-what">用两颗特别的骰子，谁会赢？</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Oberschule 7 年级，实科方向 · 学习领域 2，依据萨克森州 Oberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。表情符号：Apple，来自 iamcal 的 emoji-data。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-gy6.js"></script>
+<script src="../../js/buch-zh/gy6.js"></script>
+<script src="../../js/buch-gy7.js"></script>
+<script src="../../js/buch-zh/gy7.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-zh/gy8.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-daten.js"></script>
+<script src="../../js/buch-zh/daten.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-zh/finanz.js"></script>
+<script src="../../js/buch-gleichungen.js"></script>
+<script src="../../js/buch-zh/gleichungen.js"></script>
+<script src="../../js/buch-os6.js"></script>
+<script src="../../js/buch-zh/os6.js"></script>
+<script src="../../js/buch-os7.js"></script>
+<script src="../../js/buch-zh/os7.js"></script>
+</body>
+</html>
