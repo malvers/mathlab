@@ -62,7 +62,7 @@ window.BuchZH && BuchZH.add('vektoren', {
         // book zh-8 mathegy12-zh:
         // kreuzprodukt (lb7-1): Vektorprodukt = 向量积 (as zh-7)
         // winkel3d (lb7-2): Schnittwinkel = 夹角 (直线与平面所成的角, 二面角 for two planes as 人教A版)
-        'Gerade – Gerade': '直线与直线', 'stumpfe Vektoren': '夹角为钝角的向量', 'Gerade – Ebene': '直线与平面', 'schräg': '斜交', 'Ebene – Ebene': '平面与平面',
+        'Gerade – Gerade': '直线与直线', 'stumpfe Vektoren': '夹角为钝角的向量', 'Gerade – Ebene': '直线与平面', 'schräg': '倾斜', 'Ebene – Ebene': '平面与平面',
         'Dach und Boden': '屋顶与地面', 'Welcher Winkel?': '哪个角？',
         'spitz': '锐角', 'senkrecht': '垂直',
         // lot3d (lb7-3): the keys are those of zh-5
