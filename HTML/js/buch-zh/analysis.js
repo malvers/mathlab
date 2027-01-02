@@ -225,5 +225,10 @@ window.BuchZH && BuchZH.add('analysis', {
         // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
         [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
         [/\$ €\.(?=<\/p>|$)/g, '$$ 欧元。'],
+        // book zh-22 mathegy11lk-zh:
+        // bruchfunktion: on pages that load js/buch-zh/funktionen.js first, its rule for "Der Graph ist …" has already turned the end
+        // of "Nach dem Kürzen … Der Graph ist eine waagerechte Gerade mit einem Loch." before the phrases above can take it whole
+        [/Nach dem Kürzen steht kein \$x\$ mehr im Nenner: (?:Der Graph ist |与基本函数相比，图象)(eine waagerechte Gerade|eine Gerade) mit (einem Loch|Löchern)[.。]/g,
+            (m, g, l) => '约分后分母中不再含有 $x$：图象是一条' + (g === 'eine Gerade' ? '直线' : '水平直线') + '，上面有' + (l === 'einem Loch' ? '一个' : '几个') + '空洞。'],
     ]
 });
