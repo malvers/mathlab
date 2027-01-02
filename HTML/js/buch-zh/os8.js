@@ -183,6 +183,12 @@ window.BuchZH && BuchZH.add('os8', {
         [' % Verschnitt', '% 损耗'], [' Pakete zu $', ' 包，每包 $'], [' Eimer', ' 桶'], ['Annahmen: Laminat im Paket zu ', '假设：复合地板每包 '],
         // reifenos8
         ['Aufschrift auf dem Reifen: ', '轮胎上的标记：'], [' (Breite in mm, dann Felgendurchmesser in mm)', '（先是宽度 mm，然后是轮辋直径 mm）'],
+        // fahrrados8 and reifenos8: check helpers for the pieces of the labels and sentences the rules below translate whole
+        [' Zoll', ' 英寸'], ['Ritzel ', '飞轮 '], ['aria-label="Kettenantrieb: Kettenblatt mit ', 'aria-label="链传动：'],
+        [' Zähnen, Ritzel mit ', ' 齿的牙盘、'], [' Zähnen und das Hinterrad"', ' 齿的飞轮和后轮"'],
+        ['aria-label="Laufrad mit Felge ', 'aria-label="轮辋 '], [' mm und Reifen ', ' mm、轮胎宽 '],
+        ['Die Zollangabe ist eher ein Name: Ein „', '英寸数更像是一个名称：这里一个“'], ['-Zoll-Rad“ hat hier $', ' 英寸的车轮”是 $'],
+        ['$ Zoll. Genauer ist die Millimeterangabe.', '$ 英寸。毫米数更精确。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
