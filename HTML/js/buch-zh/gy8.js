@@ -288,5 +288,8 @@ window.BuchZH && BuchZH.add('gy8', {
             (m, a, b, c) => '1000 本集卡册：平均需要 <span class="b-res">$' + a + '$ 包</span>（最少 $' + b + '$ 包，最多 $' + c + '$ 包）。'],
         [/(aus der Oberstufe: \$[^$]*)\$\./g, '$1$。'],
         [/(\d+) Bilder\b/g, '$1 张卡片'], [/title="Bild (\d+)"/g, 'title="卡片 $1"'],
+        // book zh-17 mathe8-zh:
+        // streckung8 on pages that load js/buch-zh/gy6.js too: there the word 'Bild' (图) parks the header cell before the zh-12 rule
+        [/<th>Original<\/th><th>(?:Bild|\u0003\d+\u0004)<\/th><th>(?:Verhältnis|\u0003\d+\u0004)<\/th>/g, '<th>原图形</th><th>像</th><th>比</th>'],
     ]
 });
