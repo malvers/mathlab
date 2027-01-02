@@ -193,6 +193,9 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', '还不对。对你的答案求导来检验。提示：'],
         // schar (lb7-1)
         // book zh-8 mathegy12-zh:
+        // titelbildgy12 (start page): the aria-label inside the svg tag
+        ['Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor',
+            '封面图：曲线下方用梯形拼成的面积、带红色拒绝域的直方图、一条穿过平面的直线及其交角和法向量'],
         // abstandmin (lb8-1); a sentence ending in "$." has both forms, the rule "$.</p>" → "$。</p>" of vektoren runs first where it is loaded
         ['Jetzt: $x = ', '当前：$x = '], ['$ · am kleinsten bei $x \\approx ', '$ · 最小值在 $x \\approx '], ['$: $d_{\\min} \\approx ', '$ 处：$d_{\\min} \\approx '],
         ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ 在曲线上，距离为 $0$。'], ['$P$ liegt auf der Kurve, der Abstand ist $0$。', '$P$ 在曲线上，距离为 $0$。'],
