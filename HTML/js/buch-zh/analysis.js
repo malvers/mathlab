@@ -225,5 +225,12 @@ window.BuchZH && BuchZH.add('analysis', {
         // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
         [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
         [/\$ €\.(?=<\/p>|$)/g, '$$ 欧元。'],
+        // book zh-9 mathegy11-zh:
+        // bruchfunktion (lb1-4): the sentence after cancelling as a rule - where funktionen.js is loaded first, its rule
+        // "Der Graph ist … ." has already cut it ("与基本函数相比，图象…。")
+        [/Nach dem Kürzen steht kein \$x\$ mehr im Nenner: (?:Der Graph ist |与基本函数相比，图象)(eine waagerechte Gerade|eine Gerade) mit (Löchern|einem Loch)[.。]/g,
+            (m, g, l) => '约分后分母中不再含有 $x$：图象是一条' + (g === 'eine Gerade' ? '直线' : '水平直线') + '，上面有' + (l === 'Löchern' ? '几个' : '一个') + '空洞。'],
+        // bruchfunktion: the domain "$D = \mathbb{R} \setminus \{1; -2\}$" with commas (a semicolon stays next to a decimal comma)
+        [/(\$D = \\mathbb\{R\} \\setminus \\\{)([^}]*)(\\\}\$)/g, (m, a, b, c) => a + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + c],
     ]
 });
