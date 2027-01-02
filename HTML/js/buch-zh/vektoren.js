@@ -59,6 +59,13 @@ window.BuchZH && BuchZH.add('vektoren', {
         'Spiegelpunkt P′ zeigen': '显示对称点 P′',
         'Der Normalenvektor darf nicht der Nullvektor sein.': '法向量不能是零向量。',
         // lot3d (wp1-3): the examples and the slider
+        // book zh-8 mathegy12-zh:
+        // kreuzprodukt (lb7-1): Vektorprodukt = 向量积 (as zh-7)
+        // winkel3d (lb7-2): Schnittwinkel = 夹角 (直线与平面所成的角, 二面角 for two planes as 人教A版)
+        'Gerade – Gerade': '直线与直线', 'stumpfe Vektoren': '夹角为钝角的向量', 'Gerade – Ebene': '直线与平面', 'schräg': '倾斜', 'Ebene – Ebene': '平面与平面',
+        'Dach und Boden': '屋顶与地面', 'Welcher Winkel?': '哪个角？',
+        'spitz': '锐角', 'senkrecht': '垂直',
+        // lot3d (lb7-3): the keys are those of zh-5
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -150,6 +157,31 @@ window.BuchZH && BuchZH.add('vektoren', {
         // lot3d (wp1-3): the rule "$.</p>" → "$。</p>" of zh0 runs before the pieces, so the sentence ends with "。"
         ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$。', '$t = 0$：点 $P$ 本身就在平面上，它的距离为 $0$。'],
         ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', '对称点：把 $t$ 加倍，$\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$，所以 $P\'('],
+        // book zh-8 mathegy12-zh:
+        // kreuzprodukt (lb7-1)
+        ['Probe: $(\\vec{u} \\times \\vec{v})', '检验：$(\\vec{u} \\times \\vec{v})'], ['Dreieck: $A = ', '三角形：$A = '], ['Parallelogramm: $A = ', '平行四边形：$A = '],
+        [' Flächeneinheiten', ' 个面积单位'],
+        // winkel3d (lb7-2)
+        ['Der Nullvektor hat keine Richtung, er liefert keinen Winkel.', '零向量没有方向，得不到夹角。'],
+        ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.', '方向向量平行：两条直线平行或重合，不会相交成一个角。'],
+        ['Die Vektoren selbst schließen $', '这两个向量本身的夹角为 $'],
+        ['$ ein, also einen stumpfen Winkel. Die Geraden bilden den spitzen Nebenwinkel $180^\\circ - ', '$，是钝角。两条直线所成的角是它的邻补角，即锐角 $180^\\circ - '],
+        ['$; dafür steht der Betrag im Zähler.', '$；公式分子中取绝对值正是为了这一点。'],
+        ['Das Skalarprodukt ist $0$: Die Geraden schneiden sich senkrecht.', '数量积为 $0$：两条直线互相垂直。'],
+        ['Das Skalarprodukt ist positiv, der Winkel zwischen den Vektoren ist schon spitz.', '数量积为正，两个向量的夹角已经是锐角。'],
+        ['Winkel zwischen $\\vec{u}$ und dem Normalenvektor: $\\cos\\alpha = ', '$\\vec{u}$ 与法向量的夹角：$\\cos\\alpha = '],
+        ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi = ', '直线与平面所成的角与它互余（两角之和为 $90^\\circ$）：$\\sin\\varphi = '],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$。', '。数量积为 $0$：$g$ 与 $E$ 平行或在 $E$ 内。'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$。', '。$\\vec{u}$ 是 $\\vec{n}$ 的倍数：$g$ 垂直于 $E$。'],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '。数量积为 $0$：$g$ 与 $E$ 平行或在 $E$ 内。'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '。$\\vec{u}$ 是 $\\vec{n}$ 的倍数：$g$ 垂直于 $E$。'],
+        ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '。黄色虚线：$g$ 在平面内的投影。'],
+        ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', '法向量平行：两个平面平行或重合。'],
+        ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', '白色：交线 $s$，方向向量为 $\\vec{n}_1 \\times \\vec{n}_2 = '],
+        ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$。夹角是在垂直于交线的方向上量的，即两个平面内两条彩色直线之间的角。'],
+        // lot3d (lb7-3)
+        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', '$t = 0$：点 $P$ 本身就在平面上，它的距离为 $0$。'],
+        ['$ in $E$ einsetzen: $', '$ 代入 $E$：$'], ['Abstand: $|\\vec{PF}|', '距离：$|\\vec{PF}|'],
     ],
     rule: [
         // zh0: notation of the module, for every book

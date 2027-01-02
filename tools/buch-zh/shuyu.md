@@ -364,3 +364,142 @@ Grade 6 (mathegy6-zh):
 40. Ibn Challikan = 伊本·赫里康, Wafayat al-ayan = 《名人列传》 – the usual Chinese names?
 41. ":" (German division) → ÷ in mathegy6 and mathe10, kept ":" in mathegy10 and mathegy11 – draw the line at grade 9/10?
 42. 林务员三角板 / 拇指跳跃法 / 测杆 for Försterdreieck / Daumensprung / Peilstab – or other words?
+## zh-rest-b (02.01.2027): mathegy12-zh, mathegy9-zh, mathegy5-zh, mathe9-zh (mathe5-zh was handed over to translator d)
+
+### Gymnasium 12 Grundkurs (mathegy12-zh, block zh-8)
+
+| German | Chinese | note |
+|---|---|---|
+| Gymnasium · Grundkurs · Leistungskurs | Gymnasium（通向 Abitur 的文理中学）· Grundkurs（基础课程）· Leistungskurs（高水平课程） | explained once on the start page and in kapitel.js |
+| Stammfunktion · unbestimmtes Integral · Integrationskonstante | 原函数 · 不定积分 · 积分常数 | as mathe13lk-zh |
+| Grundintegrale · Potenzregel (integral) · Faktor- / Summenregel | 基本积分公式 · 幂的积分法则 · 常数倍法则 / 和的法则 | |
+| lineare Verkettung · innere / äußere Funktion | 线性复合函数 · 内层函数 / 外层函数 | |
+| Bestand · rekonstruierter Bestand · Änderungsrate | 总量 · 重建的总量 · 变化率 | |
+| Ober- / Untersumme $O_n$, $U_n$ · orientierter Flächeninhalt | 上和 / 下和（letters stay）· 有向面积 | |
+| Integrationsgrenze · Integrand · Integralfunktion $I_a$ | 积分限（积分下限 / 上限）· 被积函数 · 积分函数 | |
+| Hauptsatz der Differential- und Integralrechnung | 微积分基本定理 | |
+| Rechteck- / Trapezverfahren · Mittelpunktsregel · Stützstellen | 矩形法 / 梯形法 · 中点法则 · 节点 | $L_n$, $R_n$, $M_n$, $T_n$ keep their letters |
+| Keplersche Fassregel | 开普勒酒桶公式 | (= Simpson's rule for one strip) |
+| Grundgesamtheit · Stichprobe · Stichprobenmittel · Stichprobenvarianz · Hochrechnung | 总体 · 样本 · 样本均值 · 样本方差 · 推算 | |
+| Nullhypothese · Testgröße · Ablehnungsbereich · Signifikanzniveau · kritischer Wert | 原假设 · 检验统计量 · 拒绝域 · 显著性水平 · 临界值 | |
+| Fehler 1. / 2. Art · rechts- / links- / zweiseitig | 第一类 / 第二类错误 · 右侧 / 左侧 / 双侧检验 | |
+| Normalenform · Koordinatenform · Achsenabschnittsform | 点法式 · 坐标方程 · 截距式 | 点法式 is new (no earlier zh term); question below |
+| Vektorprodukt · Skalarprodukt ($\circ$) | 向量积 · 数量积（$\cdot$） | ∘ written · in the zh text, the aside "Schreibweise" explains the German ∘ once |
+| Schnittwinkel · Steigungswinkel · Innenwinkel (an einer Kante) | 夹角 · 倾斜角 · 内角 | line–plane angle = 直线与平面所成的角 |
+| Lotgerade · Lotfußpunkt · Abstandsformel · Hessesche Normalform | 垂线 · 垂足 · 距离公式 · 黑塞法线式 | |
+| Abstandsfunktion · extremale Entfernung · Spiegelpunkt · Spiegelebene | 距离函数 · 极值距离 · 对称点 · 对称平面 | "spiegeln an E" = 作关于 E 的对称点 |
+| Funktionenschar · Geradenschar · Büschel · Parallelenschar · Ortskurve · Hüllkurve | 函数族 · 直线族 · 直线束 · 平行直线族 · 轨迹 · 包络线 | |
+| Klausur 12/I (lab name) | 12/I 考试 | Klausur once glossed as 阶段考试 on the start page |
+| Seked · Königselle · Handbreit | seked · 皇家肘尺 · 掌宽 | |
+
+Open questions for a native speaker (zh-8):
+
+33. 点法式 for the German Normalenform $(\vec x - \vec p) \cdot \vec n = 0$ (人教A版 has no name for it; university books say 点法式方程) – fine?
+34. 开普勒酒桶公式 for the Keplersche Fassregel – or 开普勒桶形公式 / 辛普森公式?
+35. 积分函数 for the Integralfunktion $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ (kept from the earlier books) – Chinese books say 变上限积分（积分上限函数）.
+
+### Gymnasium 9 (mathegy9-zh, block zh-13)
+
+| German | Chinese | note |
+|---|---|---|
+| Potenz · Wurzel · Potenzgesetze · Permanenzprinzip | 乘方 / 幂 · 开方 / 根式 · 幂的运算法则 · 运算律保持不变的原则 | |
+| Quadratwurzel · $n$-te Wurzel · irrationale / reelle Zahl | 算术平方根 · $n$ 次算术根 · 无理数 / 实数 | |
+| Wurzelgleichung · Scheinlösung | 根式方程 · 增根 | |
+| Potenzfunktion · Hyperbel · Polstelle (mit / ohne Vorzeichenwechsel) | 幂函数 · 双曲线 · 极点（变号 / 不变号） | |
+| Scheitelpunktform $a(x - h)^2 + k$ · Normalform $x^2 + px + q$ · allgemeine Form | 顶点式 · 一般式（二次项系数为 1）· 一般式（一般情形） | the parameters d, e become h, k in the quadratic chapters (data-ph too) |
+| quadratische Ergänzung · binomische Formeln · Lösungsformel · Diskriminante $D$ | 配方法 · 完全平方公式（乘法公式）· 求根公式 · 判别式 $D$ | $D = (p/2)^2 - q$ glossed once as 即 Δ/4 |
+| Satz von Vieta · Satz vom Nullprodukt | 根与系数的关系（韦达定理）· 积为零的性质 | |
+| Zielgröße · Nebenbedingung (Extremwertaufgabe) | 目标量 · 约束条件 | |
+| Kreisbogen · Kreisausschnitt · Kreisring | 弧长 · 扇形 · 圆环 | |
+| Mantel $M$ · Oberfläche $O$ (Zylinder, Kegel, Pyramide) | 侧面积 $M$ · 表面积 $O$ | letters stay |
+| Satz von Cavalieri (lab name) | 祖暅原理 | as the earlier zh books |
+| Höhensatz · Kathetensatz · Hypotenusenabschnitte $p$, $q$ | 射影定理（高）· 射影定理（直角边）· 直角边在斜边上的射影 $p$, $q$ | |
+| Satz des Thales · Umkehrung · indirekter Beweis · pythagoreisches Tripel | 泰勒斯定理 · 逆定理 · 反证法 · 勾股数 | |
+| Gegenkathete · Ankathete · Hypotenuse · „GAG HHA“ | 对边 · 邻边 · 斜边 · 正弦对比斜，余弦邻比斜，正切对比邻 | the German mnemonic is replaced |
+| Höhenwinkel · Tiefenwinkel · Steigung in % | 仰角 · 俯角 · 坡度（百分比） | |
+| Pyramide · quadratische Pyramide · Seitenhöhe $h_s$ · Seitenkante $s$ · Kreiskegel · Mantellinie $s$ | 棱锥 · 正四棱锥 · 斜高 $h_s$ · 侧棱 $s$ · 圆锥 · 母线 $s$ | |
+| Modalwert · Median · arithmetisches Mittel · Ausreißer | 众数 · 中位数 · 算术平均数 · 离群值 | as the daten module |
+| Nominal- / Ordinal- / metrische Skala | 定类尺度 · 定序尺度 · 定量尺度 | new; question below |
+| Spannweite · Varianz · Standardabweichung | 极差 · 方差 · 标准差 | |
+| Klasse · Klassenbreite · absolute / relative Häufigkeit · Histogramm | 组 · 组距 · 频数 / 频率 · （频数分布）直方图 | |
+| Prozentpunkte · Bezugsgröße · abgeschnittene Achse | 百分点 · 参照量 · 截断的坐标轴 | |
+| Tabellenkalkulation · MITTELWERT, STABW.N, STABW.S | 电子表格 · AVERAGE, STDEV.P, STDEV.S | the Chinese Excel uses the English function names |
+| goldener Schnitt · goldene Zahl $\Phi$ · goldenes Rechteck / Dreieck · goldene Spirale | 黄金分割 · 黄金数 $\Phi$ · 黄金矩形 / 三角形 · 黄金螺线 | aside notes that Chinese books call 0.618 黄金比 |
+| äußere Teilung · „äußeres und mittleres Verhältnis“ (Euklid) · Pentagramm | 外分 · 中外比 · 五角星 | |
+
+Open questions for a native speaker (zh-13):
+
+36. 定类 / 定序 / 定量尺度 for Nominal- / Ordinal- / metrische Skala – do Chinese Grade 9 pupils know these, or is 分类数据 / 顺序数据 / 数值数据 better?
+37. 射影定理（高）/（直角边）for Höhensatz and Kathetensatz – fine, or name them by formula only?
+38. 幂的运算法则 / 运算律保持不变的原则 for Potenzgesetze / Permanenzprinzip – the second has no school term in China.
+
+### Gymnasium 5 (mathegy5-zh, block zh-21; new module js/buch-zh/gy5.js)
+
+| German | Chinese | note |
+|---|---|---|
+| Stellenwerttafel · Stelle · Ziffer · Dreiergruppe | 数位顺序表 · 数位 · 数字 · （德国的）三位一组 | the widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) with Chinese column names; the text explains the Chinese 个级/万级/亿级 once |
+| Zahlwort (wort() of gy5) | 四百七十三万八千二百一十六 · 三点零四七 | zh0 rule, 人教版 reading (零, 一十 → 十 at the start) |
+| runden · aufrunden / abrunden · auf Zehner | 求近似数 · 五入 / 四舍 · 精确到十位 | 四舍五入法; "aufrunden" in Sachaufgaben = 进一法 |
+| Vorgänger / Nachfolger | 前一个数 / 后一个数 | |
+| Summe · Differenz · Produkt · Quotient; Summand, Minuend, Subtrahend, Faktor, Dividend, Divisor | 和 · 差 · 积 · 商；加数、被减数、减数、因数、被除数、除数 | |
+| Vertauschungs- / Verbindungs- / Verteilungsgesetz | 交换律 / 结合律 / 分配律 | |
+| Überschlag · Probe · Rest | 估算 · 验算 · 余数（“6 余 3”） | |
+| Potenz · Basis · Exponent · Vorrangregeln · Punkt vor Strich | 乘方 · 底数 · 指数 · 运算顺序 · 先乘除后加减 | "zwei hoch fünf" = 2 的 5 次方 |
+| ":" (Division) · "·" zwischen Zahlen | \div in TeX, ÷ and × in plain text and in the widgets | ratios stay ":"; \cdot stays between letters |
+| Teiler · Vielfaches · Teilermenge · Quersumme · Teilbarkeitsregeln | 因数 · 倍数 · 因数集合 · 各位数字之和 · 整除的特征 | $3 \mid 12$ kept, explained as the German notation |
+| Primzahl · Primfaktorzerlegung · Primzahlzwillinge · kgV | 质数 · 分解质因数 · 孪生质数 · 最小公倍数 | |
+| Zähler · Nenner · Stammbruch · kürzen · erweitern · echter / unechter Bruch · gemischte Zahl | 分子 · 分母 · 分数单位 · 约分 · 扩分（分子分母同乘） · 真分数 / 假分数 · 带分数 | 扩分 is not a 人教版 word; question below |
+| Zehnerbruch · Dezimalzahl · Komma · Zehntel | 分母是 10、100、1000 的分数 · 小数 · 小数点 · 十分之一 / 十分位 | 3.47 读作三点四七 |
+| arithmetisches Mittel (Klasse 5) · Ausgleichen | 平均数 · 移多补少 | |
+| Koordinatensystem · Ursprung · x-/y-Koordinate · Gitterpunkt | 坐标系 · 原点 · 横坐标 / 纵坐标 · 格点 | points (2, 7) |
+| Strecke · Strahl · Gerade · parallel · senkrecht | 线段 · 射线 · 直线 · 平行 · 垂直 | |
+| Scheitel · Schenkel · spitz / recht / stumpf / gestreckt / überstumpf / Vollwinkel · Nullwinkel | 顶点 · 边 · 锐角 / 直角 / 钝角 / 平角 / 优角 / 周角 · 零角 | 优角 is not 人教版 primary school |
+| Scheitel- / Neben- / Stufen- / Wechselwinkel | 对顶角 / 邻补角 / 同位角 / 内错角 | as 人教版 七年级 |
+| Geodreieck | 三角尺（德国带量角刻度的 Geodreieck）/ 量角器 | explained once |
+| achsensymmetrisch · punktsymmetrisch · Symmetrieachse · Symmetriezentrum | 轴对称图形 · 中心对称图形 · 对称轴 · 对称中心 | |
+| Verschiebung · Drehung · Spiegelung · Bildfigur · A′ | 平移 · 旋转 · 轴对称（翻折） · 像 · A 撇 | |
+| Rechteck · Umfang u · Flächeninhalt A · Ar · Hektar | 长方形（widget key "Rechteck" = 矩形, as the other branches） · 周长 u · 面积 A · 公亩 · 公顷 | letters stay German, Chinese S / C named once |
+| Quader · Würfel · Ecke · Kante · Fläche · Schrägbild · Körpernetz · Ansichten | 长方体 · 正方体 · 顶点 · 棱 · 面 · 直观图 · 展开图 · 俯视图 / 主视图 / 左视图 | |
+| Volumen V · Oberflächeninhalt O · Hohlmaße | 体积 V · 表面积 O · 容积单位（升、毫升） | |
+| Größe · Maßzahl · Einheit · Umrechnungszahl · gemischte Angabe | 量 · 数值 · 单位 · 进率 · 复名数 | widget key "Größe" = 量 (not 大小 as d-os6) |
+| Fermi-Aufgabe · Fahrplan | 费米问题 · 时刻表 | |
+| Additionssystem · Stellenwertsystem · Zweier- / Fünfer- / Zwanzigersystem | 累加记数制 · 位值制 · 二进制 / 五进制 / 二十进制 | |
+| Linienbrett · Rechenpfennig · bündeln | 线算板 · 算币 · 进位 | |
+
+Open questions for a native speaker (zh-21):
+
+39. 扩分 for "erweitern" (Chinese primary books only say 分子和分母同时乘相同的数) – acceptable as a short name?
+40. The place-value widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) – confusing for Chinese pupils who learn 个级/万级/亿级?
+41. 优角 for "überstumpfer Winkel" and 零角 for "Nullwinkel" – fine for grade 5?
+42. Letters u (Umfang), A (Fläche), O (Oberfläche) kept from the German book, with the Chinese C / S named once – or replace them?
+
+### Oberschule 9 (mathe9-zh, block zh-18; new module js/buch-zh/os9.js; gy7.js copied from zh-rest-d)
+
+| German | Chinese | Note |
+|---|---|---|
+| Oberschule · Realschulbildungsgang · Hauptschulbildungsgang | Oberschule（中间学校） · 实科方向 · 普通方向 | as zh-rest-c (mathe8-zh); explained once on the start page |
+| Satz des Pythagoras · Umkehrung · Hypotenuse · Kathete · pythagoreisches Zahlentripel | 勾股定理 · 勾股定理的逆定理 · 斜边 · 直角边 · 勾股数 | |
+| Stützdreieck | 辅助直角三角形 | |
+| Gegenkathete · Ankathete · Umkehrtaste (SHIFT sin) | 对边 · 邻边 · 反函数键 | |
+| Steigung in Prozent · Steigungswinkel · Höhenwinkel · Tiefenwinkel · Hilfslinie | 坡度（百分比） · 坡角 · 仰角 · 俯角 · 辅助线 | |
+| Körperhöhe · Seitenhöhe $h_s$ · Seitenkante $s$ · Grundkante · Mantel $M$ | 高 · 斜高 · 侧棱 · 底面边长 / 底棱 · 侧面（积） $M$ | |
+| Netz · Schrägbild · Zweitafelbild · Grundriss / Aufriss | 展开图 · 直观图 · 两视图 · 俯视图 / 主视图 | as geometrie.js |
+| Kreiskegel · Mantellinie · Kreisausschnitt · Mittelpunktswinkel · Kubikwurzel · Halbkugel | 圆锥 · 母线 · 扇形 · 圆心角 · 立方根 · 半球 | |
+| zerlegen · ergänzen (zusammengesetzte Körper) · Kegelstumpf | 分割 · 补形 · 圆台 | |
+| Normalparabel · Scheitelpunkt · Scheitelpunktform · Normalform · quadratische Ergänzung | 标准抛物线 · 顶点 · 顶点式 · 一般式 · 配方 | |
+| $y = (x + d)^2 + e$, $S(-d, e)$ | text: $y = (x - h)^2 + k$, $S(h, k)$ | the widget sliders keep d and e, labelled "$d = -h$", "$e = k$" |
+| gestreckt / gestaucht · Wertebereich · Monotonie (fallend / steigend) · Nullstelle | 伸长 / 压缩 · 值域 · y 随 x 的增大而减小 / 增大 · 零点 | |
+| Lösungsformel (p-q-Formel) · Diskriminante $D = (p/2)^2 - q$ · Fallunterscheidung · Vieta | 求根公式 · 判别式 $D$（= Δ/4, explained once） · 分类讨论 · 韦达定理 | the p-q form is kept |
+| "$\mid :3$" (Äquivalenzumformung) | 两边同除以 3 | written as words |
+| Lösungsmenge $L$ | 解集 $L$ | |
+| goldener Schnitt · goldene Zahl Φ · goldenes Rechteck · Pentagramm | 黄金分割 · 黄金数 Φ · 黄金矩形 · 五角星 | as mathegy9-zh |
+| absolute / relative Häufigkeit · Säulen- / Linien- / Kreisdiagramm | 频数 / 频率 · 条形 / 折线 / 扇形统计图 | |
+| Mittelwert · Zentralwert · Modalwert · Spannweite · Ausreißer | 平均数 · 中位数 · 众数 · 极差 · 离群值 | 离群值 as the widgets (mittelwerte, spannweiteos9) |
+| Noten 1–6 | 成绩（德国的分数等级，1 最好，6 最差） | explained once in lb4 |
+
+Open questions for a native speaker (zh-18):
+
+43. Vertex form: the text uses $y = (x - h)^2 + k$ while the parabola widget still shows the German sliders d and e (with "$d = -h$") – clear enough?
+44. 坡度 for "Steigung in Prozent" (Chinese 坡度 is usually a ratio i = h : l) – or 坡度百分比?
+45. D = (p/2)² − q called 判别式 like Δ = b² − 4ac – acceptable, or name it differently?
+46. 极差 for "Spannweite" (人教版 七年级 / 八年级) – fine for an Oberschule grade 9 pupil?

@@ -28,6 +28,7 @@ window.BuchZH && BuchZH.add('zahlen', {
         'Stromkreis mit zwei Schaltern und einer Lampe': '有两个开关和一盏灯的电路',
         // schaltung: the pieces of "→ Lampe <b>an</b>" for check.mjs (at run time the rule above has turned the whole)
         'aus': '关', 'an': '开',
+        // book zh-13 mathegy9-zh: its widget words are already in the blocks above
     },
     phrase: [
         // book zh-6 mathefos11-zh:

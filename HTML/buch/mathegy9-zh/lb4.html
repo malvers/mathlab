@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 9 · 第 4 章 · 数据分析 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="众数、中位数、平均数、离散程度、频数分布直方图、统计中的花招。第 4 章，互动教科书《数学 · Gymnasium 9》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 4 章 · 学习领域 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 4 章 · 学习领域 4 · 4月</p>
+            <h1>数据分析</h1>
+            <p class="b-hero-lead">“平均来说”“大多数”“增长了 50%”：关于数据的数字你每天都会遇到，但并不是每个都用心诚实。你将学习哪种<b>平均数</b>适合哪类数据、怎样度量数据的<b>离散程度</b>、<b>直方图</b>是怎样画出来的，以及统计图会用哪些<b>花招</b>夸大数据本来能说明的东西。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">项目</span><span class="b-chip">电子表格</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histogramm" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>求<b>众数</b>、<b>中位数</b>和<b>算术平均数</b>，并根据数据的尺度选择合适的一种</li>
+                <li>计算<b>极差</b>、<b>方差</b>和<b>标准差</b>，也用电子表格计算</li>
+                <li>把数据<b>分组</b>，画<b>频数分布直方图</b></li>
+                <li>识别统计图和说法中常见的<b>误导手法</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="6" data-ph="数"><p class="b-q-text">求 4、5、6、9 的平均数。</p><div class="b-sol"><p>$\tfrac{24}{4} = 6$</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="百分数"><p class="b-q-text">10 占 40 的百分之几？</p><div class="b-sol"><p>$\tfrac{10}{40} = 25\%$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="数"><p class="b-q-text">2、3、7、8、11 中，哪个数在正中间？</p><div class="b-sol"><p>五个数中的第三个：$7$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="数"><p class="b-q-text">计算 $(-3)^2$⁠。</p><div class="b-sol"><p>$9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">用数字看我们班</div>
+            <div class="b-text"><p>在班里匿名收集：上学路上的时间（分钟）、兄弟姐妹的人数、最喜欢的科目、鞋码。</p>
+                <ul><li>每一项中，什么对你们班来说是“典型的”？每一项都能算平均数吗？</li><li>如果有人路上要花 75 分钟，上学时间的平均数会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">一样暖和吗？</div>
+            <div class="b-text"><p>两座城市的年平均气温相同，都是 11 °C 多一点。其中一座城市 1 月为 6 °C，7 月为 17 °C；另一座分别为 −1 °C 和 23 °C。</p>
+                <ul><li>你们更愿意住在哪里？平均数没有告诉我们什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">统计图侦探</div>
+            <div class="b-text"><p>在报纸、广告或社交媒体上找一张让你们觉得奇怪的统计图。</p>
+                <ul><li>这张图想表达什么？数字实际上说明了什么？诚实的画法应该是怎样的？</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">频数怎样形成一种形状</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="平均数" data-toc-k="1" data-toc-short="1 平均数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>众数、中位数和算术平均数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>九名同学上学路上的时间（分钟）：8, 12, 15, 15, 15, 18, 20, 25, 30。出现次数最多的是 15，排在正中间的是 15，平均数是 $\tfrac{158}{9} \approx 17.6$⁠。再加上第十个人，路上要 75 分钟，平均数就跳到 23.3，而正中间的值几乎不变：16.5。</p></div></div>
+            <div class="b-text"><p>哪种平均数有意义，取决于数据的类型。对<b>定类尺度</b>的数据（最喜欢的科目、眼睛颜色）只能计数。对<b>定序尺度</b>的数据（名次、从“很好”到“差”）可以排序。对<b>定量尺度</b>的数据（时间、长度、钱）还可以进行计算。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 三种平均数</div>
+                <div class="b-text">
+                    <p><b>众数：</b>出现次数最多的值。适用于任何尺度，包括定类尺度。</p>
+                    <p><b>中位数</b>：排好序后位于正中间的值；数据个数为偶数时，取中间两个值的平均数。适用于定序尺度及以上。</p>
+                    <p><b>算术平均数：</b>$\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$⁠。只适用于定量数据。</p>
+                    <p><b>离群值</b>对算术平均数影响很大，对中位数几乎没有影响。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>频数分布表：</b>如果值 $x_i$ 恰好出现 $h_i$ 次，那么 $\bar{x} = \dfrac{h_1 x_1 + h_2 x_2 + \ldots}{n}$（加权平均数）。</p>
+            <p class="b-note"><b>德国的学校分数</b>（1 最好，6 最差）严格来说是定序数据：1 到 2 的差距和 4 到 5 的差距并不相同。尽管如此，平均分仍很常用，但要谨慎解读。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三种平均数</div>
+        <div data-widget="mittelwerte"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 从频数表求</div>
+            <div class="b-text"><p>一次班级测验的分数：1 分 3 人，2 分 7 人，3 分 8 人，4 分 5 人，5 分 2 人。求众数、中位数和平均数。</p></div>
+            <div class="b-sol"><p>$n = 25$⁠。众数为 3。中位数是第 13 个值。到 2 分为止共 10 个值，到 3 分为止共 18 个值：中位数为 3。</p>
+                <p>$\bar{x} = \tfrac{3 + 14 + 24 + 20 + 10}{25} = \tfrac{71}{25} =$ <span class="b-res">$2.84$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 用哪种平均数？</div>
+            <div class="b-text"><p>下列数据适合用哪种平均数？a) 最喜欢的科目，b) 从“很好”到“差”的满意度，c) 以欧元计的零花钱。</p></div>
+            <div class="b-sol"><p>a) 定类：只能用<span class="b-res">众数</span> &nbsp; b) 定序：<span class="b-res">中位数</span>和众数 &nbsp; c) 定量：三种都可以，有离群值时最好用中位数。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求众数、中位数和算术平均数：a) 3, 5, 5, 6, 8, 9 &nbsp; b) 12, 7, 9, 12, 15, 10, 12</p></div>
+            <div class="b-sol"><p>a) 5; $\tfrac{5 + 6}{2} = 5.5$; $\tfrac{36}{6} = 6$ &nbsp; b) 排序后为 7, 9, 10, 12, 12, 12, 15：12；12； $\tfrac{77}{7} = 11$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>下列数据是什么尺度？哪些平均数有意义？a) 邮政编码 &nbsp; b) 运动会名次 &nbsp; c) 跳远成绩（m） &nbsp; d) 最喜欢的音乐</p></div>
+            <div class="b-sol"><p>a) 定类（数字只是名字）：众数 &nbsp; b) 定序：中位数、众数 &nbsp; c) 定量：全部 &nbsp; d) 定类：众数</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一家小公司里，九名员工每人月薪 3000 欧元，女老板月薪 30 000 欧元。求中位数和平均数。公司在招聘广告里会用哪个值？</p></div>
+            <div class="b-sol"><p>中位数 3000 欧元，平均数 $\tfrac{9 \times 3000 + 30\,000}{10} = 5700$ 欧元。广告会写平均数，但有代表性的是中位数。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>五个数的平均数是 8，其中四个是 6、7、9 和 10。第五个数是多少？如果每个数都加上 3，平均数怎样变化？</p></div>
+            <div class="b-sol"><p>总和 $5 \times 8 = 40$⁠，所以第五个数是 $40 - 32 = 8$⁠。平均数变成 $11$⁠，同样增加 3。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>写出五个整数，使它们的众数是 4，中位数是 5，算术平均数是 6。</p></div>
+            <div class="b-sol"><p>例如 4, 4, 5, 8, 9：总和 30，平均数 6，中位数 5，众数 4。答案不唯一。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5,5" data-ph="中位数"><p class="b-q-text">3, 5, 5, 6, 8, 9 的中位数是多少？</p><div class="b-sol"><p>$\tfrac{5 + 6}{2}$</p></div></div>
+        <div class="b-q" data-ans="2,84" data-ph="平均数"><p class="b-q-text">例 1 中的平均分是多少？</p><div class="b-sol"><p>$\tfrac{71}{25}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">对眼睛颜色来说，哪种平均数有意义？</p><div class="b-mc"><button>众数</button><button>中位数</button><button>算术平均数</button></div><div class="b-sol"><p>定类尺度</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="离散程度" data-toc-k="2" data-toc-short="2 离散程度">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">电子表格 · 4 课时</span></div>
+    <h2><span class="b-no">2</span>极差、方差和标准差</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>两座城市的平均气温都是 11.25 °C。海边城市的月平均气温只在 6 °C 到 17 °C 之间变化，内陆城市则在 −1 °C 到 23 °C 之间。只有平均数还不能描述数据，还必须知道数据在它周围<b>分散</b>得有多开。</p></div></div>
+            <div class="b-text"><p>最简单的量是<b>极差</b>，即最大值与最小值之差。但它只取决于两个值。更精确的做法是考虑所有数据与平均数的偏差。因为正偏差和负偏差会相互抵消，所以先把它们平方，再求这些平方的平均数。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 离散程度的量</div>
+                <div class="b-text">
+                    <p><b>极差：</b>$R = x_{\max} - x_{\min}$</p>
+                    <p><b>方差：</b>$s^2 = \dfrac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2}{n}$⁠，即与平均数偏差的平方的平均数</p>
+                    <p><b>标准差：</b>$s = \sqrt{s^2}$⁠。它与数据的单位相同。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>电子表格：</b><code>=AVERAGE(A1:A12)</code>、<code>=VAR.P(A1:A12)</code> 和 <code>=STDEV.P(A1:A12)</code> 像这里一样除以 $n$⁠。<code>=STDEV.S</code> 除以 $n - 1$⁠，得到的值稍大一些。</p>
+            <p class="b-note"><b>单位：</b>温度差用开尔文（K）表示。1 K 的温差与 1 °C 相同。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 平均数相同，离散程度不同</div>
+        <p class="b-help" style="margin:0 0 12px">用滑块减小或增大城市 B 的离散程度。平均数不变，极差和标准差会变化。</p>
+        <div data-widget="streuung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 手算</div>
+            <div class="b-text"><p>求 4, 7, 7, 8, 9 的极差、方差和标准差。</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>$x_i$</th><td>4</td><td>7</td><td>7</td><td>8</td><td>9</td></tr>
+                <tr><th>$x_i - \bar{x}$</th><td>−3</td><td>0</td><td>0</td><td>1</td><td>2</td></tr><tr><th>$(x_i - \bar{x})^2$</th><td>9</td><td>0</td><td>0</td><td>1</td><td>4</td></tr></table></div>
+                <p>$\bar{x} = 7$⁠，$R = 5$⁠，$s^2 = \tfrac{14}{5} = 2.8$⁠，<span class="b-res">$s \approx 1.67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 解读</div>
+            <div class="b-text"><p>两名女射箭运动员平均都得 8 环，Anna 的 $s = 0.6$⁠，Bea 的 $s = 2.1$⁠。你会选谁进队？</p></div>
+            <div class="b-sol"><p>平均数相同，但 Anna 的成绩稳定得多。</p>
+                <p><span class="b-res">Anna 的发挥更可预测。</span>Bea 有时射得更好，但也常常明显更差。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求极差、方差和标准差：a) 2, 4, 6, 8 &nbsp; b) 5, 5, 5, 5 &nbsp; c) 1, 2, 3, 4, 10</p></div>
+            <div class="b-sol"><p>a) $\bar{x} = 5$⁠，$R = 6$⁠，$s^2 = \tfrac{9 + 1 + 1 + 9}{4} = 5$⁠，$s \approx 2.24$ &nbsp; b) 都是 $0$ &nbsp; c) $\bar{x} = 4$⁠，$R = 9$⁠，$s^2 = \tfrac{9 + 4 + 1 + 0 + 36}{5} = 10$⁠，$s \approx 3.16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出电子表格中计算 B2 到 B13 各值的平均数、极差和标准差的公式。</p></div>
+            <div class="b-sol"><p><code>=AVERAGE(B2:B13)</code> · <code>=MAX(B2:B13)-MIN(B2:B13)</code> · <code>=STDEV.P(B2:B13)</code></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> 求两座城市气温的平均数、极差和标准差（海边城市：6, 6, 8, 10, 13, 15, 17, 17, 15, 12, 9, 7 · 内陆城市：−1, 1, 6, 11, 16, 20, 23, 22, 17, 12, 6, 2）。</p></div>
+            <div class="b-sol"><p>两者都是 $\bar{x} = 11.25$ °C。海边：$R = 11$ K，$s \approx 3.96$ K。内陆：$R = 24$ K，$s \approx 8.07$ K。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一组数据的 $\bar{x} = 20$⁠，$s = 4$⁠。如果 a) 每个值都加上 5，b) 每个值都乘 2，会有什么变化？</p></div>
+            <div class="b-sol"><p>a) $\bar{x} = 25$⁠，$s = 4$ 不变：所有偏差都不变。 &nbsp; b) $\bar{x} = 40$⁠，$s = 8$⁠：所有偏差都变为 2 倍，方差变为 4 倍。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>为什么要把偏差平方，而不是直接相加？用 4, 7, 7, 8, 9 说明偏差 $x_i - \bar{x}$ 之和为零，并说明这总是成立。</p></div>
+            <div class="b-sol"><p>$-3 + 0 + 0 + 1 + 2 = 0$⁠。一般地：$\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$⁠。平方永远不是负数，所以不会相互抵消。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2,8" data-ph="方差"><p class="b-q-text">4, 7, 7, 8, 9 的方差是多少？</p><div class="b-sol"><p>$\tfrac{14}{5}$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="极差"><p class="b-q-text">2, 4, 6, 8 的极差是多少？</p><div class="b-sol"><p>$8 - 2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="s ="><p class="b-q-text">一组数据的 $s = 4$⁠。每个值都乘 2，新的标准差是多少？</p><div class="b-sol"><p>$2 \times 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="直方图与误导" data-toc-k="3" data-toc-short="3 直方图">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">项目 · 4 课时</span></div>
+    <h2><span class="b-no">3</span>直方图与统计误导</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在 40 个身高数据中，几乎每个值都只出现一次。画 40 根柱子的条形统计图什么也看不出来。如果把数据<b>分组</b>，例如从 150 cm 到不足 155 cm、从 155 cm 到不足 160 cm，依此类推，分布的形状就显现出来了：中间多，两边少。</p></div></div>
+            <div class="b-text"><p><b>直方图</b>在每一组上方画一根柱子。各组首尾相接、没有空隙，所以柱子也紧挨在一起。分组方式不同，图的样子就不同。而有些统计图是故意改变图的样子的。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 直方图与常见花招</div>
+                <div class="b-text">
+                    <p><b>分组</b>要不留空隙、不相重叠，通常组距相等：$[150, 155)$ 表示从 150 到不足 155。<b>频率</b>是某组数据占全部数据的比例。</p>
+                    <p><b>截断的坐标轴：</b>如果坐标轴不从零开始，小的差别看起来就会很大。</p>
+                    <p><b>用图片代替柱子：</b>如果图片的高和宽同时变大，它的面积按平方增长。</p>
+                    <p><b>错误的参照量：</b>从 4% 到 6% 是增加 2 个<b>百分点</b>，却是增长了 50%。没有参照的绝对数（“案例多了一倍”）说明不了多少问题。</p>
+                    <p><b>趋势与原因：</b>两个点还构不成趋势；一起上升的量，并不一定互为因果。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>经验法则：</b>有 $n$ 个数据时，先分大约 $\sqrt{n}$ 组比较好，40 个数据就分 6 到 7 组。</p>
+            <p class="b-note"><b>鹳和婴儿：</b>在欧洲各国，鹳的对数与出生人数相关。两者都随国土面积增大而增多。来源：R. Matthews，Storks Deliver Babies (p = 0.008)，Teaching Statistics 22 (2000)，第 36–38 页。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 选择分组</div>
+        <p class="b-help" style="margin:0 0 12px">一个 9 年级班的 40 个身高（虚构数据）。改变组距和第一组的起点。</p>
+        <div data-widget="histogramm"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 两种花招</div>
+        <p class="b-help" style="margin:0 0 12px">把坐标轴的起点往上拖，观察小小的增长怎样变成大大的跳跃。然后切换到“用图片代替柱子”。</p>
+        <div data-widget="achsentrick"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 频数分布表</div>
+            <div class="b-text"><p>把直方图中的 40 个身高从 150 cm 起按组距 10 cm 分组。写出频数和频率。</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>组（cm）</th><td>$[150, 160)$</td><td>$[160, 170)$</td><td>$[170, 180)$</td><td>$[180, 190)$</td><td>$[190, 200)$</td></tr>
+                <tr><th>频数</th><td>5</td><td>17</td><td>13</td><td>4</td><td>1</td></tr><tr><th>频率</th><td>12.5%</td><td class="b-hot">42.5%</td><td>32.5%</td><td>10%</td><td>2.5%</td></tr></table></div>
+                <p>检验：总和分别为 40 和 100%。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 百分比还是百分点？</div>
+            <div class="b-text"><p>一个政党在民意调查中的支持率从 4% 上升到 6%。一家报纸写“+2%”，另一家写“+50%”。谁说得对？</p></div>
+            <div class="b-sol"><p>支持率上升了 <span class="b-res">2 个百分点</span>。相对于原来的 4%，增长了 $\tfrac{2}{4} =$ <span class="b-res">50%</span>。</p>
+                <p>“+2%”是错的，“+50%”是对的，但不给出原来的值就会误导人。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>把下列跳远成绩（m）从 3.0 m 起按组距 0.5 m 分组，并画出直方图：3.2 · 3.8 · 4.1 · 3.5 · 4.6 · 4.0 · 3.9 · 4.4 · 3.1 · 4.2 · 3.7 · 4.9</p></div>
+            <div class="b-sol"><p>$[3.0, 3.5)$⁠：2 · $[3.5, 4.0)$⁠：4 · $[4.0, 4.5)$⁠：4 · $[4.5, 5.0)$⁠：2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一张条形统计图显示两年的营业额：9800 万欧元和 1.03 亿欧元。y 轴从 95 开始。第二根柱子看起来是第一根的几倍高？营业额实际增长了百分之几？</p></div>
+            <div class="b-sol"><p>看得见的高度是 3 和 8：这根柱子看起来将近 3 倍高。实际上 $\tfrac{103}{98} \approx 1.051$⁠，只多了 5% 出头。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>“A 市发生了 300 起自行车盗窃案，B 市只有 150 起。A 市的危险程度是 B 市的 2 倍。”要判断这句话，缺少什么信息？A 市有 600 000 人，B 市有 150 000 人。</p></div>
+            <div class="b-sol"><p>缺少参照量。每 1000 名居民中：A 市 $0.5$ 起，B 市 $1.0$ 起。按人口计算，B 市受影响的程度是 A 市的 2 倍。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一张广告海报用一个正方体表示“2020 年我们的客户”，用一个高、宽、深都是它 2 倍的正方体表示“2025 年”。客户数量怎样变化了？这张图给人什么印象？</p></div>
+            <div class="b-sol"><p>想表达的是翻了一番。但第二个正方体的体积是第一个的 8 倍，$2^3 = 8$⁠，看起来大得多。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>项目“统计误导”：</b>分组从媒体中找一张统计图或一项统计。检查坐标轴、参照量、面积、时间段和来源。把这张图诚实地重画一遍，用五分钟展示新旧两张图。</p></div>
+            <div class="b-sol"><p>检查清单：坐标轴是否从零开始？是否给出了参照量？面积是否与数值成正比？时间段是否经过刻意挑选？数据是谁收集的，目的是什么？</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2" data-ph="百分点"><p class="b-q-text">从 4% 到 6%：比例上升了几个百分点？</p><div class="b-sol"><p>$6 - 4$</p></div></div>
+        <div class="b-q" data-ans="50" data-ph="百分数"><p class="b-q-text">又增长了百分之几？</p><div class="b-sol"><p>$\tfrac{2}{4}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="倍数"><p class="b-q-text">把一张图画成原来的 2 倍高、2 倍宽。它的面积是原来的几倍？</p><div class="b-sol"><p>$2 \times 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 169, 172, 165, 180, 174 的中位数、算术平均数和极差。</p></div>
+            <div class="b-sol"><p>排序后为 165, 169, 172, 174, 180：中位数 172，$\bar{x} = \tfrac{860}{5} = 172$⁠，$R = 15$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>两个班做同一份试卷。9a 班：平均分 2.8，$s = 0.5$⁠。9b 班：平均分 2.8，$s = 1.3$⁠。描述这两个班有什么不同。</p></div>
+            <div class="b-sol"><p>平均分相同，但 9a 班的分数很集中，9b 班则有很多很好的试卷，也有很多较差的试卷。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.4 章：</b>$m$ 取什么数时，距离平方和 $(4 - m)^2 + (7 - m)^2 + (7 - m)^2 + (8 - m)^2 + (9 - m)^2$ 最小？</p></div>
+            <div class="b-hint"><p>展开后，它是关于 $m$ 的开口向上的抛物线。它的顶点在哪里？</p></div>
+            <div class="b-sol"><p>$5m^2 - 70m + 259 = 5(m - 7)^2 + 14$⁠：当 $m = 7 = \bar{x}$ 时最小。平均数就是使距离平方和最小的那个点，而最小值 $14$ 恰好等于 $n \cdot s^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一家公司声称：“自从我们销售这种产品以来，事故减少了 30%。”说出三个理由，说明这还不能证明产品有效。</p></div>
+            <div class="b-sol"><p>例如：其他因素同时发生了变化（天气、法律、交通）。时间段可能是刻意挑选的。缺少原始数据和参照量。相关并不等于因果。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：南丁格尔的玫瑰图" data-toc-k="X" data-toc-short="南丁格尔">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>南丁格尔的玫瑰图</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1854 年至 1856 年克里米亚战争期间，英国护士弗洛伦斯·南丁格尔（Florence Nightingale）在君士坦丁堡附近的一所战地医院主持护理工作。她仔细统计后发现：死于霍乱、伤寒等本可避免的疾病的士兵，远远多于死于战伤的士兵。</p>
+            <p>为了说服那些不看表格的政治家，她发明了一种特别的统计图：每个月是一个扇形，扇形的<b>面积</b>表示死亡人数，并按死因用不同颜色区分。人们一眼就能看出疾病所占的比例有多大，以及卫生条件改善后它怎样缩小。她的统计图推动了英国军队医疗卫生制度的改革。1858 年，她成为伦敦统计学会（Statistical Society of London，即今天的皇家统计学会 Royal Statistical Society）的第一位女会员。</p>
+            <p>统计可以骗人，但也可以救命。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>F. Nightingale：Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army。伦敦，1858 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>平均数</h4><p>众数（任何尺度）· 中位数（定序及以上）· 算术平均数（定量）</p></div>
+        <div><p>8, 12, 15, 15, 15, 18, 20, 25, 30：15；15；17.6</p></div></div>
+    <div class="b-rueck"><div><h4>离群值</h4><p>对算术平均数影响大，对中位数几乎没有影响</p></div>
+        <div><p>加上 75：平均数 23.3，中位数 16.5</p></div></div>
+    <div class="b-rueck"><div><h4>离散程度</h4><p>$R = x_{\max} - x_{\min}$ · $s^2 = \tfrac1n \sum (x_i - \bar{x})^2$ · $s = \sqrt{s^2}$</p></div>
+        <div><p>4, 7, 7, 8, 9：$s^2 = 2.8$</p></div></div>
+    <div class="b-rueck"><div><h4>直方图</h4><p>各组无空隙，柱子紧挨，频率 = 所占比例</p></div>
+        <div><p>$[160, 170)$⁠：40 个中有 17 个 = 42.5%</p></div></div>
+    <div class="b-rueck"><div><h4>识破花招</h4><p>坐标轴从零开始吗？面积成正比吗？参照量是什么？百分比还是百分点？</p></div>
+        <div><p>4% → 6%：2 个百分点，+50%</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="12" data-ph="中位数"><p class="b-q-text">12, 7, 9, 12, 15, 10, 12 的中位数是多少？</p><div class="b-sol"><p>排序：7, 9, 10, <b>12</b>, 12, 12, 15</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="方差"><p class="b-q-text">2, 4, 6, 8 的方差是多少？</p><div class="b-sol"><p>$\tfrac{9 + 1 + 1 + 9}{4}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">哪个值受离群值的影响更大？</p><div class="b-mc"><button>中位数</button><button>算术平均数</button></div><div class="b-sol"><p>离群值以它的全部数值计入总和。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助电子表格</div>
+            <div class="b-q" data-ans="8,07" data-tol="0.01" data-ph="K"><p class="b-q-text">内陆城市气温的标准差（第 8 题）是多少？</p><div class="b-sol"><p>$\approx 8.07$ K</p></div></div>
+            <div class="b-q" data-ans="5700" data-ph="欧元"><p class="b-q-text">第 3 题中公司的平均工资是多少？</p><div class="b-sol"><p>$\tfrac{57\,000}{10}$</p></div></div>
+            <div class="b-q" data-ans="42,5" data-ph="百分数"><p class="b-q-text">例 5 中 $[160, 170)$ 组的频率是多少？</p><div class="b-sol"><p>$\tfrac{17}{40}$</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试（实验室，德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">直方图自己长出来</span></span></a>
+        <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">拟合直线</span><span class="b-lab-what">展望：散点图中的相关关系</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 9 年级 · 学习领域 4，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-daten.js"></script>
+<script src="../../js/buch-zh/daten.js"></script>
+</body>
+</html>

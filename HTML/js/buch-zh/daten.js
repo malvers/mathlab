@@ -30,6 +30,7 @@ window.BuchZH && BuchZH.add('daten', {
         // streuung: Spannweite = 极差, Varianz = 方差
         'Streuung von B': 'B 的离散程度', 'Stadt am Meer': '海边城市', 'Stadt im Binnenland': '内陆城市',
         'Monatsmittel in °C': '月平均（°C）', 'Spannweite': '极差', 'Varianz $s^2$': '方差 $s^2$',
+        // book zh-13 mathegy9-zh: its widget words are already in the blocks above
     },
     phrase: [
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):

@@ -27,6 +27,7 @@ window.BuchZH && BuchZH.add('geometrie', {
         'Strecke teilen': '分割线段', 'Goldenes Rechteck': '黄金矩形', 'Pentagramm': '五角星', 'Ansicht': '视图',
         'Golden teilen': '黄金分割', 'Quadrate abschneiden': '切去正方形', 'Ganzes : größerer Teil': '全长 : 较长部分',
         'größerer : kleinerer Teil': '较长部分 : 较短部分', 'Seite': '边', 'größerer Teil': '较长部分', 'kleinerer Teil': '较短部分',
+        // book zh-13 mathegy9-zh: its widget words are already in the blocks above
     },
     phrase: [
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):

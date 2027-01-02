@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 12 · 第 8.1 章 · 极值距离与对称 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="距离函数、点与直线、点与曲线、关于点和平面的对称、最短路径。第 8.1 章，互动教科书《数学 · Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 8.1 章 · 学习领域 8</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 8.1 章 · 学习领域 8 · 2月</p>
+            <h1>极值距离与对称</h1>
+            <p class="b-hero-lead">在这里，分析与几何相遇了。一艘船离灯塔最近有多近？曲线上哪个点离某个点最近？你将建立一个<b>距离函数</b>，用导数求它的最小值。然后你将作点关于平面的<b>对称点</b>，让光线改变方向，并用对称的技巧找到最短路径。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">2 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2"]' data-labels='["f"]' data-lat="[1.7]" data-x="-2.6,2.6" data-y="-0.6,4" data-pts="[[0,2],[1.2247,1.5],[-1.2247,1.5]]" data-h="240" data-aria="标准抛物线、y 轴上的一个点以及曲线上离它最近的两个点"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>建立<b>距离函数</b>，用导数求它的最小值</li>
+                <li>计算点到<b>直线</b>和到<b>曲线</b>的距离，并把结果解释为垂线</li>
+                <li>求点关于<b>平面</b>、点和直线的<b>对称点</b>，求两个点的对称平面</li>
+                <li>把对称用于<b>光线</b>和<b>最短路径</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$h(t) = 3t^2 - 12t + 14$ 的极小值点在哪里？</p><div class="b-sol"><p>$h'(t) = 6t - 12 = 0$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="d ="><p class="b-q-text">$(1, 1)$ 和 $(4, 5)$ 相距多远？</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="t ="><p class="b-q-text">过 $P(4, 3, 2)$ 作 $2x + y + 2z = 6$ 的垂线：垂足对应哪个参数？</p><div class="b-sol"><p>$15 + 9t = 6$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">一个函数在 $x_0$ 处有最小值。那么一定有……</p><div class="b-mc"><button>$f(x_0) = 0$</button><button>$f''(x_0) = 0$</button><button>$f'(x_0) = 0$（若 $x_0$ 在区间内部）</button></div><div class="b-sol"><p>必要条件</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">离得最近</div>
+            <div class="b-text"><p>点 $P(0, 2)$ 位于标准抛物线 $y = x^2$ 的顶点上方。</p>
+                <ul><li>顶点是曲线上离 $P$ 最近的点吗？试几个点 $(x, x^2)$⁠。</li><li>写出表示距离的函数 $d(x)$⁠，并画出草图。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">船的航线</div>
+            <div class="b-text"><p>一艘船从 $(0, 0)$ 出发，每小时向东行驶 $3$ km、向北行驶 $4$ km。一座灯塔位于 $(10, 0)$⁠。</p>
+                <ul><li>$t$ 小时后船在哪里？那时它离灯塔多远？</li><li>它什么时候离灯塔最近？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">对称的技巧</div>
+            <div class="b-text"><p>一只狗在 $A$ 处，要先跑到一条笔直的河边，再跑到 $B$ 处的食盆，$A$ 和 $B$ 在河的同一侧。</p>
+                <ul><li>它应该在岸边哪里喝水，才能使路程最短？在纸上试一试。</li><li>作 $A$ 关于河岸的对称点。你们发现了什么？</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">向量</span><span class="b-lab-what">向量运算，共 11 章</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="极值距离" data-toc-k="1" data-toc-short="1 最短距离">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>平面与空间中的最小距离</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>抛物线 $y = x^2$ 的顶点离点 $P(0, 2)$ 最近吗？它离 $P$ 是 $2$⁠。而曲线上的点 $(1, 1)$ 离 $P$ 只有 $\sqrt{1 + 1} \approx 1.41$⁠。要找到真正最近的点，就把距离写成位置 $x$ 的函数，再求它的最小值。</p></div></div>
+            <div class="b-text"><p>对曲线上的点 $Q(x, f(x))$⁠，有 $d(x) = \sqrt{(x - x_P)^2 + (f(x) - y_P)^2}$⁠。因为根号是单调递增的，$d(x)^2$ 有同样的最小值点，而且没有根号求导要容易得多。空间中的直线也一样：直线上的每个点对应一个参数 $t$⁠，距离就成为 $t$ 的函数。</p>
+                <p>在最小值点处，连线<b>垂直于</b>直线或曲线的切线：最近的点就是<b>垂足</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 极值距离</div>
+                <div class="b-text">
+                    <p>1. 建立<b>距离函数</b>：对直线或曲线上的点 $Q_t$⁠，$d(t)^2 = |\vec{PQ_t}|^2$⁠。</p>
+                    <p>2. 对 $d^2$ 求导，解 $\big(d^2\big)' = 0$⁠，检验是否为最小值（也要看端点）。</p>
+                    <p>3. $d_{\min} = \sqrt{d(t_0)^2}$⁠。检验：$\vec{PQ}_{t_0}$ 垂直于方向向量或切线。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>二次的距离函数：</b>对直线，$d(t)^2$ 是关于 $t$ 的开口向上的抛物线。它的顶点就是最小值，甚至不需要求导。</p>
+            <p class="b-note"><b>运动的物体：</b>如果两个点都随时间变化，$d(t)$ 就是时刻 $t$ 的距离。最小值说明它们最近有多近、在什么时候。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 最近的点</div>
+        <p class="b-help" style="margin:0 0 12px">上方是曲线和点 $P$⁠，下方是距离函数 $d(x)$⁠。用滑块移动 $Q$⁠，把 $P$ 拖到别处，并切换曲线。绿色虚线是最短线段。</p>
+        <div data-widget="abstandmin"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 空间中的点与直线</div>
+            <div class="b-text"><p>$P(1, 2, 3)$ 到直线 $g\colon \vec x = t \cdot (1, 1, 1)$ 的距离是多少？</p></div>
+            <div class="b-sol"><p>解：$d(t)^2 = (t - 1)^2 + (t - 2)^2 + (t - 3)^2 = 3t^2 - 12t + 14$⁠，顶点在 $t = 2$⁠：$d^2 = 2$⁠。</p>
+                <p><span class="b-res">$d = \sqrt2$</span>，垂足 $F(2, 2, 2)$⁠。检验：$\vec{PF} = (1, 0, -1)$⁠，$\cdot\,(1, 1, 1) = 0$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 点与抛物线</div>
+            <div class="b-text"><p>抛物线 $y = x^2$ 上哪些点离 $P(0, 2)$ 最近？</p></div>
+            <div class="b-sol"><p>解：$d(x)^2 = x^2 + (x^2 - 2)^2 = x^4 - 3x^2 + 4$⁠，导数 $4x^3 - 6x = 0$⁠：$x = 0$ 或 $x^2 = 1.5$⁠。</p>
+                <p>$d(0)^2 = 4$⁠，$d(\pm\sqrt{1.5})^2 = 1.75$⁠：<span class="b-res">$(\pm\sqrt{1.5}, 1.5)$⁠，$d \approx 1.32$</span>。顶点是 $d$ 的一个局部极大值点。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>原点到直线 $y = 2x + 1$ 的距离是多少？再写出垂足。</p></div>
+            <div class="b-sol"><p>$d(x)^2 = x^2 + (2x + 1)^2 = 5x^2 + 4x + 1$⁠，顶点在 $x = -0.4$⁠：$F(-0.4, 0.2)$⁠，$d = \tfrac{1}{\sqrt5} \approx 0.45$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>a) $P(3, 0, 0)$ 到 $y$ 轴，b) $Q(2, 3, 1)$ 到 $x$ 轴的距离是多少？</p></div>
+            <div class="b-sol"><p>a) $3$ &nbsp; b) 垂足 $(2, 0, 0)$⁠，$d = \sqrt{9 + 1} = \sqrt{10} \approx 3.16$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>两个点在运动：$A_t(t, 0, 0)$ 和 $B_t(0, 6 - t, 0)$⁠。它们什么时候最近？最近有多近？</p></div>
+            <div class="b-sol"><p>$d(t)^2 = t^2 + (6 - t)^2$⁠，最小值在 $t = 3$⁠：$d = \sqrt{18} = 3\sqrt2 \approx 4.24$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一艘船从 $(0, 0)$ 出发，每小时移动 $(3, 4)$ km。它什么时候离灯塔 $L(10, 0)$ 最近？最近有多近？</p></div>
+            <div class="b-sol"><p>$d(t)^2 = (3t - 10)^2 + (4t)^2 = 25t^2 - 60t + 100$⁠，顶点在 $t = 1.2$⁠：$72$ min 后，$d = \sqrt{64} = 8$ km。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = \sqrt{x}$ 的图象上哪个点离 $(2.5, 0)$ 最近？证明在那里连线垂直于切线。</p></div>
+            <div class="b-sol"><p>$d(x)^2 = (x - 2.5)^2 + x = x^2 - 4x + 6.25$⁠，最小值在 $x = 2$⁠：$(2, \sqrt2)$⁠，$d = 1.5$⁠。切线斜率为 $\tfrac{1}{2\sqrt2}$⁠，连线斜率为 $\tfrac{\sqrt2}{-0.5} = -2\sqrt2$⁠；乘积为 $-1$ ✔</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1,41" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">$(1, 2, 3)$ 到直线 $t \cdot (1, 1, 1)$ 的距离是多少（保留两位小数）？</p><div class="b-sol"><p>$\sqrt2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="km"><p class="b-q-text">第 4 题中的船离灯塔最近有多近？</p><div class="b-sol"><p>$d^2 = 64$</p></div></div>
+        <div class="b-q" data-ans="1,5" data-ph="d ="><p class="b-q-text">$(2.5, 0)$ 到 $\sqrt{x}$ 的图象的最小距离是多少？</p><div class="b-sol"><p>$d^2 = 2.25$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="对称" data-toc-k="2" data-toc-short="2 对称">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>点关于平面的对称点</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>你在镜子里的像在镜子后面的距离，和你在镜子前面的距离一样，而你和你的像之间的连线垂直于镜面。作点 $P$ 关于平面 $E$ 的对称点正是这样：垂足 $F$ 是 $P$ 和它的像 $P'$ 的<b>中点</b>。</p></div></div>
+            <div class="b-text"><p>所以要像第 7.3 章那样，用垂线求出垂足，再从 $P$ 出发把到 $F$ 的路走两遍。用垂线的参数来说就是：$F$ 对应 $t_0$⁠，$P'$ 对应 $2t_0$⁠。光线被镜子反射时，其方向中垂直于镜面的分量改变符号。要找从 $A$ 经过一个平面到 $B$ 的最短路径，就作 $A$ 的对称点：从 $A'$ 到 $B$ 的线段指出了这条路。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 关于平面的对称</div>
+                <div class="b-text">
+                    <p>1. 求垂线 $\vec x = \vec p + t \cdot \vec n$ 与 $E$ 的交点：参数 $t_0$⁠，垂足 $F$⁠。</p>
+                    <p>2. <b>对称点：</b>$\vec{OP'} = \vec{OP} + 2\,\vec{PF} = \vec p + 2t_0 \cdot \vec n$⁠。检验：$F$ 是 $PP'$ 的中点。</p>
+                    <p><b>关于点 $Z$⁠：</b>$\vec{OP'} = 2\,\vec{OZ} - \vec{OP}$ · $A$ 和 $B$ 的<b>对称平面</b>：法向量为 $\vec{AB}$⁠，经过 $AB$ 的中点。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>坐标平面：</b>关于 $z = 0$ 对称时只有 $z$ 变号：$(x, y, z) \to (x, y, -z)$⁠。关于 $x = y$ 对称时交换 $x$ 和 $y$⁠。</p>
+            <p class="b-note">关于同一个平面<b>对称两次</b>，就回到了原来的点。平面上的点保持不动。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 垂线与对称点</div>
+        <p class="b-help" style="margin:0 0 12px">打开对称点 $P'$⁠。改变点和平面：$F$ 始终是 $P$ 和 $P'$ 的中点。</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 对称点</div>
+            <div class="b-text"><p>作 $P(3, 4, 5)$ 关于平面 $E\colon x + y + z = 3$ 的对称点。</p></div>
+            <div class="b-sol"><p>解：垂线 $(3 + t, 4 + t, 5 + t)$⁠：$12 + 3t = 3$⁠，$t_0 = -3$⁠，所以 $F(0, 1, 2)$⁠。</p>
+                <p>$P' = P + 2t_0 \cdot \vec n$⁠：<span class="b-res">$P'(-3, -2, -1)$</span>。检验：$P$ 和 $P'$ 的中点是 $(0, 1, 2) = F$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 经过平面的最短路径</div>
+            <div class="b-text"><p>一束光要从 $A(0, 0, 1)$ 经平面 $z = 0$ 内的一面镜子到达 $B(4, 0, 3)$⁠。它在哪里照到镜子？它的路程有多长？</p></div>
+            <div class="b-sol"><p>解：对称点 $A'(0, 0, -1)$⁠。每条经过镜子的路径都和从 $A'$ 到 $B$ 的路径一样长，线段最短。</p>
+                <p>$A'B\colon (0, 0, -1) + s(4, 0, 4)$ 在 $s = \tfrac14$ 时到达 $z = 0$⁠：<span class="b-res">$(1, 0, 0)$⁠，路程 $|\vec{A'B}| = 4\sqrt2 \approx 5.66$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>作 $P(1, 2, 3)$ 关于 a) 平面 $z = 0$ &nbsp; b) 平面 $x = 0$ &nbsp; c) 原点 &nbsp; d) 点 $Z(2, 2, 2)$ 的对称点。</p></div>
+            <div class="b-sol"><p>a) $(1, 2, -3)$ &nbsp; b) $(-1, 2, 3)$ &nbsp; c) $(-1, -2, -3)$ &nbsp; d) $(3, 2, 1)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>作原点关于平面 $2x + y + 2z = 9$ 的对称点。</p></div>
+            <div class="b-sol"><p>垂线 $t \cdot (2, 1, 2)$⁠：$9t = 9$⁠，$t_0 = 1$⁠，$F(2, 1, 2)$⁠，$P'(4, 2, 4)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$A(1, 2, 3)$ 关于哪个平面的对称点是 $B(3, 4, 1)$⁠？</p></div>
+            <div class="b-sol"><p>法向量 $\vec{AB} = (2, 2, -2)$⁠，简化为 $(1, 1, -1)$⁠，中点 $(2, 3, 2)$⁠：$x + y - z = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一束沿 $(1, 0, 0)$ 方向的光照到平面 $x + y = 2$ 内的一面镜子上。它沿什么方向继续传播？</p></div>
+            <div class="b-hint"><p>从方向向量 $\vec v$ 中减去它在单位法向量 $\vec n_0$ 方向上分量的两倍：$\vec v' = \vec v - 2(\vec v \cdot \vec n_0)\,\vec n_0$⁠。</p></div>
+            <div class="b-sol"><p>$\vec n_0 = \tfrac{1}{\sqrt2}(1, 1, 0)$⁠，$\vec v \cdot \vec n_0 = \tfrac{1}{\sqrt2}$⁠：$\vec v' = (1, 0, 0) - (1, 1, 0) = (0, -1, 0)$⁠。光线转过了 $90^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个台球在 $A(1, 2)$ 处，要经过台边 $y = 0$ 反弹后击中 $B(5, 3)$ 处的球。它必须撞在台边的什么地方？它的路程有多长？</p></div>
+            <div class="b-sol"><p>$A'(1, -2)$⁠，线段 $A'B$ 与 $y = 0$ 交于 $(2.6, 0)$⁠。路程 $|\vec{A'B}| = \sqrt{16 + 25} = \sqrt{41} \approx 6.40$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">作 $P(3, 4, 5)$ 关于 $x + y + z = 3$ 的对称点 $P'$⁠。$P'$ 的 $x$ 坐标是多少？</p><div class="b-sol"><p>$3 + 2 \cdot (-3)$</p></div></div>
+        <div class="b-q" data-ans="5,66" data-tol="0.01" data-ph="长度"><p class="b-q-text">例 4 中最短光路的长度是多少（保留两位小数）？</p><div class="b-sol"><p>$4\sqrt2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">作关于平面的对称点时，垂足 $F$……</p><div class="b-mc"><button>是 $P$ 和 $P'$ 的中点。</button><button>等于 $P'$⁠。</button><button>是原点。</button></div><div class="b-sol"><p>$\vec{OP'} = \vec{OP} + 2\vec{PF}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>作 $P(1, 3, 5)$ 关于平面 $x = y$ 的对称点。</p></div>
+            <div class="b-sol"><p>交换 $x$ 和 $y$⁠：$(3, 1, 5)$⁠。垂足 $(2, 2, 5)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 7.3 章的联系：</b>原点到 $2x + y + 2z = 9$ 的距离为 $3$⁠。原点离它的对称点多远？用第 7 题检验。</p></div>
+            <div class="b-sol"><p>两倍的距离：$6$⁠。$|(4, 2, 4)| = \sqrt{36} = 6$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>作直线 $g\colon \vec x = (0, 0, 2) + t(1, 0, 1)$ 关于平面 $z = 0$ 的对称直线。</p></div>
+            <div class="b-sol"><p>作两个点的对称点，$(0, 0, 2) \to (0, 0, -2)$⁠，$(1, 0, 3) \to (1, 0, -3)$⁠：$g'\colon \vec x = (0, 0, -2) + t(1, 0, -1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$P(4, 0, 0)$ 到过 $O$⁠、方向向量为 $(1, 1, 0)$ 的直线的距离是多少？作 $P$ 关于这条直线的对称点。</p></div>
+            <div class="b-sol"><p>$d(t)^2 = (t - 4)^2 + t^2$⁠，最小值在 $t = 2$⁠：$F(2, 2, 0)$⁠，$d = 2\sqrt2$⁠。对称点 $2F - P = (0, 4, 0)$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：光走最短的路" data-toc-k="X" data-toc-short="希罗">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>光走最短的路</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>为什么镜子遵循“入射角等于反射角”？亚历山大的希罗早在公元 1 世纪就给出了一个答案，你在例 4 中已经算过了：在他关于镜子的著作《反射光学》（<i>Catoptrica</i>）中，他证明了反射定律来自一个唯一的假设。光从物体经过镜子到达眼睛的路程<b>尽可能短</b>。对称的技巧让这一点一目了然：从 $A'$ 到 $B$ 的最短路径是直线，而在那里两个角相等。</p>
+            <p>1500 多年后，皮埃尔·德·费马推广了这个思想。在 1662 年 1 月 1 日的一封信中，他假设光选择<b>用时最短</b>的路径。他还用它解释了光从空气进入水中时的折射。这条费马原理至今仍是光学的基础之一。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>英文维基百科，条目“Fermat's principle”；关于希罗的生活年代和《反射光学》：MacTutor History of Mathematics，希罗（Heron of Alexandria）的传记。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>距离函数</h4><p>使 $d(t)^2$ 最小，最后再开方</p></div>
+        <div><p>$P(1, 2, 3)$⁠，$g\colon t(1, 1, 1)$⁠：$d = \sqrt2$</p></div></div>
+    <div class="b-rueck"><div><h4>点与曲线</h4><p>$d(x)^2 = (x - x_P)^2 + (f(x) - y_P)^2$</p></div>
+        <div><p>$P(0, 2)$⁠，$y = x^2$⁠：$d \approx 1.32$</p></div></div>
+    <div class="b-rueck"><div><h4>垂线</h4><p>在最小值处，$PQ$ 垂直于直线或切线。</p></div>
+        <div><p>$\sqrt{x}$ 和 $(2.5, 0)$⁠：斜率为 $\tfrac{1}{2\sqrt2}$ 和 $-2\sqrt2$</p></div></div>
+    <div class="b-rueck"><div><h4>对称</h4><p>$\vec{OP'} = \vec p + 2t_0 \vec n$⁠，$F$ 是中点</p></div>
+        <div><p>$(3, 4, 5)$ 关于 $x + y + z = 3$⁠：$(-3, -2, -1)$</p></div></div>
+    <div class="b-rueck"><div><h4>最短路径</h4><p>作 $A$ 的对称点，连线段 $A'B$</p></div>
+        <div><p>经过 $z = 0$⁠：路程 $4\sqrt2$⁠，点 $(1, 0, 0)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="3" data-ph="t ="><p class="b-q-text">$A_t(t, 0, 0)$ 和 $B_t(0, 6 - t, 0)$ 什么时候最近？</p><div class="b-sol"><p>$2t^2 - 12t + 36$ 的顶点</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$O$ 关于 $2x + y + 2z = 9$ 的对称点：像的 $z$ 坐标是多少？</p><div class="b-sol"><p>$P'(4, 2, 4)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">为什么求 $d^2$ 的最小值而不是 $d$ 的？</p><div class="b-mc"><button>$d^2$ 总是更小。</button><button>最小值点相同，但更容易求导。</button><button>因为 $d$ 可能是负的。</button></div><div class="b-sol"><p>根号是单调递增的。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="1,32" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">$P(0, 2)$ 到抛物线 $y = x^2$ 的最小距离是多少？</p><div class="b-sol"><p>$\sqrt{1.75}$</p></div></div>
+            <div class="b-q" data-ans="2,6" data-ph="x ="><p class="b-q-text">第 10 题中的台球：球在 $x$ 为多少处撞到台边？</p><div class="b-sol"><p>求线段 $A'B$ 与 $y = 0$ 的交点</p></div></div>
+            <div class="b-q" data-ans="2,83" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">$(4, 0, 0)$ 到直线 $t(1, 1, 0)$ 的距离是多少？</p><div class="b-sol"><p>$2\sqrt2$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-extremale-abstaende.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">极值距离</span><span class="b-lab-what">点与直线、点与曲线、运动的物体</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-spiegelung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">对称</span><span class="b-lab-what">点、平面、光线、最短路径</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 12 年级，Grundkurs · 学习领域 8，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+</body>
+</html>

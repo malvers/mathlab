@@ -17,6 +17,7 @@ window.BuchZH && BuchZH.add('gy12', {
         'Stichprobenumfang $n$': '样本容量 $n$', 'Neue Stichprobe': '新样本', '+1000 Stichproben': '+1000 个样本', 'Anzahl': '个数',
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': '样本中各瓶灌装量的点图，标出样本均值和标准值',
         'Sollwert': '标准值',
+        // book zh-8 mathegy12-zh: its widget words are already in the blocks above
     },
     phrase: [
         // book zh-5 mathe13lk-zh:

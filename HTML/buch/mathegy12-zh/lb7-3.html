@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 12 · 第 7.3 章 · 距离 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="点与点、垂足、点到平面的距离、黑塞法线式、应用。第 7.3 章，互动教科书《数学 · Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 7.3 章 · 学习领域 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 7.3 章 · 学习领域 7 · 1月</p>
+            <h1>距离</h1>
+            <p class="b-hero-lead">一个棱锥在底面以上有多高，一根天线高出屋顶多少，一架无人机什么时候到达房屋的外墙？这些都是关于<b>距离</b>的问题。你将计算两点之间的距离，用<b>垂线</b>找到平面上离某点最近的点，并把<b>黑塞法线式</b>当作捷径。最后，你将为建筑和技术中的问题制订自己的解题方案。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">3 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把<b>两点间的距离</b>作为两点间向量的长度来计算</li>
+                <li>用<b>垂线</b>求点到平面的<b>垂足</b>和距离</li>
+                <li>运用含法向量的<b>距离公式</b>，并判断点在平面的哪一侧</li>
+                <li>按照解题方案计算<b>几何体</b>中和应用问题中的距离与角</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="5" data-ph="长度"><p class="b-q-text">向量 $(3, 4, 0)$ 的长度是多少？</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="|n| ="><p class="b-q-text">$2x + y + 2z = 6$ 的法向量的长度是多少？</p><div class="b-sol"><p>$\sqrt{4 + 1 + 4}$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="t ="><p class="b-q-text">解方程 $15 + 9t = 6$⁠。</p><div class="b-sol"><p>$9t = -9$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">从一个点到一个平面的最短连线……</p><div class="b-mc"><button>垂直于平面。</button><button>与平面平行。</button><button>总是经过原点。</button></div><div class="b-sol"><p>垂线</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">斜穿房间</div>
+            <div class="b-text"><p>一个房间长 $5$ m，宽 $4$ m，高 $3$ m。把一个墙角放在原点。</p>
+                <ul><li>对面上方的墙角离它多远？用两次勾股定理计算。</li><li>写出任意两点间距离的公式。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">到墙的最短路径</div>
+            <div class="b-text"><p>一只苍蝇停在 $P(4, 3, 2)$⁠，一块玻璃板位于 $E\colon 2x + y + 2z = 6$ 内。</p>
+                <ul><li>它要朝哪个方向飞，才能沿最短路径到达玻璃板？</li><li>写出沿这个方向的一条直线，并求它与 $E$ 的交点。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">棱锥有多高？</div>
+            <div class="b-text"><p>一个棱锥的底面是倾斜的，经过 $(3, 0, 0)$⁠、$(0, 3, 0)$ 和 $(0, 0, 3)$⁠，它的顶点在原点。</p>
+                <ul><li>这个棱锥的高是什么？怎样才能算出来？</li><li>用体积 $\tfrac16 \times 3 \times 3 \times 3$ 检验你们的结果。</li></ul></div>
+            <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">几何体</span><span class="b-lab-what">多面体、展开图及其公式</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="点与点、点与平面" data-toc-k="1" data-toc-short="1 距离">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>点与点之间的距离和点到平面的距离</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>两点之间的距离就是这两点间向量的长度。更难的问题是：点 $P$ 到一个平面有多远？平面上有无穷多个点。最近的是<b>垂足</b> $F$⁠，因为最短的连线垂直于平面，也就是沿着法向量的方向。</p></div></div>
+            <div class="b-text"><p>过 $P$ 作以 $\vec n$ 为方向向量的<b>垂线</b>，求它与平面的交点。交点的参数 $t$ 同时也给出了距离：$d = |t| \cdot |\vec n|$⁠。把计算过程合并起来，就得到一个根本不需要垂足的公式。绝对值里面的式子的符号还能说明点在平面的哪一侧。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 距离</div>
+                <div class="b-text">
+                    <p><b>点与点：</b>$d(P, Q) = |\vec{PQ}| = \sqrt{(q_1 - p_1)^2 + (q_2 - p_2)^2 + (q_3 - p_3)^2}$</p>
+                    <p>$P$ 在 $E\colon \vec n \cdot \vec x = d$ 上的<b>垂足</b>：把垂线 $\vec x = \vec p + t \cdot \vec n$ 代入 $E$⁠，求出 $t$⁠，再算出 $F$⁠。</p>
+                    <p><b>距离公式：</b>$d(P, E) = \dfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$ · $\vec n \cdot \vec p - d$ 的符号相同：在平面的同一侧。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>黑塞法线式：</b>把坐标方程除以 $|\vec n|$⁠，即 $\tfrac{1}{|\vec n|}(\vec n \cdot \vec x - d) = 0$⁠，代入一个点就直接得到它带符号的距离。</p>
+            <p class="b-note"><b>平行平面</b>（$\vec n$ 相同）：$d = \tfrac{|d_1 - d_2|}{|\vec n|}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 点与点的距离</div>
+        <p class="b-help" style="margin:0 0 12px">两个点、它们之间的向量、向量的长度和中点。拖动可以旋转坐标系。</p>
+        <div data-widget="raum3d" data-mode="punkte"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 平面的垂线</div>
+        <p class="b-help" style="margin:0 0 12px">输入平面和点：互动组件写出垂线，求出垂足 $F$⁠，并用两种方法求距离。对称点在第 8.1 章中会用到。</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 两个点</div>
+            <div class="b-text"><p>$A(2, -1, 3)$ 和 $B(4, 1, 4)$ 相距多远？线段的中点在哪里？</p></div>
+            <div class="b-sol"><p>解：$\vec{AB} = (2, 2, 1)$⁠，$|\vec{AB}| = \sqrt{4 + 4 + 1} = 3$⁠。</p>
+                <p><span class="b-res">$d = 3$⁠，$M(3, 0, 3.5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 垂足与距离</div>
+            <div class="b-text"><p>求 $P(4, 3, 2)$ 在 $E\colon 2x + y + 2z = 6$ 上的垂足以及距离。</p></div>
+            <div class="b-sol"><p>解：把垂线 $(4 + 2t, 3 + t, 2 + 2t)$ 代入 $E$⁠：$15 + 9t = 6$⁠，$t = -1$⁠，所以 $F(2, 2, 0)$⁠。</p>
+                <p><span class="b-res">$d = |t| \cdot |\vec n| = 3$</span>。用公式检验：$\tfrac{|15 - 6|}{3} = 3$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算距离：a) $(1, 2, 3)$ 和 $(3, 4, 4)$ &nbsp; b) $(2, 3, 6)$ 到原点。</p></div>
+            <div class="b-sol"><p>a) $\sqrt{4 + 4 + 1} = 3$ &nbsp; b) $\sqrt{49} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用距离公式计算：a) $O$ 到 $2x + y + 2z = 6$ &nbsp; b) $(1, 1, 1)$ 到 $2x - y + 2z = 9$⁠。</p></div>
+            <div class="b-sol"><p>a) $\tfrac{6}{3} = 2$ &nbsp; b) $\tfrac{|3 - 9|}{3} = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>平面 $2x + y + 2z = 9$ 上哪个点离原点最近？</p></div>
+            <div class="b-sol"><p>垂线 $t \cdot (2, 1, 2)$⁠：$9t = 9$⁠，$t = 1$⁠：$F(2, 1, 2)$⁠，距离为 $3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>平行平面 $2x + y + 2z = 3$ 和 $2x + y + 2z = 12$ 之间的距离是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac{|12 - 3|}{3} = 3$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z$ 轴上哪些点到 $E\colon 2x + y + 2z = 6$ 的距离为 $3$⁠？与原点相比，它们各在 $E$ 的哪一侧？</p></div>
+            <div class="b-sol"><p>$\tfrac{|2z - 6|}{3} = 3$⁠：$z = 7.5$ 或 $z = -1.5$⁠。$2z - 6$ 的符号：$7.5$ 时为正（与 $O$ 不在同一侧，$O$ 处为 $-6$⁠），$-1.5$ 时为负（与 $O$ 在同一侧）。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$P(4, 3, 2)$ 到 $2x + y + 2z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{|15 - 6|}{3}$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="d ="><p class="b-q-text">原点到 $2x + y + 2z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac63$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">过 $P$ 作平面 $E$ 的垂线，它的方向向量是……</p><div class="b-mc"><button>$E$ 的一个方向向量。</button><button>$E$ 的法向量。</button><button>$P$ 的位置向量。</button></div><div class="b-sol"><p>它垂直于 $E$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="应用中的距离与角" data-toc-k="2" data-toc-short="2 应用">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>应用中的距离与角</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一个棱锥的底面为 $A(0, 0, 0)$⁠、$B(8, 0, 0)$⁠、$C(8, 8, 0)$⁠、$D(0, 8, 0)$⁠，顶点为 $S(4, 4, 6)$⁠。高、棱长、斜高、体积、倾斜角、一个顶点到对面侧面的距离：这些量中的每一个都是你已经会算的距离或角。</p></div></div>
+            <div class="b-text"><p>在应用题中，计算通常很短，难的是把问题翻译成数学。<b>解题方案</b>会有帮助：求的是什么？这是哪两个对象之间的距离或角？为此需要哪些方程，还缺哪些？最后检查结果是否符合实际情况：没有哪个屋顶陡到 $80^\circ$⁠，也没有哪根天线高出独栋住宅 $50$ m。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 应用题的解题方案</div>
+                <div class="b-text">
+                    <p>1. 画<b>草图</b>，写出相关的点、直线和平面的坐标。</p>
+                    <p>2. <b>指明</b>所求的量：点与点的距离、点到平面的距离，还是一个夹角？</p>
+                    <p>3. 列出缺少的方程，<b>计算</b>，补上单位，根据实际情况<b>检验</b>结果。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>棱锥的高</b>是顶点到底面所在平面的距离，即使底面是倾斜的也是如此。体积：$V = \tfrac13 \cdot G \cdot h$⁠。</p>
+            <p class="b-note"><b>运动：</b>沿 $\vec x = \vec p + t \cdot \vec v$ 飞行的无人机在时刻 $t$ 位于点 $\vec p + t \vec v$⁠。这时距离随 $t$ 而变化；详见第 8.1 章。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 棱锥与棱柱</div>
+        <p class="b-help" style="margin:0 0 12px">改变底面和顶点。互动组件用向量积计算体积和侧面积。顶点到底面的距离起什么作用？</p>
+        <div data-widget="pyramide"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 测量一个棱锥</div>
+            <div class="b-text"><p>入门中的棱锥：计算体积、棱长 $|\vec{AS}|$ 以及 $A$ 到侧面 $BCS$ 的距离。</p></div>
+            <div class="b-sol"><p>解：高为 $6$⁠：$V = \tfrac13 \times 64 \times 6 = 128$⁠。$\vec{AS} = (4, 4, 6)$⁠，$|\vec{AS}| = \sqrt{68} \approx 8.25$⁠。</p>
+                <p>$\vec{BC} \times \vec{BS} = (48, 0, 32)$⁠，所以 $BCS\colon 3x + 2z = 24$⁠。<span class="b-res">$d(A, BCS) = \tfrac{24}{\sqrt{13}} \approx 6.66$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 屋顶上的天线</div>
+            <div class="b-text"><p>一个屋面位于 $3y + 4z = 24$ 内（单位 m，$z$ 向上）。天线顶端 $(3, 5, 7)$ 离屋面多远？垂线在哪里与屋顶相交？</p></div>
+            <div class="b-sol"><p>解：$d = \tfrac{|15 + 28 - 24|}{5} = \tfrac{19}{5} = 3.8$ m。垂线 $(3, 5 + 3t, 7 + 4t)$⁠：$43 + 25t = 24$⁠，$t = -0.76$⁠。</p>
+                <p><span class="b-res">$3.8$ m，垂足为 $(3, 2.72, 3.96)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一根直杆最长可以是多少，才能放进一个长 $5$ m、宽 $4$ m、高 $3$ m 的房间？</p></div>
+            <div class="b-sol"><p>体对角线 $\sqrt{25 + 16 + 9} = \sqrt{50} \approx 7.07$ m</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>球心为 $M(1, 1, 1)$⁠、半径为 $1$ 的球与平面 $2x + y + 2z = 8$ 相切吗？</p></div>
+            <div class="b-sol"><p>$d(M, E) = \tfrac{|5 - 8|}{3} = 1 = r$⁠：是的，平面与球相切。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个四面体的顶点为 $O$⁠、$(3, 0, 0)$⁠、$(0, 3, 0)$⁠、$(0, 0, 3)$⁠。计算它在倾斜底面上方的高、底面积和体积。</p></div>
+            <div class="b-sol"><p>底面在 $x + y + z = 3$ 内：$h = \tfrac{3}{\sqrt3} = \sqrt3$⁠。$G = \tfrac12 |(-3, 3, 0) \times (-3, 0, 3)| = \tfrac92\sqrt3$⁠。$V = \tfrac13 \times \tfrac92\sqrt3 \cdot \sqrt3 = 4.5$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一根 $30$ m 高的桅杆立在原点，一根绳索从杆顶拉到地面上的点 $(20, 15, 0)$⁠。绳索有多长？它与地面所成的角是多少？</p></div>
+            <div class="b-sol"><p>$\sqrt{400 + 225 + 900} \approx 39.1$ m。水平距离 $25$ m，$\tan\varphi = \tfrac{30}{25}$⁠：$\varphi \approx 50.2^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一架无人机沿 $\vec x = (0, 0, 10) + t \cdot (4, 3, 0)$（$t$ 的单位为 s，长度单位为 m）飞向房屋外墙 $E\colon 3x + 4y = 200$⁠。$5$ s 后它离墙多远？它什么时候到达墙？</p></div>
+            <div class="b-sol"><p>$5$ s 后在 $(20, 15, 10)$⁠：$d = \tfrac{|60 + 60 - 200|}{5} = 16$ m。代入：$24t = 200$⁠，<span class="b-res">约 $8.3$ s 后</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="128" data-ph="V ="><p class="b-q-text">底面为 $8 \times 8$⁠、顶点为 $(4, 4, 6)$ 的棱锥的体积是多少？</p><div class="b-sol"><p>$\tfrac13 \times 64 \times 6$</p></div></div>
+        <div class="b-q" data-ans="3,8" data-ph="米"><p class="b-q-text">天线顶端 $(3, 5, 7)$ 到 $3y + 4z = 24$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{19}{5}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">底面倾斜的棱锥的高是……</p><div class="b-mc"><button>顶点的 $z$ 坐标。</button><button>最长的棱。</button><button>顶点到底面所在平面的距离。</button></div><div class="b-sol"><p>点到平面的距离</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x$ 轴上哪个点到 $A(1, 1, 0)$ 和 $B(3, -1, 2)$ 的距离相等？</p></div>
+            <div class="b-sol"><p>由 $(x - 1)^2 + 1 = (x - 3)^2 + 1 + 4$ 得 $x = 3$⁠：$(3, 0, 0)$⁠，两个距离都是 $\sqrt5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 7.2 章的联系：</b>对例 3 中的棱锥，求侧面和侧棱相对于底面的倾斜角。</p></div>
+            <div class="b-sol"><p>侧面：高 $6$⁠，对应底边的一半 $4$⁠，$\tan\varphi = 1.5$⁠，$\varphi \approx 56.3^\circ$⁠。侧棱：$\sin\varphi = \tfrac{6}{\sqrt{68}}$⁠，$\varphi \approx 46.7^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$O$ 和 $Q(3, 3, 3)$ 在 $E\colon 2x + y + 2z = 6$ 的同一侧吗？用黑塞法线式说明理由。</p></div>
+            <div class="b-sol"><p>$\tfrac13 (0 - 6) = -2$ 和 $\tfrac13 (15 - 6) = 3$⁠：符号不同，所以在不同的两侧。线段 $OQ$ 穿过 $E$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>证明 $g\colon \vec x = (1, 1, 5) + t(1, 0, -1)$ 与 $E\colon x + y + z = 1$ 平行，并计算 $g$ 到 $E$ 的距离。</p></div>
+            <div class="b-sol"><p>$(1, 0, -1) \cdot (1, 1, 1) = 0$⁠：平行。$g$ 上所有点到 $E$ 的距离都相等，所以取一个点就够了：$\tfrac{|7 - 1|}{\sqrt3} = 2\sqrt3 \approx 3.46$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：由距离确定位置" data-toc-k="X" data-toc-short="GPS">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">技术</span></div>
+    <h2>由距离确定位置：GPS</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>手机里的 GPS 接收器不测方向，只测时间。卫星在地球上方约 $20\,200$ km 处运行，不断发送自己的精确时间和位置。由信号的传播时间可以得到到卫星的距离：光在一微秒内大约走 $300$ m。知道到一颗卫星的距离，就意味着：接收器位于以这颗卫星为球心的一个球面上。两个球面相交成一个圆，三个球面相交于两个点。</p>
+            <p>此外还有一个难题：接收器里的时钟不够准。它的偏差是除三个坐标以外的第四个未知数。因此接收器至少需要<b>四</b>颗卫星的信号，才能确定这四个未知数。甚至还必须考虑相对论：卫星上的时钟每天比地面上的快约 $38$ 微秒。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>英文维基百科，条目“Global Positioning System”。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>点与点</h4><p>$d = |\vec{PQ}|$</p></div>
+        <div><p>$A(2, -1, 3)$⁠，$B(4, 1, 4)$⁠：$d = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>垂足</h4><p>把垂线 $\vec p + t\vec n$ 代入 $E$</p></div>
+        <div><p>$P(4, 3, 2)$ 在 $2x + y + 2z = 6$ 上：$F(2, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>距离公式</h4><p>$d(P, E) = \tfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$</p></div>
+        <div><p>$\tfrac{|15 - 6|}{3} = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>两侧</h4><p>$\vec n \cdot \vec p - d$ 的符号</p></div>
+        <div><p>$O$⁠：$-6$⁠，$Q(3, 3, 3)$⁠：$+9$⁠，在不同的两侧</p></div></div>
+    <div class="b-rueck"><div><h4>应用</h4><p>草图、指明所求的量、计算、检验</p></div>
+        <div><p>天线高出屋顶 $3.8$ m</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="7" data-ph="d ="><p class="b-q-text">$(2, 3, 6)$ 到原点的距离是多少？</p><div class="b-sol"><p>$\sqrt{49}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">平面 $2x + y + 2z = 3$ 和 $2x + y + 2z = 12$ 之间的距离是多少？</p><div class="b-sol"><p>$\tfrac93$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="t ="><p class="b-q-text">过 $O$ 作 $2x + y + 2z = 9$ 的垂线：垂足对应的参数 $t$ 是多少？</p><div class="b-sol"><p>$9t = 9$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="6,66" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">$A(0, 0, 0)$ 到平面 $3x + 2z = 24$ 的距离是多少（保留两位小数）？</p><div class="b-sol"><p>$\tfrac{24}{\sqrt{13}}$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="米"><p class="b-q-text">$5$ s 后无人机在 $(20, 15, 10)$⁠：它到 $3x + 4y = 200$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{80}{5}$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">第 14 题中的平行直线 $g$ 到平面 $x + y + z = 1$ 的距离是多少？</p><div class="b-sol"><p>$2\sqrt3$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-abstand-punkt-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">点到平面的距离</span><span class="b-lab-what">点、垂足、距离公式</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-abstaende-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">应用</span><span class="b-lab-what">棱锥、屋顶、桅杆、球、无人机</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 12 年级，Grundkurs · 学习领域 7，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+</body>
+</html>

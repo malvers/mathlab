@@ -17,6 +17,7 @@ window.BuchZH && BuchZH.add('numerik', {
         'Rechtecke links': '左端点矩形', 'Rechtecke Mitte': '中点矩形', 'Trapeze': '梯形', 'Verfahren': '方法',
         'Anzahl der Streifen $n$': '分割条数 $n$', 'Flächeninhalt mit Streifen angenähert': '用窄条近似计算面积',
         'Zufallspunkte im Rechteck, Treffer unter der Parabel': '矩形内的随机点，落在抛物线下方的点',
+        // book zh-8 mathegy12-zh: its widget words are already in the blocks above
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs numerik/*)

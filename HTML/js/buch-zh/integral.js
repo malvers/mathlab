@@ -32,6 +32,7 @@ window.BuchZH && BuchZH.add('integral', {
         // bestand (lb3-2): Bestand = 总量, Änderungsrate = 变化率, Zuflussrate = 流入速率
         // integral (lb3-2, lb3-3)
         // zwischenflaeche (lb3-3): Schnittstelle = 交点的横坐标
+        // book zh-8 mathegy12-zh: its widget words are already in the blocks above
     },
     phrase: [
         // book zh-3 mathe13-zh:
