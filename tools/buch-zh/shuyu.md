@@ -262,7 +262,7 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
 32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
     `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
 
-## zh-rest-b (02.01.2027): mathegy12-zh, mathegy9-zh, mathegy5-zh, mathe9-zh, mathe5-zh
+## zh-rest-b (02.01.2027): mathegy12-zh, mathegy9-zh, mathegy5-zh, mathe9-zh (mathe5-zh was handed over to translator d)
 
 ### Gymnasium 12 Grundkurs (mathegy12-zh, block zh-8)
 
