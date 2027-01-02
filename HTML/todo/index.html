@@ -18,7 +18,7 @@
     <script src="../svp/svp-auth.js"></script>
     <!-- dictation: the shared tap-to-talk engine (listens through pauses, "bin fertig" ends) -->
     <script src="../js/solita-listen.js"></script>
-    <!-- the installed app picks up a new deploy when it comes back to the foreground (Android keeps the old page in memory) -->
+    <!-- a new deploy reaches the page when it comes back: the installed app (Android keeps the old page in memory) and a tab -->
     <script src="../js/fresh-page.js"></script>
     <!-- drag and drop that also works with a finger: SortableJS (MIT) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js"
@@ -2511,8 +2511,9 @@
                     const can = GUEST ? !guestGone : auth.hasSession();
                     if (!document.hidden && can && !$('entry').hidden && !editingId && !dragging && !busy) refresh();
                 });
-                // a newer deploy: the installed app reloads when it comes back and nothing is going on (the typed text is kept
-                // as the draft; a selection, an edit, a drag, a dialog or dictation waits for the next return)
+                // a newer deploy: the page reloads when it comes back (the installed app and a browser tab alike) and nothing
+                // is going on - the typed text is kept as the draft; a selection, an edit, a drag, a save, a dialog, dictation
+                // or text in the focused field waits for the next return
                 if (window.freshPage) window.freshPage({
                     idle: () => !editingId && !dragging && !busy && !adding_ && !selecting() && !(ear && ear.active) &&
                         $('dlg').hidden && $('wvDlg').hidden && $('qrDlg').hidden && $('settings').hidden
