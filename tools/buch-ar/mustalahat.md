@@ -163,6 +163,7 @@ word – this table wins):
 | Differenzenquotient · Differentialquotient | معدل التغيّر المتوسط · معدل التغيّر اللحظي; where the rate stands beside the quotient: حاصل قسمة الفروق · حاصل القسمة التفاضلي | خارج قسمة الفروق · خارج القسمة التفاضلي |
 | tuple, row vector, matrix type in TeX | `$(3;\ 1;\ 1)$` like the points (a comma between Arabic-Indic digits reads as the decimal comma) | `$(3, 1, 1)$` |
 | graph labels (`data-labels`) | Arabic, short (they start at `data-lat` and run off a 390 px canvas when long) | German words |
+| Üben (the short name of the section «مراجعة · تعمّق · ربط», `data-toc-short`: the chapter menu on a phone) | تدريب (a noun, as تمهيد، استكشاف، ملخّص، اختبار beside it; all 24 books, ar-polish 02.01.2027) | تدرّب (an imperative: OS 5, 8, 9, 10), تمارين (OS 6, FOS 11) |
 
 ## Blocks of the books (each translator adds the terms she decided, with a reason when it is not obvious)
 

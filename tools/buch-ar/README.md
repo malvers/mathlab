@@ -73,6 +73,25 @@ The second right-to-left language of the books after Dari: package AR0 builds on
   that still overflows scrolls sideways (`.b-ar-scroll`, from the right when it has Arabic words). Both only while
   they are too wide (measured again on resize and when the fonts load); `position: relative` keeps KaTeX's hidden MathML
   inside the scroll box – without it the page grew to 543 px.
+- **The unit beside the result** (ar-polish, 02.01.2027): «عند $x = 2$ سم: $V \approx 832$ سم³» – a formula is a
+  left-to-right isolate, so in the right-to-left line its unit stood on its left, beside "x" and "V" («سم x = ٢»), and the
+  number had none. `js/buch-ar.js` (`units`: every widget string in POST, and once the chapter text in `isolateText`) puts
+  a formula with a result (=, ≈, <, ≤ … and a number at its end) and the unit after it into one left-to-right isolate with
+  a no-break space: «x = ٢ سم»، «V ≈ ٨٣٢ سم³», as «x = 2 cm» stands on the German board; a widget line that starts with it
+  gets an RLM (it stays right-aligned). A calculation as plain text the same way («12 + 8 = 40 م», `CALC_U` in `isolate`).
+  A lone number («الحجم $12$ سم³») keeps the Arabic order – its unit is already beside it. A one-letter word written onto
+  the formula («و$h = 5$ سم») gets a no-break space, or it would touch the unit and read «وسم». The units: `UNIT_W`
+  (length, area with ² ³, volume, mass, time, €, N, J, W, «وحدة مساحة», «مرة»; a second unit after a slash, «غ/سم³»); «د»
+  and «س» are not in it (task parts). The superscript of «سم²» stays where Arabic writes it (left of the word), so the line
+  reads «٢٤ ²سم» – as the whole-line formulas of GY 5/6, OS 9, GY 9 (w390b, block rules) did already.
+- **The separating dot beside a number, also across a Latin run** (ar-polish): «الرياضيات · GYMNASIUM 12» (the header of
+  every book) reads «GYMNASIUM ١٢ · الرياضيات» in a right-to-left line – the Latin run runs left to right, its ١٢ touches the
+  dot, and «١٢ ·» reads ١٢٠. `commas` now also turns a dot whose Latin neighbour run ends (after it) or starts (before it)
+  with a digit: «الرياضيات، GYMNASIUM 12»; the LK books had the comma already (their second dot is beside the ١٢). The
+  title of the browser tab the same way (`titleDots`). A dot between words stays («مراجعة · تعمّق · ربط», the Prüfungs-
+  training header «… · ABITUR وBLF …»).
+- **Segmented choices** (`.b-seg`, ar-polish): in right-to-left order like the control rows – the first choice on the
+  right (`js/buch-ar.css`); each button keeps the direction of its own text.
 - **Task parts أ) ب) ج) د) هـ)** written in the chapters; the numbered parts of the training book count 3أ، 3ب … (js/buch.js).
 - **No flag**: the cover says `<span class="b-titel-ed">النسخة العربية</span>`; the buttons on the other editions read
   «العربية». "Doc Alvers Mathe-Labor" is never translated; labs, weekly quizzes and school names stay German (explained).
@@ -170,9 +189,29 @@ What is still open (engine wishes, js/buch-ar.js / js/buch-ar.css – not done, 
   the engine would be cleaner. Checked (ar-engine, 01.01.2027): in Chromium and WebKit (Playwright's) such a line already
   runs right to left – the formula is an isolate (`.katex`), which the first-strong rule of `unicode-bidi: plaintext`
   skips; «$y = …$ · التمثيل البياني …» of linearos8 without its hand U+200F is right to left too. So no engine rule (a
-  sketch was tested: it changed nothing in either browser); the hand marks are harmless. Firefox not tested.
+  sketch was tested: it changed nothing in either browser); the hand marks are harmless. Firefox the same (ar-polish).
 - ~~Long inline formulas inside widget sentences break at 390 px~~ – done (ar-engine2, 01.01.2027), see Decisions.
 - ~~A raw negative number written by a widget ("−2") shows as «٢−»~~ – done (ar-engine, 01.01.2027), see Decisions.
 - ~~The subscript ٠ (x₀, H₀) looks like a dot~~ – done (ar-engine, 01.01.2027): a larger index zero, see Decisions.
 - `30\,\%` in TeX keeps the Latin % (the text writes ٪).
 - The QA pass did not reach all books: raw negative numbers in the text and number groups with plain spaces may be left in GY 9+ and the upper grades.
+
+## Polish pass (ar-polish, 02.01.2027)
+
+Done (Decisions above): the unit beside the result (a scan of all 324 pages at 1280 px: 1050 of 1138 result+unit places
+had the unit on the left of the formula, 184 of them in widgets – afterwards 1107 of 1109 on the right, the rest on the
+next line), the dot beside a number across a Latin run (header bar, tab title, one box title by hand), `.b-seg` in
+right-to-left order, the short label «تدريب» of the training section in all books (`mustalahat.md`).
+
+Firefox and WebKit (Safari) tested for the first time (Playwright 1.62, 3 pages per book at 390 px, one per book at
+1280 px): no script error, no overflow, the Arabic-Indic digits in Raleway, Orbitron, KaTeX_Main and 'Lab Ziffern', the
+page right to left, every formula left to right. Found and fixed: WebKit broke a line between a formula and its unit
+(`unitBox`). Left, not Arabic only:
+- Firefox writes ~60–80 console warnings per page «downloadable font: STAT: Invalid nameID: 257 … Table discarded» for
+  `vazirmatn-ad-nl-*.woff2` and `vazirmatn-nl-wght.woff2` (the variable cut of Dari and the Orbitron letters here): the
+  STAT table names IDs the name table does not have. Firefox drops the table and draws the font as it is – digits and
+  letters are right (measured). Fix when wanted: `del t['STAT']` (or add the names) in `make_ad_fonts.py`, rebuild the four
+  cuts (fontTools needs `brotli` for woff2); the variable file is shared with Dari.
+- Firefox: «Invalid markup: Incorrect number of children for <msub/> tag.» on GY 9 lb4 – the German page the same (KaTeX's
+  hidden MathML of one formula), not visible.
+- WebKit: «ResizeObserver loop completed with undelivered notifications» on OS 8 lb3-1, OS 9 lb4 – the German pages the same.

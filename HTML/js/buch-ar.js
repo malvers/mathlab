@@ -104,7 +104,8 @@
     // (also right after an isolate or a mark around a number: "⁦−30⁩ %" → "⁦−30⁩٪", the sign outside, where it stands after
     // every other number of the line)
     // (first of all: a middle dot that separates two parts of the sentence becomes the Arabic comma, see commas below)
-    const POST = [[/^[\s\S]*$/, s => commas(s)], [/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
+    // (then a formula with a result and its unit go into one left-to-right isolate, the unit right of the number, see units)
+    const POST = [[/^[\s\S]*$/, s => commas(s)], [/^[\s\S]*$/, s => MODE === 'h' ? units(s, true) : s], [/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
 
     // A middle dot that separates two parts of a widget sentence ("$P \approx 16,7\,\%$ · 6 من النواتج", "U₁ ≈ 0 · المجموع
     // العلوي", "$a < b$ · $b = 2$", "+4 · −2 · −14 يورو") is the Arabic comma «، » (ar-engine2, 01.01.2027): between
@@ -120,6 +121,8 @@
     const LAT = 'A-Za-zÄÖÜäöüß\\u00C0-\\u024F', ARL = '\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06FA-\\u06FF\\u0750-\\u077F';
     const LAT_BEFORE = new RegExp('[' + LAT + ']{2,}[^' + LAT + ARL + '\\ue000]*$'), LAT_AFTER = new RegExp('^[^' + LAT + ARL + '\\ue000]*[' + LAT + ']{2}');
     const RUN_STOP = new RegExp('[' + ARL + '\\n]');
+    // the side of a dot up to the next Arabic letter, new line or separating dot; a Latin letter at its start
+    const SIDE_STOP = new RegExp('[' + ARL + '\\n]|' + MID.source), LAT_START = new RegExp('^[' + LAT + ']');
     const LIST = /^[-+−]?\d[\d\u00a0,]*(?:[ \u00a0]\u00b7[ \u00a0][-+−]?\d[\d\u00a0,]*)+$/;
     function commas(s) {
         if (!MID.test(s) || !AR_LETTER.test(s)) return s;
@@ -157,7 +160,13 @@
                     const L = left.slice(a).split(MID).pop().trim(), R = right.slice(0, b - k - 2).split(MID)[0].trim();
                     if (L && R && !(REL.test(L) && REL.test(R))) continue;
                 }
-                cand.push([i, o, k, /[\d%\u066a\ue000)\]²³¹⁰-⁹₀-₉]/.test(l) || /^[\d\ue000(\[]|^[-+−]\d/.test(r)]);
+                // next to a number also when a Latin run between the dot and the next Arabic word ends with one: in a
+                // right-to-left line that run reads left to right, so its last digit stands beside the dot («الرياضيات ·
+                // GYMNASIUM 12» shows «GYMNASIUM ١٢ · الرياضيات», the ١٢ and the dot read as ١٢٠ - the header of every book,
+                // ar-polish 02.01.2027); the same for a Latin run before the dot that starts with a digit
+                const lr = left.split(SIDE_STOP).pop().replace(/^[\s\u00a0]+/, ''), rr = r.split(SIDE_STOP)[0].replace(/[\s\u00a0]+$/, '');
+                const latinDigit = (LAT_START.test(rr) && /\d$/.test(rr)) || (/^\d/.test(lr) && LAT_START.test(lr.replace(/^[\d\s\u00a0,.]+/, '')));
+                cand.push([i, o, k, /[\d%\u066a\ue000)\]²³¹⁰-⁹₀-₉]/.test(l) || /^[\d\ue000(\[]|^[-+−]\d/.test(r) || latinDigit]);
             }
         });
         if (!cand.length) return s;
@@ -230,10 +239,16 @@
                 if (BLOCK.test(tag)) prev = null;
                 return part;
             }
-            if (!onlySigned) part = part.replace(CALC, m => {
-                if (!/[-+−×÷=<>≈≤≥·:]/.test(m.replace(/^[-−]/, ''))) return m;
-                const end = (/[,.\u00a0\u202f]+$/.exec(m) || [''])[0];          // a full stop or comma after it belongs to the sentence
-                return '\u2066' + m.slice(0, m.length - end.length) + '\u2069' + end;
+            if (!onlySigned) part = part.replace(CALC_U, (m, sp, u) => {
+                const core = u ? m.slice(0, m.length - sp.length - u.length) : m;
+                if (!/[-+−×÷=<>≈≤≥·:]/.test(core.replace(/^[-−]/, ''))) return m;
+                const end = (/[,.\u00a0\u202f]+$/.exec(core) || [''])[0];    // a full stop or comma after it belongs to the sentence
+                const body = core.slice(0, core.length - end.length);
+                // a result with its unit ("12 + 8 = 40 م"): the unit goes into the isolate, right of the number (see units)
+                if (u && (end || sp) && /^[\u00a0\u202f]*$/.test(end) && !svg && MODE !== 'c' && /[=<>≈≤≥]/.test(body) && /\d$/.test(body)) {
+                    return '\u2066' + body + '\u00a0' + u + '\u2069';
+                }
+                return '\u2066' + body + '\u2069' + end + (u ? sp + u : '');
             });
             // a node that is a piece of a calculation ("÷ 7 = 136", "3 + 4 =") keeps its operator at the numbers
             // (a colon after it belongs to the sentence: «3-4-5:»)
@@ -265,7 +280,7 @@
             // of a right-to-left table shows «٣−» just as well); a label of an SVG figure gets the marks, no isolates
             const ctx = SIGNED1.test(n.data) ? before(n) : undefined;
             MODE = n.parentElement.closest('text') ? 's' : 'h';
-            try { const v = isolate(n.data, ctx, calcNode(n)); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
+            try { const v = isolate(MODE === 'h' ? units(n.data, false) : n.data, ctx, calcNode(n)); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
         });
     }
     // a text node without an Arabic letter that is a calculation ("<span class="b-res">100 000 ÷ 100 = 1000</span>" in an
@@ -281,6 +296,61 @@
         return !!blk && ARABIC.test(blk.textContent);
     }
     const SIGNED1 = new RegExp(SIGNED.source);
+
+    // ---------- the unit of a result beside its number (ar-polish, 02.01.2027) ----------
+    // "عند $x = 2$ سم: $V \approx 832$ سم³": a formula is a left-to-right isolate, so in the right-to-left line its unit
+    // stood on its LEFT, beside "x" and "V", and the result (the right end of the formula) had no unit. A formula with a
+    // result (=, ≈, <, ≤ … and a number at its end) goes with its unit into one left-to-right isolate, the unit right of the
+    // number after a no-break space: «x = ٢ سم»، «V ≈ ٨٣٢ سم³». The same for a calculation as plain text («12 + 8 = 40 م»,
+    // in isolate below). A lone number ("الحجم $12$ سم³") keeps the Arabic order - the unit is already beside it. For every
+    // widget string (POST) and once for the chapter text (isolateText); not in SVG or on a canvas, not in $$…$$, not inside
+    // an isolate a block rule wrote itself (gy5, gy6, os9, gy9: '\u200F\u2066$…$\u00A0سم²\u2069').
+    const UNIT_W = ['مم', 'سم', 'دسم', 'م', 'كم', 'متر', 'مترًا', 'أمتار', 'سنتيمتر', 'سنتيمترًا', 'كيلومتر', 'كيلومترًا',
+        'هكتار', 'آر', 'مل', 'لتر', 'لترًا', 'لترات', 'ملغ', 'غ', 'كغ', 'طن', 'غرام', 'غرامًا', 'كيلوغرام', 'كيلوغرامًا',
+        'ث', 'ثانية', 'ثوانٍ', 'ثوان', 'دقيقة', 'دقائق', 'ساعة', 'ساعات', 'يوم', 'يومًا', 'أيام', 'أسبوع', 'أسابيع', 'شهر', 'شهرًا',
+        'أشهر', 'سنة', 'سنوات', 'عامًا', 'أعوام', 'يورو', 'سنت', 'درجة', 'درجات', 'نيوتن', 'جول', 'واط', 'كيلوواط ساعة', 'فولت',
+        'وحدة مساحة', 'وحدات مساحة', 'وحدة مربعة', 'وحدات مربعة', 'وحدة طول', 'وحدات طول', 'وحدة', 'وحدات', 'مرة', 'مرات']
+        .sort((a, b) => b.length - a.length).map(u => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    // a unit, with ² ³ and a second unit after a slash (غ/سم³، م/ث²، نيوتن/م), never the start of a longer word («مرّة» ≠ م)
+    const UNIT = '(?:' + UNIT_W + ')[²³]?(?:/(?:' + UNIT_W + ')[²³]?)?(?![\\u0620-\\u065F\\u066E-\\u06D3\\u06D5-\\u06FF\\u0750-\\u077F²³/])';
+    const UNIT_AFTER = new RegExp('^[ \\u00a0](' + UNIT + ')');
+    // a calculation as plain text with the unit after it (isolate): CALC and a unit after a space or a no-break space
+    const CALC_U = new RegExp(CALC.source + '(?:([ \\u00a0]?)(' + UNIT + '))?', 'g');
+    const TEX_REL = /=|<|>|≈|≤|≥|\\approx(?![A-Za-z])|\\[lg]eq?(?![A-Za-z])|\\neq?(?![A-Za-z])/;
+    const TEX_END = /\d\}*(?:\s|\\[,;:!]|~)*$/;
+    function units(s, line) {
+        if (!/\$/.test(s) || !AR_LETTER.test(s)) return s;
+        // the formulas paired from the left, as KaTeX pairs them; display formulas and the isolates already written stay
+        const p = s.split(/(\$\$[\s\S]*?\$\$|\u2066[^\u2069]*\u2069|\$[^$]*\$)/);
+        for (let i = 1; i < p.length; i += 2) {
+            if (p[i][0] !== '$' || p[i][1] === '$') continue;
+            const u = UNIT_AFTER.exec(p[i + 1]), tex = p[i].slice(1, -1);
+            if (!u || !TEX_REL.test(tex) || !TEX_END.test(tex)) continue;
+            // a widget line that starts with the formula keeps its right-to-left direction (unicode-bidi: plaintext skips
+            // the isolate when it looks for the first strong letter)
+            const rlm = line && lastStrong(lineText(p.slice(0, i).join(''))) === null ? '\u200f' : '';
+            // a one-letter word written onto the formula («و$h = 5$ سم») would touch the unit now and read as one word
+            // («وسم»): a no-break space between them
+            if (/(?:^|[^\u0620-\u065F\u066E-\u06D3\u06D5-\u06FF\u0750-\u077F])[وفبلك]$/.test(p[i - 1])) p[i - 1] += '\u00a0';
+            p[i] = rlm + '\u2066' + p[i] + '\u00a0' + u[1] + '\u2069';
+            p[i + 1] = p[i + 1].slice(u[0].length);
+        }
+        return p.join('');
+    }
+    // the text of the current line before a place in a widget string: from the last tag of a new line on, without TeX
+    function lineText(s) {
+        const bits = s.split(/(<[^>]*>|\u0001\d+\u0002)/);
+        let t = '';
+        for (let i = bits.length - 1; i >= 0; i--) {
+            if (i % 2) {
+                const tag = bits[i][0] === '\u0001' ? (PARKED && PARKED[+bits[i].slice(1, -1)]) || '' : bits[i];
+                if (BLOCK.test(tag)) break;
+                continue;
+            }
+            t = bits[i] + t;
+        }
+        return t.replace(/\$[^$]*\$/g, ' ').replace(/\u2066[^\u2069]*\u2069/g, ' ').replace(/\u0003\d+\u0004/g, '\u0628');
+    }
     // the strong direction of the text before node n in its block (TeX not rendered yet: $…$ is neutral, a formula)
     function before(n) {
         const blk = n.parentElement.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, figcaption, caption, summary, label, text, div') || n.parentElement;
@@ -291,8 +361,10 @@
         return lastStrong(s.replace(/\$[^$]*\$/g, ' ').replace(/\u2066[^\u2069]*\u2069/g, ' '));
     }
     if (typeof NodeFilter === 'undefined' || !document.createTreeWalker) { /* tools/buch-en/check.mjs reads the rules only */ }
-    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
-    else isolateText(document.body);
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { isolateText(document.body); titleDots(); });
+    else { isolateText(document.body); titleDots(); }
+    // the title of the tab as well («الرياضيات GY 12 · الفصل 5.1 · …»: the dots beside the digits read as a zero)
+    function titleDots() { const t = commas(document.title); if (t !== document.title) document.title = t; }
 
     // ---------- the module files ----------
     const DICTS = [];
@@ -329,7 +401,8 @@
     const run = (s, list) => { list.forEach(([re, to]) => { s = s.replace(re, to); }); return s; };
     const pieces = s => PHRASE_RE ? s.replace(PHRASE_RE, k => MAP.get(k)) : s;
     function plain(s) {
-        const w = word(s); if (w != null) return w;
+        // (a whole label skips the rules; its unit still goes beside its result, see units)
+        const w = word(s); if (w != null) return MODE === 'h' ? units(w, true) : w;
         return run(pieces(run(s, RULES)), POST);
     }
 
@@ -353,11 +426,11 @@
         s = s.replace(TAG, t => '\u0001' + (tags.push(t) - 1) + '\u0002');
         PARKED = tags;
         try { s = run(pieces(s), POST); } finally { PARKED = null; }
-        s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => done[+i]);
+        s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => MODE === 'h' ? units(done[+i], true) : done[+i]);
         // whole labels: the text between two tags, and the words in title, aria-label, placeholder, alt
         return s.split(SPLIT).map(part => {
             if (part[0] === '<') return part.replace(ATTR, (all, a, v, b) => a + plain(v) + b);
-            const w = word(part); return w != null ? w : THOU.test(part) ? thou(part) : part;
+            const w = word(part); return w != null ? (MODE === 'h' ? units(w, true) : w) : THOU.test(part) ? thou(part) : part;
         }).join('');
     }
 
@@ -506,11 +579,29 @@
         nodes.forEach(n => {
             if (n.nodeType !== 1) return;
             (n.matches('.katex') ? [n] : n.querySelectorAll('.katex')).forEach(k => {
-                if (k.closest('.katex-display, [data-widget], table')) return;
+                if (k.closest('.katex-display')) return;
                 const t = (k.querySelector('.katex-html') || k).textContent.replace(/[\s\u200b]/g, '');
-                if ([...t].length <= 15) k.classList.add('b-ar-short');
+                const short = [...t].length <= 15;
+                if (short) unitBox(k);
+                if (short && !k.closest('[data-widget], table')) k.classList.add('b-ar-short');
             });
         });
+    }
+    // WebKit (Safari) breaks a line between a formula and the no-break space after it (an atomic inline before U+00A0;
+    // Chromium and Firefox keep them together), so «h = ١٠ سم» of units() stood on two lines at 390 px: a short formula
+    // and its unit get one box that never breaks (js/buch-ar.css .b-ar-unit) - KaTeX's own span around the formula and
+    // the text "\u00a0سم" after it; the isolate marks stay outside. A long formula keeps its breaks.
+    const UNIT_NB = new RegExp('^\\u00a0(?:' + UNIT + ')(?=\\u2069)');
+    function unitBox(k) {
+        const host = k.parentElement && k.parentElement.localName === 'span' && !k.parentElement.className && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+        const box = host.parentElement;
+        if (!box || box.classList.contains('b-ar-unit')) return;
+        const t = host.nextSibling, m = t && t.nodeType === 3 ? UNIT_NB.exec(t.data) : null;
+        if (!m) return;
+        t.splitText(m[0].length);
+        const b = document.createElement('span');
+        b.className = 'b-ar-unit';
+        box.insertBefore(b, host); b.appendChild(host); b.appendChild(t);
     }
     // ---------- a field with a Latin placeholder runs left to right (ar-engine2, 01.01.2027) ----------
     // "x =", "f(−3) =", "P =", "σ =" in a right-to-left field read «= x», «= f(−٣)»: the sign jumps to the other side. A
