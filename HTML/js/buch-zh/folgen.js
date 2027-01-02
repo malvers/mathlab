@@ -36,9 +36,9 @@ window.BuchZH && BuchZH.add('folgen', {
         ['Grenzwert $\\sqrt2 \\approx 1.414214$, schon $a_5$ stimmt auf elf Nachkommastellen', '极限为 $\\sqrt2 \\approx 1.414214$，$a_5$ 就已经有十一位小数正确'],
         ['beschränkt: $', '有界：$'], ['Grenzwert $', '极限为 $'],
         // book zh-20 mathegy10-zh:
-        // folge: the formulas (通项公式 / 递推公式) and the three headings
-        ['explizit: keine einfache Formel, die Folge ist <b>rekursiv</b> festgelegt.', '通项公式：没有简单的公式，数列由<b>递推</b>给出。'],
-        ['explizit: $', '通项公式：$'], ['rekursiv: $', '递推公式：$'],
+        // folge: the formulas (通项式 / 递推式, as exponential.js) and the three headings
+        ['explizit: keine einfache Formel, die Folge ist <b>rekursiv</b> festgelegt.', '通项式：没有简单的公式，数列由<b>递推</b>给出。'],
+        ['explizit: $', '通项式：$'], ['rekursiv: $', '递推式：$'],
         ['<b>Monotonie:</b> ', '<b>单调性：</b>'], ['<b>Schranken:</b> ', '<b>有界性：</b>'], ['<b>Grenzwert:</b> ', '<b>极限：</b>'],
         // epsilonschlauch (the last sentence is a rule below)
         ['$ hat den Grenzwert $g = ', '$ 的极限为 $g = '], ['$. Schlauch: $', '$。ε 带：$'],

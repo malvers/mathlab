@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 10 · 第 1.1 章 · 增长与指数函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="线性增长、指数增长、有限增长，递推与通项，参数与回归。第 1.1 章，互动教科书《数学 · Gymnasium 10》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.1 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.1 章 · 学习领域 1 · 8月 · 9月</p>
+            <h1>增长与指数函数</h1>
+            <p class="b-hero-lead">一个储蓄罐每周增加同样多的钱，一个细菌培养物每小时按同样的<b>倍数</b>增长，一杯冷饮逐渐接近室温，却永远不会超过室温。你将学会区分这些过程，用<b>递推</b>和<b>通项</b>的方式描述它们，并用<b>指数函数</b>近似测量数据。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">3 个实验室</span><span class="b-chip">可持续发展</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["50*1.25^x","50+25*x"]' data-labels='["指数增长","线性增长"]' data-lat="[6.2,7.6]" data-x="-0.5,10.5" data-y="-20,520" data-xl="t" data-yl="B" data-h="240" data-aria="初始值相同的线性增长与指数增长"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>根据表格和图象区分<b>线性</b>增长、<b>指数</b>增长、<b>有限</b>增长和<b>逻辑斯谛</b>增长</li>
+                <li>用<b>递推</b>和<b>通项</b>的方式描述增长和衰减过程，求出增长因子并解释它的意义</li>
+                <li>用<b>半衰期</b>和<b>倍增时间</b>进行计算</li>
+                <li>描述 $f(x) = a \cdot b^x$ 中参数的作用，并用<b>指数回归</b>近似测量数据</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="210" data-ph="数"><p class="b-q-text">计算 $1.05 \times 200$⁠。</p><div class="b-sol"><p>$210$⁠，即 $200$ 再加上 $5\%$⁠。</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="欧元"><p class="b-q-text">一件 80 欧元的毛衣降价 25%。降价后多少钱？</p><div class="b-sol"><p>$80 \times 0.75 = 60$ 欧元</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="数"><p class="b-q-text">计算 $2^5$⁠。</p><div class="b-sol"><p>$2 \times 2 \times 2 \times 2 \times 2 = 32$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">增加 4% 时要乘以哪个因子？</p><div class="b-mc"><button>$0.04$</button><button>$1.04$</button><button>$1.4$</button></div><div class="b-sol"><p>$100\% + 4\% = 104\% = 1.04$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">什么是怎样增长的？</div>
+            <div class="b-text"><p>四组测量数据，时间间隔都相同：</p>
+                <ul><li>A：3，7，11，15 · B：3，6，12，24 · C：10，15，17.5，18.75 · D：1，4，9，16</li>
+                    <li>计算相邻两个值的差和商。你们发现了什么？每组数据接下来会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+            <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">传染模拟</span><span class="b-lab-what">有上限的传播</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">棋盘</div>
+            <div class="b-text"><p>在棋盘的第一格放一粒麦子，以后每一格都放前一格的两倍。</p>
+                <ul><li>第 10 格上有多少粒，第 64 格上有多少粒？</li><li>一粒麦子约重 0.05 g。到第几格时棋盘上总共有一吨麦子？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">茶变凉了</div>
+            <div class="b-text"><p>往杯子里倒热水，在 30 分钟内每 5 分钟测一次温度。</p>
+                <ul><li>温度是均匀下降的吗？也算一算与室温的差，并求出这些差的商。</li><li>什么时候茶可以喝了（约 60 °C）？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="增长与衰减过程" data-toc-k="1" data-toc-short="1 过程">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>增长与衰减过程</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>探究中的测量数据 A 每一步增加 <b>4</b>，测量数据 B 每一步<b>翻一番</b>。C 的增加量越来越小：5，然后是 2.5，然后是 1.25。与 20 的差每次减半，这些值越来越接近 20。D 是平方数，差和商都不是常数。</p></div></div>
+            <div class="b-text"><p>许多过程可以一步一步地描述：新的总量 $B_{n+1}$ 由原来的总量 $B_n$ 得到。它是<b>怎样</b>得到的，决定了增长模型。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 增长模型</div>
+                <div class="b-text">
+                    <p><b>线性增长：</b>$B_{n+1} = B_n + d$⁠。每一步增加<b>相同的量</b>，差是常数。</p>
+                    <p><b>指数增长：</b>$B_{n+1} = q \cdot B_n$⁠。每一步乘以<b>相同的因子</b>，商是常数。$q > 1$ 表示增长，$0 < q < 1$ 表示衰减。增加 $p\,\%$ 时 $q = 1 + \tfrac{p}{100}$⁠，减少 $p\,\%$ 时 $q = 1 - \tfrac{p}{100}$⁠。</p>
+                    <p><b>有限增长：</b>$B_{n+1} = B_n + k \cdot (S - B_n)$⁠。与<b>上限</b> $S$ 的差每一步缩小比例 $k$⁠。</p>
+                    <p><b>逻辑斯谛增长：</b>$B_{n+1} = B_n + k \cdot B_n \cdot (S - B_n)$⁠。开始时几乎是指数增长，然后被上限减缓。</p>
+                    <p>在指数模型中，<b>倍增时间</b>（增长时）和<b>半衰期</b>（衰减时）总是一样长，不管从什么时候开始算。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>快速检验：</b>如果差相等，增长就是线性的。如果商相等，增长就是指数的。</p>
+            <p class="b-note"><b>无限还是有限？</b>线性增长和指数增长会超过任何界限。在自然界中，几乎所有的增长迟早都会碰到界限：空间、食物、买家。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 四种增长模型</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个模型，改变初始量、参数和上限。这些点是每一步之后的总量。</p>
+        <div data-widget="wachstumsmodell"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 识别模型</div>
+            <div class="b-text"><p>某个总量每小时测一次：400，340，289，245.65。哪个模型合适？再过一小时总量是多少？</p></div>
+            <div class="b-sol"><p>解：差：$-60$⁠，$-51$⁠，$-43.35$⁠，不是常数。商：$\tfrac{340}{400} = \tfrac{289}{340} = \tfrac{245.65}{289} = 0.85$⁠。</p>
+                <p>每小时按 15% 指数减少，所以 <span class="b-res">$245.65 \times 0.85 \approx 208.80$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 有限增长</div>
+            <div class="b-text"><p>一杯饮料从冰箱里拿出来时是 6 °C，房间是 22 °C。与室温的差每分钟缩小 15%。1 分钟、2 分钟和 10 分钟后它是多少度？</p></div>
+            <div class="b-sol"><p>解：$B_1 = 6 + 0.15 \cdot (22 - 6) = 8.4$⁠，$\;B_2 = 8.4 + 0.15 \times 13.6 = 10.44$⁠。</p>
+                <p>差 $16$ 每分钟乘以 $0.85$⁠：$B_n = 22 - 16 \times 0.85^n$⁠，所以 <span class="b-res">$B_{10} \approx 18.85$ °C</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>是线性增长、指数增长，还是两者都不是？a) 5，8，11，14 &nbsp; b) 2，6，18，54 &nbsp; c) 100，90，81，72.9 &nbsp; d) 1，4，9，16</p></div>
+            <div class="b-sol"><p>a) 线性，$d = 3$ &nbsp; b) 指数，$q = 3$ &nbsp; c) 指数，$q = 0.9$ &nbsp; d) 都不是：平方数</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>800 个细菌每小时增加 25%。一小时、两小时和三小时后各有多少个？</p></div>
+            <div class="b-sol"><p>$q = 1.25$⁠：1000，1250 和 1562.5，即约 1563 个细菌。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>碘-131 的半衰期是 8 天。120 mg 碘-131 在 8 天、16 天、24 天和 40 天后还剩多少？</p></div>
+            <div class="b-hint"><p>40 天是五个半衰期。</p></div>
+            <div class="b-sol"><p>60 mg，30 mg，15 mg 和 $120 \times 0.5^5 = 3.75$ mg。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个湖里最多能容纳 1000 条鱼。放入 200 条，与上限的差每年缩小 20%。计算一年和两年后的鱼数，并写出通项公式。五年后有多少条鱼？</p></div>
+            <div class="b-sol"><p>$B_1 = 200 + 0.2 \times 800 = 360$⁠，$\;B_2 = 360 + 0.2 \times 640 = 488$⁠。$\;B_n = 1000 - 800 \times 0.8^n$⁠，$\;B_5 \approx 738$ 条鱼。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一株睡莲的面积每天翻一番，30 天后整个池塘都被盖满。什么时候池塘被盖住一半，什么时候被盖住四分之一？大约什么时候只盖住了 1%？</p></div>
+            <div class="b-sol"><p>第 29 天盖住一半，第 28 天盖住四分之一。第 23 天是 $2^{-7} \approx 0.8\%$⁠，第 24 天是 $2^{-6} \approx 1.6\%$⁠：<span class="b-res">在第 23 天和第 24 天之间</span>。所以从 1% 到盖满还用不了 7 天。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="q ="><p class="b-q-text">数列 2，6，18，54 的增长因子是多少？</p><div class="b-sol"><p>$\tfrac62 = \tfrac{18}{6} = 3$</p></div></div>
+        <div class="b-q" data-ans="450" data-ph="数"><p class="b-q-text">总量 500 每一步减少 10%。一步之后是多少？</p><div class="b-sol"><p>$500 \times 0.9 = 450$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">与一个界限的差每一步减半。这是哪种模型？</p><div class="b-mc"><button>线性</button><button>指数</button><button>有限</button></div><div class="b-sol"><p>$k = 0.5$ 的有限增长。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="指数函数与增长" data-toc-k="2" data-toc-short="2 指数">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>指数函数与增长</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在棋盘上，递推地有 $a_1 = 1$ 和 $a_{n+1} = 2 \cdot a_n$⁠。想知道第 64 格的人，得翻倍 63 次。用<b>通项</b>更快：第 $n$ 格上有 $a_n = 2^{n-1}$ 粒，所以第 64 格上有 $2^{63} \approx 9.2 \times 10^{18}$ 粒。</p></div></div>
+            <div class="b-text"><p>通项公式是时间的函数：指数是变量。这样的函数叫作<b>指数函数</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 指数增长</div>
+                <div class="b-text">
+                    <p>$a \neq 0$⁠，$b > 0$ 且 $b \neq 1$ 时，函数 $f(x) = a \cdot b^x$ 叫作<b>指数函数</b>。</p>
+                    <p>指数增长：<b>递推</b> $B_{n+1} = q \cdot B_n$⁠，初始值为 $B_0$ · <b>通项</b> $B(t) = B_0 \cdot q^t$</p>
+                    <p><b>增长因子</b>可以由相邻的两个值求出，$q = \tfrac{B(t + 1)}{B(t)}$⁠，或者经过 $n$ 步：$q = \sqrt[n]{\tfrac{B_n}{B_0}}$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>注意：</b>每年 3%，十年后不是 30%，而是 $1.03^{10} \approx 1.344$⁠，即 34% 多一点。增加的部分本身也在“生息”。</p>
+            <p class="b-note"><b>递推还是通项？</b>递推最适合用电子表格（<code>=B2*1.03</code>），通项适合计算遥远未来的某一个值。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 线性增长与指数增长的较量</div>
+        <p class="b-help" style="margin:0 0 12px">开始时直线常常领先。延长时间段，看看最后谁胜出。</p>
+        <div data-widget="wachstum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 写出通项公式</div>
+            <div class="b-text"><p>一座城市有 48 000 名居民，每年增长 1.5%。10 年后有多少人？什么时候人数翻一番？</p></div>
+            <div class="b-sol"><p>解：$E(t) = 48\,000 \times 1.015^t$⁠，所以 $E(10) \approx 55\,706$⁠。</p>
+                <p>试算：$1.015^{46} \approx 1.98$⁠，$1.015^{47} \approx 2.01$⁠。答：<span class="b-res">大约 47 年后</span>翻一番。在第 4.2 章中不用试算也能求出来。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 由两个值求因子</div>
+            <div class="b-text"><p>一笔存款按复利在 5 年内从 2000 欧元增长到 2433.31 欧元。年利率是多少？</p></div>
+            <div class="b-sol"><p>解：$q^5 = \tfrac{2433.31}{2000} \approx 1.2167$⁠，所以 $q = \sqrt[5]{1.2167} \approx 1.04$⁠。</p>
+                <p>答：年利率是 <span class="b-res">每年 4%</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出增长因子：a) +7% &nbsp; b) −12% &nbsp; c) +100% &nbsp; d) −0.5%</p></div>
+            <div class="b-sol"><p>a) $1.07$ &nbsp; b) $0.88$ &nbsp; c) $2$ &nbsp; d) $0.995$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写成通项公式并计算 $B_4$⁠：a) $B_0 = 50$⁠，$B_{n+1} = 1.2 \cdot B_n$ &nbsp; b) $B_0 = 3000$⁠，$B_{n+1} = 0.75 \cdot B_n$</p></div>
+            <div class="b-sol"><p>a) $B_n = 50 \times 1.2^n$⁠，$B_4 = 103.68$ &nbsp; b) $B_n = 3000 \times 0.75^n$⁠，$B_4 \approx 949.22$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>棋盘：第 10 格和第 20 格上各有多少粒麦子？整个棋盘上一共有多少粒？</p></div>
+            <div class="b-hint"><p>$1 + 2 + 4 + \ldots + 2^{63}$ 比下一个 2 的幂小 1。</p></div>
+            <div class="b-sol"><p>$2^9 = 512$⁠，$2^{19} = 524\,288$⁠。总共 $2^{64} - 1 \approx 1.8 \times 10^{19}$ 粒，每粒 0.05 g，将近 1 万亿吨。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一部 900 欧元的智能手机每年贬值 30%。3 年后它值多少钱？几年后它的价值不到 100 欧元？</p></div>
+            <div class="b-sol"><p>$900 \times 0.7^3 = 308.70$ 欧元。$900 \times 0.7^6 \approx 105.88$ 欧元，$900 \times 0.7^7 \approx 74.12$ 欧元：<span class="b-res">7 年后</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>全球发展：</b>1960 年地球上约有 30 亿人，2020 年约有 78 亿人。求平均每年的增长因子。如果增长保持不变，2050 年会是多少？</p></div>
+            <div class="b-sol"><p>$q = \sqrt[60]{\tfrac{7.8}{3.0}} \approx 1.016$⁠，即每年约 1.6%。$7.8 \times 1.016^{30} \approx 12.6$（单位：十亿），即约 126 亿。联合国预计 2050 年约为 97 亿（《世界人口展望 2022》），因为出生率在下降：这种增长早已不再是指数增长了。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,88" data-ph="q ="><p class="b-q-text">减少 12% 对应哪个因子？</p><div class="b-sol"><p>$1 - 0.12 = 0.88$</p></div></div>
+        <div class="b-q" data-ans="72" data-ph="数"><p class="b-q-text">$B(t) = 50 \times 1.2^t$⁠。计算 $B(2)$⁠。</p><div class="b-sol"><p>$50 \times 1.44 = 72$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$B_0 = 3000$⁠，$B_{n+1} = 0.75 \cdot B_n$⁠。哪个通项公式是正确的？</p><div class="b-mc"><button>$B_n = 3000 - 0.75n$</button><button>$B_n = 3000 \times 0.75^n$</button><button>$B_n = 0.75 \times 3000^n$</button></div><div class="b-sol"><p>初始值写在幂的前面，因子作底数。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="参数与回归" data-toc-k="3" data-toc-short="3 回归">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">使用辅助工具 · 4 课时</span></div>
+    <h2><span class="b-no">3</span>参数与回归</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>探究中的茶，温度开始时下降得快，后来下降得慢。而与 20 °C 室温的<b>差</b>每 5 分钟几乎都乘以同一个因子，约为 $0.77$⁠。这是指数衰减，回归可以给出合适的函数。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · f(x) = a · b<sup>x</sup> 的参数</div>
+                <div class="b-text">
+                    <p>$a = f(0)$ 是<b>初始值</b>，图象与 $y$ 轴交于 $(0, a)$⁠。$b$ 是每一步的因子：$b > 1$ 递增，$0 < b < 1$ 递减。</p>
+                    <p>$x$ 轴是<b>水平渐近线</b>。对 $f(x) = a \cdot b^x + c$⁠，渐近线是直线 $y = c$⁠。$b^x$ 和 $\left(\tfrac1b\right)^x$ 的图象关于 $y$ 轴对称。</p>
+                    <p>经过两点 $(x_1, y_1)$ 和 $(x_2, y_2)$⁠：$b^{x_2 - x_1} = \tfrac{y_2}{y_1}$⁠，然后 $a = \tfrac{y_1}{b^{x_1}}$⁠。</p>
+                    <p>用图形计算器（GTR）或 CAS 作<b>指数回归</b>：它找出 $a$ 和 $b$⁠，使曲线尽可能好地拟合所有测量值。先检验：商大致是常数吗？</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <div class="b-box b-widget" style="margin:0 0 12px; padding:10px">
+                <div data-widget="graph" data-fns='["2^x","0.5^x","3*2^x"]' data-labels='["2ˣ","0.5ˣ","3·2ˣ"]' data-lat="[1.75,-2.6,0.55]" data-x="-3.5,3.5" data-y="-0.5,7" data-h="200" data-aria="2 的 x 次方、0.5 的 x 次方和 3 乘 2 的 x 次方的图象"></div>
+            </div>
+            <p class="b-note"><b>模型的局限：</b>回归描述的是测量值。远远超出测量值的范围（外推）时，它可能会错得很离谱。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 回归</div>
+        <p class="b-help" style="margin:0 0 12px">选择“冷却”或“世界人口”，比较不同的模型。测量点可以拖动。</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 经过两点</div>
+            <div class="b-text"><p>$f(x) = a \cdot b^x$ 的图象经过 $P(1, 6)$ 和 $Q(3, 24)$⁠。求 $a$ 和 $b$⁠。</p></div>
+            <div class="b-sol"><p>解：$\tfrac{a \cdot b^3}{a \cdot b^1} = b^2 = \tfrac{24}{6} = 4$⁠，所以 $b = 2$（底数为正）。$a = \tfrac{6}{2} = 3$⁠。</p>
+                <p><span class="b-res">$f(x) = 3 \times 2^x$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 用 GTR 研究茶</div>
+            <div class="b-text"><p>每隔 5 分钟测得的与室温（20 °C）的温差：70，55，42，33，25，19，15 度。茶什么时候是 60 °C？</p></div>
+            <div class="b-sol"><p>解：指数回归：$\Delta T(t) \approx 70.7 \times 0.949^t$⁠，所以 $T(t) \approx 20 + 70.7 \times 0.949^t$⁠。</p>
+                <p>60 °C 意味着 $\Delta T = 40$⁠。试算或看图象：<span class="b-res">大约 11 分钟后</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出图象与 $y$ 轴的交点和渐近线。图象是上升还是下降？a) $2^x$ &nbsp; b) $0.5^x$ &nbsp; c) $3 \times 2^x$ &nbsp; d) $2^x - 1$</p></div>
+            <div class="b-sol"><p>a) $(0, 1)$⁠，$y = 0$⁠，上升 &nbsp; b) $(0, 1)$⁠，$y = 0$⁠，下降 &nbsp; c) $(0, 3)$⁠，$y = 0$⁠，上升 &nbsp; d) $(0, 0)$⁠，$y = -1$⁠，上升</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个指数函数的图象经过 $(0, 5)$ 和 $(1, 15)$⁠。这个函数是什么？</p></div>
+            <div class="b-sol"><p>$a = 5$⁠，$b = \tfrac{15}{5} = 3$⁠：$f(x) = 5 \times 3^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求经过下列两点的 $f(x) = a \cdot b^x$⁠：a) $(2, 12)$ 和 $(4, 48)$ &nbsp; b) $(1, 80)$ 和 $(3, 20)$⁠。</p></div>
+            <div class="b-sol"><p>a) $b^2 = 4$⁠，$b = 2$⁠，$a = \tfrac{12}{4} = 3$⁠：$f(x) = 3 \times 2^x$ &nbsp; b) $b^2 = \tfrac14$⁠，$b = 0.5$⁠，$a = 160$⁠：$f(x) = 160 \times 0.5^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个 App 在最初几个月分别有 12、18、27、41、61 和 91 千名用户。用商检验指数增长是否合适，并用 GTR 求一个回归函数。</p></div>
+            <div class="b-sol"><p>商：$1.5$⁠，$1.5$⁠，$1.52$⁠，$1.49$⁠，$1.49$⁠，几乎是常数。回归：$f(t) \approx 12.0 \times 1.50^t$（$t$ 为从上线起的月数，单位：千）。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>对 1950 年到 2020 年世界人口的指数回归（小工具中的“世界人口”）预测 2050 年约为 137 亿。与联合国约 97 亿的预测比较，并说出差别的原因。</p></div>
+            <div class="b-sol"><p>回归让每年约 1.7% 的增长原封不动地继续下去。实际上，从 20 世纪 60 年代起增长率一直在下降（每个妇女生育的孩子更少了）。从长远看，有限增长模型或逻辑斯谛模型更合适。<b>外推是有风险的。</b></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">$f(x) = a \cdot b^x$ 经过 $(0, 5)$ 和 $(1, 15)$⁠。$b$ 是多少？</p><div class="b-sol"><p>$b = \tfrac{15}{5} = 3$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="f(3) ="><p class="b-q-text">对 $f(x) = 160 \times 0.5^x$ 计算 $f(3)$⁠。</p><div class="b-sol"><p>$160 \times \tfrac18 = 20$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = 2^x + 3$ 的水平渐近线是哪一条？</p><div class="b-mc"><button>$y = 0$</button><button>$y = 2$</button><button>$y = 3$</button></div><div class="b-sol"><p>整个图象向上平移了 3 个单位。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>碳-14 的半衰期是 5730 年。11 460 年后和 17 190 年后，原来的碳-14 还剩百分之几？</p></div>
+            <div class="b-sol"><p>两个半衰期：25%。三个半衰期：12.5%。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与 9 年级联系：</b>用幂的运算法则证明 $0.5^x = 2^{-x}$⁠。由此关于 $2^x$ 和 $0.5^x$ 的图象可以得出什么？</p></div>
+            <div class="b-sol"><p>$0.5^x = \left(2^{-1}\right)^x = 2^{-x}$⁠。把 $2^x$ 的图象中的 $x$ 换成 $-x$⁠，就得到 $0.5^x$ 的图象：关于 $y$ 轴对称。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一款新手机游戏在西班牙的小城 Altea 最多能吸引 20 000 人。开始时没有人玩，每周有尚未加入者中的 30% 加入。计算前三周。几周后至少有 90% 的人在玩？</p></div>
+            <div class="b-sol"><p>6000，10 200，13 140。$B_n = 20\,000 - 20\,000 \times 0.7^n$⁠。90% 意味着 $0.7^n \leq 0.1$⁠：$0.7^6 \approx 0.118$⁠，$0.7^7 \approx 0.082$⁠，所以 <span class="b-res">7 周后</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在一所有 800 名学生的学校里流传一则谣言：开始时有 10 人知道，用 $k = 0.0008$ 的逻辑斯谛模型。列一张表（电子表格：<code>=B2+0.0008*B2*(800-B2)</code>）。从第几天起超过一半的人知道？</p></div>
+            <div class="b-sol"><p>16.32 · 26.55 · 42.98 · 69.01 · 109.37 · 169.79 · 255.40 · 366.67 · 493.78 …… <span class="b-res">第 9 天</span>约有 494 人，即超过 400 人。此后人数增长得越来越慢，趋向 800。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：增长的极限" data-toc-k="X" data-toc-short="极限">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">可持续发展</span></div>
+    <h2>增长的极限</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1972 年，受罗马俱乐部委托出版了一份在全世界引起讨论的报告：《增长的极限》。麻省理工学院以德内拉·梅多斯和丹尼斯·梅多斯为首的团队，用一个计算机模型推算了人口、工业生产、粮食、原材料和环境污染是怎样共同增长的。</p>
+            <p>报告的核心论断是数学：在一个有限的世界里，指数增长会碰到界限，而且是<b>突然地</b>碰到。书中用练习 5 中的睡莲来解释：等到池塘被盖住一半才行动的人，只剩下一天时间了。增长之后是平稳地过渡为有限增长，还是冲过界限而崩溃，取决于人们多早开始采取对策。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Donella H. Meadows, Dennis L. Meadows, Jørgen Randers, William W. Behrens III：“The Limits to Growth”，Universe Books，纽约，1972 年。德文版：“Die Grenzen des Wachstums. Bericht des Club of Rome zur Lage der Menschheit”，Deutsche Verlags-Anstalt，斯图加特，1972 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>线性与指数</h4><p>线性：差相等，$B_{n+1} = B_n + d$⁠。指数：商相等，$B_{n+1} = q \cdot B_n$⁠。</p></div>
+        <div><p>5，8，11，14：$d = 3$ · 2，6，18，54：$q = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>有限与逻辑斯谛</h4><p>与上限 $S$ 的差不断缩小：$B_{n+1} = B_n + k(S - B_n)$⁠。逻辑斯谛：$B_{n+1} = B_n + k B_n (S - B_n)$⁠。</p></div>
+        <div><p>$B_n = 22 - 16 \times 0.85^n$⁠：饮料的温度趋近 22 °C</p></div></div>
+    <div class="b-rueck"><div><h4>通项公式</h4><p>$B(t) = B_0 \cdot q^t$⁠，$q = 1 \pm \tfrac{p}{100}$⁠。半衰期和倍增时间是常数。</p></div>
+        <div><p>$48\,000 \times 1.015^{10} \approx 55\,706$</p></div></div>
+    <div class="b-rueck"><div><h4>参数</h4><p>$f(x) = a \cdot b^x$⁠：$a = f(0)$⁠，$b$ 为每一步的因子，渐近线 $y = 0$（加 $c$ 时：$y = c$⁠）。</p></div>
+        <div><p>经过 $(1, 6)$ 和 $(3, 24)$⁠：$f(x) = 3 \times 2^x$</p></div></div>
+    <div class="b-rueck"><div><h4>回归</h4><p>先检验商，再用 GTR 拟合。外推时要小心。</p></div>
+        <div><p>茶：$\Delta T(t) \approx 70.7 \times 0.949^t$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="1,07" data-ph="q ="><p class="b-q-text">增加 7% 对应的增长因子是多少？</p><div class="b-sol"><p>$1 + 0.07 = 1.07$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="mg"><p class="b-q-text">120 mg，半衰期 8 天。24 天后还剩多少？</p><div class="b-sol"><p>三个半衰期：$120 \times \tfrac18 = 15$ mg</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">哪个数列按指数变化？</p><div class="b-mc"><button>100，90，81，72.9</button><button>5，8，11，14</button><button>1，4，9，16</button></div><div class="b-sol"><p>商是常数 $0.9$（指数减少）。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用辅助工具</div>
+            <div class="b-q" data-ans="308,70" data-tol="0.01" data-ph="欧元"><p class="b-q-text">900 欧元每年贬值 30%。3 年后是多少欧元？</p><div class="b-sol"><p>$900 \times 0.7^3 = 308.70$ 欧元</p></div></div>
+            <div class="b-q" data-ans="738" data-tol="1" data-ph="条鱼"><p class="b-q-text">$B_n = 1000 - 800 \times 0.8^n$⁠。5 年后有多少条鱼（取整）？</p><div class="b-sol"><p>$1000 - 800 \times 0.32768 \approx 738$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="百分数"><p class="b-q-text">2000 欧元按复利在 5 年内变成 2433.31 欧元。每年的利率是百分之几？</p><div class="b-sol"><p>$\sqrt[5]{1.2167} \approx 1.04$⁠：4%</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">指数与增长</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">传染模拟</span><span class="b-lab-what">传播直到上限</span></span></a>
+        <a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">斐波那契实验室</span><span class="b-lab-what">有机增长、黄金分割</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 10 年级 · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-zh/exponential.js"></script>
+</body>
+</html>
