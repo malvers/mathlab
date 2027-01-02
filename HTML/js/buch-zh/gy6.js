@@ -107,7 +107,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Zahl → Teiler': '数 → 因数', 'Zahl → Doppeltes': '数 → 2 倍', 'Zahl → Rest bei : 3': '数 → 除以 3 的余数',
         'Lena Berg': 'Lena Berg', 'Tom Klein': 'Tom Klein', 'Lena Roth': 'Lena Roth', 'Max Vogel': 'Max Vogel', 'Lena': 'Lena', 'Max': 'Max', 'Tom': 'Tom',
         'Platz 1': '座位 1', 'Platz 2': '座位 2', 'Platz 3': '座位 3', 'Platz 4': '座位 4',
-        'Würfel': '骰子', 'Zahl': '反面', 'Grün': '绿',
+        'Würfel': '骰子', 'Grün': '绿',
         'Kerze': '蜡烛', 'Temperatur': '温度', 'Fahrradverleih': '自行车出租',
         'Zeit in h': '时间/h', 'Höhe in cm': '高度/cm', 'Uhrzeit': '时刻', 'Temperatur in °C': '温度（°C）',
         'Leihzeit in h': '租用时间/h', 'Preis in €': '价格/欧元',
@@ -278,6 +278,11 @@ window.BuchZH && BuchZH.add('gy6', {
         // a repeating decimal in TeX (bruchbild6: 83{,}\overline{3}\,\%): the decimal point of Chinese schools
         [/(\d)\{,\}(\d*\\overline\{)/g, '$1.$2'],
         // book zh-15 mathe6-zh:
+        // zufall6 on pages that also load gy5: its word 'Zahl' → 数 parks the coin side "Zahl" before the zh-16 rule below runs, so the
+        // coin side 反面 is tied to the place of the placeholder: the last of the two rows of the coin table, the second bar label
+        // of the coin chart (x 235; the dice labels are digits, the wheel has three bars at other places)
+        [/(<table class="b-table g-tab g6-tab"><tr>(?:<th>[^<]*<\/th>){4}<\/tr><tr><td>[^<]*<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><tr><td>)(?:Zahl|\u0003\d+\u0004)(<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><\/table>)/g, '$1反面$2'],
+        [/(<text class="d-num" x="235" y="210" text-anchor="middle">)(?:Zahl|\u0003\d+\u0004)(<\/text>)/g, '$1反面$2'],
         // bruchbild6: the picture's name and the sentence for zero parts
         [/Bild des Bruches (\d+) durch (\d+)/g, '分数 $1/$2 的图形'],
         [/Null Teile von (\d+) sind nichts: \$0\$\./g, '$1 份中的零份就是没有：$$0$$。'],
