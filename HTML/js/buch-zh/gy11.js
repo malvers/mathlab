@@ -19,6 +19,9 @@ window.BuchZH && BuchZH.add('gy11', {
         '(2,2) · (2,2)': '(2, 2) · (2, 2)', '(2,3) · (3,1)': '(2, 3) · (3, 1)', '(2,3) · (3,2)': '(2, 3) · (3, 2)', '(3,3) · (3,1)': '(3, 3) · (3, 1)',
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': '一个图形用旋转矩阵绕原点旋转',
         'Drehwinkel $\\varphi$': '旋转角 $\\varphi$',
+        // book zh-9 mathegy11-zh:
+        // matrixprodukt, drehmatrix (lb2): as zh-5 above; newton (wb2): Newton-Verfahren = 牛顿法, Startwert = 初始值
+        'Nächster Schritt': '下一步',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -36,6 +39,16 @@ window.BuchZH && BuchZH.add('gy11', {
         [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', '一般来说，矩阵乘法不满足交换律。'],
         // drehmatrix (lb7-2)
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · 绕原点按逆时针方向旋转。'],
+        // book zh-9 mathegy11-zh:
+        // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', '封面图：逐渐接近一条切线的割线、牛顿法中通向零点的切线、一个被直线穿过的平面，以及一个二项分布的条形'],
+        // newton (wb2)
+        ['Newton-Verfahren: Tangenten führen zur Nullstelle', '牛顿法：切线引向零点'],
+        ["$ und $f'(x) = ", "$，$f'(x) = "],
+        ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
+            "$。迭代公式：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。用 $x$ 轴上的白点移动初始值。"],
+        // newton: the pieces of the sentence at f'(x) = 0 as the source writes them (the whole sentence is a rule below)
+        ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
@@ -49,5 +62,10 @@ window.BuchZH && BuchZH.add('gy11', {
         (m, a, b, c, d, e, f) => '<p style="margin:0 0 6px">型：$(' + a + ', ' + b + ') \\cdot (' + c + ', ' + d + ') = (' + e + ', ' + f + ')$ · 点击结果中的一个位置。</p>'],
         [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g, (m, i, p, j, q) => '<p style="margin:0">$' + p + '$ 的第 ' + i + ' 行乘 $' + q + '$ 的第 ' + j + ' 列：'],
         [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ 是 $(' + a + ', ' + b + ')$ 型的，完全是另一回事。'],
+        // book zh-9 mathegy11-zh:
+        // newton (wb2): "Bei $x_{3}$ ist $f'(x) = 0$: …", "Die Folge läuft weg: …" (the full stop may already be 。)
+        [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab[.。]/g,
+            (m, n) => "在 $x_{" + n + "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
+        [/Die Folge läuft weg: anderer Startwert[.。]/g, '数列越跑越远：换一个初始值。'],
     ]
 });
