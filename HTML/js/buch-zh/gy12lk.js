@@ -29,6 +29,15 @@ window.BuchZH && BuchZH.add('gy12lk', {
         // integralfunktion (lb3-2): Integralfunktion = 积分函数, untere Grenze = 积分下限
         'Welche Funktion?': '哪个函数？', 'untere Grenze $a$': '积分下限 $a$', 'Graph von f mit der Fläche von a bis x': 'f 的图象以及从 a 到 x 的面积',
         'Graph der Integralfunktion mit Tangente': '积分函数的图象及其切线',
+        // book zh-23 mathegy12lk-zh:
+        'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
+            '封面图：一个由圆片组成的旋转体、钟形曲线下的二项分布直方图、两条异面直线及其最短的连接线段',
+        // simpson (wb5): Keplersche Fassregel = 开普勒酒桶公式, Simpsonregel = 辛普森公式, Abbruchregel = 终止准则
+        'Anzahl der Streifen $n$ (gerade)': '分割条数 $n$（偶数）', 'Graph mit Parabelbögen über je zwei Streifen': '图象，每两个窄条上方有一段抛物线弧',
+        'Trapez': '梯形', 'Simpson': '辛普森',
+        // uneigentlich (lb9-2): unbegrenzte Fläche = 无界区域的面积, Grenze = 积分限, Grenzwert = 极限
+        'Grenze': '积分限', 'obere Grenze $b$': '积分上限 $b$',
+        'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': '曲线下方直到一个可移动积分限的面积',
     },
     phrase: [
         // book zh-5 mathe13lk-zh:
@@ -57,6 +66,16 @@ window.BuchZH && BuchZH.add('gy12lk', {
         [' (x links von a: das Integral zählt rückwärts)', '（x 在 a 的左边：积分反向计算）'],
         ['Die pinke Tangente an $I$ hat die Steigung $', '$I$ 的图象上那条粉色切线的斜率为 $'], ['$, und das ist genau $f(', '$，正好等于 $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$。这就是基本定理：$I_a\'(x) = f(x)$。'],
+        // book zh-23 mathegy12lk-zh:
+        // simpson (wb5)
+        ['Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', '终止准则“两个辛普森值相差小于 $10^{-6}$”：'],
+        ['erst sehr spät erfüllt.', '很晚才满足。'], ['erst sehr spät erfüllt。', '很晚才满足。'],
+        // uneigentlich (lb9-2)
+        [' (die Grenze liegt weit rechts außerhalb des Bildes)', '（积分限在图的右边很远处，不在图中）'], ['Grenzwert: $', '极限：$'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', '：尽管图象越来越靠近坐标轴，面积却是无限的。'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', '：这块无界区域的面积是有限的。'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert。', '：尽管图象越来越靠近坐标轴，面积却是无限的。'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt。', '：这块无界区域的面积是有限的。'],
     ],
     rule: [
         // book zh-5 mathe13lk-zh:
@@ -71,5 +90,11 @@ window.BuchZH && BuchZH.add('gy12lk', {
         [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$[.。]/g, '。两条直线<b>异面</b>；最短的连接线段（粉色）连接 $$F($1)$$ 和 $$G($2)$$。'],
         // integralfunktion: "An der Stelle $x = 2$: "
         [/An der Stelle \$x = ([^$]*)\$: /g, '在 $$x = $1$$ 处：'],
+        // book zh-23 mathegy12lk-zh:
+        // simpson (wb5): "Simpson mit $n = 4$: ", the error ratios and the stopping rule in Chinese word order
+        [/[.。] Simpson mit \$n = (\d+)\$: /g, '。辛普森公式（$$n = $1$$）：'],
+        [/Doppelt so viele Streifen: Trapezfehler etwa durch \$([^$]*)\$, Simpsonfehler etwa durch \$([^$]*)\$ geteilt[.。] /g,
+        '窄条数加倍：梯形法的误差大约除以 $$$1$$，辛普森公式的误差大约除以 $$$2$$。'],
+        [/erfüllt ab \$n = (\d+)\$[.。]/g, '从 $$n = $1$$ 起满足。'],
     ]
 });

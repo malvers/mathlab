@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 12 LK · 第 6 章 · 服从正态分布的随机变量 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="高斯钟形曲线、密度函数与分布函数、期望与标准差、σ 原则、棣莫弗–拉普拉斯定理。第 6 章，互动教科书《数学 · Gymnasium 12 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 6 章 · 学习领域 6</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 6 章 · 学习领域 6 · 11月</p>
+            <h1>服从正态分布的随机变量</h1>
+            <p class="b-hero-lead">瓶子的灌装量、身高、测量误差、抛一千次硬币时正面朝上的次数：同一种形状一再出现，这就是<b>高斯钟形曲线</b>。你将学会把概率作为<b>密度函数下方的面积</b>来计算，使用分布函数 $\Phi$ 和 <b>$\sigma$ 原则</b>，并理解为什么 $n$ 很大时每个二项分布都会贴近这条曲线。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">3 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-x*x/2)/sqrt(2*PI)", "exp(-(x-1)*(x-1)/8)/(2*sqrt(2*PI))"]' data-labels='["φ", "σ = 2"]' data-lat="[0.6, 3.4]" data-x="-4,5" data-y="-0.05,0.48" data-h="240" data-yl="φ" data-aria="两条钟形曲线：标准正态分布的曲线，以及一条期望为 1、标准差为 2 的更宽更平的曲线"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用密度函数描述<b>连续型随机变量</b>：概率就是面积</li>
+                <li>认识<b>高斯钟形曲线</b> $\varphi_{\mu, \sigma}$⁠，说明 $\mu$ 和 $\sigma$ 的影响，也借助导数来说明</li>
+                <li>用<b>分布函数</b>和<b>标准化</b>计算概率和界限，运用 $\sigma$ 原则</li>
+                <li>用<b>棣莫弗–拉普拉斯定理</b>以正态分布近似二项分布，并评价近似的好坏</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="30" data-ph="μ ="><p class="b-q-text">$X \sim B(100, 0.3)$ 的期望是多少？</p><div class="b-sol"><p>$\mu = n \cdot p$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="σ ="><p class="b-q-text">$X \sim B(100, 0.5)$ 的标准差是多少？</p><div class="b-sol"><p>$\sqrt{100 \times 0.5 \times 0.5}$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="值"><p class="b-q-text">计算 $\int_0^1 2x\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\left[x^2\right]_0^1$</p></div></div>
+            <div class="b-q" data-ans="0,2" data-ph="值"><p class="b-q-text">$P(X \le 3) = 0.8$⁠，求 $P(X > 3)$⁠。</p><div class="b-sol"><p>对立事件</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">正好 180 厘米</div>
+            <div class="b-text"><p>随机选一个人，他的身高<b>恰好</b>是 $180$ cm，也就是 $180.000\ldots$ cm 的概率有多大？</p>
+                <ul><li>与“在 $179.5$ cm 和 $180.5$ cm 之间”以及“在 $179.95$ cm 和 $180.05$ cm 之间”比较。</li><li>区间越来越窄时，还剩下什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">灌装机</div>
+            <div class="b-text"><p>一台灌装机往瓶子里灌装，平均每瓶 $500$ ml，灌装量的标准差为 $\sigma = 4$ ml。瓶子上标的是 $495$ ml。</p>
+                <ul><li>估计一下：百分之几的瓶子装得更少？</li><li>平均值要提高多少，才能使这个比例只有 $1\%$⁠？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">高尔顿板</div>
+            <div class="b-text"><p>小球穿过一排排钉子落下，在每颗钉子处随机地向左或向右弹开。</p>
+                <ul><li>小球落入的各个格子服从什么分布？</li><li>钉子的排数越来越多时，形状会怎样变化？</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">小球、钉子与钟形</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="密度与钟形曲线" data-toc-k="1" data-toc-short="1 密度">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>连续型随机变量与钟形曲线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>身高可以取一个区间内的任何值，而不只是整厘米。这样的<b>连续型随机变量</b>取每一个单独的值的概率都是 $0$⁠。有意义的只是区间。一个分组越来越细、以柱的面积表示概率的直方图，会越来越接近一条曲线：<b>密度函数</b>。</p></div></div>
+            <div class="b-text"><p>对于密度，概率是<b>面积</b>，而不是函数值。因此图象下方的总面积必须是 $1$⁠。最重要的密度是高斯钟形曲线。它的最高点在期望 $\mu$ 处，拐点恰好在其左右各一个标准差处。$\sigma$ 大，钟形就宽而平，因为面积始终是 $1$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 密度函数与正态分布</div>
+                <div class="b-text">
+                    <p><b>密度函数</b> $f$ 满足 $f(x) \ge 0$ 和 $\displaystyle\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = 1$⁠。对随机变量 $X$⁠，$P(a \le X \le b) = \displaystyle\int_a^b f(x)\,\mathrm{d}x$⁠。</p>
+                    <p>如果 $\varphi_{\mu, \sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$ 是 $X$ 的密度函数，就说 $X$ <b>服从参数为 $\mu$ 和 $\sigma > 0$ 的正态分布</b>，记作 $X \sim N(\mu, \sigma^2)$⁠。</p>
+                    <p>这时 $E(X) = \mu$⁠，$D(X) = \sigma^2$⁠。图象关于 $x = \mu$ 对称，在那里取得最大值，在 $\mu \pm \sigma$ 处有拐点。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>用 $\le$ 还是 $\lt$⁠？</b>对连续型随机变量来说没有区别，因为 $P(X = a) = 0$⁠。对二项分布来说区别就大了。</p>
+            <p class="b-note"><b>标准正态分布：</b>$\mu = 0$⁠，$\sigma = 1$⁠。它的密度函数简记为 $\varphi$⁠，分布函数记为 $\Phi$⁠。</p>
+            <p class="b-note"><b>在 CAS 上：</b>密度用 <i>normPdf(x, μ, σ)</i>，$P(a \le X \le b)$ 用 <i>normCdf(a, b, μ, σ)</i>。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 钟形曲线</div>
+        <p class="b-help" style="margin:0 0 12px">改变 $\mu$ 和 $\sigma$⁠，观察位置、高度和宽度。黄色的面积就是概率。切换到“$\sigma$ 原则”，可以看到三个区间。</p>
+        <div data-widget="normalverteilung" data-mu="0" data-sigma="1" data-xr="-4,4" data-a="-1" data-b="1"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 证明拐点</div>
+            <div class="b-text"><p>证明 $\varphi(x) = \tfrac{1}{\sqrt{2\pi}}\,\mathrm{e}^{-x^2/2}$ 在 $x = \pm 1$ 处有拐点。</p></div>
+            <div class="b-sol"><p>解：链式法则：$\varphi'(x) = -x\,\varphi(x)$⁠。积的求导法则：$\varphi''(x) = -\varphi(x) - x\,\varphi'(x) = (x^2 - 1)\,\varphi(x)$⁠。</p>
+                <p>因为 $\varphi(x) > 0$⁠，所以 $\varphi''(x) = 0$ 当且仅当 $x = \pm 1$⁠，并且 $x^2 - 1$ 在那里变号： <span class="b-res">拐点在 $\pm 1 = \mu \pm \sigma$ 处</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 概率就是面积</div>
+            <div class="b-text"><p>$X \sim N(0, 1)$⁠。求 $P(-1 \le X \le 1)$ 和 $P(X > 2)$⁠。</p></div>
+            <div class="b-sol"><p>解：$P(-1 \le X \le 1) = \int_{-1}^{1} \varphi(x)\,\mathrm{d}x \approx 0.6827$（CAS）。没有封闭形式的原函数，所以用 $\Phi$ 或 CAS 来计算。</p>
+                <p>$P(X > 2) = 1 - \Phi(2) \approx 1 - 0.9772 = $ <span class="b-res">$0.0228$</span>，也就是 $2\%$ 多一点。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $X \sim N(170, 8^2)$（身高，单位 cm），写出密度函数最高点和拐点的位置。最高点有多高？</p></div>
+            <div class="b-sol"><p>最高点在 $x = 170$ 处，拐点在 $162$ 和 $178$ 处。高度为 $\varphi_{170, 8}(170) = \tfrac{1}{8\sqrt{2\pi}} \approx 0.0499$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>两条钟形曲线的期望相同，其中一条宽一倍。它们的最高点有什么关系？用面积说明理由。</p></div>
+            <div class="b-sol"><p>$\sigma$ 加倍，系数 $\tfrac{1}{\sigma\sqrt{2\pi}}$ 就减半：最高点的高度减为一半。两块面积都是 $1$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>检验 $f(x) = \tfrac{3}{4}(1 - x^2)$（$-1 \le x \le 1$⁠，其余为 $0$⁠）是否是一个密度函数，并计算 $P(X \ge 0.5)$⁠。</p></div>
+            <div class="b-sol"><p>$f \ge 0$ 且 $\int_{-1}^{1} \tfrac34(1 - x^2)\,\mathrm{d}x = \tfrac34 \times \tfrac43 = 1$⁠：是。$P(X \ge 0.5) = \tfrac34\left[x - \tfrac13 x^3\right]_{0.5}^{1} = \tfrac34\left(\tfrac23 - \tfrac{11}{24}\right) = \tfrac{5}{32} \approx 0.156$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一般地证明：$\varphi_{\mu, \sigma}$ 的拐点在 $\mu \pm \sigma$ 处。</p></div>
+            <div class="b-hint"><p>写成 $\varphi_{\mu, \sigma}(x) = c \cdot \mathrm{e}^{-u^2/2}$⁠，其中 $u = \tfrac{x - \mu}{\sigma}$⁠。</p></div>
+            <div class="b-sol"><p>$\varphi' = -\tfrac{x - \mu}{\sigma^2}\varphi$⁠，$\varphi'' = \left(\tfrac{(x - \mu)^2}{\sigma^4} - \tfrac{1}{\sigma^2}\right)\varphi = 0 \iff (x - \mu)^2 = \sigma^2 \iff x = \mu \pm \sigma$⁠，并且变号。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在一个红绿灯前的等待时间 $T$（单位 min）的密度函数为 $f(t) = \tfrac12$⁠，$0 \le t \le 2$⁠。计算 $E(T) = \int t\,f(t)\,\mathrm{d}t$ 和 $D(T) = \int (t - \mu)^2 f(t)\,\mathrm{d}t$⁠。</p></div>
+            <div class="b-sol"><p>$E(T) = \int_0^2 \tfrac t2\,\mathrm{d}t = 1$⁠。$D(T) = \int_0^2 \tfrac12 (t - 1)^2\,\mathrm{d}t = \tfrac12 \times \tfrac23 = \tfrac13$⁠，所以 $\sigma \approx 0.58$ min。就这样把 $E$ 和 $D$ 从求和推广到积分。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,6827" data-tol="0.001" data-ph="P"><p class="b-q-text">对 $Z \sim N(0, 1)$⁠，$P(-1 \le Z \le 1)$ 是多少？精确到小数点后四位。</p><div class="b-sol"><p>$\Phi(1) - \Phi(-1)$</p></div></div>
+        <div class="b-q" data-ans="178" data-ph="x ="><p class="b-q-text">$X \sim N(170, 8^2)$⁠：密度函数右边的拐点在哪里？</p><div class="b-sol"><p>$\mu + \sigma$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">对连续型随机变量 $X$⁠，$P(X = 3)$……</p><div class="b-mc"><button>等于 $f(3)$⁠。</button><button>等于 $0$⁠。</button><button>没有定义。</button></div><div class="b-sol"><p>一个点没有面积。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="分布函数与 σ 原则" data-toc-k="2" data-toc-short="2 Φ 与 σ">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>分布函数、标准化与 $\sigma$ 原则</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>灌装机：$X \sim N(500, 4^2)$⁠。有多少瓶少于 $492$ ml？$492$ 恰好比 $\mu$ 小两个标准差。对标准正态分布，已知 $P(Z \le -2) \approx 0.0228$⁠。所以是 $2\%$ 多一点，完全不用重新计算，只需换算成<b>标准差</b>的倍数。</p></div></div>
+            <div class="b-text"><p>这就是<b>标准化</b>的思想：每个正态分布都是平移并伸缩后的标准正态分布。用 $z = \tfrac{x - \mu}{\sigma}$ 来数一数 $x$ 离期望有几个标准差。这样一个函数 $\Phi$ 就够所有正态分布用了。反过来，如果给定了概率，也可以求出界限、平均值和标准差。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 分布函数与标准化</div>
+                <div class="b-text">
+                    <p>$F(x) = P(X \le x) = \displaystyle\int_{-\infty}^{x} \varphi_{\mu, \sigma}(t)\,\mathrm{d}t = \Phi\!\left(\dfrac{x - \mu}{\sigma}\right)$</p>
+                    <p>$P(a \le X \le b) = \Phi\!\left(\tfrac{b - \mu}{\sigma}\right) - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $P(X \ge a) = 1 - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $\Phi(-z) = 1 - \Phi(z)$</p>
+                    <p><b>$\sigma$ 原则：</b>$[\mu - \sigma, \mu + \sigma]$ 内占 $68.3\%$⁠，$\mu \pm 2\sigma$ 内占 $95.4\%$⁠，$\mu \pm 3\sigma$ 内占 $99.7\%$⁠。反过来：$90\%$ 在 $\mu \pm 1.64\sigma$ 内，$95\%$ 在 $\mu \pm 1.96\sigma$ 内，$99\%$ 在 $\mu \pm 2.58\sigma$ 内。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>倒过来算：</b>如果给定了概率，就用 CAS 上的 <i>invNorm</i> 找出相应的 $z$⁠：$\Phi(z) = 0.95$ 得 $z \approx 1.645$⁠。</p>
+            <p class="b-note"><b>草图：</b>画出钟形，标出 $\mu$⁠，把所求的面积涂上阴影。这样马上就能看出要用 $\Phi$⁠、$1 - \Phi$ 还是一个差。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 灌装机</div>
+        <p class="b-help" style="margin:0 0 12px">用 $\Phi$ 代替面积来计算：切换到“分布函数”。所求的概率就是图象在那里的高度差。</p>
+        <div data-widget="normalverteilung" data-mu="500" data-sigma="4" data-xr="480,520" data-unit="ml" data-a="495" data-b="505"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 在两个界限之间</div>
+            <div class="b-text"><p>$X \sim N(500, 4^2)$⁠。有多少瓶装有 $495$ ml 到 $505$ ml？</p></div>
+            <div class="b-sol"><p>$z_1 = \tfrac{495 - 500}{4} = -1.25$⁠，$z_2 = 1.25$⁠。$P = \Phi(1.25) - \Phi(-1.25) = 2\,\Phi(1.25) - 1 \approx 2 \times 0.8944 - 1$⁠：<span class="b-res">$\approx 0.789$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 限制标准差</div>
+            <div class="b-text"><p>最多只允许 $1\%$ 的瓶子少于 $490$ ml（$\mu = 500$⁠）。$\sigma$ 最大可以是多少？</p></div>
+            <div class="b-sol"><p>解：$\Phi\!\left(\tfrac{490 - 500}{\sigma}\right) \le 0.01$⁠。$z \approx -2.326$ 时 $\Phi(z) = 0.01$⁠。所以 $-\tfrac{10}{\sigma} \le -2.326$⁠：<span class="b-res">$\sigma \le \tfrac{10}{2.326} \approx 4.30$ ml</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>设年轻男性的身高服从 $N(180, 7^2)$（单位：cm）。计算身高超过 $190$ cm 的比例，以及在 $170$ cm 和 $185$ cm 之间的比例。</p></div>
+            <div class="b-sol"><p>$1 - \Phi\!\left(\tfrac{10}{7}\right) \approx 1 - 0.9234 = 0.077$⁠。$\Phi\!\left(\tfrac57\right) - \Phi\!\left(-\tfrac{10}{7}\right) \approx 0.7625 - 0.0766 = 0.686$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用 $\sigma$ 原则，不经计算给出：大约 $95\%$ 的灌装量落在以 $500$ ml 为中心的哪个区间内（$\sigma = 4$⁠）？</p></div>
+            <div class="b-sol"><p>$500 \pm 1.96 \times 4$⁠，也就是约 $[492.2, 507.8]$ ml。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$95\%$ 的瓶子都超过的灌装量是多少（$\mu = 500$⁠，$\sigma = 4$⁠）？</p></div>
+            <div class="b-sol"><p>求满足 $P(X \le x) = 0.05$ 的 $x$⁠：$z \approx -1.645$⁠，$x = 500 - 1.645 \times 4 \approx 493.4$ ml。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>灌装机（$\sigma = 4$⁠）的平均值要设定为多少，才能使只有 $1\%$ 的瓶子少于 $495$ ml？</p></div>
+            <div class="b-sol"><p>$\tfrac{495 - \mu}{4} = -2.326$⁠，所以 $\mu = 495 + 9.31 \approx 504.3$ ml。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一次考试的分数近似服从正态分布。$15\%$ 的考生得分超过 $80$ 分，$10\%$ 的考生低于 $40$ 分。求 $\mu$ 和 $\sigma$⁠。</p></div>
+            <div class="b-hint"><p>两个条件给出两个方程：$\tfrac{80 - \mu}{\sigma} = z_1$ 和 $\tfrac{40 - \mu}{\sigma} = z_2$⁠。</p></div>
+            <div class="b-sol"><p>$\Phi(z_1) = 0.85$⁠：$z_1 \approx 1.036$⁠。$\Phi(z_2) = 0.10$⁠：$z_2 \approx -1.282$⁠。$80 - \mu = 1.036\sigma$⁠，$40 - \mu = -1.282\sigma$⁠。两式相减：$40 = 2.318\sigma$⁠，所以 <span class="b-res">$\sigma \approx 17.3$⁠，$\mu \approx 62.1$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,0228" data-tol="0.0005" data-ph="P"><p class="b-q-text">$X \sim N(500, 4^2)$⁠：$P(X \lt 492)$ 是多少？精确到小数点后四位。</p><div class="b-sol"><p>$\Phi(-2)$</p></div></div>
+        <div class="b-q" data-ans="0,789" data-tol="0.002" data-ph="P"><p class="b-q-text">$X \sim N(500, 4^2)$⁠：$P(495 \le X \le 505)$ 是多少？精确到小数点后三位。</p><div class="b-sol"><p>$2\,\Phi(1.25) - 1$</p></div></div>
+        <div class="b-q" data-ans="4,3" data-tol="0.02" data-ph="σ ≤"><p class="b-q-text">若最多只允许 $1\%$ 的瓶子少于 $490$ ml（$\mu = 500$⁠），$\sigma$ 最大可以是多少？保留一位小数。</p><div class="b-sol"><p>$10 / 2.326$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="棣莫弗–拉普拉斯定理" data-toc-k="3" data-toc-short="3 棣莫弗">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>从二项分布到正态分布</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>抛 $1000$ 次硬币：正面朝上的次数在 $480$ 到 $520$ 之间的概率是多少？精确计算要加 $41$ 项，里面是巨大的二项式系数。但 $B(1000, 0.5)$ 的直方图看起来就像一个 $\mu = 500$⁠、$\sigma = \sqrt{250} \approx 15.8$ 的钟形。计算这个钟形曲线下方从 $479.5$ 到 $520.5$ 的面积，得到 $0.8052$⁠。精确值也是 $0.8052$⁠。</p></div></div>
+            <div class="b-text"><p>为什么是 $479.5$ 而不是 $480$⁠？直方图的每个柱都立在以它的值 $k$ 为中心、宽为 $1$ 的区间上。所以从 $480$ 到 $520$ 的柱覆盖了从 $479.5$ 到 $520.5$ 的范围。这个<b>连续性修正</b>使近似明显更好。近似的好坏取决于 $\sigma$⁠：如果 $\sigma$ 很小，或者 $p$ 接近 $0$ 或 $1$⁠，直方图就是偏斜的，对称的钟形曲线就不太吻合。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 棣莫弗–拉普拉斯定理</div>
+                <div class="b-text">
+                    <p>如果 $X \sim B(n, p)$⁠，$\mu = np$⁠，$\sigma = \sqrt{np(1 - p)}$⁠，那么当 $n$ 很大时近似地有</p>
+                    <p>$P(X \le k) \approx \Phi\!\left(\dfrac{k + 0.5 - \mu}{\sigma}\right)$ 和 $P(X = k) \approx \dfrac{1}{\sigma}\,\varphi\!\left(\dfrac{k - \mu}{\sigma}\right)$⁠。</p>
+                    <p>经验法则（<b>拉普拉斯条件</b>）：当 $\sigma > 3$ 时，这个近似可以使用。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>今天：</b>CAS 也能精确计算 $B(1000, 0.5)$⁠。这个近似仍然很重要，因为它说明了<b>为什么</b>这么多量服从正态分布：它们是许多微小的随机影响之和。</p>
+            <p class="b-note"><b>高尔顿板：</b>每个小球都经历一次伯努利试验序列。排数很多时，格子中的分布就变成钟形。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 直方图上的钟形</div>
+        <p class="b-help" style="margin:0 0 12px">增大 $n$⁠，观察各个柱怎样贴近曲线。设 $p = 0.05$⁠：$n$ 较小时直方图是偏斜的。在标准化视图中，所有直方图都落在同一条曲线上。</p>
+        <div data-widget="moivre" data-n="20" data-p="0.3"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 单个取值的概率</div>
+            <div class="b-text"><p>$X \sim B(100, 0.5)$⁠。近似计算 $P(X = 50)$⁠，并与精确值作比较。</p></div>
+            <div class="b-sol"><p>解：$\mu = 50$⁠，$\sigma = 5$⁠：$P(X = 50) \approx \tfrac15\,\varphi(0) = \tfrac{1}{5\sqrt{2\pi}} \approx 0.0798$⁠。精确值：$\mathrm{C}_{100}^{50} \cdot 0.5^{100} \approx 0.0796$⁠。<span class="b-res">偏差不到该值的 $0.3\%$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 近似变差的地方</div>
+            <div class="b-text"><p>一家航空公司为 $285$ 个座位卖出了 $300$ 张机票。每位乘客到场的概率为 $p = 0.92$⁠。座位够用的概率是多少？</p></div>
+            <div class="b-sol"><p>$\mu = 276$⁠，$\sigma \approx 4.70 > 3$⁠。近似：$\Phi\!\left(\tfrac{285.5 - 276}{4.70}\right) = \Phi(2.02) \approx 0.978$⁠。用 CAS 精确计算：$0.984$⁠。</p>
+                <p><span class="b-res">可以用，但不够精确</span>：$p$ 接近 $1$⁠，直方图是偏斜的。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>检验 $B(50, 0.1)$⁠、$B(200, 0.1)$ 和 $B(100, 0.5)$ 是否满足拉普拉斯条件。</p></div>
+            <div class="b-sol"><p>$\sigma = \sqrt{4.5} \approx 2.12$（不满足），$\sqrt{18} \approx 4.24$（满足），$5$（满足）。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$X \sim B(200, 0.3)$⁠。分别用和不用连续性修正近似计算 $P(X \le 50)$⁠。精确值为 $P(X \le 50) \approx 0.0695$⁠。</p></div>
+            <div class="b-sol"><p>$\mu = 60$⁠，$\sigma = \sqrt{42} \approx 6.48$⁠。用修正：$\Phi\!\left(\tfrac{50.5 - 60}{6.48}\right) = \Phi(-1.47) \approx 0.071$⁠。不用修正：$\Phi(-1.54) \approx 0.062$⁠。用修正更准。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>把一枚骰子掷 $600$ 次。以大约 $95\%$ 的概率，6 点出现的次数落在关于期望对称的哪个区间内？</p></div>
+            <div class="b-sol"><p>$\mu = 100$⁠，$\sigma = \sqrt{600 \times \tfrac16 \times \tfrac56} \approx 9.13$⁠。$100 \pm 1.96 \times 9.13$⁠：约为 $[82, 118]$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一枚硬币至少要抛多少次，才能以 $95\%$ 的概率保证正面朝上的频率与 $0.5$ 的偏差不超过 $0.01$⁠？</p></div>
+            <div class="b-hint"><p>对频率 $H = \tfrac Xn$⁠，有 $\sigma_H = \sqrt{\tfrac{p(1 - p)}{n}}$⁠。</p></div>
+            <div class="b-sol"><p>$1.96 \cdot \sqrt{\tfrac{0.25}{n}} \le 0.01 \iff \sqrt n \ge 98 \iff n \ge 9604$⁠。要达到一个百分点的精度，需要抛将近一万次，大数定律起作用得很慢。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,0798" data-tol="0.0005" data-ph="P ≈"><p class="b-q-text">$X \sim B(100, 0.5)$ 时 $P(X = 50)$ 的近似值是多少？精确到小数点后四位。</p><div class="b-sol"><p>$\tfrac{1}{5\sqrt{2\pi}}$</p></div></div>
+        <div class="b-q" data-ans="9604" data-ph="n ≥"><p class="b-q-text">以 $95\%$ 的概率使 $|H - 0.5| \le 0.01$⁠，至少要抛多少次？</p><div class="b-sol"><p>$(1.96 \times 0.5 / 0.01)^2$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪个分布满足拉普拉斯条件？</p><div class="b-mc"><button>$B(50, 0.1)$</button><button>$B(30, 0.5)$</button><button>$B(200, 0.1)$</button></div><div class="b-sol"><p>$\sigma = \sqrt{18} > 3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>某个品种的苹果平均重 $180$ g，$\sigma = 15$ g（服从正态分布）。低于 $160$ g 的苹果用来榨汁。这部分占多大比例？</p></div>
+            <div class="b-sol"><p>$\Phi\!\left(\tfrac{160 - 180}{15}\right) = \Phi(-1.33) \approx 0.091$⁠，$9\%$ 多一点。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与选修领域 W 联系：</b>用梯形公式和 $n = 6$ 个窄条计算 $\int_{-3}^{3} \varphi(x)\,\mathrm{d}x$⁠，并与 $0.9973$ 比较。</p></div>
+            <div class="b-sol"><p>在 $-3, \ldots, 3$ 处的值：$0.0044, 0.0540, 0.2420, 0.3989, 0.2420, 0.0540, 0.0044$⁠。梯形法：$1 \cdot \left(\tfrac{0.0044 + 0.0044}{2} + 0.0540 + 0.2420 + 0.3989 + 0.2420 + 0.0540\right) \approx 0.995$⁠。只用六个窄条就已经很接近了。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一台机器切割棒材，$\sigma = 0.8$ mm。公差：$200 \pm 1.5$ mm。当 $\mu = 200$ mm 时有多少废品？如果机器被调偏到 $200.5$ mm，又有多少？</p></div>
+            <div class="b-sol"><p>$\mu = 200$⁠：$1 - (\Phi(1.875) - \Phi(-1.875)) \approx 1 - 0.939 = 0.061$⁠。$\mu = 200.5$⁠：$1 - (\Phi(1.25) - \Phi(-2.5)) \approx 1 - (0.894 - 0.006) = 0.112$⁠。偏调几乎使废品率翻了一番。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一份选择题测验有 $100$ 道题，每题有 $4$ 个选项。只靠猜的人至少答对 $35$ 道题的概率是多少？用棣莫弗–拉普拉斯定理近似计算，并说明这个近似是否可用。</p></div>
+            <div class="b-sol"><p>$\mu = 25$⁠，$\sigma = \sqrt{18.75} \approx 4.33 > 3$⁠：可用。$P(X \ge 35) = 1 - P(X \le 34) \approx 1 - \Phi\!\left(\tfrac{34.5 - 25}{4.33}\right) = 1 - \Phi(2.19) \approx 0.014$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：钱包里的钟形曲线" data-toc-k="X" data-toc-short="钟形曲线">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>钱包里的钟形曲线</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1733 年 11 月 12 日，逃亡到伦敦的胡格诺派数学家亚伯拉罕·棣莫弗（1667—1754）把一本七页的拉丁文小册子分发给朋友们：<i>Approximatio ad Summam Terminorum Binomii (a + b)<sup>n</sup> in Seriem expansi</i>。在其中，他用一条今天我们称为钟形曲线的曲线来近似 $n$ 很大时二项式展开的各项，并认识到标准差是离散程度的天然度量单位。这本小册子只有两份保存了下来。1738 年，他把自己写的英文版收入了他的著作 <i>The Doctrine of Chances</i>（《机会的学说》）的第二版。</p>
+            <p>但这条曲线却以另一个人的名字命名：卡尔·弗里德里希·高斯在 1809 年的 <i>Theoria motus corporum coelestium</i>（《天体运动论》）中把它作为观测误差的规律，用不精确的测量数据来计算行星轨道。皮埃尔-西蒙·拉普拉斯在 1812 年的 <i>Théorie analytique des probabilités</i>（《概率的解析理论》）中证明了极限定理的一般形式：许多微小随机影响之和近似服从正态分布。</p>
+            <p>从 1991 年到 2001 年底，德国的每一张 10 马克纸币上都印着高斯，背景是哥廷根的房屋，旁边是钟形曲线及其公式。德国联邦银行于 1991 年 4 月 16 日首次发行这种纸币。恐怕从来没有哪个概率论公式像这样出现在这么多人的口袋里。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>MacTutor History of Mathematics（St Andrews），“Abraham de Moivre”；W. E. Deming，Nature 132（1933），第 713 页；Deutsche Bundesbank，DM-Banknoten Serie BBK III。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>密度函数</h4><p>$f \ge 0$⁠，总面积为 $1$⁠，概率 $=$ 面积</p></div>
+        <div><p>$P(a \le X \le b) = \int_a^b f(x)\,\mathrm{d}x$⁠，$P(X = a) = 0$</p></div></div>
+    <div class="b-rueck"><div><h4>正态分布</h4><p>$\varphi_{\mu, \sigma}(x) = \tfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$</p></div>
+        <div><p>最高点在 $\mu$ 处，拐点在 $\mu \pm \sigma$ 处</p></div></div>
+    <div class="b-rueck"><div><h4>标准化</h4><p>$P(X \le x) = \Phi\!\left(\tfrac{x - \mu}{\sigma}\right)$</p></div>
+        <div><p>$N(500, 4^2)$⁠：$P(X &lt, 492) = \Phi(-2) \approx 0.023$</p></div></div>
+    <div class="b-rueck"><div><h4>σ 原则</h4><p>$68.3\%$ · $95.4\%$ · $99.7\%$</p></div>
+        <div><p>$95\%$ 落在 $\mu \pm 1.96\sigma$ 内</p></div></div>
+    <div class="b-rueck"><div><h4>棣莫弗–拉普拉斯</h4><p>$\sigma > 3$ 时 $P(X \le k) \approx \Phi\!\left(\tfrac{k + 0.5 - \mu}{\sigma}\right)$</p></div>
+        <div><p>抛 $1000$ 次硬币，正面朝上 $480$ 到 $520$ 次：$\approx 0.805$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="162" data-ph="x ="><p class="b-q-text">$X \sim N(170, 8^2)$⁠：密度函数左边的拐点在哪里？</p><div class="b-sol"><p>$\mu - \sigma$</p></div></div>
+            <div class="b-q" data-ans="0,954" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">$\mu - 2\sigma \le X \le \mu + 2\sigma$ 的概率是多少？精确到小数点后三位。</p><div class="b-sol"><p>$\sigma$ 原则</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$\sigma$ 加倍时，钟形的最高点……</p><div class="b-mc"><button>高度减半。</button><button>高度加倍。</button><button>高度不变。</button></div><div class="b-sol"><p>面积始终为 $1$⁠。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="0,077" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">$X \sim N(180, 7^2)$⁠：$P(X \gt 190)$ 是多少？精确到小数点后三位。</p><div class="b-sol"><p>$1 - \Phi(10/7)$</p></div></div>
+            <div class="b-q" data-ans="504,3" data-tol="0.1" data-ph="μ ="><p class="b-q-text">$\sigma = 4$⁠：$\mu$ 取多少时恰好有 $1\%$ 的瓶子少于 $495$ ml？保留一位小数。</p><div class="b-sol"><p>$495 + 2.326 \times 4$</p></div></div>
+            <div class="b-q" data-ans="0,014" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">$100$ 道题靠猜，$p = 0.25$⁠：$P(X \ge 35)$ 的近似值是多少？保留三位小数。</p><div class="b-sol"><p>$1 - \Phi(9.5 / 4.33)$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-normalverteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">正态分布</span><span class="b-lab-what">密度函数、Φ、σ 原则</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-moivre-laplace.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">棣莫弗–拉普拉斯</span><span class="b-lab-what">二项分布与正态分布</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-klausur1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">12/I 学期大考</span><span class="b-lab-what">复习学习领域 5、选修领域 5 和学习领域 6</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">伯努利试验序列变成钟形</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 12 年级，Leistungskurs · 学习领域 6，依据萨克森州 Gymnasium 数学教学大纲编写。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-zh/gy12lk.js"></script>
+</body>
+</html>

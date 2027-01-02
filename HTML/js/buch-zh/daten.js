@@ -7,6 +7,8 @@
  */
 window.BuchZH && BuchZH.add('daten', {
     word: {
+        // book zh-11 mathegy7-zh:
+        // achsentrick: the words of the zh-24b block below (one Chinese per German key)
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // the whole module (first Chinese book with the widgets of js/buch-daten.js)
         // achsentrick: Säulendiagramm = 柱形图
@@ -33,6 +35,7 @@ window.BuchZH && BuchZH.add('daten', {
         // book zh-13 mathegy9-zh: its widget words are already in the blocks above
     },
     phrase: [
+        // book zh-11 mathegy7-zh:
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // achsentrick
         ['Tatsächlich: $', '实际上：$'],
@@ -50,6 +53,7 @@ window.BuchZH && BuchZH.add('daten', {
         '年平均相同，气候却完全不同。浅色条带从 $\\bar{x} - s$ 到 $\\bar{x} + s$。模型数值，不是实测数据。'],
     ],
     rule: [
+        // book zh-11 mathegy7-zh:
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // achsentrick: "Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> 3,7-mal so hoch wie die erste.", "also ein Plus von 6,1 %"
         [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d.,]+)-mal so hoch wie die erste\./g,

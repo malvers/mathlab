@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 12 LK · 第 5.2 章 · 定积分与微积分基本定理 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="由变化率求总量、物理量、黎曼和、定积分的性质、积分函数、基本定理及其证明。第 5.2 章，互动教科书《数学 · Gymnasium 12 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 5.2 章 · 学习领域 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 5.2 章 · 学习领域 5 · 9月</p>
+            <h1>定积分与微积分基本定理</h1>
+            <p class="b-hero-lead">水表只知道流量，速度表只知道速度。水箱里有多少水、汽车开了多远，都藏在变化率的<b>图象下方的面积</b>里。你将用窄条来逼近这个面积，认识作为其极限的<b>定积分</b>，并用<b>微积分基本定理</b>来计算它，完全不需要窄条。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">4 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+3*x"]' data-labels='["r"]' data-lat="[7.2]" data-x="-0.5,9" data-y="-8,5.5" data-pts="[[0,0],[6,0]]" data-h="240" data-aria="一个水箱的流入速率：开始为正，六分钟后变为负"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>由<b>变化率</b>重建总量，并把结果解释为面积</li>
+                <li>用<b>上和与下和</b>逼近面积，把定积分理解为极限</li>
+                <li>用<b>有向面积</b>和积分的性质进行计算</li>
+                <li>应用<b>基本定理</b>，认识到<b>积分函数</b>是一个原函数</li>
+                <li><b>证明</b>基本定理，解释积分函数的图象，并把积分解读为<b>物理量</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="9" data-ph="面积"><p class="b-q-text">一个梯形的两条平行边长为 $2$ 和 $4$⁠，高为 $3$⁠。它的面积是多少？</p><div class="b-sol"><p>$\tfrac{2 + 4}{2} \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="值"><p class="b-q-text">$F(x) = x^3$⁠，求 $F(2) - F(1)$⁠。</p><div class="b-sol"><p>$8 - 1$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="升"><p class="b-q-text">每分钟流入 $3$ 升水，持续 $8$ 分钟。一共流入多少升？</p><div class="b-sol"><p>$3 \times 8$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = 2x - 2$ 的原函数是哪个？</p><div class="b-mc"><button>$2$</button><button>$x^2$</button><button>$x^2 - 2x$</button></div><div class="b-sol"><p>用求导来检验</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">水箱里的水</div>
+            <div class="b-text"><p>一个水箱在十分钟内每分钟流入 $2$ 升水。改装之后，流入速率从 $0$ 开始均匀增加，十分钟后达到每分钟 $5$ 升。</p>
+                <ul><li>画出两种流入速率随时间变化的图象。每种情况各流入多少水？</li><li>图中哪一块面积对应水量？为什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">前进与倒车</div>
+            <div class="b-text"><p>一辆汽车先以 $10$ m/s 的速度行驶 $20$ s，再以 $20$ m/s 行驶 $30$ s。之后它以 $2$ m/s 的速度倒车 $10$ s，即 $v = -2$ m/s。</p>
+                <ul><li>画出 $v$-$t$ 图象。最后汽车离出发点有多远？</li><li>怎样合理地把时间轴下方的面积也算进去？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">太小与太大</div>
+            <div class="b-text"><p>在 $[0, 2]$ 上画出 $f(x) = x^2$ 的图象，把区间分成四个等宽的窄条。</p>
+                <ul><li>在每个窄条中放一个以最小函数值为高的矩形，再放一个以最大函数值为高的矩形。计算两个和。</li><li>分成八个窄条时，这两个和怎样变化？面积在哪里？</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">积分</span><span class="b-lab-what">曲线下方的面积</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="由变化率求总量" data-toc-k="1" data-toc-short="1 总量">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>由变化率求总量，上和与下和</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>如果每分钟流入 $3$ 升水、持续 $8$ 分钟，就增加 $3 \times 8 = 24$ 升：恰好是速率图象下方矩形的面积。如果速率在变化，就把时间分成很短的小段，在每一小段内速率几乎不变。每一小段给出一个窄矩形，它们合起来几乎就是图象下方的面积。</p></div></div>
+            <div class="b-text"><p>这对每一个变化率都成立：由速度得到路程，由功率得到能量，由流入速率得到水量。如果速率为负，总量就减少。所以 $x$ 轴<b>下方</b>的面积按<b>负值</b>计算：这叫做<b>有向面积</b>。</p>
+                <p>为了把面积夹住，在每个窄条中取最小的函数值（<b>下和</b> $U_n$⁠）和最大的函数值（<b>上和</b> $O_n$⁠）。面积就在两者之间。窄条越来越窄时，两个和都趋近于同一个极限，这就是<b>定积分</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 定积分</div>
+                <div class="b-text">
+                    <p>如果 $f$ 在 $[a, b]$ 上的下和与上和当 $n \to \infty$ 时有相同的极限，这个极限就叫做<b>定积分</b>：$$\int_a^b f(x)\,\mathrm{d}x = \lim_{n \to \infty} U_n = \lim_{n \to \infty} O_n$$</p>
+                    <p>它是一个<b>有向面积</b>：$x$ 轴上方的部分按正值计算，下方的部分按负值计算。</p>
+                    <p><b>由变化率重建总量：</b>如果 $r$ 是 $B$ 的变化率，那么 $\displaystyle B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>单位：</b>速率乘时间。升每分钟乘分钟得到升，米每秒乘秒得到米。</p>
+            <p class="b-note"><b>名称：</b>$a$ 和 $b$ 分别叫做积分的下限和上限（<b>积分限</b>），$f$ 叫做<b>被积函数</b>。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 由速率得到总量</div>
+        <p class="b-help" style="margin:0 0 12px">上方是速率，下方是总量。把时间往后推：到这个时刻为止速率图象下方的面积，正好就是总量的变化。速率变为负的地方，总量下降。</p>
+        <div data-widget="bestand"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 下和与上和</div>
+        <p class="b-help" style="margin:0 0 12px">绿色是下和，上面的红色是上和多出的部分。增加窄条的个数，观察红色的剩余部分怎样消失。</p>
+        <div data-widget="summen" data-mode="ou"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 太小与太大</div>
+            <div class="b-text"><p>用四个宽为 $0.5$ 的窄条估计 $\int_0^2 x^2\,\mathrm{d}x$ 的范围（求出下界和上界）。</p></div>
+            <div class="b-sol"><p>解：$x^2$ 在 $[0, 2]$ 上单调递增：在每个窄条中，最小值在左端，最大值在右端。</p>
+                <p>$U_4 = 0.5 \cdot (0 + 0.25 + 1 + 2.25) = 1.75$⁠，$O_4 = 0.5 \cdot (0.25 + 1 + 2.25 + 4) = 3.75$⁠：<span class="b-res">$1.75 \le \int_0^2 x^2\,\mathrm{d}x \le 3.75$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 水位</div>
+            <div class="b-text"><p>一个水箱里有 $20$ l 水。前四分钟每分钟流入 $2$ l，之后速率按 $r(t) = 6 - t$ 均匀减小，直到 $t = 8$⁠。$4$ 分钟、$6$ 分钟和 $8$ 分钟后水箱里各有多少水？</p></div>
+            <div class="b-sol"><p>到 $t = 4$⁠：矩形 $2 \times 4 = 8$⁠，所以是 $28$ l。从 $4$ 到 $6$⁠：三角形 $\tfrac12 \times 2 \times 2 = 2$⁠，所以是 $30$ l。</p>
+                <p>从 $6$ 到 $8$ 有 $r < 0$⁠：三角形在轴的下方，为 $-2$⁠。 <span class="b-res">$28$ l, $30$ l, $28$ l</span>；$t = 6$ 时水箱里的水最多。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一辆汽车先以 $15$ m/s 的速度行驶 $10$ s，再以 $25$ m/s 行驶 $20$ s。画出 $v$-$t$ 图象，并求出路程。</p></div>
+            <div class="b-sol"><p>两个矩形：$150 + 500 = 650$ m</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个水池的流入速率按 $r(t) = 0.5t$（单位：l/min）均匀增加。前 $10$ 分钟流入多少水？</p></div>
+            <div class="b-sol"><p>三角形：$\tfrac12 \times 10 \times 5 = 25$ l</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用四个窄条计算 $f(x) = x$ 在 $[0, 1]$ 上的下和与上和。积分在哪里？</p></div>
+            <div class="b-sol"><p>$U_4 = 0.25 \cdot (0 + 0.25 + 0.5 + 0.75) = 0.375$⁠，$O_4 = 0.625$⁠。积分 $\tfrac12$（三角形）正好在两者中间。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个露天游泳池 9 点开门。到 12 点为止，每小时进来的游客比离开的多 $200$ 人。12 点到 15 点进出人数持平，15 点到 19 点每小时离开的游客比进来的多 $150$ 人。12 点、15 点和 19 点时游泳池里各有多少游客？</p></div>
+            <div class="b-sol"><p>$600$⁠，$600$⁠，$600 - 4 \times 150 = 0$⁠：19 点时游泳池里已经没有人了。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>对 $f(x) = x^2$ 在 $[0, 1]$ 上分成 $n$ 个窄条，有 $U_n = \dfrac{(n - 1)\,n\,(2n - 1)}{6n^3}$ 和 $O_n = \dfrac{n\,(n + 1)\,(2n + 1)}{6n^3}$⁠。计算 $U_{10}$ 和 $O_{10}$⁠，并求出它们共同的极限。</p></div>
+            <div class="b-hint"><p>求极限时，分子和分母同时除以 $n^3$⁠。</p></div>
+            <div class="b-sol"><p>$U_{10} = \tfrac{9 \times 10 \times 19}{6000} = 0.285$⁠，$O_{10} = \tfrac{10 \times 11 \times 21}{6000} = 0.385$⁠。当 $n \to \infty$ 时，两者都趋近于 $\tfrac{2}{6} = \tfrac13$⁠： <span class="b-res">$\int_0^1 x^2\,\mathrm{d}x = \tfrac13$</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,375" data-ph="U₄ ="><p class="b-q-text">用四个窄条时，$f(x) = x$ 在 $[0, 1]$ 上的下和是多少？</p><div class="b-sol"><p>$0.25 \times 1.5$</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="升"><p class="b-q-text">流入速率 $r(t) = 0.5t$ l/min：$10$ 分钟内流入多少升？</p><div class="b-sol"><p>三角形的面积</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">一个总量的变化率为负。那么……</p><div class="b-mc"><button>总量为负。</button><button>总量减少。</button><button>积分为零。</button></div><div class="b-sol"><p>$x$ 轴下方的有向面积</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="性质与微积分基本定理" data-toc-k="2" data-toc-short="2 基本定理">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>积分的性质与微积分基本定理</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>流入速率为 $r(t) = 0.5t$ 时，十分钟内流入了 $25$ 升。$R(t) = 0.25t^2$ 是 $r$ 的一个原函数，而且 $R(10) - R(0) = 25$⁠。是巧合吗？不是：图象下方的面积总可以由一个原函数读出。</p></div></div>
+            <div class="b-text"><p>原因在于<b>积分函数</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$⁠，即从 $a$ 到可变上限 $x$ 的面积。把 $x$ 往右推一小段 $h$⁠，就多出一个窄条，它几乎是一个面积为 $f(x) \cdot h$ 的矩形。所以面积以速率 $f(x)$ 增长：$I_a'(x) = f(x)$⁠。积分函数是一个<b>原函数</b>，其他每个原函数与它只相差一个常数。在 $F(b) - F(a)$ 中，这个常数消掉了。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 微积分基本定理</div>
+                <div class="b-text">
+                    <p>如果 $F$ 是连续函数 $f$ 的任意一个原函数，那么 $$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$</p>
+                    <p><b>积分函数：</b>$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ 是 $f$ 的一个满足 $I_a(a) = 0$ 的原函数。</p>
+                    <p><b>性质：</b>$\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b f + \int_b^c f = \int_a^c f$ · $\int_b^a f = -\int_a^b f$ · $\int_a^b (k f + g) = k\int_a^b f + \int_a^b g$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>一枚硬币的两面：</b>求导和积分互相抵消。这使基本定理如此强大：不用把窄条加起来，只要找一个原函数。</p>
+            <p class="b-note"><b>在 CAS 上</b>输入被积函数、变量和上下限。积分变量叫什么都可以：$\int_0^2 t^2\,\mathrm{d}t = \int_0^2 x^2\,\mathrm{d}x$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 上下限之间的有向面积</div>
+        <p class="b-help" style="margin:0 0 12px">拖动积分限 $a$ 和 $b$⁠。黄色部分在 $x$ 轴上方，按正值计算；红色部分在下方，按负值计算。把积分与各部分面积之和作比较。</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 用微积分基本定理</div>
+            <div class="b-text"><p>计算 $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$⁠。</p></div>
+            <div class="b-sol"><p>解：原函数 $F(x) = \tfrac13 x^3 - x^2 + 2x$⁠：$F(3) = 9 - 9 + 6 = 6$⁠，$F(1) = \tfrac13 - 1 + 2 = \tfrac43$⁠。</p>
+                <p><span class="b-res">$6 - \tfrac43 = \tfrac{14}{3} \approx 4.67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 一个积分函数</div>
+            <div class="b-text"><p>求 $I_0(x) = \int_0^x (2t - 2)\,\mathrm{d}t$⁠。在哪里 $I_0(x) = 0$⁠？这意味着什么？</p></div>
+            <div class="b-sol"><p>解：$I_0(x) = \left[t^2 - 2t\right]_0^x = x^2 - 2x$⁠，检验 $I_0'(x) = 2x - 2$ ✔。在 $x = 0$ 和 $x = 2$ 处为零。</p>
+                <p><span class="b-res">在 $x = 2$ 处，$x$ 轴下方的部分（$[0, 1]$⁠）和上方的部分（$[1, 2]$⁠）正好抵消。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算：a) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$ &nbsp; c) $\int_0^\pi \sin x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $[x^3 + x]_0^1 = 2$ &nbsp; c) $[-\cos x]_0^\pi = 1 + 1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $\int_0^4 (4 - x)\,\mathrm{d}x$⁠，并用三角形的面积检验结果。</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 16 - 8 = 8$⁠，三角形 $\tfrac12 \times 4 \times 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>已知 $\int_0^2 f(x)\,\mathrm{d}x = 3$⁠，$\int_2^5 f(x)\,\mathrm{d}x = -1$⁠。求 a) $\int_0^5 f(x)\,\mathrm{d}x$ &nbsp; b) $\int_5^0 f(x)\,\mathrm{d}x$ &nbsp; c) $\int_0^2 3f(x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $2$（对积分区间的可加性） &nbsp; b) $-2$（交换上下限） &nbsp; c) $9$（常数因子法则）</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>水以速率 $r(t) = -0.5t^2 + 3t$（单位：l/min）流入一个装有 $20$ l 水的水箱。$6$ 分钟后和 $9$ 分钟后水箱里各有多少水？什么时候水最多？</p></div>
+            <div class="b-sol"><p>$R(t) = -\tfrac16 t^3 + 1.5t^2$⁠：$R(6) = 18$⁠，$R(9) = 0$⁠。所以分别是 $38$ l 和又回到 $20$ l。在 $t = 6$ 时水最多，那里 $r$ 变号。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>已知 $I_0(x) = \int_0^x (t^2 - 4)\,\mathrm{d}t$⁠，$x \ge 0$⁠。求 $I_0$⁠、它的极值点和它的正零点。把这个零点解释为面积的收支平衡。</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - 4x$⁠。$I_0' = x^2 - 4 = 0$⁠：在 $x = 2$ 处取得极小值。$\tfrac13 x^3 = 4x$ 得 <span class="b-res">$x = \sqrt{12} \approx 3.46$</span>：到这里为止，$x$ 轴上方的部分（$[2, \sqrt{12}]$⁠）与下方的部分（$[0, 2]$⁠）一样大。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="值"><p class="b-q-text">计算 $\int_0^2 x^2\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="14/3" data-tol="0.01" data-ph="值"><p class="b-q-text">计算 $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$6 - \tfrac43$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">对积分函数 $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$⁠，总有……</p><div class="b-mc"><button>$I_a(a) = 0$</button><button>$I_a(0) = 0$</button><button>$I_a' = 0$</button></div><div class="b-sol"><p>从 $a$ 到 $a$ 没有面积。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="积分函数与证明" data-toc-k="3" data-toc-short="3 证明">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>积分函数、一个证明和物理量</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在学习单元 2 中，多出的窄条“几乎是一个矩形”。在 Leistungskurs 中，我们把它变成一个<b>证明</b>。为此只需要两件事：一个窄条总是介于能放进它的最小矩形和最大矩形之间；一个连续函数在一个极小的区间上几乎不变。</p></div></div>
+            <div class="b-text"><p>积分函数 $I_a$ 还有自己的图象，可以从 $f$ 的图象读出来：它在 $a$ 处有一个零点，在 $f$ 为正的地方单调递增，在 $f$ 变号的地方有极值点，在 $f$ 的极值点处有拐点。最后，积分不只是面积：把一个速率对时间积分，或者把一个力对路程积分，就得到路程、电荷量或功这样的<b>物理量</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 基本定理的证明</div>
+                <div class="b-text">
+                    <p>设 $f$ 连续，$h > 0$ 很小，$m_h$ 和 $M_h$ 是 $f$ 在 $[x, x + h]$ 上的最小值和最大值。窄条介于两个矩形之间：$$m_h \cdot h \le I_a(x + h) - I_a(x) = \int_x^{x+h} f(t)\,\mathrm{d}t \le M_h \cdot h$$</p>
+                    <p>除以 $h$⁠：$m_h \le \dfrac{I_a(x + h) - I_a(x)}{h} \le M_h$⁠。当 $h \to 0$ 时，由于 $f$ 连续，$m_h$ 和 $M_h$ 都趋近于 $f(x)$⁠。所以 $I_a'(x) = f(x)$（$h \lt 0$ 时同理）。</p>
+                    <p>如果 $F$ 是任意一个原函数，那么 $F = I_a + C$⁠，并且 $\int_a^b f(x)\,\mathrm{d}x = I_a(b) = F(b) - F(a)$⁠。 <span class="b-res">∎</span></p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>为什么要连续？</b>在一个跳跃点处，积分函数有一个折点。它在那里不可导，$I_a' = f$ 在这一点不成立。</p>
+            <p class="b-note"><b>物理：</b>路程 $s = \int v\,\mathrm{d}t$ · 电荷量 $Q = \int I\,\mathrm{d}t$ · 功 $W = \int F\,\mathrm{d}s$⁠。积分的单位是被积函数的单位乘变量的单位。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 积分函数</div>
+        <p class="b-help" style="margin:0 0 12px">拖动 $x$ 轴上的黄色点。上方从 $a$ 到 $x$ 的面积在增长，下方 $I_a$ 的图象一点一点地画出来。粉色切线的斜率总是 $f(x)$⁠。</p>
+        <div data-widget="integralfunktion" data-fn="parabel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 积分函数的图象</div>
+            <div class="b-text"><p>$f(x) = x^2 - 2x$⁠，$I_0(x) = \int_0^x f(t)\,\mathrm{d}t$⁠。求 $I_0$ 的零点、极值点和拐点。</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - x^2 = x^2\left(\tfrac13 x - 1\right)$⁠：零点为 $0$ 和 $3$⁠。$I_0' = f = x(x - 2)$⁠：在 $0$ 处取得极大值，在 $2$ 处取得极小值 $I_0(2) = -\tfrac43$⁠。</p>
+                <p>$I_0'' = f' = 2x - 2$⁠：<span class="b-res">拐点在 $x = 1$⁠，即 $f$ 的极小值点处</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 拉伸弹簧做的功</div>
+            <div class="b-text"><p>一根劲度系数为 $D = 200$ N/m 的弹簧从平衡位置被拉长 $10$ cm。根据胡克定律，拉力随伸长量增大：$F(s) = D \cdot s$⁠。需要做多少功？</p></div>
+            <div class="b-sol"><p>$W = \int_0^{0.1} 200\,s\,\mathrm{d}s = \left[100\,s^2\right]_0^{0.1} = 1$ N·m.</p>
+                <p><span class="b-res">$W = 1$ J</span>，一般地 $W = \tfrac12 D s^2$⁠。只用“力乘路程”不行，因为力不是常数。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>不用积分号写出积分函数 $I_1(x) = \int_1^x 3t^2\,\mathrm{d}t$⁠，并验证 $I_1(1) = 0$ 和 $I_1' = 3x^2$⁠。</p></div>
+            <div class="b-sol"><p>$I_1(x) = x^3 - 1$⁠，$I_1(1) = 0$⁠，$I_1'(x) = 3x^2$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一块蓄电池以电流 $I(t) = 2 - 0.2t$（单位 A，$t$ 的单位是 h）充电，直到电流为零。流过多少电荷量？</p></div>
+            <div class="b-sol"><p>$t = 10$ 时 $I(t) = 0$⁠：$Q = \int_0^{10} (2 - 0.2t)\,\mathrm{d}t = 20 - 10 = 10$ Ah。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>每个原函数都是积分函数吗？把 $F(x) = x^2 + 1$ 作为 $f(x) = 2x$ 的原函数来研究。</p></div>
+            <div class="b-sol"><p>不是。$I_a(x) = x^2 - a^2$ 在 $a$ 处总有一个零点。$x^2 + 1$ 没有零点，所以它不是 $2x$ 的积分函数。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>质量为 $m$⁠、与地心相距 $r$ 的卫星所受的引力为 $F(r) = \dfrac{G M m}{r^2}$⁠。把它从地球半径 $R$ 处升高到 $2R$ 处需要做多少功？把它送到“无穷远”处又需要做多少功？</p></div>
+            <div class="b-hint"><p>第二问：代入上限 $b$⁠，再考虑 $b \to \infty$⁠。</p></div>
+            <div class="b-sol"><p>$W = \int_R^{2R} \tfrac{GMm}{r^2}\,\mathrm{d}r = GMm\left[-\tfrac1r\right]_R^{2R} = \tfrac{GMm}{2R}$⁠。到 $b$ 为止：$GMm\left(\tfrac1R - \tfrac1b\right) \to \tfrac{GMm}{R}$⁠，也就是只多一倍。由此可以得出逃逸速度。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-4/3" data-tol="0.01" data-ph="值"><p class="b-q-text">$I_0(x) = \int_0^x (t^2 - 2t)\,\mathrm{d}t$⁠：在极小值点 $x = 2$ 处的值是多少？</p><div class="b-sol"><p>$\tfrac83 - 4$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="焦耳"><p class="b-q-text">把劲度系数 $D = 200$ N/m 的弹簧拉长 $0.1$ m 所做的功是多少焦耳？</p><div class="b-sol"><p>$\tfrac12 \times 200 \times 0.01$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">积分函数 $I_a$ 的拐点在哪里？</p><div class="b-mc"><button>在 $f$ 的零点处</button><button>在 $f$ 的极值点处</button><button>在 $x = a$ 处</button></div><div class="b-sol"><p>$I_a'' = f'$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>不用计算，说明为什么 $\int_{-1}^{1} (x^3 + x)\,\mathrm{d}x = 0$⁠。</p></div>
+            <div class="b-sol"><p>图象关于原点对称：左边 $x$ 轴下方的部分和右边 $x$ 轴上方的部分一样大。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与物理的联系：</b>一辆汽车按 $v(t) = 20 - 4t$（单位 m/s）刹车直到停止。刹车距离是多少？</p></div>
+            <div class="b-sol"><p>$t = 5$ 时停止：$\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ m</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>说明理由：对单调递增的函数，下和就是用左端点矩形求出的和。对单调递减的函数又怎样？</p></div>
+            <div class="b-sol"><p>单调递增：每个窄条的左端点处函数值最小。单调递减：左端点处函数值最大，左端点矩形构成上和。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>当 $b > 0$ 取何值时 $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$⁠？说明为什么有两个解。</p></div>
+            <div class="b-sol"><p>$6b - b^2 = 8$⁠，即 $b^2 - 6b + 8 = 0$⁠： <span class="b-res">$b = 2$ 或 $b = 4$</span>。从 $x = 3$ 起被积函数为负：在 $3$ 和 $4$ 之间增加了一块位于轴下方的部分，它恰好抵消了 $2$ 和 $3$ 之间的那一块。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：波恩哈德·黎曼" data-toc-k="X" data-toc-short="黎曼">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>波恩哈德·黎曼与窄条</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>牛顿和莱布尼茨已经会用积分计算，但积分究竟是什么，很长时间里都不清楚。对哪些函数，窄条的和真的趋近于一个确定的值？这个问题由波恩哈德·黎曼（1826 年 9 月 17 日—1866 年 7 月 20 日）在哥廷根的任教资格论文中作了回答。这篇论文本来讨论的是：一个函数什么时候可以用三角级数表示。他顺便规定了今天我们所说的<b>黎曼积分</b>，并给出了函数可积的条件。</p>
+            <p>你在本章中使用的上和与下和，为了纪念他也叫做<b>黎曼和</b>。让黎曼出名的还有他 1854 年关于几何基础的任教资格演讲。他关于弯曲空间几何的思想深刻地影响了现代理论物理。黎曼只活了 39 岁。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>MacTutor History of Mathematics，University of St Andrews：传记“Georg Friedrich Bernhard Riemann”。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>总量</h4><p>$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$</p></div>
+        <div><p>水箱：$20$ l，从 $t = 4$ 起 $r(t) = 6 - t$⁠：在 $t = 6$ 时水位最高，为 $30$ l</p></div></div>
+    <div class="b-rueck"><div><h4>下和与上和</h4><p>$U_n \le \int_a^b f(x)\,\mathrm{d}x \le O_n$⁠，共同的极限</p></div>
+        <div><p>$x^2$ 在 $[0, 2]$ 上，$n = 4$⁠：$1.75$ 和 $3.75$</p></div></div>
+    <div class="b-rueck"><div><h4>有向面积</h4><p>$x$ 轴下方按负值计算。</p></div>
+        <div><p>$\int_0^4 (6 - 2x)\,\mathrm{d}x = 8 = \int_0^2 (6 - 2x)\,\mathrm{d}x$</p></div></div>
+    <div class="b-rueck"><div><h4>微积分基本定理</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</p></div>
+        <div><p>$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x = \tfrac{14}{3}$</p></div></div>
+    <div class="b-rueck"><div><h4>积分函数</h4><p>$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$⁠，$I_a' = f$⁠，$I_a(a) = 0$</p></div>
+        <div><p>$\int_0^x (2t - 2)\,\mathrm{d}t = x^2 - 2x$</p></div></div>
+    <div class="b-rueck"><div><h4>物理量</h4><p>速率对时间积分，力对路程积分</p></div>
+        <div><p>$W = \int_0^{0.1} 200\,s\,\mathrm{d}s = 1$ J</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="9" data-ph="值"><p class="b-q-text">计算 $\int_0^3 2x\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$\left[x^2\right]_0^3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="值"><p class="b-q-text">$\int_0^2 f = 3$⁠，$\int_2^5 f = -1$⁠：求 $\int_0^5 f(x)\,\mathrm{d}x$⁠。</p><div class="b-sol"><p>$3 + (-1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">对单调递增的 $f$⁠，用左端点矩形求出的和是……</p><div class="b-mc"><button>上和。</button><button>下和。</button><button>正好等于积分。</button></div><div class="b-sol"><p>左端点处的值最小。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="38" data-ph="升"><p class="b-q-text">水箱里原有 $20$ l 水，流入速率为 $-0.5t^2 + 3t$⁠：$6$ 分钟后水箱里有多少升水？</p><div class="b-sol"><p>$20 + 18$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="b ="><p class="b-q-text">满足 $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$ 的最小的 $b > 0$ 是多少？</p><div class="b-sol"><p>$b^2 - 6b + 8 = 0$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="x ≈"><p class="b-q-text">$\int_0^x (t^2 - 4)\,\mathrm{d}t$ 的正零点是多少（精确到小数点后两位）？</p><div class="b-sol"><p>$x = \sqrt{12}$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-bestand.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">总量</span><span class="b-lab-what">面积与物理量</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">微积分基本定理</span><span class="b-lab-what">性质、积分函数、基本定理</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 12 年级，Leistungskurs · 学习领域 5，依据萨克森州 Gymnasium 数学教学大纲编写。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-zh/integral.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-zh/gy12.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-zh/gy12lk.js"></script>
+</body>
+</html>

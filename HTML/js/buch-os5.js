@@ -47,7 +47,7 @@
     const area = (c, a, w) => 'fill:' + rgba(c, a) + ';stroke:' + c + ';stroke-width:' + (w || 1.6) + ';stroke-linejoin:round';
     const isHero = box => box.dataset.hero != null;
     // the decimal separator: a point in the English editions, a comma everywhere else
-    const DP = B.en ? '.' : ',';
+    const DP = B.en || B.dot ? '.' : ',';   // decimal point also where Buch.dot is set (Chinese editions)
     // the signs of British (× ÷) and French and Portuguese (×) schools where an edition shows a sign the dictionary cannot reach (input values, a lone sign)
     // English and Dari (Afghan books write × and ÷) get × and ÷ for · and :
     const SIGN = t => (B.en || B.lang === 'prs' || B.lang === 'ar') ? String(t).replace(/·/g, '×').replace(/:/g, '÷') : (B.lang === 'fr' || B.lang === 'pt') ? String(t).replace(/·/g, '×') : t;

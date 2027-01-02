@@ -645,3 +645,90 @@ in plain text accept both (`21[,.]90`).
 7. Oberschule: 中间学校 as the explanation (zh-rest-d) — or 中学 / 实科中学?
 8. Passante: 与圆相离的直线 in the text, 相离 on the widget button — is a short noun wanted?
 9. Laminat 复合地板 or 强化地板; Kaltmiete / Warmmiete 基本租金 / 总租金 — the usual words in a Chinese flat advert?
+## zh-rest-d (02.01.2027): mathegy12lk, mathegy7, mathe7, mathe6
+
+Books zh-23 mathegy12lk-zh (12 chapters), zh-11 mathegy7-zh (11), zh-16 mathe7-zh (9), zh-15 mathe6-zh (10). New modules
+js/buch-zh/gy7.js, gy6.js, gy8.js, os6.js, os7.js (gy5.js builds on the zh-21 module; the gy6 block of OS 6 and the gy8 rueckwaerts8
+entries are the zh-10 / zh-12 entries letter for letter).
+
+- Analysis LK 12: Stammfunktion 原函数, Integralfunktion 积分上限函数, Simpsonregel 辛普森公式, Keplersche Fassregel 开普勒酒桶公式,
+  Abbruchregel 终止准则, Integrationsgrenze 积分限, unbegrenzte Fläche 无界区域的面积, Stützstelle 分点, Mittelpunktsregel 中点法,
+  Stetigkeitskorrektur 连续性修正, Satz von de Moivre-Laplace 棣莫弗–拉普拉斯定理 (en dash).
+- Vectors LK 12: windschief 异面, Lotgerade / Lotfußpunkt 垂线 / 垂足, Hilfsebene 辅助平面, Sehwinkel 视角, Büschel 直线束,
+  Parallelenschar 平行直线族, Ortskurve 轨迹, Skalarprodukt written · (the German ∘ note kept with \mathbin{\circ}).
+- Geometry GY 7: Passante 相离的直线, Sekante 割线, Tangente 切线, Sehne 弦, Berührungspunkt 切点, Umkreis / Inkreis 外接圆 / 内切圆
+  (U, I, ϱ kept), Mittelsenkrechte 垂直平分线, Winkelhalbierende 角平分线, Thaleskreis 泰勒斯圆, Peripherie- / Zentriwinkel 圆周角 / 圆心角,
+  Sehnenviereck 圆内接四边形, Voraussetzung / Behauptung 题设 / 结论, Umkehrung 逆命题 / 逆定理, genau dann, wenn 当且仅当,
+  Allaussage / Existenzaussage 全称命题 / 存在性命题, Gegenbeispiel 反例, Nebenwinkel 邻补角, Scheitelwinkel 对顶角, Stufen- /
+  Wechselwinkel 同位角 / 内错角, Planfigur 草图, Konstruktionsplan 作图步骤, Konstruktionsbeschreibung 作法, vorwärts / rückwärts arbeiten
+  顺推 / 逆推, WSW / SSS / SWS 角边角 ASA / 边边边 SSS / 边角边 SAS, SsW 边边角（大边对角）, Drachenviereck 筝形, Haus der Vierecke 四边形之家.
+- Numbers GY 7 / OS 6–7: Betrag 绝对值, Gegenzahl 相反数, gebrochene Zahlen ℚ⁺ 非负分数, Mengendiagramm 集合图（韦恩图）, Vorzeichen /
+  Rechenzeichen 性质符号 / 运算符号, Potenz 乘方, Quadratwurzel 平方根（算术平方根）, Punkt vor Strich 先乘除后加减, Vorrangregeln 运算顺序,
+  Vertauschungs- / Verbindungs- / Verteilungsgesetz 交换律 / 结合律 / 分配律, Äquivalenzumformung 同解变形, Term 式子, Termwert 式子的值,
+  Variable 变量 (GY 7: 未知数（变量）), Verhältnisgleichung 比例式 (the colon a : b = c : d kept), Erweitern / Kürzen 扩分 / 约分,
+  gleichnamig machen 通分, Hauptnenner 最小公分母, Kehrwert 倒数, endlich / periodisch 有限小数 / 循环小数, Periode 循环节,
+  gemischte Zahl 带分数, Zahlenstrahl 数射线, Zahlengerade 数轴, Quadrant 象限 (第一象限 …).
+- Percent and interest: Grundwert / Prozentwert / Prozentsatz 基准量 G / 比较量 W / 百分率 p % (letters kept), Dreisatz 归一法,
+  Rabatt 折扣, Skonto 现金折扣, Mehrwertsteuer 增值税, netto / brutto 净价 / 含税价, vermehrter / verminderter Grundwert 增加后的量 /
+  减少后的量, um / auf 增加了 / 增加到, Prozentpunkte 百分点, Faktor 因数, Kapital K 本金, Zinssatz 利率, Jahres- / Tageszinsen 年利息 /
+  按天计算的利息, Zinsjahr 计息年, Zinseszins 复利, Dispokredit 透支贷款, 72er-Regel 72 法则.
+- Solids: Schrägbild 直观图（斜二测画法）, Zweitafelbild 两视图, Aufriss / Grundriss 主视图 / 俯视图, Seitenansicht 侧视图, Rissachse
+  投影轴 x₁₂, Ordnungslinie 投影连线, wahre Länge / Größe 实长 / 实形, Netz 展开图, Bauplan 搭建图, Mantel M 侧面积 / 侧面, Oberfläche O
+  表面积, h_s 斜高, Prisma / Pyramide / Pyramidenstumpf 棱柱 / 棱锥 / 棱台, Polyeder 多面体, platonische Körper 柏拉图立体（正多面体）,
+  Euler e − k + f = 2 with the German letters (顶点数 e, 棱数 k, 面数 f), Dichte ϱ 密度, Parkett 密铺, zerlegungsgleich 剖分等积,
+  inhaltsgleich 等积.
+- Data and chance: Säulen- / Linien- / Kreisdiagramm 条形 / 折线 / 扇形统计图, Zufallsversuch 随机试验, Ergebnismenge 样本空间 Ω,
+  Gegenereignis 对立事件, sicheres / unmögliches Ereignis 必然 / 不可能事件, Laplace-Versuch 古典概型（拉普拉斯试验）, Urliste 原始数据表,
+  Strichliste 划记表, absolute / relative Häufigkeit 频数 / 频率, Glücksrad 幸运转盘, Pasch 对子, Reißzwecke 图钉.
+- Assignments OS 6: eindeutig 唯一对应, eineindeutig 一一对应, mehrdeutig 一对多 (as the zh-10 widget words), direkt / indirekt
+  proportional 成正比例 / 成反比例, quotientengleich / produktgleich 商相等 / 积相等.
+- Notation: ÷ for division in grades 5–7 (also in the widgets, only inside TeX or tied to the widget's markup), a ratio and a map
+  scale keep the colon; TR / DGS badges → 计算器 / 几何软件; German text inside TeX `\text{…}` translated in these four books
+  (\text{大于 } 4, \text{欧元}, V_\text{大}) – this deviates from point 32 above.
+
+### Open questions (zh-rest-d)
+
+33. 条形统计图 (mathegy7, mathe7 text) vs 柱形图 (pruefung-zh achsentrick, daten.js): one word for Säulendiagramm?
+34. 非负分数 for the German "gebrochene Zahlen" ℚ⁺ – Chinese books have no own name for this set.
+35. 相离的直线 for Passante; the German letters U, I, ϱ (circles), e, k, f (Euler), G, M, O, u (prisms) kept – or Chinese letters?
+36. ÷ in the text of grades 5–7 and \div in TeX; the colon kept for ratios – fine?
+37. `\text{…}` in TeX translated in these books (see above) while point 32 keeps it German: which rule for all books?
+38. Place names: 菲希特尔山, 开姆尼茨, 格尔利茨, 安娜贝格–布赫霍尔茨, 日德兰半岛 – fine?
+39. Glücksrad: 幸运转盘 (spiele, stochastik, gy6) vs 转盘 (gy8 zh-12 widget text) – one word? Laplace-Versuch: 古典概型 (chapter text)
+    vs 等可能试验 (gluecksrad8 of the zh-12 block).
+40. Rechteck: 矩形 (widgets and mathe7 4.1) vs 长方形 (gy5 zh-21 words, OS 6 text in places) – 人教版 uses 长方形 in primary school.
+41. Zahl as a coin side: gy5 (zh-21) has the word 'Zahl' = 数, so zufall6 parks it and rules write 反面 (as the Turkish edition does).
+
+### mathe5-zh
+
+- Numbers and written arithmetic (os5, new module): Stellenwerttafel 数位顺序表 with the German three-digit groups (Millionen /
+  Tausender / Einer → 百万组 / 千组 / 个组) and the abbreviations of the German table kept (HM, ZM, M, HT, ZT, T, H, Z, E), Vorgänger /
+  Nachfolger 前一个数 / 后一个数, Zahlenstrahl 数轴 (b's zh-21 word; 数射线 dropped), runden auf … 精确到……位 (四舍五入, 舍去 / 进一),
+  schriftlich 竖式, Übertrag 进位, entbündeln 退位 ("1 个十 → 10 个一"), Ergänzen 往上加, Überschlag / Probe 估算 / 验算, Summand / Summe
+  加数 / 和, Minuend / Subtrahend / Differenz 被减数 / 减数 / 差, Faktor / Produkt 因数 / 积, Dividend / Divisor / Quotient 被除数 / 除数 /
+  商, Rest 余数 (余 in the widget), Zehnerpotenz 10 的乘方, Basis / Exponent 底数 / 指数, Quadratzahl 平方数, Variable 未知数,
+  Teilbarkeitsregel 整除的特征, Quersumme 各位数字之和, Primzahl / Primzahlzwillinge 质数 / 孪生质数.
+- Fractions and decimals: Stammbruch 单位分数, echter / unechter Bruch 真分数 / 假分数, Bruchteil 几分之几, Zehnerbruch 十进分数
+  (b's stellenwert5 writes "分母是 10、100、1000 的分数"), Dezimalzahl 小数, Komma 小数点, Komma unter Komma 小数点对齐, Zehntel / Hundertstel /
+  Tausendstel 十分位 / 百分位 / 千分位 (as places) and 十分之一 … (as parts), Prozent 百分数 / 百分号, Hunderterfeld 百格图, Durchschnitt
+  平均数, Notendurchschnitt 平均成绩 (German grades explained once: 1 最好), ct 欧分.
+- Geometry: Geodreieck 三角尺 (explained once as 带量角刻度的三角尺, Geodreieck), Scheitelpunkt / Schenkel 顶点 / 边, spitz / recht /
+  stumpf / gestreckt / überstumpf / Vollwinkel 锐角 / 直角 / 钝角 / 平角 / 优角 / 周角, Strecke / Strahl / Gerade 线段 / 射线 / 直线,
+  Schrägbild 直观图（斜二测画法）, Verzerrungswinkel / Verkürzungsverhältnis 倾斜角 / 缩短比, Kantenmodell / Vollmodell 棱框模型 / 实心模型,
+  Würfelnetz 正方体的展开图, Kreuznetz 十字形展开图, Klebelasche 粘贴边, Umfang u 周长, Flächeninhalt A 面积, Oberfläche O 表面积, Umrechnungszahl
+  进率, Vorsätze 词头 (千 / 分 / 厘 / 毫), achsensymmetrisch 轴对称图形, Symmetrieachse / Spiegelachse 对称轴, Geradenspiegelung 轴对称变换
+  (spiegeln 作轴对称), Original / Bild 原图 / 像, Bildpunkt 对应点, Umlaufsinn 环绕方向, Verschiebung 平移, Verschiebungspfeil 平移箭头,
+  deckungsgleich 全等 (能够完全重合), Ornament 装饰图案, Bandornament 带状图案, Motiv 图案.
+- Numerals (wb): Strichliste 划记表, Kerbholz 刻痕计数棒, Fünferbündel 五道一组, Keil / Winkelhaken 竖楔 / 角楔, Keilschrift 楔形文字,
+  Sechzigersystem 六十进制, Strich / Fessel / Seil / Lotus 竖线 / 脚镣 / 绳圈 / 莲花 (b's gy5 words), Rechenpfennig 算币, Linie / Zwischenraum
+  线 / 空格, bündeln on the lines 进位 (b's linien5), Adam Ries 亚当·里斯, Papyrus Rhind 莱因德纸草书, Ahmose 阿赫摩斯, Ishango 伊尚戈骨.
+- Code: js/buch-os5.js DP now also gives the decimal point where Buch.dot is set (rundenos5 and schriftlichos5 showed "3,476" in zh).
+
+### Open questions (mathe5-zh)
+
+42. Stellenwerttafel: the book groups by three German places (Tausender, Millionen); Chinese schools read in four-digit 级 (万, 亿).
+    Kept the German grouping with 百万组 / 千组 – or add the Chinese 数位顺序表?
+43. 十进分数 in the chapter text vs "分母是 10、100、1000 的分数" in b's stellenwert5 – one word?
+44. Überstumpfer Winkel 优角: fine for grade 5, or 大于平角的角?
+45. German words kept on purpose (OTTO, UHU, Kerbholz idiom, "Das macht nach Adam Ries") with a Chinese gloss – fine?
+46. schriftlichos5 shows the operation buttons as "·" and ":" (German signs) – change to × and ÷ in zh?

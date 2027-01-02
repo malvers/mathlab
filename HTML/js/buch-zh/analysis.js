@@ -80,6 +80,10 @@ window.BuchZH && BuchZH.add('analysis', {
         'Gerade und Parabel': '直线与抛物线',
         'Geradenschar': '直线族',
         'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': '直线族，突出显示所选参数对应的直线',
+        'Wurzelkurve': '平方根函数曲线',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': '拖动点 P。滑块让 Q 在曲线上移动，下图中距离 d(x) 随之增大或减小。',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': '曲线、点 P 以及曲线上的点 Q，还有它们之间的距离',
+        'Parallelen': '平行直线',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -224,6 +228,17 @@ window.BuchZH && BuchZH.add('analysis', {
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', '恰有一个公共点，直线在 $x = '],
         ['$. Das passiert für $a = \\pm 2$.', '$ 处与抛物线<b>相切</b>。$a = \\pm 2$ 时就是这种情况。'],
         ['$. Das passiert für $a = \\pm 2$。', '$ 处与抛物线<b>相切</b>。$a = \\pm 2$ 时就是这种情况。'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', '最短的线段（绿色）与切线垂直：夹角 $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$。所以这个点也叫做垂足。'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', '最小值在范围的端点处，那里的线段不一定与切线垂直。'],
+        // geradenschar (lb9-2)
+        ['Alle Geraden gehen durch $', '所有直线都经过 $'],
+        ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.', '$：当 $x = 2$ 时 $a$ 消去了。参数是斜率，但少了一条直线：竖直的 $x = 2$。'],
+        ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$。', '$：当 $x = 2$ 时 $a$ 消去了。参数是斜率，但少了一条直线：竖直的 $x = 2$。'],
+        ['Die Steigung ist immer $0.5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', '斜率总是 $0.5$：这些直线互相平行，没有公共点。参数使它们平移。'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', '斜率总是 $0.5$：这些直线互相平行，没有公共点。参数使它们平移。'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', '恰好一个公共点，直线在 $x = '],
+        ['$. Das passiert für $a = \\pm 2$.', '$ 处与抛物线<b>相切</b>。这发生在 $a = \\pm 2$ 时。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -284,5 +299,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // of "Nach dem Kürzen … Der Graph ist eine waagerechte Gerade mit einem Loch." before the phrases above can take it whole
         [/Nach dem Kürzen steht kein \$x\$ mehr im Nenner: (?:Der Graph ist |与基本函数相比，图象)(eine waagerechte Gerade|eine Gerade) mit (einem Loch|Löchern)[.。]/g,
             (m, g, l) => '约分后分母中不再含有 $x$：图象是一条' + (g === 'eine Gerade' ? '直线' : '水平直线') + '，上面有' + (l === 'einem Loch' ? '一个' : '几个') + '空洞。'],
+        // book zh-23 mathegy12lk-zh:
+        // abstandmin: the colon after Q(x, f(x)) full-width
+        [/\)\$: \$\\;d\(x\)\^2 = /g, ')$：$\\;d(x)^2 = '],
     ]
 });

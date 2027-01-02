@@ -417,5 +417,15 @@ window.BuchZH && BuchZH.add('gy6', {
         [/(Damit kürzt man: \$[^$]*\$)\./g, '$1。'],
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
         [/Gewählt: Uhrzeit /g, '已选：时刻 '],
+        // a repeating decimal in TeX (bruchbild6: 83{,}\overline{3}\,\%): the decimal point of Chinese schools
+        [/(\d)\{,\}(\d*\\overline\{)/g, '$1.$2'],
+        // book zh-15 mathe6-zh:
+        // darstellung6: the full stop after the chosen pair ("Gewählt: t 2 → h 15. ")
+        [/(Gewählt: [^<.]*?→ [^<]*?\d)\. /g, '$1。'],
+        // zufall6 on pages that also load gy5: its word 'Zahl' → 数 parks the coin side "Zahl" before the zh-16 rule below runs, so the
+        // coin side 反面 is tied to the place of the placeholder: the last of the two rows of the coin table, the second bar label
+        // of the coin chart (x 235; the dice labels are digits, the wheel has three bars at other places)
+        [/(<table class="b-table g-tab g6-tab"><tr>(?:<th>[^<]*<\/th>){4}<\/tr><tr><td>[^<]*<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><tr><td>)(?:Zahl|\u0003\d+\u0004)(<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><\/table>)/g, '$1反面$2'],
+        [/(<text class="d-num" x="235" y="210" text-anchor="middle">)(?:Zahl|\u0003\d+\u0004)(<\/text>)/g, '$1反面$2'],
     ]
 });
