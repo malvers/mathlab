@@ -189,10 +189,12 @@ window.BuchZH && BuchZH.add('os5', {
         [/ Hinten hängst du Nullen an, das ändert den Wert nicht\./g, '在末尾添上 0，数的大小不变。'],
         [/Hole die (\d) herunter: (\d+)\. /g, '把 $1 移下来：$2。'],
         [/In die (\d) passt die (\d) nicht, nimm die ersten (\d+) Ziffern: (\d+)\. /g, '$1 里不够 $2，就看前 $3 位：$4。'],
-        [/, denn (\d+) · (\d) = (\d+)\. /g, '，因为 $1 · $2 = $3。'],
+        [/, denn (\d+) [·×] (\d) = (\d+)\. /g, '，因为 $1 × $2 = $3。'],
         [/Es bleibt (\d+)\./g, '余 $1。'], [/Es bleibt nichts übrig\./g, '没有余数。'],
         [/ Hier kommt das Komma: Setze es auch im Ergebnis\./g, '这里有小数点：商里也点上小数点。'],
         [/(<td class="os5-r">): /g, '$1÷ '], [/ Rest (\d+)/g, ' 余 $1'],
+        // the notes under the written sums: the full stops after the estimate and the check ("Überschlag: 4 700 + 1 300 = 6 000. Probe: …")
+        [/((?:Überschlag|Probe): [\d\u202f ·×÷:+−=,]+?)\.(?= |<|$)/g, '$1。'],
         [/Die Division geht nicht auf\. Nach (\d+) Stellen hinter dem Komma wird abgebrochen\./g, '这个除法除不尽。算到小数点后 $1 位就停下。'],
         // vorrangSteps: the errors
         [/([\d\u202f ]+) − ([\d\u202f ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 在自然数中算不了。'],
