@@ -261,3 +261,57 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
     Schwibbogen = 烛光拱架, Weihnachtspyramide = 圣诞塔, Skatblatt = 斯卡特牌 – fine?
 32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
     `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
+
+## zh-rest-d (02.01.2027): mathegy12lk, mathegy7, mathe7, mathe6
+
+Books zh-23 mathegy12lk-zh (12 chapters), zh-11 mathegy7-zh (11), zh-16 mathe7-zh (9), zh-15 mathe6-zh (10). New modules
+js/buch-zh/gy7.js, gy6.js, gy8.js, os6.js, os7.js (gy5.js builds on the zh-21 module; the gy6 block of OS 6 and the gy8 rueckwaerts8
+entries are the zh-10 / zh-12 entries letter for letter).
+
+- Analysis LK 12: Stammfunktion 原函数, Integralfunktion 积分上限函数, Simpsonregel 辛普森公式, Keplersche Fassregel 开普勒酒桶公式,
+  Abbruchregel 终止准则, Integrationsgrenze 积分限, unbegrenzte Fläche 无界区域的面积, Stützstelle 分点, Mittelpunktsregel 中点法,
+  Stetigkeitskorrektur 连续性修正, Satz von de Moivre-Laplace 棣莫弗–拉普拉斯定理 (en dash).
+- Vectors LK 12: windschief 异面, Lotgerade / Lotfußpunkt 垂线 / 垂足, Hilfsebene 辅助平面, Sehwinkel 视角, Büschel 直线束,
+  Parallelenschar 平行直线族, Ortskurve 轨迹, Skalarprodukt written · (the German ∘ note kept with \mathbin{\circ}).
+- Geometry GY 7: Passante 相离的直线, Sekante 割线, Tangente 切线, Sehne 弦, Berührungspunkt 切点, Umkreis / Inkreis 外接圆 / 内切圆
+  (U, I, ϱ kept), Mittelsenkrechte 垂直平分线, Winkelhalbierende 角平分线, Thaleskreis 泰勒斯圆, Peripherie- / Zentriwinkel 圆周角 / 圆心角,
+  Sehnenviereck 圆内接四边形, Voraussetzung / Behauptung 题设 / 结论, Umkehrung 逆命题 / 逆定理, genau dann, wenn 当且仅当,
+  Allaussage / Existenzaussage 全称命题 / 存在性命题, Gegenbeispiel 反例, Nebenwinkel 邻补角, Scheitelwinkel 对顶角, Stufen- /
+  Wechselwinkel 同位角 / 内错角, Planfigur 草图, Konstruktionsplan 作图步骤, Konstruktionsbeschreibung 作法, vorwärts / rückwärts arbeiten
+  顺推 / 逆推, WSW / SSS / SWS 角边角 ASA / 边边边 SSS / 边角边 SAS, SsW 边边角（大边对角）, Drachenviereck 筝形, Haus der Vierecke 四边形之家.
+- Numbers GY 7 / OS 6–7: Betrag 绝对值, Gegenzahl 相反数, gebrochene Zahlen ℚ⁺ 非负分数, Mengendiagramm 集合图（韦恩图）, Vorzeichen /
+  Rechenzeichen 性质符号 / 运算符号, Potenz 乘方, Quadratwurzel 平方根（算术平方根）, Punkt vor Strich 先乘除后加减, Vorrangregeln 运算顺序,
+  Vertauschungs- / Verbindungs- / Verteilungsgesetz 交换律 / 结合律 / 分配律, Äquivalenzumformung 同解变形, Term 式子, Termwert 式子的值,
+  Variable 变量 (GY 7: 未知数（变量）), Verhältnisgleichung 比例式 (the colon a : b = c : d kept), Erweitern / Kürzen 扩分 / 约分,
+  gleichnamig machen 通分, Hauptnenner 最小公分母, Kehrwert 倒数, endlich / periodisch 有限小数 / 循环小数, Periode 循环节,
+  gemischte Zahl 带分数, Zahlenstrahl 数射线, Zahlengerade 数轴, Quadrant 象限 (第一象限 …).
+- Percent and interest: Grundwert / Prozentwert / Prozentsatz 基准量 G / 比较量 W / 百分率 p % (letters kept), Dreisatz 归一法,
+  Rabatt 折扣, Skonto 现金折扣, Mehrwertsteuer 增值税, netto / brutto 净价 / 含税价, vermehrter / verminderter Grundwert 增加后的量 /
+  减少后的量, um / auf 增加了 / 增加到, Prozentpunkte 百分点, Faktor 因数, Kapital K 本金, Zinssatz 利率, Jahres- / Tageszinsen 年利息 /
+  按天计算的利息, Zinsjahr 计息年, Zinseszins 复利, Dispokredit 透支贷款, 72er-Regel 72 法则.
+- Solids: Schrägbild 直观图（斜二测画法）, Zweitafelbild 两视图, Aufriss / Grundriss 主视图 / 俯视图, Seitenansicht 侧视图, Rissachse
+  投影轴 x₁₂, Ordnungslinie 投影连线, wahre Länge / Größe 实长 / 实形, Netz 展开图, Bauplan 搭建图, Mantel M 侧面积 / 侧面, Oberfläche O
+  表面积, h_s 斜高, Prisma / Pyramide / Pyramidenstumpf 棱柱 / 棱锥 / 棱台, Polyeder 多面体, platonische Körper 柏拉图立体（正多面体）,
+  Euler e − k + f = 2 with the German letters (顶点数 e, 棱数 k, 面数 f), Dichte ϱ 密度, Parkett 密铺, zerlegungsgleich 剖分等积,
+  inhaltsgleich 等积.
+- Data and chance: Säulen- / Linien- / Kreisdiagramm 条形 / 折线 / 扇形统计图, Zufallsversuch 随机试验, Ergebnismenge 样本空间 Ω,
+  Gegenereignis 对立事件, sicheres / unmögliches Ereignis 必然 / 不可能事件, Laplace-Versuch 古典概型（拉普拉斯试验）, Urliste 原始数据表,
+  Strichliste 划记表, absolute / relative Häufigkeit 频数 / 频率, Glücksrad 幸运转盘, Pasch 对子, Reißzwecke 图钉.
+- Assignments OS 6: eindeutig 唯一对应, eineindeutig 一一对应, mehrdeutig 一对多 (as the zh-10 widget words), direkt / indirekt
+  proportional 成正比例 / 成反比例, quotientengleich / produktgleich 商相等 / 积相等.
+- Notation: ÷ for division in grades 5–7 (also in the widgets, only inside TeX or tied to the widget's markup), a ratio and a map
+  scale keep the colon; TR / DGS badges → 计算器 / 几何软件; German text inside TeX `\text{…}` translated in these four books
+  (\text{大于 } 4, \text{欧元}, V_\text{大}) – this deviates from point 32 above.
+
+### Open questions (zh-rest-d)
+
+33. 条形统计图 (mathegy7, mathe7 text) vs 柱形图 (pruefung-zh achsentrick, daten.js): one word for Säulendiagramm?
+34. 非负分数 for the German "gebrochene Zahlen" ℚ⁺ – Chinese books have no own name for this set.
+35. 相离的直线 for Passante; the German letters U, I, ϱ (circles), e, k, f (Euler), G, M, O, u (prisms) kept – or Chinese letters?
+36. ÷ in the text of grades 5–7 and \div in TeX; the colon kept for ratios – fine?
+37. `\text{…}` in TeX translated in these books (see above) while point 32 keeps it German: which rule for all books?
+38. Place names: 菲希特尔山, 开姆尼茨, 格尔利茨, 安娜贝格–布赫霍尔茨, 日德兰半岛 – fine?
+39. Glücksrad: 幸运转盘 (spiele, stochastik, gy6) vs 转盘 (gy8 zh-12 widget text) – one word? Laplace-Versuch: 古典概型 (chapter text)
+    vs 等可能试验 (gluecksrad8 of the zh-12 block).
+40. Rechteck: 矩形 (widgets and mathe7 4.1) vs 长方形 (gy5 zh-21 words, OS 6 text in places) – 人教版 uses 长方形 in primary school.
+41. Zahl as a coin side: gy5 (zh-21) has the word 'Zahl' = 数, so zufall6 parks it and rules write 反面 (as the Turkish edition does).
