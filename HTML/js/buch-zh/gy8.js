@@ -71,7 +71,8 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Der Term $', '式子 $'], ['$ ist ', '$，'], ['</b>: Zuletzt wird ', '</b>：最后一步做的是'], ['Basis $', '底数 $'], ['$, Exponent $', '$，指数 $'],
         ['Für $x = ', '当 $x = '], ['$ hat er den Wert ', '$ 时，它的值为 '], ['Ausgewählt: ', '选中：'], ['der Teilterm $', '子式 $'],
         [' mit dem Wert $', '，值为 $'], ['die Variable $x$ mit dem Wert $', '变量 $x$，值为 $'], ['die Zahl $', '数 $'],
-        // binomformeln8
+        // binomformeln8 (the aria label of the svg string as a phrase, as js/buch-zh/gleichungen.js does it)
+        ['aria-label="Binomische Formel als Flächenbild"', 'aria-label="用面积图表示的乘法公式"'],
         ['Das große Quadrat besteht aus vier Teilen: $a^2$, zweimal $ab$ und $b^2$. Wer nur $a^2 + b^2$ rechnet, vergisst die beiden blauen Rechtecke.',
             '大正方形由四部分组成：$a^2$、两个 $ab$ 和 $b^2$。只算 $a^2 + b^2$ 的人，忘掉了两个蓝色的长方形。'],
         ['Vom Quadrat $a^2$ nimmst du die beiden roten Streifen $ab$ weg. Das grüne Eckquadrat $b^2$ steckt in beiden Streifen, du hast es also zweimal weggenommen. Einmal kommt es zurück: $+\\,b^2$.',
