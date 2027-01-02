@@ -81,6 +81,18 @@ Preview cards (02.01.2027, Doc: "Ja, bitte pushen und Vorschaubilder bauen"): ma
 (og/buch-<book>-zh*.jpg) and the 8 covers in resources/og. No page pictures: the zh books have no print edition
 (`druck: false`, no druck.html), so seitenbilder.mjs does not list them.
 
+## All 24 books (02.01.2027)
+
+Doc, 02.01.2027: the Gymnasium and Oberschule books were still missing in Chinese. The last 16 books, four translators in
+parallel (branches claude/zh-rest-a … -d, merged in claude/zh-rest), blocks = the Turkish ones: Gymnasium `mathegy11-zh`
+(zh-9), `mathegy12-zh` (zh-8), `mathegy11lk-zh` (zh-22), `mathegy12lk-zh` (zh-23), `mathegy10-zh` (zh-20), `mathegy9-zh`
+(zh-13), `mathegy8-zh` (zh-12), `mathegy7-zh` (zh-11), `mathegy6-zh` (zh-10), `mathegy5-zh` (zh-21); Oberschule `mathe10-zh`
+(zh-19), `mathe9-zh` (zh-18), `mathe8-zh` (zh-17), `mathe7-zh` (zh-16), `mathe6-zh` (zh-15), `mathe5-zh` (zh-14) – each
+complete, with its start page, 中文版 buttons on all its editions, BOOK_LANGS and zh photo alts. New modules: folgen,
+komplex, gy5, gy6, gy7, gy8, os5, os6, os7, os8, os9, os10. Grades 5–10 follow 人教版 初中/小学 where it differs from 人教A版
+(`shuyu.md`, sections zh-rest-a … d, open questions 33–82). The hub (i18n-index-zh.js) describes all 24 Chinese editions.
+Preview cards: make-og on Doc's Mac after landing.
+
 ## Not yet
 
 Print edition, a native speaker's review (open questions at the end of `shuyu.md`).

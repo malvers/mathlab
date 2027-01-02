@@ -394,9 +394,9 @@ Grade 6 (mathegy6-zh):
 
 Open questions for a native speaker (zh-8):
 
-33. 点法式 for the German Normalenform $(\vec x - \vec p) \cdot \vec n = 0$ (人教A版 has no name for it; university books say 点法式方程) – fine?
-34. 开普勒酒桶公式 for the Keplersche Fassregel – or 开普勒桶形公式 / 辛普森公式?
-35. 积分函数 for the Integralfunktion $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ (kept from the earlier books) – Chinese books say 变上限积分（积分上限函数）.
+43. 点法式 for the German Normalenform $(\vec x - \vec p) \cdot \vec n = 0$ (人教A版 has no name for it; university books say 点法式方程) – fine?
+44. 开普勒酒桶公式 for the Keplersche Fassregel – or 开普勒桶形公式 / 辛普森公式?
+45. 积分函数 for the Integralfunktion $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ (kept from the earlier books) – Chinese books say 变上限积分（积分上限函数）.
 
 ### Gymnasium 9 (mathegy9-zh, block zh-13)
 
@@ -429,9 +429,9 @@ Open questions for a native speaker (zh-8):
 
 Open questions for a native speaker (zh-13):
 
-36. 定类 / 定序 / 定量尺度 for Nominal- / Ordinal- / metrische Skala – do Chinese Grade 9 pupils know these, or is 分类数据 / 顺序数据 / 数值数据 better?
-37. 射影定理（高）/（直角边）for Höhensatz and Kathetensatz – fine, or name them by formula only?
-38. 幂的运算法则 / 运算律保持不变的原则 for Potenzgesetze / Permanenzprinzip – the second has no school term in China.
+46. 定类 / 定序 / 定量尺度 for Nominal- / Ordinal- / metrische Skala – do Chinese Grade 9 pupils know these, or is 分类数据 / 顺序数据 / 数值数据 better?
+47. 射影定理（高）/（直角边）for Höhensatz and Kathetensatz – fine, or name them by formula only?
+48. 幂的运算法则 / 运算律保持不变的原则 for Potenzgesetze / Permanenzprinzip – the second has no school term in China.
 
 ### Gymnasium 5 (mathegy5-zh, block zh-21; new module js/buch-zh/gy5.js)
 
@@ -468,10 +468,10 @@ Open questions for a native speaker (zh-13):
 
 Open questions for a native speaker (zh-21):
 
-39. 扩分 for "erweitern" (Chinese primary books only say 分子和分母同时乘相同的数) – acceptable as a short name?
-40. The place-value widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) – confusing for Chinese pupils who learn 个级/万级/亿级?
-41. 优角 for "überstumpfer Winkel" and 零角 for "Nullwinkel" – fine for grade 5?
-42. Letters u (Umfang), A (Fläche), O (Oberfläche) kept from the German book, with the Chinese C / S named once – or replace them?
+49. 扩分 for "erweitern" (Chinese primary books only say 分子和分母同时乘相同的数) – acceptable as a short name?
+50. The place-value widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) – confusing for Chinese pupils who learn 个级/万级/亿级?
+51. 优角 for "überstumpfer Winkel" and 零角 for "Nullwinkel" – fine for grade 5?
+52. Letters u (Umfang), A (Fläche), O (Oberfläche) kept from the German book, with the Chinese C / S named once – or replace them?
 
 ### Oberschule 9 (mathe9-zh, block zh-18; new module js/buch-zh/os9.js; gy7.js copied from zh-rest-d)
 
@@ -499,10 +499,10 @@ Open questions for a native speaker (zh-21):
 
 Open questions for a native speaker (zh-18):
 
-43. Vertex form: the text uses $y = (x - h)^2 + k$ while the parabola widget still shows the German sliders d and e (with "$d = -h$") – clear enough?
-44. 坡度 for "Steigung in Prozent" (Chinese 坡度 is usually a ratio i = h : l) – or 坡度百分比?
-45. D = (p/2)² − q called 判别式 like Δ = b² − 4ac – acceptable, or name it differently?
-46. 极差 for "Spannweite" (人教版 七年级 / 八年级) – fine for an Oberschule grade 9 pupil?
+53. Vertex form: the text uses $y = (x - h)^2 + k$ while the parabola widget still shows the German sliders d and e (with "$d = -h$") – clear enough?
+54. 坡度 for "Steigung in Prozent" (Chinese 坡度 is usually a ratio i = h : l) – or 坡度百分比?
+55. D = (p/2)² − q called 判别式 like Δ = b² − 4ac – acceptable, or name it differently?
+56. 极差 for "Spannweite" (人教版 七年级 / 八年级) – fine for an Oberschule grade 9 pupil?
 ## zh-rest-c (02.01.2027): mathegy11lk-zh (zh-22), mathegy8-zh (zh-12), mathe8-zh (zh-17)
 
 ### Gymnasium 11 Leistungskurs (zh-22, mathegy11lk-zh)
@@ -636,15 +636,15 @@ in plain text accept both (`21[,.]90`).
 
 #### Open questions for the native speaker (zh-rest-c)
 
-1. Gymnasium: 文理中学 (grade 8 book) vs 文理高中 (LK book) — one word for all books?
-2. Laplace-Versuch: 等可能试验 (mine, gy8 zh-12, first pushed) vs 古典概型 (zh-rest-d); Feld 扇区 vs 格 — which for the gluecksrad8 keys?
-3. 介值定理 vs 零点存在定理 (gy11lk); 定点向量 for Stützvektor; 曲率无突变 for krümmungsruckfrei; 极点 for Polstelle.
-4. 斜率 for Anstieg already in grade 8 (人教 初中 only says k); keeping m, n instead of k, b.
-5. The German letter Z for the centre of zentrische Streckung kept (Chinese books use O).
-6. Widget label 式子 (shared key of exponential.js) vs 代数式 in the grade-8 page text.
-7. Oberschule: 中间学校 as the explanation (zh-rest-d) — or 中学 / 实科中学?
-8. Passante: 与圆相离的直线 in the text, 相离 on the widget button — is a short noun wanted?
-9. Laminat 复合地板 or 强化地板; Kaltmiete / Warmmiete 基本租金 / 总租金 — the usual words in a Chinese flat advert?
+57. Gymnasium: 文理中学 (grade 8 book) vs 文理高中 (LK book) — one word for all books?
+58. Laplace-Versuch: 等可能试验 (mine, gy8 zh-12, first pushed) vs 古典概型 (zh-rest-d); Feld 扇区 vs 格 — which for the gluecksrad8 keys?
+59. 介值定理 vs 零点存在定理 (gy11lk); 定点向量 for Stützvektor; 曲率无突变 for krümmungsruckfrei; 极点 for Polstelle.
+60. 斜率 for Anstieg already in grade 8 (人教 初中 only says k); keeping m, n instead of k, b.
+61. The German letter Z for the centre of zentrische Streckung kept (Chinese books use O).
+62. Widget label 式子 (shared key of exponential.js) vs 代数式 in the grade-8 page text.
+63. Oberschule: 中间学校 as the explanation (zh-rest-d) — or 中学 / 实科中学?
+64. Passante: 与圆相离的直线 in the text, 相离 on the widget button — is a short noun wanted?
+65. Laminat 复合地板 or 强化地板; Kaltmiete / Warmmiete 基本租金 / 总租金 — the usual words in a Chinese flat advert?
 ## zh-rest-d (02.01.2027): mathegy12lk, mathegy7, mathe7, mathe6
 
 Books zh-23 mathegy12lk-zh (12 chapters), zh-11 mathegy7-zh (11), zh-16 mathe7-zh (9), zh-15 mathe6-zh (10). New modules
@@ -688,16 +688,16 @@ entries are the zh-10 / zh-12 entries letter for letter).
 
 ### Open questions (zh-rest-d)
 
-33. 条形统计图 (mathegy7, mathe7 text) vs 柱形图 (pruefung-zh achsentrick, daten.js): one word for Säulendiagramm?
-34. 非负分数 for the German "gebrochene Zahlen" ℚ⁺ – Chinese books have no own name for this set.
-35. 相离的直线 for Passante; the German letters U, I, ϱ (circles), e, k, f (Euler), G, M, O, u (prisms) kept – or Chinese letters?
-36. ÷ in the text of grades 5–7 and \div in TeX; the colon kept for ratios – fine?
-37. `\text{…}` in TeX translated in these books (see above) while point 32 keeps it German: which rule for all books?
-38. Place names: 菲希特尔山, 开姆尼茨, 格尔利茨, 安娜贝格–布赫霍尔茨, 日德兰半岛 – fine?
-39. Glücksrad: 幸运转盘 (spiele, stochastik, gy6) vs 转盘 (gy8 zh-12 widget text) – one word? Laplace-Versuch: 古典概型 (chapter text)
+66. 条形统计图 (mathegy7, mathe7 text) vs 柱形图 (pruefung-zh achsentrick, daten.js): one word for Säulendiagramm?
+67. 非负分数 for the German "gebrochene Zahlen" ℚ⁺ – Chinese books have no own name for this set.
+68. 相离的直线 for Passante; the German letters U, I, ϱ (circles), e, k, f (Euler), G, M, O, u (prisms) kept – or Chinese letters?
+69. ÷ in the text of grades 5–7 and \div in TeX; the colon kept for ratios – fine?
+70. `\text{…}` in TeX translated in these books (see above) while point 32 keeps it German: which rule for all books?
+71. Place names: 菲希特尔山, 开姆尼茨, 格尔利茨, 安娜贝格–布赫霍尔茨, 日德兰半岛 – fine?
+72. Glücksrad: 幸运转盘 (spiele, stochastik, gy6) vs 转盘 (gy8 zh-12 widget text) – one word? Laplace-Versuch: 古典概型 (chapter text)
     vs 等可能试验 (gluecksrad8 of the zh-12 block).
-40. Rechteck: 矩形 (widgets and mathe7 4.1) vs 长方形 (gy5 zh-21 words, OS 6 text in places) – 人教版 uses 长方形 in primary school.
-41. Zahl as a coin side: gy5 (zh-21) has the word 'Zahl' = 数, so zufall6 parks it and rules write 反面 (as the Turkish edition does).
+73. Rechteck: 矩形 (widgets and mathe7 4.1) vs 长方形 (gy5 zh-21 words, OS 6 text in places) – 人教版 uses 长方形 in primary school.
+74. Zahl as a coin side: gy5 (zh-21) has the word 'Zahl' = 数, so zufall6 parks it and rules write 反面 (as the Turkish edition does).
 
 ### mathe5-zh
 
@@ -726,9 +726,23 @@ entries are the zh-10 / zh-12 entries letter for letter).
 
 ### Open questions (mathe5-zh)
 
-42. Stellenwerttafel: the book groups by three German places (Tausender, Millionen); Chinese schools read in four-digit 级 (万, 亿).
+75. Stellenwerttafel: the book groups by three German places (Tausender, Millionen); Chinese schools read in four-digit 级 (万, 亿).
     Kept the German grouping with 百万组 / 千组 – or add the Chinese 数位顺序表?
-43. 十进分数 in the chapter text vs "分母是 10、100、1000 的分数" in b's stellenwert5 – one word?
-44. Überstumpfer Winkel 优角: fine for grade 5, or 大于平角的角?
-45. German words kept on purpose (OTTO, UHU, Kerbholz idiom, "Das macht nach Adam Ries") with a Chinese gloss – fine?
-46. schriftlichos5 shows the operation buttons as "·" and ":" (German signs) – change to × and ÷ in zh?
+76. 十进分数 in the chapter text vs "分母是 10、100、1000 的分数" in b's stellenwert5 – one word?
+77. Überstumpfer Winkel 优角: fine for grade 5, or 大于平角的角?
+78. German words kept on purpose (OTTO, UHU, Kerbholz idiom, "Das macht nach Adam Ries") with a Chinese gloss – fine?
+79. schriftlichos5 shows the operation buttons as "·" and ":" (German signs) – change to × and ÷ in zh?
+
+## zh-rest merge (02.01.2027, the four branches in claude/zh-rest)
+
+One Chinese per German key across all modules after the union (check.mjs): where two branches translated the same widget
+key differently, the entry already on main stays, otherwise the last new one (the engine's order). Chosen at the merge:
+Anteil = 所占比例 (gy6 and gy7; the branches had 所占的比 / 百分比); the coin side "Zahl" only by gy6's rules (反面), since gy5
+has 'Zahl' = 数; Einheitswürfel by gy8's rules (单位正方体 in Gulliver, 小正方体 in gy5's solids widget, as tr).
+
+### Open questions (merge)
+
+80. School name: the books say 文理中学 (Gymnasium) and 中间学校 / 实科方向 (Oberschule); is one wording for all 24 start pages wanted?
+81. Widget and chapter text can differ where two translators shared a widget: 扇区 / 格 for the fields of the Glücksrad,
+    等可能试验 / 古典概型 for Laplace-Versuch, 平方根曲线 / 平方根函数曲线 – one word each?
+82. 所占比例 for "Anteil" in the pie-chart and survey widgets (grades 6–7) – or 所占百分比?
