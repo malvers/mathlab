@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 OS 10 · 第 2.2 章 · 指数函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="增长与衰减，增长因子，复利，半衰期。第 2.2 章，互动教科书《数学 · Oberschule 10》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · OBERSCHULE 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.2 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.2 章 · 学习领域 2 · 11月</p>
+            <h1>指数函数</h1>
+            <p class="b-hero-lead">按复利计息的存款、细菌培养、血液中的药物、手机的贬值：这里不是每年增加同样多，而是每次都乘以同一个<b>因子</b>。这就是<b>指数增长</b>，用 $y = c \cdot a^x$ 来描述。</p>
+            <div class="b-chips"><span class="b-chip">4 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">增长</span><span class="b-chip">衰减</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["100*1.2^x","100+20*x"]' data-labels='["指数","线性"]' data-lat="[8.3,9.4]" data-x="-0.5,10.5" data-y="-40,640" data-xl="t" data-yl="B" data-h="240" data-aria="初始值同为 100 的指数增长和线性增长"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>根据表格和图象区分<b>线性</b>增长和<b>指数</b>增长</li>
+                <li>由百分率写出<b>增长因子</b>，反之亦然</li>
+                <li>用 $y = c \cdot a^x$ 计算：初始值、复利、翻倍和<b>半衰期</b></li>
+                <li>用函数绘图器检验模型，并认识到它们的局限</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="138" data-ph="€"><p class="b-q-text">120 € 加价 15%：新价格是多少欧元？</p><div class="b-sol"><p>$120 \times 1.15$</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="值"><p class="b-q-text">$2^5$ = ?</p><div class="b-sol"><p>$2 \times 2 \times 2 \times 2 \times 2$</p></div></div>
+            <div class="b-q" data-ans="0,8" data-ph="因子"><p class="b-q-text">打八折（优惠 20%）时要乘以哪个因子？</p><div class="b-sol"><p>剩下 80%。</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="值"><p class="b-q-text">$7^0$ = ?</p><div class="b-sol"><p>除 0 以外，任何数的 0 次幂都是 1。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">两个方案</div>
+            <div class="b-text"><p>方案 A：连续 30 天，每天送你 10 €。方案 B：第一天 1 欧分，以后每天都是前一天的 2 倍。</p>
+                <ul><li>你们选哪个方案？先估计，再列表计算。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">掷骰子实验</div>
+            <div class="b-text"><p>掷 100 个骰子。把掷出 6 点的骰子都拿走，剩下的再掷。</p>
+                <ul><li>记下每次掷完后的个数。大约掷几次后还剩一半？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="指数增长" data-toc-k="1" data-toc-short="1 增长">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>指数增长</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>方案 A 在 30 天后带来 300 €。方案 B 仅第 30 天一天就有 $0.01 \times 2^{29} \approx 5.4$ 百万欧元。A 每天加上同一个<b>加数</b>：线性增长。B 每天乘以同一个<b>因子</b>：指数增长。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 指数函数</div>
+                <div class="b-text">
+                    <p>$y = c \cdot a^x$⁠，其中 $c$ 是<b>初始值</b>（$x = 0$ 时），$a$ 是<b>增长因子</b>，$a \gt 0$⁠，$a \neq 1$⁠。</p>
+                    <p>增加 $p\,\%$⁠：$a = 1 + \dfrac{p}{100}$⁠。$\;$ 减少 $p\,\%$⁠：$a = 1 - \dfrac{p}{100}$⁠。</p>
+                    <p>$a \gt 1$⁠：增长；$0 \lt a \lt 1$⁠：衰减。所有图象 $y = a^x$ 都经过 $(0, 1)$⁠，x 轴是渐近线。</p>
+                    <p>从表格识别：相邻两个值的<b>商相等</b>。线性：差相等。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>幂函数还是指数函数？</b>$x^2$ 中变量在底数上，$2^x$ 中变量在指数上。</p>
+            <p class="b-note"><b>经验法则：</b>以 $p\,\%$ 增长时，大约 $\tfrac{70}{p}$ 步后数值翻倍。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 增长模型</div>
+        <p class="b-help" style="margin:0 0 12px">比较线性增长和指数增长。改变初始值和因子，观察指数函数什么时候反超。</p>
+        <div data-widget="wachstumsmodell"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 复利</div>
+            <div class="b-text"><p>1000 € 按 3% 的年利率存入，利息也一起计息。10 年后有多少钱？</p></div>
+            <div class="b-sol"><p>$K(10) = 1000 \times 1.03^{10} \approx$ <span class="b-res">1343.92 €</span>。不算复利就只有 1300 €。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 由两个值列方程</div>
+            <div class="b-text"><p>一个数量开始是 50，一年后是 75。按指数增长写出方程。</p></div>
+            <div class="b-sol"><p>$c = 50$⁠，$a = \tfrac{75}{50} = 1.5$⁠：<span class="b-res">$y = 50 \times 1.5^x$</span>。3 年后：$168.75$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出因子：a) +5% b) +0.5% c) −20% d) −3%。</p></div>
+            <div class="b-sol"><p>a) 1.05 b) 1.005 c) 0.8 d) 0.97</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>线性还是指数？a) 3，6，12，24 b) 3，6，9，12 c) 400，360，324 d) 400，360，320。</p></div>
+            <div class="b-sol"><p>a) 指数（×2） b) 线性（+3） c) 指数（×0.9） d) 线性（−40）</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一种细菌培养物每小时翻一倍。开始时有 500 个。5 小时后和 10 小时后各有多少个？</p></div>
+            <div class="b-sol"><p>$500 \times 2^5 = 16\,000$⁠，$500 \times 2^{10} = 512\,000$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个镇有 10 000 人，人口每年增长 1.5%。4 年后有多少人？大约多少年后达到 20 000 人？</p></div>
+            <div class="b-sol"><p>$10\,000 \times 1.015^4 \approx 10\,614$⁠。大约 $70 \div 1.5 \approx 47$ 年后翻倍（精确值：46.6）。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个频道有 100 个粉丝，粉丝数每月翻一倍。一年后、两年后各有多少？评价这个模型。</p></div>
+            <div class="b-sol"><p>$409\,600$ 和大约 17 亿——差不多地球上每五个人中就有一个。指数增长总会碰到极限。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1,05" data-ph="因子"><p class="b-q-text">+5% 时的因子？</p><div class="b-sol"><p>$1 + 0.05$</p></div></div>
+        <div class="b-q" data-ans="16000" data-ph="个数"><p class="b-q-text">5 小时后的细菌数（练习 3）？</p><div class="b-sol"><p>$500 \times 32$</p></div></div>
+        <div class="b-q" data-ans="1343,92" data-tol="0.005" data-ph="€"><p class="b-q-text">例 1 中的存款是多少欧元？</p><div class="b-sol"><p>$1000 \times 1.03^{10}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="衰减与半衰期" data-toc-k="2" data-toc-short="2 衰减">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>衰减与半衰期</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在掷骰子实验中，每掷一次大约剩下 $\tfrac56$ 的骰子。数量以因子 $\tfrac56 \approx 0.83$ 减少。掷四次后还剩 $100 \cdot \left(\tfrac56\right)^4 \approx 48$ 个：大约一半。这段时间叫作<b>半衰期</b>。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 衰减</div>
+                <div class="b-text">
+                    <p>在指数衰减中，数量总是经过同样长的时间减半，这段时间就是<b>半衰期</b> $T$⁠。</p>
+                    <p>经过 $n$ 个半衰期后，还剩 $c \cdot \left(\tfrac12\right)^n$⁠。</p>
+                    <p>减少的百分率<b>不能</b>相加：两次各减少 20%，得 $0.8 \times 0.8 = 0.64$⁠，也就是减少 36%，而不是 40%。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>贬值：</b>汽车在最初几年里每年常常损失大约五分之一的价值——每次都按剩余价值算。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">图 · 按相同的步长减半</div>
+        <p class="b-help" style="margin:0 0 12px">80 mg 一种半衰期为 6 小时的药物：每过 6 小时，剩余量减半。</p>
+        <div data-widget="graph" data-fns='["80*0.5^(x/6)"]' data-labels='["80 · 0.5^(t/6)"]' data-lat="[9]" data-x="-1,25" data-y="-6,90" data-xl="t（h）" data-yl="mg" data-pts="[[0,80],[6,40],[12,20],[18,10],[24,5]]" data-h="260" data-aria="药物的代谢：0、6、12、18 和 24 小时后分别剩 80、40、20、10 和 5 毫克"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 药物</div>
+            <div class="b-text"><p>半衰期为 6 小时，80 mg 药物在 18 小时后还剩多少？</p></div>
+            <div class="b-sol"><p>18 小时是三个半衰期：$80 \times 0.5^3 =$ <span class="b-res">10 mg</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 贬值</div>
+            <div class="b-text"><p>一部 800 € 的智能手机每年损失 20% 的价值。2 年后它值多少？</p></div>
+            <div class="b-sol"><p>$800 \times 0.8^2 =$ <span class="b-res">512 €</span>。如果减去 $2 \times 20\%$⁠，就会错误地得到 480 €。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>铯-137 的半衰期大约是 30 年。100 g 铯-137 在 30、60 和 90 年后各剩多少？</p></div>
+            <div class="b-sol"><p>50 g，25 g，12.5 g</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一种药物每小时被代谢掉 20%。100 mg 在 3 小时后还剩多少？</p></div>
+            <div class="b-sol"><p>$100 \times 0.8^3 = 51.2$ mg</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一座 80 000 人的城市人口每年减少 2%。3 年后有多少人？和每年线性减少 1600 人比较。</p></div>
+            <div class="b-sol"><p>指数 $\approx 75\,295$⁠，线性 75 200。按指数减少时，每年减少的人数会稍微变小。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个价格先提高 20%，再降低 20%。和原价相比怎样？</p></div>
+            <div class="b-sol"><p>$1.2 \times 0.8 = 0.96$⁠：低了 4%。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在掷骰子实验中，每掷一次剩下 $\tfrac56$⁠。说明为什么大约掷 4 次后就少了一半。掷几次后剩下的不到十分之一？</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^4 \approx 0.48$⁠。$\left(\tfrac56\right)^{12} \approx 0.112$⁠，$\left(\tfrac56\right)^{13} \approx 0.093$⁠：掷 13 次后。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="12,5" data-ph="g"><p class="b-q-text">90 年后的铯，单位 g？</p><div class="b-sol"><p>$100 \times 0.5^3$</p></div></div>
+        <div class="b-q" data-ans="51,2" data-ph="mg"><p class="b-q-text">每小时代谢 20% 时，3 小时后的药物，单位 mg？</p><div class="b-sol"><p>$100 \times 0.512$</p></div></div>
+        <div class="b-q" data-ans="512" data-ph="€"><p class="b-q-text">2 年后智能手机值多少欧元？</p><div class="b-sol"><p>$800 \times 0.64$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $f(x) = 3 \times 2^x$⁠，计算 $f(4)$⁠。图象与 y 轴交于哪里？</p></div>
+            <div class="b-sol"><p>$3 \times 16 = 48$⁠。交点 $(0, 3)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一组测量值是 200，240，288，…… 求因子、百分率和下一个值。</p></div>
+            <div class="b-sol"><p>因子 1.2，也就是 +20%。下一个值 345.6。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>5000 € 按 3% 的年利率复利存 5 年。一共得到多少利息？</p></div>
+            <div class="b-sol"><p>$5000 \times 1.03^5 \approx 5796.37$ €，所以利息是 $796.37$ €。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>联系：</b>对 $x = 1$ 到 $6$ 比较 $y = x^2$ 和 $y = 2^x$⁠。从哪里开始 $2^x$ 一直更大？</p></div>
+            <div class="b-sol"><p>1|2，4|4，9|8，16|16，25|32，36|64。从 $x = 5$ 开始 $2^x$ 一直更大。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：棋盘" data-toc-k="X" data-toc-short="棋盘">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">一个古老的传说</span></div>
+    <h2>棋盘上的米粒</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>据说国际象棋的发明者向国王请求这样的奖赏：第一格放一粒米，第二格放两粒，第三格放四粒，每一格都是前一格的两倍，一直放到第 64 格。国王笑他的请求太小了。</p>
+            <p>最后一格上有 $2^{63}$ 粒，合计 $2^{64} - 1 \approx 1.8 \times 10^{19}$ 粒。这是今天全世界一年粮食收成的许多倍。这个传说有许多版本流传下来，最古老的之一见于 13 世纪学者<b>伊本·赫里康</b>的著作。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>伊本·赫里康：《名人列传》（Wafayat al-ayan，传记辞典），约 1256 年；据 H. J. R. Murray：A History of Chess，牛津 1913。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>指数函数</h4><p>$y = c \cdot a^x$⁠，初始值 $c$⁠，因子 $a$</p></div>
+        <div><p>$1000 \times 1.03^{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>因子</h4><p>$+p\,\%$⁠：$1 + \tfrac{p}{100}$⁠，$\;-p\,\%$⁠：$1 - \tfrac{p}{100}$</p></div>
+        <div><p>$-20\%$⁠：$0.8$</p></div></div>
+    <div class="b-rueck"><div><h4>识别</h4><p>商相等：指数；差相等：线性</p></div>
+        <div><p>200，240，288：×1.2</p></div></div>
+    <div class="b-rueck"><div><h4>半衰期</h4><p>经过 $n$ 个半衰期后是 $c \cdot 0.5^n$</p></div>
+        <div><p>80 mg，18 h，$T = 6$ h：10 mg</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="0,85" data-ph="因子"><p class="b-q-text">减少 15% 时的因子？</p><div class="b-sol"><p>$1 - 0.15$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="f(4) ="><p class="b-q-text">对 $f(x) = 3 \times 2^x$⁠，$f(4)$ = ?</p><div class="b-sol"><p>$3 \times 16$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">哪个数列是指数增长的？</p><div class="b-mc"><button>5，10，15，20</button><button>5，10，20，40</button><button>5，7，9，11</button></div><div class="b-sol"><p>因子都是 2。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用计算器</div>
+            <div class="b-q" data-ans="10614" data-tol="0.6" data-ph="人口"><p class="b-q-text">练习 4 中 4 年后的人口，取整？</p><div class="b-sol"><p>$10\,000 \times 1.015^4$</p></div></div>
+            <div class="b-q" data-ans="75295" data-tol="0.6" data-ph="人口"><p class="b-q-text">人口减少的城市 3 年后的人口，取整？</p><div class="b-sol"><p>$80\,000 \times 0.98^3$</p></div></div>
+            <div class="b-q" data-ans="796,37" data-tol="0.005" data-ph="€"><p class="b-q-text">练习 13 中的利息是多少欧元？</p><div class="b-sol"><p>$5796.37 - 5000$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">传染模拟</span><span class="b-lab-what">一样东西怎样以指数方式传播——以及什么时候停下来</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Oberschule 10 年级（实科方向）· 学习领域 2，依据萨克森州 Oberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-zh/exponential.js"></script>
+</body>
+</html>
