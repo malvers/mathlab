@@ -20,7 +20,7 @@ window.BuchZH && BuchZH.add('os7', {
         'Titelbild: ein Hunderterfeld mit 25 hellen Feldern, ein Parkett aus Sechsecken, ein Zahlenstrahl von minus 3 bis 3, ein Prisma und ein Kreisdiagramm':
             '封面图：一个有 25 个浅色格子的百格图、一个由六边形组成的密铺、一条从 −3 到 3 的数轴、一个棱柱和一幅扇形统计图',
         // tageszinsos7: the letters K (本金), Z (利息) and the rate p % as on the pages
-        'Kapital $K$': '本金 $K$', 'Zinssatz $p\\,\\%$': '利率 $p\\%$', 'Tage $t$': '天数 $t$', 'Jahr': '年份',
+        'Kapital $K$': '本金 $K$', 'Zinssatz $p\\,\\%$': '利率 $p\\%$', 'Tage $t$': '天数 $t$', 'Jahr': '年份', 'Tag': '天',
         // dichteos7 ('Stoff', 'Länge $a$', 'Breite $b$' are words of gy7.js and gleichungen.js)
         'Höhe $c$': '高 $c$',
         // quadrantos7 (Quadrant = 象限)
