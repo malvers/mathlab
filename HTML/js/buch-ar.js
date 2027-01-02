@@ -121,6 +121,8 @@
     const LAT = 'A-Za-zÄÖÜäöüß\\u00C0-\\u024F', ARL = '\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06FA-\\u06FF\\u0750-\\u077F';
     const LAT_BEFORE = new RegExp('[' + LAT + ']{2,}[^' + LAT + ARL + '\\ue000]*$'), LAT_AFTER = new RegExp('^[^' + LAT + ARL + '\\ue000]*[' + LAT + ']{2}');
     const RUN_STOP = new RegExp('[' + ARL + '\\n]');
+    // the side of a dot up to the next Arabic letter, new line or separating dot; a Latin letter at its start
+    const SIDE_STOP = new RegExp('[' + ARL + '\\n]|' + MID.source), LAT_START = new RegExp('^[' + LAT + ']');
     const LIST = /^[-+−]?\d[\d\u00a0,]*(?:[ \u00a0]\u00b7[ \u00a0][-+−]?\d[\d\u00a0,]*)+$/;
     function commas(s) {
         if (!MID.test(s) || !AR_LETTER.test(s)) return s;
@@ -158,7 +160,13 @@
                     const L = left.slice(a).split(MID).pop().trim(), R = right.slice(0, b - k - 2).split(MID)[0].trim();
                     if (L && R && !(REL.test(L) && REL.test(R))) continue;
                 }
-                cand.push([i, o, k, /[\d%\u066a\ue000)\]²³¹⁰-⁹₀-₉]/.test(l) || /^[\d\ue000(\[]|^[-+−]\d/.test(r)]);
+                // next to a number also when a Latin run between the dot and the next Arabic word ends with one: in a
+                // right-to-left line that run reads left to right, so its last digit stands beside the dot («الرياضيات ·
+                // GYMNASIUM 12» shows «GYMNASIUM ١٢ · الرياضيات», the ١٢ and the dot read as ١٢٠ - the header of every book,
+                // ar-polish 02.01.2027); the same for a Latin run before the dot that starts with a digit
+                const lr = left.split(SIDE_STOP).pop().replace(/^[\s\u00a0]+/, ''), rr = r.split(SIDE_STOP)[0].replace(/[\s\u00a0]+$/, '');
+                const latinDigit = (LAT_START.test(rr) && /\d$/.test(rr)) || (/^\d/.test(lr) && LAT_START.test(lr.replace(/^[\d\s\u00a0,.]+/, '')));
+                cand.push([i, o, k, /[\d%\u066a\ue000)\]²³¹⁰-⁹₀-₉]/.test(l) || /^[\d\ue000(\[]|^[-+−]\d/.test(r) || latinDigit]);
             }
         });
         if (!cand.length) return s;
@@ -353,8 +361,10 @@
         return lastStrong(s.replace(/\$[^$]*\$/g, ' ').replace(/\u2066[^\u2069]*\u2069/g, ' '));
     }
     if (typeof NodeFilter === 'undefined' || !document.createTreeWalker) { /* tools/buch-en/check.mjs reads the rules only */ }
-    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
-    else isolateText(document.body);
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { isolateText(document.body); titleDots(); });
+    else { isolateText(document.body); titleDots(); }
+    // the title of the tab as well («الرياضيات GY 12 · الفصل 5.1 · …»: the dots beside the digits read as a zero)
+    function titleDots() { const t = commas(document.title); if (t !== document.title) document.title = t; }
 
     // ---------- the module files ----------
     const DICTS = [];
