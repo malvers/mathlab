@@ -34,8 +34,12 @@
     /* ---------- numbers ---------- */
     // digits in groups of three with a narrow no-break space: 4 738 216
     const grp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    // decimal with comma and grouped integer part (English editions: fmt writes a decimal point, so split there)
-    const dec = (x, d = 3) => { const p = B.en ? '.' : ','; const s = fmt(x, d); const [i, f] = s.split(p); return grp(i) + (f ? p + f : ''); };
+    // the decimal separator: a point where Buch.dot is set (English, Swahili, Chinese editions), a comma everywhere else
+    const DP = B.dot ? '.' : ',';
+    // decimal with grouped integer part (fmt writes DP, so split there)
+    const dec = (x, d = 3) => { const s = fmt(x, d); const [i, f] = s.split(DP); return grp(i) + (f ? DP + f : ''); };
+    // a start value for an input field with the separator of the edition ("0,7" → "0.7")
+    const inVal = s => String(s).replace(',', DP);
     const gcd = B.gcd;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     // German number words up to 999 999 999 999
@@ -415,7 +419,7 @@
 
     /* ---------- two numbers on the number line ---------- */
     W('bruchstrahl5', function (box) {
-        const S = { a: box.dataset.a || '3/4', b: box.dataset.b || '0,7' };
+        const S = { a: inVal(box.dataset.a || '3/4'), b: inVal(box.dataset.b || '0,7') };
         const ctr = div(box, 'b-ctrls');
         const inp = (label, key, col) => {
             const c = div(ctr, 'b-ctrl');
@@ -863,7 +867,7 @@
             flaeche: { name: 'Fläche', u: ['km²', 'ha', 'a', 'm²', 'dm²', 'cm²', 'mm²'], f: [100, 100, 100, 100, 100, 100] },
             volumen: { name: 'Volumen', u: ['m³', 'dm³ = l', 'cm³ = ml', 'mm³'], f: [1000, 1000, 1000] }
         };
-        const S = { kind: box.dataset.kind || 'laenge', v: '3,5', from: 0, to: 1 };
+        const S = { kind: box.dataset.kind || 'laenge', v: inVal('3,5'), from: 0, to: 1 };
         const ctr = div(box, 'b-ctrls');
         seg(ctr, Object.keys(KINDS).map(k => [k, KINDS[k].name]), S.kind, v => { S.kind = v; S.from = 0; S.to = 1; build(); render(); }, 'Größe');
         const c2 = div(box, 'b-ctrls');

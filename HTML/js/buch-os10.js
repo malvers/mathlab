@@ -15,11 +15,12 @@
     const W = B.widget;
     const LAM = 'rgb(245,194,66)', CY = '#7fd8ee', PHI = 'rgb(160,200,90)', RED = '#e2665a', VIO = '#b8a4f2', TXT = '#e8edf5', DIM = '#8fa3bd';
     const f1 = v => (Math.round(v * 10) / 10).toString();
-    // numbers in the German way: comma, thin space from five digits on (English editions: decimal point, js/buch-en.js makes the rest)
+    // numbers in the German way: comma, thin space from five digits on (decimal point where Buch.dot is set - English, Swahili,
+    // Chinese editions; js/buch-en.js makes the rest)
     const de = (v, n) => {
         const s = Math.abs(v).toFixed(n == null ? 1 : n).split('.');
         const int = s[0].length > 4 ? s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') : s[0];
-        return (v < 0 ? '−' : '') + int + (s[1] ? (B.en ? '.' : ',') + s[1] : '');
+        return (v < 0 ? '−' : '') + int + (s[1] ? (B.dot ? '.' : ',') + s[1] : '');
     };
     const tex = (v, n) => de(v, n).replace(/\u202f/g, '\\,').replace(',', '{,}').replace('−', '-');
     // the same without trailing zeros: 25 instead of 25,00, 6,25 stays
