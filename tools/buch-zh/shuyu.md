@@ -370,3 +370,34 @@ Open questions for a native speaker (zh-21):
 40. The place-value widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) – confusing for Chinese pupils who learn 个级/万级/亿级?
 41. 优角 for "überstumpfer Winkel" and 零角 for "Nullwinkel" – fine for grade 5?
 42. Letters u (Umfang), A (Fläche), O (Oberfläche) kept from the German book, with the Chinese C / S named once – or replace them?
+
+### Oberschule 9 (mathe9-zh, block zh-18; new module js/buch-zh/os9.js; gy7.js copied from zh-rest-d)
+
+| German | Chinese | Note |
+|---|---|---|
+| Oberschule · Realschulbildungsgang · Hauptschulbildungsgang | Oberschule（中间学校） · 实科方向 · 普通方向 | as zh-rest-c (mathe8-zh); explained once on the start page |
+| Satz des Pythagoras · Umkehrung · Hypotenuse · Kathete · pythagoreisches Zahlentripel | 勾股定理 · 勾股定理的逆定理 · 斜边 · 直角边 · 勾股数 | |
+| Stützdreieck | 辅助直角三角形 | |
+| Gegenkathete · Ankathete · Umkehrtaste (SHIFT sin) | 对边 · 邻边 · 反函数键 | |
+| Steigung in Prozent · Steigungswinkel · Höhenwinkel · Tiefenwinkel · Hilfslinie | 坡度（百分比） · 坡角 · 仰角 · 俯角 · 辅助线 | |
+| Körperhöhe · Seitenhöhe $h_s$ · Seitenkante $s$ · Grundkante · Mantel $M$ | 高 · 斜高 · 侧棱 · 底面边长 / 底棱 · 侧面（积） $M$ | |
+| Netz · Schrägbild · Zweitafelbild · Grundriss / Aufriss | 展开图 · 直观图 · 两视图 · 俯视图 / 主视图 | as geometrie.js |
+| Kreiskegel · Mantellinie · Kreisausschnitt · Mittelpunktswinkel · Kubikwurzel · Halbkugel | 圆锥 · 母线 · 扇形 · 圆心角 · 立方根 · 半球 | |
+| zerlegen · ergänzen (zusammengesetzte Körper) · Kegelstumpf | 分割 · 补形 · 圆台 | |
+| Normalparabel · Scheitelpunkt · Scheitelpunktform · Normalform · quadratische Ergänzung | 标准抛物线 · 顶点 · 顶点式 · 一般式 · 配方 | |
+| $y = (x + d)^2 + e$, $S(-d, e)$ | text: $y = (x - h)^2 + k$, $S(h, k)$ | the widget sliders keep d and e, labelled "$d = -h$", "$e = k$" |
+| gestreckt / gestaucht · Wertebereich · Monotonie (fallend / steigend) · Nullstelle | 伸长 / 压缩 · 值域 · y 随 x 的增大而减小 / 增大 · 零点 | |
+| Lösungsformel (p-q-Formel) · Diskriminante $D = (p/2)^2 - q$ · Fallunterscheidung · Vieta | 求根公式 · 判别式 $D$（= Δ/4, explained once） · 分类讨论 · 韦达定理 | the p-q form is kept |
+| "$\mid :3$" (Äquivalenzumformung) | 两边同除以 3 | written as words |
+| Lösungsmenge $L$ | 解集 $L$ | |
+| goldener Schnitt · goldene Zahl Φ · goldenes Rechteck · Pentagramm | 黄金分割 · 黄金数 Φ · 黄金矩形 · 五角星 | as mathegy9-zh |
+| absolute / relative Häufigkeit · Säulen- / Linien- / Kreisdiagramm | 频数 / 频率 · 条形 / 折线 / 扇形统计图 | |
+| Mittelwert · Zentralwert · Modalwert · Spannweite · Ausreißer | 平均数 · 中位数 · 众数 · 极差 · 离群值 | 离群值 as the widgets (mittelwerte, spannweiteos9) |
+| Noten 1–6 | 成绩（德国的分数等级，1 最好，6 最差） | explained once in lb4 |
+
+Open questions for a native speaker (zh-18):
+
+43. Vertex form: the text uses $y = (x - h)^2 + k$ while the parabola widget still shows the German sliders d and e (with "$d = -h$") – clear enough?
+44. 坡度 for "Steigung in Prozent" (Chinese 坡度 is usually a ratio i = h : l) – or 坡度百分比?
+45. D = (p/2)² − q called 判别式 like Δ = b² − 4ac – acceptable, or name it differently?
+46. 极差 for "Spannweite" (人教版 七年级 / 八年级) – fine for an Oberschule grade 9 pupil?
