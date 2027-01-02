@@ -99,7 +99,7 @@
                 /* the banner's words as the Dari edition of BGY 11 writes them (buch/mathe11-prs/index.html) */
                 kino_pre: "DOC ALVERS MATHE-LABOR تقدیم می‌کند",
                 kino_tag: "یک کتاب درسی کامل، ساخته‌شده با <b>0,49 یورو</b>",
-                kino_credits: "183 صفحه · 11 فصل|179 تمرین · 192 آزمون خود|24 بخش تعاملی · 1682 تمرین آنلاین"
+                kino_credits: "183 صفحه، 11 فصل|179 تمرین، 192 آزمون خود|24 بخش تعاملی، 1682 تمرین آنلاین"   // "،" instead of " · ": next to Persian digits the dot reads as ۰ (zero)
             },
             contact: {
                 title: "تماس",
