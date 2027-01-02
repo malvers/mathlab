@@ -54,6 +54,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
         'x-Achse': 'x 轴', 'y-Achse': 'y 轴', 'z-Achse': 'z 轴',
         'Ein Haus wird im Raum um eine Koordinatenachse gedreht': '空间中的一座房子绕一条坐标轴旋转',
         // fixpunkt (wb2): Fixpunkt = 不动点, anziehend / abstoßend = 吸引的 / 排斥的, Spinnennetz = 蛛网图
+        'Nächster Schritt': '下一步', 'Zurücksetzen': '重置',
         'Funktion φ': '函数 φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': '不动点迭代：φ 的图象与直线 y = x 之间的蛛网图',
     },
     phrase: [
