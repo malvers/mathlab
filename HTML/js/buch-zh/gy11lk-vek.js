@@ -22,6 +22,8 @@ window.BuchZH && BuchZH.add('gy11lk-vek', {
         'unabhängig': '线性无关', 'komplanar': '共面', 'zwei parallel': '两个平行',
         'Drei Vektoren vom Ursprung aus und die Ebene, die zwei von ihnen aufspannen': '从原点出发的三个向量，以及由其中两个向量确定的平面',
         // varignon3d (lb3-2): Mittenviereck = 中点四边形, räumliches Viereck = 空间四边形
+        // varignon3d, ebenelim: a class name that check.mjs takes for text (identity)
+        'vk-inputs vk-four': 'vk-inputs vk-four',
         'eben': '平面的', 'räumlich': '空间的', 'nicht konvex': '非凸的',
         'Ein Viereck im Raum mit dem Parallelogramm seiner Seitenmitten': '空间中的一个四边形，以及由其各边中点构成的平行四边形',
         // ebenelim (lb3-3): Koordinatenform = 坐标方程, Spurpunkt = 迹点, Durchstoßpunkt = 交点
