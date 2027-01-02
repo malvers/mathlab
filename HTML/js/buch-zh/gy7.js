@@ -271,6 +271,7 @@ window.BuchZH && BuchZH.add('gy7', {
         [/Prozentwert (<span class="g-lam">)\$W = (\d+)\\,?\\% \\text\{ von \} /g, '比较量 $1$$W = $2\\% \\times '],
         [/(Steigerung|Senkung) um \$(\d+)\\,?\\%\$ heißt (?:Steigerung|Senkung) <b>auf<\/b> \$(\d+)\\,?\\%\$\. Der Faktor ist \$/g,
             (m, k, a, b) => (k === 'Steigerung' ? '增加' : '减少') + ' $' + a + '\\%$，就是' + (k === 'Steigerung' ? '增加' : '减少') + '<b>到</b>原来的 $' + b + '\\%$。因数是 $'],
+        [/(因数是 \$[^$]*\$)\./g, '$1。'],
         [/Danach um \$(\d+)\\,?\\%\$ (senken|erhöhen): /g, (m, p, v) => '然后' + (v === 'senken' ? '减少' : '增加') + ' $' + p + '\\%$：'],
         [/<b class="g-warn">Nicht<\/b> der alte Wert! Die zweiten \$(\d+)\\,?\\%\$ beziehen sich auf einen anderen Grundwert\./g,
             '<b class="g-warn">不是</b>原来的值！第二次的 $$$1\\%$$ 是相对于另一个基准量的。'],
