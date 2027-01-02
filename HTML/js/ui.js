@@ -11,6 +11,8 @@ class CyberUI {
         console.log("⚛️ Cyber-UI Engine v5.3.8 initialized.");
         this.installResourceGuard();
         this.injectStyles();
+        // hub flag row (index.html): trilingual tooltips from the central table
+        this.applyCyberLangFlagTitles();
         // Opt-in: pass { screenWarning: true } for a lab that really needs a large screen. Off by default -
         // 980 × 620 CSS px fails on every phone (largest iPhone: 440 × 956), and the labs are responsive now.
         if (options.screenWarning === true) {
@@ -82,6 +84,43 @@ class CyberUI {
      *  contested since 2021). The books have no flag for them either («النسخة العربية», «نسخهٔ دری»). The badge is a
      *  flag-sized tile with the word (.lang-badge in js/branding.styles.extracted.css); the hub's flag row uses the same. */
     static CYBER_LANG_BADGES = { prs: 'fa-AF', ar: 'ar' };
+
+    /** Names for the tooltip and aria-label of every language flag, trilingual (Doc, 02.01.2027: "Und macht die Tooltips bitte
+     *  dreisprachig, Deutsch, Englisch und Landessprache"): German · English · native name; German and English give two names
+     *  only. One table for the hub's flag row (index.html) and the language button of the mini-rail / cyber-nav (labs, tools). */
+    static CYBER_LANG_NAMES = {
+        de: ['Deutsch', 'German'],
+        en: ['Englisch', 'English'],
+        es: ['Spanisch', 'Spanish', 'Español'],
+        fr: ['Französisch', 'French', 'Français'],
+        it: ['Italienisch', 'Italian', 'Italiano'],
+        pt: ['Portugiesisch', 'Portuguese', 'Português'],
+        nl: ['Niederländisch', 'Dutch', 'Nederlands'],
+        tr: ['Türkisch', 'Turkish', 'Türkçe'],
+        uk: ['Ukrainisch', 'Ukrainian', 'Українська'],
+        prs: ['Dari', 'Dari', 'دری'],
+        ar: ['Arabisch', 'Arabic', 'العربية'],
+        zh: ['Chinesisch', 'Chinese', '中文'],
+    };
+
+    /** Trilingual tooltip text of a language, e.g. "Französisch · French · Français". A title attribute is plain text, so the
+     *  bidi isolation is done with Unicode controls: each name sits in FSI … PDI (an Arabic or Dari name keeps its own direction
+     *  and does not pull the separators along), the whole line in LRI … PDI (the order German · English · native stays the
+     *  same on a right-to-left element, where the browser embeds the tooltip right to left). */
+    static cyberLangTooltip(code) {
+        const names = CyberUI.CYBER_LANG_NAMES[code];
+        if (!names) return String(code || '');
+        return '\u2066' + names.map((n) => '\u2068' + n + '\u2069').join(' · ') + '\u2069';
+    }
+
+    /** Hub flag row (.index-lang-switcher in index.html): title and aria-label of each flag from CYBER_LANG_NAMES. */
+    static applyCyberLangFlagTitles(root = document) {
+        root.querySelectorAll('.index-lang-switcher .lang-flag[data-lang]').forEach((el) => {
+            const tip = CyberUI.cyberLangTooltip(el.getAttribute('data-lang'));
+            el.title = tip;
+            el.setAttribute('aria-label', tip);
+        });
+    }
 
     /** Mini-rail: one flag; click → next language (?lang= + reload). */
     static injectMiniRailLangButton() {
@@ -209,8 +248,10 @@ class CyberUI {
                 badge.textContent = flag;
                 span.replaceChildren(badge);
             } else if (span) span.textContent = flag;
-            btn.title = `${titleBase} · ${code.toUpperCase()}`;
-            btn.setAttribute('aria-label', `${titleBase} (${code})`);
+            // first line the current language in three languages (CYBER_LANG_NAMES), second line the click hint
+            const tip = `${CyberUI.cyberLangTooltip(code)}\n${titleBase}`;
+            btn.title = tip;
+            btn.setAttribute('aria-label', tip);
         });
 
         if (typeof CyberI18n.applyHtmlLangAttribute === 'function') {

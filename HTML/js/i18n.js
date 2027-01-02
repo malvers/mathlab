@@ -59,7 +59,7 @@ const CyberI18n = {
      * Withdrawn languages → the language they fall back to. Their dictionaries stay in place, but a ?lang= or a stored
      * cyber-lab-lang of such a language opens the fallback instead. Swahili (sw) is not offered for now (Doc, 20.12.2026:
      * "Swahili lassen wir erstmal weg ... die kenianische Flagge oben raus, überall"); to offer it again move 'sw' back
-     * into LANGS (and CyberUI.CYBER_LANG_ORDER / CYBER_LANG_FLAGS, the flag row of index.html, BOOK_LANGS there,
+     * into LANGS (and CyberUI.CYBER_LANG_ORDER / CYBER_LANG_FLAGS / CYBER_LANG_NAMES, the flag row of index.html, BOOK_LANGS there,
      * resolveIntroDramaturgieLang in intro.html).
      */
     WITHDRAWN_LANGS: { sw: 'en' },

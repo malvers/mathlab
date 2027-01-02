@@ -113,7 +113,7 @@
     <link rel="stylesheet" href="js/labor-scan-search.css">
     <link rel="stylesheet" href="js/buch-titel.css">   <!-- the "Making of" banner in the books view -->
     <script src="js/deck-fullscreen.js" defer></script>   <!-- its click opens the deck in fullscreen at once -->
-    <script src="js/ui.js?v=4"></script>
+    <script src="js/ui.js?v=5"></script>
     <style>
         /* Page-specific layout; portal tile tokens → js/index-portal-tokens.css */
 
@@ -2141,21 +2141,22 @@
 
     <!-- Language switcher (flags only): role="button" + Tab/Enter/Space. No Kenyan flag: Swahili is not offered for now (Doc, 20.12.2026).
          Dari, Arabic, Chinese since 02.01.2027 (Doc: "Ja, bitte Startseite übersetzen und in die Flaggenleiste aufnehmen"), in the
-         order of the book editions; always left to right, also on a right-to-left page -->
+         order of the book editions; always left to right, also on a right-to-left page. Tooltip and aria-label of each flag come
+         trilingual from CyberUI.CYBER_LANG_NAMES (js/ui.js, set in CyberUI.init; Doc, 02.01.2027) -->
     <div class="index-lang-switcher" role="toolbar" aria-label="Sprache / Language" dir="ltr">
-        <span role="button" tabindex="0" data-lang="de" onclick="setLanguage('de')" class="lang-flag" title="Deutsch">🇩🇪</span>
-        <span role="button" tabindex="0" data-lang="es" onclick="setLanguage('es')" class="lang-flag" title="Español">🇪🇸</span>
-        <span role="button" tabindex="0" data-lang="en" onclick="setLanguage('en')" class="lang-flag" title="English">🇬🇧</span>
-        <span role="button" tabindex="0" data-lang="it" onclick="setLanguage('it')" class="lang-flag" title="Italiano">🇮🇹</span>
-        <span role="button" tabindex="0" data-lang="fr" onclick="setLanguage('fr')" class="lang-flag" title="Français">🇫🇷</span>
-        <span role="button" tabindex="0" data-lang="pt" onclick="setLanguage('pt')" class="lang-flag" title="Português">🇵🇹</span>
-        <span role="button" tabindex="0" data-lang="nl" onclick="setLanguage('nl')" class="lang-flag" title="Nederlands">🇳🇱</span>
-        <span role="button" tabindex="0" data-lang="tr" onclick="setLanguage('tr')" class="lang-flag" title="Türkçe">🇹🇷</span>
-        <span role="button" tabindex="0" data-lang="uk" onclick="setLanguage('uk')" class="lang-flag" title="Українська">🇺🇦</span>
+        <span role="button" tabindex="0" data-lang="de" onclick="setLanguage('de')" class="lang-flag">🇩🇪</span>
+        <span role="button" tabindex="0" data-lang="es" onclick="setLanguage('es')" class="lang-flag">🇪🇸</span>
+        <span role="button" tabindex="0" data-lang="en" onclick="setLanguage('en')" class="lang-flag">🇬🇧</span>
+        <span role="button" tabindex="0" data-lang="it" onclick="setLanguage('it')" class="lang-flag">🇮🇹</span>
+        <span role="button" tabindex="0" data-lang="fr" onclick="setLanguage('fr')" class="lang-flag">🇫🇷</span>
+        <span role="button" tabindex="0" data-lang="pt" onclick="setLanguage('pt')" class="lang-flag">🇵🇹</span>
+        <span role="button" tabindex="0" data-lang="nl" onclick="setLanguage('nl')" class="lang-flag">🇳🇱</span>
+        <span role="button" tabindex="0" data-lang="tr" onclick="setLanguage('tr')" class="lang-flag">🇹🇷</span>
+        <span role="button" tabindex="0" data-lang="uk" onclick="setLanguage('uk')" class="lang-flag">🇺🇦</span>
         <!-- Dari and Arabic: a word badge instead of a flag (CyberUI.CYBER_LANG_BADGES, .lang-badge in js/branding.styles.extracted.css) -->
-        <span role="button" tabindex="0" data-lang="prs" onclick="setLanguage('prs')" class="lang-flag" title="دری" aria-label="دری"><span class="lang-badge lang-badge--prs" lang="fa-AF" dir="rtl" aria-hidden="true">دری</span></span>
-        <span role="button" tabindex="0" data-lang="ar" onclick="setLanguage('ar')" class="lang-flag" title="العربية" aria-label="العربية"><span class="lang-badge lang-badge--ar" lang="ar" dir="rtl" aria-hidden="true">ع</span></span>
-        <span role="button" tabindex="0" data-lang="zh" onclick="setLanguage('zh')" class="lang-flag" title="中文" aria-label="中文" lang="zh-CN">🇨🇳</span>
+        <span role="button" tabindex="0" data-lang="prs" onclick="setLanguage('prs')" class="lang-flag"><span class="lang-badge lang-badge--prs" lang="fa-AF" dir="rtl" aria-hidden="true">دری</span></span>
+        <span role="button" tabindex="0" data-lang="ar" onclick="setLanguage('ar')" class="lang-flag"><span class="lang-badge lang-badge--ar" lang="ar" dir="rtl" aria-hidden="true">ع</span></span>
+        <span role="button" tabindex="0" data-lang="zh" onclick="setLanguage('zh')" class="lang-flag">🇨🇳</span>
     </div>
 
     <!-- Top Action Buttons -->
