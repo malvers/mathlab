@@ -308,6 +308,7 @@ window.BuchZH && BuchZH.add('gy5', {
         [/^Rechteck aus (\d+) Einheitsquadraten$/, '由 $1 个小正方形组成的长方形'],
         // einheiten5: ÷ on the steps (": 1000"), the aria label of the stairs
         [/(<text[^>]*>): (?=\d)/g, '$1÷ '],
+        [/(<text[^>]*>)· (?=\d)/g, '$1× '],
         [/^Einheitentreppe (Länge|Masse|Zeit|Fläche|Volumen)$/, (m, k) =>
             ({ 'Länge': '长度', 'Masse': '质量', 'Zeit': '时间', 'Fläche': '面积', 'Volumen': '体积' })[k] + '单位阶梯'],
         // zahlschrift5: the aria label
