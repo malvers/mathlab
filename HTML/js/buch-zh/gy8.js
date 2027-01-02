@@ -33,6 +33,10 @@ window.BuchZH && BuchZH.add('gy8', {
         // wegzeit8 (Mia stays Mia: German names stay; axis labels as Chinese physics, t/min)
         'Zeit $t$ in min': '时间 $t$/min', 't in min': 't/min', 's in m': 's/m', 'Weg-Zeit-Diagramm des Schulwegs': '上学路上的路程-时间图',
         'Zuhause': '家', 'Haltestelle': '车站', 'Schule': '学校',
+        // check helpers: the string pieces of the sentences the rules below translate whole
+        'b-svgbox wz8-road': 'b-svgbox wz8-road',
+        'geht zu Fuß zur Haltestelle': '步行去车站', 'wartet an der Haltestelle': '在车站等车', 'fährt mit dem Bus': '乘公共汽车',
+        'geht das letzte Stück zur Schule': '步行走完去学校的最后一段路',
         'Der Schulweg als Strecke, der Punkt zeigt, wo Mia gerade ist': '上学路线画成一条线段，点表示 Mia 此刻所在的位置',
         // lgs8 (Einsetzungs-, Gleichsetzungs-, Additionsverfahren = 代入消元法, 等值法, 加减消元法 as shuyu.md question 17;
         // 'Verfahren' and 'Alle Schritte' as js/buch-zh/gy12.js and bgy13lk.js say them, not loaded on these pages)
@@ -95,6 +99,8 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Wappen: $', '正面：$'], ['$ · Zahl: $', '$ · 反面：$'], ['$ · relative Häufigkeit von Wappen: $', '$ · 正面的频率：$'],
         ['Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen (grau). So entstehen ', '数字 1 到 6 是点数，0、7、8 和 9 跳过（灰色）。这样得到 '], [' Würfe.', ' 次投掷。'],
         // wegzeit8
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['Nach $t = ', '$t = '], ['$ min ist Mia ', '$ min 时，Mia 离家 '], [' von zu Hause entfernt.', '。'], ['Sie ', '她'], ['$ m pro Minute. ', '$ m/min。'],
         ['Mia ist in der Schule angekommen.', 'Mia 到学校了。'], ['Der Graph steigt gleichmäßig.', '图象均匀地上升。'],
         ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', '图象是水平的：时间在流逝，路程保持不变。'],
         ['Hier steigt der Graph am steilsten.', '这里图象上升得最陡。'], ['Der Graph steigt flacher als beim ersten Fußweg.', '图象比第一段步行时上升得平缓。'],
