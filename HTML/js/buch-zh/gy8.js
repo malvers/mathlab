@@ -85,6 +85,9 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', '扇区<b>大小不等</b>：这<b>不是</b>等可能试验。'],
         ['$ wäre falsch. ', '$ 是错误的。'], ['$ wäre falsch.', '$ 是错误的。'], ['Es zählt der Anteil am ganzen Rad: ', '重要的是它占整个转盘的比例：'],
         [' · Wahrscheinlichkeit $P(E)', ' · 概率 $P(E)'],
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['aria-label="Glücksrad mit ', 'aria-label="转盘，扇区数 '], ['Zuletzt: Feld <b>', '上一次：扇区 <b>'], [', $E$ ist nicht eingetreten.', '，事件 $E$ 没有发生。'],
+        [', $E$ ist eingetreten.', '，事件 $E$ 发生了。'], ['Gedreht: $', '转动：$'], ['$-mal · $E$ eingetreten: $', '$ 次 · $E$ 发生：$'], ['$-mal · relative Häufigkeit ', '$ 次 · 频率 '],
         // ziffern8
         ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', '偶数数字（0、2、4、6、8）= 正面，奇数数字 = 反面。每个数字代表掷一次硬币。'],
         // wegzeit8

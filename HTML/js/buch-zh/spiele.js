@@ -29,6 +29,9 @@ window.BuchZH && BuchZH.add('spiele', {
         'Fairen Einsatz einstellen': '设为公平赌注', '1000 Spiele': '1000 局', 'Ergebnis': '结果', 'Pasch': '对子', 'Summe 7': '和为 7', 'sonst': '其他',
         'Gewinn $x_i$ in €': '收益 $x_i$（欧元）', 'Das Spiel ist <b>fair</b>.': '这个游戏是 <b>公平的</b>。',
         'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': '让游戏运行 1000 次，把平均收益与数学期望比较。',
+        // book zh-12 mathegy8-zh:
+        // check helper: the class name check.mjs reads as text
+        'b-svgbox sp-grid': 'b-svgbox sp-grid',
     },
     phrase: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):
@@ -49,6 +52,9 @@ window.BuchZH && BuchZH.add('spiele', {
         ' 欧元。数学期望相同，但 $\\sigma$ 越大，赢家和输家相差越远：<b>$\\sigma$ 衡量风险。</b>'],
         // fairesspiel: the verdict before " Fair wäre der Einsatz …"
         ['Das Spiel ist <b>fair</b>.', '这个游戏是 <b>公平的</b>。'],
+        // book zh-12 mathegy8-zh:
+        // verteilung: the piece of the result sentence as the source writes it (the whole sentence is the rule of zh-24), as zh-rest-a has it
+        [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.', ' 种属于它（共 36 种等可能结果）。所有概率之和为 $1$。'],
     ],
     rule: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):
