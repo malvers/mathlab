@@ -6,45 +6,54 @@
  * The module's helpers (outside every widget) go below the zh0 line, everything a book needs below its own comment line.
  * Search the dictionaries before writing a string (grep -n "<German>" HTML/js/buch-zh/*.js): one Chinese per German key.
  * Terms: tools/buch-zh/shuyu.md. After changing a German widget sentence: node tools/buch-en/check.mjs --lang zh
+ * The entries of termbaum8 and gluecksrad8 are those of the zh-12 block (mathegy8-zh) letter for letter.
  */
 window.BuchZH && BuchZH.add('gy8', {
     word: {
         // zh0: the helpers of the module (outside every widget; check.mjs gy8/*)
-        // book zh-16 mathe7-zh (the widgets of OS 7; keys of the tr-12 block, which zh has no block of yet):
-        // termbaum8 (Term = 式子, Teilterm = 部分式子, Knoten = 结点)
-        'Term': '式子', 'Wert für $x$': '$x$ 的值',
-        // gluecksrad8 (Glücksrad = 幸运转盘, Feld = 格, Laplace-Versuch = 古典概型（拉普拉斯试验）; the counts are rules below)
-        'Felder': '格数', 'ein Feld weniger': '减少一格', 'ein Feld mehr': '增加一格', 'gleich groß': '大小相同',
-        'verschieden groß': '大小不同', 'Größe der Felder': '各格的大小', 'Drehen': '转动',
+        // book zh-16 mathe7-zh:
+        // termbaum8 (Term = 式子 as js/buch-zh/exponential.js, Teilterm = 子式, Knoten = 节点, Rechenbaum = 运算树)
+        'Term': '式子', 'Wert für $x$': '$x$ 的值', 'b-svgbox g-svg tb8-pic': 'b-svgbox g-svg tb8-pic',
+        // check helpers: the pieces of TNAME, which the rules below consume in their sentences ('Differenz' as js/buch-zh/spiele.js)
+        'eine': '一个', 'ein': '一个', 'Summanden': '加数', 'Differenz': '点数之差', 'Minuend und Subtrahend': '被减数和减数', 'Produkt': '积',
+        'Faktoren': '因数', 'Quotient': '商', 'Dividend und Divisor': '被除数和除数', 'Potenz': '乘方', 'Basis und Exponent': '底数和指数',
+        // gluecksrad8 (Glücksrad = 转盘, Feld = 扇区, Laplace-Versuch = 等可能试验; the counts are rules below)
+        'Felder': '扇区', 'ein Feld weniger': '少一个扇区', 'ein Feld mehr': '多一个扇区', 'gleich groß': '大小相等',
+        'verschieden groß': '大小不等', 'Größe der Felder': '扇区的大小', 'Drehen': '转动',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy8/*)
         // book zh-16 mathe7-zh:
         // termbaum8 (the sentences with the term in them are rules below)
         ['Gerechnet wird von unten nach oben.', '从下往上计算。'],
-        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', '点一个结点：它对应的部分式子就会亮起来。'],
+        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', '点一下一个节点：它的子式就会亮起来。'],
+        // check helpers: the source pieces of the sentences the rules below translate whole ('$ ist ' as js/buch-zh/gleichungen.js)
+        ['Der Term $', '式子 $'], ['$ ist ', '$，'], ['</b>: Zuletzt wird ', '</b>：最后一步做的是'], ['Basis $', '底数 $'], ['$, Exponent $', '$，指数 $'],
+        ['Für $x = ', '当 $x = '], ['$ hat er den Wert ', '$ 时，它的值为 '], ['Ausgewählt: ', '选中：'], ['der Teilterm $', '子式 $'],
+        [' mit dem Wert $', '，值为 $'], ['die Variable $x$ mit dem Wert $', '变量 $x$，值为 $'], ['die Zahl $', '数 $'],
         // gluecksrad8
-        ['Tippe Felder im Rad an: Sie bilden das Ereignis $E$ (gelb). Dann dreh das Rad.', '点转盘上的格：它们组成事件 $E$（黄色）。然后转动转盘。'],
-        ['Alle Felder sind gleich groß: ein <b>Laplace-Versuch</b>.', '所有的格大小相同：这是一个<b>古典概型</b>（拉普拉斯试验）。'],
-        ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', '各格<b>大小不同</b>：这<b>不是</b>古典概型。'],
-        ['$ wäre falsch.', '$ 是错的。'], ['Es zählt der Anteil am ganzen Rad: ', '要看它占整个转盘的比例：'],
+        ['Tippe Felder im Rad an: Sie bilden das Ereignis $E$ (gelb). Dann dreh das Rad.', '点一下转盘上的扇区：它们构成事件 $E$（黄色）。然后转动转盘。'],
+        ['Alle Felder sind gleich groß: ein <b>Laplace-Versuch</b>.', '所有扇区大小相等：这是一个<b>等可能试验</b>。'],
+        ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', '扇区<b>大小不等</b>：这<b>不是</b>等可能试验。'],
+        ['$ wäre falsch. ', '$ 是错误的。'], ['$ wäre falsch.', '$ 是错误的。'], ['Es zählt der Anteil am ganzen Rad: ', '重要的是它占整个转盘的比例：'],
         [' · Wahrscheinlichkeit $P(E)', ' · 概率 $P(E)'],
     ],
     rule: [
         // zh0: notation of the module, for every book
-        // the division sign ÷ of Chinese schools in what the gy8 widgets write, tied to their markup (a map scale 1 : 1000 keeps its colon)
-        // termbaum8: the node ":" of the tree, the term buttons and the aria label of the tree ("(x + 6) : 2"), the TeX of its sentences
+        // the division sign ÷ of Chinese junior-high books in what the gy8 widgets write (as js/buch-tr/gy8.js); tied to their markup,
+        // so a ratio or a map scale (1 : 1000) of another widget on a page that loads gy8 keeps its colon
         [/(<text class="tb8-op"[^>]*>):(?=<)/g, '$1÷'],
-        [/(<button type="button" data-v="[a-z]">[^<$]*\)) (?::|\\div) (?=\d)/g, '$1 ÷ '],
-        [/(Rechenbaum des Terms [^"<$]*\)) (?::|\\div) (?=\d)/g, '$1 ÷ '],
+        [/(<button type="button" data-v="[a-z]">[^<$]*\)) : (?=\d)/g, '$1 ÷ '],
+        [/(Rechenbaum des Terms [^"<$]*\)) : (?=\d)/g, '$1 ÷ '],
         [/^[\s\S]*(?:Der Term \$|der Teilterm \$)[\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/(\d|\}|\)) : (?=\d|\(|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '))],
-        // the operation behind the bar of an equation (the waage of js/buch-gleichungen.js on pages with gy8 widgets): "\big|\\; :4" → "\big|\\; \div 4"
+        [/(class="rw8-op[^"]*">(?:← )?):/g, '$1÷'],
+        // the operation behind the bar of an equation: "\big|\\; :4" → "\big|\\; \div 4"
         [/\\big\|\\; :/g, m => m.slice(0, -1) + '\\div '],
         // sets of whole numbers written by the widgets (gluecksrad8 …): Chinese schools separate the elements with commas, {1, 2, 3}
         [/\\\{((?:\d+|\\ldots)(?:; (?:\d+|\\ldots))+)\\\}/g, (m, l) => '\\{' + l.replace(/; /g, ', ') + '\\}'],
         // book zh-16 mathe7-zh:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
-        // (和、差、积、商、乘方; 加数、被减数与减数、因数、被除数与除数、底数与指数)
+        // (和, 差, 积, 商, 乘方; the parts 加数, 被减数 / 减数, 因数, 被除数 / 除数, 底数 / 指数)
         ...(() => {
             const K = { Summe: '和', Differenz: '差', Produkt: '积', Quotient: '商', Potenz: '乘方' };
             const LAST = { Summe: '加法', Differenz: '减法', Produkt: '乘法', Quotient: '除法', Potenz: '乘方' };
@@ -52,20 +61,21 @@ window.BuchZH && BuchZH.add('gy8', {
                 [/Der Term \$([^$]*)\$ ist eine? <b>(Summe|Differenz|Produkt|Quotient|Potenz)<\/b>: Zuletzt wird (?:addiert|subtrahiert|multipliziert|dividiert|potenziert)\. /g,
                     (m, t, k) => '式子 $' + t + '$ 是一个<b>' + K[k] + '</b>：最后一步做的是' + LAST[k] + '。'],
                 [/(Summanden|Minuend und Subtrahend|Faktoren|Dividend und Divisor): \$([^$]*)\$ und \$([^$]*)\$\./g,
-                    (m, p, a, b) => ({ 'Summanden': '两个加数', 'Minuend und Subtrahend': '被减数和减数', 'Faktoren': '两个因数', 'Dividend und Divisor': '被除数和除数' })[p] + '：$' + a + '$ 和 $' + b + '$。'],
+                    (m, p, a, b) => ({ 'Summanden': '加数', 'Minuend und Subtrahend': '被减数和减数', 'Faktoren': '因数', 'Dividend und Divisor': '被除数和除数' })[p] + '：$' + a + '$ 和 $' + b + '$。'],
                 [/Basis \$([^$]*)\$, Exponent \$([^$]*)\$\./g, (m, a, b) => '底数 $' + a + '$，指数 $' + b + '$。'],
                 [/Für \$x = ([^$]*)\$ hat er den Wert /g, (m, v) => '当 $x = ' + v + '$ 时，它的值为 '],
+                [/(<\/span>)\. Gerechnet wird von unten nach oben\./g, '$1。从下往上计算。'],
                 [/Ausgewählt: der Teilterm \$([^$]*)\$, eine? (Summe|Differenz|Produkt|Quotient|Potenz) mit dem Wert \$([^$]*)\$\./g,
-                    (m, t, k, v) => '已选：部分式子 $' + t + '$，是一个值为 $' + v + '$ 的' + K[k] + '。'],
-                [/Ausgewählt: die Variable \$x\$ mit dem Wert \$([^$]*)\$\./g, (m, v) => '已选：字母 $x$，它的值为 $' + v + '$。'],
-                [/Ausgewählt: die Zahl \$([^$]*)\$\./g, (m, v) => '已选：数 $' + v + '$。'],
+                    (m, t, k, v) => '选中：子式 $' + t + '$，一个值为 $' + v + '$ 的' + K[k] + '。'],
+                [/Ausgewählt: die Variable \$x\$ mit dem Wert \$([^$]*)\$\./g, (m, v) => '选中：变量 $x$，它的值为 $' + v + '$。'],
+                [/Ausgewählt: die Zahl \$([^$]*)\$\./g, (m, v) => '选中：数 $' + v + '$。'],
                 [/Rechenbaum des Terms ([^"<]*)/g, (m, t) => '式子 ' + t + ' 的运算树'],
             ];
         })(),
         // gluecksrad8: the aria label, the last spin and the counts
-        [/Glücksrad mit (\d+) Feldern/g, '有 $1 个格的幸运转盘'],
-        [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => '最近一次：第 <b>' + f + '</b> 格，事件 $E$ ' + (n ? '没有发生。' : '发生了。')],
+        [/Glücksrad mit (\d+) Feldern/g, '有 $1 个扇区的转盘'],
+        [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => '上一次：扇区 <b>' + f + '</b>，事件 $E$ ' + (n ? '没有发生。' : '发生了。')],
         [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
-            (m, a, b) => '已转动：$' + a + '$ 次 · $E$ 发生：$' + b + '$ 次 · 频率 '],
+            (m, a, b) => '转动：$' + a + '$ 次 · $E$ 发生：$' + b + '$ 次 · 频率 '],
     ]
 });

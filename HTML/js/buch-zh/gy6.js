@@ -14,6 +14,46 @@ window.BuchZH && BuchZH.add('gy6', {
         'Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild':
             '封面图：一个有三个彩色八分之一的圆、用发光的点表示的 30 以内的质数、一个三角形及其三个角和过顶点的平行线、一个三棱柱的直观图',
         // book zh-16 mathe7-zh (the widgets of OS 7; keys of the tr-10 block, which zh has no block of yet):
+        // the data of the module outside the widgets (check.mjs gy6/*: the keys of the tr-10 block that the pages of OS 7 reach;
+        // German names stay: Lena, Tom, Max)
+        'Der Bruch ist eine natürliche Zahl.': '这个分数是一个自然数。',
+        '5 ist eine natürliche Zahl, und jede natürliche Zahl ist auch eine gebrochene Zahl: $5 = \\tfrac51$.': '5 是自然数，而每个自然数也都是非负分数：$5 = \\tfrac51$。',
+        '$\\tfrac34$ liegt zwischen 0 und 1. Das ist keine natürliche Zahl.': '$\\tfrac34$ 在 0 和 1 之间。它不是自然数。',
+        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0{,}5 = \\tfrac12$ 在 0 和 1 之间。',
+        '$\\tfrac{12}{4} = 3$. Der Bruch sieht nur anders aus als die 3.': '$\\tfrac{12}{4} = 3$。这个分数只是看起来和 3 不一样。',
+        'In der Schule zählt die 0 zu den natürlichen Zahlen.': '在学校里，0 也算自然数。',
+        '$2{,}5$ liegt zwischen 2 und 3.': '$2{,}5$ 在 2 和 3 之间。',
+        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0{,}\\overline{3}$ 在 0 和 1 之间。',
+        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4{,}0 = 4$。小数点后面的 0 不改变什么。',
+        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$ 在 4 和 5 之间。',
+        'Punkt vor Strich': '先乘除后加减', 'Klammern zuerst': '先算括号', 'Mit Komma': '带小数', 'Von links nach rechts': '从左往右',
+        'Rechenvorteil': '简便运算', 'Fertig.': '完成。',
+        'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': '完成。有括号和没有括号，结果不一样。',
+        'Fertig. Wer von links rechnet, erhält falsch $6$.': '完成。直接从左往右算的人会错误地得到 $6$。',
+        'Jetzt die Strichrechnung.': '现在算加减法。',
+        'Distributivgesetz: $\\tfrac25$ ausklammern.': '乘法分配律：提出 $\\tfrac25$。',
+        'Schüler → Vorname': '学生 → 名字', 'Vorname → Schüler': '名字 → 学生', 'Schüler → Sitzplatz': '学生 → 座位',
+        'Zahl → Teiler': '数 → 因数', 'Zahl → Doppeltes': '数 → 2 倍', 'Zahl → Rest bei : 3': '数 → 除以 3 的余数',
+        'Lena Berg': 'Lena Berg', 'Tom Klein': 'Tom Klein', 'Lena Roth': 'Lena Roth', 'Max Vogel': 'Max Vogel', 'Lena': 'Lena', 'Max': 'Max', 'Tom': 'Tom',
+        'Platz 1': '座位 1', 'Platz 2': '座位 2', 'Platz 3': '座位 3', 'Platz 4': '座位 4',
+        'Würfel': '骰子', 'Zahl': '反面', 'Grün': '绿',
+        'Kerze': '蜡烛', 'Temperatur': '温度', 'Fahrradverleih': '自行车出租',
+        'Zeit in h': '时间/h', 'Höhe in cm': '高度/cm', 'Uhrzeit': '时刻', 'Temperatur in °C': '温度（°C）',
+        'Leihzeit in h': '租用时间/h', 'Preis in €': '价格/欧元',
+        'direkt proportional': '成正比例', 'indirekt proportional': '成反比例', 'keins von beiden': '都不是',
+        'Äpfel': '苹果', 'Kuchen': '蛋糕', 'Taxi': '出租车', 'Äpfel: 1 kg kostet 2,50 €': '苹果：1 kg 2.50 欧元',
+        'Masse in kg': '质量/kg', 'Personen': '人数', 'Stück pro Person': '每人块数', 'Strecke in km': '路程/km',
+        'Pumpen': '水泵', 'Hefte': '练习本', 'Futter': '饲料', 'Kaninchen': '兔子', 'Tage': '天',
+        '3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?': '3 kg 苹果 7.50 欧元。5 kg 多少钱？',
+        '4 Pumpen leeren ein Becken in 6 Stunden. Wie lange brauchen 3 Pumpen?': '4 台水泵 6 小时能把一个水池抽空。3 台水泵要多长时间？',
+        '5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?': '5 本练习本 4 欧元。8 本练习本多少钱？',
+        'Ein Futtervorrat reicht für 12 Kaninchen 10 Tage. Wie lange reicht er für 8 Kaninchen?': '一批饲料够 12 只兔子吃 10 天。它够 8 只兔子吃多久？',
+        '5 kg Äpfel kosten 12,50 €.': '5 kg 苹果 12.50 欧元。', '3 Pumpen brauchen 8 Stunden.': '3 台水泵要 8 小时。',
+        '8 Hefte kosten 6,40 €.': '8 本练习本 6.40 欧元。', 'Für 8 Kaninchen reicht das Futter 15 Tage.': '这批饲料够 8 只兔子吃 15 天。',
+        'Dreieck': '三角形', 'Seite $a$': '边 $a$', 'Seite $b$': '边 $b$', 'Seite $c$': '边 $c$', 'Seite $a$ gegenüber $\\alpha$': '$\\alpha$ 的对边 $a$',
+        'Mittelsenkrechten': '垂直平分线', 'Winkelhalbierende': '角平分线', 'Höhen': '高', 'Seitenhalbierende': '中线',
+        'Umkreismittelpunkt': '外接圆的圆心', 'Inkreismittelpunkt': '内切圆的圆心', 'Höhenschnittpunkt': '垂心', 'Schwerpunkt': '重心',
+        'gleichschenklige Trapez': '等腰梯形',
         // zufall6 (the die and the coin side "Zahl" are rules below; Kopf = 正面, Zahl = 反面 as stochastik.js)
         'Münze': '硬币', 'Glücksrad': '幸运转盘', 'Versuch': '试验', 'Kopf': '正面', 'Blau': '蓝',
         '1-mal': '1 次', '10-mal': '10 次', '100-mal': '100 次', 'Löschen': '清除',
@@ -45,6 +85,22 @@ window.BuchZH && BuchZH.add('gy6', {
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book zh-16 mathe7-zh:
+        // the data of the module outside the widgets (check.mjs gy6/*; the stepper's aria label as js/buch-zh/stochastik.js)
+        [' größer">', ' 加 1">'], [' kleiner">', ' 减 1">'],
+        ['Punktrechnung zuerst: $', '先算乘除：$'], ['Hauptnenner 4: $', '公分母 4：$'], ['Die Klammer zuerst: $', '先算括号：$'],
+        ['Punkt vor Strich: $', '先乘除后加减：$'], ['Zwei Punktrechnungen: die linke zuerst. $', '两个乘除运算：先算左边的。$'],
+        ['Fertig. Ohne Ausklammern: $', '完成。不提公因数：$'], ['$, mehr Arbeit.', '$，更麻烦。'],
+        ['Eine Kerze ist 20 cm hoch. Jede Stunde brennt sie 2,5 cm herunter.', '一支蜡烛高 20 cm。每小时烧掉 2.5 cm。'],
+        ['An einem Herbsttag wird alle zwei Stunden die Temperatur gemessen.', '一个秋日里，每两小时测一次温度。'],
+        ['Ein Fahrrad kostet 3 € pro Stunde Leihzeit.', '租一辆自行车每小时 3 欧元。'],
+        ['24 Stück Kuchen werden gerecht verteilt', '24 块蛋糕公平地分'],
+        ['Taxi: 3 € Grundgebühr und 2 € pro km', '出租车：起步价 3 欧元，每千米 2 欧元'],
+        ['Von jedem Element links geht genau ein Pfeil aus, und rechts kommt bei jedem genau ein Pfeil an. Auch rückwärts ist die Zuordnung eindeutig.',
+            '左边的每个元素恰好引出一个箭头，右边的每个元素恰好有一个箭头指向它。反过来，这个对应也是唯一的。'],
+        ['Von jedem Element links geht genau ein Pfeil aus. ', '左边的每个元素恰好引出一个箭头。'],
+        // check helpers: the source pieces of the two reasons of pfeile6, which the rules below translate whole
+        ['Von „', '从“'], [' Pfeile aus.', ' 个箭头。'], ['Bei „', '但是指向“'], ['“ kommen aber ', '”的箭头有 '],
+        [' Pfeile an, rückwärts ist die Zuordnung also nicht eindeutig.', ' 个，所以反过来这个对应不是唯一的。'],
         // zufall6
         ['Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche. Die gestrichelte Linie zeigt die Chance',
             '频率 = 频数 ÷ 试验次数。虚线表示可能性的大小'],
@@ -79,6 +135,15 @@ window.BuchZH && BuchZH.add('gy6', {
         // the division sign ÷ of Chinese schools in the formulas the widgets write ("3{,}6 : 0{,}4", "\tfrac34 : \tfrac12")
         [/(\d|\}) : (?=\d|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '],
         // book zh-16 mathe7-zh:
+        // the data of the module outside the widgets (check.mjs gy6/*): the reasons of pfeile6, the colours of the wheel,
+        // the points of linien6 (U, I, H, S stay, as the German drawing)
+        [/Von „([^“]+)“ gehen (\d+) Pfeile aus\./g, '从“$1”引出 $2 个箭头。'],
+        [/Bei „([^“]+)“ kommen aber (\d+) Pfeile an, rückwärts ist die Zuordnung also nicht eindeutig\./g, '但是有 $2 个箭头指向“$1”，所以反过来这个对应不是唯一的。'],
+        [/^Rot$/, '红'],
+        // kreisdiagramm6: the full stop after the angle of one person
+        [/Eine Person entspricht hier \$([^$]*)\$\./g, '这里一个人对应 $$$1$$。'],
+        [/ · Schnittpunkt \$([UIHS])\$: (Umkreismittelpunkt|Inkreismittelpunkt|Höhenschnittpunkt|Schwerpunkt)/g, (m, p, w) => ' · 交点 $' + p + '$：' +
+            ({ 'Umkreismittelpunkt': '外接圆的圆心', 'Inkreismittelpunkt': '内切圆的圆心', 'Höhenschnittpunkt': '垂心', 'Schwerpunkt': '重心' })[w]],
         // zufall6: the die (a rule: "Würfel" is also the cube of other books), the coin side "Zahl" (反面), the number of trials
         [/(data-v="wuerfel">)(?:Würfel|骰子|\u0003\d+\u0004)(<\/button><button type="button" data-v="rad">)/g, '$1骰子$2'],
         [/(<td>|<text class="d-num"[^>]*>)Zahl(<\/)/g, '$1反面$2'],
