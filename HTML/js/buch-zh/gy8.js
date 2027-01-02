@@ -11,6 +11,8 @@
 window.BuchZH && BuchZH.add('gy8', {
     word: {
         // zh0: the helpers of the module (outside every widget; check.mjs gy8/*)
+        // book zh-15 mathe6-zh: rueckwaerts8 (the entries of the zh-12 block of mathegy8-zh letter for letter; 'Richtig!' as js/buch-zh/zahlen.js)
+        'Rückwärts: ein Schritt': '逆推：一步', 'rw8-chain rw8-back': 'rw8-chain rw8-back', 'geteilt durch': '除以', 'Neues Rätsel': '新谜题', 'Startzahl': '起始数',
         // book zh-16 mathe7-zh:
         // termbaum8 (Term = 式子 as js/buch-zh/exponential.js, Teilterm = 子式, Knoten = 节点, Rechenbaum = 运算树)
         'Term': '式子', 'Wert für $x$': '$x$ 的值', 'b-svgbox g-svg tb8-pic': 'b-svgbox g-svg tb8-pic',
@@ -23,6 +25,13 @@ window.BuchZH && BuchZH.add('gy8', {
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy8/*)
+        // book zh-15 mathe6-zh: rueckwaerts8 (the entries of the zh-12 block letter for letter)
+        ['Das passt nicht.', '不对。'], ['Richtig!', '正确！'],
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['Ich denke mir eine Zahl und rechne: ', '我心里想了一个数，然后'], ['. Heraus kommt $', '。结果是 $'], ['$. Welche Zahl war es?', '$。这个数是多少？'],
+        ['Mit $', '用 $'], ['Rückwärts von $', '从 $'], ['$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>', '$ 出发，用逆运算倒推回去：起始数是 <b>'],
+        ['Probier eine Zahl im ersten Kästchen, oder rechne rückwärts: Jede Rechnung wird durch ihre Umkehrung ersetzt, plus durch minus, mal durch geteilt.',
+            '在第一个方框里试一个数，或者逆推：每一步运算都换成它的逆运算，加换成减，乘换成除。'],
         // book zh-16 mathe7-zh:
         // termbaum8 (the sentences with the term in them are rules below)
         ['Gerechnet wird von unten nach oben.', '从下往上计算。'],
@@ -51,6 +60,18 @@ window.BuchZH && BuchZH.add('gy8', {
         [/\\big\|\\; :/g, m => m.slice(0, -1) + '\\div '],
         // sets of whole numbers written by the widgets (gluecksrad8 …): Chinese schools separate the elements with commas, {1, 2, 3}
         [/\\\{((?:\d+|\\ldots)(?:; (?:\d+|\\ldots))+)\\\}/g, (m, l) => '\\{' + l.replace(/; /g, ', ') + '\\}'],
+        // book zh-15 mathe6-zh: rueckwaerts8 (the entries of the zh-12 block letter for letter): ÷ on the operation boxes,
+        // the puzzle in words ("加 5，再乘 3，再除以 2 …"), the try and the backward solution
+        [/(class="rw8-op[^"]*">(?:← )?):/g, '$1÷'],
+        ...(() => {
+            const op = q => q.replace(/^plus (\d+)$/, '加 $1').replace(/^minus (\d+)$/, '减 $1').replace(/^mal (\d+)$/, '乘 $1').replace(/^geteilt durch (\d+)$/, '除以 $1');
+            return [
+                [/Ich denke mir eine Zahl und rechne: (.+?)\. Heraus kommt \$([^$]*)\$\. Welche Zahl war es\?/g,
+                    (m, ops, e) => '我心里想了一个数，然后' + ops.split(', dann ').map(op).join('，再') + '。结果是 $' + e + '$。这个数是多少？'],
+                [/Mit \$([^$]*)\$ kommt \$([^$]*)\$ heraus\. /g, (m, a, b) => '用 $' + a + '$ 得到 $' + b + '$。'],
+                [/Rückwärts von \$([^$]*)\$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>([^<]*)<\/b>\./g, (m, e, s) => '从 $' + e + '$ 出发，用逆运算倒推回去：起始数是 <b>' + s + '</b>。'],
+            ];
+        })(),
         // book zh-16 mathe7-zh:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
         // (和, 差, 积, 商, 乘方; the parts 加数, 被减数 / 减数, 因数, 被除数 / 除数, 底数 / 指数)
