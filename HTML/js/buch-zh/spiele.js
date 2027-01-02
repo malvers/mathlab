@@ -49,6 +49,11 @@ window.BuchZH && BuchZH.add('spiele', {
         ' 欧元。数学期望相同，但 $\\sigma$ 越大，赢家和输家相差越远：<b>$\\sigma$ 衡量风险。</b>'],
         // fairesspiel: the verdict before " Fair wäre der Einsatz …"
         ['Das Spiel ist <b>fair</b>.', '这个游戏是 <b>公平的</b>。'],
+        // book zh-20 mathegy10-zh:
+        // verteilung: where js/buch-zh/stochastik.js is loaded first, its rule has already written "$X$ = …。", the hint follows
+        // without its full stop; the piece of the result sentence as the source writes it (the whole sentence is the rule below)
+        [' Tippe auf ein Feld oder einen Wert.', '点一个格子或一个值。'],
+        [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.', ' 种属于它（共 36 种等可能结果）。所有概率之和为 $1$。'],
     ],
     rule: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):
