@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 5 · 第 1.3 章 · 因数与质数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="因数和倍数、整除的特征、埃拉托色尼筛法、分解质因数。第 1.3 章，互动教科书《数学 · Gymnasium 5》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 5</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.3 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.3 章 · 学习领域 1 · 9月 · 10月</p>
+            <h1>因数与质数</h1>
+            <p class="b-hero-lead">24 个松饼能平均分给 5 个人吗？6 个人呢？8 个人呢？一个数能被哪些数<b>整除</b>，往往从它的数字就能看出来。有些数根本不能分解，只能被 1 和它本身整除。这些<b>质数</b>就像积木，其他所有的数都可以由它们相乘得到。</p>
+            <div class="b-chips"><span class="b-chip">3 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="sieb5" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>找出一个数的<b>因数</b>和<b>倍数</b></li>
+                <li>运用 2、3、4、5、6 和 10 的倍数的<b>特征</b></li>
+                <li>识别<b>质数</b>，并用<b>埃拉托色尼筛法</b>找出质数</li>
+                <li>把数<b>分解质因数</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="8" data-ph="数"><p class="b-q-text">计算 $48 \div 6$⁠。</p><div class="b-sol"><p>$6 \times 8 = 48$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="余数"><p class="b-q-text">$23 \div 7$ 的余数是多少？</p><div class="b-sol"><p>$3 \times 7 = 21$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">36 是偶数吗？</p><div class="b-mc"><button>是</button><button>不是</button></div><div class="b-sol"><p>个位上的 6 是偶数。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">摆长方形</div>
+            <div class="b-text"><p>用 12 个同样的正方形（小卡片或方格）摆出所有可能的长方形。再用 7 个、16 个和 13 个正方形各摆一次。</p>
+                <ul><li>用哪些个数的正方形只能摆出一个长条形的长方形？</li><li>长方形的边长和除法有什么关系？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">各位数字之和</div>
+            <div class="b-text"><p>各位数字之和（德语 Quersumme）就是所有数字相加的和，471 的各位数字之和是 $4 + 7 + 1 = 12$⁠。</p>
+                <ul><li>算出 12、27、111、471、1002 和 3333 的各位数字之和。再把这些数除以 3。</li><li>你们发现了什么联系？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="因数与整除" data-toc-k="1" data-toc-short="1 因数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>因数、倍数和整除的特征</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>用 12 个正方形可以摆出三种长方形：$1 \times 12$⁠、$2 \times 6$ 和 $3 \times 4$⁠。边长 1, 2, 3, 4, 6, 12 正好是能整除 12 的数。用 7 个或 13 个正方形只能摆出长条形。</p></div></div>
+            <div class="b-text"><p>如果除法没有余数，就说：3 是 12 的<b>因数</b>，12 是 3 的<b>倍数</b>。德国教材写作 $3 \mid 12$⁠，读作“3 整除 12”。一个数的所有因数组成它的<b>因数集合</b>：$T_{12} = \{1, 2, 3, 4, 6, 12\}$⁠。找因数最好一对一对地找：$1 \times 12$⁠，$2 \times 6$⁠，$3 \times 4$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 整除的特征</div>
+                <div class="b-text">
+                    <p>一个数</p>
+                    <ul><li>个位上是 0, 2, 4, 6 或 8，就能被 <b>2</b> 整除，</li>
+                        <li>个位上是 0 或 5，就能被 <b>5</b> 整除；个位上是 0，就能被 <b>10</b> 整除，</li>
+                        <li><b>末两位</b>组成的数能被 4 整除，就能被 <b>4</b> 整除，</li>
+                        <li><b>各位数字之和</b>能被 3 整除，就能被 <b>3</b> 整除，</li>
+                        <li>既能被 2 整除<b>又</b>能被 3 整除，就能被 <b>6</b> 整除。</li></ul>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>为什么 4 的特征成立：</b>整百的数都能被 4 整除，因为 $100 = 4 \times 25$⁠。所以只要看整百以外剩下的部分。</p>
+            <p class="b-note"><b>附加：</b>各位数字之和能被 9 整除的数，能被 9 整除。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 所有的因数</div>
+            <div class="b-text"><p>求 36 的因数集合。</p></div>
+            <div class="b-sol"><p>一对一对地找：$1 \times 36$⁠，$2 \times 18$⁠，$3 \times 12$⁠，$4 \times 9$⁠，$6 \times 6$⁠。到 6 时两边相遇，就可以停了。</p>
+                <p><span class="b-res">$T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 运用特征</div>
+            <div class="b-text"><p>5 724 能被 3、4 和 6 整除吗？</p></div>
+            <div class="b-sol"><p>各位数字之和 $5 + 7 + 2 + 4 = 18$⁠：能被 3 整除。末两位是 24：能被 4 整除。是偶数又能被 3 整除：能被 6 整除。</p>
+                <p><span class="b-res">能被 3、4 和 6 整除</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求因数集合：a) $T_{18}$ &nbsp; b) $T_{30}$ &nbsp; c) $T_{17}$ &nbsp; d) $T_{64}$</p></div>
+            <div class="b-sol"><p>a) {1, 2, 3, 6, 9, 18} &nbsp; b) {1, 2, 3, 5, 6, 10, 15, 30} &nbsp; c) {1, 17} &nbsp; d) {1, 2, 4, 8, 16, 32, 64}</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出前六个倍数：a) 7 的倍数 &nbsp; b) 12 的倍数 &nbsp; c) 25 的倍数</p></div>
+            <div class="b-sol"><p>a) 7, 14, 21, 28, 35, 42 &nbsp; b) 12, 24, 36, 48, 60, 72 &nbsp; c) 25, 50, 75, 100, 125, 150</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用整除的特征判断，下列各数能被 2、3、4、5、6、10 中的哪些数整除：a) 120 &nbsp; b) 4 515 &nbsp; c) 2 316 &nbsp; d) 7 777</p></div>
+            <div class="b-sol"><p>a) 六个都能 &nbsp; b) 3 和 5（各位数字之和是 15） &nbsp; c) 2、3、4 和 6（各位数字之和是 12，末两位是 16） &nbsp; d) 都不能</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在 ▢ 里填一个数字，使这个数能被 3 整除。找出所有的可能：a) 5▢1 &nbsp; b) 2 0▢4</p></div>
+            <div class="b-sol"><p>a) 各位数字之和 $6 + ▢$⁠：▢ = 0, 3, 6, 9 &nbsp; b) 各位数字之和 $6 + ▢$⁠：▢ = 0, 3, 6, 9</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>要把 24 个松饼平均分掉，而且不切开任何一个。可以分给几个人？说出所有的可能。</p></div>
+            <div class="b-sol"><p>分给 1, 2, 3, 4, 6, 8, 12 或 24 个人，也就是 24 的因数。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>100 以内哪个数的因数最多？提示：试一试有很多小因数的数，如 60, 72, 84, 90 和 96。</p></div>
+            <div class="b-sol"><p>60, 72, 84, 90 和 96 都有 12 个因数，100 以内没有哪个数的因数比这更多。例如 $T_{60} = \{1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="6" data-ph="个数"><p class="b-q-text">12 有几个因数？</p><div class="b-sol"><p>1, 2, 3, 4, 6, 12</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">7 314 能被 4 整除吗？</p><div class="b-mc"><button>能</button><button>不能</button></div><div class="b-sol"><p>末两位组成 14，而 14 不能被 4 整除。</p></div></div>
+        <div class="b-q" data-ans="21" data-ph="数字之和"><p class="b-q-text">8 571 的各位数字之和是多少？</p><div class="b-sol"><p>$8 + 5 + 7 + 1 = 21$⁠，所以这个数能被 3 整除。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="质数" data-toc-k="2" data-toc-short="2 质数">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">1 课时</span></div>
+    <h2><span class="b-no">2</span>质数与分解质因数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>用 7 个或 13 个正方形只能摆出一个长方形，就是长条形。这些数正好有两个因数：1 和它本身。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 质数</div>
+                <div class="b-text">
+                    <p><b>只有两个因数</b>的自然数叫作<b>质数</b>（素数）。最小的几个是 2, 3, 5, 7, 11, 13, 17, 19, 23, 29。</p>
+                    <p>1 不是质数，它只有一个因数。2 是唯一的偶质数。</p>
+                    <p>每个大于 1 而又不是质数的数，都可以写成几个质数的积，这叫作<b>分解质因数</b>：$60 = 2 \times 2 \times 3 \times 5$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>分步分解：</b>$60 = 6 \times 10 = (2 \times 3) \cdot (2 \times 5)$⁠。不管从哪里开始，最后得到的质因数总是相同的。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 埃拉托色尼筛法</div>
+        <div data-widget="sieb5"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 是不是质数？</div>
+            <div class="b-text"><p>91 是质数吗？</p></div>
+            <div class="b-sol"><p>91 是奇数，各位数字之和是 10，个位不是 0 或 5。但是 $91 = 7 \times 13$⁠。</p>
+                <p><span class="b-res">不是质数</span>。这是个陷阱：91 看起来像质数。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 分解质因数</div>
+            <div class="b-text"><p>把 84 分解质因数。</p></div>
+            <div class="b-sol"><p>$84 = 2 \times 42 = 2 \times 2 \times 21 = 2 \times 2 \times 3 \times 7$</p>
+                <p><span class="b-res">$84 = 2 \times 2 \times 3 \times 7$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>下面哪些数是质数？21, 23, 27, 29, 31, 33, 37, 39, 41, 51</p></div>
+            <div class="b-sol"><p>23, 29, 31, 37, 41。不是质数的有： $21 = 3 \times 7$, $27 = 3 \times 9$, $33 = 3 \times 11$, $39 = 3 \times 13$, $51 = 3 \times 17$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>分解质因数：a) 20 &nbsp; b) 45 &nbsp; c) 100 &nbsp; d) 96</p></div>
+            <div class="b-sol"><p>a) $2 \times 2 \times 5$ &nbsp; b) $3 \times 3 \times 5$ &nbsp; c) $2 \times 2 \times 5 \times 5$ &nbsp; d) $2 \times 2 \times 2 \times 2 \times 2 \times 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>哪个数分解质因数的结果是 a) $2 \times 3 \times 3 \times 5$ &nbsp; b) $2 \times 2 \times 2 \times 7$ &nbsp; c) $3 \times 5 \times 7$⁠？</p></div>
+            <div class="b-sol"><p>a) 90 &nbsp; b) 56 &nbsp; c) 105</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>相差 2 的两个质数叫作<b>孪生质数</b>，例如 11 和 13。用筛法找出 100 以内所有的孪生质数。</p></div>
+            <div class="b-sol"><p>3 和 5，5 和 7，11 和 13，17 和 19，29 和 31，41 和 43，59 和 61，71 和 73：共八对。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="25" data-ph="个数"><p class="b-q-text">1 到 100 之间有多少个质数？</p><div class="b-sol"><p>筛完后剩下 25 个数。</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪个数是质数？</p><div class="b-mc"><button>1</button><button>51</button><button>53</button></div><div class="b-sol"><p>$51 = 3 \times 17$⁠，而 1 只有一个因数。</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="质因数"><p class="b-q-text">$84 = 2 \times 2 \times 3 \times ▢$⁠。缺少哪个质因数？</p><div class="b-sol"><p>$84 \div 12 = 7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>校园里要种 60 棵树，每行的棵数相同，每行至少 3 棵，至少种 3 行。有哪些种法？</p></div>
+            <div class="b-sol"><p>$3 \times 20$, $4 \times 15$, $5 \times 12$, $6 \times 10$, $10 \times 6$, $12 \times 5$, $15 \times 4$, $20 \times 3$⁠：八种种法（行数 × 每行的棵数）。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.2 章：</b>用乘方写出分解质因数的结果：a) $72$ &nbsp; b) $1000$ &nbsp; c) $1024$</p></div>
+            <div class="b-sol"><p>a) $2^3 \times 3^2$ &nbsp; b) $2^3 \times 5^3$ &nbsp; c) $2^{10}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>两口钟同时敲响。一口钟每 6 分钟敲一次，另一口每 8 分钟敲一次。至少再过多少分钟，它们又同时敲响？</p></div>
+            <div class="b-sol"><p>6 的倍数：6, 12, 18, 24, … 8 的倍数：8, 16, 24, … 最小公倍数是 <span class="b-res">24</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>为什么各位数字之和是 3 的多位数一定不是质数？</p></div>
+            <div class="b-sol"><p>它的各位数字之和能被 3 整除，所以它能被 3 整除。因为它大于 3，所以它至少有三个因数：1、3 和它本身。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：最大的质数" data-toc-k="X" data-toc-short="纪录">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史与现在</span></div>
+    <h2>有没有最大的质数？</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>古希腊学者<b>昔兰尼的埃拉托色尼</b>生活在公元前 3 世纪，主持过著名的亚历山大图书馆。你用来筛选质数的方法就是以他的名字命名的。这种方法是大约 300 年后由格拉森的尼科马库斯记载下来的。</p>
+            <p>在此之前，<b>欧几里得</b>就已经证明了<b>质数有无穷多个</b>。他的想法是：取几个质数，把它们相乘再加 1，例如 $2 \times 3 \times 5 + 1 = 31$⁠。这个新数除以其中任何一个质数都余 1。所以它含有一个还不在名单里的质数。因此质数的名单永远不可能完整。</p>
+            <p>今天，全世界的计算机都在寻找创纪录的质数。已知最大的质数是 2024 年 10 月发现的：$2^{136\,279\,841} - 1$⁠。把它完整写出来有 41 024 320 位。要是印在这本书里，要占好几千页。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>欧几里得，《几何原本》第九卷命题 20。格拉森的尼科马库斯，《算术入门》第一卷第 13 章。Great Internet Mersenne Prime Search（mersenne.org），第 52 个梅森素数，由 L. Durant 发现，2024 年 10 月 21 日公布。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>因数和倍数</h4><p>$3 \mid 12$⁠：3 是 12 的因数，12 是 3 的倍数。一对一对地找因数。</p></div>
+        <div><p>$T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$</p></div></div>
+    <div class="b-rueck"><div><h4>整除的特征</h4><p>2、5、10：看个位 · 4：看末两位 · 3：看各位数字之和 · 6：能被 2 和 3 整除</p></div>
+        <div><p>5 724：能被 3、4 和 6 整除</p></div></div>
+    <div class="b-rueck"><div><h4>质数</h4><p>只有两个因数，1 不是质数</p></div>
+        <div><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …</p></div></div>
+    <div class="b-rueck"><div><h4>分解质因数</h4><p>每个大于 1 的数都是质数或几个质数的积。</p></div>
+        <div><p>$84 = 2 \times 2 \times 3 \times 7$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 口算</div>
+            <div class="b-q" data-ans="8" data-ph="个数"><p class="b-q-text">30 有几个因数？</p><div class="b-sol"><p>1, 2, 3, 5, 6, 10, 15, 30</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">2 352 能被 6 整除吗？</p><div class="b-mc"><button>能</button><button>不能</button></div><div class="b-sol"><p>是偶数，各位数字之和是 12</p></div></div>
+            <div class="b-q" data-ans="97" data-ph="数"><p class="b-q-text">100 以内最大的质数是多少？</p><div class="b-sol"><p>99 和 98 不是质数，97 是。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 笔算</div>
+            <div class="b-q" data-ans="5" data-ph="质因数"><p class="b-q-text">$150 = 2 \times 3 \times 5 \times ▢$⁠。缺少哪个质数？</p><div class="b-sol"><p>$150 \div 30 = 5$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="分"><p class="b-q-text">一口钟每 6 分钟敲一次，另一口每 8 分钟敲一次。至少再过几分钟它们又同时敲响？</p><div class="b-sol"><p>最小公倍数</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="个数"><p class="b-q-text">60 有几个因数？</p><div class="b-sol"><p>1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试（实验室，德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="glocken" href="../../glocken/glocken.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">巴格达的钟声</span><span class="b-lab-what">什么时候一起敲响？</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 5 年级 · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-gy5.js"></script>
+<script src="../../js/buch-zh/gy5.js"></script>
+</body>
+</html>
