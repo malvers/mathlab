@@ -110,10 +110,10 @@ window.BuchZH && BuchZH.add('gy6', {
         [': zerlegen und verschieben', '：分割与平移'],
         ['Parallelogramm: zerlegen und verschieben', '平行四边形：分割与平移'], ['Dreieck: zerlegen und verschieben', '三角形：分割与平移'],
         ['Trapez: zerlegen und verschieben', '梯形：分割与平移'], ['Drachenviereck: zerlegen und verschieben', '筝形：分割与平移'],
-        ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.', '剪下的三角形移到右边。平行四边形变成了一个底和高都相同的长方形。'],
+        ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.', '剪下的三角形移到右边。平行四边形变成了一个底和高都相同的矩形。'],
         ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.', '三角形的一个复制品绕一条边的中点旋转。两个三角形合起来组成一个平行四边形。三角形是它的一半。'],
         ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.', '梯形的一个复制品绕一条腰的中点旋转。两个梯形合起来组成一个底为 $a + c$ 的平行四边形。'],
-        ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.', '筝形中的四个三角形向外翻折。它们恰好填满由两条对角线组成的长方形的一半。'],
+        ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.', '筝形中的四个三角形向外翻折。它们恰好填满由两条对角线组成的矩形的一半。'],
         // prisma6: the three result lines, the explanations
         ['Grundfläche $G ', '底面积 $G '], ['\\,\\text{cm}^2$, Umfang der Grundfläche $u ', '\\,\\text{cm}^2$，底面周长 $u '],
         ['Mantel $M = u \\cdot h ', '侧面积 $M = u \\cdot h '], ['Oberfläche $O = 2 \\cdot G + M ', '表面积 $O = 2 \\cdot G + M '], ['Volumen $V = ', '体积 $V = '],
