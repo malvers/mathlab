@@ -18,6 +18,8 @@
     <script src="../svp/svp-auth.js"></script>
     <!-- dictation: the shared tap-to-talk engine (listens through pauses, "bin fertig" ends) -->
     <script src="../js/solita-listen.js"></script>
+    <!-- the installed app picks up a new deploy when it comes back to the foreground (Android keeps the old page in memory) -->
+    <script src="../js/fresh-page.js"></script>
     <!-- drag and drop that also works with a finger: SortableJS (MIT) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js"
         integrity="sha512-csIng5zcB+XpulRUa+ev1zKo7zRNGpEaVfNB9On1no9KYTEY/rLGAEEpvgdw6nim1WdTuihZY1eqZ31K7/fZjw=="
@@ -438,7 +440,7 @@
         ul.list .txt.editing { -webkit-user-select: text; user-select: text; }
         #lists.selecting .line { cursor: pointer; }
         /* while selecting, mic and field stay (Doc 02.01.2027: the bar in their place switched the mic off - a new item
-           now goes directly below the selected one): only the gear gives its place to "Fertig", as high, so nothing below
+           now goes under the selected one): only the gear gives its place to "Fertig", as high, so nothing below
            moves. "3 ausgewählt" sits on the card's top edge above it, in the look of a selected row (the tint as a band,
            its bar on the left), and the card's frame takes the tint - where new items go, as with "Aufgabe für ..." */
         #entry.selecting #gearBtn { display: none; }
@@ -548,7 +550,7 @@
                     <!-- several at once: always there -->
                     <hr class="set-sep">
                     <span class="set-label">Mehrere auf einmal</span>
-                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um, solange das Feld leer ist. Steht dort eine neue Aufgabe (getippt oder diktiert), kommt sie mit Enter direkt nach der ausgewählten – bei mehreren nach der letzten –, auf derselben Ebene, und ist dann selbst ausgewählt: So bleibt eine Reihe in ihrer Folge. Die Prio-Taste der ausgewählten macht dasselbe, eine andere legt sie dort oben an. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
+                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um, solange das Feld leer ist. Steht dort eine neue Aufgabe (getippt oder diktiert), kommt sie mit Enter oder 1, 2, 3 als Unterpunkt direkt unter die ausgewählte – bei mehreren unter die letzte. Die Auswahl bleibt, weitere folgen in ihrer Reihenfolge. Tiefer als drei Ebenen geht es nicht: dann daneben. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
                         <hr class="set-sep">
@@ -734,6 +736,7 @@
             let nestOk = false;      // the database knows sub-items (the SQL ran) - from the last load
             let folded = new Set();  // keys of the items shown with their sub-items folded in (default: unfolded)
             let sel = new Set();     // keys of the items selected to move them together (several at once, below) - open ones only
+            let run = null;          // new items put under the selected one: { anchor, last, nest } - the next one follows the last
 
             const byId = key => items.find(x => x.key === key);
             const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1507,12 +1510,14 @@
                 $('selCount').textContent = n + ' ausgewählt';
             }
             function setSel(key, on) {
+                run = null;   // another selection: new items start again right under it
                 if (on) sel.add(key); else sel.delete(key);
                 const li = rowEl(key);
                 if (li) li.classList.toggle('sel', on);
                 paintSel();
             }
             function clearSel() {
+                run = null;
                 if (!sel.size) return;
                 for (const k of sel) { const li = rowEl(k); if (li) li.classList.remove('sel'); }
                 sel.clear();
@@ -1684,9 +1689,9 @@
             /* add the typed item on top of priority `prio` - the Prio buttons pass theirs, Enter means 2;
                with a date `wv` it goes onto Wiedervorlage until that day.
                While items are selected (`how`, Doc 02.01.2027: "wenn ein Item selektiert ist, [kommt] ein neues unter das
-               Selektierte"): 'enter' puts it directly below the last selected one (addBelow), 'button' (1, 2, 3 or WV with
-               text in the field) only when that is the selected one's group, else on top of that group as always. Either
-               way the new item is the selection then, so the next one goes below it and a row keeps its order */
+               Selektierte"): Enter and 1, 2, 3 put it under the last selected one, as its sub-item (addBelow) - a sub-item
+               has its item's priority, so the digit does not matter there. WV with a date still adds onto Wiedervorlage.
+               The selection stays, so the next one goes under it too */
             async function add(prio, wv, how) {
                 if (adding_) return;
                 prio = PRIOS.includes(prio) ? prio : 2;
@@ -1696,7 +1701,7 @@
                 if (!text) { status('Erst die Aufgabe eintippen.'); $('text').focus(); return; }
                 // the selection as it is now (dictation may have ended a moment after the key was pressed)
                 const a = how && selecting() ? lastSel() : null;
-                if (a && (how === 'enter' || (!wv && !waiting(a) && a.prio === prio))) { addBelow(a, text); return; }
+                if (a && !wv) { addBelow(a, text); return; }
                 const fresh = wv ? { text, prio: 1, pos: wvPos(wv), wv_date: wv } : { text, prio, pos: topPos(prio) };
                 const list = target();   // the list chosen now, also if the choice changes while saving
                 if (surpriseOn()) fresh.private = true;   // surprise mode: into my own list (target), seen only by me
@@ -1711,7 +1716,6 @@
                     if (filter && filter !== (wv ? 'wv' : prio)) setFilter(0);
                     // a surprise while the other one's list is shown: "Beide", so it does not vanish at once
                     if (!shows(made)) setView('both');
-                    if (a) { sel.clear(); sel.add(made.key); }   // the selection follows the new item
                     $('text').value = '';
                     saveDraft();
                     status(wv ? wvSaid(wv) : '');
@@ -1764,13 +1768,27 @@
                 }
                 return { list: a.list, fields, shifts };
             }
-            /* Insert `text` right after a - like add(), not before the database answers; shifted ones are saved first (one after
-               another, as a move of several). Then the new item is the one selected. A failure puts everything back, also on
-               the server, and the text stays in the field */
+            /* Where a new item goes while a is selected: under a, as its sub-item - the first one, right under a's own row,
+               like an item dragged under another one (Doc 02.01.2027: he selected "Sonntag" and dictated; as the next item
+               after Sonntag's block it was not what he meant). The next ones of the same run follow the last one added, so
+               a dictated row keeps its order. a on the third level can take no sub-item (three levels at most), nor can
+               any item before the database knows sub-items: then right after a, on its level (belowOf) */
+            function placeFor(a) {
+                const nest = nestOk && dbLevel(a) < LEVELS;
+                const prev = run && run.anchor === a.key && run.nest === nest ? byId(run.last) : null;
+                if (prev && !prev.done && prev.list === a.list && (nest ? parentOf(prev) === a : parentOf(prev) === parentOf(a)))
+                    return Object.assign(belowOf(prev), { nest });
+                if (!nest) return Object.assign(belowOf(a), { nest });
+                const first = kidsOf(a).filter(k => !k.done).sort(byPos)[0];
+                return { list: a.list, fields: { prio: a.prio, parent_id: a.id, pos: first ? first.pos - 1 : 0 }, shifts: [], nest };
+            }
+            /* Insert `text` under a (placeFor) - like add(), not before the database answers; shifted ones are saved first
+               (one after another, as a move of several). The selection stays on a, so the next one goes there too. A failure
+               puts everything back, also on the server, and the text stays in the field */
             async function addBelow(a, text) {
-                // a surprise always goes into the own list (as with dragging it): not below an item of the other one's
+                // a surprise always goes into the own list (as with dragging it): not under an item of the other one's
                 if (surpriseOn() && a.list !== ME) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
-                const { list, fields, shifts } = belowOf(a);
+                const { list, fields, shifts, nest } = placeFor(a);
                 const fresh = Object.assign({ text }, fields);
                 if (surpriseOn()) fresh.private = true;
                 const prev = shifts.map(([y]) => ({ pos: y.pos }));
@@ -1792,12 +1810,12 @@
                     }
                     const made = norm(rows[0], list);
                     items.push(made);
+                    run = { anchor: a.key, last: made.key, nest };   // the next one follows this one
+                    if (folded.delete(a.key)) saveFold();   // a folded item opens: the new sub-item is seen at once
                     if (filter && !(filter === 'wv' ? made.wv_date : filter === made.prio)) setFilter(0);   // never hidden at once
-                    sel.clear();
-                    sel.add(made.key);   // the selection follows: the next one goes below this one
                     $('text').value = '';
                     saveDraft();
-                    status('');
+                    status(nest || !nestOk ? '' : 'Höchstens drei Ebenen – „' + made.text + '“ steht darum neben „' + a.text + '“.');
                     render();
                     cache();
                 } catch (e) {
@@ -1892,9 +1910,8 @@
                 }
                 if ($('text').value.trim() || (ear && ear.active)) {
                     if (ear && ear.active) ear.stop();   // the final text arrives while the date is being chosen
-                    const how = selecting() ? 'button' : null;   // several selected: the new one becomes the selection
                     const day = await askDay($('text').value.trim());
-                    if (day) add(1, day, how);
+                    if (day) add(1, day);   // onto WV also while items are selected (they stay selected)
                     return;
                 }
                 setFilter(filter === 'wv' ? 0 : 'wv');
@@ -1954,6 +1971,7 @@
                 if (!ear) ear = window.SolitaListen({
                     lang: 'de-DE',
                     onState: st => {
+                        if (st !== 'listening') addAfterDictation = null;   // ended without text: nothing waits to be added
                         if (st === 'unsupported') status('Diktieren geht in diesem Browser nicht – die Mikrofon-Taste der Tastatur geht immer.', 'err');
                         setMic(st === 'listening');
                     },
@@ -2372,7 +2390,7 @@
                 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('settings').hidden) showSettings(false); });
                 $('text').addEventListener('input', saveDraft);
                 $('text').addEventListener('input', () => { if ($('status').textContent === 'Erst die Aufgabe eintippen.') status(''); });
-                // Enter: Prio 2 - while items are selected directly below the (last) selected one
+                // Enter: Prio 2 - while items are selected under the (last) selected one
                 $('text').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(2, null, selecting() ? 'enter' : null); } });
                 $('micBtn').onclick = dictate;
                 $('delAll').innerHTML = ICON_DEL;
@@ -2401,7 +2419,8 @@
                     if (!b) return;
                     const typed = !!$('text').value.trim() || !!(ear && ear.active);
                     // several selected: 1, 2, 3 and WV move all of them - unless there is text to add (typed or being
-                    // dictated), then they add it as always (see add); "Done" ends the selection and filters as always
+                    // dictated): then 1, 2, 3 put it under the selected one, WV onto Wiedervorlage (see add); "Done" ends the
+                    // selection and filters as always
                     if (selecting() && b.dataset.filter !== 'done' && !typed) { if (b.dataset.filter === 'wv') wvAll(); else prioAll(Number(b.dataset.prio)); return; }
                     if (b.dataset.filter === 'done') { clearSel(); setFilter(filter === 'done' ? 0 : 'done'); return; }   // never adds
                     if (b.dataset.filter === 'wv') { wvButton(); return; }
@@ -2457,6 +2476,12 @@
                 document.addEventListener('visibilitychange', () => {
                     const can = GUEST ? !guestGone : auth.hasSession();
                     if (!document.hidden && can && !$('entry').hidden && !editingId && !dragging && !busy) refresh();
+                });
+                // a newer deploy: the installed app reloads when it comes back and nothing is going on (the typed text is kept
+                // as the draft; a selection, an edit, a drag, a dialog or dictation waits for the next return)
+                if (window.freshPage) window.freshPage({
+                    idle: () => !editingId && !dragging && !busy && !adding_ && !selecting() && !(ear && ear.active) &&
+                        $('dlg').hidden && $('wvDlg').hidden && $('qrDlg').hidden && $('settings').hidden
                 });
                 // the app left open over midnight: the WV items due today move up without a reload
                 setInterval(() => { if (!$('lists').hidden && today() !== lastDay) render(); }, 60000);
