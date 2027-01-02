@@ -97,6 +97,9 @@ window.BuchZH && BuchZH.add('exponential', {
         '先自己想一想：里面是哪个基本函数？它是怎样平移或伸缩的？然后一步一步揭晓。',
         // wachstumsmodell, expanwendung: the time units of MODELS and APPS
         'Wochen': '周', 'Minuten': '分钟', 'Tage': '天', 'Jahre': '年',
+        // book zh-20 mathegy10-zh:
+        // funktionsklassen, the stepper of the pages without stochastik/lgs: the same Chinese as there
+        'Beispiel': '例子', 'Nächster Schritt': '下一步',
     },
     phrase: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):

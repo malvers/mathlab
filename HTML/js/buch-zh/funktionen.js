@@ -116,6 +116,9 @@ window.BuchZH && BuchZH.add('funktionen', {
         'Nullstelle': '零点', 'Polstelle': '极点', 'Gemeinsame Punkte': '公共点',
         '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$，不变号', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$，变号',
         'senkrecht $x = 0$, waagerecht $y = 0$': '竖直 $x = 0$，水平 $y = 0$',
+        // book zh-20 mathegy10-zh:
+        // cover (chapter 4.4)
+        'Graphen der Grundfunktionen': '基本函数的图象',
     },
     phrase: [
         // zh0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
