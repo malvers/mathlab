@@ -90,5 +90,7 @@ window.BuchZH && BuchZH.add('os7', {
         [/für \$(\d+)\$ Tage?: \$Z/g, '$$$1$$ 天的利息：$$Z'],
         // quadrantos7: the point in the label of the picture, P(3 | 2) → 点 P(3, 2)
         [/Punkt P\((-?\d+) \| (-?\d+)\)/g, '点 P($1, $2)'],
+        // the full stop after the quadrant ("$P(3 \mid 2)$ liegt im I. Quadranten.")
+        [/((?:liegt|\)\$) (?:auf einer Achse|im (?:I|II|III|IV)\. Quadranten))\.(?=<\/p>)/g, '$1。'],
     ]
 });
