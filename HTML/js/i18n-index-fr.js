@@ -43,8 +43,8 @@
                 neu: "Nouveau",
                 buecher: "Livres",
                 /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "{n} manuels en (presque) 9 langues",
-                buecher_tip: "Livres : nos manuels interactifs en allemand, anglais et espagnol",
+                buecher_title: "{n} manuels en (presque) 12 langues",
+                buecher_tip: "Livres : nos manuels interactifs en 12 langues",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Leistungskurs",
                 school_os: "Oberschule",
@@ -99,7 +99,7 @@
                 exit: "Quitter"
             },
             labs: {
-                "buecher": { title: "{n} livres en 5 langues", description: "Tous nos manuels interactifs réunis : les mathématiques de la 5e année scolaire jusqu'à l'Abitur, selon le programme de Saxe, pour le Gymnasium, l'Oberschule, le Gymnasium professionnel et la Fachoberschule — chaque livre en allemand, en anglais, en espagnol, en italien et en français. Avec des explorations, des autotests, des labos à essayer et une édition imprimable." },
+                "buecher": { title: "{n} livres en 12 langues", description: "Tous nos manuels interactifs réunis : les mathématiques de la 5e année scolaire jusqu'à l'Abitur, selon le programme de Saxe, pour le Gymnasium, l'Oberschule, le Gymnasium professionnel et la Fachoberschule — chaque livre en allemand, en anglais, en espagnol, en français, en italien, en portugais, en néerlandais, en turc, en ukrainien, en dari et en arabe, huit d'entre eux aussi en chinois. Avec des explorations, des autotests, des labos à essayer et une édition imprimable." },
                 "fourier": { title: "Transformée de Fourier", description: "La musique des mathématiques. Décomposez des formes complexes en oscillations circulaires harmoniques." },
                 "mandelbrot-deep": { title: "Fractales", description: "Ensembles de Mandelbrot et Julia dans le plan complexe : dynamique en temps d'échappement de z↦z²+c via itération GPU en shader fragmentaire ; exploration paramétrique de c et profondeur d'itération adaptive au voisinage de la frontière fractale." },
                 "atomorbitale": { title: "Orbitales Atomiques", description: "Harmoniques sphériques Y_ℓ^m en 3D : nuages de probabilité et nombres quantiques." },

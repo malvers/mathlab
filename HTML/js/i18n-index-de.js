@@ -43,9 +43,10 @@
                 hot_stuff: "Hot stuff",
                 neu: "Neu",
                 buecher: "Bücher",
-                /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "{n} Lehrbücher in (fast) 9 Sprachen",
-                buecher_tip: "Bücher: unsere interaktiven Lehrbücher auf Deutsch, Englisch und Spanisch",
+                /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digits, "(fast)" - not every book in every language yet);
+                    12 languages since 02.01.2027: all 24 books in 11 of them, 8 in Chinese */
+                buecher_title: "{n} Lehrbücher in (fast) 12 Sprachen",
+                buecher_tip: "Bücher: unsere interaktiven Lehrbücher in 12 Sprachen",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Leistungskurs",
                 school_os: "Oberschule",
@@ -100,7 +101,7 @@
                 exit: "Beenden"
             },
             labs: {
-                "buecher": { title: "{n} Bücher in 5 Sprachen", description: "Alle unsere interaktiven Lehrbücher an einem Ort: Mathematik von Klasse 5 bis zum Abitur, für Gymnasium, Oberschule, Berufliches Gymnasium und Fachoberschule — jedes Buch auch auf Englisch, Spanisch, Italienisch und Französisch. Mit Erkundungen, Selbsttests, Labs zum Ausprobieren und einer Druckausgabe." },
+                "buecher": { title: "{n} Bücher in 12 Sprachen", description: "Alle unsere interaktiven Lehrbücher an einem Ort: Mathematik von Klasse 5 bis zum Abitur, für Gymnasium, Oberschule, Berufliches Gymnasium und Fachoberschule — jedes Buch auch auf Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Ukrainisch, Dari und Arabisch, acht davon auch auf Chinesisch. Mit Erkundungen, Selbsttests, Labs zum Ausprobieren und einer Druckausgabe." },
                 "fourier": { title: "Fourier-Transformation", description: "Die Musik der Mathematik. Zerlege komplexe Formen in harmonische Kreisschwingungen." },
                 "mandelbrot-deep": { title: "Fraktale", description: "Mandelbrot- und Julia-Mengen in der komplexen Ebene: Escapingzeit-Dynamik der Abbildung z↦z²+c als GPU-gestützte Iteration im Fragment-Shader; parametrisierte Exploration von c mit adaptiver Iterationstiefe entlang der fraktalen Randstruktur." },
                 "atomorbitale": { title: "Atomorbitale", description: "Kugelflächenfunktionen Y_ℓ^m in 3D: Wahrscheinlichkeitswolken und Quantenzahlen." },

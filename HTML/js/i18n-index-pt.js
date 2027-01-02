@@ -43,8 +43,8 @@
                 neu: "Novo",
                 buecher: "Livros",
                 /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "{n} livros didáticos em (quase) 9 idiomas",
-                buecher_tip: "Livros: nossos livros didáticos interativos em alemão, inglês e espanhol",
+                buecher_title: "{n} livros didáticos em (quase) 12 idiomas",
+                buecher_tip: "Livros: nossos livros didáticos interativos em 12 idiomas",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Leistungskurs",
                 school_os: "Oberschule",
@@ -99,7 +99,7 @@
                 exit: "Sair"
             },
             labs: {
-                "buecher": { title: "{n} livros em 4 idiomas", description: "Todos os nossos livros didáticos interativos em um só lugar: matemática do 5º ano até o Abitur, segundo o currículo da Saxônia, para Gymnasium, Oberschule, Gymnasium profissional e Fachoberschule — cada livro em alemão, inglês, espanhol e italiano. Com explorações, autoavaliações, laboratórios para experimentar e uma edição para impressão." },
+                "buecher": { title: "{n} livros em 12 idiomas", description: "Todos os nossos livros didáticos interativos em um só lugar: matemática do 5º ano até o Abitur, segundo o currículo da Saxônia, para Gymnasium, Oberschule, Gymnasium profissional e Fachoberschule — cada livro em alemão, inglês, espanhol, francês, italiano, português, neerlandês, turco, ucraniano, dari e árabe, oito deles também em chinês. Com explorações, autoavaliações, laboratórios para experimentar e uma edição para impressão." },
                 "fourier": { title: "Transformada de Fourier", description: "A música da matemática. Decomponha formas complexas em oscilações." },
                 "mandelbrot-deep": { title: "Fractais", description: "Conjuntos de Mandelbrot e Julia no plano complexo: dinâmica de tempo de escape de z↦z²+c por iteração em shader de fragmentos na GPU; exploração paramétrica de c com profundidade adaptativa na fronteira fractal." },
                 "atomorbitale": { title: "Orbitais Atômicos", description: "Harmônicos esféricos Y_ℓ^m em 3D." },
