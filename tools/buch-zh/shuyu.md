@@ -295,3 +295,38 @@ Open questions for a native speaker (zh-8):
 33. 点法式 for the German Normalenform $(\vec x - \vec p) \cdot \vec n = 0$ (人教A版 has no name for it; university books say 点法式方程) – fine?
 34. 开普勒酒桶公式 for the Keplersche Fassregel – or 开普勒桶形公式 / 辛普森公式?
 35. 积分函数 for the Integralfunktion $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ (kept from the earlier books) – Chinese books say 变上限积分（积分上限函数）.
+
+### Gymnasium 9 (mathegy9-zh, block zh-13)
+
+| German | Chinese | note |
+|---|---|---|
+| Potenz · Wurzel · Potenzgesetze · Permanenzprinzip | 乘方 / 幂 · 开方 / 根式 · 幂的运算法则 · 运算律保持不变的原则 | |
+| Quadratwurzel · $n$-te Wurzel · irrationale / reelle Zahl | 算术平方根 · $n$ 次算术根 · 无理数 / 实数 | |
+| Wurzelgleichung · Scheinlösung | 根式方程 · 增根 | |
+| Potenzfunktion · Hyperbel · Polstelle (mit / ohne Vorzeichenwechsel) | 幂函数 · 双曲线 · 极点（变号 / 不变号） | |
+| Scheitelpunktform $a(x - h)^2 + k$ · Normalform $x^2 + px + q$ · allgemeine Form | 顶点式 · 一般式（二次项系数为 1）· 一般式（一般情形） | the parameters d, e become h, k in the quadratic chapters (data-ph too) |
+| quadratische Ergänzung · binomische Formeln · Lösungsformel · Diskriminante $D$ | 配方法 · 完全平方公式（乘法公式）· 求根公式 · 判别式 $D$ | $D = (p/2)^2 - q$ glossed once as 即 Δ/4 |
+| Satz von Vieta · Satz vom Nullprodukt | 根与系数的关系（韦达定理）· 积为零的性质 | |
+| Zielgröße · Nebenbedingung (Extremwertaufgabe) | 目标量 · 约束条件 | |
+| Kreisbogen · Kreisausschnitt · Kreisring | 弧长 · 扇形 · 圆环 | |
+| Mantel $M$ · Oberfläche $O$ (Zylinder, Kegel, Pyramide) | 侧面积 $M$ · 表面积 $O$ | letters stay |
+| Satz von Cavalieri (lab name) | 祖暅原理 | as the earlier zh books |
+| Höhensatz · Kathetensatz · Hypotenusenabschnitte $p$, $q$ | 射影定理（高）· 射影定理（直角边）· 直角边在斜边上的射影 $p$, $q$ | |
+| Satz des Thales · Umkehrung · indirekter Beweis · pythagoreisches Tripel | 泰勒斯定理 · 逆定理 · 反证法 · 勾股数 | |
+| Gegenkathete · Ankathete · Hypotenuse · „GAG HHA“ | 对边 · 邻边 · 斜边 · 正弦对比斜，余弦邻比斜，正切对比邻 | the German mnemonic is replaced |
+| Höhenwinkel · Tiefenwinkel · Steigung in % | 仰角 · 俯角 · 坡度（百分比） | |
+| Pyramide · quadratische Pyramide · Seitenhöhe $h_s$ · Seitenkante $s$ · Kreiskegel · Mantellinie $s$ | 棱锥 · 正四棱锥 · 斜高 $h_s$ · 侧棱 $s$ · 圆锥 · 母线 $s$ | |
+| Modalwert · Median · arithmetisches Mittel · Ausreißer | 众数 · 中位数 · 算术平均数 · 离群值 | as the daten module |
+| Nominal- / Ordinal- / metrische Skala | 定类尺度 · 定序尺度 · 定量尺度 | new; question below |
+| Spannweite · Varianz · Standardabweichung | 极差 · 方差 · 标准差 | |
+| Klasse · Klassenbreite · absolute / relative Häufigkeit · Histogramm | 组 · 组距 · 频数 / 频率 · （频数分布）直方图 | |
+| Prozentpunkte · Bezugsgröße · abgeschnittene Achse | 百分点 · 参照量 · 截断的坐标轴 | |
+| Tabellenkalkulation · MITTELWERT, STABW.N, STABW.S | 电子表格 · AVERAGE, STDEV.P, STDEV.S | the Chinese Excel uses the English function names |
+| goldener Schnitt · goldene Zahl $\Phi$ · goldenes Rechteck / Dreieck · goldene Spirale | 黄金分割 · 黄金数 $\Phi$ · 黄金矩形 / 三角形 · 黄金螺线 | aside notes that Chinese books call 0.618 黄金比 |
+| äußere Teilung · „äußeres und mittleres Verhältnis“ (Euklid) · Pentagramm | 外分 · 中外比 · 五角星 | |
+
+Open questions for a native speaker (zh-13):
+
+36. 定类 / 定序 / 定量尺度 for Nominal- / Ordinal- / metrische Skala – do Chinese Grade 9 pupils know these, or is 分类数据 / 顺序数据 / 数值数据 better?
+37. 射影定理（高）/（直角边）for Höhensatz and Kathetensatz – fine, or name them by formula only?
+38. 幂的运算法则 / 运算律保持不变的原则 for Potenzgesetze / Permanenzprinzip – the second has no school term in China.
