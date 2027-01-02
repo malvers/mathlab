@@ -123,6 +123,10 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Mit $k = 1$ bleibt jeder Punkt, wo er ist.', '当 $k = 1$ 时，每个点都留在原处。'],
         ['Mit $k = -1$ ist die Streckung eine Punktspiegelung an $Z$.', '当 $k = -1$ 时，这个位似变换就是关于点 $Z$ 的中心对称。'],
         [' Alle Winkel bleiben gleich.', '所有的角都保持不变。'],
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['Bei negativem $k$ liegt jeder Bildpunkt auf der anderen Seite von $Z$. Die Bildstrecken sind $|k| = ', '当 $k$ 为负数时，每个像点都在 $Z$ 的另一侧。像线段的长度是原来的 $|k| = '],
+        ['$-mal so lang.', '$ 倍。'], ['Eine <b>Vergrößerung</b>', '<b>放大</b>'], ['<b>Eine Verkleinerung</b>', '<b>缩小</b>'],
+        [': Jede Strecke wird $', '：每条线段的长度都变为原来的 $'], ['$-mal so lang, die Fläche $k^2 = ', '$ 倍，面积变为原来的 $k^2 = '], ['$-mal so groß.', '$ 倍。'],
         ['Zieh an $Z$, $A$, $B$ und $C$. Die gestrichelten Strahlen beginnen in $Z$ und gehen durch Punkt und Bildpunkt.',
             '拖动 $Z$、$A$、$B$ 和 $C$。虚线射线从 $Z$ 出发，经过原来的点和它的像点。'],
         // aehnlich8
