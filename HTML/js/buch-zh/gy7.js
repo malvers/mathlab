@@ -293,6 +293,7 @@ window.BuchZH && BuchZH.add('gy7', {
         // faltnetz7: "6 Vierecke", "1 Viereck, 4 Dreiecke" after the name, the sentence about the regular solids
         [/(\d+) (Dreiecke?|Vierecke?|Fünfecke?|Sechsecke?)(?=, |<\/p>)/g, (m, n, w) => n + ' 个' + ({ Dreieck: '三角形', Viereck: '四边形', Fünfeck: '五边形',
             Sechseck: '六边形' }[w.replace(/e$/, '')])],
+        [/(\d+ 个(?:三角形|四边形|五边形|六边形)), (?=\d+ 个)/g, '$1，'], [/(<p style="margin:0"><b>[^<]*<\/b>): (?=\d)/g, '$1：'],
         [/Alle Flächen sind gleiche regelmäßige (Dreiecke|Vierecke|Fünfecke|Sechsecke), an jeder Ecke stoßen (\d+) zusammen\./g, (m, w, n) => '所有的面都是全等的' +
             { Dreiecke: '正三角形', Vierecke: '正方形', Fünfecke: '正五边形', Sechsecke: '正六边形' }[w] + '，每个顶点处有 ' + n + ' 个面相交。'],
         // eckenwinkel7: "So ist das <b>Ikosaeder</b> gebaut.", the gap, the aria
