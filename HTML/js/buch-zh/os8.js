@@ -165,6 +165,9 @@ window.BuchZH && BuchZH.add('os8', {
         ['Die Wahrscheinlichkeit, dass eine zufällige Sitzordnung genau die alphabetische ist: $', '随机排出的座位顺序正好是按字母顺序的概率：$'],
         ['Vorspeise: ', '前菜：'], ['Hauptgericht: ', '主菜：'], ['Nachtisch: ', '甜点：'], ['T-Shirt: ', 'T 恤：'], ['Hose: ', '裤子：'], ['Schuhe: ', '鞋：'],
         ['$ Kombinationen', '$ 种组合'], ['$ Menüs', '$ 种套餐'], ['$ Outfits', '$ 种搭配'],
+        // zaehlenos8: check helpers for the pieces of the slider label and of the sentence the rule below translates whole
+        [': Möglichkeiten', '：可能数'], [' Personen auf ', ' 个人坐 '], [' Plätzen: Für den ersten Platz gibt es ', ' 个座位：第一个座位有 '],
+        [' Möglichkeiten, für den zweiten noch ', ' 种可能，第二个座位还有 '], [', und so weiter bis zum letzten Platz.', ' 种，依此类推，直到最后一个座位。'],
         ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
             '第一步的每一种选法，都可以配第二步的所有可能；这些组合中的每一种，又都可以配第三步的所有可能：把各步的可能数相乘。'],
         [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', '猜密码的人第一次就猜中的概率为 $'],
