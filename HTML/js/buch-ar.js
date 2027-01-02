@@ -401,7 +401,8 @@
     const run = (s, list) => { list.forEach(([re, to]) => { s = s.replace(re, to); }); return s; };
     const pieces = s => PHRASE_RE ? s.replace(PHRASE_RE, k => MAP.get(k)) : s;
     function plain(s) {
-        const w = word(s); if (w != null) return w;
+        // (a whole label skips the rules; its unit still goes beside its result, see units)
+        const w = word(s); if (w != null) return MODE === 'h' ? units(w, true) : w;
         return run(pieces(run(s, RULES)), POST);
     }
 
@@ -425,11 +426,11 @@
         s = s.replace(TAG, t => '\u0001' + (tags.push(t) - 1) + '\u0002');
         PARKED = tags;
         try { s = run(pieces(s), POST); } finally { PARKED = null; }
-        s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => done[+i]);
+        s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => MODE === 'h' ? units(done[+i], true) : done[+i]);
         // whole labels: the text between two tags, and the words in title, aria-label, placeholder, alt
         return s.split(SPLIT).map(part => {
             if (part[0] === '<') return part.replace(ATTR, (all, a, v, b) => a + plain(v) + b);
-            const w = word(part); return w != null ? w : THOU.test(part) ? thou(part) : part;
+            const w = word(part); return w != null ? (MODE === 'h' ? units(w, true) : w) : THOU.test(part) ? thou(part) : part;
         }).join('');
     }
 
