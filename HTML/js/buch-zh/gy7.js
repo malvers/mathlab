@@ -144,6 +144,8 @@ window.BuchZH && BuchZH.add('gy7', {
         'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
             '列：一个顶点处有几个多边形。恰好有五个格子打了勾：正多面体（柏拉图立体）恰好有五种。',
         // book zh-17 mathe8-zh (copied with this file from the branch that wrote it; own keys below):
+        // check helpers for mathe8 (pages without stochastik.js): 'Würfel' of the module data as js/buch-zh/stochastik.js, a class name
+        'Würfel': '骰子', 'b-canvasbox vk-stage': 'b-canvasbox vk-stage',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy7/*)
@@ -219,6 +221,9 @@ window.BuchZH && BuchZH.add('gy7', {
         ['Jeder Innenwinkel: $', '每个内角：$'], ['^\\circ$ · an der Ecke: $', '^\\circ$ · 在顶点处：$'],
         ['Weniger als $360^\\circ$: Klappt man die Lücke zu, entsteht eine räumliche Ecke. ', '小于 $360^\\circ$：把缺口合上，就形成一个空间中的顶点。'],
         // book zh-17 mathe8-zh (copied with this file from the branch that wrote it; own keys below):
+        // umstellen7: the source pieces of the instruction the zh-11 rule translates whole (check helpers)
+        ['nach $', '求 $'], ['Die Formel $', '把公式 $'], ['$ nach $', '$ 变形，求出 $'],
+        ['$ umstellen: auf <b>beiden</b> Seiten dasselbe tun, bis $', '$：在等式<b>两边</b>做同样的运算，直到 $'], ['$ allein steht.', '$ 单独在一边。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
