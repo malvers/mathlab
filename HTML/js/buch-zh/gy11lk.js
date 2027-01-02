@@ -96,8 +96,10 @@ window.BuchZH && BuchZH.add('gy11lk', {
         ['In einem Schritt: $C = A \\cdot B = ', '一步算出：$C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ 给出每种最终产品的原料需求量，而 $C \\cdot \\vec{e} = '],
         ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', '中间产品：$\\vec{z} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', '原料：$\\vec{r} = A \\cdot \\vec{z} = '],
         // book zh-22 mathegy11lk-zh:
+        // titelbildgy11lk: the aria-label inside the picture's string (check.mjs reads it as a piece)
+        ['Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz', '封面图：一条带切线的曲线、一个点周围的 epsilon-delta 带状区域，以及蛛网图形式的不动点迭代'],
         // epsdelta ("Orange: alle $y$ mit …" and "Blau: Für alle $x \neq …$ mit …" have their rules below)
-        // (the piece "Blau: Für alle $x \\neq " is for check.mjs; in the page the rule below has already turned the sentence)
+        // (the piece "Blau: Für alle $x \neq " is for check.mjs; in the page the rule below has already turned the sentence)
         ['Blau: Für alle $x \\neq ', '蓝色：对所有 $x \\neq '],
         ['$, Behauptung: $', '$，断言：$'], [' (exakt: $', '（精确值：$'],
         ['\\text{ rechts, } ', '\\text{（右侧），} '], ['\\text{ links, also } ', '\\text{（左侧），所以 } '],
@@ -107,6 +109,8 @@ window.BuchZH && BuchZH.add('gy11lk', {
         ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
             '无论从左边多么接近 0，那里都有 $f(x) = -1$，与所断言的极限至少相差 2。当 $\\varepsilon < 2$ 时，任何选择都不行。这个函数在 0 处没有极限，只有单侧极限。'],
         // ablnachdef ("Für $a = 2$ geht der Quotient gegen …" has its rule below)
+        // (the two pieces are for check.mjs; in the page the rule below has already turned the sentence)
+        ['Für $a = ', '当 $a = '], ['$ geht der Quotient gegen $\\ln a \\approx ', '$ 时，这个商趋于 $\\ln a \\approx '],
         [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0, 1)$.', '：只需知道当 $h \\to 0$ 时 $\\dfrac{a^h - 1}{h}$ 的极限，即在 $(0, 1)$ 处的斜率。'],
         ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$，所以 $\\left(a^x\\right)\' = \\ln a \\cdot a^x$。'],
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', '当 $a = e$ 时，极限恰好是 1：$\\left(e^x\\right)\' = e^x$。'],
