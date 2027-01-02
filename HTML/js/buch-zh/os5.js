@@ -277,10 +277,11 @@ window.BuchZH && BuchZH.add('os5', {
         ...(() => {
             const TO = { Ganze: '整数', Zehntel: '十分位', Hundertstel: '百分位' }, OF = { Zehntel: '十分位', Hundertstel: '百分位', Tausendstel: '千分位' };
             return [
-                [/(<text [^>]*>)Mitte ([\d\u202f ,]+)(<\/text>)/g, '$1中点 $2$3'],
+                [/(<text [^>]*>)Mitte ([\d\u202f ,.]+)(<\/text>)/g, '$1中点 $2$3'],
                 [/^Zahlenstrahl zwischen (.+) und (.+)$/, '$1 和 $2 之间的数轴'],
                 [/Gerundet auf (Ganze|Zehntel|Hundertstel)\. Entscheidend ist die Ziffer der (Zehntel|Hundertstel|Tausendstel): /, (m, a, b) =>
                     '精确到' + TO[a] + '。要看' + OF[b] + '上的数字：'],
+                [/(上的数字：<b>\d<\/b>)\. (?=Bei )/, '$1。'],
                 [/Die Null am Ende bleibt stehen: Sie zeigt, dass auf (Zehntel|Hundertstel) gerundet wurde\./, (m, a) => '末尾的 0 要保留：它表示精确到了' + TO[a] + '。'],
             ];
         })(),
