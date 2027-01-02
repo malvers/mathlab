@@ -91,7 +91,8 @@ parallel (branches claude/zh-rest-a … -d, merged in claude/zh-rest), blocks = 
 complete, with its start page, 中文版 buttons on all its editions, BOOK_LANGS and zh photo alts. New modules: folgen,
 komplex, gy5, gy6, gy7, gy8, os5, os6, os7, os8, os9, os10. Grades 5–10 follow 人教版 初中/小学 where it differs from 人教A版
 (`shuyu.md`, sections zh-rest-a … d, open questions 33–82). The hub (i18n-index-zh.js) describes all 24 Chinese editions.
-Preview cards: make-og on Doc's Mac after landing.
+Live since 02.01.2027 evening (Doc: "Die könnt ihr direkt online stellen"). Preview cards: make-og for the 16 books,
+194 cards on R2 (og/buch-<book>-zh*.jpg, read back) and the 16 covers in resources/og. No page pictures (`druck: false`).
 
 ## Not yet
 
