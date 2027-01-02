@@ -163,6 +163,8 @@ window.BuchZH && BuchZH.add('gy6', {
         'ggT': '最大公因数', 'kgV': '最小公倍数',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '给 $a$ 输入一个 2 到 9999 之间的自然数。',
         // book zh-17 mathe8-zh (copied with this file from the branch that wrote it; own keys below):
+        // pfeile6: the name of the type the zh-10 rule consumes (check helper)
+        'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -307,6 +309,10 @@ window.BuchZH && BuchZH.add('gy6', {
         ['Damit kürzt man: $', '用它来约分：$'],
         ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', '这两个数除了 1 以外没有公因数。'],
         // book zh-17 mathe8-zh (copied with this file from the branch that wrote it; own keys below):
+        // pfeile6: the examples inside the aria label of the picture ("Pfeildarstellung: Zahl → Rest bei : 3"), the same Chinese as the words
+        // of the module, and the piece of the verdict the zh-10 rule translates whole (check helper)
+        ['Schüler → Vorname', '学生 → 名字'], ['Vorname → Schüler', '名字 → 学生'], ['Schüler → Sitzplatz', '学生 → 座位'],
+        ['Zahl → Teiler', '数 → 因数'], ['Zahl → Doppeltes', '数 → 2 倍'], ['Zahl → Rest bei : 3', '数 → 除以 3 的余数'], ['Die Zuordnung ist ', '这个对应是'],
     ],
     rule: [
         // zh0: notation of the module, for every book

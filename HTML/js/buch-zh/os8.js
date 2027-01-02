@@ -115,6 +115,9 @@ window.BuchZH && BuchZH.add('os8', {
         [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', '括号里的每一项都乘因数 $a$。'],
         // linearos8
         ['Der Graph verläuft <b>waagerecht</b>.', '图象是<b>水平的</b>。'],
+        // check helpers: the source pieces of the trend sentences the rules below translate whole
+        ['Der Graph <b>steigt</b>: Geht man 1 nach rechts, geht es ', '图象<b>上升</b>：向右走 1，就向上走 '], [' nach oben.', '。'],
+        ['Der Graph <b>fällt</b>: Geht man 1 nach rechts, geht es ', '图象<b>下降</b>：向右走 1，就向下走 '], [' nach unten.', '。'],
         ['Jede Stelle ist eine Nullstelle.', '每个 $x$ 都是零点。'], ['Es gibt keine Nullstelle.', '没有零点。'],
         ['Nullstelle (türkis): $0 = ', '零点（青绿色）：$0 = '], ['$, also $x_0 = ', '$，所以 $x_0 = '],
         ['Schnittpunkt mit der y-Achse (weiß): $', '与 y 轴的交点（白色）：$'],
