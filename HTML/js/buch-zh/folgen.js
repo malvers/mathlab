@@ -18,6 +18,8 @@ window.BuchZH && BuchZH.add('folgen', {
         // kreisparameter ('Kurve', 'Abspielen', 'Anhalten' are words of js/buch-zh/funktionen.js)
         'Kreis': '圆', 'Ellipse (Ausblick)': '椭圆（展望）', 'Parameter $t$ (Winkel)': '参数 $t$（角）', 'Radius $r$': '半径 $r$',
         'Halbachse $a$': '半轴 $a$', 'Halbachse $b$': '半轴 $b$',
+        // folge: the names of the last two sequences (the stepper labels of SEQ)
+        'Fibonacci': '斐波那契', 'Heron (√2)': '海伦法 (√2)',
         'Ein Punkt läuft auf einem Kreis, gesteuert vom Parameter t': '一个点在参数 t 的控制下沿圆运动',
     },
     phrase: [
