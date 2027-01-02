@@ -44,7 +44,7 @@ source. Terms and notation: `shuyu.md` (术语表).
   dictionaries). Stochastics: D(X) for the variance and C_n^k for the binomial coefficient (人教A版), also in the widgets.
 - **Speech:** the error report dictates in `zh-CN`, the finish word is "我说完了". **Foreword:** `js/buch-gruss.js`, block `zh`.
 - **Photos:** `js/buch-fotos.js` has `zh` alt texts for the photos of BGY 11.
-- **Link previews:** `tools/og-preview/make-og.mjs` has Chinese card words (`zh_CN`); no cards made (pilot).
+- **Link previews:** `tools/og-preview/make-og.mjs` has Chinese card words (`zh_CN`); cards made 02.01.2027 (see Live).
 
 ## Translating a chapter
 
@@ -76,6 +76,10 @@ BGY 12 LK `mathe12lk-zh` (zh-4, 13), BGY 13 LK `mathe13lk-zh` (zh-5, 16), FOS 11
 all its editions, BOOK_LANGS and zh photo alts. Dictionary modules new for zh: integral, bgy12lk, bgy13lk, gy11, gy11lk,
 gy11lk-stoch, gy11lk-vek, gy12, gy12lk, finanz, zahlen, daten, exponential, geometrie, pruefung, spiele, trigonometrie.
 A German key that two books' blocks translate keeps the word of the first block (check.mjs: one Chinese per German key).
+
+Preview cards (02.01.2027, Doc: "Ja, bitte pushen und Vorschaubilder bauen"): make-og for the 8 books, 130 cards on R2
+(og/buch-<book>-zh*.jpg) and the 8 covers in resources/og. No page pictures: the zh books have no print edition
+(`druck: false`, no druck.html), so seitenbilder.mjs does not list them.
 
 ## Not yet
 
