@@ -22,7 +22,7 @@ window.BuchZH && BuchZH.add('gy11', {
         // book zh-22 mathegy11lk-zh:
         // newton (wb2), the keys of tr-9 that this book needs too: Newton-Verfahren = 牛顿法, Startwert = 初始值
         'Nächster Schritt': '下一步', 'Zurücksetzen': '重置', 'Die Folge läuft weg: anderer Startwert.': '数列跑远了：换一个初始值。',
-        'Newton-Verfahren: Tangenten führen zur Nullstelle': '牛顿法：切线通向零点',
+        'Newton-Verfahren: Tangenten führen zur Nullstelle': '牛顿法：切线引向零点',
     },
     phrase: [
         // book zh-4 mathe12lk-zh:
@@ -42,13 +42,13 @@ window.BuchZH && BuchZH.add('gy11', {
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · 绕原点按逆时针方向旋转。'],
         // book zh-22 mathegy11lk-zh:
         // newton (wb2), as tr-9 ("Bei $x_{3}$ ist $f'(x) = 0$: …" has its rule below)
-        ['Newton-Verfahren: Tangenten führen zur Nullstelle', '牛顿法：切线通向零点'], ['5 Schritte', '5 步'],
+        ['Newton-Verfahren: Tangenten führen zur Nullstelle', '牛顿法：切线引向零点'], ['5 Schritte', '5 步'],
         ["$ und $f'(x) = ", "$，$f'(x) = "],
         ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
-            "$。迭代：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。用 $x$ 轴上的白点移动初始值。"],
+            "$。迭代公式：$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$。用 $x$ 轴上的白点移动初始值。"],
         ['Die Folge läuft weg: anderer Startwert.', '数列跑远了：换一个初始值。'],
         // (the two pieces are for check.mjs; in the page the rule below has already turned the sentence)
-        ['Bei $x_{', '在 $x_{'], ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ 处 $f'(x) = 0$：切线是水平的，这个方法中断了。"],
+        ['Bei $x_{', '在 $x_{'], ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
     ],
     rule: [
         // book zh-4 mathe12lk-zh:
@@ -65,6 +65,6 @@ window.BuchZH && BuchZH.add('gy11', {
         // book zh-22 mathegy11lk-zh:
         // newton (wb2): "Bei $x_{3}$ ist $f'(x) = 0$: …"
         [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
-            (m, n) => "在 $x_{" + n + "}$ 处 $f'(x) = 0$：切线是水平的，这个方法中断了。"],
+            (m, n) => "在 $x_{" + n + "}$ 处 $f'(x) = 0$：切线是水平的，方法中断。"],
     ]
 });
