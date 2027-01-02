@@ -59,5 +59,8 @@ window.BuchZH && BuchZH.add('os10', {
         // the closing bracket after the height of the whole cone or pyramid
         [/>a([₁₂]) : 2</g, '>a$1 ÷ 2<'],
         [/ \(Höhe \$([^$]*)\$ cm\) /g, (m, h) => '（高 $' + h + '$ cm）'],
+        // lohnos10: the percentages and amounts of the slider, the legend and the table with the decimal point of Chinese schools
+        // ("9,3 %" → "9.3%", "223,20 €" → "223.20 欧元"); the no-break space before % and € becomes a plain one for POST of js/buch-zh.js
+        [/(\d),(\d+)(?=(?:\u00a0| )?[%€])/g, '$1.$2'], [/(\d)\u00a0(?=[%€])/g, '$1 '],
     ]
 });
