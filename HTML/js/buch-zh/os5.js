@@ -144,7 +144,12 @@ window.BuchZH && BuchZH.add('os5', {
         // zh0: the helpers of the module (outside every widget; check.mjs os5/*)
         // schriftlichos5: 进位 (carry), 估算 and 验算 (estimate and check)
         [' (Übertrag)', '（进位）'], [' (gemerkt)', '（进位）'], ['Überschlag: ', '估算：'], ['Probe: ', '验算：'],
+        // the stepper's aria label ("Zähler größer") as js/buch-zh/stochastik.js
+        [' größer">', ' 加 1">'], [' kleiner">', ' 减 1">'],
         // book zh-14 mathe5-zh:
+        // titelbildos5 (a phrase too: the aria label sits inside the svg string)
+        ['Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl',
+            '封面图：一个正方体的直观图和它的展开图、一个有两个彩色三分之一的圆、一只轴对称的蝴蝶、巴比伦楔形文字的数和一条数轴'],
         // zahlenstrahlos5
         ['Richtig: ', '正确：'],
         // zehnerpotenzos5
@@ -190,20 +195,20 @@ window.BuchZH && BuchZH.add('os5', {
         [/(<td class="os5-r">): /g, '$1÷ '], [/ Rest (\d+)/g, ' 余 $1'],
         [/Die Division geht nicht auf\. Nach (\d+) Stellen hinter dem Komma wird abgebrochen\./g, '这个除法除不尽。算到小数点后 $1 位就停下。'],
         // vorrangSteps: the errors
-        [/([\d ]+) − ([\d ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 在自然数中算不了。'],
-        [/([\d ]+) [:÷] ([\d ]+) geht nicht ohne Rest auf\. Wähle andere Zahlen\./g, '$1 ÷ $2 有余数。换别的数。'],
+        [/([\d\u202f ]+) − ([\d\u202f ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 在自然数中算不了。'],
+        [/([\d\u202f ]+) [:÷] ([\d\u202f ]+) geht nicht ohne Rest auf\. Wähle andere Zahlen\./g, '$1 ÷ $2 有余数。换别的数。'],
         // ÷ for division in the formulas of the widgets (gy6's zh0 rule is not loaded on these pages)
         [/\$[^$]*\$/g, m => m.replace(/([\d}a-z]) : (?=[\d\\a-z(])/g, '$1 \\div ')],
         // book zh-14 mathe5-zh:
         // zahlenstrahlos5: the step buttons ("Schritt 1 000" → "每步 1 000"), the aria label, the sentences
-        [/(<button type="button" data-v="\d+">)Schritt ([\d ]+)(?=<\/button>)/g, '$1每步 $2'],
+        [/(<button type="button" data-v="\d+">)Schritt ([\d\u202f ]+)(?=<\/button>)/g, '$1每步 $2'],
         [/^Zahlenstrahl von (.+) bis (.+)$/, '从 $1 到 $2 的数轴'],
-        [/Von ([\d ]+) bis ([\d ]+) sind es 10 Schritte, einer ist ([\d ]+) groß\./, '从 $1 到 $2 共 10 步，每一步是 $3。'],
-        [/<p>Links steht ([\d ]+), rechts ([\d ]+)\. Dazwischen liegen 10 gleich große Schritte\.<\/p>/, '<p>左边是 $1，右边是 $2。中间有 10 个同样大的步长。</p>'],
-        [/<p>Ein Schritt von Strich zu Strich ist <b>([\d ]+)<\/b>\. Der Punkt liegt (\d+) Schritte? rechts von ([\d ]+)\.<\/p>/,
+        [/Von ([\d\u202f ]+) bis ([\d\u202f ]+) sind es 10 Schritte, einer ist ([\d\u202f ]+) groß\./, '从 $1 到 $2 共 10 步，每一步是 $3。'],
+        [/<p>Links steht ([\d\u202f ]+), rechts ([\d\u202f ]+)\. Dazwischen liegen 10 gleich große Schritte\.<\/p>/, '<p>左边是 $1，右边是 $2。中间有 10 个同样大的步长。</p>'],
+        [/<p>Ein Schritt von Strich zu Strich ist <b>([\d\u202f ]+)<\/b>\. Der Punkt liegt (\d+) Schritte? rechts von ([\d\u202f ]+)\.<\/p>/,
             '<p>相邻两条刻度线之间的一步是 <b>$1</b>。这个点在 $3 右边 $2 步。</p>'],
         [/<p class="g5-dim">Vorgänger ([^,<]+), Nachfolger ([^<]+)\.<\/p>/, '<p class="g5-dim">前一个数 $1，后一个数 $2。</p>'],
-        [/<p class="g5-dim">Die Zahl liegt zwischen ([\d ]+) und ([\d ]+)\.<\/p>/, '<p class="g5-dim">这个数在 $1 和 $2 之间。</p>'],
+        [/<p class="g5-dim">Die Zahl liegt zwischen ([\d\u202f ]+) und ([\d\u202f ]+)\.<\/p>/, '<p class="g5-dim">这个数在 $1 和 $2 之间。</p>'],
         // schriftlichos5: the step counter
         [/<p class="g5-dim">Schritt (\d+) von (\d+)<\/p>/g, '<p class="g5-dim">第 $1 步（共 $2 步）</p>'],
         // vorrangos5: ÷ in the preset buttons and in the TeX of the steps
@@ -222,7 +227,7 @@ window.BuchZH && BuchZH.add('os5', {
             '这个数太长了。计算器显示 $1：把小数点向右移动 $2 位，就得到这个数。'],
         // quadratos5
         [/^(\d+) mal (\d+) Plättchen(?: und (\d+) weitere)?$/, (m, a, b, e) => a + ' × ' + b + ' 个小方片' + (e ? '，另外还有 ' + e + ' 个' : '')],
-        [/(\d+) Reihen mit je (\d+) Plättchen ergeben ein Quadrat aus ([\d ]+) Plättchen\./, '$1 行，每行 $2 个小方片，组成一个由 $3 个小方片组成的正方形。'],
+        [/(\d+) Reihen mit je (\d+) Plättchen ergeben ein Quadrat aus ([\d\u202f ]+) Plättchen\./, '$1 行，每行 $2 个小方片，组成一个由 $3 个小方片组成的正方形。'],
         [/(\d+) ist eine Quadratzahl: Die Plättchen bilden ein Quadrat mit der Seite (\d+)\./, '$1 是平方数：这些小方片组成一个边长为 $2 的正方形。'],
         [/(<p class="g5-big">)(\d+) ist keine Quadratzahl\./, '$1$2 不是平方数。'],
         [/Es bleiben (\d+) Plättchen übrig, zum nächsten Quadrat fehlen (\d+)\./, '剩下 $1 个小方片，要组成下一个正方形还差 $2 个。'],
@@ -236,7 +241,7 @@ window.BuchZH && BuchZH.add('os5', {
         [/Quersumme ([^<]*?) ist (nicht )?durch (\d) teilbar\./g, (m, q, n, d) => '各位数字之和 ' + q + (n ? '，不能' : '，能') + '被 ' + d + ' 整除。'],
         [/Die letzten zwei Ziffern bilden (\d+), das ist (nicht )?durch 4 teilbar\./g, (m, x, n) => '末两位组成 ' + x + '，它' + (n ? '不能' : '能') + '被 4 整除。'],
         [/Die letzte Ziffer ist (\d)(, nicht 0 oder 5|, nicht 0)?\./g, (m, x, n) => '末位数字是 ' + x + (n ? (/5/.test(n) ? '，不是 0 或 5。' : '，不是 0。') : '。')],
-        [/([\d ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 是质数：正好有两个因数。'], [/([\d ]+) ist keine Primzahl\./, '$1 不是质数。'],
+        [/([\d\u202f ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 是质数：正好有两个因数。'], [/([\d\u202f ]+) ist keine Primzahl\./, '$1 不是质数。'],
         // bruchteilos5 and halbesos5: a fraction of a quantity ("24 的 $\tfrac23$ 是 16"), the steppers, the reasons; the units of the fractions
         ...(() => {
             const N = { Ganze: 1, Halbe: 2, Drittel: 3, Viertel: 4, 'Fünftel': 5, Sechstel: 6, Siebtel: 7, Achtel: 8, Neuntel: 9, Zehntel: 10, Elftel: 11, 'Zwölftel': 12 };
@@ -268,7 +273,7 @@ window.BuchZH && BuchZH.add('os5', {
         ...(() => {
             const TO = { Ganze: '整数', Zehntel: '十分位', Hundertstel: '百分位' }, OF = { Zehntel: '十分位', Hundertstel: '百分位', Tausendstel: '千分位' };
             return [
-                [/(<text [^>]*>)Mitte ([\d ,]+)(<\/text>)/g, '$1中点 $2$3'],
+                [/(<text [^>]*>)Mitte ([\d\u202f ,]+)(<\/text>)/g, '$1中点 $2$3'],
                 [/^Zahlenstrahl zwischen (.+) und (.+)$/, '$1 和 $2 之间的数轴'],
                 [/Gerundet auf (Ganze|Zehntel|Hundertstel)\. Entscheidend ist die Ziffer der (Zehntel|Hundertstel|Tausendstel): /, (m, a, b) =>
                     '精确到' + TO[a] + '。要看' + OF[b] + '上的数字：'],
@@ -288,7 +293,7 @@ window.BuchZH && BuchZH.add('os5', {
         [/^Bandornament aus dem Motiv (Fahne|Schlüssel|Blume)$/, (m, k) => '由' + ({ 'Fahne': '旗子', 'Schlüssel': '钥匙', 'Blume': '花' })[k] + '图案组成的带状图案'],
         // zahlzeichenos5: the aria labels and the bundles of five
         [/^Kerbholz und Strichliste mit (\d+) Strichen$/, '有 $1 道刻痕的计数棒和划记表'],
-        [/^Die Zahl ([\d ]+) in babylonischer Keilschrift$/, '用巴比伦楔形文字写的数 $1'],
+        [/^Die Zahl ([\d\u202f ]+) in babylonischer Keilschrift$/, '用巴比伦楔形文字写的数 $1'],
         [/<p>(\d+) Fünferbündel(?: und (\d+) (?:einzelner Strich|einzelne Striche))?/, (m, b, r) => '<p>' + b + ' 个五道一组' + (r ? '，另外 ' + r + ' 道' : '')],
         [/<p>(\d+) (?:einzelner Strich|einzelne Striche)/, '<p>$1 道'],
     ]
