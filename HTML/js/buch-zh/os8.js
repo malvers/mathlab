@@ -102,7 +102,13 @@ window.BuchZH && BuchZH.add('os8', {
         // termwertos8
         ['In allen Zeilen derselbe Wert. Die Tabelle beweist es nicht, aber eine Umformung zeigt: Die Terme sind <b>gleichwertig</b>.',
             '每一行的值都相同。表格并不能证明这一点，但变形可以说明：这两个式子<b>等价</b>。'],
-        // flaecheos8
+        // check helpers: the source pieces of the termwertos8 sentences the rules below translate whole
+        ['$ sind die Werte verschieden: Die Terme sind <b>nicht gleichwertig</b>.', '$ 时两个值不同：这两个式子<b>不等价</b>。'],
+        [' Dass sie in ', '在 '], [' Zeile', ' 行'], [' Zeilen', ' 行'], [' übereinstimmen, reicht nicht.', '中相同还不够。'],
+        // flaecheos8 (the aria label is built inside the svg string: phrases; 'Probe mit $x = ' a check helper of the rule below)
+        ['Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)', '高为 a 的长方形，分成两部分：a 乘（b 加 c）'],
+        ['Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)', '高为 a 的长方形，分成两部分：a 乘（b 减 c）'],
+        ['aria-label="Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal ', 'aria-label="高为 a 的长方形，分成两部分：a 乘'], ['Probe mit $x = ', '用 $x = '],
         ['Ausmultiplizieren: ', '去括号：'], ['Ausklammern, von rechts nach links gelesen: $', '提取公因式，从右往左读：$'],
         ['Vom ganzen Rechteck $a \\cdot b$ wird der schraffierte Streifen $a \\cdot c$ abgezogen.', '从整个长方形 $a \\cdot b$ 中减去画了阴影的长条 $a \\cdot c$。'],
         ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', '整个长方形的大小等于它两部分的和。'],
