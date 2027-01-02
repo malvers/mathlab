@@ -261,6 +261,11 @@ window.BuchZH && BuchZH.add('gy6', {
             '千米数越多，就越贵。但商在变化：<b>不成比例</b>。这条直线不经过原点。'],
         // dreisatz6
         ['Schritt 2: Rechne auf eins zurück. ', '第 2 步：先求一份。'],
+        // dreisatz6, proportional6: the sentences with a euro sign again as pieces (inside <b> the whole label is looked up only
+        // after the euro rule; the same Chinese as the words of zh-16 above)
+        ['3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?', '3 kg 苹果 7.50 欧元。5 kg 多少钱？'], ['5 kg Äpfel kosten 12,50 €.', '5 kg 苹果 12.50 欧元。'],
+        ['5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?', '5 本练习本 4 欧元。8 本练习本多少钱？'], ['8 Hefte kosten 6,40 €.', '8 本练习本 6.40 欧元。'],
+        ['Äpfel: 1 kg kostet 2,50 €', '苹果：1 kg 2.50 欧元'],
         ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', '成正比例：两边用同一个数做同样的运算。'],
         ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
             '成反比例：右边做相反的运算。左边的“÷ 4”到右边变成“× 4”。'],
@@ -381,6 +386,7 @@ window.BuchZH && BuchZH.add('gy6', {
         // dreisatz6: "4 Pumpen" → "4 台水泵"; the arrows "↓ : 3" → "↓ ÷ 3"
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' + ({ 'Pumpen': '台水泵', 'Hefte': '本练习本', 'Kaninchen': '只兔子', 'Tage': '天' })[u] + '<'],
         [/(↓ ): (?=\d)/g, '$1÷ '],
+        [/(↓ )· (?=\d)/g, '$1× '],
         // proportional6: the head of the quotient column
         [/<th>\$y : x\$<\/th>/g, '<th>$$y \\div x$$</th>'],
         // konstruktion6: the sentence with the two lengths, the picture's aria label
@@ -397,8 +403,8 @@ window.BuchZH && BuchZH.add('gy6', {
             '$$$1$ 已经大于 100。剩下的都是质数。<b>完成：100 以内共有 25 个质数。</b>'],
         // bruchbild6: a decimal comma in front of a period bar ("16{,}\overline{6}") → decimal point
         [/(\d)\{,\}(?=\\overline)/g, '$1.'],
-        // mengen6: the labels of the picture with a German decimal comma ("0,5", "4,0") → decimal point
-        [/>(\d+),(\d+)</g, '>$1.$2<'],
+        // mengen6, dreisatz6: a German decimal comma in a label or a cell ("0,5", "7,50 €") → decimal point
+        [/>(\d+),(\d+)( €)?</g, '>$1.$2$3<'],
         // primfaktor6: "Faktorbaum von 360" → "360 的因数树"
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
     ]
