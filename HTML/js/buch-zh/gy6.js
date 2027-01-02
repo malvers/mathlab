@@ -13,12 +13,11 @@ window.BuchZH && BuchZH.add('gy6', {
         // titelbildgy6 (the cover of GY 6)
         'Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild':
             '封面图：一个有三个彩色八分之一的圆、用发光的点表示的 30 以内的质数、一个三角形及其三个角和过顶点的平行线、一个三棱柱的直观图',
-        // book zh-15 mathe6-zh (the widgets of OS 6 that the zh-16 block does not have; keys of the tr-10 block):
-        // bruchbild6: 分子, 分母 (the words of gy5.js too)
+        // book zh-15 mathe6-zh (the entries of the zh-10 block of mathegy6-zh letter for letter, which the pages of OS 6 need):
+        // bruchbild6: 分子, 分母 (人教版 小学); Dezimalzahl = 小数
         'Zähler': '分子', 'Nenner': '分母', 'Kreis': '圆', 'Streifen': '条形', 'Bild': '图',
-        'Der Bruch ist eine natürliche Zahl.': '这个分数是一个自然数。',
         'Zähler kleiner': '分子减 1', 'Zähler größer': '分子加 1', 'Nenner kleiner': '分母减 1', 'Nenner größer': '分母加 1',
-        // mengen6: ℕ (with 0) and ℚ⁺ 非负分数; the reasons of the twelve numbers are in the module data above
+        // mengen6: ℕ with 0 (as in Chinese schools), ℚ⁺ the non-negative fractions (非负分数, as the block of zh-16 above)
         'Mengendiagramm: die natürlichen Zahlen liegen innerhalb der gebrochenen Zahlen': '集合图：自然数在非负分数的内部',
         'Richtig.': '正确。', 'Noch nicht.': '还不对。', 'Noch einmal': '再来一次',
         'Rechne den Wert aus: Ist das eine ganze Zahl ohne Rest?': '算出它的值：这是一个没有余数的整数吗？',
@@ -43,7 +42,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Wie oft passt der zweite Bruch in den ersten?': '第一个分数里包含几个第二个分数？',
         'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': '分子乘分子，分母乘分母。先约分可以省事。',
         'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': '除以一个分数，等于乘这个分数的倒数。',
-        // vorrang6 (the names of the five sums and the steps are words of the zh-16 block)
+        // vorrang6
         'Aufgabe': '问题', 'Nächster Schritt': '下一步', 'Von vorn': '从头开始',
         // probieren6
         'Einsetzen': '代入', 'Alle Werte prüfen': '检验所有的值',
@@ -51,13 +50,15 @@ window.BuchZH && BuchZH.add('gy6', {
         'Passt.': '满足。', 'Passt nicht.': '不满足。',
         'Probe: Einsetzen ergibt eine wahre Aussage.': '检验：代入后得到一个正确的等式。',
         'Die linke Seite ist zu klein.': '左边太小了。', 'Die linke Seite ist zu groß.': '左边太大了。',
-        // darstellung6 (the three situations are words of the zh-16 block)
+        // pfeile6: mehrdeutig 一对多, eindeutig 唯一对应, eineindeutig 一一对应 (German names stay)
+        'Zuordnung': '对应', 'Welche Art von Zuordnung ist das?': '这是哪一种对应？',
+        'mehrdeutig': '一对多', 'eindeutig': '唯一对应', 'eineindeutig': '一一对应',
+        'Richtig:': '正确：', 'Nicht ganz.': '不完全对。',
+        // darstellung6
         'Zeile wählen': '选择一行', 'Wortform:': '文字：', 'Tabelle:': '表格：', 'Gleichung:': '等式：',
         'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': '没有。温度只能测量，不能计算。',
-        // proportional6 (正比例, 反比例; the three examples are words of the zh-16 block)
-        'Beispiel': '例子',
-        // dreisatz6 (归一法; the tasks are words of the zh-16 block, the amounts with their unit are rules below)
-        'Antwort:': '答：',
+        // proportional6, dreisatz6 (归一法)
+        'Beispiel': '例子', 'Antwort:': '答：',
         'Schritt 1: Schreib auf, was du weißt.': '第 1 步：写出已知条件。', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': '第 3 步：推算到所求的量。',
         // winkelsumme6
         'Beweisfigur': '证明图', 'Ansicht': '视图',
@@ -65,7 +66,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Dreieck mit seinen Innenwinkeln und der Parallelen durch C': '三角形及其内角和过 C 的平行线',
         'Zieh an den Ecken. Die Winkel ändern sich, ihre Summe bleibt. Die Werte sind auf ganze Grad gerundet.':
             '拖动顶点。各个角会变，它们的和不变。数值已取整到整度数。',
-        // konstruktion6: 边边边 SSS, 边角边 SAS, 角边角 ASA, 边边角 SsA (the angle opposite the longer side), 角角角 AAA
+        // konstruktion6: the congruence cases as in Chinese books (S 边, A 角): SSS, SAS, ASA, SSA (the angle opposite the larger side), AAA
         'sss': 'SSS', 'sws': 'SAS', 'wsw': 'ASA', 'SsW': 'SSA', 'www': 'AAA', 'Gegeben': '已知',
         'Winkel $\\alpha$': '角 $\\alpha$', 'Winkel $\\beta$': '角 $\\beta$',
         'Genau ein Dreieck.': '恰好一个三角形。', 'Kein Dreieck.': '没有三角形。', 'Zwei Dreiecke.': '两个三角形。',
@@ -84,6 +85,22 @@ window.BuchZH && BuchZH.add('gy6', {
             '第三个角本来就知道：$\\gamma = 180^\\circ - \\alpha - \\beta$。缺少的是一个长度。',
         // seitenwinkel6
         'Dreieck aus drei Stäben': '用三根小棒围成的三角形', 'Die Stäbe ergeben kein Dreieck': '这些小棒围不成三角形',
+        // linien6
+        'Linien': '线',
+        // sieb6 and primfaktor6 (Primzahl = 质数, ggT = 最大公因数, kgV = 最小公倍数 as in 人教版)
+        'Nächste Primzahl': '下一个质数', 'Alle Schritte': '全部步骤',
+        '1 ist keine Primzahl: Sie hat nur einen Teiler. Tipp auf „Nächste Primzahl“.': '1 不是质数：它只有一个因数。点“下一个质数”。',
+        'Sieb des Eratosthenes: die Zahlen von 1 bis 100': '埃拉托色尼筛法：1 到 100 的数',
+        'Vielfache von 2': '2 的倍数', 'von 3': '3 的倍数', 'von 5': '5 的倍数', 'von 7': '7 的倍数',
+        'ggT': '最大公因数', 'kgV': '最小公倍数',
+        'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '给 $a$ 输入一个 2 到 9999 之间的自然数。',
+        // mengen6: five reasons of the block of zh-16 above again, with the decimal point of Chinese schools in the value
+        // (whole labels are looked up before the number rule; the later key of this object wins)
+        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0.5 = \\tfrac12$ 在 0 和 1 之间。',
+        '$2{,}5$ liegt zwischen 2 und 3.': '$2.5$ 在 2 和 3 之间。',
+        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0.\\overline{3}$ 在 0 和 1 之间。',
+        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4.0 = 4$。小数点后面的 0 不改变什么。',
+        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4.5$ 在 4 和 5 之间。',
         // book zh-16 mathe7-zh (the widgets of OS 7; keys of the tr-10 block, which zh has no block of yet):
         // the data of the module outside the widgets (check.mjs gy6/*: the keys of the tr-10 block that the pages of OS 7 reach;
         // German names stay: Lena, Tom, Max)
@@ -171,11 +188,11 @@ window.BuchZH && BuchZH.add('gy6', {
         ['Hauptnenner: $', '公分母：$'], ['$ (das kleinste gemeinsame Vielfache von $', '$（$'],
         ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
             '$：一个数里包含几个“没有”？这个问题没有答案。永远不能除以 $0$。'],
-        // vorrang6 (the step pieces are phrases of the zh-16 block)
+        // vorrang6
         ['<b>Jetzt:</b> ', '<b>现在：</b>'],
         // probieren6: "$x = 2$: $… = …$, und $… < …$"
         [', und $', '，而 $'], ['Es passen: ', '满足的有：'], ['Bisher passt keiner.', '到目前为止一个也不满足。'],
-        // pfeile6 (the reasons are phrases of the zh-16 block)
+        // pfeile6
         ['Pfeildarstellung: ', '箭头图：'],
         ['<b>mehrdeutig:</b> von einem Element gehen mehrere Pfeile aus. <b>eindeutig:</b> von jedem genau einer. <b>eineindeutig:</b> eindeutig, und auch rückwärts eindeutig.',
             '<b>一对多：</b>从一个元素引出几个箭头。<b>唯一对应：</b>从每个元素恰好引出一个箭头。<b>一一对应：</b>是唯一对应，并且反过来也是唯一对应。'],
@@ -188,8 +205,8 @@ window.BuchZH && BuchZH.add('gy6', {
         ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', '只按整小时收费，所以只有一个个单独的点。'],
         // proportional6
         ['Graph der Zuordnung ', '对应的图象：'], ['. Zieh den gelben Punkt.', '。拖动黄色的点。'],
-        ['Der Quotient $y : x$ ist immer $2{,}5$: <b>direkt proportional</b>. Der Graph ist eine Gerade durch den Ursprung.',
-            '商 $y \\div x$ 总是 $2.5$：<b>成正比例</b>。图象是一条过原点的直线。'],
+        ['Der Quotient $y : x$ ist immer $2.5$: <b>direkt proportional</b>. Der Graph ist eine Gerade durch den Ursprung.',
+            '商 $y : x$ 总是 $2.5$：<b>成正比例</b>。图象是一条经过原点的直线。'],
         ['Das Produkt $x \\cdot y$ ist immer $24$: <b>indirekt proportional</b>. Doppelt so viele Personen, halb so viel Kuchen.',
             '积 $x \\cdot y$ 总是 $24$：<b>成反比例</b>。人数是 2 倍，每人的蛋糕就是一半。'],
         ['Je mehr Kilometer, desto teurer. Aber der Quotient ändert sich: <b>nicht proportional</b>. Die Gerade geht nicht durch den Ursprung.',
@@ -225,6 +242,31 @@ window.BuchZH && BuchZH.add('gy6', {
             '两根较短的小棒合起来正好和最长的一样长：它们平躺在最长的小棒上。这不是三角形。'],
         ['Die beiden kürzeren Stäbe reichen nicht bis zueinander, egal wie man sie dreht.', '不管怎么转，两根较短的小棒都碰不到一起。'],
         [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>三角形三边关系：</b>任意两边之和必须大于第三边。'],
+        // linien6: the aria labels and the explanations (U, I, H, S stay, as the German drawing)
+        ['Dreieck mit seinen Mittelsenkrechten', '三角形及其垂直平分线'], ['Dreieck mit seinen Winkelhalbierende', '三角形及其角平分线'],
+        ['Dreieck mit seinen Höhen', '三角形及其高'], ['Dreieck mit seinen Seitenhalbierende', '三角形及其中线'],
+        ['Jeder Punkt der Mittelsenkrechten ist von den beiden Ecken gleich weit entfernt. Ihr Schnittpunkt $U$ ist von <b>allen drei Ecken</b> gleich weit entfernt: der Mittelpunkt des Umkreises.',
+            '垂直平分线上的每一点到两个顶点的距离相等。它们的交点 $U$ 到<b>三个顶点</b>的距离都相等：它是外接圆的圆心。'],
+        [' Bei einem stumpfwinkligen Dreieck liegt $U$ außerhalb.', ' 在钝角三角形中，$U$ 在三角形外部。'],
+        [' Beim rechtwinkligen Dreieck liegt $U$ genau auf der längsten Seite.', ' 在直角三角形中，$U$ 正好在最长的边上。'],
+        [' Bei einem spitzwinkligen Dreieck liegt $U$ innen.', ' 在锐角三角形中，$U$ 在三角形内部。'],
+        ['Jeder Punkt einer Winkelhalbierenden ist von den beiden Schenkeln gleich weit entfernt. Ihr Schnittpunkt $I$ ist von <b>allen drei Seiten</b> gleich weit entfernt: der Mittelpunkt des Inkreises. Er liegt immer innen.',
+            '角平分线上的每一点到角的两边的距离相等。它们的交点 $I$ 到<b>三条边</b>的距离都相等：它是内切圆的圆心，总在三角形内部。'],
+        ['Eine Höhe ist das Lot von einer Ecke auf die gegenüberliegende Seite. Die drei Höhen schneiden sich in einem Punkt $H$.',
+            '高是从一个顶点向对边所作的垂线。三条高相交于一点 $H$。'],
+        [' Beim stumpfwinkligen Dreieck liegt $H$ außerhalb: Man muss die Seiten verlängern (gestrichelt).', ' 在钝角三角形中，$H$ 在三角形外部：需要延长边（虚线）。'],
+        [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' 在直角三角形中，$H$ 就是直角的顶点。'],
+        ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
+            '中线连接一个顶点和对边的中点。它们的交点 $S$ 是重心：一个硬纸板三角形可以在这一点用针尖顶住保持平衡。'],
+        // sieb6
+        ['Gefunden: ', '已找到：'], [' Primzahlen. Gestrichen: ', ' 个质数。已划去：'],
+        // primfaktor6
+        ['Zahl $a$ ', '数 $a$ '], ['Zahl $b$ ', '数 $b$ '],
+        ['$ ist eine <b>Primzahl</b>.', '$ 是一个<b>质数</b>。'],
+        ['Der ggT besteht aus den Primfaktoren, die in <b>beiden</b> Zerlegungen vorkommen. Das kgV enthält jeden Primfaktor so oft, wie er <b>höchstens</b> vorkommt. ',
+            '最大公因数由在<b>两个</b>分解式中都出现的质因数组成。最小公倍数包含每个质因数，个数取它<b>最多</b>出现的次数。'],
+        ['Damit kürzt man: $', '用它来约分：$'],
+        ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', '这两个数除了 1 以外没有公因数。'],
         // book zh-16 mathe7-zh:
         // the data of the module outside the widgets (check.mjs gy6/*; the stepper's aria label as js/buch-zh/stochastik.js)
         [' größer">', ' 加 1">'], [' kleiner">', ' 减 1">'],
@@ -284,39 +326,52 @@ window.BuchZH && BuchZH.add('gy6', {
         [/(<table class="b-table g-tab g6-tab"><tr>(?:<th>[^<]*<\/th>){4}<\/tr><tr><td>[^<]*<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><tr><td>)(?:Zahl|\u0003\d+\u0004)(<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><\/table>)/g, '$1反面$2'],
         [/(<text class="d-num" x="235" y="210" text-anchor="middle">)(?:Zahl|\u0003\d+\u0004)(<\/text>)/g, '$1反面$2'],
         // bruchbild6: the picture's name and the sentence for zero parts
-        [/Bild des Bruches (\d+) durch (\d+)/g, '分数 $1/$2 的图形'],
-        [/Null Teile von (\d+) sind nichts: \$0\$\./g, '$1 份中的零份就是没有：$$0$$。'],
+        [/Bild des Bruches (\d+) durch (\d+)/g, '分数 $1/$2 的图'],
+        [/Null Teile von (\d+) sind nichts: \$0\$[.。]/g, '$1 份中的 0 份就是没有：$$0$$。'],
         // mengen6: the question and the end
-        [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, '第 $1 个数（共 $2 个）：<b>'],
-        [/(<b>\$[^$]*\$<\/b>)\?<\/p>/g, '$1 属于哪里？</p>'],
-        [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, '所有的数都放好了，$2 个数中有 $1 个第一次就放对了。'],
-        [/Alle Zahlen sind einsortiert\./g, '所有的数都放好了。'],
-        // bruchop6: the steps of the sums, the picture of the product and the division
-        [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)\. Der Nenner bleibt\./g,
+        [/Zahl (\d+) von (\d+): Wohin gehört <b>(\$[^$]*\$)<\/b>[?？]/g, '第 $1 个数（共 $2 个）：<b>$3</b> 属于哪里？'],
+        [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig[.。]/g, '所有的数都已归类，$2 个数中有 $1 个第一次就放对了。'],
+        [/Alle Zahlen sind einsortiert[.。]/g, '所有的数都已归类。'],
+        // bruchop6: the steps of the sums, the picture of the product and the division in Chinese word order
+        [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)[.。] Der Nenner bleibt[.。]/g,
             (m, v) => '先通分，再把分子' + (v === 'addieren' ? '相加' : '相减') + '。分母不变。'],
         [/\$ und \$(\d+)\$\)<\/p>/g, '$ 和 $$$1$ 的最小公倍数）</p>'],
-        [/: \$(\d+)\$ von \$(\d+)\$ Kästchen\. Das ist \$([^$]*)\$ von \$([^$]*)\$\./g, '：$$$2$ 个小方格中的 $$$1$ 个。这就是 $$$4$ 的 $$$3$。'],
-        [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, '$$$3$ 里包含 $$$2$ 个 $$$1$。'],
+        [/: \$(\d+)\$ von \$(\d+)\$ Kästchen[.。] Das ist \$([^$]*)\$ von \$([^$]*)\$[.。]/g, '：$$$2$ 个小格中的 $$$1$ 个。这就是 $$$4$ 的 $$$3$。'],
+        [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$[.。]/g, '$$$3$ 里包含 $$$2$ 个 $$$1$。'],
         // probieren6: the inequalities and the count of the values tried
-        [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
-            '要找出使左边' + (r === 'kleiner' ? '小于 ' : '大于 ') + x + ' 的所有的数。'],
-        [/Geprüft: (\d+) von (\d+) Werten\. /g, '已检验：$2 个值中的 $1 个。'],
-        // pfeile6: the type of the assignment
-        [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)\. /g, (m, k) => '这个对应是' +
-            ({ 'mehrdeutig': '多值对应', 'eindeutig, aber nicht eineindeutig': '单值对应，但不是一一对应', 'eineindeutig': '一一对应' })[k] + '。'],
+        [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist[.。]/g, (m, r, x) =>
+            '要找出使左边' + (r === 'kleiner' ? '小于 ' : '大于 ') + x + ' 的所有数。'],
+        [/Geprüft: (\d+) von (\d+) Werten[.。] /g, '已检验 $2 个值中的 $1 个。'],
+        // probieren6: "$x = 2$: &nbsp; $…$" with a full-width colon
+        [/(\$[a-z] = [^$]*\$): &nbsp; (?=\$)/g, '$1：'],
+        // pfeile6: the type (the two reasons are rules of zh-16 above)
+        [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)[.。] /g, (m, k) => '这个对应是' +
+            ({ 'mehrdeutig': '一对多的', 'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应', 'eineindeutig': '一一对应' })[k] + '。'],
         // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
         [/Gewählt: Uhrzeit /g, '已选：时刻 '], [/ → Temperatur /g, ' → 温度 '],
-        // dreisatz6: the amounts with their unit ("4 Pumpen" → "4 台水泵"), the arrows "↓ : 3" → "↓ ÷ 3"
+        // dreisatz6: "4 Pumpen" → "4 台水泵"; the arrows "↓ : 3" → "↓ ÷ 3"
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' + ({ 'Pumpen': '台水泵', 'Hefte': '本练习本', 'Kaninchen': '只兔子', 'Tage': '天' })[u] + '<'],
         [/(↓ ): (?=\d)/g, '$1÷ '],
         // proportional6: the head of the quotient column
         [/<th>\$y : x\$<\/th>/g, '<th>$$y \\div x$$</th>'],
         // konstruktion6: the sentence with the two lengths, the picture's aria label
-        [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) cm lang, die längste ([\d,]+) cm\. /g, '两条较短的边合起来长 $1 cm，最长的边长 $2 cm。'],
-        [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => '用“' + ({ sss: '边边边', sws: '边角边', wsw: '角边角', SsW: '边边角', www: '角角角' })[k] + '”作图'],
+        [/Die beiden kürzeren Seiten sind zusammen ([\d.,]+) cm lang, die längste ([\d.,]+) cm[.。] /g, '两条较短的边合起来长 $1 cm，最长的边长 $2 cm。'],
+        [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => '按 ' + ({ sss: 'SSS', sws: 'SAS', wsw: 'ASA', SsW: 'SSA', www: 'AAA' })[k] + ' 作图'],
         // seitenwinkel6: the largest angle lies opposite the longest side
-        [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
+        [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste[.。] /g,
             (m, s1, w, s2) => '<span class="g-lam">最长的边 $' + s1 + '$</span> 所对的是<span class="g-lam">最大的角 $' + w + '$</span>，<span class="g-cy">最短的边 $' + s2 + '$</span> 所对的是最小的角。'],
+        // sieb6: the message after a step (digits and the list vary) and the end
+        [/Die \$(\d+)\$ ist nicht gestrichen, also eine Primzahl[.。] Gestrichen werden ihre Vielfachen ab \$(\d+) \\(?:cdot|times) (\d+) = (\d+)\$: (\d+) Zahlen \(([^)]*)\)[.。]( Kleinere Vielfache wie \$(\d+)\$ waren schon weg[.。])?/g,
+            (m, p, a, b, c, n, list, more, w) => '$' + p + '$ 没有被划去，所以它是质数。从 $' + a + ' \\times ' + b + ' = ' + c + '$ 起划去它的倍数：' +
+                n + ' 个数（' + list + '）。' + (more ? '像 $' + w + '$ 这样较小的倍数早已划去了。' : '')],
+        [/Schon \$([^$]*)\$ ist größer als 100[.。] Alles, was noch übrig ist, ist eine Primzahl[.。] <b>Fertig: 25 Primzahlen bis 100[.。]<\/b>/g,
+            '$$$1$ 已经大于 100。剩下的都是质数。<b>完成：100 以内共有 25 个质数。</b>'],
+        // bruchbild6: a decimal comma in front of a period bar ("16{,}\overline{6}") → decimal point
+        [/(\d)\{,\}(?=\\overline)/g, '$1.'],
+        // mengen6: the labels of the picture with a German decimal comma ("0,5", "4,0") → decimal point
+        [/>(\d+),(\d+)</g, '>$1.$2<'],
+        // primfaktor6: "Faktorbaum von 360" → "360 的因数树"
+        [/Faktorbaum von (\d+)/g, '$1 的因数树'],
         // book zh-16 mathe7-zh:
         // the data of the module outside the widgets (check.mjs gy6/*): the reasons of pfeile6, the colours of the wheel,
         // the points of linien6 (U, I, H, S stay, as the German drawing)
