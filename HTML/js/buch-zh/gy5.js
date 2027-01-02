@@ -276,7 +276,7 @@ window.BuchZH && BuchZH.add('gy5', {
                 'gestreckter Winkel': '平角', 'überstumpfer Winkel': '优角', 'Vollwinkel': '周角' };
             const KS = Object.keys(K).join('|');
             return [
-                [new RegExp('<p>Ein <b>(' + KS + ')</b>(?:: ([^<]*))?\\.</p>'), (m, k, r) => '<p>这是<b>' + K[k] + '</b>' + (r ? '：' + r : '') + '。</p>'],
+                [new RegExp('<p>Ein <b>(' + KS + ')</b>(?:: (.*?))?\\.</p>'), (m, k, r) => '<p>这是<b>' + K[k] + '</b>' + (r ? '：' + r : '') + '。</p>'],
                 [new RegExp('Es ist ein (' + KS + ')\\.'), (m, k) => '这是' + K[k] + '。'],
             ];
         })(),
