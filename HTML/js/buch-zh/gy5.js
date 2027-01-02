@@ -119,7 +119,7 @@ window.BuchZH && BuchZH.add('gy5', {
         'Bitte eine Zahl eingeben, zum Beispiel 3,5.': '请输入一个数，例如 3.5。',
         'Gleiche Einheit, nichts zu tun.': '单位相同，不用换算。',
         // zahlschrift5: 古埃及、罗马、玛雅数字, 二进制
-        'Ägypten': '古埃及', 'Rom': '罗马', 'Zweiersystem': '二进制', 'Zahlschrift': '记数法', 'Zahl': '数',
+        'Ägypten': '古埃及', 'Rom': '罗马', 'Maya': '玛雅', 'Zweiersystem': '二进制', 'Zahlschrift': '记数法', 'Zahl': '数',
         'eins weniger': '减 1', 'eins mehr': '加 1',
         // linien5: Adam Ries 的线算板和算筹币; 摆、加上、进位
         'erste Zahl': '第一个数', 'zweite Zahl': '第二个数',
