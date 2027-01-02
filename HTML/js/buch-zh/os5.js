@@ -300,7 +300,8 @@ window.BuchZH && BuchZH.add('os5', {
         // zahlzeichenos5: the aria labels and the bundles of five
         [/^Kerbholz und Strichliste mit (\d+) Strichen$/, '有 $1 道刻痕的计数棒和划记表'],
         [/^Die Zahl ([\d\u202f ]+) in babylonischer Keilschrift$/, '用巴比伦楔形文字写的数 $1'],
-        [/<p>(\d+) Fünferbündel(?: und (\d+) (?:einzelner Strich|einzelne Striche))?/, (m, b, r) => '<p>' + b + ' 个五道一组' + (r ? '，另外 ' + r + ' 道' : '')],
+        [/<p>(\d+) Fünferbündel(?: und (\d+) (?:einzelner Strich|einzelne Striche))?(: )?/, (m, b, r, c) => '<p>' + b + ' 个五道一组' + (r ? '，另外 ' + r + ' 道' : '') + (c ? '：' : '')],
+        [/<p>(\d+) (?:einzelner Strich|einzelne Striche)<\/p>/, '<p>$1 道单独的线</p>'],
         [/<p>(\d+) (?:einzelner Strich|einzelne Striche)/, '<p>$1 道'],
     ]
 });
