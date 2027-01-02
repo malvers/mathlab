@@ -41,8 +41,8 @@ window.BuchZH && BuchZH.add('os6', {
         // book zh-16 mathe7-zh:
         // the presets of wuerfelbauos6 (module data outside the widgets, check.mjs os6/*)
         'Treppe': '台阶', 'Turm': '塔', 'Mauer': '墙', 'Selbst bauen': '自己搭',
-        // tangramos6 (the buttons "Größe", "Mischen", "Ordnen"; the list of the pieces of the same size is a rule below)
-        'Tangram: sieben Teile in einem Quadrat': '七巧板：一个正方形中的七块', 'Größe': '大小', 'Mischen': '打乱', 'Ordnen': '排好',
+        // tangramos6 (the buttons "Mischen", "Ordnen", the aria label "Größe" as js/buch-zh/gy5.js; the list of the pieces of the same size is a rule below)
+        'Tangram: sieben Teile in einem Quadrat': '七巧板：一个正方形中的七块', 'Größe': '量', 'Mischen': '打乱', 'Ordnen': '排好',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs os6/*)
