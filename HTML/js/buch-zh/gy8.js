@@ -51,6 +51,8 @@ window.BuchZH && BuchZH.add('gy8', {
         'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': '一个已知三角形和一个用来比较的三角形',
         // gulliver8
         'Streckfaktor': '位似比',
+        // check helpers: the button of k = 12 and the label in the svg string (the rules below translate the label in place)
+        'k = 12 (Gulliver)': 'k = 12（格列佛）', 'Einheitswürfel': '单位正方体',
         // schatten8 (Schattenmethode = 影子法, Försterdreieck = 林务员三角板; the shadows s, S and the height H stay)
         'Schattenmethode': '影子法', 'Försterdreieck': '林务员三角板', 'Methode': '方法', 'Sonnenhöhe': '太阳高度',
         'Abstand $d$ zum Baum': '到树的距离 $d$', 'Höhe ausrechnen': '算出高度', 'Neuer Baum': '换一棵树', 'Stab 2 m': '2 m 高的杆',
@@ -132,6 +134,9 @@ window.BuchZH && BuchZH.add('gy8', {
         // aehnlich8
         ['Die drei Punkte liegen auf einer Geraden: Das ist kein Dreieck.', '这三个点在同一条直线上：这不是三角形。'],
         [' Mit $k = 1$ sind die Dreiecke sogar kongruent.', '由于 $k = 1$，这两个三角形甚至全等。'],
+        // check helpers: the aria label in the svg string and the piece of the verdict the rule below translates whole
+        ['aria-label="Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen"', 'aria-label="一个已知三角形和一个用来比较的三角形"'],
+        ['Ähnlich!</b> Alle Winkel stimmen überein, und alle Seiten sind mit demselben Faktor $k \\approx ', '相似！</b>所有的角都相等，所有的边都按同一个比 $k \\approx '],
         ['Noch nicht ähnlich: ', '还不相似：'], ['Nur ein Winkel stimmt.', '只有一个角相等。'], ['Kein Winkel stimmt.', '没有一个角相等。'],
         [' Die Seitenverhältnisse sind verschieden.', '边的比不相等。'],
         ['Zieh die gelben Ecken auf die Gitterpunkte. Schaffst du ein Dreieck, das ähnlich zum gegebenen ist, aber anders liegt?',
@@ -141,6 +146,13 @@ window.BuchZH && BuchZH.add('gy8', {
             '格列佛的身高是小人国居民的 12 倍。所以他的皮肤面积是 $144$ 倍，身体的体积是 $1728$ 倍。'],
         ['Bei Jonathan Swift rechnen die Mathematiker des Kaisers genau so und geben ihm jeden Tag Essen für 1724 Liliputaner, vier weniger als $12^3$.',
             '在乔纳森·斯威夫特的书中，皇帝的数学家们正是这样计算的，他们每天给他 1724 个小人国居民的食物，比 $12^3$ 少四份。'],
+        // check helpers: the source pieces of the gulliver8 and schatten8 sentences the rules below translate whole
+        ['aria-label="Ein Einheitswürfel und ein Würfel aus ', 'aria-label="一个单位正方体，以及一个由 '], [' hoch drei Einheitswürfeln"', ' 的三次方个单位正方体组成的正方体"'],
+        ['Alle Längen werden $', '所有的长度都变为原来的 $'], ['$-mal so groß, jede Fläche $', '$ 倍，每个面积变为原来的 $'], ['$-mal so groß, das Volumen $', '$ 倍，体积变为原来的 $'],
+        ['Gemessen: Der Stab ist $2$ m hoch, sein Schatten ist $s \\approx ', '测得：杆高 $2$ m，它的影长 $s \\approx '],
+        ['$ m lang. Der Schatten des Baums ist $S \\approx ', '$ m。树的影长 $S \\approx '], ['. Tatsächlich ist der Baum $', '。树的实际高度是 $'],
+        ['Auf $d = ', '在 $d = '], ['$ m steigt sie um $', '$ m 的距离上，它上升了 $'], ['Du siehst den Baum in $', '你看到的是树上 $'],
+        ['$ m Höhe, unter der Spitze: Geh weiter zurück.', '$ m 高的地方，在树梢下方：再往后退一些。'],
         // schatten8 (the number rule of js/buch-zh.js has already written 1{,}6 as 1.6)
         ['Die Sonnenstrahlen fallen parallel ein. Das blaue und das gelbe Dreieck sind deshalb ähnlich: $\\dfrac{H}{2\\,\\text{m}} = \\dfrac{S}{s}$.',
             '太阳光是平行射来的。所以蓝色三角形和黄色三角形相似：$\\dfrac{H}{2\\,\\text{m}} = \\dfrac{S}{s}$。'],
@@ -234,7 +246,7 @@ window.BuchZH && BuchZH.add('gy8', {
         // gulliver8: the unit cube, the aria label, the table and the sentence for the other k
         [/(<text class="g8-lab"[^>]*>)Einheitswürfel(?=<)/g, '$1单位正方体'],
         [/Ein Einheitswürfel und ein Würfel aus (\d+) hoch drei Einheitswürfeln/g, '一个单位正方体，以及一个由 $1 × $1 × $1 个单位正方体组成的正方体'],
-        [/<th>Einheitswürfel<\/th><th>großer Würfel<\/th><th>Faktor<\/th>/g, '<th>单位正方体</th><th>大正方体</th><th>倍数</th>'],
+        [/<th>(?:Einheitswürfel|\u0003\d+\u0004)<\/th><th>großer Würfel<\/th><th>(?:Faktor|\u0003\d+\u0004)<\/th>/g, '<th>单位正方体</th><th>大正方体</th><th>倍数</th>'],
         [/<tr><td>Kantenlänge<\/td>/g, '<tr><td>棱长</td>'], [/<tr><td>Oberfläche<\/td>/g, '<tr><td>表面积</td>'], [/<tr><td>Volumen<\/td>/g, '<tr><td>体积</td>'],
         [/Alle Längen werden \$1\$-mal so groß, jede Fläche \$1\^2 = 1\$-mal so groß, das Volumen \$1\^3 = 1\$-mal so groß\./g, '当 $$k = 1$$ 时，长度、面积和体积都不变。'],
         [/Alle Längen werden \$(\d+)\$-mal so groß, jede Fläche \$(\d+\^2 = \d+)\$-mal so groß, das Volumen \$(\d+\^3 = \d+)\$-mal so groß\./g,
