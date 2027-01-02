@@ -34,7 +34,7 @@ window.BuchZH && BuchZH.add('gy12lk', {
             '封面图：一个由圆片组成的旋转体、钟形曲线下的二项分布直方图、两条异面直线及其最短的连接线段',
         // simpson (wb5): Keplersche Fassregel = 开普勒酒桶公式, Simpsonregel = 辛普森公式, Abbruchregel = 终止准则
         'Anzahl der Streifen $n$ (gerade)': '分割条数 $n$（偶数）', 'Graph mit Parabelbögen über je zwei Streifen': '图象，每两个窄条上方有一段抛物线弧',
-        'Trapez': '梯形',
+        'Trapez': '梯形', 'Simpson': '辛普森',
         // uneigentlich (lb9-2): unbegrenzte Fläche = 无界区域的面积, Grenze = 积分限, Grenzwert = 极限
         'Grenze': '积分限', 'obere Grenze $b$': '积分上限 $b$',
         'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': '曲线下方直到一个可移动积分限的面积',
