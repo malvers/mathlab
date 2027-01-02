@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 9 · 第 5 章 · 数学与现代计算技术 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="用电子表格和 CAS 解决一个实际问题。第 5 章，互动教科书《数学 · Gymnasium 9》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 5 章 · 学习领域 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 5 章 · 学习领域 5 · 5月</p>
+            <h1>数学与现代计算技术</h1>
+            <p class="b-hero-lead">十年后房租会涨到多少？哪种电费套餐更划算？买一盏 LED 灯值得吗？回答这样的问题需要数据、一个模型，以及一个替你完成计算工作的工具。你将学习用<b>电子表格</b>和 <b>CAS</b>（计算机代数系统）解决<b>实际问题</b>，并<b>批判性地评价</b>结果。</p>
+            <div class="b-chips"><span class="b-chip">4 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">项目</span><span class="b-chip">电子表格</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["600+20*x","600*1.03^x"]' data-labels='["每年 +20 欧元","每年 +3%"]' data-lat="[21,24]" data-x="0,30" data-y="500,1500" data-pts="[[8,760]]" data-xl="年" data-yl="租金（欧元）" data-h="240" data-aria="房租线性增长与按百分比增长的比较"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>分步骤解决实际问题：查找资料、建立模型、计算、检验</li>
+                <li>用<b>电子表格</b>制作数值表和统计图，并向下拖动填充公式</li>
+                <li>在手算解不出来时，用 <b>CAS</b> 解方程</li>
+                <li><b>批判性地</b>评价结果和模型</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="618" data-ph="欧元"><p class="b-q-text">600 欧元提高 3%，新的金额是多少？</p><div class="b-sol"><p>$600 \times 1.03$</p></div></div>
+            <div class="b-q" data-ans="1,05" data-ph="倍数"><p class="b-q-text">提高 5% 时，要乘以什么数？</p><div class="b-sol"><p>$1 + 0.05$</p></div></div>
+            <div class="b-q" data-ans="700" data-ph="欧元"><p class="b-q-text">600 欧元每年增加 20 欧元。5 年后是多少？</p><div class="b-sol"><p>$600 + 5 \times 20$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">解方程 $3x + 5 = 17$⁠。</p><div class="b-sol"><p>$3x = 12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">两份租房合同</div>
+            <div class="b-text"><p>一套住房的月租金是 600 欧元。合同 A：每年多 20 欧元。合同 B：每年多 3%。</p>
+                <ul><li>头几年哪份合同更便宜？会一直这样吗？</li><li>不写十页计算，你们怎样找出答案？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">照明要花多少钱？</div>
+            <div class="b-text"><p>一只白炽灯（60 W）价格 1 欧元，能用 1000 小时；一只同样亮的 LED 灯（8 W）价格 6 欧元，能用 15 000 小时。</p>
+                <ul><li>要比较费用，你们还需要哪些数据？从哪里获得？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">在你们城市里居住</div>
+            <div class="b-text"><p>最近几年你们城市的房租是怎样变化的？</p>
+                <ul><li>寻找可靠的来源（城市的房租参考表 Mietspiegel、州统计局）。什么是可靠的来源，什么不是？</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">拟合直线</span><span class="b-lab-what">穿过测量点的一条直线</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="用计算机解决问题" data-toc-k="1" data-toc-short="1 工具">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>一个问题，多种工具</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>合同 A 每年增加同样多：$600 + 20n$⁠。合同 B 每年乘以同一个<b>倍数</b>：$600 \times 1.03^n$⁠。电子表格几秒钟就能算出两者 30 年的数值。到第 7 年为止 B 更便宜，从第 8 年起 B 更贵，而且差距越来越快地拉大。</p></div></div>
+            <div class="b-text"><p>计算机替你计算，但不替你思考。哪些量重要、哪个模型合适、结果是否有意义，都由你来决定。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 用计算技术解决问题</div>
+                <div class="b-text"><ol>
+                    <li><b>理解与查找资料：</b>问的是什么？我需要哪些数据？它们从哪里来，有多可靠？</li>
+                    <li><b>建立模型：</b>用公式、表格或函数描述关系，记下所作的假设。</li>
+                    <li><b>计算与直观呈现：</b>用电子表格做表格和统计图，用 CAS 解方程，用几何软件画图形。</li>
+                    <li><b>评价：</b>结果符合实际吗？它对假设有多敏感？写出答案。</li>
+                </ol></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>电子表格：</b>A2 中填 0，B2 中填租金。A3：<code>=A2+1</code>，B3：<code>=B2*1.03</code>。选中这两个单元格，向下拖动。用统计图可以直观地看出变化过程。</p>
+            <p class="b-note"><b>绝对引用：</b>如果百分率在 E1 中，就写 <code>=B2*(1+$E$1)</code>。美元符号使拖动时引用保持不变。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 增加同样多还是乘同一个倍数？</div>
+        <p class="b-help" style="margin:0 0 12px">选择“自定义数值”，把初始值设为 600，增量设为 20，倍数设为 1.03。两个图象在哪里相交？</p>
+        <div data-widget="wachstum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 十年后的房租</div>
+            <div class="b-text"><p>650 欧元的房租每年上涨 2.5%。10 年后是多少？多少年后翻一番？</p></div>
+            <div class="b-sol"><p>$650 \times 1.025^{10} \approx 832.05$ 欧元。翻一番：$1.025^n = 2$⁠。表格显示 $1.025^{28} \approx 1.997$⁠，$1.025^{29} \approx 2.046$⁠。</p>
+                <p><span class="b-res">10 年后 832.05 欧元，第 29 年翻一番</span>（CAS：<i>solve</i> 给出 $n \approx 28.07$⁠）。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 两种电费套餐</div>
+            <div class="b-text"><p>套餐 A：每年基本费 120 欧元，每 kWh 0.32 欧元。套餐 B：60 欧元，每 kWh 0.36 欧元。用电量从多少起 A 更便宜？</p></div>
+            <div class="b-sol"><p>$120 + 0.32x = 60 + 0.36x \Rightarrow 60 = 0.04x \Rightarrow x = 1500$⁠。</p>
+                <p><span class="b-res">每年 1500 kWh 起</span>。一个用电 2500 kWh 的两口之家，选 A 付 920 欧元，选 B 付 960 欧元。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>B2 中是 500，B3 中是公式 <code>=B2*1.04</code>，向下拖到 B12。这个表格算的是什么？B12 中是哪个值？</p></div>
+            <div class="b-sol"><p>一笔每年增长 4% 的金额。B12 中是 10 年后的值：$500 \times 1.04^{10} \approx 740.12$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> 从第几年起，每年上涨 3% 的租房合同比每年上涨 20 欧元的更贵（两者都从 600 欧元起）？列表或用 CAS 求解。</p></div>
+            <div class="b-sol"><p>第 7 年：$737.92 < 740$⁠，第 8 年：$760.06 > 760$⁠。<span class="b-res">从第 8 年起。</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>电价为每 kWh 0.35 欧元，比较白炽灯（60 W，1 欧元，1000 h）和 LED 灯（8 W，6 欧元，15 000 h）在 15 000 小时使用时间内的费用。</p></div>
+            <div class="b-sol"><p>白炽灯：15 只灯 $= 15$ 欧元，电 $60\,\text{W} \cdot 15\,000\,\text{h} = 900$ kWh，即 $315$ 欧元：合计 <span class="b-res">330 欧元</span>。LED：$6$ 欧元加上 $120$ kWh $= 42$ 欧元：合计 <span class="b-res">48 欧元</span>。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>LED 灯使用多少小时后，就能把较高的价格省回来？</p></div>
+            <div class="b-hint"><p>每小时电费：白炽灯 $0.06 \times 0.35 = 0.021$ 欧元，LED $0.008 \times 0.35 = 0.0028$ 欧元。</p></div>
+            <div class="b-sol"><p>$1 + 0.021t = 6 + 0.0028t \Rightarrow t \approx 275$ 小时，也就是几个月之后。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>每年上涨 3%，600 欧元的房租 50 年后会涨到约 2630 欧元。这个预测有多大说服力？说出其中包含的假设。</p></div>
+            <div class="b-sol"><p>计算是对的，但模型并不可靠：它假设 50 年里涨幅保持不变。工资和物价也会上涨，法律（如德国的房租上涨限制 Mietpreisbremse）和住房市场都会变化。这个模型适用于较短的时间段，对 50 年来说只是粗略的估计。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="832,05" data-tol="0.01" data-ph="欧元"><p class="b-q-text">房租 650 欧元，每年上涨 2.5%。10 年后的房租是多少？</p><div class="b-sol"><p>$650 \times 1.025^{10}$</p></div></div>
+        <div class="b-q" data-ans="1500" data-ph="kWh"><p class="b-q-text">用电量从多少起，例 2 中的套餐 A 更便宜？</p><div class="b-sol"><p>$60 = 0.04x$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">第 3 行中哪个公式表示在第 2 行的基础上增长 3%？</p><div class="b-mc"><button><code>=B2+3</code></button><button><code>=B2*0.03</code></button><button><code>=B2*1.03</code></button></div><div class="b-sol"><p>新值 = 旧值乘 1.03</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="项目：居住与费用" data-toc-k="2" data-toc-short="2 项目">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">项目 · 2 课时</span></div>
+    <h2><span class="b-no">2</span>项目：居住与费用</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在这个项目中，每个小组研究一个真实的费用问题，从查找资料一直到展示。没有唯一正确的答案：评分看的是你们能否把数据、模型、计算和评价分得清清楚楚，并说明理由。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">项目题目</div>
+                <div class="b-text"><ol>
+                    <li><b>第一套自己的住房：</b>净租金、附加费用、电费、网费。在你们的城市里，合租公寓的一个房间要多少钱？一套一居室要多少钱？</li>
+                    <li><b>房租变化：</b>房租参考表或州统计局多年的数据。线性模型和按百分比增长的模型，哪个更合适？</li>
+                    <li><b>节约能源：</b>LED 灯、一台新冰箱或每天少待机一小时，一年能省多少？</li>
+                    <li><b>比较合同：</b>电费、手机或共享单车的套餐。从什么时候起哪种更划算？</li>
+                </ol></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>成果：</b>一张带公式的表格，至少一张统计图，一页写明你们假设的分析，以及一个五分钟的展示。</p>
+            <p class="b-note"><b>注明来源：</b>你们的数字从哪里来？是什么时候的？没有来源的数字只是一种说法。</p>
+        </aside>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一套一居室面积 32 m²，净租金每 m² 9.50 欧元，另加每 m² 2.80 欧元的附加费用和每月 45 欧元的电费。一年的居住费用是多少？</p></div>
+            <div class="b-sol"><p>每月 $32 \times 9.5 + 32 \times 2.8 + 45 = 304 + 89.60 + 45 = 438.60$ 欧元，一年 <span class="b-res">5263.20 欧元</span>。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>某城市的房租统计显示：2020 年平均每 m² 7.20 欧元，2025 年平均每 m² 8.40 欧元。分别以欧元和百分比求出年平均涨幅。</p></div>
+            <div class="b-sol"><p>以欧元计：每年 $\tfrac{1.20}{5} = 0.24$ 欧元。以百分比计：$q^5 = \tfrac{8.4}{7.2} \approx 1.1667 \Rightarrow q = \sqrt[5]{1.1667} \approx 1.0313$⁠，即每年 3.1% 多一点。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一台电器待机时全天耗电 4 W。电价每 kWh 0.35 欧元时，一年要多少钱？家里有 20 台这样的电器，又是多少？</p></div>
+            <div class="b-sol"><p>$4\,\text{W} \cdot 8760\,\text{h} = 35.04$ kWh，即每年约 12.26 欧元。20 台电器约 245 欧元。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.4 章：</b>一家电影院的收入为 $E(x) = (8 - 0.5x)(300 + 30x)$⁠。列出 $x = 0$ 到 $x = 8$ 的数值表，验证第 1.4 章中的最大值。</p></div>
+            <div class="b-sol"><p>表中的值一直增大到 $x = 3$ 时的 2535 欧元，之后又对称地减小：顶点在 $x = 3$ 处。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 4 章：</b>用电子表格计算一条街上房租（620, 580, 710, 650, 1200, 600 欧元）的平均数、中位数和标准差。哪个值能描述有代表性的房租？</p></div>
+            <div class="b-sol"><p>平均数 $\approx 726.67$ 欧元，中位数 635 欧元，$s \approx 215.7$ 欧元。由于有 1200 欧元这个值，中位数更能描述有代表性的房租。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：从计算钟到电子表格" data-toc-k="X" data-toc-short="计算机">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">技术史</span></div>
+    <h2>从计算钟到电子表格</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1623 年，图宾根大学教授威廉·席卡德（Wilhelm Schickard）在给约翰内斯·开普勒的一封信中，描述了一台能做加减法的“计算钟”。1673 年，戈特弗里德·威廉·莱布尼茨在伦敦展示了一台带阶梯轴的机器，它还能做乘法。1941 年 5 月 12 日，康拉德·楚泽（Konrad Zuse）在柏林展示了 Z3，这是第一台能实际运行的可自由编程的计算机。</p>
+            <p>贯穿本章的工具要年轻得多：1979 年，丹·布里克林（Dan Bricklin）和鲍勃·弗兰克斯顿（Bob Frankston）推出了 VisiCalc，这是第一款用于个人计算机的电子表格软件。从此，每个人都能问一句“如果……会怎样？”，并立刻看到答案。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>W. Schickard 于 1623 年 9 月 20 日和 1624 年 2 月 25 日致 J. Kepler 的信。K. Zuse：《计算机，我毕生的事业》（Der Computer, mein Lebenswerk），Springer，柏林，1984 年。D. Bricklin、B. Frankston：VisiCalc，Software Arts，1979 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>四个步骤</h4><p>理解与查找资料 · 建立模型 · 计算与直观呈现 · 评价</p></div>
+        <div><p>总要写下假设</p></div></div>
+    <div class="b-rueck"><div><h4>增量相同</h4><p>线性：$a + m \cdot n$</p></div>
+        <div><p>$600 + 20n$</p></div></div>
+    <div class="b-rueck"><div><h4>倍数相同</h4><p>按百分比：$a \cdot q^n$⁠，其中 $q = 1 + p\,\%$</p></div>
+        <div><p>$600 \times 1.03^n$</p></div></div>
+    <div class="b-rueck"><div><h4>电子表格</h4><p>公式只写一次，然后向下拖动；固定的单元格用 $\$$</p></div>
+        <div><p><code>=B2*(1+$E$1)</code></p></div></div>
+    <div class="b-rueck"><div><h4>批判性评价</h4><p>模型适合这个时间段吗？数据有多可靠？</p></div>
+        <div><p>50 年的预测：粗略估计</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="760" data-ph="欧元"><p class="b-q-text">房租 600 欧元，每年多 20 欧元。第 8 年的房租是多少？</p><div class="b-sol"><p>$600 + 8 \times 20$</p></div></div>
+            <div class="b-q" data-ans="1,03" data-ph="倍数"><p class="b-q-text">上涨 3% 时，要乘以什么数？</p><div class="b-sol"><p>$1 + 0.03$</p></div></div>
+            <div class="b-q" data-ans="1500" data-ph="kWh"><p class="b-q-text">$120 + 0.32x = 60 + 0.36x$⁠。$x$ 是多少？</p><div class="b-sol"><p>$60 = 0.04x$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助电子表格和 CAS</div>
+            <div class="b-q" data-ans="740,12" data-tol="0.01" data-ph="欧元"><p class="b-q-text">500 欧元 10 年里每年增长 4%。最终值是多少？</p><div class="b-sol"><p>$500 \times 1.04^{10}$</p></div></div>
+            <div class="b-q" data-ans="275" data-tol="2" data-ph="小时"><p class="b-q-text">第 4 题中的 LED 灯使用多少小时后更划算？</p><div class="b-sol"><p>$\tfrac{5}{0.0182} \approx 275$</p></div></div>
+            <div class="b-q" data-ans="5263,2" data-tol="0.01" data-ph="欧元"><p class="b-q-text">第 6 题中一居室一年的费用是多少？</p><div class="b-sol"><p>$12 \times 438.60$</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试（实验室，德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">拟合直线</span><span class="b-lab-what">用真实数据拟合一个模型</span></span></a>
+        <a class="b-lab" data-lab="collatz" href="../../collatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">考拉兹猜想</span><span class="b-lab-what">计算机去试验没人能证明的东西</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 9 年级 · 学习领域 5，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
