@@ -17,7 +17,7 @@ window.BuchZH && BuchZH.add('gy8', {
         'Titelbild: ein Dreieck wird von einem Zentrum aus gestreckt, ein Quadrat aus a², zweimal ab und b², zwei Geraden mit ihrem Schnittpunkt und ein Baumdiagramm':
             '封面图：一个三角形从一个中心出发作位似变换，一个由 a²、两个 ab 和 b² 组成的正方形，两条直线及其交点，以及一个树状图',
         // termbaum8 (Term = 式子 as js/buch-zh/exponential.js, Teilterm = 子式, Knoten = 节点, Rechenbaum = 运算树)
-        'Term': '式子', 'Wert für $x$': '$x$ 的值',
+        'Term': '式子', 'Wert für $x$': '$x$ 的值', 'b-svgbox g-svg tb8-pic': 'b-svgbox g-svg tb8-pic',
         // check helpers: the pieces of TNAME, which the rules below consume in their sentences ('Differenz' as js/buch-zh/spiele.js)
         'eine': '一个', 'ein': '一个', 'Summanden': '加数', 'Differenz': '点数之差', 'Minuend und Subtrahend': '被减数和减数', 'Produkt': '积',
         'Faktoren': '因数', 'Quotient': '商', 'Dividend und Divisor': '被除数和除数', 'Potenz': '乘方', 'Basis und Exponent': '底数和指数',
@@ -67,6 +67,10 @@ window.BuchZH && BuchZH.add('gy8', {
         // termbaum8 (the sentences with the term in them are rules below)
         ['Gerechnet wird von unten nach oben.', '从下往上计算。'],
         ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', '点一下一个节点：它的子式就会亮起来。'],
+        // check helpers: the source pieces of the sentences the rules below translate whole ('$ ist ' as js/buch-zh/gleichungen.js)
+        ['Der Term $', '式子 $'], ['$ ist ', '$，'], ['</b>: Zuletzt wird ', '</b>：最后一步做的是'], ['Basis $', '底数 $'], ['$, Exponent $', '$，指数 $'],
+        ['Für $x = ', '当 $x = '], ['$ hat er den Wert ', '$ 时，它的值为 '], ['Ausgewählt: ', '选中：'], ['der Teilterm $', '子式 $'],
+        [' mit dem Wert $', '，值为 $'], ['die Variable $x$ mit dem Wert $', '变量 $x$，值为 $'], ['die Zahl $', '数 $'],
         // binomformeln8
         ['Das große Quadrat besteht aus vier Teilen: $a^2$, zweimal $ab$ und $b^2$. Wer nur $a^2 + b^2$ rechnet, vergisst die beiden blauen Rechtecke.',
             '大正方形由四部分组成：$a^2$、两个 $ab$ 和 $b^2$。只算 $a^2 + b^2$ 的人，忘掉了两个蓝色的长方形。'],
