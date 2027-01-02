@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 9 · 第 1.4 章 · 一元二次方程与最值 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="求根公式、判别式、根与系数的关系，借助顶点解最值问题。第 1.4 章，互动教科书《数学 · Gymnasium 9》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.4 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.4 章 · 学习领域 1 · 11月</p>
+            <h1>一元二次方程与最值</h1>
+            <p class="b-hero-lead">球什么时候落地？一道篱笆最多能围出多大的面积？什么价格能带来最多的收入？这样的问题会归结为<b>一元二次方程</b>和抛物线的<b>顶点</b>。你将学会用图象、用 CAS、用<b>求根公式</b>以及用<b>根与系数的关系</b>心算来解一元二次方程，并且完全不用高等数学就能求出最大值和最小值。</p>
+            <div class="b-chips"><span class="b-chip">16 课时</span><span class="b-chip">4 个学习单元</span><span class="b-chip">1 个实验室</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-5*x^2+20*x+25"]' data-labels='["h(t)"]' data-lat="[3.6]" data-x="-1.5,6" data-y="-8,52" data-pts="[[-1,0],[5,0],[2,45]]" data-xl="t/s" data-yl="h/m" data-h="240" data-aria="一个球的飞行轨迹及其顶点和两个零点"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用<b>图象</b>和 <b>CAS</b> 求二次函数的零点，并解释它们</li>
+                <li>用<b>求根公式</b>解一元二次方程，并用<b>判别式</b>讨论所有情况</li>
+                <li><b>不借助工具</b>解简单的一元二次方程，用<b>根与系数的关系</b>检验</li>
+                <li>借助顶点解<b>最值问题</b>，并根据实际情况检验结果</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="4" data-ph="h ="><p class="b-q-text">$y = (x - 4)^2 - 9$ 的顶点的 $x$ 坐标是多少？</p><div class="b-sol"><p>$S(4, -9)$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">哪个正数是 $x^2 = 49$ 的解？</p><div class="b-sol"><p>$x = 7$⁠，另一个解是 $-7$⁠。</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">积 $a \cdot b$ 什么时候等于零？</p><div class="b-mc"><button>只有当 $a = b = 0$ 时</button><button>当至少有一个因数为零时</button><button>永远不会</button></div><div class="b-sol"><p>这就是积为零的性质。</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="数"><p class="b-q-text">填空：$x^2 - 6x + \ldots = (x - 3)^2$</p><div class="b-sol"><p>$3^2 = 9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">从塔上抛出的球</div>
+            <div class="b-text"><p>从一座 25 m 高的塔上以 20 m/s 的速度竖直向上抛出一个球。简化后有 $h(t) = -5t^2 + 20t + 25$⁠。</p>
+                <ul><li>让 CAS 画出图象。球什么时候最高，什么时候落地？</li><li>与 $t$ 轴的第二个交点表示什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">找两个数</div>
+            <div class="b-text"><p>两个数的和是 7，积是 12。</p>
+                <ul><li>试着找出它们。也有和为 7、积为 13 的两个数吗？和为 7、积为 12.25 呢？</li><li>这两个数中的每一个都满足哪个方程？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2 和 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">最大的羊圈</div>
+            <div class="b-text"><p>要用 40 m 篱笆靠着一堵长墙围出一个矩形羊圈。墙作为其中一边。</p>
+                <ul><li>试一试不同的尺寸，记下面积。哪种尺寸得到的面积最大？</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">抛物线实验室</span><span class="b-lab-what">顶点与零点</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="用图象和 CAS 求零点" data-toc-k="1" data-toc-short="1 零点">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">借助 CAS · 4 课时</span></div>
+    <h2><span class="b-no">1</span>用图象和 CAS 求零点</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>当 $h(t) = 0$ 时球落地。从图象上读出零点 $t = -1$ 和 $t = 5$⁠。只有 $t = 5$ 符合实际情况：球在 <b>5 秒</b>后落地。解 $-1$ 属于这条抛物线，但不属于这次抛掷，因为抛掷在 $t = 0$ 时才开始。</p></div></div>
+            <div class="b-text"><p>函数 $f$ 的<b>零点</b>就是方程 $f(x) = 0$ 的<b>解</b>。零点有几个，从顶点式就能看出：开口向上的抛物线，如果顶点在 $x$ 轴下方，就与坐标轴相交两次；如果顶点在 $x$ 轴上，就与它相切一次；如果顶点在上方，就不相交。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 二次函数的零点</div>
+                <div class="b-text">
+                    <p>$f$ 的零点 $\Leftrightarrow$ 方程 $f(x) = 0$ 的解 $\Leftrightarrow$ 图象与 $x$ 轴的交点。</p>
+                    <p>当 $a$ 和 $k$ 异号时，$f(x) = a(x - h)^2 + k$ 有<b>两个</b>零点；$k = 0$ 时<b>恰有一个</b>；$a$ 和 $k$ 同号时<b>没有</b>。</p>
+                    <p>由顶点式：$(x - h)^2 = -\tfrac{k}{a}$⁠，所以当 $-\tfrac{k}{a} \geq 0$ 时 $x = h \pm \sqrt{-\tfrac{k}{a}}$⁠。</p>
+                    <p>从图象上读出的零点是近似值。CAS（<i>solve</i>、<i>zeros</i>）能精确地计算。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>在实际情境中：</b>检验每一个解。负的时间、长度或件数常常要舍去。</p>
+            <p class="b-note"><b>利用对称性：</b>两个零点关于顶点对称。零点为 $-1$ 和 $5$ 时，顶点在 $t = 2$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 竖直上抛</div>
+        <p class="b-help" style="margin:0 0 12px">取 $g = 9.81\,\tfrac{\text{m}}{\text{s}^2}$ 计算：$h(t) = h_0 + v_0\,t - \tfrac{g}{2}\,t^2$⁠。落地的时刻就是正的零点。</p>
+        <div data-widget="wurf"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 由顶点式求</div>
+            <div class="b-text"><p>求 $f(x) = (x - 3)^2 - 4$ 的零点。</p></div>
+            <div class="b-sol"><p>解：$(x - 3)^2 = 4 \Rightarrow x - 3 = \pm 2$⁠。</p>
+                <p><span class="b-res">$x_1 = 1$⁠，$x_2 = 5$</span>，关于顶点 $S(3, -4)$ 对称。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 有几个？</div>
+            <div class="b-text"><p>$g(x) = 2(x + 1)^2 + 3$ 和 $h(x) = -(x - 2)^2 + 9$ 各有几个零点？</p></div>
+            <div class="b-sol"><p>解：$g$⁠：开口向上，顶点在坐标轴上方：<span class="b-res">没有</span>。</p>
+                <p>$h$⁠：开口向下，顶点在坐标轴上方：<span class="b-res">两个</span>，即 $2 \pm 3$⁠，也就是 $-1$ 和 $5$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求零点：a) $(x - 1)^2 - 9$ &nbsp; b) $(x + 2)^2$ &nbsp; c) $-(x - 4)^2 + 1$ &nbsp; d) $(x - 1)^2 + 2$</p></div>
+            <div class="b-sol"><p>a) $-2$ 和 $4$ &nbsp; b) 只有 $-2$ &nbsp; c) $3$ 和 $5$ &nbsp; d) 没有</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>不经计算，说出函数有几个零点：a) $3(x - 5)^2 - 1$ &nbsp; b) $-0.5x^2 - 2$ &nbsp; c) $-(x + 7)^2 + 0.1$</p></div>
+            <div class="b-sol"><p>a) 两个 &nbsp; b) 没有 &nbsp; c) 两个</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> 求 $f(x) = 0.3x^2 - 1.2x - 2$ 的零点，保留两位小数。先从图象上读出来，再比较。</p></div>
+            <div class="b-sol"><p>$x_1 \approx -1.27$⁠，$x_2 \approx 5.27$（精确值：$2 \pm \sqrt{\tfrac{32}{3}}$⁠）。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>从 20 m 高处水平抛出一块石头。它的高度为 $h(t) = 20 - 5t^2$⁠。它什么时候落地？为什么只有一个解有意义？</p></div>
+            <div class="b-sol"><p>$5t^2 = 20 \Rightarrow t = \pm 2$⁠。只有 <span class="b-res">$t = 2$ s</span>，因为抛掷在 $t = 0$ 时开始。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>写出一个图象开口向下、零点为 $-3$ 和 $1$ 的二次函数。它的顶点在哪里？</p></div>
+            <div class="b-sol"><p>例如 $f(x) = -(x + 3)(x - 1) = -(x + 1)^2 + 4$⁠，顶点 $(-1, 4)$⁠。它的任何负数倍也符合要求；顶点总在 $x = -1$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$f(x) = (x - 3)^2 - 4$ 较大的零点是多少？</p><div class="b-sol"><p>$3 + 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = 2(x + 1)^2 + 3$ 有几个零点？</p><div class="b-mc"><button>没有</button><button>一个</button><button>两个</button></div><div class="b-sol"><p>$a > 0$ 且 $k > 0$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="秒"><p class="b-q-text">$h(t) = 20 - 5t^2$⁠。什么时候 $h = 0$⁠？</p><div class="b-sol"><p>$t = 2$ s</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="求根公式与判别式" data-toc-k="2" data-toc-short="2 公式">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>求根公式与分类讨论</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把配方法一般地做一遍，就得到适用于每个方程 $x^2 + px + q = 0$ 的公式：$$\left(x + \tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q$$ 右边就是<b>判别式</b> $D$⁠。如果它为正，就可以开平方，得到两个解。如果它为零，只有一个解。如果它为负，就没有解。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 求根公式与判别式</div>
+                <div class="b-text">
+                    <p>方程 $x^2 + px + q = 0$ 的解为 $$x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$$</p>
+                    <p>设 $D = \left(\tfrac{p}{2}\right)^2 - q$（即 $\tfrac{\Delta}{4}$⁠，其中 $\Delta = p^2 - 4q$⁠）：$D > 0$ 时有<b>两个</b>解，$D = 0$ 时<b>恰有一个</b>解 $x = -\tfrac{p}{2}$⁠，$D < 0$ 时<b>没有</b>实数解。</p>
+                    <p>对 $ax^2 + bx + c = 0$⁠，先除以 $a$⁠，或者直接用 $x_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$（判别式 $\Delta = b^2 - 4ac$⁠）。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>“有一个解”还是“恰有一个解”？</b>在数学中，“方程有一个解”的意思是：至少有一个解。想说只有一个解的人，要说“恰有一个解”。</p>
+            <p class="b-note"><b>符号：</b>在 $x^2 - 2x - 8 = 0$ 中，$p = -2$⁠，$q = -8$⁠。所以 $-\tfrac{p}{2} = 1$⁠，$-q = +8$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 一族抛物线</div>
+        <p class="b-help" style="margin:0 0 12px">改变参数 $a$⁠，观察两个零点什么时候变成一个，然后变成没有。下方给出分类讨论。</p>
+        <div data-widget="parabelschar" data-schar="q"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 用公式</div>
+            <div class="b-text"><p>解 $x^2 - 2x - 8 = 0$ 和 $3x^2 - 12x + 9 = 0$⁠。</p></div>
+            <div class="b-sol"><p>解：$x_{1,2} = 1 \pm \sqrt{1 + 8} = 1 \pm 3$⁠：<span class="b-res">$x_1 = 4$⁠，$x_2 = -2$</span>。</p>
+                <p>除以 3：$x^2 - 4x + 3 = 0$⁠，$x_{1,2} = 2 \pm \sqrt{4 - 3}$⁠：<span class="b-res">$x_1 = 3$⁠，$x_2 = 1$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 完整的分类讨论</div>
+            <div class="b-text"><p>$c$ 取哪些值时，$x^2 + 4x + c = 0$ 有两个解、恰有一个解或没有解？</p></div>
+            <div class="b-sol"><p>解：$D = 4 - c$⁠。</p>
+                <p><span class="b-res">$c < 4$⁠：两个 · $c = 4$⁠：恰有一个（$x = -2$⁠）· $c > 4$⁠：没有</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用公式解方程：a) $x^2 - 7x + 12 = 0$ &nbsp; b) $x^2 + 2x - 15 = 0$ &nbsp; c) $x^2 - 10x + 25 = 0$ &nbsp; d) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $3$ 和 $4$ &nbsp; b) $3$ 和 $-5$ &nbsp; c) 恰有一个：$5$ &nbsp; d) 没有（$D = \tfrac14 - 1 < 0$⁠）</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>解方程：a) $2x^2 - 8x + 6 = 0$ &nbsp; b) $0.5x^2 + x - 4 = 0$ &nbsp; c) $-x^2 + 6x - 5 = 0$</p></div>
+            <div class="b-sol"><p>a) $x^2 - 4x + 3 = 0$⁠：$1$ 和 $3$ &nbsp; b) $x^2 + 2x - 8 = 0$⁠：$2$ 和 $-4$ &nbsp; c) $x^2 - 6x + 5 = 0$⁠：$1$ 和 $5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$c$ 取哪些值时，$x^2 - 6x + c = 0$ a) 恰有一个解，b) 至少有一个解，c) 没有解？</p></div>
+            <div class="b-hint"><p>“至少有一个解”的意思是：有两个解或恰有一个解。</p></div>
+            <div class="b-sol"><p>$D = 9 - c$⁠。a) $c = 9$ &nbsp; b) $c \leq 9$ &nbsp; c) $c > 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> 一个矩形的长比宽多 3 cm，面积为 40 cm²。列方程并求解。</p></div>
+            <div class="b-sol"><p>$x(x + 3) = 40 \Rightarrow x^2 + 3x - 40 = 0 \Rightarrow x = -1.5 \pm 6.5$⁠。只有 $x = 5$ 有意义：<span class="b-res">5 cm × 8 cm</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$t$ 取哪些值时，$x^2 + tx + 9 = 0$ 恰有一个解？这时的解分别是什么？</p></div>
+            <div class="b-sol"><p>$\tfrac{t^2}{4} - 9 = 0 \Rightarrow t = \pm 6$⁠。$t = 6$ 时 $x = -3$⁠，$t = -6$ 时 $x = 3$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$x^2 - 2x - 8 = 0$ 较大的解是多少？</p><div class="b-sol"><p>$1 \pm 3$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="c ="><p class="b-q-text">$c$ 为多少时，$x^2 + 4x + c = 0$ 恰有一个解？</p><div class="b-sol"><p>$D = 4 - c = 0$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 - 3x + 2 = 0$ 有几个解？</p><div class="b-mc"><button>没有</button><button>恰有一个</button><button>两个</button></div><div class="b-sol"><p>$D = 2.25 - 2 > 0$⁠：$1$ 和 $2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="不借助工具与根与系数的关系" data-toc-k="3" data-toc-short="3 韦达定理">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">不借助工具 · 4 课时</span></div>
+    <h2><span class="b-no">3</span>用根与系数的关系心算</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>和为 7、积为 12 的两个数：$3$ 和 $4$⁠。它们是 $x^2 - 7x + 12 = 0$ 的解，因为 $(x - 3)(x - 4) = x^2 - 7x + 12$⁠。所以两个解的和与积已经写在方程里了。积为 12.25 时只剩下一个数 $3.5$⁠，积为 13 时就一个也没有了。</p></div></div>
+            <div class="b-text"><p>很多方程不用公式解得更快：如果没有一次项，就开平方。如果没有常数项，就提取公因式。如果解是整数，就用根与系数的关系心算出来。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 根与系数的关系与特殊情形</div>
+                <div class="b-text">
+                    <p>如果 $x^2 + px + q = 0$ 的两个解为 $x_1$ 和 $x_2$⁠，那么 $x_1 + x_2 = -p$⁠，$x_1 \cdot x_2 = q$⁠，所以 $x^2 + px + q = (x - x_1)(x - x_2)$（韦达定理）。</p>
+                    <p><b>没有常数项：</b>$x^2 + px = 0 \Rightarrow x(x + p) = 0 \Rightarrow x = 0$ 或 $x = -p$（积为零的性质）。</p>
+                    <p><b>没有一次项：</b>$x^2 = r \Rightarrow x = \pm\sqrt{r}$（$r > 0$⁠）。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>用根与系数的关系检验：</b>每次算完都快速检查一下：两个解的和是 $-p$ 吗，积是 $q$ 吗？</p>
+            <p class="b-note"><b>不要除以 $x$⁠：</b>把 $x^2 = 5x$ 两边除以 $x$ 得到 $x = 5$⁠，解 $x = 0$ 就丢了。更好的做法：$x(x - 5) = 0$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 心算</div>
+            <div class="b-text"><p>用根与系数的关系解 $x^2 + x - 12 = 0$⁠。</p></div>
+            <div class="b-sol"><p>解：要找积为 $-12$⁠、和为 $-1$ 的两个数。其中一个为负：$-4 \times 3 = -12$⁠，$-4 + 3 = -1$⁠。</p>
+                <p><span class="b-res">$x_1 = -4$⁠，$x_2 = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 反过来</div>
+            <div class="b-text"><p>写出一个解为 $2$ 和 $-5$ 的一元二次方程。</p></div>
+            <div class="b-sol"><p>解：$-p = 2 + (-5) = -3$⁠，所以 $p = 3$⁠；$q = 2 \cdot (-5) = -10$⁠。</p>
+                <p><span class="b-res">$x^2 + 3x - 10 = 0$</span>，与 $(x - 2)(x + 5) = 0$ 等价。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>不用公式解方程：a) $x^2 - 16 = 0$ &nbsp; b) $2x^2 + 6x = 0$ &nbsp; c) $(x - 2)(x + 7) = 0$ &nbsp; d) $x^2 = 5x$</p></div>
+            <div class="b-sol"><p>a) $\pm 4$ &nbsp; b) $2x(x + 3) = 0$⁠：$0$ 和 $-3$ &nbsp; c) $2$ 和 $-7$ &nbsp; d) $x(x - 5) = 0$⁠：$0$ 和 $5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用根与系数的关系心算：a) $x^2 - 5x + 6 = 0$ &nbsp; b) $x^2 + 6x + 8 = 0$ &nbsp; c) $x^2 - 2x - 15 = 0$ &nbsp; d) $x^2 + 4x - 21 = 0$</p></div>
+            <div class="b-sol"><p>a) $2$⁠、$3$ &nbsp; b) $-2$⁠、$-4$ &nbsp; c) $5$⁠、$-3$ &nbsp; d) $3$⁠、$-7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出以下列各数为解的方程 $x^2 + px + q = 0$⁠：a) $1$ 和 $6$ &nbsp; b) $-3$ 和 $-3$ &nbsp; c) $\tfrac12$ 和 $-2$</p></div>
+            <div class="b-sol"><p>a) $x^2 - 7x + 6 = 0$ &nbsp; b) $x^2 + 6x + 9 = 0$ &nbsp; c) $x^2 + 1.5x - 1 = 0$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个矩形的周长为 34 cm，面积为 60 cm²。它的边长是多少？不用计算器求解。</p></div>
+            <div class="b-hint"><p>$a + b = 17$⁠，$a \cdot b = 60$⁠：正是根与系数的关系的条件。</p></div>
+            <div class="b-sol"><p>$a$ 和 $b$ 是 $x^2 - 17x + 60 = 0$ 的解：$5 \times 12 = 60$⁠，$5 + 12 = 17$⁠。<span class="b-res">5 cm 和 12 cm</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>方程 $x^2 + px + 12 = 0$ 有一个解 $x_1 = 3$⁠。不用求根公式，求出另一个解和 $p$⁠。</p></div>
+            <div class="b-sol"><p>$x_1 \cdot x_2 = 12 \Rightarrow x_2 = 4$⁠，$p = -(3 + 4) = -7$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">$x^2 + x - 12 = 0$ 较小的解是多少？</p><div class="b-sol"><p>$-4$ 和 $3$</p></div></div>
+        <div class="b-q" data-ans="-10" data-ph="q ="><p class="b-q-text">$x^2 + px + q = 0$ 的解为 $2$ 和 $-5$⁠。$q$ 等于多少？</p><div class="b-sol"><p>$q = 2 \cdot (-5)$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">$x^2 = 5x$ 的解是 $5$ 和……？</p><div class="b-sol"><p>$x(x - 5) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="最值问题" data-toc-k="4" data-toc-short="4 最值">
+    <div class="b-band"><span class="b-band-tag">学习单元 4</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">4</span>最值问题</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对靠墙的羊圈，设 $x$ 为垂直于墙的两条边的长度。第三条边还剩 $40 - 2x$ 米篱笆。面积为 $A(x) = x(40 - 2x) = -2x^2 + 40x = -2(x - 10)^2 + 200$⁠。顶点给出了最大值：当 $x = 10$ m 时面积最大，为 <b>200 m²</b>。</p></div></div>
+            <div class="b-text"><p>如果要使之尽可能大或尽可能小的量是某个变量的二次函数，那么它的最大值或最小值就在<b>顶点</b>处。你可以用配方法求顶点，也可以取两个零点的中点。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 最值问题</div>
+                <div class="b-text"><ol>
+                    <li>指明要取最值的<b>目标量</b>，并画出草图。</li>
+                    <li>写出<b>约束条件</b>，用它把目标量表示成一个变量的函数。</li>
+                    <li>写出变量有意义的<b>取值范围</b>。</li>
+                    <li>求出<b>顶点</b>：$a < 0$ 时它是最大值，$a > 0$ 时它是最小值。</li>
+                    <li><b>根据实际情况检验</b>结果，并写出答句。</li>
+                </ol></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>两个零点的中点：</b>$A(x) = x(40 - 2x)$ 在 $x = 0$ 和 $x = 20$ 时为零。顶点正好在它们中间，在 $x = 10$ 处。</p>
+            <p class="b-note"><b>不用导数：</b>在 11 年级，你将学习一种适用于任意函数的方法。对抛物线来说，有顶点就够了。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 最大的面积</div>
+        <p class="b-help" style="margin:0 0 12px">改变 $x$⁠，观察图形和图象。灰色的点是抛物线的顶点。</p>
+        <div data-widget="extremwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 7 · 最大的积</div>
+            <div class="b-text"><p>两个数的和是 20。它们的积什么时候最大？</p></div>
+            <div class="b-sol"><p>解：$P(x) = x(20 - x) = -x^2 + 20x = -(x - 10)^2 + 100$⁠。</p>
+                <p><span class="b-res">答：两个数都是 10，积为 100。</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 8 · 最好的价格</div>
+            <div class="b-text"><p>一家电影院以 8 欧元的票价卖给 300 名观众。票价每降低 0.50 欧元，就多来 30 名观众。什么价格带来的收入最高？</p></div>
+            <div class="b-sol"><p>解：降价 $x$ 次后：$E(x) = (8 - 0.5x)(300 + 30x) = -15x^2 + 90x + 2400 = -15(x - 3)^2 + 2535$⁠。</p>
+                <p><span class="b-res">答：票价 6.50 欧元，390 名观众，收入 2535 欧元</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>周长为 24 cm 的矩形中，哪个面积最大？</p></div>
+            <div class="b-sol"><p>$A(x) = x(12 - x) = -(x - 6)^2 + 36$⁠：<span class="b-res">边长为 6 cm 的正方形</span>，$A = 36$ cm²。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个球被竖直向上抛出：$h(t) = 20t - 5t^2$⁠。它什么时候最高？那时有多高？</p></div>
+            <div class="b-sol"><p>零点为 $0$ 和 $4$⁠，顶点在 $t = 2$⁠：$h(2) = 20$ m。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用一根 60 cm 长的铁丝弯成一个矩形。什么尺寸时面积最大？说明为什么面积最小的情况没有有意义的解。</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - x) = -(x - 15)^2 + 225$⁠：15 cm × 15 cm 的正方形。当一条边趋向 0 时，面积可以任意小，不存在面积最小的真正的矩形。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一家自行车租赁店出租 60 辆自行车，每辆每天 12 欧元。价格每提高 1 欧元，就少 3 名顾客。什么价格带来的收入最高？</p></div>
+            <div class="b-sol"><p>$E(x) = (12 + x)(60 - 3x) = -3x^2 + 24x + 720 = -3(x - 4)^2 + 768$⁠：<span class="b-res">每天 16 欧元，48 辆，768 欧元</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在两条直角边分别为 6 cm 和 8 cm 的直角三角形中放一个矩形，它的两边在两条直角边上，一个顶点在斜边上。这个矩形最大能有多大？</p></div>
+            <div class="b-hint"><p>把两条直角边放在坐标轴上。斜边就是直线 $y = 6 - \tfrac34 x$⁠。</p></div>
+            <div class="b-sol"><p>$A(x) = x\left(6 - \tfrac34 x\right) = -\tfrac34(x - 4)^2 + 12$⁠：4 cm × 3 cm 的矩形，<span class="b-res">$A = 12$ cm²</span>，正好是三角形面积的一半。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="200" data-ph="m²"><p class="b-q-text">$A(x) = x(40 - 2x)$ 的最大面积是多少？</p><div class="b-sol"><p>$-2(x - 10)^2 + 200$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="积"><p class="b-q-text">两个数的和是 20。它们的积最大是多少？</p><div class="b-sol"><p>$10 \times 10$</p></div></div>
+        <div class="b-q" data-ans="6,5" data-ph="欧元"><p class="b-q-text">例 8 中的电影院用什么票价收入最高？</p><div class="b-sol"><p>$8 - 3 \times 0.5 = 6.50$ 欧元</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>不用计算器的综合练习：a) $x^2 - 9x + 20 = 0$ &nbsp; b) $4x^2 - 25 = 0$ &nbsp; c) $x^2 + 8x + 16 = 0$ &nbsp; d) $3x^2 - 12x = 0$</p></div>
+            <div class="b-sol"><p>a) $4$⁠、$5$ &nbsp; b) $\pm\tfrac52$ &nbsp; c) $-4$ &nbsp; d) $0$⁠、$4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 1.1 章的联系：</b>解根式方程 $\sqrt{x + 6} = x$ 并检验。</p></div>
+            <div class="b-sol"><p>两边平方：$x^2 - x - 6 = 0$⁠，所以 $x = 3$ 或 $x = -2$⁠。检验：$\sqrt{9} = 3$ ✓，$\sqrt{4} = 2 \neq -2$⁠。<span class="b-res">解集为 $\{3\}$</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求抛物线 $y = x^2 - 2x - 3$ 与直线 $y = x + 1$ 的交点。</p></div>
+            <div class="b-sol"><p>$x^2 - 3x - 4 = 0 \Rightarrow x = 4$ 或 $x = -1$⁠：$S_1(4, 5)$⁠，$S_2(-1, 0)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在半径为 5 cm 的圆中作一个内接矩形。证明：若 $x$ 是一条边，则面积满足 $A^2 = x^2(100 - x^2)$⁠。$x$ 为多少时 $A^2$⁠、从而 $A$ 最大？</p></div>
+            <div class="b-hint"><p>对角线就是直径。设 $u = x^2$⁠：$A^2 = u(100 - u)$ 是关于 $u$ 的抛物线。</p></div>
+            <div class="b-sol"><p>另一条边是 $\sqrt{100 - x^2}$（勾股定理，第 3.1 章）。$u(100 - u) = -(u - 50)^2 + 2500$⁠，在 $u = 50$ 时最大：$x = \sqrt{50} \approx 7.07$ cm。最大的矩形是面积 $A = 50$ cm² 的正方形。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：花拉子米怎样配方" data-toc-k="X" data-toc-short="花拉子米">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>花拉子米怎样配方</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>约 825 年，学者穆罕默德·伊本·穆萨·花拉子米在巴格达写了一本关于方程计算的教科书。由他书名中的一个词 <i>al-ǧabr</i>，产生了我们今天的词<b>代数</b>（Algebra）。他最有名的例子是：“一个平方和它的十个根等于三十九。”今天我们写作 $x^2 + 10x = 39$⁠。</p>
+            <p>花拉子米用一幅图来解它。他画一个边长为 $x$ 的正方形，在它的两条边上各放一个 $5 \times x$ 的矩形，合起来就是 $10x$⁠。这个图形的面积是 39。角上缺了一个 $5 \times 5$ 的正方形。把它补上，就得到一个面积为 $39 + 25 = 64$⁠、边长为 $8$ 的大正方形。所以 $x + 5 = 8$⁠，$x = 3$⁠。这正是配方法，只不过是画出来而不是算出来的。他还不知道负数解。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>穆罕默德·伊本·穆萨·花拉子米，《al-Kitāb al-muḫtaṣar fī ḥisāb al-ǧabr wa-l-muqābala》（《还原与对消计算概要》），巴格达，约 825 年。英文版：F. Rosen，The Algebra of Mohammed ben Musa，伦敦，1831 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>零点 = 解</h4><p>$f$ 的零点就是 $f(x) = 0$ 的解。在实际情境中要检验。</p></div>
+        <div><p>$(x - 3)^2 - 4 = 0$⁠：$1$ 和 $5$</p></div></div>
+    <div class="b-rueck"><div><h4>求根公式</h4><p>$x_{1,2} = -\tfrac{p}{2} \pm \sqrt{\left(\tfrac{p}{2}\right)^2 - q}$</p></div>
+        <div><p>$x^2 - 2x - 8 = 0$⁠：$1 \pm 3$</p></div></div>
+    <div class="b-rueck"><div><h4>判别式</h4><p>$D > 0$ 两个解，$D = 0$ 恰有一个解，$D < 0$ 没有解。</p></div>
+        <div><p>$x^2 + 4x + c$⁠：$D = 4 - c$</p></div></div>
+    <div class="b-rueck"><div><h4>根与系数的关系</h4><p>$x_1 + x_2 = -p$⁠，$x_1 \cdot x_2 = q$ · 提取公因式，开平方</p></div>
+        <div><p>$x^2 + x - 12 = (x + 4)(x - 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>最值</h4><p>建立目标函数，求顶点，根据实际情况检验。</p></div>
+        <div><p>$x(40 - 2x)$⁠：$x = 10$ 时最大值为 $200$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="-5" data-ph="x ="><p class="b-q-text">$x^2 + 2x - 15 = 0$ 较小的解是多少？</p><div class="b-sol"><p>$-5 \times 3 = -15$⁠，$-5 + 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="c ="><p class="b-q-text">$c$ 为多少时，$x^2 - 6x + c = 0$ 恰有一个解？</p><div class="b-sol"><p>$D = 9 - c = 0$</p></div></div>
+            <div class="b-q" data-ans="36" data-ph="cm²"><p class="b-q-text">周长为 24 cm 的矩形最大面积是多少？</p><div class="b-sol"><p>正方形 $6 \times 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助 CAS</div>
+            <div class="b-q" data-ans="5,27" data-tol="0.01" data-ph="x ="><p class="b-q-text">$0.3x^2 - 1.2x - 2$ 较大的零点是多少？</p><div class="b-sol"><p>$\approx 5.27$</p></div></div>
+            <div class="b-q" data-ans="768" data-ph="欧元"><p class="b-q-text">第 19 题中的自行车租赁店，每天最高收入是多少？</p><div class="b-sol"><p>$-3(x - 4)^2 + 768$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="秒"><p class="b-q-text">满足 $h(t) = -5t^2 + 20t + 25$ 的球什么时候落地？</p><div class="b-sol"><p>零点为 $-1$ 和 $5$</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试（实验室，德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">抛物线实验室</span><span class="b-lab-what">顶点、零点、参数</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">乘法公式实验室</span><span class="b-lab-what">像花拉子米那样配方</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 9 年级 · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
