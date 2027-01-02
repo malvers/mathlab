@@ -28,6 +28,7 @@ window.BuchZH && BuchZH.add('gy8', {
         'Felder': '扇区', 'ein Feld weniger': '少一个扇区', 'ein Feld mehr': '多一个扇区', 'gleich groß': '大小相等',
         'verschieden groß': '大小不等', 'Größe der Felder': '扇区的大小', 'Drehen': '转动',
         // ziffern8 (coin: Wappen = 正面, Zahl = 反面; "Würfel" is the die here; the sentences with numbers are rules below)
+        'b-btn b-hintbtn': 'b-btn b-hintbtn',
         'als Münze': '当作硬币', 'als Würfel': '当作骰子', 'Lesart': '读法', 'Neue Tabelle': '新表格',
         // wegzeit8 (Mia stays Mia: German names stay; axis labels as Chinese physics, t/min)
         'Zeit $t$ in min': '时间 $t$/min', 't in min': 't/min', 's in m': 's/m', 'Weg-Zeit-Diagramm des Schulwegs': '上学路上的路程-时间图',
@@ -90,6 +91,9 @@ window.BuchZH && BuchZH.add('gy8', {
         [', $E$ ist eingetreten.', '，事件 $E$ 发生了。'], ['Gedreht: $', '转动：$'], ['$-mal · $E$ eingetreten: $', '$ 次 · $E$ 发生：$'], ['$-mal · relative Häufigkeit ', '$ 次 · 频率 '],
         // ziffern8
         ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', '偶数数字（0、2、4、6、8）= 正面，奇数数字 = 反面。每个数字代表掷一次硬币。'],
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['Wappen: $', '正面：$'], ['$ · Zahl: $', '$ · 反面：$'], ['$ · relative Häufigkeit von Wappen: $', '$ · 正面的频率：$'],
+        ['Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen (grau). So entstehen ', '数字 1 到 6 是点数，0、7、8 和 9 跳过（灰色）。这样得到 '], [' Würfe.', ' 次投掷。'],
         // wegzeit8
         ['Mia ist in der Schule angekommen.', 'Mia 到学校了。'], ['Der Graph steigt gleichmäßig.', '图象均匀地上升。'],
         ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', '图象是水平的：时间在流逝，路程保持不变。'],
