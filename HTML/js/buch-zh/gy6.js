@@ -19,13 +19,8 @@ window.BuchZH && BuchZH.add('gy6', {
         'Der Bruch ist eine natürliche Zahl.': '这个分数是一个自然数。',
         '5 ist eine natürliche Zahl, und jede natürliche Zahl ist auch eine gebrochene Zahl: $5 = \\tfrac51$.': '5 是自然数，而每个自然数也都是非负分数：$5 = \\tfrac51$。',
         '$\\tfrac34$ liegt zwischen 0 und 1. Das ist keine natürliche Zahl.': '$\\tfrac34$ 在 0 和 1 之间。它不是自然数。',
-        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0{,}5 = \\tfrac12$ 在 0 和 1 之间。',
         '$\\tfrac{12}{4} = 3$. Der Bruch sieht nur anders aus als die 3.': '$\\tfrac{12}{4} = 3$。这个分数只是看起来和 3 不一样。',
         'In der Schule zählt die 0 zu den natürlichen Zahlen.': '在学校里，0 也算自然数。',
-        '$2{,}5$ liegt zwischen 2 und 3.': '$2{,}5$ 在 2 和 3 之间。',
-        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0{,}\\overline{3}$ 在 0 和 1 之间。',
-        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4{,}0 = 4$。小数点后面的 0 不改变什么。',
-        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$ 在 4 和 5 之间。',
         'Punkt vor Strich': '先乘除后加减', 'Klammern zuerst': '先算括号', 'Mit Komma': '带小数', 'Von links nach rechts': '从左往右',
         'Rechenvorteil': '简便运算', 'Fertig.': '完成。',
         'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': '完成。有括号和没有括号，结果不一样。',
@@ -36,7 +31,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Zahl → Teiler': '数 → 因数', 'Zahl → Doppeltes': '数 → 2 倍', 'Zahl → Rest bei : 3': '数 → 除以 3 的余数',
         'Lena Berg': 'Lena Berg', 'Tom Klein': 'Tom Klein', 'Lena Roth': 'Lena Roth', 'Max Vogel': 'Max Vogel', 'Lena': 'Lena', 'Max': 'Max', 'Tom': 'Tom',
         'Platz 1': '座位 1', 'Platz 2': '座位 2', 'Platz 3': '座位 3', 'Platz 4': '座位 4',
-        'Würfel': '骰子', 'Zahl': '反面', 'Grün': '绿',
+        'Würfel': '骰子', 'Grün': '绿',
         'Kerze': '蜡烛', 'Temperatur': '温度', 'Fahrradverleih': '自行车出租',
         'Zeit in h': '时间/h', 'Höhe in cm': '高度/cm', 'Uhrzeit': '时刻', 'Temperatur in °C': '温度（°C）',
         'Leihzeit in h': '租用时间/h', 'Preis in €': '价格/欧元',
@@ -80,7 +75,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'Schrägbild': '直观图', 'Netz': '展开图', 'Prisma': '棱柱',
         'Grundkante $a$': '底面边长 $a$', 'Höhe $h$ des Prismas': '棱柱的高 $h$',
         // kreisdiagramm6: the survey "Wie kommst du zur Schule?"
-        'zu Fuß': '步行', 'Fahrrad': '自行车', 'Bus oder Bahn': '公交车或火车', 'Auto': '汽车', 'Anteil': '百分比', 'Winkel': '圆心角', 'zusammen': '合计',
+        'zu Fuß': '步行', 'Fahrrad': '自行车', 'Bus oder Bahn': '公交车或火车', 'Auto': '汽车', 'Winkel': '圆心角', 'zusammen': '合计',
         // book zh-10 mathegy6-zh (the keys of the tr-10 block that the block of zh-16 above does not have yet):
         // bruchbild6: 分子, 分母 (人教版 小学); Dezimalzahl = 小数
         'Zähler': '分子', 'Nenner': '分母', 'Kreis': '圆', 'Streifen': '条形', 'Bild': '图',
@@ -163,7 +158,7 @@ window.BuchZH && BuchZH.add('gy6', {
         'ggT': '最大公因数', 'kgV': '最小公倍数',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '给 $a$ 输入一个 2 到 9999 之间的自然数。',
         // kreisdiagramm6: the table head "Anteil" next to "Prozent" (百分比) as 所占的比 (the later key of this object wins)
-        'Anteil': '所占的比',
+        'Anteil': '所占比例',
         // mengen6: five reasons of the block of zh-16 above again, with the decimal point of Chinese schools in the value
         // (whole labels are looked up before the number rule; the later key of this object wins)
         '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0.5 = \\tfrac12$ 在 0 和 1 之间。',
@@ -416,7 +411,6 @@ window.BuchZH && BuchZH.add('gy6', {
         [/(<\/span>), (?=<span)/g, '$1、'], [/(<\/span>)\.<\/p>/g, '$1。</p>'],
         [/(Damit kürzt man: \$[^$]*\$)\./g, '$1。'],
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
-        [/Gewählt: Uhrzeit /g, '已选：时刻 '],
         // a repeating decimal in TeX (bruchbild6: 83{,}\overline{3}\,\%): the decimal point of Chinese schools
         [/(\d)\{,\}(\d*\\overline\{)/g, '$1.$2'],
         // book zh-15 mathe6-zh:

@@ -52,7 +52,7 @@ window.BuchZH && BuchZH.add('gy8', {
         // gulliver8
         'Streckfaktor': '位似比',
         // check helpers: the button of k = 12 and the label in the svg string (the rules below translate the label in place)
-        'k = 12 (Gulliver)': 'k = 12（格列佛）', 'Einheitswürfel': '单位正方体',
+        'k = 12 (Gulliver)': 'k = 12（格列佛）',
         // schatten8 (Schattenmethode = 影子法, Försterdreieck = 林务员三角板; the shadows s, S and the height H stay)
         'Schattenmethode': '影子法', 'Försterdreieck': '林务员三角板', 'Methode': '方法', 'Sonnenhöhe': '太阳高度',
         'Abstand $d$ zum Baum': '到树的距离 $d$', 'Höhe ausrechnen': '算出高度', 'Neuer Baum': '换一棵树', 'Stab 2 m': '2 m 高的杆',

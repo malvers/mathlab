@@ -117,7 +117,7 @@ window.BuchZH && BuchZH.add('gy7', {
         'Fahrrad': '自行车', 'Bus, Bahn': '公交车、火车', 'Auto': '汽车', 'Klassensprecherwahl: Stimmen': '班长选举：票数', 'Stimmen': '票数',
         'Höhe einer Sonnenblume, jede Woche gemessen': '每周测量一次的一株向日葵的高度',
         'Säulendiagramm': '条形统计图', 'Liniendiagramm': '折线统计图', 'Kreisdiagramm': '扇形统计图', 'Diagramm': '统计图',
-        'Woche': '周', 'Winkel': '圆心角', 'Anteil': '百分比', 'weniger': '减少', 'mehr': '增加',
+        'Woche': '周', 'Winkel': '圆心角', 'Anteil': '所占比例', 'weniger': '减少', 'mehr': '增加',
         'Ein Liniendiagramm passt hier nicht: Die Kategorien haben keine Reihenfolge, und zwischen ihnen gibt es keine Zwischenwerte.':
             '这里不适合用折线统计图：各个类别没有先后顺序，它们之间也没有中间值。',
         'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':

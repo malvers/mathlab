@@ -320,14 +320,9 @@ window.BuchZH && BuchZH.add('gy5', {
         [/(\d[\d  ]*) ist gelegt\./, '$1 已经摆好。'],
         [/(\d[\d  ]*) dazugelegt\. Jetzt muss gebündelt werden\./, '加上了 $1。现在要进位。'],
         [/(\d+) Schicht(?:en)? mit je (\d+) · (\d+) = (\d+) Würfeln\./g, '$1 层，每层 $2 · $3 = $4 个小正方体。'],
-        [/Kürzen mit (\d+) ergibt (\$[^$]*\$)\./, '用 $1 约分得 $2。'],
-        [/Auf denselben Nenner (\d+) gebracht: /, '通分成分母 $1：'],
         // bruchstrahl5: the full stops after the two fractions and after the comparison, the comma between A and B
         [/(\}\$)\. (Jetzt vergleicht man nur die Zähler: [^.]*?)\.<\/p>/g, '$1。$2。</p>'],
         [/(Als Dezimalzahlen: A ≈ [^,<]*), (B ≈ )/g, '$1，$2'],
         // rechteck5: the rows of unit squares, the total, the aria label (the perimeter letter u stays)
-        [/Das ist 1 Reihe mit (\d+) Kästchen\./, '这是 1 行，有 $1 个小方格。'],
-        [/Das sind (\d+) Reihen mit je (\d+) Kästchen\./, '这是 $1 行，每行 $2 个小方格。'],
-        [/^Rechteck aus (\d+) Einheitsquadraten$/, '由 $1 个单位正方形组成的矩形'],
     ]
 });
