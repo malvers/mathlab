@@ -367,6 +367,8 @@ window.BuchZH && BuchZH.add('gy6', {
         [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist[.。]/g, (m, r, x) =>
             '要找出使左边' + (r === 'kleiner' ? '小于 ' : '大于 ') + x + ' 的所有数。'],
         [/Geprüft: (\d+) von (\d+) Werten[.。] /g, '已检验 $2 个值中的 $1 个。'],
+        // probieren6: "$x = 2$: &nbsp; $…$" with a full-width colon
+        [/(\$[a-z] = [^$]*\$): &nbsp; (?=\$)/g, '$1：'],
         // pfeile6: the type (the two reasons are rules of zh-16 above)
         [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)[.。] /g, (m, k) => '这个对应是' +
             ({ 'mehrdeutig': '一对多的', 'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应', 'eineindeutig': '一一对应' })[k] + '。'],
