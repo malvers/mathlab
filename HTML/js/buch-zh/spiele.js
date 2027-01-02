@@ -54,6 +54,10 @@ window.BuchZH && BuchZH.add('spiele', {
         // without its full stop; the piece of the result sentence as the source writes it (the whole sentence is the rule below)
         [' Tippe auf ein Feld oder einen Wert.', '点一个格子或一个值。'],
         [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.', ' 种属于它（共 36 种等可能结果）。所有概率之和为 $1$。'],
+        // spielstreuung: the notation rule of js/buch-zh/stochastik.js has already written V(X) as D(X) (人教A版); the pieces of the
+        // first line as the source writes them (the whole line is the rule of zh-24 below)
+        ['Standardabweichung $\\sigma = \\sqrt{D(X)} \\approx ', '标准差 $\\sigma = \\sqrt{D(X)} \\approx '],
+        ['Gewinn $X$ pro Spiel: $', '每局的盈利 $X$：$'], ['$ € mit $', '$ 欧元，概率为 $'],
     ],
     rule: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):
@@ -69,5 +73,8 @@ window.BuchZH && BuchZH.add('spiele', {
         // (the count comes from toLocaleString('de-DE'): its thousands point is dropped, "1.000" would read as a decimal)
         [/Gespielt: ([\d.,]+) Spiele, mittlerer Gewinn <b>([^<]*?) ?(?:€|欧元)<\/b> pro Spiel \(Erwartungswert ([^)]*?) ?(?:€|欧元)\)\./g,
             (m, n, g, e) => '已玩 ' + n.replace(/\./g, '') + ' 局，每局平均收益 <b>' + g + ' 欧元</b>（数学期望 ' + e + ' 欧元）。'],
+        // book zh-20 mathegy10-zh:
+        // spielstreuung: "… nach 100 Runden $\pm 10$ €</p>" → "… $ 欧元</p>"
+        [/\$ €<\/p>/g, '$ 欧元</p>'],
     ]
 });
