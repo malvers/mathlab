@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 10 · 第 1.2 章 · 周期现象与正弦函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="周期、振幅、平衡位置，角度制与弧度制，正弦函数的参数。第 1.2 章，互动教科书《数学 · Gymnasium 10》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.2 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.2 章 · 学习领域 1 · 9月 · 10月</p>
+            <h1>周期现象与正弦函数</h1>
+            <p class="b-hero-lead">潮起潮落、摩天轮、自己的心跳、白昼的长短：许多事情每隔固定的时间就重复一次。你将学会用周期、振幅和平衡位置描述这种<b>周期性</b>的过程，用<b>弧度制</b>度量角，并由<b>正弦函数</b>构造合适的模型。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">3 个实验室</span><span class="b-chip">自然与技术</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["sin(x)","2*0.8^x*sin(2*x)"]' data-labels='["sin x","阻尼振动"]' data-lat="[4.6,0.25]" data-pi data-x="-0.3,12.9" data-y="-2.2,2.4" data-h="240" data-aria="正弦曲线和一个阻尼振动"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>识别<b>周期性</b>过程，从测量曲线上读出周期、频率、振幅和平衡位置</li>
+                <li>用<b>角度制</b>和<b>弧度制</b>表示角，并进行换算</li>
+                <li>从单位圆出发理解<b>正弦函数</b>的图象和性质</li>
+                <li>了解 $f(x) = a \cdot \sin(b(x - c)) + d$ 中参数的作用，并为一条测量曲线建立合适的函数</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="6,28" data-tol="0.01" data-ph="数"><p class="b-q-text">半径为 1 的圆的周长是多少（保留两位小数）？</p><div class="b-sol"><p>$u = 2\pi r = 2\pi \approx 6.28$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="数"><p class="b-q-text">$\sin 30^\circ$ 是多少？</p><div class="b-sol"><p>$\sin 30^\circ = \tfrac12$</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="sin α ="><p class="b-q-text">在直角三角形中，$\alpha$ 的对边长 3 cm，斜边长 5 cm。$\sin\alpha$ 是多少？</p><div class="b-sol"><p>$\sin\alpha = \tfrac{3}{5} = 0.6$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">四分之一圆对应的角是多少度？</p><div class="b-mc"><button>$45^\circ$</button><button>$90^\circ$</button><button>$180^\circ$</button></div><div class="b-sol"><p>$\tfrac14 \times 360^\circ = 90^\circ$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">潮起潮落</div>
+            <div class="b-text"><p>北海边一个港口的潮汐表显示：星期一高潮在 5:12 和 17:37，星期二在 6:02。</p>
+                <ul><li>两次高潮之间相隔多长时间？下一次高潮在什么时候？</li><li>大约什么时候是低潮？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">从圆到波</div>
+            <div class="b-text"><p>画一个半径为 5 cm 的圆，每隔 30° 在圆上标一个点。</p>
+                <ul><li>量出每个点到水平直径的高度，并把它画在对应的角上方。</li><li>得到的是什么曲线？过了 360° 之后它怎样继续？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+            <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html?tab=sinus"><span class="b-lab-icon"></span><span><span class="b-lab-name">三角学</span><span class="b-lab-what">从单位圆到正弦曲线</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">摩天轮</div>
+            <div class="b-text"><p>一座摩天轮的直径是 50 m，转轴高 27 m。转一圈要 20 分钟，你们从最下面上去。</p>
+                <ul><li>画出你们的吊舱在前 40 分钟内高度变化的草图。</li><li>你们什么时候在最高处，什么时候与转轴一样高？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="周期过程" data-toc-k="1" data-toc-short="1 周期">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>周期过程</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>这个港口的两次高潮之间每次都相隔 12 小时 25 分钟。此后水位的变化过程重复进行。低潮大约在两次高潮的正中间，即高潮后约 6 小时。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 周期过程</div>
+                <div class="b-text">
+                    <p>如果一个过程的变化在一段固定的时间 $p$ 之后重复：对所有的 $t$⁠，$f(t + p) = f(t)$⁠，就称这个过程是<b>周期性的</b>。最小的这样的 $p > 0$ 叫作<b>周期</b>。</p>
+                    <p><b>频率</b> $f = \tfrac1p$ 表示一个时间单位内有多少个周期。“每秒”的单位：赫兹（Hz）。</p>
+                    <p><b>平衡位置</b> $= \tfrac{\max + \min}{2}$（最大值与最小值的和的一半）· <b>振幅</b> $= \tfrac{\max - \min}{2}$（最大值与最小值的差的一半），即偏离平衡位置的最大值。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>周期性不等于波浪形：</b>心电图是重复的，但看上去和光滑的波完全不一样。</p>
+            <p class="b-note"><b>测量周期：</b>最好测几个周期，再相除，这样能抵消测量误差。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 分析测量曲线</div>
+        <p class="b-help" style="margin:0 0 12px">把两个标记拖到相邻的两个最高点上。最大值和最小值用虚线表示，平衡位置是紫色的。</p>
+        <div data-widget="messkurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 摩天轮</div>
+            <div class="b-text"><p>一个吊舱最高 52 m，最低 2 m，转一圈要 20 分钟。求平衡位置、振幅、周期和频率。</p></div>
+            <div class="b-sol"><p>解：平衡位置 $\tfrac{52 + 2}{2} = 27$ m，振幅 $\tfrac{52 - 2}{2} = 25$ m，周期 20 min。</p>
+                <p>频率为<span class="b-res">每分钟 $\tfrac{1}{20}$ 圈</span>，即每小时 3 圈。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 脉搏</div>
+            <div class="b-text"><p>心电图上高尖峰之间相隔 0.8 s。脉搏是多少，频率是多少？</p></div>
+            <div class="b-sol"><p>解：一分钟内有 $\tfrac{60}{0.8} = 75$ 次心跳。</p>
+                <p>频率 $f = \tfrac{1}{0.8\text{ s}} = $ <span class="b-res">$1.25$ Hz</span>，脉搏每分钟 75 次。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>哪些过程是周期性的？a) 一年又一年中白昼的长短 &nbsp; b) 放水时浴缸里的水位 &nbsp; c) 落地钟的钟摆 &nbsp; d) 按复利计息的账户余额 &nbsp; e) 月相</p></div>
+            <div class="b-sol"><p>周期性的：a)、c) 和 e)。不是周期性的：b) 和 d)，那里什么也不重复。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>在一个模型中，太阳活动的极大期相隔 11 年，其中一次在 2014 年。在这个模型中，接下来的两次在什么时候？</p></div>
+            <div class="b-sol"><p>2025 年和 2036 年。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个水位站的水位在平均水平面上下 −1.6 m 和 +1.5 m 之间变化，周期为 12 h 25 min。求平衡位置和振幅。每天有几次高潮？</p></div>
+            <div class="b-sol"><p>平衡位置 $\tfrac{1.5 + (-1.6)}{2} = -0.05$ m，振幅 $\tfrac{1.5 - (-1.6)}{2} = 1.55$ m。$\tfrac{24}{12.42} \approx 1.93$⁠，所以大多数日子有两次。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个单摆在 36 秒内来回摆动 20 次。求周期和频率。</p></div>
+            <div class="b-sol"><p>$p = \tfrac{36}{20} = 1.8$ s，$f = \tfrac{1}{1.8} \approx 0.56$ Hz。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>星期一 5:12 高潮，周期为 12 h 25 min。星期三的第一次高潮在什么时候？星期三的第一次低潮大约在什么时候？</p></div>
+            <div class="b-hint"><p>一次高潮一次高潮地往下算：17:37，然后是星期二……</p></div>
+            <div class="b-sol"><p>星期一 5:12、17:37 · 星期二 6:02、18:27 · <span class="b-res">星期三 6:52</span>。低潮在高潮后半个周期，也就是 6 小时多一点：星期二 18:27 加 6 h 12 min，得星期三约 0:40。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="25" data-ph="米"><p class="b-q-text">一个吊舱最高 52 m，最低 2 m。振幅是多少？</p><div class="b-sol"><p>$\tfrac{52 - 2}{2} = 25$ m</p></div></div>
+        <div class="b-q" data-ans="75" data-ph="每分钟"><p class="b-q-text">心跳的周期是 0.8 s。每分钟的脉搏是多少？</p><div class="b-sol"><p>$\tfrac{60}{0.8} = 75$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">周期为 0.5 s 时频率是多少？</p><div class="b-mc"><button>$0.5$ Hz</button><button>$2$ Hz</button><button>$5$ Hz</button></div><div class="b-sol"><p>$f = \tfrac{1}{0.5\text{ s}} = 2$ Hz</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="正弦函数" data-toc-k="2" data-toc-short="2 正弦">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>正弦函数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一个点在<b>单位圆</b>（半径为 1）上按逆时针方向运动。它在 $x$ 轴上方的高度是 $\sin\alpha$⁠，它在 $y$ 轴右边的距离是 $\cos\alpha$⁠。在直角三角形中，这只能到 $90^\circ$⁠，在圆上却可以一直继续下去：超过 $180^\circ$ 后正弦值变为负数，过了 $360^\circ$ 之后一切都重复。</p></div></div>
+            <div class="b-text"><p>对于函数，人们更喜欢用<b>长度</b>来度量角：用点在单位圆上走过的弧长。这样一整圈的长度就是 $2\pi \approx 6.28$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 弧度制与正弦函数</div>
+                <div class="b-text">
+                    <p><b>弧度制：</b>$x = \tfrac{\alpha}{180^\circ} \cdot \pi$⁠。所以 $360^\circ = 2\pi$⁠，$180^\circ = \pi$⁠，$90^\circ = \tfrac{\pi}{2}$⁠，而 $1 \approx 57.3^\circ$⁠。</p>
+                    <p><b>正弦函数</b> $f(x) = \sin x$ 对所有实数都有定义，它的值在 $-1$ 和 $1$ 之间，周期为 $2\pi$⁠。</p>
+                    <p>零点在 $0, \pm\pi, \pm 2\pi, \ldots$ · 最高点在 $\tfrac{\pi}{2} + k \cdot 2\pi$ · 最低点在 $\tfrac{3\pi}{2} + k \cdot 2\pi$（$k$ 为整数）</p>
+                    <p>图象关于原点对称：$\sin(-x) = -\sin x$⁠。<b>余弦函数</b>是向左平移 $\tfrac{\pi}{2}$ 个单位的正弦曲线：$\cos x = \sin\left(x + \tfrac{\pi}{2}\right)$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>计算器：</b>用角度制时设为 DEG，用弧度制时设为 RAD。这是本章最常见的错误来源！</p>
+            <p class="b-note"><b>要记住的值：</b>$\sin 30^\circ = \tfrac12$⁠，$\sin 45^\circ = \tfrac{\sqrt2}{2}$⁠，$\sin 60^\circ = \tfrac{\sqrt3}{2}$⁠，$\sin 90^\circ = 1$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从单位圆到正弦曲线</div>
+        <p class="b-help" style="margin:0 0 12px">转动角，或者播放运动过程。橙色线段是正弦，蓝色线段是余弦。</p>
+        <div data-widget="einheitskreis"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 换算</div>
+            <div class="b-text"><p>把 $45^\circ$ 和 $120^\circ$ 换算成弧度，把 $x = 2.5$ 换算成角度。</p></div>
+            <div class="b-sol"><p>解：$45^\circ = \tfrac{45}{180}\pi = \tfrac{\pi}{4} \approx 0.785$⁠；$120^\circ = \tfrac{2\pi}{3} \approx 2.094$</p>
+                <p>$\alpha = \tfrac{2.5}{\pi} \cdot 180^\circ \approx$ <span class="b-res">$143.2^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 两个解</div>
+            <div class="b-text"><p>在 $0$ 和 $2\pi$ 之间，$x$ 取何值时 $\sin x = 0.5$⁠？</p></div>
+            <div class="b-sol"><p>解：$\sin\tfrac{\pi}{6} = 0.5$⁠。正弦曲线在 $0$ 和 $\pi$ 之间关于 $x = \tfrac{\pi}{2}$ 对称，所以 $\pi - \tfrac{\pi}{6}$ 也是解。</p>
+                <p><span class="b-res">$x_1 = \tfrac{\pi}{6}$⁠，$x_2 = \tfrac{5\pi}{6}$</span>，用角度表示为 $30^\circ$ 和 $150^\circ$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用弧度制表示成 $\pi$ 的倍数：$30^\circ$⁠，$60^\circ$⁠，$135^\circ$⁠，$270^\circ$⁠，$360^\circ$⁠。</p></div>
+            <div class="b-sol"><p>$\tfrac{\pi}{6}$⁠，$\tfrac{\pi}{3}$⁠，$\tfrac{3\pi}{4}$⁠，$\tfrac{3\pi}{2}$⁠，$2\pi$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用角度制表示：$\tfrac{\pi}{2}$⁠，$\tfrac{\pi}{5}$⁠，$\tfrac{3\pi}{2}$⁠，$1$⁠，$4$⁠。</p></div>
+            <div class="b-sol"><p>$90^\circ$⁠，$36^\circ$⁠，$270^\circ$⁠，$\approx 57.3^\circ$⁠，$\approx 229.2^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>不用计算器，借助单位圆求：$\sin\pi$⁠，$\sin\tfrac{3\pi}{2}$⁠，$\sin\left(-\tfrac{\pi}{2}\right)$⁠，$\sin\tfrac{5\pi}{2}$⁠，$\cos\pi$⁠。</p></div>
+            <div class="b-sol"><p>$0$⁠，$-1$⁠，$-1$⁠，$1$（比 $\tfrac{\pi}{2}$ 多转一圈），$-1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在区间 $[0, 2\pi]$ 上求解：a) $\sin x = 0.8$（用 GTR） &nbsp; b) $\sin x = -0.5$</p></div>
+            <div class="b-hint"><p>GTR 只给出一个解。第二个解可以利用曲线的对称性找到。</p></div>
+            <div class="b-sol"><p>a) $x_1 \approx 0.927$⁠，$x_2 = \pi - 0.927 \approx 2.214$ &nbsp; b) $x_1 = \tfrac{7\pi}{6} \approx 3.665$⁠，$x_2 = \tfrac{11\pi}{6} \approx 5.760$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>在半径为 $r$ 的圆上，角 $x$（弧度）所对的弧长为 $b = r \cdot x$⁠。摩天轮（$r = 25$ m）的一个吊舱转一整圈。它走过的路程有多长？走 10 m 对应的角是多少？</p></div>
+            <div class="b-sol"><p>$2\pi \cdot 25 \approx 157.1$ m。$x = \tfrac{10}{25} = 0.4$⁠，用角度表示约为 $22.9^\circ$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1,571" data-tol="0.005" data-ph="数"><p class="b-q-text">把 $90^\circ$ 用弧度制表示成小数，保留三位小数。</p><div class="b-sol"><p>$\tfrac{\pi}{2} \approx 1.571$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="数"><p class="b-q-text">计算 $\sin\tfrac{3\pi}{2}$⁠。</p><div class="b-sol"><p>单位圆的最低点：$-1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">用弧度制表示，正弦函数的周期是多少？</p><div class="b-mc"><button>$\pi$</button><button>$2\pi$</button><button>$4\pi$</button></div><div class="b-sol"><p>单位圆上的一整圈：$2\pi$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="正弦函数的参数" data-toc-k="3" data-toc-short="3 参数">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">3</span>正弦函数的参数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>探究中的摩天轮以 27 m 为中心、以 25 m 的幅度摆动，转一圈要 20 分钟。吊舱从最下面出发，5 分钟后与转轴一样高。用四个参数，就能把 $\sin x$ 变成恰好这条曲线：$h(t) = 25 \cdot \sin\left(\tfrac{\pi}{10}(t - 5)\right) + 27$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · f(x) = a · sin(b(x − c)) + d</div>
+                <div class="b-text">
+                    <p>$|a|$ 是<b>振幅</b>（$a < 0$ 时关于平衡位置翻折）· $p = \tfrac{2\pi}{b}$ 是<b>周期</b>（$b > 0$⁠）</p>
+                    <p>$c$ 使图象向<b>右</b>平移（在 $x - c$ 中），$d$ 使图象向<b>上</b>平移：$y = d$ 是平衡位置，函数值在 $d - |a|$ 和 $d + |a|$ 之间。</p>
+                    <p><b>由测量曲线求：</b>$d = \tfrac{\max + \min}{2}$⁠，$a = \tfrac{\max - \min}{2}$⁠，$b = \tfrac{2\pi}{p}$⁠，$c$ 是曲线<b>上升</b>着穿过平衡位置的一个点。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>注意符号：</b>在 $\sin(2(x - 1))$ 中是向右平移 1 个单位，而不是 2 个。先提取公因数：$\sin(2x - 2) = \sin(2(x - 1))$⁠。</p>
+            <p class="b-note"><b>展望：</b>振动的弹簧会越来越慢。在像 $2 \times 0.8^t \cdot \sin(2\pi t)$ 这样的<b>阻尼振动</b>中，振幅按指数缩小，见练习 17。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 正弦工作室</div>
+        <p class="b-help" style="margin:0 0 12px">逐个改变这四个参数。虚线是正弦曲线 $y = \sin x$⁠。</p>
+        <div data-widget="sinus"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 用函数表示摩天轮</div>
+            <div class="b-text"><p>写出吊舱高度 $h(t)$（单位 m，$t$ 以 min 计）的函数：转轴高 27 m，半径 25 m，转一圈 20 min，在 $t = 0$ 时从最下面上去。</p></div>
+            <div class="b-sol"><p>解：$d = 27$⁠，$a = 25$⁠，$b = \tfrac{2\pi}{20} = \tfrac{\pi}{10}$⁠。转过四分之一圈后上升着穿过平衡位置：$c = 5$⁠。</p>
+                <p><span class="b-res">$h(t) = 25\sin\left(\tfrac{\pi}{10}(t - 5)\right) + 27$</span>。检验：$h(0) = 2$⁠，$h(10) = 52$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 德累斯顿的白昼长度</div>
+            <div class="b-text"><p>一个模型：$T(t) = 12.27 + 4.28 \cdot \sin\left(\tfrac{2\pi}{365}(t - 80)\right)$⁠，$t$ 是一年中的第几天，$T$ 以小时计。哪一天白昼最长，有多长？</p></div>
+            <div class="b-sol"><p>解：当 $t - 80$ 等于四分之一个周期时，正弦值为 $1$⁠：$t = 80 + 91.25 = 171.25$⁠，即 6 月 20 日或 21 日。</p>
+                <p>$T = 12.27 + 4.28 = 16.55$ h，即 <span class="b-res">16 h 33 min</span>。最短的白昼是 $7.99$ h，不到 8 小时。</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 白昼长度</div>
+        <div data-widget="tageslaenge"></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出振幅、周期和平衡位置：a) $3\sin x$ &nbsp; b) $\sin(2x)$ &nbsp; c) $2\sin(0.5x) + 1$ &nbsp; d) $-\sin(x - \pi)$</p></div>
+            <div class="b-sol"><p>a) 3，$2\pi$⁠，$y = 0$ &nbsp; b) 1，$\pi$⁠，$y = 0$ &nbsp; c) 2，$4\pi$⁠，$y = 1$ &nbsp; d) 1，$2\pi$⁠，$y = 0$⁠。翻折再平移 $\pi$⁠，又得到 $\sin x$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = 1.5\sin x - 2$ 取哪些值？</p></div>
+            <div class="b-sol"><p>平衡位置 $-2$⁠，振幅 $1.5$⁠：从 $-3.5$ 到 $-0.5$ 的所有值。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出一个振幅为 2、周期为 $\pi$⁠、平衡位置为 $y = 3$ 的正弦函数，它在 $x = 0$ 处上升着穿过平衡位置。</p></div>
+            <div class="b-sol"><p>$b = \tfrac{2\pi}{\pi} = 2$⁠：$f(x) = 2\sin(2x) + 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>欧洲的电网电压可以用 $u(t) = 325\,\text{V} \cdot \sin(2\pi \cdot 50 \cdot t)$ 描述（$t$ 以秒计）。写出振幅、周期和频率。电压每秒有几次为零？</p></div>
+            <div class="b-sol"><p>振幅 325 V，$b = 100\pi$⁠，周期 $\tfrac{2\pi}{100\pi} = 0.02$ s $= 20$ ms，频率 50 Hz。每个周期有两个零点：每秒 100 次。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>摩天轮：吊舱第一次到达 40 m 高是在什么时候？每转一圈，它有多长时间高于 40 m？</p></div>
+            <div class="b-hint"><p>$\sin\left(\tfrac{\pi}{10}(t - 5)\right) = \tfrac{13}{25}$⁠。GTR 给出一个解，对称性给出第二个解。</p></div>
+            <div class="b-sol"><p>$\tfrac{\pi}{10}(t - 5) \approx 0.547$⁠，所以 $t \approx 6.74$ min。第二个解：$\tfrac{\pi}{10}(t - 5) \approx \pi - 0.547$⁠，$t \approx 13.26$ min。高于 40 m：每圈<span class="b-res">约 6.5 分钟</span>。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="k ="><p class="b-q-text">$f(x) = 2\sin(0.5x) + 1$ 的周期是 $k \cdot \pi$⁠。$k$ 是多少？</p><div class="b-sol"><p>$\tfrac{2\pi}{0.5} = 4\pi$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="y ="><p class="b-q-text">$f(x) = 2\sin(0.5x) + 1$ 的平衡位置是什么？</p><div class="b-sol"><p>$y = d = 1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">哪个函数的振幅为 2、周期为 $\pi$⁠？</p><div class="b-mc"><button>$2\sin(\pi x)$</button><button>$2\sin(2x)$</button><button>$\sin(2x) + 2$</button></div><div class="b-sol"><p>$a = 2$⁠，$b = 2$⁠，$p = \tfrac{2\pi}{2} = \pi$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>借助单位圆填表：$x = 0$⁠，$\tfrac{\pi}{2}$⁠，$\pi$⁠，$\tfrac{3\pi}{2}$⁠，$2\pi$ 时的 $\sin x$ 和 $\cos x$⁠。</p></div>
+            <div class="b-sol"><p>$\sin$⁠：0，1，0，−1，0 · $\cos$⁠：1，0，−1，0，1</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 1.1 章联系：</b>一个弹簧按 $f(t) = 2 \times 0.8^t \cdot \sin(2\pi t)$ 振动（$t$ 以 s 计）。振动 5 次后，振幅还有多大？多少秒后振幅小于初始值的 10%？</p></div>
+            <div class="b-sol"><p>振幅 $2 \times 0.8^5 \approx 0.66$⁠。$0.8^{10} \approx 0.107$⁠，$0.8^{11} \approx 0.086$⁠：11 秒后。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>例 6 中的白昼长度模型：哪几天的白昼长度正好等于平衡位置，即 12 h 16 min？这几天天空中发生了什么？</p></div>
+            <div class="b-sol"><p>在 $t = 80$（3 月 21 日）和半个周期之后的 $t = 262.5$（9 月 19 日或 20 日）：昼夜平分，即春分和秋分。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>练习 3 中的水位（在 −1.6 m 和 +1.5 m 之间，周期 12.4 h）在 2:18 上升着穿过平衡位置。写出函数 $h(t)$（$t$ 为午夜后的小时数）。什么时候是高潮？</p></div>
+            <div class="b-sol"><p>$h(t) = 1.55\sin\left(\tfrac{2\pi}{12.4}(t - 2.3)\right) - 0.05$⁠。高潮在四分之一个周期之后：$t = 2.3 + 3.1 = 5.4$⁠，即 5:24，下一次在 17:48。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：药剂师与太阳黑子" data-toc-k="X" data-toc-short="太阳黑子">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">自然科学史</span></div>
+    <h2>药剂师与太阳黑子</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>海因里希·施瓦贝是德绍的一名药剂师，也是一位业余天文学家。从 1826 年起，他在每一个晴天都把太阳上的黑斑记录下来。他原本是在寻找一颗据说会从水星和太阳之间经过的未知行星。那颗行星他始终没有找到。但观测了 17 年之后，他注意到了别的东西：太阳黑子的数目有规律地增减，周期大约是十年。</p>
+            <p>今天人们知道，这个<b>太阳黑子周期</b>的平均长度约为 11 年。它不是精确的正弦曲线，各个周期的高度和长度都有波动。尽管如此，它仍然很重要：太阳活动强的时候，极光更多，但对卫星和无线电的干扰也更多。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Heinrich Schwabe：“Sonnen-Beobachtungen im Jahre 1843”，Astronomische Nachrichten 21（1844），第 495 期，第 233–236 栏。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>周期性</h4><p>$f(t + p) = f(t)$⁠，周期 $p$⁠，频率 $\tfrac1p$⁠。平衡位置和振幅由最大值和最小值求出。</p></div>
+        <div><p>52 m 和 2 m：平衡位置 27 m，振幅 25 m</p></div></div>
+    <div class="b-rueck"><div><h4>弧度制</h4><p>$x = \tfrac{\alpha}{180^\circ} \cdot \pi$⁠，一整圈是 $2\pi$⁠。</p></div>
+        <div><p>$45^\circ = \tfrac{\pi}{4}$⁠；$2.5 \approx 143.2^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>正弦函数</h4><p>值从 $-1$ 到 $1$⁠，周期 $2\pi$⁠，零点 $k\pi$⁠，关于原点对称。</p></div>
+        <div><p>$\sin x = 0.5$⁠：$x = \tfrac{\pi}{6}$ 或 $\tfrac{5\pi}{6}$</p></div></div>
+    <div class="b-rueck"><div><h4>参数</h4><p>$a\sin(b(x - c)) + d$⁠：振幅 $|a|$⁠，周期 $\tfrac{2\pi}{b}$⁠，$c$ 向右，$d$ 向上。</p></div>
+        <div><p>$h(t) = 25\sin\left(\tfrac{\pi}{10}(t - 5)\right) + 27$</p></div></div>
+    <div class="b-rueck"><div><h4>建模</h4><p>由测量数据：$d$ 和 $a$ 由最大值和最小值求出，$b$ 由周期求出，$c$ 取曲线上升着穿过平衡位置的地方。</p></div>
+        <div><p>白昼长度：最长的白昼 16 h 33 min</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="3,14" data-tol="0.01" data-ph="数"><p class="b-q-text">把 $180^\circ$ 用弧度制表示成小数，保留两位小数。</p><div class="b-sol"><p>$\pi \approx 3.14$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="数"><p class="b-q-text">计算 $\sin\tfrac{\pi}{2}$⁠。</p><div class="b-sol"><p>单位圆的最高点：$1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = -3\sin x$ 的振幅是多少？</p><div class="b-mc"><button>$-3$</button><button>$3$</button><button>$6$</button></div><div class="b-sol"><p>振幅是 $|a| = 3$⁠，负号只是使图象翻折。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用辅助工具</div>
+            <div class="b-q" data-ans="52" data-ph="米"><p class="b-q-text">$h(t) = 25\sin\left(\tfrac{\pi}{10}(t - 5)\right) + 27$⁠。计算 $h(10)$⁠。</p><div class="b-sol"><p>$25 \cdot \sin\tfrac{\pi}{2} + 27 = 52$</p></div></div>
+            <div class="b-q" data-ans="143,2" data-tol="0.1" data-ph="度"><p class="b-q-text">把 $x = 2.5$ 换算成角度（保留一位小数）。</p><div class="b-sol"><p>$\tfrac{2.5}{\pi} \cdot 180^\circ \approx 143.2^\circ$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="ms"><p class="b-q-text">频率为 50 Hz 的电网电压：一个周期是多少毫秒？</p><div class="b-sol"><p>$\tfrac{1}{50}$ s $= 20$ ms</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html?tab=parameter"><span class="b-lab-icon"></span><span><span class="b-lab-name">三角学 · 参数</span><span class="b-lab-what">振幅、周期、平移</span></span></a>
+        <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html?tab=modell"><span class="b-lab-icon"></span><span><span class="b-lab-name">三角学 · 建模</span><span class="b-lab-what">白昼长度、潮汐、摩天轮</span></span></a>
+        <a class="b-lab" data-lab="trigonometrie" href="../../tours/trigonometrie.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">导览：从三角形到波</span><span class="b-lab-what">三角学现场导览</span></span></a>
+        <a class="b-lab" data-lab="lissajous" href="../../lissajous.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">利萨如图形</span><span class="b-lab-what">两个振动的叠加</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 10 年级 · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-trigonometrie.js"></script>
+<script src="../../js/buch-zh/trigonometrie.js"></script>
+</body>
+</html>
