@@ -261,3 +261,37 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
     Schwibbogen = 烛光拱架, Weihnachtspyramide = 圣诞塔, Skatblatt = 斯卡特牌 – fine?
 32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
     `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
+
+## zh-rest-b (02.01.2027): mathegy12-zh, mathegy9-zh, mathegy5-zh, mathe9-zh, mathe5-zh
+
+### Gymnasium 12 Grundkurs (mathegy12-zh, block zh-8)
+
+| German | Chinese | note |
+|---|---|---|
+| Gymnasium · Grundkurs · Leistungskurs | Gymnasium（通向 Abitur 的文理中学）· Grundkurs（基础课程）· Leistungskurs（高水平课程） | explained once on the start page and in kapitel.js |
+| Stammfunktion · unbestimmtes Integral · Integrationskonstante | 原函数 · 不定积分 · 积分常数 | as mathe13lk-zh |
+| Grundintegrale · Potenzregel (integral) · Faktor- / Summenregel | 基本积分公式 · 幂的积分法则 · 常数倍法则 / 和的法则 | |
+| lineare Verkettung · innere / äußere Funktion | 线性复合函数 · 内层函数 / 外层函数 | |
+| Bestand · rekonstruierter Bestand · Änderungsrate | 总量 · 重建的总量 · 变化率 | |
+| Ober- / Untersumme $O_n$, $U_n$ · orientierter Flächeninhalt | 上和 / 下和（letters stay）· 有向面积 | |
+| Integrationsgrenze · Integrand · Integralfunktion $I_a$ | 积分限（积分下限 / 上限）· 被积函数 · 积分函数 | |
+| Hauptsatz der Differential- und Integralrechnung | 微积分基本定理 | |
+| Rechteck- / Trapezverfahren · Mittelpunktsregel · Stützstellen | 矩形法 / 梯形法 · 中点法则 · 节点 | $L_n$, $R_n$, $M_n$, $T_n$ keep their letters |
+| Keplersche Fassregel | 开普勒酒桶公式 | (= Simpson's rule for one strip) |
+| Grundgesamtheit · Stichprobe · Stichprobenmittel · Stichprobenvarianz · Hochrechnung | 总体 · 样本 · 样本均值 · 样本方差 · 推算 | |
+| Nullhypothese · Testgröße · Ablehnungsbereich · Signifikanzniveau · kritischer Wert | 原假设 · 检验统计量 · 拒绝域 · 显著性水平 · 临界值 | |
+| Fehler 1. / 2. Art · rechts- / links- / zweiseitig | 第一类 / 第二类错误 · 右侧 / 左侧 / 双侧检验 | |
+| Normalenform · Koordinatenform · Achsenabschnittsform | 点法式 · 坐标方程 · 截距式 | 点法式 is new (no earlier zh term); question below |
+| Vektorprodukt · Skalarprodukt ($\circ$) | 向量积 · 数量积（$\cdot$） | ∘ written · in the zh text, the aside "Schreibweise" explains the German ∘ once |
+| Schnittwinkel · Steigungswinkel · Innenwinkel (an einer Kante) | 夹角 · 倾斜角 · 内角 | line–plane angle = 直线与平面所成的角 |
+| Lotgerade · Lotfußpunkt · Abstandsformel · Hessesche Normalform | 垂线 · 垂足 · 距离公式 · 黑塞法线式 | |
+| Abstandsfunktion · extremale Entfernung · Spiegelpunkt · Spiegelebene | 距离函数 · 极值距离 · 对称点 · 对称平面 | "spiegeln an E" = 作关于 E 的对称点 |
+| Funktionenschar · Geradenschar · Büschel · Parallelenschar · Ortskurve · Hüllkurve | 函数族 · 直线族 · 直线束 · 平行直线族 · 轨迹 · 包络线 | |
+| Klausur 12/I (lab name) | 12/I 考试 | Klausur once glossed as 阶段考试 on the start page |
+| Seked · Königselle · Handbreit | seked · 皇家肘尺 · 掌宽 | |
+
+Open questions for a native speaker (zh-8):
+
+33. 点法式 for the German Normalenform $(\vec x - \vec p) \cdot \vec n = 0$ (人教A版 has no name for it; university books say 点法式方程) – fine?
+34. 开普勒酒桶公式 for the Keplersche Fassregel – or 开普勒桶形公式 / 辛普森公式?
+35. 积分函数 for the Integralfunktion $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ (kept from the earlier books) – Chinese books say 变上限积分（积分上限函数）.
