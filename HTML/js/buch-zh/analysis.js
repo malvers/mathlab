@@ -199,6 +199,8 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', '最短线段（绿色）垂直于切线：夹角 $\\approx '],
         ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$。因此这个点也叫作垂足。'],
         ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', '最小值在区间的端点处，那里的线段不一定垂直于切线。'],
+        // schar (lb8-2): on pages that also load vektoren, its rule "$.</p>" → "$。</p>" runs before the pieces
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$。', '这一族中的每条抛物线都经过原点，因为对所有 $a$ 都有 $f_a(0) = 0$。'],
         // geradenschar (lb8-2)
         ['Alle Geraden gehen durch $', '所有直线都经过点 $'],
         ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.', '$：当 $x = 2$ 时，$a$ 被消去。参数是斜率，但少了一条直线：竖直的直线 $x = 2$。'],
