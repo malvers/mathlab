@@ -104,7 +104,8 @@
     // (also right after an isolate or a mark around a number: "⁦−30⁩ %" → "⁦−30⁩٪", the sign outside, where it stands after
     // every other number of the line)
     // (first of all: a middle dot that separates two parts of the sentence becomes the Arabic comma, see commas below)
-    const POST = [[/^[\s\S]*$/, s => commas(s)], [/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
+    // (then a formula with a result and its unit go into one left-to-right isolate, the unit right of the number, see units)
+    const POST = [[/^[\s\S]*$/, s => commas(s)], [/^[\s\S]*$/, s => MODE === 'h' ? units(s, true) : s], [/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d[\u2069\u200f]?)[ \u00a0\u202f]?%/g, '$1\u066a']];
 
     // A middle dot that separates two parts of a widget sentence ("$P \approx 16,7\,\%$ · 6 من النواتج", "U₁ ≈ 0 · المجموع
     // العلوي", "$a < b$ · $b = 2$", "+4 · −2 · −14 يورو") is the Arabic comma «، » (ar-engine2, 01.01.2027): between
@@ -230,10 +231,16 @@
                 if (BLOCK.test(tag)) prev = null;
                 return part;
             }
-            if (!onlySigned) part = part.replace(CALC, m => {
-                if (!/[-+−×÷=<>≈≤≥·:]/.test(m.replace(/^[-−]/, ''))) return m;
-                const end = (/[,.\u00a0\u202f]+$/.exec(m) || [''])[0];          // a full stop or comma after it belongs to the sentence
-                return '\u2066' + m.slice(0, m.length - end.length) + '\u2069' + end;
+            if (!onlySigned) part = part.replace(CALC_U, (m, sp, u) => {
+                const core = u ? m.slice(0, m.length - sp.length - u.length) : m;
+                if (!/[-+−×÷=<>≈≤≥·:]/.test(core.replace(/^[-−]/, ''))) return m;
+                const end = (/[,.\u00a0\u202f]+$/.exec(core) || [''])[0];    // a full stop or comma after it belongs to the sentence
+                const body = core.slice(0, core.length - end.length);
+                // a result with its unit ("12 + 8 = 40 م"): the unit goes into the isolate, right of the number (see units)
+                if (u && (end || sp) && /^[\u00a0\u202f]*$/.test(end) && !svg && MODE !== 'c' && /[=<>≈≤≥]/.test(body) && /\d$/.test(body)) {
+                    return '\u2066' + body + '\u00a0' + u + '\u2069';
+                }
+                return '\u2066' + body + '\u2069' + end + (u ? sp + u : '');
             });
             // a node that is a piece of a calculation ("÷ 7 = 136", "3 + 4 =") keeps its operator at the numbers
             // (a colon after it belongs to the sentence: «3-4-5:»)
@@ -265,7 +272,7 @@
             // of a right-to-left table shows «٣−» just as well); a label of an SVG figure gets the marks, no isolates
             const ctx = SIGNED1.test(n.data) ? before(n) : undefined;
             MODE = n.parentElement.closest('text') ? 's' : 'h';
-            try { const v = isolate(n.data, ctx, calcNode(n)); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
+            try { const v = isolate(MODE === 'h' ? units(n.data, false) : n.data, ctx, calcNode(n)); if (v !== n.data) n.data = v; } finally { MODE = 'h'; }
         });
     }
     // a text node without an Arabic letter that is a calculation ("<span class="b-res">100 000 ÷ 100 = 1000</span>" in an
@@ -281,6 +288,61 @@
         return !!blk && ARABIC.test(blk.textContent);
     }
     const SIGNED1 = new RegExp(SIGNED.source);
+
+    // ---------- the unit of a result beside its number (ar-polish, 02.01.2027) ----------
+    // "عند $x = 2$ سم: $V \approx 832$ سم³": a formula is a left-to-right isolate, so in the right-to-left line its unit
+    // stood on its LEFT, beside "x" and "V", and the result (the right end of the formula) had no unit. A formula with a
+    // result (=, ≈, <, ≤ … and a number at its end) goes with its unit into one left-to-right isolate, the unit right of the
+    // number after a no-break space: «x = ٢ سم»، «V ≈ ٨٣٢ سم³». The same for a calculation as plain text («12 + 8 = 40 م»,
+    // in isolate below). A lone number ("الحجم $12$ سم³") keeps the Arabic order - the unit is already beside it. For every
+    // widget string (POST) and once for the chapter text (isolateText); not in SVG or on a canvas, not in $$…$$, not inside
+    // an isolate a block rule wrote itself (gy5, gy6, os9, gy9: '\u200F\u2066$…$\u00A0سم²\u2069').
+    const UNIT_W = ['مم', 'سم', 'دسم', 'م', 'كم', 'متر', 'مترًا', 'أمتار', 'سنتيمتر', 'سنتيمترًا', 'كيلومتر', 'كيلومترًا',
+        'هكتار', 'آر', 'مل', 'لتر', 'لترًا', 'لترات', 'ملغ', 'غ', 'كغ', 'طن', 'غرام', 'غرامًا', 'كيلوغرام', 'كيلوغرامًا',
+        'ث', 'ثانية', 'ثوانٍ', 'ثوان', 'دقيقة', 'دقائق', 'ساعة', 'ساعات', 'يوم', 'يومًا', 'أيام', 'أسبوع', 'أسابيع', 'شهر', 'شهرًا',
+        'أشهر', 'سنة', 'سنوات', 'عامًا', 'أعوام', 'يورو', 'سنت', 'درجة', 'درجات', 'نيوتن', 'جول', 'واط', 'كيلوواط ساعة', 'فولت',
+        'وحدة مساحة', 'وحدات مساحة', 'وحدة مربعة', 'وحدات مربعة', 'وحدة طول', 'وحدات طول', 'وحدة', 'وحدات', 'مرة', 'مرات']
+        .sort((a, b) => b.length - a.length).map(u => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    // a unit, with ² ³ and a second unit after a slash (غ/سم³، م/ث²، نيوتن/م), never the start of a longer word («مرّة» ≠ م)
+    const UNIT = '(?:' + UNIT_W + ')[²³]?(?:/(?:' + UNIT_W + ')[²³]?)?(?![\\u0620-\\u065F\\u066E-\\u06D3\\u06D5-\\u06FF\\u0750-\\u077F²³/])';
+    const UNIT_AFTER = new RegExp('^[ \\u00a0](' + UNIT + ')');
+    // a calculation as plain text with the unit after it (isolate): CALC and a unit after a space or a no-break space
+    const CALC_U = new RegExp(CALC.source + '(?:([ \\u00a0]?)(' + UNIT + '))?', 'g');
+    const TEX_REL = /=|<|>|≈|≤|≥|\\approx(?![A-Za-z])|\\[lg]eq?(?![A-Za-z])|\\neq?(?![A-Za-z])/;
+    const TEX_END = /\d\}*(?:\s|\\[,;:!]|~)*$/;
+    function units(s, line) {
+        if (!/\$/.test(s) || !AR_LETTER.test(s)) return s;
+        // the formulas paired from the left, as KaTeX pairs them; display formulas and the isolates already written stay
+        const p = s.split(/(\$\$[\s\S]*?\$\$|\u2066[^\u2069]*\u2069|\$[^$]*\$)/);
+        for (let i = 1; i < p.length; i += 2) {
+            if (p[i][0] !== '$' || p[i][1] === '$') continue;
+            const u = UNIT_AFTER.exec(p[i + 1]), tex = p[i].slice(1, -1);
+            if (!u || !TEX_REL.test(tex) || !TEX_END.test(tex)) continue;
+            // a widget line that starts with the formula keeps its right-to-left direction (unicode-bidi: plaintext skips
+            // the isolate when it looks for the first strong letter)
+            const rlm = line && lastStrong(lineText(p.slice(0, i).join(''))) === null ? '\u200f' : '';
+            // a one-letter word written onto the formula («و$h = 5$ سم») would touch the unit now and read as one word
+            // («وسم»): a no-break space between them
+            if (/(?:^|[^\u0620-\u065F\u066E-\u06D3\u06D5-\u06FF\u0750-\u077F])[وفبلك]$/.test(p[i - 1])) p[i - 1] += '\u00a0';
+            p[i] = rlm + '\u2066' + p[i] + '\u00a0' + u[1] + '\u2069';
+            p[i + 1] = p[i + 1].slice(u[0].length);
+        }
+        return p.join('');
+    }
+    // the text of the current line before a place in a widget string: from the last tag of a new line on, without TeX
+    function lineText(s) {
+        const bits = s.split(/(<[^>]*>|\u0001\d+\u0002)/);
+        let t = '';
+        for (let i = bits.length - 1; i >= 0; i--) {
+            if (i % 2) {
+                const tag = bits[i][0] === '\u0001' ? (PARKED && PARKED[+bits[i].slice(1, -1)]) || '' : bits[i];
+                if (BLOCK.test(tag)) break;
+                continue;
+            }
+            t = bits[i] + t;
+        }
+        return t.replace(/\$[^$]*\$/g, ' ').replace(/\u2066[^\u2069]*\u2069/g, ' ').replace(/\u0003\d+\u0004/g, '\u0628');
+    }
     // the strong direction of the text before node n in its block (TeX not rendered yet: $…$ is neutral, a formula)
     function before(n) {
         const blk = n.parentElement.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, figcaption, caption, summary, label, text, div') || n.parentElement;
