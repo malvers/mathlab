@@ -361,6 +361,38 @@ Words of the 人教版 初中 books where they exist; new module js/buch-zh/gy8.
 
 Notation: division in terms and in the arithmetic of the pages is ÷ / `\div` (not the colon); the widgets' colon by the zh0 rules of gy8.js. Solution sets: 解集为 $\{3\}$, empty set $\varnothing$. Coin letters Z (正面) / F (反面) as in mathegy11lk. `&lt;`/`&gt;` inside formulas written `\lt`/`\gt` (notation.py treats the entity's semicolon as a set separator, see the report).
 
+### Oberschule 8 (zh-17, mathe8-zh)
+
+Words of the 人教版 初中 books where they exist; new module js/buch-zh/os8.js; gy6.js and gy7.js came with the keys of the
+branches that wrote them (zh-rest-a, zh-rest-d), the mathe8 keys are zh-17 blocks in them.
+
+| German | Chinese | note |
+|---|---|---|
+| Oberschule · Realschulbildungsgang (start page, footers) | Oberschule（中间学校）· 实科方向 | as zh-rest-d's mathe7-zh |
+| Wahlpflichtbereich | 限定选修领域 | |
+| Tarif · Grundgebühr / Grundpreis · Arbeitspreis | 套餐 · 基本费 · 电量电价 (Strom), 单价 (general) | |
+| Abschlag · Nachzahlung · Guthaben | 预付款 · 补缴 · 退款 | |
+| Kaltmiete · Nebenkosten · Warmmiete | 基本租金 · 附加费 · 总租金 | |
+| Mehrwertsteuer · brutto / netto | 增值税 · 含税价 / 不含税价 | |
+| Rabatt · Skonto · Ratenkauf · Anzahlung | 折扣 · 现金折扣 · 分期付款 · 首付款 | |
+| Zinsen · Zinseszins | 利息 · 复利 (单利 for simple interest) | |
+| Verschnitt · aufrunden | 损耗 · 向上取整 | |
+| Laminat | 复合地板 | as the raumos8 rule |
+| Passante · Tangente · Sekante · Sehne | 与圆相离的直线（相离）· 切线 · 割线 · 弦 | 'Passante' as zh-rest-d's gy7.js |
+| Satz des Thales · Thaleskreis · Umkehrung | 泰勒斯定理 · 泰勒斯圆 · 逆定理 | as zh-rest-d's mathegy7-zh |
+| Kreiszahl · Umfang · Kreisring | 圆周率 · 周长 · 圆环 | letters u, A kept with a note (中国教材写作 C, S) |
+| Kreiszylinder · Hohlzylinder · Mantel(fläche) · Oberfläche | 圆柱 · 空心圆柱 · 侧面（积）· 表面积 | A_G, A_M, O kept |
+| Kongruenzsätze sss / sws / wsw / SsW / www | SSS / SAS / ASA / SSA（大边对角）/ AAA | as zh-rest-a's mathegy6-zh |
+| Maßstab | 比例尺 | ratios keep the colon (1 : 25 000), divisions are ÷ |
+| Zählprinzip · Fakultät · Anordnung | 分步乘法计数原理 · 阶乘 · 排列 | |
+| Galtonbrett | 高尔顿板 | paths written 左左右 …, coin sequences 正正反 … (no letters) |
+| Kettenblatt · Ritzel · Übersetzung(sverhältnis) · Trittfrequenz | 牙盘 · 飞轮 · 传动比 · 踏频 | Kurbelumdrehung 曲柄转一圈 |
+| Zoll | 英寸 | |
+| Laufmaschine (Drais) · Hochrad | 滑行车 · 高轮自行车 | |
+
+Notation as mathegy8-zh. js/buch-zh/finanz.js turns "21,90 €" into "21.90 €" before the os8 rules: rules on euro amounts
+in plain text accept both (`21[,.]90`).
+
 #### Open questions for the native speaker (zh-rest-c)
 
 1. Gymnasium: 文理中学 (grade 8 book) vs 文理高中 (LK book) — one word for all books?
@@ -369,3 +401,6 @@ Notation: division in terms and in the arithmetic of the pages is ÷ / `\div` (n
 4. 斜率 for Anstieg already in grade 8 (人教 初中 only says k); keeping m, n instead of k, b.
 5. The German letter Z for the centre of zentrische Streckung kept (Chinese books use O).
 6. Widget label 式子 (shared key of exponential.js) vs 代数式 in the grade-8 page text.
+7. Oberschule: 中间学校 as the explanation (zh-rest-d) — or 中学 / 实科中学?
+8. Passante: 与圆相离的直线 in the text, 相离 on the widget button — is a short noun wanted?
+9. Laminat 复合地板 or 强化地板; Kaltmiete / Warmmiete 基本租金 / 总租金 — the usual words in a Chinese flat advert?
