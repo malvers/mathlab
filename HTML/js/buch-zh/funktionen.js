@@ -117,6 +117,10 @@ window.BuchZH && BuchZH.add('funktionen', {
         '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$，不变号', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$，变号',
         'senkrecht $x = 0$, waagerecht $y = 0$': '竖直 $x = 0$，水平 $y = 0$',
         // book zh-8 mathegy12-zh: its widget words are already in the blocks above
+        // book zh-13 mathegy9-zh:
+        // extremwert (lb1-4): Zielgröße = 目标量, Nebenbedingung = 约束条件, Gehege = 围栏; axis labels as elsewhere ("x in m" → x/m)
+        'Aufgabe': '问题', 'Seite $x$': '边长 $x$', 'Flächeninhalt in Abhängigkeit von x': '面积随 x 的变化', 'MAUER': '墙',
+        'A in m²': 'A/m²', 'A in cm²': 'A/cm²', 'x in m': 'x/m', 'x in cm': 'x/cm',
     },
     phrase: [
         // zh0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -196,6 +200,19 @@ window.BuchZH && BuchZH.add('funktionen', {
         ['$ für $', '$，$'],
         // ganzrational: the aria-label inside the button string (check.mjs reads it as a piece)
         ['aria-label="Vielfachheit größer"', 'aria-label="重数加 1"'], ['aria-label="Vielfachheit kleiner"', 'aria-label="重数减 1"'],
+        // book zh-13 mathegy9-zh:
+        // extremwert (lb1-4); the sentences ending in "$." also with "。" (the rule "$.</p>" of vektoren, where that module is loaded)
+        ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', '靠墙用 40 m 篱笆围成的矩形围栏'], ['Rechteck mit festem Umfang 24 cm', '周长固定为 24 cm 的矩形'],
+        ['Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.', '目标量 $A = x \\cdot (40 - 2x)$，约束条件：篱笆长 $x + (40 - 2x) + x = 40$。'],
+        ['Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.', '目标量 $A = x \\cdot y$，约束条件 $2x + 2y = 24$，所以 $y = 12 - x$。'],
+        ['Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$。', '目标量 $A = x \\cdot y$，约束条件 $2x + 2y = 24$，所以 $y = 12 - x$。'],
+        ['Jetzt: $A(', '当前：$A('], ['Scheitelpunktform: $A(x) = ', '顶点式：$A(x) = '],
+        ['Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.', '最大值：$x = 10\\,\\text{m}$，宽 $20\\,\\text{m}$，$A = 200\\,\\text{m}^2$。'],
+        ['Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$。', '最大值：$x = 10\\,\\text{m}$，宽 $20\\,\\text{m}$，$A = 200\\,\\text{m}^2$。'],
+        ['Such die größte Fläche. Sie liegt am Scheitel der Parabel.', '找出最大的面积。它在抛物线的顶点处。'],
+        ['Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.', '最大值：边长为 $6\\,\\text{cm}$ 的正方形，$A = 36\\,\\text{cm}^2$。'],
+        ['Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$。', '最大值：边长为 $6\\,\\text{cm}$ 的正方形，$A = 36\\,\\text{cm}^2$。'],
+        ['Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?', '周长为 $24\\,\\text{cm}$ 的矩形中，哪个面积最大？'],
     ],
     rule: [
         // zh0: notation of the module, for every book

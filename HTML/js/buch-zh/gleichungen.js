@@ -21,6 +21,7 @@ window.BuchZH && BuchZH.add('gleichungen', {
         'Zahlenstrahl mit der Lösungsmenge': '数轴上的解集', 'wahr': '成立', 'falsch': '不成立', 'Probe': '检验',
         // ungleichung: class names that check.mjs takes for text (identity)
         'b-out ug-steps': 'b-out ug-steps', 'b-svgbox ug-line': 'b-svgbox ug-line',
+        // book zh-13 mathegy9-zh: its widget words are already in the blocks above
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
