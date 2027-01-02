@@ -72,7 +72,7 @@ window.BuchZH && BuchZH.add('gy11lk-vek', {
         ['Ein Widerspruch: <b>$g$ ist parallel zu $E$</b> und hat keinen Punkt mit ihr gemeinsam.', '矛盾：<b>$g$ 与 $E$ 平行</b>，与它没有公共点。'],
         [')$</b>.', ')$</b>。'],
         // (the pieces below are for check.mjs; in the page the rules below have already turned these sentences)
-        ['Die Zeilen mit ', '把各行分别乘以 '], [' multiplizieren und addieren. Dann fallen die Parameter weg: $r$-Glieder $', ' 再相加。这样参数就消去了：含 $r$ 的项 $'],
+        ['Die Zeilen mit ', '把各行分别乘以 '], [' und ', ' 和 '], [' multiplizieren und addieren. Dann fallen die Parameter weg: $r$-Glieder $', ' 再相加。这样参数就消去了：含 $r$ 的项 $'],
         ['$. Einsetzen von $Q(', '$。代入 $Q('], ['In der Parameterform gehört $Q$ zu $r = ', '在参数式中，$Q$ 对应于 $r = '], ['$ und $s = ', '$ 和 $s = '],
         ['$ in $', '$ 代入 $'], ['$ einsetzen: $', '$：$'], ['Genau eine Lösung $t = ', '恰好有一个解 $t = '], ['$: <b>Durchstoßpunkt $S(', '$：<b>交点 $S('],
     ],
