@@ -173,6 +173,8 @@ window.BuchZH && BuchZH.add('vektoren', {
         ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi = ', '直线与平面所成的角与它互余（两角之和为 $90^\\circ$）：$\\sin\\varphi = '],
         ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$。', '。数量积为 $0$：$g$ 与 $E$ 平行或在 $E$ 内。'],
         ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$。', '。$\\vec{u}$ 是 $\\vec{n}$ 的倍数：$g$ 垂直于 $E$。'],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '。数量积为 $0$：$g$ 与 $E$ 平行或在 $E$ 内。'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '。$\\vec{u}$ 是 $\\vec{n}$ 的倍数：$g$ 垂直于 $E$。'],
         ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '。黄色虚线：$g$ 在平面内的投影。'],
         ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', '法向量平行：两个平面平行或重合。'],
         ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', '白色：交线 $s$，方向向量为 $\\vec{n}_1 \\times \\vec{n}_2 = '],
