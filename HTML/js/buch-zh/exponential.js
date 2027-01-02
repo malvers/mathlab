@@ -136,6 +136,10 @@ window.BuchZH && BuchZH.add('exponential', {
         ['Skizziere ohne Taschenrechner:', '不用计算器画出草图：'],
         ['Jetzt die Punkte glatt verbinden und die Asymptoten beachten. So sieht der Graph aus.', '现在把这些点光滑地连起来，注意渐近线。图象就是这样的。'],
         [')$ und $(', ')$ 和 $('],
+        // book zh-20 mathegy10-zh:
+        // logfunktion, expanwendung: the source fragments of the two rules of zh-24 (check.mjs reads them piecewise)
+        [' · Gespiegelt an $y = x$ wird daraus die Exponentialfunktion $y = ', ' · 关于 $y = x$ 作对称，就得到指数函数 $y = '],
+        [' übrig', ' 剩余'],
     ],
     rule: [
         // book zh-24 pruefung-zh (Abitur: start page, abi-*):
