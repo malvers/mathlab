@@ -408,6 +408,9 @@ window.BuchZH && BuchZH.add('gy6', {
         // mengen6, dreisatz6: a German decimal comma in a label or a cell ("0,5", "7,50 €") → decimal point
         [/>(\d+),(\d+)( €)?</g, '>$1.$2$3<'],
         // primfaktor6: "Faktorbaum von 360" → "360 的因数树"
+        // sieb6: the legend "von 2, von 3, … ." with the enumeration comma and a full stop; primfaktor6: the full stop after the fraction
+        [/(<\/span>), (?=<span)/g, '$1、'], [/(<\/span>)\.<\/p>/g, '$1。</p>'],
+        [/(Damit kürzt man: \$[^$]*\$)\./g, '$1。'],
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
     ]
 });
