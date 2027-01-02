@@ -26,7 +26,10 @@
     width: 100%;
     box-sizing: border-box;
     border-radius: 10px !important;
-    padding: 12px 50px 12px 55px !important;
+    /* logical sides: the icon's room at the start, the clear button's at the end - a right-to-left hub (Arabic, Dari)
+       mirrors them by itself */
+    padding-block: 12px !important;
+    padding-inline: 55px 50px !important;
     background: rgba(8, 18, 40, 0.72) !important;
     /* grey frame like the hub tiles (Doc, 26.08.2026) — no cyan glow */
     border: var(--hub-tile-border, 1px solid #33333b) !important;
@@ -55,7 +58,7 @@
 
 #search-mount .search-icon {
     position: absolute;
-    left: 20px;
+    inset-inline-start: 20px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 1.4rem;
@@ -72,7 +75,7 @@
 
 #search-mount .clear-search-btn {
     position: absolute;
-    right: 15px;
+    inset-inline-end: 15px;
     top: 50%;
     transform: translateY(-50%);
     background: rgba(255, 255, 255, 0.05);
@@ -209,8 +212,8 @@ body.cyber-hub > .search-scan-row.search-drop-open {
     /* The input only takes part of the row on a phone — the hit list may use
        the full width so the terms stay readable. */
     #search-mount .search-drop {
-        left: 0;
-        right: auto;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
         width: calc(100vw - 24px);
         max-width: calc(100vw - 24px);
     }

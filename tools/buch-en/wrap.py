@@ -33,6 +33,9 @@ attribute and <bdi> are free in the translation (the skeleton compare leaves the
 HTML/buch/<book>-ar/ with <html lang="ar" dir="rtl">, js/buch-ar.css right after js/buch.css, js/buch-ar.js and
 js/buch-ar/<module>.js, header and title in Arabic; numbers keep 0-9 and the decimal comma as in German (the font shows
 Arabic-Indic digits). A dir attribute and <bdi> are free in the translation, as for Dari.
+--lang zh (package ZH0, 20.12.2026): the same for a Chinese edition (Mainland China, simplified characters) -
+HTML/buch/<book>-zh/ with <html lang="zh-CN">, js/buch-zh.js and js/buch-zh/<module>.js, header and title in Chinese;
+numbers with a decimal point (as Swahili), so the skeleton compare reads a decimal comma and a point in data-ans alike.
 """
 import sys, os, re, json, subprocess, html.parser, difflib
 
@@ -43,7 +46,9 @@ out_dir = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
 if out_dir: args.remove(out_dir)
 LANG = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else 'en'
 if '--lang' in sys.argv: args.remove(LANG)
-assert LANG in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'), 'unknown language ' + LANG
+assert LANG in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'), 'unknown language ' + LANG
+# the lang attribute of the page: Chinese names its region, so that browsers take simplified glyphs and a Chinese voice
+HTML_LANG = {'zh': 'zh-CN'}.get(LANG, LANG)
 book, name, src = args
 name = name[:-5] if name.endswith('.html') else name
 DE_DIR = os.path.join(HTML, 'buch', book)
@@ -98,6 +103,11 @@ WORDS = {
            'title': '%s · الفصل %s · %s | Doc Alvers Mathe-Labor',
            'desc': '%s. الفصل %s من الكتاب المدرسي التفاعلي %s: شروح وأمثلة وتمارين بثلاثة مستويات واختبارات ذاتية ومختبرات للتجربة.',
            'langname': 'Arabic'},
+    # package ZH0 (20.12.2026), Mainland China: "第 3.2 章", the book title in 《》
+    'zh': {'Kapitel': '章节', 'Inhalt des Kapitels': '本章内容', 'CHAPTER': '第 %s 章 · ',
+           'title': '%s · 第 %s 章 · %s | Doc Alvers Mathe-Labor',
+           'desc': '%s。第 %s 章，互动教科书《%s》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。',
+           'langname': 'Chinese'},
 }[LANG]
 # capitals: Turkish writes i → İ and ı → I (Python's upper() knows no language)
 up = (lambda t: t.replace('i', 'İ').replace('ı', 'I').upper()) if LANG == 'tr' else (lambda t: t.upper())
@@ -130,7 +140,7 @@ if not body.lstrip().startswith('<body'):
     body = pre + '\n\n' + body.strip('\n') + '\n' + post
 
 head = de[:de.index('<body')]
-head = head.replace('<html lang="de">', '<html lang="fa-AF" dir="rtl">' if LANG == 'prs' else '<html lang="ar" dir="rtl">' if LANG == 'ar' else '<html lang="%s">' % LANG)
+head = head.replace('<html lang="de">', '<html lang="fa-AF" dir="rtl">' if LANG == 'prs' else '<html lang="ar" dir="rtl">' if LANG == 'ar' else '<html lang="%s">' % HTML_LANG)
 if LANG in ('prs', 'ar') and 'buch-%s.css' % LANG not in head:
     # the Persian (Arabic) letters and digits, and the right-to-left rules: right after the book's own sheet
     head = head.replace('<link rel="stylesheet" href="../../js/buch.css">', '<link rel="stylesheet" href="../../js/buch.css">\n    <link rel="stylesheet" href="../../js/buch-%s.css">' % LANG)
@@ -147,9 +157,22 @@ made = []
 def dictionary(m):
     mod = m.group(1)
     src_js = os.path.join(HTML, 'js', 'buch-%s.js' % mod)
-    if mod in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'druck') or not os.path.exists(src_js) or not re.search(r"^[ \t]*W\('", open(src_js, encoding='utf-8').read(), re.M):
+    if mod in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh', 'druck') or not os.path.exists(src_js) or not re.search(r"^[ \t]*W\('", open(src_js, encoding='utf-8').read(), re.M):
         return m.group(0)
     f = os.path.join(HTML, 'js', 'buch-' + LANG, mod + '.js')
+    if not os.path.exists(f) and LANG == 'zh':
+        # Chinese (ZH0): numbers with a decimal point, as in Swahili
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(
+            "/* js/buch-zh/%s.js — Chinese for the widgets of js/buch-%s.js.\n"
+            " * Loaded by the Chinese editions right after js/buch-%s.js; the engine and the shared words are in js/buch-zh.js.\n"
+            " *   word    a whole label → its Chinese\n"
+            " *   phrase  German sentence pieces exactly as the widget source writes them → Chinese\n"
+            " *   rule    word order and notation (after the number and point rules of js/buch-zh.js, before its header rules)\n"
+            " * Terms: tools/buch-zh/shuyu.md. After changing a German widget sentence: node tools/buch-en/check.mjs --lang zh\n"
+            " */\n"
+            "window.BuchZH && BuchZH.add('%s', {\n    word: {\n    },\n    phrase: [\n    ],\n    rule: []\n});\n" % (mod, mod, mod, mod))
+        made.append(f)
     if not os.path.exists(f) and LANG == 'sw':
         # Swahili (SW0): numbers as in English, a decimal point
         os.makedirs(os.path.dirname(f), exist_ok=True)

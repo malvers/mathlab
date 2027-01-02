@@ -1,6 +1,7 @@
 /**
  * CYBER-LABOR GLOBAL i18n DICTIONARY — CORE
- * Languages: DE, EN, ES, FR, IT, PT, NL, TR, UK (SW dictionaries kept, not offered since 20.12.2026 - see WITHDRAWN_LANGS)
+ * Languages: DE, EN, ES, FR, IT, PT, NL, TR, UK, PRS (Dari), AR, ZH (SW dictionaries kept, not offered since 20.12.2026 -
+ * see WITHDRAWN_LANGS)
  * The bootstrap at the end of THIS file resolves the language (URL/localStorage,
  * no dictionaries needed) and then document.writes ONLY the active language's
  * dictionary (i18n-<lang>.js) — pages do NOT list dictionary <script> tags anymore.
@@ -15,7 +16,44 @@ const CyberI18n = {
     translations: {},
 
     /** Languages offered to visitors (index flag row, mini-rail cycle in js/ui.js, ?lang=). */
-    LANGS: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],   // uk since 21.12.2026 (Doc: "Startseite ins Ukrainische übersetzen und Flagge rein")
+    LANGS: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],   // uk since 21.12.2026 (Doc: "Startseite ins Ukrainische übersetzen und Flagge rein"); prs, ar, zh since 02.01.2027 (Doc: "Ja, bitte Startseite übersetzen und in die Flaggenleiste aufnehmen")
+
+    /**
+     * The lang attribute of <html> per language code where it differs from the code: Dari has no two-letter code - the
+     * site and the book folders use the ISO 639-3 code prs, the pages say fa-AF (Persian as written in Afghanistan: what
+     * browsers, fonts, speech and screen readers understand), as the Dari books do; Chinese is the Mainland edition with
+     * simplified characters, zh-CN picks the simplified glyphs and a Chinese voice, as the Chinese books do.
+     */
+    HTML_LANG: { prs: 'fa-AF', zh: 'zh-CN' },
+
+    /** Languages written right to left. Only the hub (index.html) mirrors its page for them (see isRtl); the labs keep
+     *  their left-to-right layout - their own texts are English for these languages so far. */
+    RTL_LANGS: ['ar', 'prs'],
+
+    /** True when the active language is written right to left. */
+    isRtl: function () {
+        return this.RTL_LANGS.indexOf(this.current) >= 0;
+    },
+
+    /** Languages whose books draw 0-9 in their own shapes (Arabic-Indic ٠–٩, Persian ۰–۹) → the stylesheet with those digits. */
+    NATIVE_DIGITS: { ar: 'digits-ar.css', prs: 'digits-prs.css' },
+
+    /**
+     * The hub only, called from index.html's <head> right after this file: in Arabic and Dari the page's digits take the
+     * shapes of the books (js/digits-ar.css, js/digits-prs.css). document.write like the dictionaries below, so the first
+     * paint has them. The labs do not call it - their own texts are English for these languages so far.
+     */
+    writeNativeDigitFaces: function () {
+        try {
+            var file = this.NATIVE_DIGITS[this.current];
+            if (!file) return;
+            var me = document.querySelector('script[src*="i18n.js"]');
+            var base = me ? me.src.replace(/i18n\.js.*$/, '') : 'js/';
+            document.write('<link rel="stylesheet" id="native-digits-css" href="' + base + file + '">');
+        } catch (e) {
+            /* ignore */
+        }
+    },
 
     /**
      * Withdrawn languages → the language they fall back to. Their dictionaries stay in place, but a ?lang= or a stored
@@ -33,7 +71,7 @@ const CyberI18n = {
     applyHtmlLangAttribute: function () {
         try {
             const code = this.current || 'de';
-            const langAttr = code === 'sw' ? 'sw' : code;
+            const langAttr = this.HTML_LANG[code] || code;
             const root = document.documentElement;
             if (root && root.getAttribute('lang') !== langAttr) {
                 root.lang = langAttr;
@@ -50,7 +88,9 @@ const CyberI18n = {
         const norm = function (s) {
             if (s == null || s === '') return '';
             const t = String(s).trim().replace(/_/g, '-').toLowerCase();
-            const two = t.length >= 2 ? t.slice(0, 2) : '';
+            // the primary subtag as it is when it is one of ours (prs has three letters, zh-CN → zh), else its first two letters
+            const primary = t.split('-')[0];
+            const two = supported.includes(primary) ? primary : (primary.length >= 2 ? primary.slice(0, 2) : '');
             return withdrawn[two] || two;   // e.g. ?lang=sw or a stored sw → en
         };
         try {
@@ -191,9 +231,10 @@ const CyberI18n = {
         var src = document.currentScript && document.currentScript.src;
         var base = src ? src.replace(/i18n\.js.*$/, '') : 'js/';
         var lang = CyberI18n.current || 'de';
-        // i18n-nl.js and i18n-uk.js build on a structuredClone of the EN dictionary (see their headers) —
-        // for nl and uk the EN file must therefore load first.
-        var files = (lang === 'nl' || lang === 'uk') ? ['i18n-en.js', 'i18n-' + lang + '.js'] : ['i18n-' + lang + '.js'];
+        // i18n-nl.js, i18n-uk.js, i18n-prs.js, i18n-ar.js and i18n-zh.js build on a structuredClone of the EN dictionary
+        // (see their headers) — for these the EN file must therefore load first.
+        var onEn = ['nl', 'uk', 'prs', 'ar', 'zh'].indexOf(lang) >= 0;
+        var files = onEn ? ['i18n-en.js', 'i18n-' + lang + '.js'] : ['i18n-' + lang + '.js'];
         for (var i = 0; i < files.length; i++) {
             document.write('<script src="' + base + files[i] + '"><\/script>');
         }
@@ -201,6 +242,11 @@ const CyberI18n = {
         // stylesheet, see its header); the other languages never load it
         if (lang === 'uk') {
             document.write('<link rel="stylesheet" id="orbitron-cyrillic-css" href="' + base + 'orbitron-cyrillic.css">');
+        }
+        // Orbitron and Inter have no Arabic script: in Arabic and Dari their letters come from Vazirmatn, the face of the
+        // Arabic and Dari books (one central stylesheet, see its header); the other languages never load it
+        if (lang === 'ar' || lang === 'prs') {
+            document.write('<link rel="stylesheet" id="arabic-script-css" href="' + base + 'arabic-script.css">');
         }
     } catch (e) {
         console.warn('i18n dictionary load failed:', e);

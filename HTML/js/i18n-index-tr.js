@@ -43,8 +43,8 @@
                 neu: "Yeni",
                 buecher: "Kitaplar",
                 /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "(Neredeyse) 9 dilde {n} ders kitabı",
-                buecher_tip: "Kitaplar: Almanca, İngilizce ve İspanyolca etkileşimli ders kitaplarımız",
+                buecher_title: "(Neredeyse) 12 dilde {n} ders kitabı",
+                buecher_tip: "Kitaplar: 12 dilde etkileşimli ders kitaplarımız",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Leistungskurs",
                 school_os: "Oberschule",
@@ -99,7 +99,7 @@
                 exit: "Çıkış"
             },
             labs: {
-                "buecher": { title: "4 dilde {n} kitap", description: "Tüm etkileşimli ders kitaplarımız tek bir yerde: Saksonya müfredatına göre 5. sınıftan Abitur'a kadar matematik; Gymnasium, Oberschule, mesleki Gymnasium ve Fachoberschule için — her kitap Almanca, İngilizce, İspanyolca ve İtalyanca. Keşifler, öz değerlendirme testleri, denenecek laboratuvarlar ve basılabilir bir sürüm ile." },
+                "buecher": { title: "12 dilde {n} kitap", description: "Tüm etkileşimli ders kitaplarımız tek bir yerde: Saksonya müfredatına göre 5. sınıftan Abitur'a kadar matematik; Gymnasium, Oberschule, mesleki Gymnasium ve Fachoberschule için — her kitap Almanca, İngilizce, İspanyolca, Fransızca, İtalyanca, Portekizce, Felemenkçe, Türkçe, Ukraynaca, Darice ve Arapça; sekizi Çince de. Keşifler, öz değerlendirme testleri, denenecek laboratuvarlar ve basılabilir bir sürüm ile." },
                 "fourier": { title: "Fourier Dönüşümü", description: "Matematiğin müziği. Karmaşık şekilleri harmonik dairesel salınımlara ayrıştırın." },
                 "mandelbrot-deep": { title: "Fraktallar", description: "Mandelbrot ve Julia karmaşık düzlemi ortaya koyuyor: GPU parça gölgelendirici yinelemesi aracılığıyla z↦z²+c'nin kaçış zamanı dinamikleri; Fraktal sınır boyunca uyarlanabilir yineleme derinliği ile c'nin parametrik keşfi." },
                 "atomorbitale": { title: "Atomik Orbitaller", description: "3 boyutlu küresel harmonikler Y_ℓ^m: olasılık bulutları ve kuantum sayıları." },

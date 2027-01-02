@@ -1169,9 +1169,16 @@
         window.resolveIntroDramaturgieLang = function () {
             var SUPPORTED = { de: 1, en: 1, es: 1, fr: 1, it: 1, pt: 1, nl: 1, tr: 1, uk: 1 };
             var WITHDRAWN = { sw: 'en' };
+            // site languages without an intro of their own yet (Dari, Arabic, Chinese since 02.01.2027) play the English one,
+            // but stay the site's language (nothing stored below)
+            var NO_INTRO = { prs: 'en', ar: 'en', zh: 'en' };
+            function primaryOf(tag) {
+                return String(tag || '').trim().replace(/_/g, '-').toLowerCase().split('-')[0];
+            }
             function normalize(tag) {
                 if (!tag) return '';
                 var s = String(tag).trim().replace(/_/g, '-').toLowerCase();
+                if (NO_INTRO[primaryOf(s)]) return NO_INTRO[primaryOf(s)];   // prs has three letters
                 var two = s.slice(0, 2);
                 if (WITHDRAWN[two]) two = WITHDRAWN[two];
                 return SUPPORTED[two] ? two : '';
@@ -1180,7 +1187,7 @@
                 var qRaw = new URLSearchParams(location.search).get('lang');
                 var fromQ = normalize(qRaw);
                 if (fromQ) {
-                    try {
+                    if (!NO_INTRO[primaryOf(qRaw)]) try {
                         localStorage.setItem('cyber-lab-lang', fromQ);
                     } catch (e) {}
                     return fromQ;

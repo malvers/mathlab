@@ -27,6 +27,11 @@
     <link rel="stylesheet" href="fonts/inter.css">
     <script src="js/i18n.js"></script>
     <script src="js/i18n-index.js"></script>
+    <script>
+        // Arabic and Dari: the hub reads right to left, its digits in the shapes of the books (js/i18n.js)
+        CyberI18n.writeNativeDigitFaces();
+        if (CyberI18n.isRtl()) document.documentElement.dir = 'rtl';
+    </script>
     <script src="js/apple-emoji.js"></script>
     <script>
         function setLanguage(lang) {
@@ -1948,6 +1953,18 @@
             }
         }
 
+        /* Arabic and Dari: the hub reads right to left (<html dir="rtl">, CyberI18n.isRtl in js/i18n.js, Doc 02.01.2027). Grids,
+           flex rows and text mirror by themselves, the search box uses logical sides (js/labor-scan-search.css); the flag row
+           stays left to right (dir="ltr" on it). By hand: Arabic script is joined - letter-spacing only widens its word gaps
+           or, in older engines, tears its letters apart - so none outside the Latin masthead and its author line (as the Arabic and Dari books,
+           js/buch-ar.css); the back arrow points the way back, to the right. */
+        html[dir="rtl"] body.cyber-hub :not(#header-title, #header-title *, #header-author, #header-author *) {
+            letter-spacing: 0 !important;
+        }
+        html[dir="rtl"] #view-btn-back svg {
+            transform: scaleX(-1);
+        }
+
         /* Phones and tablets: below ~900px the centred flag bar ran into the round buttons at the top (A, music, clock,
            QR, mail, fullscreen) and its flags got tiny (Doc, 21.12.2026: "mach die Flaggen auf dem Smartphone sichtbar").
            Here the flags get their own full-width row right under the buttons: one centred line, each flag a 40px-high
@@ -2122,8 +2139,10 @@
         </div>
     </div>
 
-    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space. No Kenyan flag: Swahili is not offered for now (Doc, 20.12.2026) -->
-    <div class="index-lang-switcher" role="toolbar" aria-label="Sprache / Language">
+    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space. No Kenyan flag: Swahili is not offered for now (Doc, 20.12.2026).
+         Dari, Arabic, Chinese since 02.01.2027 (Doc: "Ja, bitte Startseite übersetzen und in die Flaggenleiste aufnehmen"), in the
+         order of the book editions; always left to right, also on a right-to-left page -->
+    <div class="index-lang-switcher" role="toolbar" aria-label="Sprache / Language" dir="ltr">
         <span role="button" tabindex="0" data-lang="de" onclick="setLanguage('de')" class="lang-flag" title="Deutsch">🇩🇪</span>
         <span role="button" tabindex="0" data-lang="es" onclick="setLanguage('es')" class="lang-flag" title="Español">🇪🇸</span>
         <span role="button" tabindex="0" data-lang="en" onclick="setLanguage('en')" class="lang-flag" title="English">🇬🇧</span>
@@ -2133,6 +2152,10 @@
         <span role="button" tabindex="0" data-lang="nl" onclick="setLanguage('nl')" class="lang-flag" title="Nederlands">🇳🇱</span>
         <span role="button" tabindex="0" data-lang="tr" onclick="setLanguage('tr')" class="lang-flag" title="Türkçe">🇹🇷</span>
         <span role="button" tabindex="0" data-lang="uk" onclick="setLanguage('uk')" class="lang-flag" title="Українська">🇺🇦</span>
+        <!-- Dari and Arabic: a word badge instead of a flag (CyberUI.CYBER_LANG_BADGES, .lang-badge in js/branding.styles.extracted.css) -->
+        <span role="button" tabindex="0" data-lang="prs" onclick="setLanguage('prs')" class="lang-flag" title="دری" aria-label="دری"><span class="lang-badge lang-badge--prs" lang="fa-AF" dir="rtl" aria-hidden="true">دری</span></span>
+        <span role="button" tabindex="0" data-lang="ar" onclick="setLanguage('ar')" class="lang-flag" title="العربية" aria-label="العربية"><span class="lang-badge lang-badge--ar" lang="ar" dir="rtl" aria-hidden="true">ع</span></span>
+        <span role="button" tabindex="0" data-lang="zh" onclick="setLanguage('zh')" class="lang-flag" title="中文" aria-label="中文" lang="zh-CN">🇨🇳</span>
     </div>
 
     <!-- Top Action Buttons -->
@@ -2791,35 +2814,38 @@
            (German without a suffix). Add the language here when an edition goes live.
            The Swahili editions of BGY 11 - 13 and LK (buch/<book>-sw/) stay online under their URLs but are no longer offered
            (Doc, 20.12.2026: "Swahili lassen wir erstmal weg ... die kenianische Flagge oben raus, überall") - put 'sw' back
-           here, in the flag row above and in js/i18n.js to offer them again. */
+           here, in the flag row above and in js/i18n.js to offer them again.
+           The Chinese editions ('zh', Doc 01.01.2027: "der chinesische Pilot darf live gehen") are listed; since 02.01.2027 the
+           site speaks Dari ('prs'), Arabic ('ar') and Chinese ('zh') too (flag row above), and all 24 books have a Dari and an
+           Arabic edition. */
         const BOOK_LANGS = {
-            mathe11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe13: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathefos11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathefos12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathe10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy11lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            mathegy12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],
-            pruefung: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']
+            mathe11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathe12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathe13: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathefos11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathefos12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'],
+            mathe5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathe6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathe7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathe8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathe9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathe10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy6: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy7: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy8: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy9: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy10: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy11lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            mathegy12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'],
+            pruefung: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh']
         };
         const BOOK_SOON = { de: 'kommt noch', en: 'coming soon', es: 'próximamente', fr: 'bientôt', it: 'in arrivo',
-            pt: 'em breve', nl: 'binnenkort', sw: 'inakuja', tr: 'yakında', uk: 'незабаром' };
+            pt: 'em breve', nl: 'binnenkort', sw: 'inakuja', tr: 'yakında', uk: 'незабаром', prs: 'به‌زودی', ar: 'قريبًا', zh: '即将推出' };
 
         /* In the books view a book card shows ONE cover, the edition in the language of the flag chosen above, and opens it; a
            book without that edition shows its German cover grey with "kommt noch" and opens the English edition, else the German
@@ -2962,15 +2988,20 @@
             /** Route `university` / `uni` → category token `uni` in labs-config (High-End-Labs). */
             const categoryToken = (filter === 'university' || filter === 'uni') ? 'uni' : filter;
 
+            // "GRADE 5"; a language with another word order gives index.ui.grade_fmt ("{n} 年级")
+            const gradeViewTitle = (n) => {
+                const fmt = CyberI18n.getOr('index.ui.grade_fmt', '');
+                return fmt ? fmt.replace('{n}', n) : CyberI18n.getOr('index.ui.grade_title', 'GRADE') + ' ' + n;
+            };
             const titles = {
-                'grade5': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 5',
-                'grade6': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 6',
-                'grade7': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 7',
-                'grade8': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 8',
-                'grade9': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 9',
-                'grade10': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 10',
-                'grade11': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 11',
-                'grade12': (CyberI18n.getOr('index.ui.grade_title', 'GRADE')) + ' 12',
+                'grade5': gradeViewTitle(5),
+                'grade6': gradeViewTitle(6),
+                'grade7': gradeViewTitle(7),
+                'grade8': gradeViewTitle(8),
+                'grade9': gradeViewTitle(9),
+                'grade10': gradeViewTitle(10),
+                'grade11': gradeViewTitle(11),
+                'grade12': gradeViewTitle(12),
                 'fun': CyberI18n.get('index.ui.fun'),
                 'games': CyberI18n.get('index.ui.games'),
                 'lgs': CyberI18n.get('index.ui.lgs'),
@@ -2986,8 +3017,8 @@
                 'sonst': CyberI18n.getOr('index.ui.sonst', 'Sonst noch …'),
                 'neu': CyberI18n.getOr('index.ui.neu_view_title', 'Die neuen Werkzeuge'),
                 'touren': CyberI18n.getOr('index.ui.touren', 'Touren'),
-                /* "24 LEHRBÜCHER IN (FAST) 9 SPRACHEN" in the active language, n = number of book cards (Doc, 11.11.2026) */
-                'buecher': CyberI18n.getOr('index.ui.buecher_title', '{n} Lehrbücher in (fast) 9 Sprachen').replace('{n}', countLabsInCategory('buecher')),
+                /* "24 LEHRBÜCHER IN (FAST) 12 SPRACHEN" in the active language, n = number of book cards (Doc, 11.11.2026) */
+                'buecher': CyberI18n.getOr('index.ui.buecher_title', '{n} Lehrbücher in (fast) 12 Sprachen').replace('{n}', countLabsInCategory('buecher')),
                 'fraktale': CyberI18n.get('index.ui.fraktale'),
                 'uni': CyberI18n.get('index.ui.university'),
                 'university': CyberI18n.get('index.ui.university')
@@ -3168,6 +3199,18 @@
         }
         */
 
+        /* "12 Labs" on a grade tile in the words of a language that gives index.ui.grade_lab_count (Arabic, Dari, Chinese since
+           02.01.2027): a template "{n} …" or its plural forms, picked by Intl.PluralRules (Arabic has six); '' without the key */
+        function labCountText(n) {
+            const v = CyberI18n.get('index.ui.grade_lab_count');
+            if (v && typeof v === 'object') {
+                let cat = 'other';
+                try { cat = new Intl.PluralRules(document.documentElement.lang).select(n); } catch (e) { /* keep other */ }
+                return (v[cat] || v.other || '{n}').replace('{n}', n);
+            }
+            return typeof v === 'string' && v !== 'index.ui.grade_lab_count' ? v.replace('{n}', n) : '';
+        }
+
         function updateJahrgangLabCounts() {
             const grid = document.getElementById('jahrgang-grid');
             if (!grid) return;
@@ -3180,8 +3223,8 @@
                     el.className = 'jahrgang-portal-tile__lab-count';
                     tile.appendChild(el);
                 }
-                el.textContent = `${n} Labs`;
-                const laborePhrase = n === 1 ? '1 Labor' : `${n} Labore`;
+                el.textContent = labCountText(n) || `${n} Labs`;
+                const laborePhrase = labCountText(n) || (n === 1 ? '1 Labor' : `${n} Labore`);
                 const baseAria = tile.getAttribute('aria-label') || '';
                 const prefix = token === 'uni' ? 'Universität' : baseAria.replace(/,.*$/, '');
                 tile.setAttribute('aria-label', `${prefix}, ${laborePhrase}`);

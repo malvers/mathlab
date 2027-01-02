@@ -46,6 +46,10 @@
 //        node tools/buch-en/check.mjs --lang ar [book-ar …]   the same for the Arabic editions (package AR0, 31.12.2026:
 //                                                     HTML/buch/*-ar/ with <html lang="ar" dir="rtl">, js/buch-ar.js,
 //                                                     js/buch-ar/<module>.js, tools/buch-ar/known.json); as prs
+//        node tools/buch-en/check.mjs --lang zh [book-zh …]   the same for the Chinese editions (package ZH0, 20.12.2026:
+//                                                     HTML/buch/*-zh/ with <html lang="zh-CN">, js/buch-zh.js,
+//                                                     js/buch-zh/<module>.js, tools/buch-zh/known.json; no word list,
+//                                                     a Latin word is German unless a Chinese dictionary has it)
 import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
@@ -55,10 +59,11 @@ const ROOT = process.env.BUCH_EN_ROOT ? path.resolve(process.env.BUCH_EN_ROOT) +
 const args = process.argv.slice(2);
 // the language of the editions: en (default) or es (package ES0, 12.10.2026)
 const LANG = args.includes('--lang') ? args.splice(args.indexOf('--lang'), 2)[1] : 'en';
-if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
-const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', uk: 'Ukrainian', prs: 'Dari', ar: 'Arabic' }[LANG];
-// the lang attribute of the pages: Dari has no two-letter code, its pages say fa-AF (Persian as spoken in Afghanistan)
-const HTML_LANG = LANG === 'prs' ? 'fa-AF' : LANG;
+if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
+const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', uk: 'Ukrainian', prs: 'Dari', ar: 'Arabic', zh: 'Chinese' }[LANG];
+// the lang attribute of the pages: Dari has no two-letter code, its pages say fa-AF (Persian as spoken in Afghanistan);
+// Chinese names its region: zh-CN
+const HTML_LANG = LANG === 'prs' ? 'fa-AF' : LANG === 'zh' ? 'zh-CN' : LANG;
 const KNOWN = new URL(LANG === 'en' ? 'known.json' : '../buch-' + LANG + '/known.json', import.meta.url).pathname;
 const accept = args.includes('--accept');
 const books = args.filter(a => !a.startsWith('--'));
@@ -83,7 +88,7 @@ function attrs(src) {
 }
 const MODULE = /<script src="\.\.\/\.\.\/js\/buch-([a-z0-9-]+)\.js"><\/script>/g;
 const DICT = new RegExp('<script src="\\.\\./\\.\\./js/buch-' + LANG + '/([a-z0-9-]+)\\.js"></script>', 'g');
-const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'druck']);
+const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh', 'druck']);
 
 // the widgets of every module: W('name', …) up to its closing bracket; everything outside them are the helpers
 const modules = {};
@@ -178,7 +183,7 @@ function engine(dicts) {
         if (fs.existsSync(f)) vm.runInContext(read(f), ctx, { filename: 'buch-' + LANG + '/' + d + '.js' });
     }
     return (engines[key] = LANG === 'en' ? ctx.BuchEN : LANG === 'it' ? ctx.BuchIT : LANG === 'fr' ? ctx.BuchFR : LANG === 'sw' ? ctx.BuchSW :
-        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'uk' ? ctx.BuchUK : LANG === 'prs' ? ctx.BuchPRS : LANG === 'ar' ? ctx.BuchAR : ctx.BuchES);
+        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'uk' ? ctx.BuchUK : LANG === 'prs' ? ctx.BuchPRS : LANG === 'ar' ? ctx.BuchAR : LANG === 'zh' ? ctx.BuchZH : ctx.BuchES);
 }
 
 // what counts as German: umlauts, frequent small words, typical words of the widgets - outside of tags and maths
@@ -209,7 +214,7 @@ const visible = s => s.replace(/<[^>]*>/g, t => ' ' + [...t.matchAll(/\s(?:title
 // Spanish: the words of /usr/share/dict/spanish if there is one; else none, and only the Spanish dictionaries count
 // Italian the same with /usr/share/dict/italian, French with /usr/share/dict/french
 const WORDLIST = LANG === 'en' ? '/usr/share/dict/words' : LANG === 'it' ? '/usr/share/dict/italian' : LANG === 'fr' ? '/usr/share/dict/french' : LANG === 'sw' ? '/usr/share/dict/swahili' :
-    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : LANG === 'uk' ? '/usr/share/dict/ukrainian' : '/usr/share/dict/spanish';
+    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : LANG === 'uk' ? '/usr/share/dict/ukrainian' : LANG === 'zh' ? '/usr/share/dict/chinese' : '/usr/share/dict/spanish';
 const ENGLISH = fs.existsSync(WORDLIST) ? new Set(read(WORDLIST).toLowerCase().split('\n')) : LANG === 'en' ? null : new Set();
 const SAFE = new Set('orbitron raleway rgba hsla svg viewbox katex px em rem nbsp xmidymid pagerank anscombe dresden gauss jordan monty hall use strict'.split(' '));
 function englishWords(B) {

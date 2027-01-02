@@ -42,9 +42,10 @@
                 hot_stuff: "Hot stuff",
                 neu: "New",
                 buecher: "Books",
-                /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "{n} textbooks in (almost) 9 languages",
-                buecher_tip: "Books: our interactive textbooks in German, English and Spanish",
+                /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digits, "(fast)" - not every book in every language yet);
+                    12 languages since 02.01.2027: all 24 books in 11 of them, 8 in Chinese */
+                buecher_title: "{n} textbooks in (almost) 12 languages",
+                buecher_tip: "Books: our interactive textbooks in 12 languages",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Advanced Course",
                 school_os: "Oberschule",
@@ -123,7 +124,7 @@
                 exit: "Exit"
             },
             labs: {
-                "buecher": { title: "{n} books in 5 languages", description: "All our interactive textbooks in one place: mathematics from grade 5 to the Abitur, following the Saxon curriculum, for Gymnasium, Oberschule, vocational Gymnasium and Fachoberschule — every book in German, English, Spanish, Italian and French. With explorations, self-tests, labs to try out and a print edition." },
+                "buecher": { title: "{n} books in 12 languages", description: "All our interactive textbooks in one place: mathematics from grade 5 to the Abitur, following the Saxon curriculum, for Gymnasium, Oberschule, vocational Gymnasium and Fachoberschule — every book in German, English, Spanish, French, Italian, Portuguese, Dutch, Turkish, Ukrainian, Dari and Arabic, eight of them also in Chinese. With explorations, self-tests, labs to try out and a print edition." },
                 "fourier": { title: "Fourier Transform", description: "The music of mathematics. Decompose complex shapes into harmonic circular oscillations." },
                 "mandelbrot-deep": { title: "Fractals", description: "Mandelbrot and Julia sets in the complex plane: escape-time dynamics of z↦z²+c via GPU fragment-shader iteration; parametric exploration of c with adaptive iteration depth along the fractal boundary." },
                 "atomorbitale": { title: "Atomic Orbitals", description: "Spherical harmonics Y_ℓ^m in 3D: probability clouds and quantum numbers." },

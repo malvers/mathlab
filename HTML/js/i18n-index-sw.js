@@ -43,8 +43,8 @@
                 neu: "Mpya",
                 buecher: "Vitabu",
                 /** title of the books view (Doc, 11.11.2026: "Lehrbücher", "textbooks", digit 9, "(fast)" - not every book in all 9 yet) */
-                buecher_title: "Vitabu {n} vya kiada katika (karibu) lugha 9",
-                buecher_tip: "Vitabu: vitabu vyetu vya kiada shirikishi kwa Kijerumani, Kiingereza na Kihispania",
+                buecher_title: "Vitabu {n} vya kiada katika (karibu) lugha 12",
+                buecher_tip: "Vitabu: vitabu vyetu vya kiada shirikishi katika lugha 12",
                 school_gy: "Gymnasium",
                 school_gylk: "Gymnasium · Leistungskurs",
                 school_os: "Oberschule",
@@ -99,7 +99,7 @@
                 exit: "Toka"
             },
             labs: {
-                "buecher": { title: "Vitabu {n} katika lugha 4", description: "Vitabu vyetu vyote vya kiada shirikishi mahali pamoja: hisabati kuanzia darasa la 5 hadi Abitur, kufuata mtaala wa Saxony, kwa Gymnasium, Oberschule, Gymnasium ya ufundi na Fachoberschule — kila kitabu kwa Kijerumani, Kiingereza, Kihispania na Kiitaliano. Pamoja na uchunguzi, majaribio binafsi, maabara za kujaribu na toleo la kuchapisha." },
+                "buecher": { title: "Vitabu {n} katika lugha 12", description: "Vitabu vyetu vyote vya kiada shirikishi mahali pamoja: hisabati kuanzia darasa la 5 hadi Abitur, kufuata mtaala wa Saxony, kwa Gymnasium, Oberschule, Gymnasium ya ufundi na Fachoberschule — kila kitabu kwa Kijerumani, Kiingereza, Kihispania, Kifaransa, Kiitaliano, Kireno, Kiholanzi, Kituruki, Kiukreni, Kidari na Kiarabu, vinane kati yake pia kwa Kichina. Pamoja na uchunguzi, majaribio binafsi, maabara za kujaribu na toleo la kuchapisha." },
                 "fourier": { title: "Mabadiliko ya Fourier", description: "Muziki wa hisabati. Kutenganisha maumbo changamano katika oscillations ya mduara wa harmonic." },
                 "mandelbrot-deep": { title: "Fractals", description: "Mandelbrot na Julia wanaweka katika ndege changamano: mienendo ya wakati wa kutoroka ya z↦z²+c kupitia urudiaji wa kipande cha kishamiri cha GPU; uchunguzi wa parametric wa c na kina cha kurudia badilika kando ya mpaka wa fractal." },
                 "atomorbitale": { title: "Obiti za Atomiki", description: "Ulinganifu wa spherical Y_ℓ^m katika 3D: mawingu ya uwezekano na nambari za quantum." },
