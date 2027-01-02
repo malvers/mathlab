@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 11 LK · 第 3.1 章 · 空间与向量 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="空间直角坐标系、其他坐标系、向量的运算、运算律。第 3.1 章，互动教科书《数学 · Gymnasium 11 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.1 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.1 章 · 学习领域 3 · 2月 · 3月</p>
+            <h1>空间与向量</h1>
+            <p class="b-hero-lead">一架在 10 km 高空飞行的飞机、一个屋顶的尖端、德累斯顿在地球上的位置：空间中的点要用三个数来描述。通常用的是直角坐标，但对于旋转体和地球，<b>柱面坐标</b>和<b>球面坐标</b>要方便得多。平移、力和速度用<b>向量</b>来描述。你几乎可以像对数一样对它们进行运算，并且要说明运算律成立的理由。在接下来的两章中，它们是研究直线和平面的工具。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">三维</span><span class="b-chip">地球</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>在<b>空间直角坐标系</b>中表示点和几何体，计算距离和中点</li>
+                <li>用<b>柱面坐标</b>和<b>球面坐标</b>表示点，并把它们换算成直角坐标</li>
+                <li>进行向量的<b>运算</b>：加法、减法、数乘、模和单位向量</li>
+                <li>说明向量<b>运算律</b>的理由，并合成力这样的向量量</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="5" data-ph="长度"><p class="b-q-text">从 $(0, 0)$ 到 $(3, 4)$ 的线段有多长？</p><div class="b-sol"><p>勾股定理：$\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$(2, 0)$ 和 $(6, 4)$ 的中点在哪里？</p><div class="b-mc"><button>$(8, 4)$</button><button>$(4, 2)$</button><button>$(2, 2)$</button></div><div class="b-sol"><p>每个坐标分别取平均数。</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="值"><p class="b-q-text">$\cos 60^\circ$ 是多少？</p><div class="b-sol"><p>$\cos 60^\circ = \tfrac{1}{2}$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">哪个量有方向？</p><div class="b-mc"><button>力</button><button>质量</button><button>温度</button></div><div class="b-sol"><p>力是一个向量量。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">把教室当作坐标系</div>
+            <div class="b-text"><p>选房间的一个墙角作为原点，地面上的两条墙边作为 $x$ 轴和 $y$ 轴，竖直的墙边作为 $z$ 轴。</p>
+                <ul><li>写出天花板上的灯、一个桌角和黑板的坐标。</li><li>灯离原点所在的墙角有多远？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">德累斯顿在哪里？</div>
+            <div class="b-text"><p>在地球仪上，德累斯顿位于北纬 51°、东经 14°。</p>
+                <ul><li>为什么在地球表面上两个角就够了？对于德累斯顿上空的一架飞机，还需要什么？</li><li>德累斯顿离地轴大约有多远（地球半径 6371 km）？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">一个环上的三根绳子</div>
+            <div class="b-text"><p>一个环挂在三根绳子上。第一根以 3 N 的力向东拉，第二根以 4 N 的力向北拉。</p>
+                <ul><li>第三根绳子必须用多大的力、向哪个方向拉，环才能保持静止？把这些力画成箭头。</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="空间直角坐标系" data-toc-k="1" data-toc-short="1 空间">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>空间直角坐标系</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>天花板上的灯离一面墙 4 m，离另一面墙 3 m，高 3 m：$L(4, 3, 3)$⁠。它到原点所在墙角的距离：灯正下方地面上的点离原点 $\sqrt{4^2 + 3^2} = 5$ m，再加上高度，就是 $\sqrt{5^2 + 3^2} = \sqrt{4^2 + 3^2 + 3^2} = \sqrt{34} \approx 5.83$ m。所以勾股定理在空间中也成立，根号下是三个平方。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 空间中的点</div>
+                <div class="b-text">
+                    <p>一个点有三个坐标 $P(x, y, z)$⁠。三条坐标轴两两垂直。三个<b>坐标平面</b>是 $xy$ 平面（$z = 0$⁠）、$xz$ 平面（$y = 0$⁠）和 $yz$ 平面（$x = 0$⁠）。它们把空间分成八个卦限。</p>
+                    <p>两点间的<b>距离</b>：$\overline{AB} = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$</p>
+                    <p><b>中点：</b>$M\!\left(\tfrac{x_A + x_B}{2}, \tfrac{y_A + y_B}{2}, \tfrac{z_A + z_B}{2}\right)$</p>
+                    <p>以 $M(m_1, m_2, m_3)$ 为球心、$r$ 为半径的<b>球面</b>：所有满足 $(x - m_1)^2 + (y - m_2)^2 + (z - m_3)^2 = r^2$ 的点。</p>
+                    <p><b>直观图：</b>$x$ 轴通常画成斜向前方并缩短，$y$ 轴向右，$z$ 轴向上。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>对称：</b>关于 $xy$ 平面对称时只有 $z$ 变号，关于 $z$ 轴对称时 $x$ 和 $y$ 变号，关于原点对称时三个坐标都变号。</p>
+            <p class="b-note"><b>软件：</b>在三维软件和小工具中，你可以转动坐标系。直观图只显示一个视角，在图中不同的点有时看起来是一样的。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 空间中的点</div>
+        <p class="b-help" style="margin:0 0 12px">改变 $A$ 和 $B$ 的坐标，用鼠标或手指转动坐标系。小工具会显示两点间的向量、距离和中点。</p>
+        <div data-widget="raum3d" data-mode="punkte"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 距离与中点</div>
+            <div class="b-text"><p>已知 $A(1, 2, 3)$ 和 $B(4, 6, 3)$⁠。$C(4, 2, 7)$ 在以 $A$ 为球心、过 $B$ 的球面上吗？</p></div>
+            <div class="b-sol"><p>解：$\overline{AB} = \sqrt{3^2 + 4^2 + 0^2} = 5$⁠，中点 $M(2.5, 4, 3)$⁠。</p>
+                <p>$\overline{AC} = \sqrt{3^2 + 0^2 + 4^2} = 5$⁠：<span class="b-res">$C$ 在以 $A$ 为球心、半径为 5 的球面上</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 棱锥</div>
+            <div class="b-text"><p>一个正四棱锥的底面是正方形，顶点为 $(\pm 2, \pm 2, 0)$⁠，高为 6。一条侧棱有多长？</p></div>
+            <div class="b-sol"><p>解：顶点 $S(0, 0, 6)$⁠，底面顶点 $E(2, 2, 0)$⁠。</p>
+                <p>$\overline{ES} = \sqrt{4 + 4 + 36} = \sqrt{44}$⁠，<span class="b-res">即 $2\sqrt{11} \approx 6.63$</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>哪些点在坐标轴上，哪些点在坐标平面内？$(5, 0, 0)$⁠、$(0, -2, 5)$⁠、$(3, 4, 0)$⁠、$(0, 0, -3)$⁠、$(1, 1, 1)$</p></div>
+            <div class="b-sol"><p>在坐标轴上：$(5, 0, 0)$（$x$ 轴）和 $(0, 0, -3)$（$z$ 轴）。在坐标平面内：$(0, -2, 5)$（$yz$ 平面）和 $(3, 4, 0)$（$xy$ 平面）。$(1, 1, 1)$ 哪里都不在。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算到原点的距离：a) $(2, 3, 6)$ &nbsp; b) $(1, 2, 2)$ &nbsp; c) $(0, 0, -3)$</p></div>
+            <div class="b-sol"><p>a) 7 &nbsp; b) 3 &nbsp; c) 3</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个长方体的棱长为 3、4 和 5，棱与坐标轴平行，一个顶点在原点。写出所有的顶点，并计算体对角线的长。</p></div>
+            <div class="b-sol"><p>顶点 $(0, 0, 0)$⁠、$(3, 0, 0)$⁠、$(3, 4, 0)$⁠、$(0, 4, 0)$⁠、$(0, 0, 5)$⁠、$(3, 0, 5)$⁠、$(3, 4, 5)$⁠、$(0, 4, 5)$⁠；体对角线 $\sqrt{50} = 5\sqrt{2} \approx 7.07$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>写出以 $M(1, -2, 3)$ 为球心、半径为 3 的球面方程。$P(3, -1, 5)$ 和 $Q(1, 1, 1)$ 在球面上、球内还是球外？</p></div>
+            <div class="b-sol"><p>$(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 9$⁠。$P$⁠：$4 + 1 + 4 = 9$⁠，在球面上。$Q$⁠：$0 + 9 + 4 = 13 > 9$⁠，在球外。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z$ 轴上有一点 $P$⁠，它到 $A(2, 1, 0)$ 和 $B(0, 1, 4)$ 的距离相等。求出这个点。$x$ 轴上也有这样的点吗？</p></div>
+            <div class="b-sol"><p>$P(0, 0, z)$⁠：$4 + 1 + z^2 = 0 + 1 + (z - 4)^2 \Rightarrow 4 = -8z + 16 \Rightarrow z = 1.5$⁠。</p>
+                <p>在 $x$ 轴上：$(x - 2)^2 + 1 = x^2 + 1 + 16 \Rightarrow -4x + 4 = 16 \Rightarrow x = -3$⁠，即 $(-3, 0, 0)$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5" data-ph="长度"><p class="b-q-text">$A(1, 2, 3)$ 和 $B(4, 6, 3)$ 之间的距离是多少？</p><div class="b-sol"><p>5</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="z ="><p class="b-q-text">作 $P(1, 2, 3)$ 关于 $xy$ 平面的对称点。它的 $z$ 坐标是多少？</p><div class="b-sol"><p>−3</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">满足 $x = 3$ 的点构成什么？</p><div class="b-mc"><button>一条与 $x$ 轴平行的直线</button><button>一个点</button><button>一个与 $yz$ 平面平行的平面</button></div><div class="b-sol"><p>$y$ 和 $z$ 可以任意取值。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="其他坐标系" data-toc-k="2" data-toc-short="2 柱面、球面">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>其他坐标系</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>机场的雷达报告一架飞机的位置时，用的不是 $x$⁠、$y$ 和 $z$⁠，而是另外三个数：它在地面上离雷达多远、在哪个方向、飞得多高。地球仪用两个角，即经度和纬度，来表示一个地点，而到地心的距离本来就是地球半径。这样的坐标适合于可以绕一条轴或绕一个点旋转的物体。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 柱面坐标与球面坐标</div>
+                <div class="b-text">
+                    <p>平面中的<b>极坐标</b>：到原点的距离 $r$ 和与 $x$ 轴正方向所成的角 $\varphi$⁠。$x = r\cos\varphi$⁠，$y = r\sin\varphi$⁠，反过来 $r = \sqrt{x^2 + y^2}$⁠。</p>
+                    <p><b>柱面坐标</b> $(r, \varphi, z)$⁠：$xy$ 平面中的极坐标，再加上高度 $z$⁠。有 $x = r\cos\varphi$⁠，$y = r\sin\varphi$⁠，$z = z$⁠。</p>
+                    <p><b>球面坐标</b> $(r, \varphi, \vartheta)$⁠：到原点的距离 $r$⁠、经度 $\varphi$ 和纬度 $\vartheta$（与 $xy$ 平面所成的角）。有 $x = r\cos\vartheta\cos\varphi$⁠，$y = r\cos\vartheta\sin\varphi$⁠，$z = r\sin\vartheta$⁠。</p>
+                    <p>反过来换算时要注意<b>象限</b>：$(-1, -1)$ 的角是 $225^\circ$⁠，而不是 $45^\circ$⁠，尽管两者都有 $\tfrac{y}{x} = 1$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>什么时候用哪种坐标系？</b>绕一条轴旋转对称时用柱面坐标（罐头、管子、雷达、螺旋楼梯），绕一个点对称时用球面坐标（地球、声音、灯发出的光）。</p>
+            <p class="b-note"><b>另一种约定：</b>许多大学教材不用纬度，而是量与 $z$ 轴所成的角。这时公式中 $\vartheta$ 的正弦和余弦互换位置。</p>
+            <p class="b-note"><b>导航：</b>航空中的航向从北方起按顺时针方向计算，而角 $\varphi$ 从 $x$ 轴起按逆时针方向计算。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 圆柱面与球面</div>
+        <p class="b-help" style="margin:0 0 12px">选择柱面坐标或球面坐标，用滑块改变三个数。小工具画出这个点所在的圆柱面或球面，并把坐标换算成直角坐标。</p>
+        <div data-widget="koordsys3d" data-mode="zylinder"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 柱面坐标化为直角坐标</div>
+            <div class="b-text"><p>一个点的柱面坐标是 $(4, 60^\circ, 3)$⁠。写出它的直角坐标。</p></div>
+            <div class="b-sol"><p>解：$x = 4\cos 60^\circ = 4 \times \tfrac{1}{2} = 2$⁠，$y = 4\sin 60^\circ = 4 \times \tfrac{\sqrt{3}}{2} = 2\sqrt{3}$⁠，$z = 3$⁠。</p>
+                <p><span class="b-res">$P(2, 2\sqrt{3}, 3) \approx (2, 3.46, 3)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 直角坐标化为柱面坐标</div>
+            <div class="b-text"><p>写出 $P(3, -3, 5)$ 的柱面坐标。</p></div>
+            <div class="b-sol"><p>解：$r = \sqrt{9 + 9} = 3\sqrt{2} \approx 4.24$⁠。点 $(3, -3)$ 在第四象限，$\tan\varphi = -1$⁠，所以 $\varphi = 315^\circ$⁠。</p>
+                <p><span class="b-res">$(3\sqrt{2}, 315^\circ, 5)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>换算成直角坐标：a) 柱面坐标 $(2, 90^\circ, 5)$ &nbsp; b) 柱面坐标 $(6, 30^\circ, -1)$ &nbsp; c) 球面坐标 $(2, 90^\circ, 30^\circ)$</p></div>
+            <div class="b-sol"><p>a) $(0, 2, 5)$ &nbsp; b) $(3\sqrt{3}, 3, -1) \approx (5.20, 3, -1)$ &nbsp; c) $x = 2\cos 30^\circ \cos 90^\circ = 0$⁠，$y = 2\cos 30^\circ = \sqrt{3}$⁠，$z = 2\sin 30^\circ = 1$⁠：$(0, \sqrt{3}, 1)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出柱面坐标：a) $(0, 4, 2)$ &nbsp; b) $(-2, -2, 1)$ &nbsp; c) $(3, 4, 7)$</p></div>
+            <div class="b-sol"><p>a) $(4, 90^\circ, 2)$ &nbsp; b) $(2\sqrt{2}, 225^\circ, 1)$ &nbsp; c) $r = 5$⁠，$\tan\varphi = \tfrac{4}{3}$⁠，$\varphi \approx 53.1^\circ$⁠：$(5, 53.1^\circ, 7)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>方程表示什么曲面？在柱面坐标中：a) $r = 3$ &nbsp; b) $\varphi = 45^\circ$ &nbsp; c) $z = 2$⁠。在球面坐标中：d) $r = 3$ &nbsp; e) $\vartheta = 0^\circ$</p></div>
+            <div class="b-sol"><p>a) 以 $z$ 轴为轴、半径为 3 的圆柱面 &nbsp; b) 一个以 $z$ 轴为边界的半平面 &nbsp; c) 高度为 2、与 $xy$ 平面平行的平面 &nbsp; d) 以原点为球心、半径为 3 的球面 &nbsp; e) $xy$ 平面（“赤道”）</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>德累斯顿位于北纬 51.05°、东经 13.74°，地球半径约为 6371 km。德累斯顿离地轴多远？离赤道平面多远？过德累斯顿的纬线圈有多长？</p></div>
+            <div class="b-sol"><p>离地轴：$r\cos\vartheta = 6371 \cdot \cos 51.05^\circ \approx 4005$ km。离赤道平面：$z = 6371 \cdot \sin 51.05^\circ \approx 4955$ km。纬线圈：$2\pi \cdot 4005 \approx 25\,165$ km。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>证明：对于用球面坐标表示的每个点，都有 $x^2 + y^2 + z^2 = r^2$⁠。为什么这些坐标因此而得名？</p></div>
+            <div class="b-hint"><p>提取公因式 $r^2\cos^2\vartheta$⁠，并两次利用 $\sin^2 + \cos^2 = 1$⁠。</p></div>
+            <div class="b-sol"><p>$x^2 + y^2 = r^2\cos^2\vartheta\,(\cos^2\varphi + \sin^2\varphi) = r^2\cos^2\vartheta$⁠，于是 $x^2 + y^2 + z^2 = r^2(\cos^2\vartheta + \sin^2\vartheta) = r^2$⁠。$r$ 固定时，所有的点都在以原点为球心、$r$ 为半径的球面上。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">柱面坐标为 $(4, 60^\circ, 3)$ 的点的 $x$ 坐标是多少？</p><div class="b-sol"><p>$4\cos 60^\circ = 2$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="r ="><p class="b-q-text">对于 $(3, 4, 7)$⁠，柱面坐标中的 $r$ 是多少？</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">在球面坐标中 $r = 3$ 表示什么曲面？</p><div class="b-mc"><button>圆柱面</button><button>球面</button><button>平面</button></div><div class="b-sol"><p>所有到原点距离为 3 的点。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="向量的运算" data-toc-k="3" data-toc-short="3 向量">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>向量的运算</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>作用在环上的是 $\vec{F}_1 = \begin{pmatrix} 3 \\ 0 \\ 0 \end{pmatrix}$ N 和 $\vec{F}_2 = \begin{pmatrix} 0 \\ 4 \\ 0 \end{pmatrix}$ N。把两个箭头首尾相接，和 $\vec{F}_1 + \vec{F}_2 = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ N（模为 $\sqrt{9 + 16} = 5$ N）就表示两者共同的作用。只有当第三根绳子恰好朝相反方向拉时，环才保持静止：$\vec{F}_3 = \begin{pmatrix} -3 \\ -4 \\ 0 \end{pmatrix}$ N，使得 $\vec{F}_1 + \vec{F}_2 + \vec{F}_3 = \vec{0}$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 向量</div>
+                <div class="b-text">
+                    <p>一个<b>向量</b>是所有长度相等、互相平行且方向相同的箭头的全体。在空间中写作 $\vec{a} = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}$⁠。</p>
+                    <p>$P$ 的<b>位置向量</b>：$\vec{p} = \overrightarrow{OP}$⁠。<b>两点间的向量</b>“终点减起点”：$\overrightarrow{AB} = \vec{b} - \vec{a}$⁠。<b>模</b>：$|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$⁠。</p>
+                    <p>按坐标<b>运算</b>：$\vec{a} + \vec{b}$⁠、$\vec{a} - \vec{b}$ 和 $r \cdot \vec{a}$⁠。<b>相反向量</b> $-\vec{a}$⁠，<b>零向量</b> $\vec{0}$⁠，<b>单位向量</b> $\tfrac{1}{|\vec{a}|}\,\vec{a}$⁠，长度为 1。</p>
+                    <p>对所有向量 $\vec{a}$⁠、$\vec{b}$⁠、$\vec{c}$ 和数 $r$⁠、$s$ 成立的<b>运算律</b>：$\vec{a} + \vec{b} = \vec{b} + \vec{a}$⁠，$(\vec{a} + \vec{b}) + \vec{c} = \vec{a} + (\vec{b} + \vec{c})$⁠，$r(\vec{a} + \vec{b}) = r\vec{a} + r\vec{b}$⁠，$(r + s)\vec{a} = r\vec{a} + s\vec{a}$⁠，$r(s\vec{a}) = (rs)\vec{a}$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>为什么这些运算律成立？</b>按坐标运算时是对数进行运算，而数的运算本来就满足这些运算律。例如：每一行都有 $a_1 + b_1 = b_1 + a_1$⁠。</p>
+            <p class="b-note"><b>向量量：</b>位移、速度、力、场强（11 年级 Leistungskurs 物理）。质量、时间、温度这样的<b>标量</b>没有方向。</p>
+            <p class="b-note"><b>三角不等式：</b>$|\vec{a} + \vec{b}| \leq |\vec{a}| + |\vec{b}|$⁠。只有当两个箭头方向相同时，等号才成立。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 和、差、数乘</div>
+        <p class="b-help" style="margin:0 0 12px">设定 $\vec{a}$ 和 $\vec{b}$⁠，选择“和与差”或“数乘”。转动图形，从各个方向观察这些箭头。同时用平行四边形检验交换律。</p>
+        <div data-widget="raum3d" data-mode="summe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 运算与模</div>
+            <div class="b-text"><p>$\vec{a} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}$⁠，$\vec{b} = \begin{pmatrix} 3 \\ 1 \\ -1 \end{pmatrix}$⁠。计算 $2\vec{a} - \vec{b}$ 以及与 $\vec{b}$ 同方向的单位向量。</p></div>
+            <div class="b-sol"><p>解：$2\vec{a} - \vec{b} = \begin{pmatrix} 2 - 3 \\ 0 - 1 \\ 4 + 1 \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \\ 5 \end{pmatrix}$⁠，$|\vec{b}| = \sqrt{9 + 1 + 1} = \sqrt{11}$⁠。</p>
+                <p><span class="b-res">单位向量 $\tfrac{1}{\sqrt{11}}\begin{pmatrix} 3 \\ 1 \\ -1 \end{pmatrix}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 力的平衡</div>
+            <div class="b-text"><p>作用在一个物体上的力为 $\vec{F}_1 = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ N 和 $\vec{F}_2 = \begin{pmatrix} -4 \\ 0 \\ 1 \end{pmatrix}$ N。哪个第三个力能使它保持平衡？这个力有多大？</p></div>
+            <div class="b-sol"><p>解：$\vec{F}_3 = -(\vec{F}_1 + \vec{F}_2) = -\begin{pmatrix} -2 \\ -1 \\ 4 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ -4 \end{pmatrix}$ N。</p>
+                <p><span class="b-res">$|\vec{F}_3| = \sqrt{4 + 1 + 16} = \sqrt{21} \approx 4.58$ N</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 $\overrightarrow{AB}$ 和 $|\overrightarrow{AB}|$⁠：a) $A(1, 2, 3)$⁠，$B(4, 0, 5)$ &nbsp; b) $A(1, 2, 2)$⁠，$B(3, 5, 8)$</p></div>
+            <div class="b-sol"><p>a) $\begin{pmatrix} 3 \\ -2 \\ 2 \end{pmatrix}$⁠，长度 $\sqrt{17}$ &nbsp; b) $\begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix}$⁠，长度 7</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>解出 $\vec{x}$⁠：a) $2\vec{x} - \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix}$ &nbsp; b) $3\vec{x} + \vec{a} = \vec{b} - \vec{x}$⁠，其中 $\vec{a}$⁠、$\vec{b}$ 是一般的向量</p></div>
+            <div class="b-sol"><p>a) $2\vec{x} = \begin{pmatrix} 4 \\ 2 \\ 4 \end{pmatrix}$⁠，所以 $\vec{x} = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}$ &nbsp; b) $4\vec{x} = \vec{b} - \vec{a}$⁠，所以 $\vec{x} = \tfrac{1}{4}(\vec{b} - \vec{a})$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>按坐标说明分配律 $r(\vec{a} + \vec{b}) = r\vec{a} + r\vec{b}$ 的理由。把两个首尾相接的箭头按系数 $r$ 伸缩，从图上怎样看出这一点？</p></div>
+            <div class="b-sol"><p>每一行都有 $r(a_i + b_i) = ra_i + rb_i$⁠，这就是数的分配律。从图上看：由 $\vec{a}$⁠、$\vec{b}$ 和 $\vec{a} + \vec{b}$ 构成的三角形作位似变换；伸缩后的和等于伸缩后的两边之和（平行线分线段成比例定理）。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一条船以相对于水 4 m/s 的速度横渡一条宽 60 m 的河，水流速度为 3 m/s。船相对于河岸的速度是多少？需要多长时间？会被冲向下游多远？</p></div>
+            <div class="b-sol"><p>$\vec{v} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}$ m/s，$|\vec{v}| = 5$ m/s。横渡需要 $60 : 4 = 15$ s，在这段时间里船被冲向下游 $3 \times 15 = 45$ m。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a$ 取何值时 $\begin{pmatrix} a \\ 2 \\ 2 \end{pmatrix}$ 的模为 3？$t$ 取何值时 $t \cdot \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ 的模为 6？从几何上解释这两个结果。</p></div>
+            <div class="b-sol"><p>$a^2 + 8 = 9$⁠，所以 $a = \pm 1$⁠：两个关于 $yz$ 平面对称的箭头。$|t| \cdot 3 = 6$⁠，所以 $t = \pm 2$⁠：两个长度为 6、方向相反的箭头。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="模"><p class="b-q-text">对 $\vec{a} = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}$ 计算 $|\vec{a}|$⁠。</p><div class="b-sol"><p>$\sqrt{4 + 1 + 4} = 3$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="z ="><p class="b-q-text">例 6 中的平衡力 $\vec{F}_3$ 的 $z$ 坐标是多少？</p><div class="b-sol"><p>$\vec{F}_3 = (2, 1, -4)$ N</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$\overrightarrow{AB} + \overrightarrow{BC}$ 等于什么？</p><div class="b-mc"><button>$\overrightarrow{AC}$</button><button>$\overrightarrow{CA}$</button><button>$\vec{0}$</button></div><div class="b-sol"><p>向量链：先从 $A$ 到 $B$⁠，再到 $C$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个棱长为 4 的正方体，一个顶点在原点，位于各坐标都为正的卦限中。写出相对的顶点和体对角线的长。</p></div>
+            <div class="b-sol"><p>$(4, 4, 4)$⁠，体对角线 $\sqrt{48} = 4\sqrt{3} \approx 6.93$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 2 章的联系：</b>柱面坐标为 $(3, 30^\circ, 2)$ 的点用旋转矩阵绕 $z$ 轴旋转 $90^\circ$⁠。用直角坐标计算，并证明：在柱面坐标中，旋转只改变角。</p></div>
+            <div class="b-sol"><p>$P \approx (2.60, 1.5, 2)$⁠。矩阵 $\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$ 给出 $P' \approx (-1.5, 2.60, 2)$⁠，这就是 $(3, 120^\circ, 2)$⁠：$r$ 和 $z$ 不变，$\varphi$ 增加 $90^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一架无人机从 $(0, 0, 0)$ 起飞（单位：m），依次飞行 $\begin{pmatrix} 30 \\ 40 \\ 0 \end{pmatrix}$⁠、$\begin{pmatrix} 0 \\ 0 \\ 20 \end{pmatrix}$ 和 $\begin{pmatrix} -10 \\ 0 \\ 10 \end{pmatrix}$⁠。它现在在哪里？离起点多远？飞行的路程有多长？</p></div>
+            <div class="b-sol"><p>$(20, 40, 30)$⁠，距离 $\sqrt{2900} \approx 53.9$ m。路程：$50 + 20 + \sqrt{200} \approx 84.1$ m，比距离长（三角不等式）。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用向量证明：长方体的四条体对角线相交于一点，并且在这一点处互相平分。</p></div>
+            <div class="b-sol"><p>一个顶点在原点，棱 $a$⁠、$b$⁠、$c$ 在坐标轴上：每条体对角线连接的两个顶点的位置向量之和都是 $\begin{pmatrix} a \\ b \\ c \end{pmatrix}$⁠。因此四个中点都是 $\left(\tfrac{a}{2}, \tfrac{b}{2}, \tfrac{c}{2}\right)$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：经度为零的地方" data-toc-k="X" data-toc-short="本初子午线">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>经度为零的地方</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>对于纬度，地球本身给出了零点：到两极距离相等的赤道。对于经度，却没有这样的东西。从一极到另一极的每一个半圆都可以作为本初子午线；在 19 世纪，海图和时刻表分别从不同的天文台算起。谁要把巴黎的地图和格林尼治的地图相比较，就必须进行换算。</p>
+            <p>1884 年 10 月，应美国总统切斯特·A·阿瑟的邀请，二十多个国家的代表在华盛顿参加了国际子午线会议。10 月 13 日，22 个国家投票赞成以经过格林尼治天文台的子午线为本初子午线，圣多明各投了反对票，法国和巴西弃权。会议还确定了一个从格林尼治午夜开始的“世界日”。从那以后，地球球面坐标中的经度 $\varphi$ 就量度与经过格林尼治的半平面所成的角。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>International Conference held at Washington for the purpose of fixing a Prime Meridian and a Universal Day, October 1884. Protocols of the Proceedings, Washington 1884。关于与会国家的数目，不同的记述给出 25 或 26 个；决议于 1884 年 10 月 22 日通过。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>空间中的点</h4><p>三个坐标、三个坐标平面、八个卦限、对称。</p></div>
+        <div><p>$xy$ 平面：$z = 0$</p></div></div>
+    <div class="b-rueck"><div><h4>距离与球面</h4><p>含三个平方的勾股定理；中点取平均数；球面方程。</p></div>
+        <div><p>$(2, 3, 6)$⁠：距离 7</p></div></div>
+    <div class="b-rueck"><div><h4>柱面坐标</h4><p>$x = r\cos\varphi$⁠，$y = r\sin\varphi$⁠，$z = z$⁠；注意象限。</p></div>
+        <div><p>$(4, 60^\circ, 3) \to (2, 2\sqrt{3}, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>球面坐标</h4><p>距离、经度、纬度；$x^2 + y^2 + z^2 = r^2$⁠。</p></div>
+        <div><p>德累斯顿：离地轴 4005 km</p></div></div>
+    <div class="b-rueck"><div><h4>向量</h4><p>“终点减起点”，按坐标运算，运算律与数相同。</p></div>
+        <div><p>$2\vec{a} - \vec{b} = (-1, -1, 5)$</p></div></div>
+    <div class="b-rueck"><div><h4>力</h4><p>平衡：所有力的和是零向量。</p></div>
+        <div><p>$\vec{F}_3 = -(\vec{F}_1 + \vec{F}_2)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="7" data-ph="长度"><p class="b-q-text">$A(1, 2, 2)$⁠，$B(3, 5, 8)$⁠，$\overrightarrow{AB}$ 的长度是多少？</p><div class="b-sol"><p>$\sqrt{4 + 9 + 36} = 7$</p></div></div>
+            <div class="b-q" data-ans="-5" data-ph="x ="><p class="b-q-text">柱面坐标为 $(5, 180^\circ, 2)$ 的点的 $x$ 坐标是多少？</p><div class="b-sol"><p>$5\cos 180^\circ = -5$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$\vec{a} + (-\vec{a})$ 等于什么？</p><div class="b-mc"><button>$2\vec{a}$</button><button>数 0</button><button>零向量 $\vec{0}$</button></div><div class="b-sol"><p>两个向量的和是一个向量。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 可用辅助工具</div>
+            <div class="b-q" data-ans="4005" data-tol="3" data-ph="km"><p class="b-q-text">德累斯顿（纬度 51.05°，地球半径 6371 km）离地轴多远？取整千米。</p><div class="b-sol"><p>$6371 \cdot \cos 51.05^\circ \approx 4005$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="N"><p class="b-q-text">两根绳子的拉力为 $(3, 0, 0)$ N 和 $(0, 4, 0)$ N。为了平衡，第三根绳子必须用多大的力？</p><div class="b-sol"><p>$|(-3, -4, 0)| = 5$ N</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="m"><p class="b-q-text">第 14 题中的船被冲向下游多远？</p><div class="b-sol"><p>45 m</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-raum-koordinaten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">空间直角坐标系</span><span class="b-lab-what">点、距离、圆柱面与球面，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">向量的运算</span><span class="b-lab-what">和、数乘、力，20 道题</span></span></a>
+        <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">向量实验室</span><span class="b-lab-what">箭头的加法与数乘</span></span></a>
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">几何体实验室</span><span class="b-lab-what">在空间中转动几何体</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 11 年级，Leistungskurs · 学习领域 3，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+<script src="../../js/buch-gy11lk-vek.js"></script>
+<script src="../../js/buch-zh/gy11lk-vek.js"></script>
+</body>
+</html>

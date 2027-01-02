@@ -47,7 +47,7 @@ window.BuchZH && BuchZH.add('gy11lk', {
         'Streifenbreite $\\varepsilon$': '带宽 $\\varepsilon$',
         'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': '函数图象：极限周围有一条宽为 epsilon 的水平带状区域，该点周围有一条宽为 delta 的竖直带状区域',
         // ablnachdef (lb1-2): Schrittweite = 步长, Sekante = 割线, Tangente = 切线 (the canvas label)
-        'Schrittweite $h = 10^{-k}$': '步长 $h = 10^{-k}$', '$a = e$ setzen': '取 $a = e$', 'Tangente': '切线',
+        'Schrittweite $h = 10^{-k}$': '步长 $h = 10^{-k}$', '$a = e$ setzen': '令 $a = e$', 'Tangente': '切线',
         'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'y = aˣ 的图象，以及过点 (0, 1) 的割线和切线',
         // drehraum (lb2): Drehachse = 旋转轴, Drehmatrix = 旋转矩阵
         'Dieses Bild braucht js/buch-vektoren.js.': '这张图需要 js/buch-vektoren.js。', 'Drehachse:': '旋转轴：', 'Drehachse': '旋转轴',
