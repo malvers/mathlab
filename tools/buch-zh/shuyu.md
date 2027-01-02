@@ -314,3 +314,58 @@ School words: Gymnasium = 文理高中 (explained once on the start page, as in 
 | Galtonbrett | 高尔顿板 | |
 
 Conditional probabilities the German book writes $P_A(B)$, $P_{\overline{A}}(B)$, $P_+(K)$ are written $P(B \mid A)$, $P(B \mid \overline{A})$, $P(K \mid +)$ in the zh text (notation.py prep only turns $P_A(B)$); V(X) in the text → D(X). Spreadsheet formula in lb4-1: the German Excel names (GANZZAHL, ZUFALLSZAHL) → INT, RAND. Coin letters in lb4-2: Z (正面) / F (反面) instead of the German W / Z.
+
+### Gymnasium 8 (zh-12, mathegy8-zh)
+
+Words of the 人教版 初中 books where they exist; new module js/buch-zh/gy8.js.
+
+| German | Chinese | note |
+|---|---|---|
+| Gymnasium (start page) | Gymnasium（文理中学） | 5 to 12, grade 8 ≈ 初二; the LK book says 文理高中 |
+| Variable · Platzhalter / Unbekannte / Veränderliche | 字母（变量）· 占位符 / 未知数 / 变量 | |
+| Term (page text) · Term (widget label) · Teilterm | 代数式 · 式子 (as exponential.js) · 子式 | |
+| Rechenbaum · Knoten | 运算树 · 节点 | |
+| Summe / Differenz / Produkt / Quotient / Potenz | 和 / 差 / 积 / 商 / 乘方 | parts 加数, 被减数 / 减数, 因数, 被除数 / 除数, 底数 / 指数 |
+| zusammenfassen · ausmultiplizieren · ausklammern | 合并同类项 · 去括号（展开）· 提取公因式 | |
+| binomische Formeln (1., 2., 3.) | 乘法公式：完全平方公式 (1, 2)，平方差公式 (3) | labels 公式 1/2/3 |
+| Faktorisieren | 因式分解 | |
+| lineare Gleichung · Äquivalenzumformung · Probe | 一元一次方程 · 同解变形 · 检验 | |
+| Ungleichung · Zeichen dreht sich um | 不等式 · 不等号改变方向 | |
+| Zufallsversuch · Ergebnis · Ergebnismenge | 随机试验 · 结果 · 样本空间 | |
+| sicheres / unmögliches Ereignis · Gegenereignis | 必然事件 / 不可能事件 · 对立事件 | |
+| Vereinigung / Durchschnitt / Differenz (Mengen) | 并 / 交 / 差 | |
+| Venn-Diagramm | 韦恩图 | |
+| absolute / relative Häufigkeit | 频数 / 频率 | |
+| Laplace-Versuch · Laplace-Regel | 等可能试验（拉普拉斯试验）· 拉普拉斯公式 | zh-rest-d's gy8 block (mathe7) says 古典概型 — see question below |
+| Glücksrad · Feld | 转盘 · 扇区 | zh-rest-d: 幸运转盘 · 格 |
+| Urnenmodell · Baumdiagramm · Pfadregeln (Produkt-/Summenregel) | 袋子模型 · 树状图 · 路径的乘法法则 / 加法法则 | |
+| Produktregel (Zählen) | 乘法原理 | |
+| Funktion · Definitions- / Wertebereich · Senkrechten-Test | 函数 · 定义域 / 值域 · 竖线检验法 | |
+| Hochpunkt / Tiefpunkt (grade 8) | 极大值点 / 极小值点 | as the detektiv widget |
+| lineare Funktion · Anstieg · y-Achsenabschnitt | 一次函数 · 斜率 · y 轴上的截距 | letters m, n kept (widgets); MERKE notes 中国教材写作 y = kx + b |
+| Differenzenquotient · Steigungsdreieck | 差商 · 斜率三角形 | |
+| Regressionsgerade · Methode der kleinsten Quadrate | 回归直线 · 最小二乘法 | Excel STEIGUNG/ACHSENABSCHNITT → SLOPE/INTERCEPT |
+| lineares Gleichungssystem | 二元一次方程组 | |
+| Einsetzungs- / Gleichsetzungs- / Additionsverfahren | 代入消元法 / 等值法 / 加减消元法 | |
+| zentrische Streckung · Streckzentrum · Streckfaktor | 位似 · 位似中心 · 位似比 | negative k kept (位似中心另一侧); centre letter Z kept (widget draws Z) |
+| geraden-/parallelen-/winkeltreu | 把直线变成直线 / 保持平行 / 保角 | |
+| Strahlensätze | 平行线分线段成比例定理 | |
+| Ähnlichkeit · Hauptähnlichkeitssatz | 相似 · 相似三角形的判定定理（两角分别相等） | |
+| Hilfsfigur · Vorwärts- / Rückwärtsarbeiten | 辅助图形 · 顺推 / 逆推 | |
+| Försterdreieck · Schattenmethode · Daumensprung | 林务员三角板 · 影子法 · 拇指跳 | |
+| Storchschnabel (Pantograph) | 缩放仪 | |
+| heuristische Strategien · Lösungsplan | 解题策略 · 解题计划 | Pólya 《怎样解题》 |
+| strukturgleich · Monte-Carlo-Methode · Pseudozufall | 结构相同 · 蒙特卡洛方法 · 伪随机 | |
+| Sammelalbum · Bild · Tüte | 集卡册 · 卡片 · 包 | |
+| Fasane und Hasen (Sunzi) | 雉兔同笼（《孙子算经》） | original wording quoted |
+
+Notation: division in terms and in the arithmetic of the pages is ÷ / `\div` (not the colon); the widgets' colon by the zh0 rules of gy8.js. Solution sets: 解集为 $\{3\}$, empty set $\varnothing$. Coin letters Z (正面) / F (反面) as in mathegy11lk. `&lt;`/`&gt;` inside formulas written `\lt`/`\gt` (notation.py treats the entity's semicolon as a set separator, see the report).
+
+#### Open questions for the native speaker (zh-rest-c)
+
+1. Gymnasium: 文理中学 (grade 8 book) vs 文理高中 (LK book) — one word for all books?
+2. Laplace-Versuch: 等可能试验 (mine, gy8 zh-12, first pushed) vs 古典概型 (zh-rest-d); Feld 扇区 vs 格 — which for the gluecksrad8 keys?
+3. 介值定理 vs 零点存在定理 (gy11lk); 定点向量 for Stützvektor; 曲率无突变 for krümmungsruckfrei; 极点 for Polstelle.
+4. 斜率 for Anstieg already in grade 8 (人教 初中 only says k); keeping m, n instead of k, b.
+5. The German letter Z for the centre of zentrische Streckung kept (Chinese books use O).
+6. Widget label 式子 (shared key of exponential.js) vs 代数式 in the grade-8 page text.
