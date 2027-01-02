@@ -162,6 +162,8 @@ window.BuchZH && BuchZH.add('gy6', {
         'Vielfache von 2': '2 的倍数', 'von 3': '3 的倍数', 'von 5': '5 的倍数', 'von 7': '7 的倍数',
         'ggT': '最大公因数', 'kgV': '最小公倍数',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '给 $a$ 输入一个 2 到 9999 之间的自然数。',
+        // kreisdiagramm6: the table head "Anteil" next to "Prozent" (百分比) as 所占的比 (the later key of this object wins)
+        'Anteil': '所占的比',
         // mengen6: five reasons of the block of zh-16 above again, with the decimal point of Chinese schools in the value
         // (whole labels are looked up before the number rule; the later key of this object wins)
         '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0.5 = \\tfrac12$ 在 0 和 1 之间。',
