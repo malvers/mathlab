@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 OS 10 · 第 4.2 章 · 几何体与台体 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="棱柱、圆柱、棱锥、圆锥和球，棱台和圆台，质量与费用。第 4.2 章，互动教科书《数学 · Oberschule 10》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · OBERSCHULE 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 4.2 章 · 学习领域 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 4.2 章 · 学习领域 4 · 2月 · 3月</p>
+            <h1>几何体与台体</h1>
+            <p class="b-hero-lead">水桶、花盆、灯罩、混凝土底座：许多东西都是缺了尖顶的圆锥或棱锥。你将复习<b>棱柱</b>、<b>圆柱</b>、<b>棱锥</b>、<b>圆锥</b>和<b>球</b>，推导<b>棱台和圆台</b>的公式，并计算工件的<b>质量</b>和<b>费用</b>。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">体积</span><span class="b-chip">工件</span></div>
+        </div>
+        <div class="b-hero-art">
+            <div class="b-svgbox g-svg"><svg viewBox="0 0 320 240" role="img" aria-label="一个圆台，上方虚线画出被截掉的锥顶">
+                <path d="M110 70 L160 10 L210 70" style="fill:none;stroke:#8fa3bd;stroke-width:1.6;stroke-dasharray:6 5"/>
+                <ellipse cx="160" cy="70" rx="50" ry="12" style="fill:rgba(127,216,238,0.2);stroke:#7fd8ee;stroke-width:2.4"/>
+                <path d="M110 70 L60 190 M210 70 L260 190" style="fill:none;stroke:#7fd8ee;stroke-width:2.6"/>
+                <path d="M60 190 A100 24 0 0 0 260 190" style="fill:none;stroke:#7fd8ee;stroke-width:2.6"/>
+                <path d="M60 190 A100 24 0 0 1 260 190" style="fill:none;stroke:#7fd8ee;stroke-width:1.8;stroke-dasharray:7 6"/>
+                <line x1="160" y1="70" x2="160" y2="190" style="stroke:rgb(245,194,66);stroke-width:2;stroke-dasharray:5 4"/>
+                <line x1="160" y1="190" x2="260" y2="190" style="stroke:#e2665a;stroke-width:3"/>
+                <line x1="160" y1="70" x2="210" y2="70" style="stroke:rgb(160,200,90);stroke-width:3"/>
+                <text x="210" y="208" style="font:italic 20px Times New Roman,serif;fill:#e8edf5">R</text>
+                <text x="180" y="62" style="font:italic 20px Times New Roman,serif;fill:#e8edf5">r</text>
+                <text x="146" y="136" style="font:italic 20px Times New Roman,serif;fill:#e8edf5">h</text>
+            </svg></div>
+        </div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>熟练计算已学过的几何体的体积和表面积</li>
+                <li>按<b>分割原则</b>计算组合体</li>
+                <li>推导并应用<b>棱台和圆台</b>的公式</li>
+                <li>由体积和密度求<b>质量</b>，并求出<b>生产成本</b>和利润</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="60" data-ph="cm³"><p class="b-q-text">长方体 5 cm × 4 cm × 3 cm：体积是多少立方厘米？</p><div class="b-sol"><p>$5 \times 4 \times 3$</p></div></div>
+            <div class="b-q" data-ans="96" data-ph="cm³"><p class="b-q-text">正四棱锥，$a = 6$ cm，$h = 8$ cm：体积是多少立方厘米？</p><div class="b-sol"><p>$\tfrac13 \times 36 \times 8$</p></div></div>
+            <div class="b-q" data-ans="1000" data-ph="cm³"><p class="b-q-text">1 升是多少立方厘米？</p><div class="b-sol"><p>$1\,\text{dm}^3$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="cm"><p class="b-q-text">$r = 3$ cm、$h = 4$ cm 的圆锥：母线长多少厘米？</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">三个圆锥等于一个圆柱？</div>
+            <div class="b-text"><p>用硬纸板做一个圆锥和一个圆柱，它们的底面积相等、高也相等。</p>
+                <ul><li>把圆锥装满米或沙子，倒进圆柱里。要倒几次圆柱才满？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">水桶</div>
+            <div class="b-text"><p>量一个清洁用水桶的上口直径、桶底直径和高。</p>
+                <ul><li>估计它能装几升水。这个水桶既不是圆柱也不是圆锥，怎样才能算出它的体积？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="复习几何体" data-toc-k="1" data-toc-short="1 几何体">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>几何体的表示与计算</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>圆锥正好倒三次就装满圆柱。对所有锥体都成立：体积是底面积乘高的三分之一。组合体要分割成已知的部分，算出每一部分，再相加或相减。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 体积与表面积</div>
+                <div class="b-text">
+                    <p><b>棱柱、圆柱：</b>$V = G \cdot h$⁠；圆柱 $V = \pi r^2 h$⁠，侧面积 $M = 2\pi r h$⁠。</p>
+                    <p><b>棱锥、圆锥：</b>$V = \tfrac13 G \cdot h$⁠；圆锥 $V = \tfrac13 \pi r^2 h$⁠，侧面积 $M = \pi r s$⁠，其中母线 $s = \sqrt{r^2 + h^2}$⁠。</p>
+                    <p><b>球：</b>$V = \tfrac43 \pi r^3$⁠，$O = 4 \pi r^2$⁠。</p>
+                    <p><b>质量</b> $m = V \cdot \rho$（密度）。单位：$1\,\text{l} = 1\,\text{dm}^3 = 1000\,\text{cm}^3$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>半径还是直径？</b>公式里用的是半径。误用直径，球就会大到 8 倍。</p>
+            <p class="b-note"><b>密度：</b>木头约 $0.6$⁠，混凝土约 $2.4$⁠，钢约 $7.85\,\tfrac{\text{g}}{\text{cm}^3}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 棱锥与圆锥</div>
+        <p class="b-help" style="margin:0 0 12px">比较锥体：底面积、高、侧面积和体积。</p>
+        <div data-widget="spitzkoerper"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 组合体</div>
+            <div class="b-text"><p>一个棱长 6 cm 的正方体上放着一个底面相同、高 4 cm 的棱锥。计算体积。</p></div>
+            <div class="b-sol"><p>$216 + \tfrac13 \times 36 \times 4 = 216 + 48 =$ <span class="b-res">264 cm³</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 钢管</div>
+            <div class="b-text"><p>一根钢管长 10 cm，外半径 5 cm，内半径 3 cm。它有多重？</p></div>
+            <div class="b-sol"><p>$V = \pi (25 - 9) \times 10 = 160\pi \approx 502.7\,\text{cm}^3$⁠，$m \approx 502.7 \times 7.85 \approx$ <span class="b-res">3946 g</span>，将近 4 kg。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $r = 3$ cm、$h = 10$ cm 的圆柱的体积和侧面积。</p></div>
+            <div class="b-sol"><p>$V = 90\pi \approx 282.7\,\text{cm}^3$⁠，$M = 60\pi \approx 188.5\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个球的直径是 12 cm。计算它的体积和表面积。</p></div>
+            <div class="b-sol"><p>$r = 6$ cm：$V = 288\pi \approx 904.8\,\text{cm}^3$⁠，$O = 144\pi \approx 452.4\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个正四棱锥的底面边长 6 cm，斜高 5 cm。计算它的高、表面积和体积。</p></div>
+            <div class="b-sol"><p>$h = \sqrt{25 - 9} = 4$ cm，$O = 36 + 4 \times 15 = 96\,\text{cm}^2$⁠，$V = \tfrac13 \times 36 \times 4 = 48\,\text{cm}^3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个罐子正好要装 1 l，半径是 5 cm。它必须多高？</p></div>
+            <div class="b-sol"><p>$h = \tfrac{1000}{25\pi} \approx 12.7$ cm</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个鱼缸的内部尺寸是 80 cm × 40 cm × 50 cm。装到 90% 满。这是多少升，水有多重（$1\,\text{l} \approx 1\,\text{kg}$⁠）？</p></div>
+            <div class="b-sol"><p>$160\,\text{l} \cdot 0.9 = 144\,\text{l}$⁠，也就是大约 144 kg。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="264" data-ph="cm³"><p class="b-q-text">例 1 中的体积是多少立方厘米？</p><div class="b-sol"><p>$216 + 48$</p></div></div>
+        <div class="b-q" data-ans="904,8" data-tol="0.05" data-ph="cm³"><p class="b-q-text">练习 2 中球的体积，保留一位小数？</p><div class="b-sol"><p>$288\pi$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="cm"><p class="b-q-text">练习 3 中棱锥的高是多少厘米？</p><div class="b-sol"><p>$\sqrt{25 - 9}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="棱台与圆台" data-toc-k="2" data-toc-short="2 台体">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>棱台与圆台</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>水桶是一个被截掉尖顶的圆锥。所以它的体积等于整个圆锥的体积减去小锥顶的体积。一般地算出来，就得到一个只含两个半径和台体的高的公式。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 台体</div>
+                <div class="b-text">
+                    <p>半径为 $R$⁠、$r$⁠，高为 $h$ 的<b>圆台</b>：$V = \dfrac{\pi h}{3}\,(R^2 + R r + r^2)$⁠，侧面积 $M = \pi s (R + r)$⁠，其中 $s = \sqrt{h^2 + (R - r)^2}$⁠。</p>
+                    <p>底面积为 $G_1$⁠、$G_2$ 的<b>棱台</b>：$V = \dfrac{h}{3}\,\bigl(G_1 + \sqrt{G_1 G_2} + G_2\bigr)$⁠。</p>
+                    <p>用极端情况检验：$r = 0$ 得到圆锥，$r = R$ 得到圆柱。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>一半的高：</b>在一半高处截断圆锥，锥顶只占体积的 $\left(\tfrac12\right)^3 = \tfrac18$⁠。圆台里剩下 $\tfrac78$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 圆台与棱台</div>
+        <p class="b-help" style="margin:0 0 12px">改变半径或边长以及高。工具用公式、也用两个完整几何体之差来计算体积——并算出所选材料的质量。</p>
+        <div data-widget="stumpfos10"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 水桶</div>
+            <div class="b-text"><p>一个水桶上口半径 15 cm，桶底半径 12 cm，高 30 cm。它能装多少升？</p></div>
+            <div class="b-sol"><p>$V = \tfrac{30\pi}{3}(225 + 180 + 144) = 5490\pi \approx 17\,247\,\text{cm}^3 \approx$ <span class="b-res">17.2 l</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 混凝土底座</div>
+            <div class="b-text"><p>一个底座是上下底面都是正方形（边长 1 m 和 0.6 m）的棱台，高 0.5 m。混凝土每立方米重 $2.4\,\text{t}$⁠，每立方米 150 €。</p></div>
+            <div class="b-sol"><p>$V = \tfrac{0.5}{3}(1 + 0.6 + 0.36) \approx 0.327\,\text{m}^3$⁠，质量 <span class="b-res">≈ 784 kg</span>，混凝土费用 <span class="b-res">≈ 49 €</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个圆台 $R = 4$ cm，$r = 2$ cm，$h = 6$ cm。计算它的体积。</p></div>
+            <div class="b-sol"><p>$2\pi \cdot 28 = 56\pi \approx 175.9\,\text{cm}^3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个棱台的上下底面是边长 4 cm 和 2 cm 的正方形，高 3 cm。计算它的体积。</p></div>
+            <div class="b-sol"><p>$\tfrac33 (16 + 8 + 4) = 28\,\text{cm}^3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个灯罩是 $R = 20$ cm、$r = 10$ cm、高 24 cm 的圆台的侧面。需要多少布料？</p></div>
+            <div class="b-sol"><p>$s = \sqrt{576 + 100} = 26$ cm，$M = \pi \cdot 26 \times 30 = 780\pi \approx 2450.4\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个棱锥（$a = 6$ cm，$h = 8$ cm）在一半高处被截断。用差和用公式分别计算棱台的体积。</p></div>
+            <div class="b-sol"><p>$96 - 12 = 84\,\text{cm}^3$⁠。公式：$\tfrac43 (36 + 18 + 9) = 84\,\text{cm}^3$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个工件材料费 12 €，人工费 8 €，售价 32 €。利润占成本的百分之几，占售价的百分之几？</p></div>
+            <div class="b-sol"><p>利润 12 €：占成本的 60%，占售价的 37.5%。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="17,2" data-tol="0.05" data-ph="l"><p class="b-q-text">例 3 中水桶的容积是多少升，保留一位小数？</p><div class="b-sol"><p>$17\,247\,\text{cm}^3$</p></div></div>
+        <div class="b-q" data-ans="28" data-ph="cm³"><p class="b-q-text">练习 7 中的体积是多少立方厘米？</p><div class="b-sol"><p>$16 + 8 + 4$</p></div></div>
+        <div class="b-q" data-ans="7/8" data-ph="占比"><p class="b-q-text">在一半高处截断圆锥，圆台里剩下圆锥体积的几分之几？</p><div class="b-sol"><p>$1 - \tfrac18$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个圆锥 $r = 6$ cm，$h = 10$ cm。计算它的体积。</p></div>
+            <div class="b-sol"><p>$120\pi \approx 377.0\,\text{cm}^3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个花盆上口半径 10 cm，盆底半径 7 cm，高 12 cm。能装多少土？</p></div>
+            <div class="b-sol"><p>$4\pi \cdot 219 = 876\pi \approx 2752\,\text{cm}^3 \approx 2.75$ l</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个棱台的上下底面是边长 10 cm 和 4 cm 的正方形，各个梯形侧面的高是 5 cm。棱台有多高？</p></div>
+            <div class="b-sol"><p>每边多出 $3$ cm，$h = \sqrt{25 - 9} = 4$ cm。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>联系：</b>为了做广告，按 1 : 2 的比例尺做一个水桶模型。和原物相比，模型的体积是多少，侧面要用多少材料？</p></div>
+            <div class="b-sol"><p>体积 $\left(\tfrac12\right)^3 = \tfrac18$⁠，侧面积 $\left(\tfrac12\right)^2 = \tfrac14$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：莫斯科纸草书" data-toc-k="X" data-toc-short="纸草书">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>将近 4000 年前的一个棱台</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p><b>莫斯科数学纸草书</b>来自古埃及，大约是公元前 1850 年的。纸草书的第 14 题计算了一个棱台的体积：高 6，下底边长 4，上底边长 2。书写者算出 $4^2 + 4 \times 2 + 2^2 = 28$⁠，再乘以高的三分之一：56。</p>
+            <p>这正是我们的公式 $V = \tfrac{h}{3}\bigl(G_1 + \sqrt{G_1 G_2} + G_2\bigr)$⁠。埃及人是怎样发现它的，至今仍不清楚。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>莫斯科数学纸草书，第 14 题（莫斯科普希金博物馆）；据 V. J. Katz：A History of Mathematics，第 3 版，2009，第 1 章。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>柱体</h4><p>$V = G \cdot h$</p></div>
+        <div><p>圆柱 $\pi r^2 h$</p></div></div>
+    <div class="b-rueck"><div><h4>锥体</h4><p>$V = \tfrac13 G \cdot h$</p></div>
+        <div><p>圆锥：$M = \pi r s$</p></div></div>
+    <div class="b-rueck"><div><h4>球</h4><p>$V = \tfrac43 \pi r^3$⁠，$O = 4\pi r^2$</p></div>
+        <div><p>$d = 12$ cm：$904.8\,\text{cm}^3$</p></div></div>
+    <div class="b-rueck"><div><h4>台体</h4><p>$V = \tfrac{\pi h}{3}(R^2 + Rr + r^2)$</p></div>
+        <div><p>水桶：17.2 l</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="324" data-ph="cm³"><p class="b-q-text">底面边长 9 cm、高 12 cm 的棱锥：体积？</p><div class="b-sol"><p>$\tfrac13 \times 81 \times 12$</p></div></div>
+            <div class="b-q" data-ans="56" data-ph="V ="><p class="b-q-text">莫斯科纸草书的书写者算出的体积是多少（阅读与拓展）？</p><div class="b-sol"><p>$28 \times 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$r = R$ 时，圆台公式得到什么？</p><div class="b-mc"><button>圆柱</button><button>圆锥</button><button>球</button></div><div class="b-sol"><p>$\tfrac{\pi h}{3} \cdot 3R^2 = \pi R^2 h$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用计算器</div>
+            <div class="b-q" data-ans="175,9" data-tol="0.05" data-ph="cm³"><p class="b-q-text">练习 6 中的体积，保留一位小数？</p><div class="b-sol"><p>$56\pi$</p></div></div>
+            <div class="b-q" data-ans="2450,4" data-tol="0.05" data-ph="cm²"><p class="b-q-text">灯罩用的布料（练习 8），保留一位小数？</p><div class="b-sol"><p>$780\pi$</p></div></div>
+            <div class="b-q" data-ans="377" data-tol="0.05" data-ph="cm³"><p class="b-q-text">练习 11 中圆锥的体积，保留一位小数？</p><div class="b-sol"><p>$120\pi$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">几何体</span><span class="b-lab-what">旋转、展开和计算几何体</span></span></a>
+        <a class="b-lab" data-lab="cavalieri" href="../../cavalieri.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">祖暅原理（卡瓦列里原理）</span><span class="b-lab-what">截面相同，体积相同</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Oberschule 10 年级（实科方向）· 学习领域 4，依据萨克森州 Oberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-os10.js"></script>
+<script src="../../js/buch-zh/os10.js"></script>
+</body>
+</html>

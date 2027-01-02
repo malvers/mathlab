@@ -76,5 +76,8 @@ window.BuchZH && BuchZH.add('spiele', {
         // book zh-20 mathegy10-zh:
         // spielstreuung: "… nach 100 Runden $\pm 10$ €</p>" → "… $ 欧元</p>"
         [/\$ €<\/p>/g, '$ 欧元</p>'],
+        // book zh-19 mathe10-zh:
+        // fairesspiel: the amount of the verdict with the decimal point (the rule of zh-24 above keeps the German "0,50")
+        [/(班级平均每局[赚亏] )(\d+),(\d+)/g, '$1$2.$3'],
     ]
 });
