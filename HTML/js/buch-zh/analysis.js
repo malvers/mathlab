@@ -62,6 +62,12 @@ window.BuchZH && BuchZH.add('analysis', {
         'Lineare Verkettung': '线性复合', 'z. B. x^3/3 - 2x oder -cos(2x)/2': '例如 x^3/3 - 2x 或 -cos(2x)/2',
         // schar (lb7-1): Funktionenschar = 函数族, Ortskurve = 轨迹
         // gewinn (lb7-2): Kosten K = 成本, Erlös E = 收入, Gewinn G = 利润 (the letters stay), Gewinnschwelle = 盈亏平衡点, Gewinngrenze = 利润界限
+        // book zh-23 mathegy12lk-zh:
+        // abstandmin (lb9-1; keys of the tr-8 block, which zh has no block of yet): Abstandsfunktion = 距离函数, Lotfußpunkt = 垂足
+        'Gerade': '直线', 'Wurzelkurve': '平方根函数曲线', 'Kurve:': '曲线：', '$x$-Koordinate von $Q$': '$Q$ 的 $x$ 坐标',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': '拖动点 P。滑块让 Q 在曲线上移动，下图中距离 d(x) 随之增大或减小。',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': '曲线、点 P 以及曲线上的点 Q，还有它们之间的距离',
+        'Abstandsfunktion d(x) mit ihrem Minimum': '距离函数 d(x) 及其最小值',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -180,6 +186,13 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Bestimme eine Stammfunktion: $f(x) = ', '求一个原函数：$f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', '还不对。对你的答案求导来检验。提示：'],
         // schar (lb7-1)
+        // book zh-23 mathegy12lk-zh:
+        // abstandmin (lb9-1)
+        ['Jetzt: $x = ', '当前：$x = '], ['$ · am kleinsten bei $x \\approx ', '$ · 最小值在 $x \\approx '], ['$: $d_{\\min} \\approx ', '$ 处：$d_{\\min} \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ 在曲线上，距离为 $0$。'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', '最短的线段（绿色）与切线垂直：夹角 $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$。所以这个点也叫做垂足。'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', '最小值在范围的端点处，那里的线段不一定与切线垂直。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -225,5 +238,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
         [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
         [/\$ €\.(?=<\/p>|$)/g, '$$ 欧元。'],
+        // book zh-23 mathegy12lk-zh:
+        // abstandmin: the colon after Q(x, f(x)) full-width
+        [/\)\$: \$\\;d\(x\)\^2 = /g, ')$：$\\;d(x)^2 = '],
     ]
 });
