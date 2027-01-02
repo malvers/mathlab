@@ -162,6 +162,13 @@ window.BuchZH && BuchZH.add('gy6', {
         'Vielfache von 2': '2 的倍数', 'von 3': '3 的倍数', 'von 5': '5 的倍数', 'von 7': '7 的倍数',
         'ggT': '最大公因数', 'kgV': '最小公倍数',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '给 $a$ 输入一个 2 到 9999 之间的自然数。',
+        // mengen6: five reasons of the block of zh-16 above again, with the decimal point of Chinese schools in the value
+        // (whole labels are looked up before the number rule; the later key of this object wins)
+        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0.5 = \\tfrac12$ 在 0 和 1 之间。',
+        '$2{,}5$ liegt zwischen 2 und 3.': '$2.5$ 在 2 和 3 之间。',
+        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0.\\overline{3}$ 在 0 和 1 之间。',
+        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4.0 = 4$。小数点后面的 0 不改变什么。',
+        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4.5$ 在 4 和 5 之间。',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -382,6 +389,10 @@ window.BuchZH && BuchZH.add('gy6', {
                 n + ' 个数（' + list + '）。' + (more ? '像 $' + w + '$ 这样较小的倍数早已划去了。' : '')],
         [/Schon \$([^$]*)\$ ist größer als 100[.。] Alles, was noch übrig ist, ist eine Primzahl[.。] <b>Fertig: 25 Primzahlen bis 100[.。]<\/b>/g,
             '$$$1$ 已经大于 100。剩下的都是质数。<b>完成：100 以内共有 25 个质数。</b>'],
+        // bruchbild6: a decimal comma in front of a period bar ("16{,}\overline{6}") → decimal point
+        [/(\d)\{,\}(?=\\overline)/g, '$1.'],
+        // mengen6: the labels of the picture with a German decimal comma ("0,5", "4,0") → decimal point
+        [/>(\d+),(\d+)</g, '>$1.$2<'],
         // primfaktor6: "Faktorbaum von 360" → "360 的因数树"
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
     ]
