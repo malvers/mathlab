@@ -159,6 +159,8 @@ window.BuchZH && BuchZH.add('os8', {
         [' Stücke bilden fast ein Rechteck. Seine Höhe ist fast der Radius $r$ (hier $', ' 份几乎拼成一个长方形。它的宽几乎等于半径 $r$（这里是 $r$ 的 $'],
         // zylinderos8: the mass row
         ['Masse (Holz, $', '质量（木头，$'], ['Masse (Aluminium, $', '质量（铝，$'], ['Masse (Stahl, $', '质量（钢，$'],
+        // zylinderos8: check helpers for the pieces of the picture's label (a rule below) and of the mass row
+        [' mit dem Radius ', ' 半径为 '], [' cm und der Höhe ', ' cm、高为 '], ['Masse (', '质量（'],
         // zaehlenos8
         ['Die Wahrscheinlichkeit, dass eine zufällige Sitzordnung genau die alphabetische ist: $', '随机排出的座位顺序正好是按字母顺序的概率：$'],
         ['Vorspeise: ', '前菜：'], ['Hauptgericht: ', '主菜：'], ['Nachtisch: ', '甜点：'], ['T-Shirt: ', 'T 恤：'], ['Hose: ', '裤子：'], ['Schuhe: ', '鞋：'],
