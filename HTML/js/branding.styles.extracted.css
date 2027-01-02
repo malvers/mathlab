@@ -657,6 +657,48 @@
                 filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.35));
             }
 
+            /* Word badge in place of a flag: Arabic «ع» and Dari «دری» (CyberUI.CYBER_LANG_BADGES, Doc 02.01.2027) - in the
+               hub's flag row and on the mini-rail language button. A tile of the size of the flag pictures (js/apple-emoji.js:
+               1em box, the flag itself about 0.9 × 0.62 em), white with a soft fold like Apple's flags, the word centred in
+               Vazirmatn (the face of the Arabic and Dari books, fonts/vazirmatn-ofl.txt). --lb-s is the word's size in em of
+               the flag; width and height are divided by it so the tile stays flag-sized whatever the word. Colours in oklch() on
+               purpose: js/farbschema.js translates hex/rgb/hsl only, so the tile keeps its colours in every scheme, as the flag
+               pictures do. */
+            @font-face {
+                font-family: 'Lang Badge';
+                font-style: normal;
+                font-weight: 700;
+                font-display: swap;
+                src: url('../fonts/vazirmatn-ad-nl-bold.woff2') format('woff2');
+                unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+            }
+            .lang-badge {
+                --lb-s: 0.44;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                width: calc(0.92em / var(--lb-s));
+                height: calc(0.64em / var(--lb-s));
+                font-size: calc(var(--lb-s) * 1em);
+                vertical-align: middle;
+                padding: 0 0 calc(0.06em / var(--lb-s));
+                border-radius: calc(0.1em / var(--lb-s));
+                background: linear-gradient(115deg, oklch(100% 0 0) 0%, oklch(96.5% 0.004 250) 38%, oklch(90% 0.012 255) 52%, oklch(97.3% 0.003 250) 70%, oklch(92.6% 0.01 255) 100%);
+                box-shadow: inset 0 0 0 calc(0.025em / var(--lb-s)) oklch(22% 0.03 260 / 0.28);
+                color: oklch(23% 0.05 260);
+                font-family: 'Lang Badge', 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+                font-weight: 700;
+                font-style: normal;
+                line-height: 1;
+                letter-spacing: 0;
+                text-transform: none;
+                white-space: nowrap;
+                overflow: hidden;
+                user-select: none;
+            }
+            .lang-badge--ar { --lb-s: 0.62; }
+
             @keyframes pulse-red-dot {
                 0% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px #ff4d4d); }
                 50% { opacity: 0.5; transform: scale(0.8); filter: drop-shadow(0 0 8px #ff4d4d); }

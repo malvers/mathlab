@@ -58,8 +58,9 @@ class CyberUI {
     }
 
     /** Supported lab languages — order when cycling on click (same set as CyberI18n.LANGS in js/i18n.js).
-     *  Swahili (sw) is not offered for now (Doc, 20.12.2026): no Kenyan flag here, a stored sw falls back to en there. */
-    static CYBER_LANG_ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'];
+     *  Swahili (sw) is not offered for now (Doc, 20.12.2026): no Kenyan flag here, a stored sw falls back to en there.
+     *  prs (Dari), ar, zh since 02.01.2027, in the order of the book editions. */
+    static CYBER_LANG_ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk', 'prs', 'ar', 'zh'];
 
     static CYBER_LANG_FLAGS = {
         de: '🇩🇪',
@@ -71,7 +72,16 @@ class CyberUI {
         nl: '🇳🇱',
         tr: '🇹🇷',
         uk: '🇺🇦',
+        prs: 'دری',
+        ar: 'ع',
+        zh: '🇨🇳',
     };
+
+    /** Languages shown as a word badge instead of a flag (Doc, 02.01.2027): Arabic is spoken in many countries - the flag of
+     *  the Arab League is unknown to most, one country's flag leaves out the others; Dari likewise (the flag of Afghanistan is
+     *  contested since 2021). The books have no flag for them either («النسخة العربية», «نسخهٔ دری»). The badge is a
+     *  flag-sized tile with the word (.lang-badge in js/branding.styles.extracted.css); the hub's flag row uses the same. */
+    static CYBER_LANG_BADGES = { prs: 'fa-AF', ar: 'ar' };
 
     /** Mini-rail: one flag; click → next language (?lang= + reload). */
     static injectMiniRailLangButton() {
@@ -188,9 +198,17 @@ class CyberUI {
         const hint = CyberI18n.get('ui.mini_rail_lang_title');
         const titleBase = hint && hint !== 'ui.mini_rail_lang_title' ? hint : 'Language';
 
+        const badgeLang = CyberUI.CYBER_LANG_BADGES[code];
         document.querySelectorAll('.nav-btn-lang-display').forEach((btn) => {
             const span = btn.querySelector('.rail-lang-flag');
-            if (span) span.textContent = flag;
+            if (span && badgeLang) {
+                const badge = document.createElement('span');
+                badge.className = 'lang-badge lang-badge--' + code;
+                badge.lang = badgeLang;
+                badge.dir = 'rtl';
+                badge.textContent = flag;
+                span.replaceChildren(badge);
+            } else if (span) span.textContent = flag;
             btn.title = `${titleBase} · ${code.toUpperCase()}`;
             btn.setAttribute('aria-label', `${titleBase} (${code})`);
         });
