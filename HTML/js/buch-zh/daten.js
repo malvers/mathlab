@@ -8,18 +8,7 @@
 window.BuchZH && BuchZH.add('daten', {
     word: {
         // book zh-11 mathegy7-zh:
-        // achsentrick (also on the GY 9 pages; Säulendiagramm = 条形统计图)
-        'Abgeschnittene Achse': '截断的坐标轴', 'Bild statt Balken': '用图画代替长条', 'Achse beginnt bei': '坐标轴起点', 'Trick': '花招',
-        'Säulendiagramm Mitglieder eines Sportvereins': '条形统计图：一个体育俱乐部的会员人数',
-        'Die Achse beginnt nicht bei null. Bei Säulen täuscht das immer, denn das Auge vergleicht ihre Höhen. In Liniendiagrammen ist ein späterer Achsenbeginn üblich, dann aber mit deutlichem Bruchzeichen.':
-            '坐标轴不是从零开始的。对条形图来说这总是会误导人，因为眼睛比较的是长条的高度。在折线统计图中，坐标轴从较大的数开始是常见的，但这时要画上明显的折断符号。',
-        'Achse ab null: Die Höhen sind ehrlich vergleichbar.': '坐标轴从零开始：高度可以如实地比较。',
-        '2020: 100 Mio. €': '2020 年：1 亿欧元', '2025: 200 Mio. €': '2025 年：2 亿欧元',
-        'Zwei Geldsymbole, das zweite doppelt so hoch und doppelt so breit': '两个钱币符号，第二个的高度和宽度都是第一个的两倍',
-        'Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.':
-            '营业额<b>翻了一番</b>。右边的图画高度是左边的两倍，可是宽度也是两倍。',
-        'Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.':
-            '眼睛比较的是面积：$2 \\cdot 2 = 4$，图画看起来大了<b>四倍</b>。如果画成立体的，甚至是 $2^3 = 8$ 倍。',
+        // achsentrick: the words of the zh-24b block below (one Chinese per German key)
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // the whole module (first Chinese book with the widgets of js/buch-daten.js)
         // achsentrick: Säulendiagramm = 柱形图
@@ -46,8 +35,6 @@ window.BuchZH && BuchZH.add('daten', {
     },
     phrase: [
         // book zh-11 mathegy7-zh:
-        // achsentrick
-        ['Tatsächlich: $', '实际上：$'],
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // achsentrick
         ['Tatsächlich: $', '实际上：$'],
@@ -66,10 +53,6 @@ window.BuchZH && BuchZH.add('daten', {
     ],
     rule: [
         // book zh-11 mathegy7-zh:
-        // achsentrick: "Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> 3.7-mal so hoch wie die erste.", "also ein Plus von 6.1 %"
-        [/Mitglieder eines Sportvereins[.。] Die letzte Säule <b>wirkt<\/b> ([\d.,]+)-mal so hoch wie die erste[.。]/g,
-            '一个体育俱乐部的会员人数。最后一个长条<b>看起来</b>是第一个的 $1 倍高。'],
-        [/\$, also ein Plus von ([\d.,]+) ?%[.。]/g, '$$，也就是只增加了 $1%。'],
         // book zh-24b pruefung-zh (BLF, Vergleichsarbeit: blf-*, va-*):
         // achsentrick: "Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> 3,7-mal so hoch wie die erste.", "also ein Plus von 6,1 %"
         [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d.,]+)-mal so hoch wie die erste\./g,
