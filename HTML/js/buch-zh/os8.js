@@ -231,7 +231,8 @@ window.BuchZH && BuchZH.add('os8', {
         [/ → (\d+) Pakete zu \$/g, ' → $1 包，每包 $$'],
         [/\\text\{m\}\^2 : 7 \\approx /g, '\\text{m}^2 \\div 7 \\approx '],
         [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\text{L}$ → ' + n + ' 桶（每桶 5 L）'],
-        [/Annahmen: Laminat im Paket zu ([\d.]+) m² für 21,90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
+        // (21[,.]90: js/buch-zh/finanz.js, loaded before this file on lb6, turns "21,90 €" into "21.90 €" first)
+        [/Annahmen: Laminat im Paket zu ([\d.]+) m² für 21[,.]90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24[,.]95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             (m, p) => '假设：复合地板每包 ' + p + ' m²，21.90 欧元；门 1.8 m²，窗 1.56 m²；1 L 涂料可刷 7 m²，每桶 5 L，24.95 欧元。地板和涂料只能整包、整桶买：向上取整。'],
         // fahrrados8: the chain drive and the labels in its picture
         [/Kettenantrieb: Kettenblatt mit (\d+) Zähnen, Ritzel mit (\d+) Zähnen und das Hinterrad/g, '链传动：$1 齿的牙盘、$2 齿的飞轮和后轮'],
