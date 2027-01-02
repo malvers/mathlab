@@ -197,6 +197,9 @@ window.BuchZH && BuchZH.add('gy6', {
         [', und $', '，而 $'], ['Es passen: ', '满足的有：'], ['Bisher passt keiner.', '到目前为止一个也不满足。'],
         // pfeile6
         ['Pfeildarstellung: ', '箭头图：'],
+        // pfeile6: the six names inside the picture's aria label (the buttons are words of zh-16 above)
+        ['Schüler → Vorname', '学生 → 名字'], ['Vorname → Schüler', '名字 → 学生'], ['Schüler → Sitzplatz', '学生 → 座位'],
+        ['Zahl → Teiler', '数 → 因数'], ['Zahl → Doppeltes', '数 → 2 倍'], ['Zahl → Rest bei : 3', '数 → 除以 3 的余数'],
         ['<b>mehrdeutig:</b> von einem Element gehen mehrere Pfeile aus. <b>eindeutig:</b> von jedem genau einer. <b>eineindeutig:</b> eindeutig, und auch rückwärts eindeutig.',
             '<b>一对多：</b>从一个元素引出几个箭头。<b>唯一对应：</b>从每个元素恰好引出一个箭头。<b>一一对应：</b>是唯一对应，并且反过来也是唯一对应。'],
         // darstellung6
@@ -216,6 +219,11 @@ window.BuchZH && BuchZH.add('gy6', {
             '千米数越多，就越贵。但商在变化：<b>不成比例</b>。这条直线不经过原点。'],
         // dreisatz6
         ['Schritt 2: Rechne auf eins zurück. ', '第 2 步：先求一份。'],
+        // dreisatz6, proportional6: the sentences with a euro sign again as pieces (inside <b> the whole label is looked up only
+        // after the euro rule; the same Chinese as the words of zh-16 above)
+        ['3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?', '3 kg 苹果 7.50 欧元。5 kg 多少钱？'], ['5 kg Äpfel kosten 12,50 €.', '5 kg 苹果 12.50 欧元。'],
+        ['5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?', '5 本练习本 4 欧元。8 本练习本多少钱？'], ['8 Hefte kosten 6,40 €.', '8 本练习本 6.40 欧元。'],
+        ['Äpfel: 1 kg kostet 2,50 €', '苹果：1 kg 2.50 欧元'],
         ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', '成正比例：两边用同一个数做同样的运算。'],
         ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
             '成反比例：右边做相反的运算。左边的“÷ 4”到右边变成“× 4”。'],
@@ -353,10 +361,12 @@ window.BuchZH && BuchZH.add('gy6', {
         [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)[.。] /g, (m, k) => '这个对应是' +
             ({ 'mehrdeutig': '一对多的', 'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应', 'eineindeutig': '一一对应' })[k] + '。'],
         // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
-        [/Gewählt: Uhrzeit /g, '已选：时刻 '], [/ → Temperatur /g, ' → 温度 '],
+        [/Gewählt: Uhrzeit /g, 'Gewählt: 时刻 '], [/ → Temperatur /g, ' → 温度 '],
+        [/Gewählt: ([^<]*?)\. /g, '已选：$1。'],
         // dreisatz6: "4 Pumpen" → "4 台水泵"; the arrows "↓ : 3" → "↓ ÷ 3"
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' + ({ 'Pumpen': '台水泵', 'Hefte': '本练习本', 'Kaninchen': '只兔子', 'Tage': '天' })[u] + '<'],
         [/(↓ ): (?=\d)/g, '$1÷ '],
+        [/(↓ )· (?=\d)/g, '$1× '],
         // proportional6: the head of the quotient column
         [/<th>\$y : x\$<\/th>/g, '<th>$$y \\div x$$</th>'],
         // konstruktion6: the sentence with the two lengths, the picture's aria label
@@ -373,8 +383,8 @@ window.BuchZH && BuchZH.add('gy6', {
             '$$$1$ 已经大于 100。剩下的都是质数。<b>完成：100 以内共有 25 个质数。</b>'],
         // bruchbild6: a decimal comma in front of a period bar ("16{,}\overline{6}") → decimal point
         [/(\d)\{,\}(?=\\overline)/g, '$1.'],
-        // mengen6: the labels of the picture with a German decimal comma ("0,5", "4,0") → decimal point
-        [/>(\d+),(\d+)</g, '>$1.$2<'],
+        // mengen6, dreisatz6: a German decimal comma in a label or a cell ("0,5", "7,50 €") → decimal point
+        [/>(\d+),(\d+)( €)?</g, '>$1.$2$3<'],
         // primfaktor6: "Faktorbaum von 360" → "360 的因数树"
         [/Faktorbaum von (\d+)/g, '$1 的因数树'],
         // book zh-16 mathe7-zh:
