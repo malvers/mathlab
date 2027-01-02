@@ -133,7 +133,7 @@ window.BuchZH && BuchZH.add('gy6', {
     rule: [
         // zh0: notation of the module, for every book
         // the division sign ÷ of Chinese schools in the formulas the widgets write ("3{,}6 : 0{,}4", "\tfrac34 : \tfrac12")
-        [/(\d|\}) : (?=\d|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '],
+        [/\$[^$]*\$/g, t => t.replace(/(\d|\}) : (?=\d|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div ')],
         // book zh-16 mathe7-zh:
         // the data of the module outside the widgets (check.mjs gy6/*): the reasons of pfeile6, the colours of the wheel,
         // the points of linien6 (U, I, H, S stay, as the German drawing)

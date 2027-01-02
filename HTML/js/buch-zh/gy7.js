@@ -220,8 +220,9 @@ window.BuchZH && BuchZH.add('gy7', {
     ],
     rule: [
         // zh0: notation of the module, for every book
-        // the division sign ÷ of Chinese schools in the formulas the widgets write ("3{,}6 : 0{,}4", "(-12) : 4")
-        [/(\d|\}|\)) : (?=\d|\(|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '],
+        // the division sign ÷ of Chinese schools in the formulas the widgets write ("3{,}6 : 0{,}4", "(-12) : 4"); only inside TeX,
+        // so the term buttons of termbaum8 (their own rule in gy8.js) and a map scale 1 : 1000 keep their colon
+        [/\$[^$]*\$/g, t => t.replace(/(\d|\}|\)) : (?=\d|\(|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div ')],
         // the cube of BODY: the button of faltnetz7 (followed by the next solid, never by the die of other modules),
         // the name in bold before the counts ("<b>Würfel</b> · Ecken", "<b>Würfel</b>: 6 Vierecke")
         [/(data-v="wuerfel">)(?:Würfel|骰子|\u0003\d+\u0004)(?=<\/button><button type="button" data-v="(?:quader|oktaeder)">)/g, '$1正方体'],
