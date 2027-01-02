@@ -269,6 +269,7 @@ window.BuchZH && BuchZH.add('gy5', {
         [/Als Dezimalzahlen: A ≈ ([\d.]+), B ≈ ([\d.]+)\. Weiter rechts auf dem Zahlenstrahl heißt größer\./, '化成小数：A ≈ $1，B ≈ $2。在数轴上越靠右的数越大。'],
         // komma5: ÷ on the division buttons (": 10")
         [/(<button type="button" class="b-btn" data-o="d" data-k="\d+">): /g, '$1÷ '],
+        [/(<button type="button" class="b-btn" data-o="m" data-k="\d+">)· /g, '$1× '],
         // winkel5: the kinds of angle (锐角, 直角, 钝角, 平角, 周角; 零角, 优角 between 180° and 360°)
         ...(() => {
             const K = { 'Nullwinkel': '零角', 'spitzer Winkel': '锐角', 'rechter Winkel': '直角', 'stumpfer Winkel': '钝角',
