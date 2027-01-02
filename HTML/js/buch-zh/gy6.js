@@ -239,6 +239,9 @@ window.BuchZH && BuchZH.add('gy6', {
         [', und $', '，而 $'], ['Es passen: ', '满足的有：'], ['Bisher passt keiner.', '到目前为止一个也不满足。'],
         // pfeile6
         ['Pfeildarstellung: ', '箭头图：'],
+        // pfeile6: the six names inside the picture's aria label (the buttons are words of zh-16 above)
+        ['Schüler → Vorname', '学生 → 名字'], ['Vorname → Schüler', '名字 → 学生'], ['Schüler → Sitzplatz', '学生 → 座位'],
+        ['Zahl → Teiler', '数 → 因数'], ['Zahl → Doppeltes', '数 → 2 倍'], ['Zahl → Rest bei : 3', '数 → 除以 3 的余数'],
         ['<b>mehrdeutig:</b> von einem Element gehen mehrere Pfeile aus. <b>eindeutig:</b> von jedem genau einer. <b>eineindeutig:</b> eindeutig, und auch rückwärts eindeutig.',
             '<b>一对多：</b>从一个元素引出几个箭头。<b>唯一对应：</b>从每个元素恰好引出一个箭头。<b>一一对应：</b>是唯一对应，并且反过来也是唯一对应。'],
         // darstellung6
@@ -373,7 +376,8 @@ window.BuchZH && BuchZH.add('gy6', {
         [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)[.。] /g, (m, k) => '这个对应是' +
             ({ 'mehrdeutig': '一对多的', 'eindeutig, aber nicht eineindeutig': '唯一对应，但不是一一对应', 'eineindeutig': '一一对应' })[k] + '。'],
         // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
-        [/Gewählt: Uhrzeit /g, '已选：时刻 '], [/ → Temperatur /g, ' → 温度 '],
+        [/Gewählt: Uhrzeit /g, 'Gewählt: 时刻 '], [/ → Temperatur /g, ' → 温度 '],
+        [/Gewählt: ([^<]*?)\. /g, '已选：$1。'],
         // dreisatz6: "4 Pumpen" → "4 台水泵"; the arrows "↓ : 3" → "↓ ÷ 3"
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' + ({ 'Pumpen': '台水泵', 'Hefte': '本练习本', 'Kaninchen': '只兔子', 'Tage': '天' })[u] + '<'],
         [/(↓ ): (?=\d)/g, '$1÷ '],
