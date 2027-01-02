@@ -138,8 +138,8 @@ window.BuchZH && BuchZH.add('gy5', {
         // stellenwert5 (the number in words is the zh0 rule)
         ['Als Zehnerbruch: ', '写成分母是 10、100、1000 的分数：'],
         // zahlenstrahl5
-        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', '是 5, 6, 7, 8 或 9 时，<b>五入</b>。'],
-        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', '是 0, 1, 2, 3 或 4 时，<b>四舍</b>。'],
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', '是 5, 6, 7, 8 或 9，<b>五入</b>。'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', '是 0, 1, 2, 3 或 4，<b>四舍</b>。'],
         // quader5
         ['Alle 12 Kanten zusammen: ', '12 条棱的总长：'],
         // bruch5
@@ -250,6 +250,7 @@ window.BuchZH && BuchZH.add('gy5', {
         [/Gerundet auf (Zehner|Hunderter|Tausender|Zehntausender|Hunderttausender|Millionen)\. Entscheidend ist die Ziffer rechts davon: /, (m, p) => '精确到' +
             ({ 'Zehner': '十位', 'Hunderter': '百位', 'Tausender': '千位', 'Zehntausender': '万位',
                 'Hunderttausender': '十万位', 'Millionen': '百万位' })[p] + '。关键看它右边一位上的数：'],
+        [/(上的数：<b>\d<\/b>)\. /, '$1，'],
         [/^Zahlenstrahl mit der Zahl (.+) zwischen (.+) und (.+)$/, '数轴：$2 和 $3 之间的数 $1'],
         // quader5: the aria label, the layers of unit cubes
         [/^Quader (\d+) mal (\d+) mal (\d+)$/, '长 $1、宽 $2、高 $3 的长方体'],
@@ -264,6 +265,8 @@ window.BuchZH && BuchZH.add('gy5', {
         [/Kürzen mit (\d+) ergibt (\$[^$]*\$)\./, '分子分母同除以 $1，约分得 $2。'],
         // bruchstrahl5
         [/Auf denselben Nenner (\d+) gebracht: /, '通分，分母都化成 $1：'],
+        [/\$\. Jetzt vergleicht man nur die Zähler: (\d+) ([<>=]) (\d+)\./, '$$。现在只要比较分子：$1 $2 $3。'],
+        [/Als Dezimalzahlen: A ≈ ([\d.]+), B ≈ ([\d.]+)\. Weiter rechts auf dem Zahlenstrahl heißt größer\./, '化成小数：A ≈ $1，B ≈ $2。在数轴上越靠右的数越大。'],
         // komma5: ÷ on the division buttons (": 10")
         [/(<button type="button" class="b-btn" data-o="d" data-k="\d+">): /g, '$1÷ '],
         // winkel5: the kinds of angle (锐角, 直角, 钝角, 平角, 周角; 零角, 优角 between 180° and 360°)
