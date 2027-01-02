@@ -173,6 +173,9 @@ window.BuchZH && BuchZH.add('gy6', {
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book zh-15 mathe6-zh:
+        // pfeile6: the six assignments inside the picture's aria label ("Pfeildarstellung: Zahl → Teiler"), as the words of the zh-16 block
+        ['Schüler → Vorname', '学生 → 名字'], ['Vorname → Schüler', '名字 → 学生'], ['Schüler → Sitzplatz', '学生 → 座位'],
+        ['Zahl → Teiler', '数 → 因数'], ['Zahl → Doppeltes', '数 → 2 倍'], ['Zahl → Rest bei : 3', '数 → 除以 3 的余数'],
         // bruchbild6
         ['Bruch: $', '分数：$'], ['Dezimalzahl: $', '小数：$'], ['Prozent: $', '百分数：$'],
         ['Der gekürzte Nenner ', '约分后的分母 '],
@@ -320,6 +323,8 @@ window.BuchZH && BuchZH.add('gy6', {
         // a repeating decimal in TeX (bruchbild6: 83{,}\overline{3}\,\%): the decimal point of Chinese schools
         [/(\d)\{,\}(\d*\\overline\{)/g, '$1.$2'],
         // book zh-15 mathe6-zh:
+        // darstellung6: the full stop after the chosen pair ("Gewählt: t 2 → h 15. ")
+        [/(Gewählt: [^<.]*?→ [^<]*?\d)\. /g, '$1。'],
         // zufall6 on pages that also load gy5: its word 'Zahl' → 数 parks the coin side "Zahl" before the zh-16 rule below runs, so the
         // coin side 反面 is tied to the place of the placeholder: the last of the two rows of the coin table, the second bar label
         // of the coin chart (x 235; the dice labels are digits, the wheel has three bars at other places)
