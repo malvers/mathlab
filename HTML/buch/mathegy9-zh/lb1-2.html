@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 9 · 第 1.2 章 · 幂函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="整数指数与有理数指数、对称性、零点与极点、渐近线。第 1.2 章，互动教科书《数学 · Gymnasium 9》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.2 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.2 章 · 学习领域 1 · 9月</p>
+            <h1>幂函数</h1>
+            <p class="b-hero-lead">正方形的面积随 $a^2$ 增长，正方体的体积随 $a^3$ 增长，灯的亮度随 $\tfrac{1}{r^2}$ 减小。这一切背后都是<b>幂函数</b>。你将认识它们的图象，读出<b>对称性</b>、<b>定义域</b>和<b>值域</b>，并求出<b>零点</b>、<b>极点</b>和<b>渐近线</b>。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">1 个实验室</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2","x^3","1/x"]' data-labels='["x²","x³","1/x"]' data-lat="[1.75,1.3,2]" data-x="-2.5,2.5" data-y="-3,3" data-pts="[[1,1],[-1,1],[-1,-1]]" data-h="240" data-aria="x 的平方、x 的立方和 x 分之 1 的图象"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>画出指数为自然数、负数和分数时 $f(x) = x^n$ 的图象草图</li>
+                <li>由指数判断<b>定义域</b>、<b>值域</b>和<b>对称性</b></li>
+                <li>借助 CAS 提出猜想，并用函数解析式加以论证</li>
+                <li>求<b>零点</b>、<b>极点</b>以及水平和竖直<b>渐近线</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="9" data-ph="f(−3) ="><p class="b-q-text">$f(x) = x^2$⁠。计算 $f(-3)$⁠。</p><div class="b-sol"><p>$(-3)^2 = 9$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">哪个点在 $y = x^3$ 的图象上？</p><div class="b-mc"><button>$(2, 6)$</button><button>$(-2, 8)$</button><button>$(-2, -8)$</button></div><div class="b-sol"><p>$(-2)^3 = -8$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="数"><p class="b-q-text">计算 $2^{-2}$⁠。</p><div class="b-sol"><p>$\tfrac{1}{4} = 0.25$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="数"><p class="b-q-text">计算 $9^{\frac12}$⁠。</p><div class="b-sol"><p>$\sqrt{9} = 3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">一族图象</div>
+            <div class="b-text"><p>在同一个坐标系中画出 $-1.5 \leq x \leq 1.5$ 时 $y = x$⁠、$y = x^2$⁠、$y = x^3$ 和 $y = x^4$ 的图象。</p>
+                <ul><li>四个图象都经过哪些点？</li><li>指数为偶数的图象有什么共同点？指数为奇数的呢？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">更快到达</div>
+            <div class="b-text"><p>以速度 $v$ 行驶 120 km 所用的时间为 $t = \tfrac{120}{v}$（单位为小时，$v$ 的单位为 km/h）。</p>
+                <ul><li>对 $v = 10, 20, 30, 60, 120, 240$ 列一张函数值表。速度加倍会怎样？</li><li>$v$ 很小和很大时会怎样？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2 和 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">用 CAS 提出猜想</div>
+            <div class="b-text"><p>让你们的 CAS 画出 $y = x^{\frac12}$⁠、$y = x^{\frac13}$ 和 $y = x^{\frac32}$ 的图象。</p>
+                <ul><li>为什么 $y$ 轴左边缺了一部分？</li><li>图象在哪里位于直线 $y = x$ 上方，在哪里位于下方？提出一个猜想。</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">幂函数与根式函数</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="自然数指数" data-toc-k="1" data-toc-short="1 xⁿ">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>指数为自然数的幂函数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>边长为 $a$ 的正方形的面积为 $A(a) = a^2$⁠，正方体的体积为 $V(a) = a^3$⁠。把 $a$ 加倍，面积变为四倍，体积变为八倍。两者都是幂函数，只是指数不同。</p></div></div>
+            <div class="b-text"><p>函数 $f(x) = x^n$ 叫做<b>幂函数</b>。$n$ 是偶数还是奇数，决定了图象的形状：$n$ 为偶数时 $(-x)^n = x^n$⁠，$n$ 为奇数时 $(-x)^n = -x^n$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · $f(x) = x^n$⁠，$n \in \mathbb{N}$⁠，$n \geq 1$</div>
+                <div class="b-text">
+                    <p>定义域 $D = \mathbb{R}$⁠。所有图象都经过 $(0, 0)$ 和 $(1, 1)$⁠。</p>
+                    <p><b>$n$ 为偶数：</b>图象<b>关于 $y$ 轴对称</b>，$f(-x) = f(x)$⁠，值域 $W = \{\, y \mid y \geq 0 \,\}$⁠，经过 $(-1, 1)$⁠。</p>
+                    <p><b>$n$ 为奇数：</b>图象<b>关于原点对称</b>，$f(-x) = -f(x)$⁠，值域 $W = \mathbb{R}$⁠，经过 $(-1, -1)$⁠。</p>
+                    <p>$n$ 越大，图象在 $|x| < 1$ 时越平，在 $|x| > 1$ 时越陡。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>名称：</b>$y = x^2$ 的图象叫做标准抛物线，$n \geq 2$ 时 $y = x^n$ 的图象叫做 $n$ 次抛物线。</p>
+            <p class="b-note"><b>检验对称性：</b>代入 $-x$⁠。结果是 $f(x)$⁠，图象就关于 $y$ 轴对称；结果是 $-f(x)$⁠，就关于原点对称。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 幂函数</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个指数。用“显示同类”可以加上指数类型相同的图象。白色的点是所有这些图象的公共点。</p>
+        <div data-widget="potenzfunktion" data-n="3"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 函数值与对称性</div>
+            <div class="b-text"><p>对 $f(x) = x^4$ 计算 $f(-2)$ 和 $f(0.5)$⁠，并说明它的对称性。</p></div>
+            <div class="b-sol"><p>解：$f(-2) = 16$⁠，$f(0.5) = 0.0625 = \tfrac{1}{16}$⁠。</p>
+                <p>$f(-x) = (-x)^4 = x^4 = f(x)$⁠：<span class="b-res">关于 $y$ 轴对称</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 反过来求</div>
+            <div class="b-text"><p>$f(x) = x^3$ 在哪里取值 $-64$⁠？$g(x) = x^4$ 在哪些位置取值 $81$⁠？</p></div>
+            <div class="b-sol"><p>解：$x^3 = -64$⁠：<span class="b-res">$x = -4$</span>。$x^4 = 81$⁠：<span class="b-res">$x = \pm 3$</span>。</p>
+                <p>指数为偶数时，每个正的函数值都对应两个位置，关于 $y$ 轴对称。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>下列各点在 $f(x) = x^5$ 的图象上吗？$A(2, 32)$⁠，$B(-1, 1)$⁠，$C\!\left(\tfrac12, \tfrac{1}{32}\right)$⁠，$D(-2, -32)$</p></div>
+            <div class="b-sol"><p>$A$ 在，$B$ 不在（$(-1)^5 = -1$⁠），$C$ 在，$D$ 在。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>分别写出 $y = x^6$ 和 $y = x^7$ 的值域、对称性以及它们与 $y = x^2$ 的公共点。</p></div>
+            <div class="b-sol"><p>$x^6$⁠：$y \geq 0$⁠，关于 $y$ 轴对称，公共点 $(-1, 1)$⁠、$(0, 0)$⁠、$(1, 1)$⁠。$x^7$⁠：$\mathbb{R}$⁠，关于原点对称，与 $x^2$ 的公共点：$(0, 0)$ 和 $(1, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x$ 取哪些值时 $x^4 < x^2$⁠？借助图象说明理由。</p></div>
+            <div class="b-sol"><p>当 $0 < |x| < 1$⁠，即 $-1 < x < 1$ 且 $x \neq 0$ 时。这时 $x^2 < 1$⁠，$x^4 = x^2 \cdot x^2 < x^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>把正方体的棱长变为原来的三倍。表面积和体积怎样变化？如果棱长只增加 10% 呢？</p></div>
+            <div class="b-sol"><p>表面积 $\cdot 9$⁠，体积 $\cdot 27$⁠。增加 $10\%$ 时：$1.1^2 = 1.21$⁠，即表面积增加 $21\%$⁠；$1.1^3 = 1.331$⁠，即体积增加 $33.1\%$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一般地证明：$n$ 为奇数时 $(-x)^n = -x^n$⁠。由此推出图象关于原点对称。</p></div>
+            <div class="b-sol"><p>$(-x)^n = (-1)^n x^n$⁠，而 $n$ 为奇数时 $(-1)^n = -1$⁠。如果 $(x, y)$ 在图象上，那么 $(-x, -y)$ 也在图象上：这就是关于原点的中心对称。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="-8" data-ph="f(−2) ="><p class="b-q-text">$f(x) = x^3$⁠。计算 $f(-2)$⁠。</p><div class="b-sol"><p>$(-2)^3 = -8$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = x^4$ 的值域是什么？</p><div class="b-mc"><button>$y \geq 0$</button><button>$\mathbb{R}$</button><button>$y > 0$</button></div><div class="b-sol"><p>指数为偶数，并且能取到 $0^4 = 0$⁠。</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="个数"><p class="b-q-text">$y = x^2$ 和 $y = x^4$ 的图象有几个公共点？</p><div class="b-sol"><p>$(-1, 1)$⁠、$(0, 0)$ 和 $(1, 1)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="负指数与有理数指数" data-toc-k="2" data-toc-short="2 双曲线">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">借助 CAS · 4 课时</span></div>
+    <h2><span class="b-no">2</span>负指数与有理数指数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>速度加倍时，行驶时间 $t = \tfrac{120}{v} = 120 \cdot v^{-1}$ 减半。它的图象是一条<b>双曲线</b>：$v$ 很小时它越来越接近 $t$ 轴，$v$ 很大时越来越接近 $v$ 轴，但永远不会到达。</p></div></div>
+            <div class="b-text"><p>利用第 1.1 章中幂的运算法则，负指数和分数指数也可以看作函数。分数指数时，函数只对 $x \geq 0$ 有定义，因为方根只对非负数有定义。</p>
+                <p>把指数为自然数的幂函数（前面可能带有系数）相加，就得到一个<b>多项式</b>，例如 $2x^3 - x + 4$⁠。最大的指数叫做多项式的<b>次数</b>。多项式函数也叫做整式函数。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 负指数与有理数指数</div>
+                <div class="b-text">
+                    <p>$f(x) = x^{-n} = \dfrac{1}{x^n}$（$n \in \mathbb{N}$⁠）：$D = \mathbb{R} \setminus \{0\}$⁠，图象是经过 $(1, 1)$ 的<b>双曲线</b>。</p>
+                    <p>$n$ 为偶数：关于 $y$ 轴对称，$W = \{\, y \mid y > 0 \,\}$ · $n$ 为奇数：关于原点对称，$W = \mathbb{R} \setminus \{0\}$⁠。</p>
+                    <p>$f(x) = x^{\frac{p}{q}} = \sqrt[q]{x^p}$⁠：对 $x \geq 0$ 有定义（指数为负时对 $x > 0$⁠），没有对称性，经过 $(1, 1)$⁠。</p>
+                    <p>当 $x \geq 0$ 时，$y = x^{\frac12} = \sqrt{x}$ 是 $y = x^2$ 的反函数：它的图象是抛物线的右半支关于 $y = x$ 的对称图形。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>谁在上面？</b>当 $0 < x < 1$ 时，指数<b>较小</b>的幂较大：$0.25^{\frac12} = 0.5$⁠，而 $0.25^2 = 0.0625$⁠。当 $x > 1$ 时正好相反。</p>
+            <p class="b-note"><b>在 CAS 中</b>要带括号输入 $x^{(1/3)}$⁠。不带括号，计算器会算成 $\tfrac{x^1}{3}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从双曲线到根式</div>
+        <p class="b-help" style="margin:0 0 12px">比较 $x^{-1}$ 与 $x^{-2}$⁠，以及 $x^{\frac12}$ 与 $x^{\frac13}$ 和 $x^{\frac32}$⁠。指数为负时，图中用红色显示渐近线。</p>
+        <div data-widget="potenzfunktion" data-n="-2"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 一条双曲线</div>
+            <div class="b-text"><p>对 $f(x) = x^{-2}$ 计算 $f(0.5)$⁠、$f(-2)$ 和 $f(10)$⁠。你发现了什么？</p></div>
+            <div class="b-sol"><p>解：$f(0.5) = \tfrac{1}{0.25} = 4$⁠，$f(-2) = \tfrac14$⁠，$f(10) = \tfrac{1}{100}$⁠。</p>
+                <p>在 $0$ 附近函数值非常大，$|x|$ 很大时非常小，而且<span class="b-res">总是正的</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 分数指数</div>
+            <div class="b-text"><p>对 $f(x) = x^{\frac32}$ 计算 $f(4)$⁠，对 $g(x) = x^{-\frac12}$ 计算 $g(9)$⁠。</p></div>
+            <div class="b-sol"><p>解：$4^{\frac32} = \left(\sqrt{4}\right)^3 = 8$ &nbsp; · &nbsp; $9^{-\frac12} = \dfrac{1}{\sqrt{9}} = \dfrac{1}{3}$</p>
+                <p><span class="b-res">$f(4) = 8$⁠，$g(9) = \tfrac13$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写成幂的形式，并写出定义域：a) $\dfrac{1}{x^3}$ &nbsp; b) $\sqrt{x}$ &nbsp; c) $\dfrac{1}{\sqrt{x}}$ &nbsp; d) $\sqrt[3]{x^2}$</p></div>
+            <div class="b-sol"><p>a) $x^{-3}$⁠，$\mathbb{R} \setminus \{0\}$ &nbsp; b) $x^{\frac12}$⁠，$x \geq 0$ &nbsp; c) $x^{-\frac12}$⁠，$x > 0$ &nbsp; d) $x^{\frac23}$⁠，$x \geq 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $f(4)$⁠：a) $f(x) = x^{\frac12}$ &nbsp; b) $f(x) = x^{-1}$ &nbsp; c) $f(x) = x^{\frac32}$ &nbsp; d) $f(x) = x^{-2}$</p></div>
+            <div class="b-sol"><p>a) $2$ &nbsp; b) $\tfrac14$ &nbsp; c) $8$ &nbsp; d) $\tfrac{1}{16}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>对 $t(v) = \tfrac{120}{v}$⁠，填写 $v = 30, 60, 90, 120$ km/h 时的表格。以 120 km/h 代替 90 km/h 行驶，能节省多少时间？</p></div>
+            <div class="b-sol"><p>$t = 4$⁠、$2$⁠、$1\tfrac13$⁠、$1$ 小时。从 90 km/h 提高到 120 km/h 节省 $\tfrac13$ h，即 20 分钟。而从 30 km/h 提高到 60 km/h 却能节省 2 小时。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> $x$ 取哪些值时，$y = x^{\frac13}$ 的图象在 $y = x^{\frac12}$ 的图象上方？用 $x = 0.064$ 和 $x = 64$ 检验你的猜想。</p></div>
+            <div class="b-sol"><p>当 $0 < x < 1$ 时。$0.064^{\frac13} = 0.4$⁠，$0.064^{\frac12} \approx 0.25$⁠。而 $64^{\frac13} = 4 < 8 = 64^{\frac12}$⁠。两者相交于 $(0, 0)$ 和 $(1, 1)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = 3x^4 - 2x + 1$ 是幂函数吗？是多项式吗？它的次数是多少？$g(x) = x + \tfrac{1}{x}$ 是多项式吗？</p></div>
+            <div class="b-sol"><p>$f$ 不是幂函数（它是一个和），但它是<span class="b-res">4 次多项式</span>。$g$ 不是多项式，因为 $\tfrac1x = x^{-1}$ 的指数是负的。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="f(0.5) ="><p class="b-q-text">$f(x) = x^{-2}$⁠。计算 $f(0.5)$⁠。</p><div class="b-sol"><p>$\tfrac{1}{0.25} = 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = x^{\frac12}$ 的定义域是什么？</p><div class="b-mc"><button>$\mathbb{R}$</button><button>$x \geq 0$</button><button>$x > 0$</button></div><div class="b-sol"><p>$x^{\frac12} = \sqrt{x}$⁠，而 $\sqrt{0} = 0$ 是允许的。</p></div></div>
+        <div class="b-q" data-ans="27" data-ph="f(9) ="><p class="b-q-text">$f(x) = x^{\frac32}$⁠。计算 $f(9)$⁠。</p><div class="b-sol"><p>$\left(\sqrt{9}\right)^3 = 27$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="零点、极点、渐近线" data-toc-k="3" data-toc-short="3 渐近线">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>零点、极点与渐近线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把双曲线 $y = \tfrac{1}{x^2}$ 向下平移 4，就得到 $f(x) = \tfrac{1}{x^2} - 4$⁠。在 $x = 0$ 处图象无限增大，$|x|$ 很大时它贴近直线 $y = -4$⁠。它与 $x$ 轴的交点在 $\tfrac{1}{x^2} = 4$ 的地方，即 $x = \pm\tfrac12$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 特征点与特征线</div>
+                <div class="b-text">
+                    <p><b>零点：</b>满足 $f(x_0) = 0$ 的 $x_0$⁠。在那里图象与 $x$ 轴相交或相切于点 $(x_0, 0)$⁠。只有当 $0$ 属于定义域时，才有<b>与 $y$ 轴的交点</b> $(0, f(0))$⁠。</p>
+                    <p><b>极点：</b>一个不属于定义域的 $x_p$⁠，在它附近函数值的绝对值无限增大。直线 $x = x_p$ 是一条<b>竖直渐近线</b>。如果图象在那里变号，就称为变号的极点。</p>
+                    <p><b>水平渐近线：</b>当 $x \to +\infty$ 或 $x \to -\infty$ 时图象无限接近的直线 $y = c$⁠。</p>
+                    <p><b>局部极值：</b>一个极大值点（极小值点），它的函数值大于（小于）它附近所有的函数值。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>这样读：</b>$x \to +\infty$ 读作“$x$ 趋向正无穷”，意思是：$x$ 越来越大。</p>
+            <p class="b-note"><b>用 CAS：</b>用 <i>zeros</i> 或 <i>solve</i> 求零点，在图象上用“Minimum”和“Maximum”求极值。一定也要在图象上看一看结果是否合理。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">图示 · $f(x) = \tfrac{1}{x^2} - 4$</div>
+        <p class="b-help" style="margin:0 0 12px">零点为 $\pm\tfrac12$⁠，$0$ 处是不变号的极点（竖直渐近线是 $y$ 轴），水平渐近线为 $y = -4$⁠。</p>
+        <div data-widget="graph" data-fns='["1/x^2-4","-4"]' data-labels='["f","y = −4"]' data-lat="[1.3,2.4]" data-x="-3,3" data-y="-5.5,4" data-pts="[[-0.5,0],[0.5,0]]" data-h="300" data-aria="x 平方分之 1 减 4 的图象及其水平渐近线"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 没有极点</div>
+            <div class="b-text"><p>研究 $f(x) = x^3 - 8$ 的零点、与 $y$ 轴的交点、极点和渐近线。</p></div>
+            <div class="b-sol"><p>解：$x^3 = 8 \Rightarrow x = 2$⁠。$f(0) = -8$⁠。$D = \mathbb{R}$⁠，所以没有极点，也没有渐近线。</p>
+                <p><span class="b-res">零点 $2$⁠，交点 $(0, -8)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 有极点</div>
+            <div class="b-text"><p>研究 $f(x) = \tfrac{1}{x} - 2$⁠。</p></div>
+            <div class="b-sol"><p>解：$\tfrac1x = 2 \Rightarrow x = \tfrac12$⁠。$0 \notin D$⁠，与 $y$ 轴没有交点。</p>
+                <p><span class="b-res">零点 $\tfrac12$⁠，$0$ 处是变号的极点，渐近线为 $x = 0$ 和 $y = -2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求零点和与 $y$ 轴的交点：a) $x^2 - 9$ &nbsp; b) $x^3 + 1$ &nbsp; c) $x^4 - 16$ &nbsp; d) $2\sqrt{x} - 6$</p></div>
+            <div class="b-sol"><p>a) $\pm 3$⁠，$(0, -9)$ &nbsp; b) $-1$⁠，$(0, 1)$ &nbsp; c) $\pm 2$⁠，$(0, -16)$ &nbsp; d) $\sqrt{x} = 3$⁠，所以是 $9$⁠；$(0, -6)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出极点和渐近线：a) $\tfrac{1}{x}$ &nbsp; b) $\tfrac{1}{x^2} + 1$ &nbsp; c) $\tfrac{1}{x^3} - 2$</p></div>
+            <div class="b-sol"><p>a) $0$⁠，变号；$x = 0$⁠，$y = 0$ &nbsp; b) $0$⁠，不变号；$x = 0$⁠，$y = 1$ &nbsp; c) $0$⁠，变号；$x = 0$⁠，$y = -2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>画出 $f(x) = \tfrac{1}{x^2} - 1$ 的图象草图，标出渐近线和零点。$x$ 取哪些值时 $f(x) > 0$⁠？</p></div>
+            <div class="b-sol"><p>零点 $\pm 1$⁠，渐近线 $x = 0$ 和 $y = -1$⁠。当 $-1 < x < 1$ 且 $x \neq 0$ 时 $f(x) > 0$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> 画出 $f(x) = x^4 - 2x^2$ 的图象，读出零点和局部极值。用提取公因式验证零点。</p></div>
+            <div class="b-sol"><p>$x^2(x^2 - 2) = 0$⁠：零点为 $0$ 和 $\pm\sqrt{2} \approx \pm 1.41$⁠。极小值点 $(\pm 1, -1)$⁠，极大值点 $(0, 0)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>写出一个在 $x = 0$ 处有不变号的极点、水平渐近线为 $y = 3$ 的函数，a) 它没有零点，b) 它有两个零点。</p></div>
+            <div class="b-sol"><p>a) $f(x) = \tfrac{1}{x^2} + 3$ &nbsp; b) $f(x) = -\tfrac{1}{x^2} + 3$⁠，零点为 $\pm\tfrac{1}{\sqrt3} \approx \pm 0.58$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 27$ 的零点在哪里？</p><div class="b-sol"><p>$x^3 = 27$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">$f(x) = \tfrac{1}{x^2} - 4$ 的水平渐近线是什么？写出 $y = c$ 中的 $c$⁠。</p><div class="b-sol"><p>$y = -4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = \tfrac{1}{x^2}$ 有什么样的极点？</p><div class="b-mc"><button>$0$⁠，变号</button><button>$0$⁠，不变号</button><button>没有</button></div><div class="b-sol"><p>$0$ 的左右两边函数值都是正的。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>哪些图象关于 $y$ 轴对称，哪些关于原点对称，哪些两者都不是？$x^6$⁠，$x^{-3}$⁠，$x^{\frac12}$⁠，$x^7$⁠，$x^{-4}$</p></div>
+            <div class="b-sol"><p>关于 $y$ 轴对称：$x^6$⁠、$x^{-4}$⁠。关于原点对称：$x^{-3}$⁠、$x^7$⁠。都不是：$x^{\frac12}$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一盏灯的照度与距离的平方成反比：$E(r) = 400 \cdot r^{-2}$（$E$ 的单位为勒克斯，$r$ 的单位为 m）。计算 2 m 和 4 m 处的 $E$⁠。在多远处 $E = 16$ 勒克斯？</p></div>
+            <div class="b-sol"><p>$E(2) = 100$ lx，$E(4) = 25$ lx。$400 \cdot r^{-2} = 16 \Rightarrow r^2 = 25 \Rightarrow$ <span class="b-res">$r = 5$ m</span>。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 1.1 章的联系：</b>解方程 a) $x^{-2} = 16$ &nbsp; b) $x^{\frac32} = 27$ &nbsp; c) $x^{-3} = -\tfrac18$</p></div>
+            <div class="b-sol"><p>a) $x^2 = \tfrac{1}{16}$⁠，$x = \pm\tfrac14$ &nbsp; b) $x = 27^{\frac23} = 9$ &nbsp; c) $x^3 = -8$⁠，$x = -2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>对自然数 $n > m \geq 1$⁠，$y = x^n$ 和 $y = x^m$ 的图象相交于哪些点？按 $n - m$ 是偶数还是奇数分类讨论。</p></div>
+            <div class="b-sol"><p>$x^n = x^m \Leftrightarrow x^m\,(x^{n-m} - 1) = 0$⁠：总有 $(0, 0)$ 和 $(1, 1)$⁠。如果 $n - m$ 是偶数，还有 $x = -1$⁠，即 $\left(-1, (-1)^m\right)$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：为什么没有巨人" data-toc-k="X" data-toc-short="巨人">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">生物学与数学史</span></div>
+    <h2>为什么没有巨人</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>一个比人大十倍、各部分比例完全相同的巨人：他的骨头得有多结实？他的体重随体积增长，即增长为 $10^3 = 1000$ 倍。而骨头的承重能力取决于它的横截面积，只增长为 $10^2 = 100$ 倍。每平方厘米骨头要承受十倍的重量。巨人迈出第一步就会把腿折断。</p>
+            <p>伽利略·伽利雷在 1638 年描述了这条<b>平方立方定律</b>：大型动物需要粗得不成比例的骨头。所以大象的腿和瞪羚的腿看上去完全不同。也正因为如此，蚂蚁能搬动自身重量许多倍的东西。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>伽利略·伽利雷：《Discorsi e dimostrazioni matematiche intorno a due nuove scienze》（《关于两门新科学的对话》），莱顿，1638 年，第二天。J. B. S. Haldane：On Being the Right Size. Harper's Magazine，1926 年 3 月。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>偶数指数</h4><p>关于 $y$ 轴对称，经过 $(-1, 1)$ 和 $(1, 1)$⁠。</p></div>
+        <div><p>$x^4$⁠：$W = \{ y \mid y \geq 0 \}$ · $x^{-2}$⁠：$W = \{ y \mid y > 0 \}$</p></div></div>
+    <div class="b-rueck"><div><h4>奇数指数</h4><p>关于原点对称，经过 $(-1, -1)$ 和 $(1, 1)$⁠。</p></div>
+        <div><p>$x^3$⁠：$W = \mathbb{R}$ · $x^{-1}$⁠：$W = \mathbb{R} \setminus \{0\}$</p></div></div>
+    <div class="b-rueck"><div><h4>分数指数</h4><p>只对 $x \geq 0$ 有定义，没有对称性。</p></div>
+        <div><p>$x^{\frac12} = \sqrt{x}$⁠，$4^{\frac32} = 8$</p></div></div>
+    <div class="b-rueck"><div><h4>零点</h4><p>解 $f(x) = 0$⁠。与 $y$ 轴的交点：$(0, f(0))$⁠。</p></div>
+        <div><p>$x^3 - 8 = 0 \Rightarrow x = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>极点与渐近线</h4><p>极点处有竖直渐近线，$x \to \pm\infty$ 时有水平渐近线。</p></div>
+        <div><p>$\tfrac1x - 2$⁠：$x = 0$⁠，$y = -2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="4" data-ph="f(0.25) ="><p class="b-q-text">$f(x) = x^{-1}$⁠。计算 $f(0.25)$⁠。</p><div class="b-sol"><p>$\tfrac{1}{0.25} = 4$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^4 - 81$ 的正零点是多少？</p><div class="b-sol"><p>$x^4 = 81$⁠，$x = \pm 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = x^5$ 的图象有什么对称性？</p><div class="b-mc"><button>关于 $y$ 轴对称</button><button>关于原点对称</button><button>没有</button></div><div class="b-sol"><p>奇数指数：$f(-x) = -f(x)$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助 CAS</div>
+            <div class="b-q" data-ans="4,64" data-tol="0.01" data-ph="x ="><p class="b-q-text">解 $x^{1.5} = 10$⁠，保留两位小数。</p><div class="b-sol"><p>$x = 10^{\frac23} \approx 4.64$</p></div></div>
+            <div class="b-q" data-ans="44,4" data-tol="0.1" data-ph="勒克斯"><p class="b-q-text">$E(r) = 400 \cdot r^{-2}$⁠。距离 3 m 处有多亮？</p><div class="b-sol"><p>$\tfrac{400}{9} \approx 44.4$ lx</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="y ="><p class="b-q-text">$f(x) = x^4 - 2x^2$ 的极小值点的 $y$ 值是多少？</p><div class="b-sol"><p>$f(\pm 1) = 1 - 2 = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>更多尝试（实验室，德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">比较幂函数与根式函数</span></span></a>
+        <a class="b-lab" data-lab="coordinatensystemtester" href="../../coordinatensystemtester.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">坐标系</span><span class="b-lab-what">拖动坐标轴、缩放、读图象</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 9 年级 · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
