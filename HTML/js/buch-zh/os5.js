@@ -174,6 +174,7 @@ window.BuchZH && BuchZH.add('os5', {
         [new RegExp('<b>(' + PK + '):</b>', 'g'), (m, p) => '<b>' + PL[p] + '：</b>'],
         [/\. Schreibe (\d+) und übertrage (\d+) in die nächste Spalte\./g, '。写 $1，向前一位进 $2。'],
         [/Der letzte Übertrag (\d+) kommt vorn ins Ergebnis\./g, '最后进的 $1 写在结果的最前面。'],
+        [/ \(Übertrag\) = (\d+)\. (?=Von )/g, ' (Übertrag) = $1。'],
         [/Von (\d+) bis (\d+) sind (\d+)\./g, '从 $1 到 $2 差 $3。'],
         [/\. Übertrag 1 in die nächste Spalte\./g, '。向前一位进 1。'],
         [/(\d+) ist kleiner als (\d+)\. Entbündle: (.*?)\. (?=\d)/g, (m, x, y, ch) => x + ' < ' + y + '，所以要退位：' +
@@ -194,7 +195,7 @@ window.BuchZH && BuchZH.add('os5', {
         [/ Hier kommt das Komma: Setze es auch im Ergebnis\./g, '这里有小数点：商里也点上小数点。'],
         [/(<td class="os5-r">): /g, '$1÷ '], [/ Rest (\d+)/g, ' 余 $1'],
         // the notes under the written sums: the full stops after the estimate and the check ("Überschlag: 4 700 + 1 300 = 6 000. Probe: …")
-        [/((?:Überschlag|Probe): [\d\u202f ·×÷:+−=,]+?)\.(?= |<|$)/g, '$1。'],
+        [/((?:Überschlag|Probe): [\d\u202f ·×÷:+−=,.]+?)\.(?= |<|$)/g, '$1。'],
         [/Die Division geht nicht auf\. Nach (\d+) Stellen hinter dem Komma wird abgebrochen\./g, '这个除法除不尽。算到小数点后 $1 位就停下。'],
         // vorrangSteps: the errors
         [/([\d\u202f ]+) − ([\d\u202f ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 在自然数中算不了。'],
