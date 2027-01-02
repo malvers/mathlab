@@ -286,6 +286,7 @@ window.BuchZH && BuchZH.add('gy7', {
             '侧棱 $1$$\\overline{SB}$$$2 在空间中是倾斜的。在两个视图中它都<b>缩短</b>了。在俯视图中把它绕 $$S\'$$ 旋转，直到它与投影轴平行：$$B_0\'$$。'],
         [/Die Ordnungslinie führt zu \$B_0''\$\. Die Strecke (<span class="g-lam">)\$\\overline\{S''B_0''\}\$(<\/span>) zeigt die <b>wahre Länge<\/b>\./g,
             '投影连线通到 $$B_0\'\'$$。线段 $1$$\\overline{S\'\'B_0\'\'}$$$2 显示的就是<b>实长</b>。'],
+        [/(hier gemessen: \$h_s \\approx [^$]*\$)\./g, '$1。'], [/(<\/span>)\.(<\/p>)/g, '$1。$2'],
         [/Die vier Seitenflächen sind Trapeze mit der Höhe \$h_s \\approx ([^$]+)\$\./g, '四个侧面是高为 $$h_s \\approx $1$$ 的梯形。'],
         [/Masse aus (Fichtenholz|Glas|Stahl) \(/g, (m, s) => ({ Fichtenholz: '用云杉木', Glas: '用玻璃', Stahl: '用钢' }[s]) + '制作时的质量（'],
         [/^(.+) im (Schrägbild|Zweitafelbild)$/, (m, b, v) => ({ 'Würfel': '正方体', 'Quader': '长方体', 'Dreiecksprisma': '三棱柱', 'Sechseckprisma': '六棱柱',
