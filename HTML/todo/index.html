@@ -420,14 +420,18 @@
            rules, the scheme's own tint with a bar of it on the left. The bar stands in for the owner's bar while the row
            is selected (gold is Doc's own bar and the edit frame); apart from the gold or red of "unter ..." too.
            The band lies in the row's first grid row, behind circle, text and buttons */
-        ul.list li.sel > .chk { grid-area: 1 / 1; }
-        ul.list li.sel > .mid { grid-area: 1 / 2; }
-        ul.list li.sel > .acts, ul.list li.sel > .del { grid-area: 1 / 3; }
-        ul.list li.sel > ul.kids { grid-row: 2; }
-        ul.list li.sel::before {
+        ul.list li:is(.sel, .flash) > .chk { grid-area: 1 / 1; }
+        ul.list li:is(.sel, .flash) > .mid { grid-area: 1 / 2; }
+        ul.list li:is(.sel, .flash) > .acts, ul.list li:is(.sel, .flash) > .del { grid-area: 1 / 3; }
+        ul.list li:is(.sel, .flash) > ul.kids { grid-row: 2; }
+        ul.list li:is(.sel, .flash)::before {
             content: ''; grid-area: 1 / 1 / 2 / -1; align-self: stretch; margin: -2px 0; pointer-events: none;
             background: rgba(var(--tint), var(--sel-a)); box-shadow: inset 4px 0 0 rgb(var(--tint));
         }
+        /* the item just put under the selected one with "Fertig" (the selection ends with it): the same band for a moment,
+           then it fades - so one sees where it went */
+        ul.list li.flash::before { animation: flash-out 1.5s ease-in forwards; }
+        @keyframes flash-out { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
         /* while one of them is dragged the others wait faded - they come along on letting go; the dragged one says how many */
         ul.list li.sel-along { opacity: .45; }
         ul.list li.drag-fly[data-more]::after {
@@ -435,8 +439,8 @@
             height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(var(--tint)); color: var(--ink-navy);
             font: 700 12px/22px Orbitron, sans-serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none;
         }
-        /* a long press on a text never selects words or opens the phone's menu (while edited the text is selectable) */
-        ul.list .line { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        /* a long press on a row never selects words or opens the phone's menu (while edited the text is selectable) */
+        ul.list li { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
         ul.list .txt.editing { -webkit-user-select: text; user-select: text; }
         #lists.selecting .line { cursor: pointer; }
         /* while selecting, mic and field stay (Doc 02.01.2027: the bar in their place switched the mic off - a new item
@@ -550,7 +554,8 @@
                     <!-- several at once: always there -->
                     <hr class="set-sep">
                     <span class="set-label">Mehrere auf einmal</span>
-                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um, solange das Feld leer ist. Steht dort eine neue Aufgabe (getippt oder diktiert), kommt sie mit Enter oder 1, 2, 3 als Unterpunkt direkt unter die ausgewählte – bei mehreren unter die letzte. Die Auswahl bleibt, weitere folgen in ihrer Reihenfolge. Tiefer als drei Ebenen geht es nicht: dann daneben. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
+                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann sprechen (Mikrofon) oder tippen und „Fertig“: Die neue Aufgabe kommt als Unterpunkt direkt darunter, die Auswahl endet. Mit Enter oder 1, 2, 3 statt „Fertig“ bleibt die Auswahl – weitere folgen in ihrer Reihenfolge. Tiefer als drei Ebenen geht es nicht: dann daneben. Ohne Text beendet „Fertig“ nur die Auswahl, ebenso ins Leere tippen.</p>
+                    <p class="set-text">Antippen nimmt weitere dazu (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. Mit leerem Feld stuft 1, 2, 3 oder WV alle um.</p>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
                         <hr class="set-sep">
@@ -1051,7 +1056,7 @@
                 const shut = box && folded.has(x.key);
                 const open = box ? kids.filter(k => !k.done).length : 0;
                 const txt = `<span class="txt">${esc(x.text)}</span>`, date = when(x);
-                return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}${sel.has(x.key) ? ' sel' : ''}">` +
+                return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}${sel.has(x.key) ? ' sel' : ''}${x.key === flashKey ? ' flash' : ''}">` +
                     `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
                     '<div class="mid"><div class="line">' + txt + (box ? `<button class="fold" type="button" aria-expanded="${!shut}" ` +
                         `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button>` : '') + (date && ' ' + date) + '</div>' +
@@ -1523,6 +1528,14 @@
                 sel.clear();
                 paintSel();
             }
+            /* "Fertig": with text in the field (typed, or still being dictated - the final text is waited for) it goes under
+               the selected one first, as with Enter, and the selection ends with it (Doc 02.01.2027: "Sonntag selektiere ...
+               mit dem Mikrofon Test eintrage und auf Fertig drücke, passiert eigentlich gar nichts"); an empty field: it
+               just ends the selection */
+            function finishSel() {
+                if (selecting() && ($('text').value.trim() || (ear && ear.active))) { add(2, null, 'done'); return; }
+                clearSel();
+            }
             function endEdit() {
                 const span = editingId && $('lists').querySelector(`li[data-id="${editingId}"] .txt`);
                 if (span) span.blur();   // a changed text is saved first
@@ -1536,19 +1549,23 @@
                 endEdit();
                 setSel(key, !sel.has(key));
             }
-            /* the long press on an item's line: LONG_MS still, as on the own chip; with a finger the phone's own long press
-               (its context menu, held back) may come a little earlier - then that one counts */
-            let selTimer = 0, selAt = null, selFired = false, selTouch = false;
+            /* The long press on an item: SEL_MS still (10 px of a trembling finger allowed; more is a swipe and scrolls).
+               Anywhere on its row (Doc 02.01.2027: "einigermaßen schwierig, Sonntag zu selektieren" - it used to take the
+               text's line only, not its "(2)" chevron nor the room beside), except its circle, its grip and a checked
+               one's bin, which keep their own job. With a finger the phone's own long press (its context menu, held back)
+               may come a little earlier - then that one counts */
+            const SEL_MS = 400;
+            let selTimer = 0, selAt = null, selFired = false, selTouch = false, pressT = 0, pressLen = 0;
             function selDown(e) {
                 selFired = false;
                 selUp();
                 selTouch = e.pointerType !== 'mouse';
+                pressT = Date.now();
                 if (e.button !== 0 || dragging) return;
-                const line = e.target.closest('.line');
-                const li = line && line.closest('li[data-id]');
-                if (!li || li.classList.contains('drag-fly') || e.target.closest('.fold, .txt.editing')) return;
+                const li = e.target.closest('li[data-id]');
+                if (!li || li.classList.contains('drag-fly') || e.target.matches('ul.kids') || e.target.closest('.chk, .grip, .del, .txt.editing')) return;
                 selAt = [e.clientX, e.clientY, li.dataset.id];
-                selTimer = setTimeout(selLong, LONG_MS);
+                selTimer = setTimeout(selLong, SEL_MS);
             }
             function selUp() { clearTimeout(selTimer); selAt = null; }
             function selMove(e) { if (selAt && Math.hypot(e.clientX - selAt[0], e.clientY - selAt[1]) > 10) selUp(); }
@@ -1560,7 +1577,7 @@
                 const x = byId(key);
                 if (!x || dragging) return;
                 if (x.done) { status(SEL_DONE_MSG); return; }
-                if (!selecting()) try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { }
+                try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { }   // felt the moment it is taken
                 // the status line stays as it is while the finger is down: emptied, it would pull the list up under it
                 endEdit();
                 setSel(key, !sel.has(key));   // while selecting a long press is a tap
@@ -1698,10 +1715,13 @@
                 // still dictating: end it first, the final text is added right after (onFinal)
                 if (ear && ear.active) { addAfterDictation = [prio, wv, how]; ear.stop(); return; }
                 const text = $('text').value.trim();
-                if (!text) { status('Erst die Aufgabe eintippen.'); $('text').focus(); return; }
+                if (!text) {
+                    if (how === 'done') { clearSel(); return; }   // "Fertig" and nothing was said
+                    status('Erst die Aufgabe eintippen.'); $('text').focus(); return;
+                }
                 // the selection as it is now (dictation may have ended a moment after the key was pressed)
                 const a = how && selecting() ? lastSel() : null;
-                if (a && !wv) { addBelow(a, text); return; }
+                if (a && !wv) { addBelow(a, text, how === 'done'); return; }
                 const fresh = wv ? { text, prio: 1, pos: wvPos(wv), wv_date: wv } : { text, prio, pos: topPos(prio) };
                 const list = target();   // the list chosen now, also if the choice changes while saving
                 if (surpriseOn()) fresh.private = true;   // surprise mode: into my own list (target), seen only by me
@@ -1727,6 +1747,14 @@
                     busy--;
                     adding(false);
                 }
+            }
+
+            /* the new item lights up for a moment (li.flash, it fades on its own) */
+            let flashKey = null, flashTimer = 0;
+            function flash(key) {
+                flashKey = key;
+                clearTimeout(flashTimer);
+                flashTimer = setTimeout(() => { flashKey = null; const li = rowEl(key); if (li) li.classList.remove('flash'); }, 1600);
             }
 
             /* ---------- a new item directly below the selected one ----------
@@ -1785,7 +1813,7 @@
             /* Insert `text` under a (placeFor) - like add(), not before the database answers; shifted ones are saved first
                (one after another, as a move of several). The selection stays on a, so the next one goes there too. A failure
                puts everything back, also on the server, and the text stays in the field */
-            async function addBelow(a, text) {
+            async function addBelow(a, text, end) {
                 // a surprise always goes into the own list (as with dragging it): not under an item of the other one's
                 if (surpriseOn() && a.list !== ME) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
                 const { list, fields, shifts, nest } = placeFor(a);
@@ -1812,6 +1840,7 @@
                     items.push(made);
                     run = { anchor: a.key, last: made.key, nest };   // the next one follows this one
                     if (folded.delete(a.key)) saveFold();   // a folded item opens: the new sub-item is seen at once
+                    if (end) { clearSel(); flash(made.key); }   // "Fertig": the selection ends, the new one lights up
                     if (filter && !(filter === 'wv' ? made.wv_date : filter === made.prio)) setFilter(0);   // never hidden at once
                     $('text').value = '';
                     saveDraft();
@@ -1971,7 +2000,10 @@
                 if (!ear) ear = window.SolitaListen({
                     lang: 'de-DE',
                     onState: st => {
-                        if (st !== 'listening') addAfterDictation = null;   // ended without text: nothing waits to be added
+                        if (st !== 'listening') {   // ended without text: nothing waits to be added ("Fertig" still ends the selection)
+                            if (addAfterDictation && addAfterDictation[2] === 'done') clearSel();
+                            addAfterDictation = null;
+                        }
                         if (st === 'unsupported') status('Diktieren geht in diesem Browser nicht – die Mikrofon-Taste der Tastatur geht immer.', 'err');
                         setMic(st === 'listening');
                     },
@@ -2440,7 +2472,8 @@
                     // while selecting (or with ⌘/Ctrl) a tap anywhere on the item selects it - the chevron still folds,
                     // the grip drags
                     if ((selecting() || e.metaKey || e.ctrlKey) && !e.target.closest('.fold, .grip')) { tapSel(id); return; }
-                    if (e.target.closest('.chk')) toggle(id);
+                    // the circle: a tap checks; held long (a long press that missed the row) it checks nothing off
+                    if (e.target.closest('.chk')) { if (!e.detail || pressLen < SEL_MS) toggle(id); }
                     else if (e.target.closest('.del')) remove(id);
                     else if (e.target.closest('.mail')) { const x = byId(id); if (x && x.list === 'doc') mail(x.id, e.target.closest('.mail')); }
                     else if (e.target.closest('.fold')) fold(id);
@@ -2457,13 +2490,14 @@
                 $('lists').addEventListener('pointerdown', selDown);
                 document.addEventListener('pointermove', selMove, { passive: true });
                 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, selUp);
+                $('lists').addEventListener('pointerup', () => { pressLen = Date.now() - pressT; });
                 $('lists').addEventListener('contextmenu', e => {
                     // a finger's long press: no menu of the phone's own - and if it came first, it is the long press
-                    if (!selTouch || !e.target.closest('.line') || e.target.closest('.txt.editing')) return;
+                    if (!selTouch || !e.target.closest('li[data-id]') || e.target.closest('.txt.editing')) return;
                     e.preventDefault();
                     if (selAt) selLong();
                 });
-                $('selDone').onclick = clearSel;
+                $('selDone').onclick = finishSel;
                 document.addEventListener('click', e => {
                     if (selFired) { selFired = false; return; }   // the release of a long press
                     if (selecting() && !e.target.closest('li[data-id], .top, .dlg-back')) clearSel();
