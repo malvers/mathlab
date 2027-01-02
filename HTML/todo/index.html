@@ -437,23 +437,26 @@
         ul.list .line { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
         ul.list .txt.editing { -webkit-user-select: text; user-select: text; }
         #lists.selecting .line { cursor: pointer; }
-        /* while selecting, the bar "3 ausgewählt | Fertig" stands in the place of mic, field and gear - as high, so
-           nothing below moves */
-        #entry.selecting .row > :not(.selbar) { display: none; }
-        .selbar {
-            flex: 1 1 auto; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 5px 0 14px;
-            border-radius: 10px; border: 1px solid rgba(var(--tint), var(--sel-rim-a)); background: rgba(var(--tint), var(--sel-a));
-        }
+        /* while selecting, mic and field stay (Doc 02.01.2027: the bar in their place switched the mic off - a new item
+           now goes directly below the selected one): only the gear gives its place to "Fertig", as high, so nothing below
+           moves. "3 ausgewählt" sits on the card's top edge above it, in the look of a selected row (the tint as a band,
+           its bar on the left), and the card's frame takes the tint - where new items go, as with "Aufgabe für ..." */
+        #entry.selecting #gearBtn { display: none; }
+        #entry.selecting { border-color: rgba(var(--tint), var(--sel-rim-a)); }
+        .selbar { display: contents; }
         .sel-n {
-            flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-            font: 700 14px Orbitron, sans-serif; letter-spacing: .04em; color: var(--text);
+            position: absolute; top: -11px; right: 14px; z-index: 1; max-width: calc(100% - 28px); height: 22px; padding: 0 8px 0 10px;
+            border-radius: 6px; border: 1px solid rgba(var(--tint), var(--sel-rim-a)); pointer-events: none;
+            background: linear-gradient(rgba(var(--tint), var(--sel-a)), rgba(var(--tint), var(--sel-a))), var(--card);
+            box-shadow: inset 3px 0 0 rgb(var(--tint));
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            font: 700 12px/20px Orbitron, sans-serif; letter-spacing: .04em; color: var(--text);
         }
         button.sel-done {
-            flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 8px; cursor: pointer;
-            background: rgba(var(--tint), var(--btn-a)); border: 1px solid rgba(var(--tint), var(--btn-rim-a)); color: var(--bg);
+            flex: 0 0 auto; height: 44px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+            background: rgba(var(--tint), var(--sel-a)); border: 1px solid rgba(var(--tint), var(--sel-rim-a)); color: var(--text);
             font: 700 13px Orbitron, sans-serif; letter-spacing: .04em;
         }
-        html.svp-light button.sel-done { color: var(--text); }
 
         .gate { text-align: center; padding: 30px 16px; }
         .gate p { font: 15px/1.5 Raleway, sans-serif; color: var(--muted); margin: 0 0 18px; }
@@ -521,7 +524,8 @@
                     <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen" aria-expanded="false" aria-controls="settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                     </button>
-                    <!-- several items selected (a long press on one, then a tap each): how many, and the way out -->
+                    <!-- several items selected (a long press on one, then a tap each): how many (on the card's top edge),
+                         and the way out (in the gear's place) -->
                     <div class="selbar" id="selBar" hidden>
                         <span class="sel-n" id="selCount" role="status"></span>
                         <button class="sel-done" id="selDone" type="button">Fertig</button>
@@ -544,7 +548,7 @@
                     <!-- several at once: always there -->
                     <hr class="set-sep">
                     <span class="set-label">Mehrere auf einmal</span>
-                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
+                    <p class="set-text">Lange auf eine Aufgabe drücken – sie ist ausgewählt. Dann reicht Antippen für weitere (nochmal: abwählen; am Mac auch ⌘-Klick). Am Griff einer ausgewählten ziehen: alle wandern mit, in ihrer Reihenfolge – auch unter einen Eintrag. 1, 2, 3 oder WV stuft alle um, solange das Feld leer ist. Steht dort eine neue Aufgabe (getippt oder diktiert), kommt sie mit Enter direkt nach der ausgewählten – bei mehreren nach der letzten –, auf derselben Ebene, und ist dann selbst ausgewählt: So bleibt eine Reihe in ihrer Folge. Die Prio-Taste der ausgewählten macht dasselbe, eine andere legt sie dort oben an. „Fertig“ oder ins Leere tippen beendet die Auswahl.</p>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
                         <hr class="set-sep">
@@ -1497,6 +1501,7 @@
             function paintSel() {
                 const n = sel.size;
                 $('selBar').hidden = !n;
+                if (n && !$('settings').hidden) showSettings(false);   // "Fertig" stands in the gear's place
                 $('entry').classList.toggle('selecting', !!n);
                 $('lists').classList.toggle('selecting', !!n);
                 $('selCount').textContent = n + ' ausgewählt';
@@ -1677,14 +1682,21 @@
             }
 
             /* add the typed item on top of priority `prio` - the Prio buttons pass theirs, Enter means 2;
-               with a date `wv` it goes onto Wiedervorlage until that day */
-            async function add(prio, wv) {
+               with a date `wv` it goes onto Wiedervorlage until that day.
+               While items are selected (`how`, Doc 02.01.2027: "wenn ein Item selektiert ist, [kommt] ein neues unter das
+               Selektierte"): 'enter' puts it directly below the last selected one (addBelow), 'button' (1, 2, 3 or WV with
+               text in the field) only when that is the selected one's group, else on top of that group as always. Either
+               way the new item is the selection then, so the next one goes below it and a row keeps its order */
+            async function add(prio, wv, how) {
                 if (adding_) return;
                 prio = PRIOS.includes(prio) ? prio : 2;
                 // still dictating: end it first, the final text is added right after (onFinal)
-                if (ear && ear.active) { addAfterDictation = [prio, wv]; ear.stop(); return; }
+                if (ear && ear.active) { addAfterDictation = [prio, wv, how]; ear.stop(); return; }
                 const text = $('text').value.trim();
                 if (!text) { status('Erst die Aufgabe eintippen.'); $('text').focus(); return; }
+                // the selection as it is now (dictation may have ended a moment after the key was pressed)
+                const a = how && selecting() ? lastSel() : null;
+                if (a && (how === 'enter' || (!wv && !waiting(a) && a.prio === prio))) { addBelow(a, text); return; }
                 const fresh = wv ? { text, prio: 1, pos: wvPos(wv), wv_date: wv } : { text, prio, pos: topPos(prio) };
                 const list = target();   // the list chosen now, also if the choice changes while saving
                 if (surpriseOn()) fresh.private = true;   // surprise mode: into my own list (target), seen only by me
@@ -1699,9 +1711,93 @@
                     if (filter && filter !== (wv ? 'wv' : prio)) setFilter(0);
                     // a surprise while the other one's list is shown: "Beide", so it does not vanish at once
                     if (!shows(made)) setView('both');
+                    if (a) { sel.clear(); sel.add(made.key); }   // the selection follows the new item
                     $('text').value = '';
                     saveDraft();
                     status(wv ? wvSaid(wv) : '');
+                    render();
+                    cache();
+                } catch (e) {
+                    status('Nicht gespeichert (' + e.message + ') – der Text bleibt hier stehen.', 'err');
+                } finally {
+                    busy--;
+                    adding(false);
+                }
+            }
+
+            /* ---------- a new item directly below the selected one ----------
+               The last selected item in page order (also one under another selected one) */
+            function lastSel() {
+                const order = [...$('lists').querySelectorAll('li[data-id]:not(.drag-fly)')].map(li => li.dataset.id);
+                let last = null, at = -1;
+                for (const k of sel) { const x = byId(k), i = order.indexOf(k); if (x && !x.done && i > at) { last = x; at = i; } }
+                return last;
+            }
+            /* the open items beside x, as they stand on the page: under the same item, or in the same group - its priority
+               ("Beide": both lists), or among the waiting WV items those of the same day */
+            function sibsOf(x) {
+                const p = parentOf(x), t = today();
+                if (p) return kidsOf(p).filter(y => !y.done).sort(byPos);
+                if (waiting(x, t)) return items.filter(y => shows(y) && !parentOf(y) && waiting(y, t) && y.wv_date === x.wv_date).sort(byPos);
+                return items.filter(y => shows(y) && !y.done && !parentOf(y) && !waiting(y, t) && y.prio === x.prio).sort(byPos);
+            }
+            /* The place right after a (after its own sub-items, which stand inside it): a's list, priority and item above it,
+               a waiting one's WV day; pos between a and the next one. No room left between them: a.pos + a step, and the
+               ones after it that would no longer stand below it are shifted on by the same step (written first) */
+            function belowOf(a) {
+                const sibs = sibsOf(a), i = sibs.indexOf(a), b = sibs[i + 1], p = parentOf(a);
+                const step = a.wv_date ? 1e-3 : 1;   // WV pos lie a day (1) apart
+                const fields = { prio: a.prio };
+                if (p) fields.parent_id = p.id;
+                if (waiting(a)) fields.wv_date = a.wv_date;
+                const mid = b ? (a.pos + b.pos) / 2 : a.pos + step;
+                const shifts = [];
+                if (!b || (a.pos < mid && mid < b.pos)) fields.pos = mid;
+                else {
+                    fields.pos = a.pos + step;
+                    let last = fields.pos;
+                    for (const y of sibs.slice(i + 1)) {
+                        if (y.pos > last) break;
+                        last += step;
+                        shifts.push([y, { pos: last }]);
+                    }
+                }
+                return { list: a.list, fields, shifts };
+            }
+            /* Insert `text` right after a - like add(), not before the database answers; shifted ones are saved first (one after
+               another, as a move of several). Then the new item is the one selected. A failure puts everything back, also on
+               the server, and the text stays in the field */
+            async function addBelow(a, text) {
+                // a surprise always goes into the own list (as with dragging it): not below an item of the other one's
+                if (surpriseOn() && a.list !== ME) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
+                const { list, fields, shifts } = belowOf(a);
+                const fresh = Object.assign({ text }, fields);
+                if (surpriseOn()) fresh.private = true;
+                const prev = shifts.map(([y]) => ({ pos: y.pos }));
+                adding(true);
+                busy++;
+                try {
+                    if (shifts.length && !(await writeSeq(shifts))) return;   // writeSeq put back and said so
+                    let rows;
+                    try {
+                        rows = await store.insert(list, fresh);
+                        if (!rows.length) throw new Error('nichts gespeichert');
+                    } catch (e) {
+                        // the shifted ones back where they were, on the page and on the server (the last first)
+                        shifts.forEach(([y], k) => Object.assign(y, prev[k]));
+                        for (let k = shifts.length - 1; k >= 0; k--) await store.patch(shifts[k][0], prev[k]).catch(() => { });
+                        render();
+                        cache();
+                        throw e;
+                    }
+                    const made = norm(rows[0], list);
+                    items.push(made);
+                    if (filter && !(filter === 'wv' ? made.wv_date : filter === made.prio)) setFilter(0);   // never hidden at once
+                    sel.clear();
+                    sel.add(made.key);   // the selection follows: the next one goes below this one
+                    $('text').value = '';
+                    saveDraft();
+                    status('');
                     render();
                     cache();
                 } catch (e) {
@@ -1796,8 +1892,9 @@
                 }
                 if ($('text').value.trim() || (ear && ear.active)) {
                     if (ear && ear.active) ear.stop();   // the final text arrives while the date is being chosen
+                    const how = selecting() ? 'button' : null;   // several selected: the new one becomes the selection
                     const day = await askDay($('text').value.trim());
-                    if (day) add(1, day);
+                    if (day) add(1, day, how);
                     return;
                 }
                 setFilter(filter === 'wv' ? 0 : 'wv');
@@ -1836,7 +1933,7 @@
             }
 
             /* Dictation: the spoken text lands behind what is already typed, live while speaking */
-            let ear = null, dictBase = '', addAfterDictation = null;   // [priority, WV date] to add into once dictation ends
+            let ear = null, dictBase = '', addAfterDictation = null;   // [priority, WV date, how] to add into once dictation ends
             const join = (a, b) => (a && b ? a + ' ' + b : a || b);
             const capital = t => t.charAt(0).toUpperCase() + t.slice(1);
             function setMic(on) {
@@ -1864,7 +1961,7 @@
                     onFinal: t => {
                         dictated(t);
                         setMic(false);
-                        if (addAfterDictation) { const [p, wv] = addAfterDictation; addAfterDictation = null; add(p, wv); }
+                        if (addAfterDictation) { const [p, wv, how] = addAfterDictation; addAfterDictation = null; add(p, wv, how); }
                     },
                     log: m => console.log('[todo]', m)
                 });
@@ -2275,7 +2372,8 @@
                 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('settings').hidden) showSettings(false); });
                 $('text').addEventListener('input', saveDraft);
                 $('text').addEventListener('input', () => { if ($('status').textContent === 'Erst die Aufgabe eintippen.') status(''); });
-                $('text').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(2); } });
+                // Enter: Prio 2 - while items are selected directly below the (last) selected one
+                $('text').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(2, null, selecting() ? 'enter' : null); } });
                 $('micBtn').onclick = dictate;
                 $('delAll').innerHTML = ICON_DEL;
                 $('delAll').onclick = removeDone;
@@ -2301,15 +2399,17 @@
                 $('prio').addEventListener('click', e => {
                     const b = e.target.closest('button');
                     if (!b) return;
-                    // several selected: 1, 2, 3 and WV move all of them; "Done" ends the selection and filters as always
-                    if (selecting() && b.dataset.filter !== 'done') { if (b.dataset.filter === 'wv') wvAll(); else prioAll(Number(b.dataset.prio)); return; }
+                    const typed = !!$('text').value.trim() || !!(ear && ear.active);
+                    // several selected: 1, 2, 3 and WV move all of them - unless there is text to add (typed or being
+                    // dictated), then they add it as always (see add); "Done" ends the selection and filters as always
+                    if (selecting() && b.dataset.filter !== 'done' && !typed) { if (b.dataset.filter === 'wv') wvAll(); else prioAll(Number(b.dataset.prio)); return; }
                     if (b.dataset.filter === 'done') { clearSel(); setFilter(filter === 'done' ? 0 : 'done'); return; }   // never adds
                     if (b.dataset.filter === 'wv') { wvButton(); return; }
                     const p = Number(b.dataset.prio);
                     // an item selected (its text tapped): it moves into that priority (Doc 05.11.)
                     if (editingId) { reprio(editingId, p); return; }
                     // text typed or still being dictated: add it there; empty field: filter (again: all)
-                    if ($('text').value.trim() || (ear && ear.active)) add(p);
+                    if (typed) add(p, null, selecting() ? 'button' : null);
                     else setFilter(filter === p ? 0 : p);
                 });
                 $('lists').addEventListener('click', e => {
