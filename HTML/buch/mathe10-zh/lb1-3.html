@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 OS 10 · 第 1.3 章 · 三角形与多边形的面积 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="用正弦求面积，正多边形，计算地块面积。第 1.3 章，互动教科书《数学 · Oberschule 10》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · OBERSCHULE 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.3 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.3 章 · 学习领域 1 · 9月 · 10月</p>
+            <h1>三角形与多边形的面积</h1>
+            <p class="b-hero-lead">边界歪斜的地块、三角形的花坛、六个角的凉亭：求它们的面积，不必去量高。两条边和它们的夹角就够了。你将学习<b>用正弦表示的面积公式</b>，并把<b>多边形</b>分割成三角形。</p>
+            <div class="b-chips"><span class="b-chip">4 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">面积</span><span class="b-chip">地块</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="dreieck-hero" data-aria="一个标出两条边和它们的夹角的三角形"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>由<b>两条边和它们的夹角</b>计算三角形的面积</li>
+                <li>用正弦求<b>平行四边形</b>和<b>正多边形</b>的面积</li>
+                <li>把多边形<b>分割</b>成三角形，计算地块面积</li>
+                <li>由三条边先求一个角，再求面积</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="27" data-ph="cm²"><p class="b-q-text">底 9 cm、高 6 cm 的三角形：面积是多少平方厘米？</p><div class="b-sol"><p>$9 \times 6 \div 2$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="值"><p class="b-q-text">$\sin 30^\circ$ = ?</p><div class="b-sol"><p>特殊值。</p></div></div>
+            <div class="b-q" data-ans="360" data-ph="度"><p class="b-q-text">绕一个中心点的周角是多少度？</p><div class="b-sol"><p>转一整圈。</p></div></div>
+            <div class="b-q" data-ans="78,5" data-tol="0.05" data-ph="cm²"><p class="b-q-text">$r = 5$ cm 的圆：面积是多少平方厘米，保留一位小数？</p><div class="b-sol"><p>$\pi \cdot 25$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">折叠三角形</div>
+            <div class="b-text"><p>两把长 20 cm 和 30 cm 的直尺，一端连在一起。它们之间的角可以改变。</p>
+                <ul><li>角为多少度时，两把直尺和连接线围成的面积最大？最大面积是多少？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">六边形的凉亭</div>
+            <div class="b-text"><p>一座凉亭的地面是边长 2 m 的正六边形。</p>
+                <ul><li>需要多少平方米木地板？巧妙地分割这个六边形。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="用正弦求面积" data-toc-k="1" data-toc-short="1 正弦公式">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>用正弦求面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在折叠三角形中，30 cm 直尺上的高正好是 $20 \cdot \sin \gamma$⁠：20 cm 的直尺是一个直角三角形的斜边。所以面积是 $\tfrac12 \times 30 \times 20 \cdot \sin \gamma$⁠。当 $\gamma = 90^\circ$ 时面积最大，这时 $\sin \gamma = 1$⁠，面积为 $300\,\text{cm}^2$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 用正弦求面积</div>
+                <div class="b-text">
+                    <p>三角形：$A = \dfrac12 \cdot a \cdot b \cdot \sin \gamma$——两条边和它们<b>之间</b>的角。</p>
+                    <p>边为 $a$⁠、$b$⁠，角为 $\alpha$ 的平行四边形：$A = a \cdot b \cdot \sin \alpha$⁠。</p>
+                    <p>如果只知道三条边：先用余弦定理求一个角，再用公式。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>钝角：</b>在 $90^\circ$ 和 $180^\circ$ 之间，正弦也是正的。公式照样成立，$\sin 120^\circ = \sin 60^\circ$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三角形的面积</div>
+        <p class="b-help" style="margin:0 0 12px">改变两条边和它们的夹角。把面积和 $\tfrac12 \cdot g \cdot h$ 比较。</p>
+        <div data-widget="dreiecksflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 花坛</div>
+            <div class="b-text"><p>一个三角形花坛有两条边长 4 m 和 6 m，夹角是 $120^\circ$⁠。它的面积是多少？</p></div>
+            <div class="b-sol"><p>$A = \tfrac12 \times 4 \times 6 \cdot \sin 120^\circ \approx 12 \times 0.866 \approx$ <span class="b-res">10.4 m²</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 只知道三条边</div>
+            <div class="b-text"><p>求边长为 5 cm、6 cm 和 7 cm 的三角形的面积。</p></div>
+            <div class="b-sol"><p>5 和 6 之间的角：$\cos \gamma = 0.2$⁠，$\gamma \approx 78.46^\circ$⁠。$A = \tfrac12 \times 5 \times 6 \cdot \sin \gamma \approx$ <span class="b-res">14.7 cm²</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求面积：a) $a = 8$ cm，$b = 5$ cm，$\gamma = 30^\circ$ &nbsp; b) $b = 12$ m，$c = 9$ m，$\alpha = 75^\circ$⁠。</p></div>
+            <div class="b-sol"><p>a) $10\,\text{cm}^2$ &nbsp; b) $\tfrac12 \times 108 \cdot \sin 75^\circ \approx 52.2\,\text{m}^2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个平行四边形的两边长 10 cm 和 6 cm，有一个角是 $50^\circ$⁠。它的面积是多少？</p></div>
+            <div class="b-sol"><p>$60 \cdot \sin 50^\circ \approx 46.0\,\text{cm}^2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个三角形的面积是 $24\,\text{cm}^2$⁠，有两条边长 8 cm 和 12 cm。它们的夹角是多少度？</p></div>
+            <div class="b-sol"><p>$24 = 48 \cdot \sin \gamma$⁠，$\sin \gamma = 0.5$⁠：$\gamma = 30^\circ$ 或 $150^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一块三角形草地有两条边长 80 m 和 60 m，夹角 $65^\circ$⁠。每平方米需要 25 g 草籽。一共需要多少草籽？</p></div>
+            <div class="b-sol"><p>$A = 2400 \cdot \sin 65^\circ \approx 2175\,\text{m}^2$⁠，草籽 $\approx 54.4$ kg。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>说明理由：在所有有两条边长 20 cm 和 30 cm 的三角形中，直角三角形的面积最大。</p></div>
+            <div class="b-sol"><p>$A = 300 \cdot \sin \gamma$⁠，而 $\sin \gamma \le 1$⁠，当且仅当 $\gamma = 90^\circ$ 时取等号。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="10" data-ph="cm²"><p class="b-q-text">练习 1a 的面积是多少平方厘米？</p><div class="b-sol"><p>$\tfrac12 \times 8 \times 5 \times 0.5$</p></div></div>
+        <div class="b-q" data-ans="10,4" data-tol="0.05" data-ph="m²"><p class="b-q-text">例 1 中花坛的面积，保留一位小数？</p><div class="b-sol"><p>$12 \cdot \sin 120^\circ$</p></div></div>
+        <div class="b-q" data-ans="300" data-ph="cm²"><p class="b-q-text">折叠三角形的最大面积是多少平方厘米？</p><div class="b-sol"><p>$\tfrac12 \times 20 \times 30$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="分割多边形" data-toc-k="2" data-toc-short="2 多边形">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>分割多边形</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>凉亭的地面从中心出发可以分成六个三角形。它们在中心处的角是 $360^\circ \div 6 = 60^\circ$⁠，到中心的两条边一样长。所以它们都是边长 2 m 的等边三角形：$6 \times \tfrac12 \times 2 \times 2 \cdot \sin 60^\circ \approx 10.4\,\text{m}^2$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 多边形</div>
+                <div class="b-text">
+                    <p>外接圆半径为 $r$ 的<b>正 $n$ 边形</b>：由 $n$ 个相同的三角形组成，中心角为 $\dfrac{360^\circ}{n}$⁠，所以 $A = n \cdot \dfrac12 \cdot r^2 \cdot \sin \dfrac{360^\circ}{n}$⁠。</p>
+                    <p><b>任意多边形：</b>用对角线分割成三角形，算出每一部分的面积，再相加。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>检验：</b>正多边形的面积总是比它的外接圆小一点。顶点越多，就越接近圆。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 正多边形</div>
+        <p class="b-help" style="margin:0 0 12px">增加顶点的个数，观察多边形怎样越来越接近圆。</p>
+        <div data-widget="vieleck"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 八边形</div>
+            <div class="b-text"><p>一个正八边形的外接圆半径是 5 cm。求它的面积。</p></div>
+            <div class="b-sol"><p>$A = 8 \times \tfrac12 \times 25 \cdot \sin 45^\circ \approx 100 \times 0.707 \approx$ <span class="b-res">70.7 cm²</span>。圆的面积是 $78.5\,\text{cm}^2$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 一块地</div>
+            <div class="b-text"><p>一块四边形的地被 50 m 长的对角线 $AC$ 分开。一部分中 $AB = 30$ m，$A$ 处的角是 $40^\circ$⁠；另一部分中 $AD = 40$ m，$A$ 处的角是 $35^\circ$⁠。</p></div>
+            <div class="b-sol"><p>$\tfrac12 \times 30 \times 50 \cdot \sin 40^\circ \approx 482.1$⁠，$\tfrac12 \times 40 \times 50 \cdot \sin 35^\circ \approx 573.6$⁠：合计 <span class="b-res">1055.7 m²</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一个四边形的一条对角线长 10 m。另外两个顶点到它的距离是 3 m 和 5 m。这个四边形的面积是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac12 \times 10 \times 3 + \tfrac12 \times 10 \times 5 = 40\,\text{m}^2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求边长为 4 cm 的正六边形的面积。</p></div>
+            <div class="b-sol"><p>六个等边三角形：$6 \times \tfrac12 \times 16 \cdot \sin 60^\circ \approx 41.6\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个正五边形的外接圆半径是 10 cm。求它的面积，并和圆比较。</p></div>
+            <div class="b-sol"><p>$5 \times \tfrac12 \times 100 \cdot \sin 72^\circ \approx 237.8\,\text{cm}^2$⁠，圆的面积是 $314.2\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一块三角形的地有两条边长 40 m 和 55 m，夹角 $68^\circ$⁠。每平方米 120 €。这块地值多少钱？</p></div>
+            <div class="b-sol"><p>$A = 1100 \cdot \sin 68^\circ \approx 1019.9\,\text{m}^2$⁠，价格 $\approx 122\,400$ €。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>从一个顶点出发分割 $n$ 边形，得到几个三角形？从中心出发呢？为什么对正多边形更喜欢从中心出发？</p></div>
+            <div class="b-sol"><p>从一个顶点出发：$n - 2$ 个；从中心出发：$n$ 个。从中心出发，所有三角形都一样，只要算一个。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="40" data-ph="m²"><p class="b-q-text">练习 6 的面积是多少平方米？</p><div class="b-sol"><p>$15 + 25$</p></div></div>
+        <div class="b-q" data-ans="70,7" data-tol="0.05" data-ph="cm²"><p class="b-q-text">例 3 中八边形的面积，保留一位小数？</p><div class="b-sol"><p>$100 \cdot \sin 45^\circ$</p></div></div>
+        <div class="b-q" data-ans="45" data-ph="度"><p class="b-q-text">正八边形的中心角是多少度？</p><div class="b-sol"><p>$360 \div 8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求 $a = 7$ cm、$b = 9$ cm、$\gamma = 100^\circ$ 的三角形的面积。</p></div>
+            <div class="b-sol"><p>$31.5 \cdot \sin 100^\circ \approx 31.0\,\text{cm}^2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个三角形中 $c = 10$ cm，$\alpha = 40^\circ$⁠，$\beta = 60^\circ$⁠。先用正弦定理求 $b$⁠，再求面积。</p></div>
+            <div class="b-sol"><p>$\gamma = 80^\circ$⁠，$b \approx 8.79$ cm，$A = \tfrac12 \times 10 \times 8.79 \cdot \sin 40^\circ \approx 28.3\,\text{cm}^2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个风筝（筝形）的边长 30 cm 和 50 cm。在两侧的顶点处，这两条边的夹角都是 $110^\circ$⁠。它的面积是多少？</p></div>
+            <div class="b-hint"><p>对称轴把筝形分成两个相同的三角形，它们的边长是 30 cm 和 50 cm。</p></div>
+            <div class="b-sol"><p>$2 \times \tfrac12 \times 30 \times 50 \cdot \sin 110^\circ \approx 1409.5\,\text{cm}^2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>与学习领域 4 联系：</b>给凉亭地面（正六边形，边长 2 m）铺地板，每平方米 45 €，另加 10% 的损耗。木料要花多少钱？</p></div>
+            <div class="b-sol"><p>$A \approx 10.39\,\text{m}^2$⁠，加上损耗 $11.43\,\text{m}^2$⁠，费用 $\approx 514$ €。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：亚历山大的海伦" data-toc-k="X" data-toc-short="海伦">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>海伦公式</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>对于只知道三条边的三角形，有一条令人惊讶的捷径。用半周长 $s = \tfrac{a + b + c}{2}$⁠，有
+                $A = \sqrt{s\,(s - a)(s - b)(s - c)}$⁠。完全不需要角。</p>
+            <p>这个公式流传于公元 1 世纪的工程师<b>亚历山大的海伦</b>所著的《度量论》（Metrica）中。对于边长 5、6 和 7 cm 的三角形，$s = 9$⁠，$A = \sqrt{9 \times 4 \times 3 \times 2} = \sqrt{216} \approx 14.7\,\text{cm}^2$——和例 2 完全一样。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>亚历山大的海伦：《度量论》，第 I 卷第 8 节；据 T. L. Heath：A History of Greek Mathematics，第 2 卷，牛津 1921。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>三角形</h4><p>$A = \tfrac12 \, a \, b \sin \gamma$</p></div>
+        <div><p>4 m，6 m，$120^\circ$⁠：$10.4\,\text{m}^2$</p></div></div>
+    <div class="b-rueck"><div><h4>平行四边形</h4><p>$A = a \, b \sin \alpha$</p></div>
+        <div><p>10 cm，6 cm，$50^\circ$⁠：$46.0\,\text{cm}^2$</p></div></div>
+    <div class="b-rueck"><div><h4>正 N 边形</h4><p>$A = n \cdot \tfrac12 r^2 \sin \tfrac{360^\circ}{n}$</p></div>
+        <div><p>八边形，$r = 5$ cm：$70.7\,\text{cm}^2$</p></div></div>
+    <div class="b-rueck"><div><h4>分割</h4><p>画对角线，把小三角形的面积相加</p></div>
+        <div><p>$n$ 边形：$n - 2$ 个三角形</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="10" data-ph="cm²"><p class="b-q-text">$a = 8$ cm，$b = 5$ cm，$\gamma = 30^\circ$⁠：面积是多少平方厘米？</p><div class="b-sol"><p>$20 \times 0.5$</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="度"><p class="b-q-text">正六边形的中心角是多少度？</p><div class="b-sol"><p>$360 \div 6$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="个数"><p class="b-q-text">从一个顶点出发，五边形可以分成几个三角形？</p><div class="b-sol"><p>$5 - 2$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用计算器</div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="cm²"><p class="b-q-text">边长 5 cm、6 cm、7 cm 的三角形的面积，保留一位小数？</p><div class="b-sol"><p>$15 \cdot \sin 78.46^\circ$</p></div></div>
+            <div class="b-q" data-ans="41,6" data-tol="0.05" data-ph="cm²"><p class="b-q-text">边长 4 cm 的六边形，保留一位小数？</p><div class="b-sol"><p>$48 \cdot \sin 60^\circ$</p></div></div>
+            <div class="b-q" data-ans="1055,7" data-tol="0.05" data-ph="m²"><p class="b-q-text">例 4 中的地块，保留一位小数？</p><div class="b-sol"><p>$482.1 + 573.6$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="trigonometrie" href="../../trigonometrie.html?tab=saetze"><span class="b-lab-icon"></span><span><span class="b-lab-name">三角学 · 定理</span><span class="b-lab-what">解三角形，比较面积</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Oberschule 10 年级（实科方向）· 学习领域 1，依据萨克森州 Oberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-trigonometrie.js"></script>
+<script src="../../js/buch-zh/trigonometrie.js"></script>
+</body>
+</html>
