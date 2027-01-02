@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 12 LK · 第 8.1 章 · 数量积、向量积与黑塞法线式 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="夹角与投影、垂直向量与面积、法向量式与坐标方程、直线与平面的黑塞法线式。第 8.1 章，互动教科书《数学 · Gymnasium 12 · Leistungskurs》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 8.1 章 · 学习领域 8</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 8.1 章 · 学习领域 8 · 1月</p>
+            <h1>数量积、向量积与黑塞法线式</h1>
+            <p class="b-hero-lead">向量有两种乘法，而且两种都有直观的意义：<b>数量积</b>衡量两个方向一致的程度，由此可以求出任何夹角。<b>向量积</b>构造出一个与两个向量都垂直的向量，它的长度是一个面积。用这个<b>法向量</b>，你可以用<b>法向量式和坐标方程</b>简洁而优雅地描述平面。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">4 个互动组件</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>计算<b>数量积</b>，并用它求夹角、判断垂直和求投影</li>
+                <li>计算<b>向量积</b>，并把它理解为垂直向量和面积</li>
+                <li>求平面的<b>法向量</b>，写出平面的<b>法向量式与坐标方程</b></li>
+                <li>计算<b>迹点</b>，描述平面在坐标系中的位置</li>
+                <li>写出平面上直线和空间中平面的<b>黑塞法线式</b>，并把它理解为带符号的距离</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="3" data-ph="长度"><p class="b-q-text">向量 $\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ 的长度是多少？</p><div class="b-sol"><p>$\sqrt{4 + 1 + 4}$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="cos ="><p class="b-q-text">$\cos 60^\circ$ 等于多少？</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="d ="><p class="b-q-text">$P(1, 2, 4)$ 在平面 $x + y + z = d$ 上吗？$d$ 等于多少时在？</p><div class="b-sol"><p>$1 + 2 + 4$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">过三个点的平面的参数式方程要用到……</p><div class="b-mc"><button>一个定点向量和一个方向向量。</button><button>一个定点向量和两个方向向量。</button><button>三个法向量。</button></div><div class="b-sol"><p>11 年级</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">斜着拉</div>
+            <div class="b-text"><p>用一根斜向上的绳子拉雪橇。在物理中，功为 $W = F \cdot s \cdot \cos\varphi$⁠。</p>
+                <ul><li>为什么只有一部分力起作用？画出力的分解。</li><li>对 $\vec a = (3, 4, 0)$ 和 $\vec b = (2, 0, 0)$ 计算和 $a_1 b_1 + a_2 b_2 + a_3 b_3$⁠，并与 $|\vec a| \cdot |\vec b| \cdot \cos\varphi$ 比较。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">同时垂直于两个向量</div>
+            <div class="b-text"><p>求一个向量 $\vec n$⁠，使它与 $\vec u = (1, 0, 1)$ 和 $\vec v = (0, 1, 1)$ 都垂直。</p>
+                <ul><li>为 $\vec n$ 的坐标列出两个方程。有多少个解？</li><li>用两支笔表示 $\vec u$ 和 $\vec v$⁠，再拿第三支笔与它们垂直。它指向哪里？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">桌面与桌腿</div>
+            <div class="b-text"><p>一条桌腿垂直地立在桌面上。桌面内的每一个向量都与桌腿垂直。</p>
+                <ul><li>那么，桌面上的一个点加上桌腿的方向，是否足以描述桌面？</li><li>用数量积写出桌面上所有点 $X$ 满足的条件。</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">向量</span><span class="b-lab-what">向量运算，共 11 章</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="数量积与向量积" data-toc-k="1" data-toc-short="1 两种乘积">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>数量积与向量积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>用力 $\vec F$ 沿路径 $\vec s$ 拉雪橇时，只有沿路径方向的分力做功：$W = |\vec F| \cdot |\vec s| \cdot \cos\varphi$⁠。令人惊奇的是：简单的计算 $F_1 s_1 + F_2 s_2 + F_3 s_3$ 得到的是同样的结果。这个和叫做<b>数量积</b>，它的结果是一个数。</p></div></div>
+            <div class="b-text"><p>因为 $\vec a \cdot \vec b = |\vec a| \cdot |\vec b| \cdot \cos\varphi$⁠，数量积可以求出两个向量的<b>夹角</b>。如果它等于 $0$⁠，两个向量就互相<b>垂直</b>。除以 $|\vec a|$⁠，就得到 $\vec b$ 在 $\vec a$ 方向上的<b>投影</b>的长度。</p>
+                <p>而<b>向量积</b> $\vec a \times \vec b$ 是一个向量。它与 $\vec a$ 和 $\vec b$ 都垂直，它的长度等于以 $\vec a$ 和 $\vec b$ 为邻边的平行四边形的面积。交换两个因子，它的方向就反过来。平行向量的向量积是 $\vec 0$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 数量积与向量积</div>
+                <div class="b-text">
+                    <p><b>数量积：</b>$\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec a| \cdot |\vec b| \cdot \cos\varphi$⁠，所以 $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a| \cdot |\vec b|}$</p>
+                    <p><b>向量积：</b>$\vec a \times \vec b = \begin{pmatrix} a_2 b_3 - a_3 b_2 \\ a_3 b_1 - a_1 b_3 \\ a_1 b_2 - a_2 b_1 \end{pmatrix}$ 与 $\vec a$ 和 $\vec b$ 都垂直</p>
+                    <p>$|\vec a \times \vec b| = |\vec a| \cdot |\vec b| \cdot \sin\varphi$ = 平行四边形的面积，三角形的面积是它的一半。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>写法：</b>本书和中国的教科书一样，用 $\vec a \cdot \vec b$ 表示数量积，德语的在线练习也这样写；德文原版写作 $\vec a \mathbin{\circ} \vec b$⁠，意思相同。</p>
+            <p class="b-note"><b>向量积的记忆方法：</b>第一行用第 2 和第 3 个坐标，第二行用第 3 和第 1 个，第三行用第 1 和第 2 个，总是“交叉相乘”。检验：结果与 $\vec a$ 的数量积必须为 $0$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 数量积与夹角</div>
+        <p class="b-help" style="margin:0 0 12px">输入两个向量，或者选一个例子。互动工具计算数量积，用圆弧显示夹角，并显示 $\vec b$ 在 $\vec a$ 上的投影。拖动可以旋转坐标系。</p>
+        <div data-widget="skalarprodukt"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 向量积</div>
+        <p class="b-help" style="margin:0 0 12px">向量积垂直于平行四边形，它的长度就是平行四边形的面积。也试一试平行向量。</p>
+        <div data-widget="kreuzprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 夹角与投影</div>
+            <div class="b-text"><p>求 $\vec a = (1, 2, 2)$ 与 $\vec b = (2, -1, 2)$ 的夹角，以及 $\vec b$ 在 $\vec a$ 上的投影的长度。</p></div>
+            <div class="b-sol"><p>$\vec a \cdot \vec b = 2 - 2 + 4 = 4$⁠，$|\vec a| = |\vec b| = 3$⁠：$\cos\varphi = \tfrac49$⁠，$\varphi \approx 63.6^\circ$⁠。</p>
+                <p>投影： <span class="b-res">$\dfrac{\vec a \cdot \vec b}{|\vec a|} = \tfrac43$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 空间中的三角形</div>
+            <div class="b-text"><p>计算三角形 $A(1, 0, 0)$⁠、$B(0, 2, 0)$⁠、$C(0, 0, 3)$ 的面积。</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (-1, 2, 0) \times (-1, 0, 3) = (6, 3, 2)$⁠，长度为 $\sqrt{36 + 9 + 4} = 7$⁠。</p>
+                <p><span class="b-res">$A = \tfrac72 = 3.5$</span>。检验：$(6, 3, 2) \cdot (-1, 2, 0) = 0$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>a) 计算 $(3, -1, 2) \cdot (1, 4, 0)$⁠。 &nbsp; b) $(1, 0, 0)$ 与 $(1, 1, 0)$ 的夹角是多少？ &nbsp; c) 已知 $|\vec a| = 3$⁠，$|\vec b| = 4$⁠，$\varphi = 60^\circ$⁠。计算 $\vec a \cdot \vec b$⁠。</p></div>
+            <div class="b-sol"><p>a) $3 - 4 + 0 = -1$⁠，夹角是钝角 &nbsp; b) $\cos\varphi = \tfrac{1}{\sqrt2}$⁠，$45^\circ$ &nbsp; c) $3 \times 4 \times \tfrac12 = 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算 $(1, 2, 3) \times (4, 5, 6)$⁠，并验证结果与两个因子都垂直。</p></div>
+            <div class="b-sol"><p>$(-3, 6, -3)$⁠。$(-3, 6, -3) \cdot (1, 2, 3) = -3 + 12 - 9 = 0$ ✔, $\cdot\,(4, 5, 6) = -12 + 30 - 18 = 0$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>平行四边形 $ABCD$ 中，$A(1, 0, 2)$⁠，$B(3, 1, 2)$⁠，$D(1, 2, 4)$⁠。求 $C$ 和平行四边形的面积。</p></div>
+            <div class="b-sol"><p>$\vec{OC} = \vec{OB} + \vec{AD}$⁠：$C(3, 3, 4)$⁠。$\vec{AB} \times \vec{AD} = (2, 1, 0) \times (0, 2, 2) = (2, -4, 4)$⁠，长度为 $6$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>力 $\vec F = (10, 0, 5)$ N 使一个物体移动了 $\vec s = (4, 3, 0)$ m。计算功 $W = \vec F \cdot \vec s$ 以及力与位移的夹角。</p></div>
+            <div class="b-sol"><p>$W = 40$ J. $|\vec F| = \sqrt{125} \approx 11.18$⁠，$|\vec s| = 5$⁠：$\cos\varphi \approx 0.716$⁠，<span class="b-res">$\varphi \approx 44.3^\circ$</span>。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用 $\vec a = (1, 2, 2)$ 和 $\vec b = (2, -1, 2)$ 验证：$|\vec a \times \vec b|^2 + (\vec a \cdot \vec b)^2 = |\vec a|^2 \cdot |\vec b|^2$⁠。再用 $\sin^2\varphi + \cos^2\varphi = 1$ 一般地证明这个公式。</p></div>
+            <div class="b-sol"><p>$\vec a \times \vec b = (6, 2, -5)$⁠，平方为 $65$⁠；$(\vec a \cdot \vec b)^2 = 16$⁠；$65 + 16 = 81 = 9 \times 9$ ✔ 一般地：$|\vec a|^2|\vec b|^2 \sin^2\varphi + |\vec a|^2|\vec b|^2 \cos^2\varphi = |\vec a|^2|\vec b|^2$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="90" data-ph="度"><p class="b-q-text">$(2, 1, 2)$ 与 $(1, 2, -2)$ 的夹角是多少？</p><div class="b-sol"><p>数量积为 $0$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="面积"><p class="b-q-text">以 $O$⁠、$(4, 0, 0)$⁠、$(1, 3, 0)$ 为顶点的三角形面积是多少？</p><div class="b-sol"><p>$\tfrac12 |(0, 0, 12)|$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">向量 $\vec a \times \vec b$……</p><div class="b-mc"><button>与 $\vec a$ 和 $\vec b$ 都垂直。</button><button>是一个数。</button><button>与 $\vec a$ 平行。</button></div><div class="b-sol"><p>所以它是一个法向量。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="法向量与坐标方程" data-toc-k="2" data-toc-short="2 法向量式">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>垂直、法向量与坐标方程</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一个平面由一个点 $P$ 和一个与它垂直的方向 $\vec n$ 确定，就像桌面由一个点和桌腿确定一样。点 $X$ 在平面内，当且仅当向量 $\vec{PX}$ 与 $\vec n$ 垂直：$(\vec x - \vec p) \cdot \vec n = 0$⁠。</p></div></div>
+            <div class="b-text"><p>把<b>法向量式</b>展开，就得到<b>坐标方程</b> $ax + by + cz = d$⁠。它的系数组成一个法向量 $(a, b, c)$⁠，右边是 $d = \vec n \cdot \vec p$⁠。如果已知三个点，两个方向向量的向量积就给出法向量。<b>迹点</b>是平面与坐标轴的交点：令两个坐标为零，算出第三个。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 法向量式与坐标方程</div>
+                <div class="b-text">
+                    <p><b>垂直的条件：</b>$\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$（其中 $\vec a, \vec b \neq \vec 0$⁠）</p>
+                    <p><b>法向量式：</b>$E\colon (\vec x - \vec p) \cdot \vec n = 0$ · <b>坐标方程：</b>$E\colon n_1 x + n_2 y + n_3 z = d$⁠，其中 $d = \vec n \cdot \vec p$</p>
+                    <p><b>由参数式方程求法向量：</b>对方向向量 $\vec u$⁠、$\vec v$⁠，$\vec n = \vec u \times \vec v$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>截距式：</b>如果 $E$ 的迹点为 $(a, 0, 0)$⁠、$(0, b, 0)$⁠、$(0, 0, c)$⁠，则 $\tfrac xa + \tfrac yb + \tfrac zc = 1$⁠。</p>
+            <p class="b-note"><b>平面的位置关系：</b>如果法向量互为倍数，两个平面平行或重合。如果法向量的数量积为 $0$⁠，两个平面互相垂直。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从参数式方程到坐标方程</div>
+        <p class="b-help" style="margin:0 0 12px">输入定点向量和方向向量：互动工具用向量积求出法向量，写出坐标方程，并画出迹线三角形。</p>
+        <div data-widget="ebene3d" data-mode="ebene"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 过三个点</div>
+            <div class="b-text"><p>写出过 $A(1, 1, 0)$⁠、$B(3, 1, 1)$⁠、$C(1, 4, 2)$ 的平面的坐标方程，并求出它的迹点。</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (2, 0, 1) \times (0, 3, 2) = (-3, -4, 6)$⁠，乘 $-1$⁠：$\vec n = (3, 4, -6)$⁠，$d = \vec n \cdot \vec a = 7$⁠。</p>
+                <p><span class="b-res">$3x + 4y - 6z = 7$</span>，迹点为 $(\tfrac73, 0, 0)$⁠、$(0, \tfrac74, 0)$⁠、$(0, 0, -\tfrac76)$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 由法向量式出发</div>
+            <div class="b-text"><p>把 $E\colon \left(\vec x - (2, -1, 3)\right) \cdot (1, 2, -2) = 0$ 化为坐标方程。</p></div>
+            <div class="b-sol"><p>$d = (1, 2, -2) \cdot (2, -1, 3) = 2 - 2 - 6 = -6$⁠。</p>
+                <p><span class="b-res">$x + 2y - 2z = -6$</span>。用 $P$ 检验：$2 - 2 - 6 = -6$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出 $E\colon 2x - y + 3z = 5$ 的一个法向量。$(4, -2, 6)$ 也是法向量吗？$(2, 1, 3)$ 呢？</p></div>
+            <div class="b-sol"><p>$(2, -1, 3)$⁠；$(4, -2, 6)$ 是（倍数），$(2, 1, 3)$ 不是。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出过 $A(1, 2, 0)$⁠、法向量为 $(2, 1, -1)$ 的平面的坐标方程。</p></div>
+            <div class="b-sol"><p>$d = 2 + 2 + 0 = 4$⁠：$2x + y - z = 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求 $2x + 3y + 6z = 12$ 的迹点，画出迹线三角形的草图，并用向量积计算它的面积。</p></div>
+            <div class="b-sol"><p>$(6, 0, 0)$⁠、$(0, 4, 0)$⁠、$(0, 0, 2)$⁠。$(-6, 4, 0) \times (-6, 0, 2) = (8, 12, 24)$⁠，长度为 $28$⁠：面积为 $14$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$t$ 取何值时，$(t, 2, 1)$ 与 $(3, -1, 4)$ 垂直？</p></div>
+            <div class="b-sol"><p>$3t - 2 + 4 = 0$⁠：$t = -\tfrac23$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>求过 $A(1, 0, 0)$⁠、$B(0, 2, 0)$⁠、$C(0, 0, 3)$ 的平面的坐标方程。证明它也可以写成 $\tfrac x1 + \tfrac y2 + \tfrac z3 = 1$⁠。</p></div>
+            <div class="b-sol"><p>由例 2：$\vec n = (6, 3, 2)$⁠，$d = 6$⁠：$6x + 3y + 2z = 6$⁠。除以 $6$⁠：$x + \tfrac y2 + \tfrac z3 = 1$⁠，分母就是截距。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="d ="><p class="b-q-text">过 $(1, 2, 0)$⁠、$\vec n = (2, 1, -1)$ 的平面：$2x + y - z = d$ 中的 $d$ 等于多少？</p><div class="b-sol"><p>$\vec n \cdot \vec p$</p></div></div>
+        <div class="b-q" data-ans="-2/3" data-tol="0.005" data-ph="t ="><p class="b-q-text">$t$ 取何值时 $(t, 2, 1) \perp (3, -1, 4)$⁠？</p><div class="b-sol"><p>$3t + 2 = 0$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪个向量是 $x + y + z = 3$ 的法向量？</p><div class="b-mc"><button>$(1, -1, 0)$</button><button>$(3, 0, 0)$</button><button>$(2, 2, 2)$</button></div><div class="b-sol"><p>$(1, 1, 1)$ 的倍数</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="黑塞法线式" data-toc-k="3" data-toc-short="3 黑塞">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">3</span>黑塞法线式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>平面上的直线 $g\colon 3x + 4y = 10$ 有法向量 $(3, 4)$⁠，其长度为 $5$⁠。把方程除以 $5$⁠，法向量就变成<b>单位向量</b>：$0.6x + 0.8y - 2 = 0$⁠。现在代入一个点，得到的就是它的<b>距离</b>：对 $O$ 得 $-2$⁠，对 $P(4, 3)$ 得 $2.4 + 2.4 - 2 = 2.8$⁠。</p></div></div>
+            <div class="b-text"><p>为什么？式子 $(\vec x - \vec p) \cdot \vec n_0$ 是 $\vec{PX}$ 在法线方向上的投影的长度，而这恰好就是 $X$ 到直线或平面的带符号的距离。这个用长度为 $1$ 的法向量写出的方程叫做<b>黑塞法线式</b>，以奥托·黑塞的名字命名。通常选择符号，使常数 $d \ge 0$⁠；这时 $\vec n_0$ 背离原点，$d$ 就是原点到直线或平面的距离。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 黑塞法线式</div>
+                <div class="b-text">
+                    <p>$(\vec x - \vec p) \cdot \vec n_0 = 0$⁠，其中 $|\vec n_0| = 1$⁠。由坐标方程得：$\dfrac{n_1 x + n_2 y + n_3 z - d}{\sqrt{n_1^2 + n_2^2 + n_3^2}} = 0$⁠，在平面上则没有 $z$⁠。</p>
+                    <p>代入一个点 $Q$⁠，就得到它的<b>带符号的距离</b>。符号相同：在同一侧。当 $d \ge 0$ 时，负号表示：在原点所在的一侧。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>奥托·黑塞</b>（1811—1874）曾在柯尼斯堡、海德堡和慕尼黑任教。法线式见于他流传很广的教科书，例如<i>《空间解析几何讲义》</i>（莱比锡，1861 年）。来源：MacTutor，“Otto Hesse”。</p>
+            <p class="b-note"><b>展望：</b>在第 8.3 章中，黑塞法线式给出到平面的所有距离，也包括异面直线之间的距离。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 直线的黑塞法线式</div>
+        <p class="b-help" style="margin:0 0 12px">拖动定点 $A$ 和点 $P$⁠，旋转法向量。左边式子的值就是 $P$ 到直线的带符号的距离。</p>
+        <div data-widget="hesse2d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 平面上的直线</div>
+            <div class="b-text"><p>写出 $g\colon y = 2x + 1$ 的黑塞法线式，并求 $P(3, 2)$ 到它的距离。</p></div>
+            <div class="b-sol"><p>$-2x + y = 1$（右边 $\ge 0$⁠），$|\vec n| = \sqrt5$⁠：$\dfrac{-2x + y - 1}{\sqrt5} = 0$⁠。</p>
+                <p>代入 $P$⁠：$\tfrac{-6 + 2 - 1}{\sqrt5} = -\sqrt5$⁠。 <span class="b-res">$d(P, g) = \sqrt5 \approx 2.24$</span>，在原点所在的一侧。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 空间中的平面</div>
+            <div class="b-text"><p>$E\colon 2x - y + 2z = -9$⁠。求黑塞法线式、原点到平面的距离以及 $Q(1, 2, 3)$ 到平面的距离。</p></div>
+            <div class="b-sol"><p>乘 $-1$⁠，使 $d \ge 0$⁠：$-2x + y - 2z = 9$⁠，$|\vec n| = 3$⁠，黑塞法线式 $\tfrac13(-2x + y - 2z - 9) = 0$⁠。原点：距离为 $3$⁠。</p>
+                <p>$Q$⁠：$\tfrac13(-2 + 2 - 6 - 9) = -5$⁠：<span class="b-res">$d(Q, E) = 5$</span>，与原点在同一侧。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>写出 $E\colon 2x + 2y - z = 6$ 的黑塞法线式。原点和 $P(4, 4, 1)$ 到 $E$ 的距离各是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac13(2x + 2y - z - 6) = 0$⁠。原点：$2$⁠。$P$⁠：$\tfrac13(8 + 8 - 1 - 6) = 3$⁠，与原点在平面的两侧。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>计算点 $P(5, 5)$ 到直线 $g\colon 3x + 4y = 10$ 的距离。</p></div>
+            <div class="b-sol"><p>$\tfrac{15 + 20 - 10}{5} = 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>求与 $E\colon 2x + y + 2z = 6$ 平行、且与它的距离为 $2$ 的两个平面。</p></div>
+            <div class="b-sol"><p>法向量相同，$|\vec n| = 3$⁠：$\tfrac{|d - 6|}{3} = 2$⁠，所以 $d = 12$ 或 $d = 0$⁠：$2x + y + 2z = 12$ 和 $2x + y + 2z = 0$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>求到 $E_1\colon x + 2y + 2z = 3$ 和 $E_2\colon 2x - y + 2z = 6$ 距离相等的所有点组成的集合。</p></div>
+            <div class="b-hint"><p>令两个黑塞法线式的绝对值相等：$\tfrac{x + 2y + 2z - 3}{3} = \pm \tfrac{2x - y + 2z - 6}{3}$⁠。</p></div>
+            <div class="b-sol"><p>取 $+$⁠：$-x + 3y + 3 = 0$⁠，即 $x - 3y = 3$⁠。取 $-$⁠：$3x + y + 4z = 9$⁠。 <span class="b-res">两个平面</span>，它们平分 $E_1$ 与 $E_2$ 之间的夹角。它们互相垂直：$(1, -3, 0) \cdot (3, 1, 4) = 0$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$P(4, 4, 1)$ 到 $2x + 2y - z = 6$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{9}{3}$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="d ="><p class="b-q-text">$P(5, 5)$ 到直线 $3x + 4y = 10$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{25}{5}$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">把两个点代入黑塞法线式，得到 $-2$ 和 $3$⁠，那么……</p><div class="b-mc"><button>它们在同一侧。</button><button>它们在不同侧。</button><button>其中一个在平面上。</button></div><div class="b-sol"><p>符号不同</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>三角形 $A(0, 0, 0)$⁠、$B(2, 0, 0)$⁠、$C(1, 1, \sqrt2)$ 是等边三角形吗？再计算 $A$ 处的角。</p></div>
+            <div class="b-sol"><p>所有边的长度都是 $2$⁠：是。$\cos\alpha = \tfrac{\vec{AB} \cdot \vec{AC}}{4} = \tfrac24$⁠，$\alpha = 60^\circ$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与 11 年级联系：</b>$g\colon \vec x = (1, 0, 0) + t(1, 1, 0)$ 与 $E\colon x - y + z = 1$ 的位置关系如何？利用方向向量与法向量的数量积。</p></div>
+            <div class="b-sol"><p>$(1, 1, 0) \cdot (1, -1, 1) = 0$⁠：$g$ 与 $E$ 平行或在 $E$ 内。用 $(1, 0, 0)$ 作点的检验：$1 = 1$ ✔，所以 $g$ 在 $E$ 内。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>正方体的体对角线与从同一顶点出发的一条棱所成的角是多少？</p></div>
+            <div class="b-sol"><p>$(1, 1, 1)$ 和 $(1, 0, 0)$⁠：$\cos\varphi = \tfrac{1}{\sqrt3}$⁠，$\varphi \approx 54.7^\circ$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>用数量积证明：菱形的两条对角线互相垂直。</p></div>
+            <div class="b-hint"><p>菱形由 $\vec a$ 和 $\vec b$ 张成，$|\vec a| = |\vec b|$⁠，它的对角线是 $\vec a + \vec b$ 和 $\vec a - \vec b$⁠。</p></div>
+            <div class="b-sol"><p>$(\vec a + \vec b) \cdot (\vec a - \vec b) = \vec a \cdot \vec a - \vec b \cdot \vec b = |\vec a|^2 - |\vec b|^2 = 0$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：哈密顿与桥" data-toc-k="X" data-toc-short="哈密顿">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">历史</span></div>
+    <h2>刻在石头上的公式</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>爱尔兰数学家威廉·罗恩·哈密顿（1805—1865）多年来一直在寻找一种方法，像在平面上用复数计算那样，对空间中的点进行计算。1843 年 10 月 16 日，星期一，他和妻子沿着都柏林的皇家运河步行，去参加爱尔兰皇家科学院的一次会议。就在这时，他想到了答案。他把它刻在了布鲁姆桥的石头上：$i^2 = j^2 = k^2 = ijk = -1$⁠。</p>
+            <p>哈密顿把这种新的数叫做<b>四元数</b>。如果把两个只含 $i$⁠、$j$⁠、$k$ 部分的四元数相乘，结果里同时包含你在这一章学到的两样东西：数的部分是负的<b>数量积</b>，其余部分是两个向量的<b>向量积</b>。今天，四元数控制着电脑游戏和航天中的旋转。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>MacTutor History of Mathematics，University of St Andrews：传记“William Rowan Hamilton”。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>数量积</h4><p>$\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec a| |\vec b| \cos\varphi$</p></div>
+        <div><p>$(1, 2, 2) \cdot (2, -1, 2) = 4$⁠，$\varphi \approx 63.6^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>垂直</h4><p>$\vec a \cdot \vec b = 0$</p></div>
+        <div><p>当 $t = -\tfrac23$ 时 $(t, 2, 1) \perp (3, -1, 4)$</p></div></div>
+    <div class="b-rueck"><div><h4>向量积</h4><p>与两个向量都垂直，长度 = 平行四边形的面积</p></div>
+        <div><p>例 2 中的三角形 $A$⁠、$B$⁠、$C$⁠：$3.5$</p></div></div>
+    <div class="b-rueck"><div><h4>法向量式</h4><p>$(\vec x - \vec p) \cdot \vec n = 0$</p></div>
+        <div><p>$P(2, -1, 3)$⁠，$\vec n = (1, 2, -2)$⁠：$x + 2y - 2z = -6$</p></div></div>
+    <div class="b-rueck"><div><h4>坐标方程</h4><p>$n_1 x + n_2 y + n_3 z = d$⁠，$\vec n = \vec u \times \vec v$</p></div>
+        <div><p>过例 3 中的 $A$⁠、$B$⁠、$C$⁠：$3x + 4y - 6z = 7$</p></div></div>
+    <div class="b-rueck"><div><h4>黑塞法线式</h4><p>$\tfrac{1}{|\vec n|}(\vec n \cdot \vec x - d) = 0$⁠，代入一个点得到带符号的距离</p></div>
+        <div><p>$3x + 4y = 10$⁠，$P(4, 3)$⁠：$\tfrac{12 + 12 - 10}{5} = 2.8$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不借助工具</div>
+            <div class="b-q" data-ans="-1" data-ph="值"><p class="b-q-text">$(3, -1, 2) \cdot (1, 4, 0) = $⁠？</p><div class="b-sol"><p>$3 - 4 + 0$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="长度"><p class="b-q-text">$(-1, 2, 0) \times (-1, 0, 3)$ 的长度是多少？</p><div class="b-sol"><p>$|(6, 3, 2)|$</p></div></div>
+            <div class="b-q" data-ans="-6" data-ph="d ="><p class="b-q-text">$P(2, -1, 3)$⁠，$\vec n = (1, 2, -2)$⁠：$d$ 等于多少？</p><div class="b-sol"><p>$2 - 2 - 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 借助工具</div>
+            <div class="b-q" data-ans="44,3" data-tol="0.05" data-ph="度"><p class="b-q-text">$\vec F = (10, 0, 5)$ 与 $\vec s = (4, 3, 0)$ 的夹角是多少（保留一位小数）？</p><div class="b-sol"><p>$\cos\varphi = \tfrac{40}{\sqrt{125} \cdot 5}$</p></div></div>
+            <div class="b-q" data-ans="14" data-ph="面积"><p class="b-q-text">$2x + 3y + 6z = 12$ 的迹线三角形的面积是多少？</p><div class="b-sol"><p>$\tfrac12 \times 28$</p></div></div>
+            <div class="b-q" data-ans="7/3" data-tol="0.005" data-ph="x ="><p class="b-q-text">$3x + 4y - 6z = 7$ 在 $x$ 轴上的迹点：$x = $⁠？</p><div class="b-sol"><p>$3x = 7$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">原点到 $2x - y + 2z = -9$ 的距离是多少？</p><div class="b-sol"><p>$\tfrac{9}{3}$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-skalar-vektorprodukt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">数量积与向量积</span><span class="b-lab-what">夹角、投影、面积</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-hesse.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">黑塞法线式</span><span class="b-lab-what">法向量与带符号的距离</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 12 年级，Leistungskurs · 学习领域 8，依据萨克森州 Gymnasium 数学教学大纲编写。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-zh/vektoren.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-zh/gy12lk.js"></script>
+</body>
+</html>
