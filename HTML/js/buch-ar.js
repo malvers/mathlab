@@ -579,11 +579,29 @@
         nodes.forEach(n => {
             if (n.nodeType !== 1) return;
             (n.matches('.katex') ? [n] : n.querySelectorAll('.katex')).forEach(k => {
-                if (k.closest('.katex-display, [data-widget], table')) return;
+                if (k.closest('.katex-display')) return;
                 const t = (k.querySelector('.katex-html') || k).textContent.replace(/[\s\u200b]/g, '');
-                if ([...t].length <= 15) k.classList.add('b-ar-short');
+                const short = [...t].length <= 15;
+                if (short) unitBox(k);
+                if (short && !k.closest('[data-widget], table')) k.classList.add('b-ar-short');
             });
         });
+    }
+    // WebKit (Safari) breaks a line between a formula and the no-break space after it (an atomic inline before U+00A0;
+    // Chromium and Firefox keep them together), so «h = ١٠ سم» of units() stood on two lines at 390 px: a short formula
+    // and its unit get one box that never breaks (js/buch-ar.css .b-ar-unit) - KaTeX's own span around the formula and
+    // the text "\u00a0سم" after it; the isolate marks stay outside. A long formula keeps its breaks.
+    const UNIT_NB = new RegExp('^\\u00a0(?:' + UNIT + ')(?=\\u2069)');
+    function unitBox(k) {
+        const host = k.parentElement && k.parentElement.localName === 'span' && !k.parentElement.className && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+        const box = host.parentElement;
+        if (!box || box.classList.contains('b-ar-unit')) return;
+        const t = host.nextSibling, m = t && t.nodeType === 3 ? UNIT_NB.exec(t.data) : null;
+        if (!m) return;
+        t.splitText(m[0].length);
+        const b = document.createElement('span');
+        b.className = 'b-ar-unit';
+        box.insertBefore(b, host); b.appendChild(host); b.appendChild(t);
     }
     // ---------- a field with a Latin placeholder runs left to right (ar-engine2, 01.01.2027) ----------
     // "x =", "f(−3) =", "P =", "σ =" in a right-to-left field read «= x», «= f(−٣)»: the sign jumps to the other side. A
