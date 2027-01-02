@@ -261,3 +261,106 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
     Schwibbogen = 烛光拱架, Weihnachtspyramide = 圣诞塔, Skatblatt = 斯卡特牌 – fine?
 32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
     `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
+
+## zh-rest-a (02.01.2027): mathegy11, mathegy10, mathegy6, mathe10
+
+Books zh-9 mathegy11-zh, zh-20 mathegy10-zh, zh-10 mathegy6-zh, zh-19 mathe10-zh. New dictionary modules: js/buch-zh/folgen.js,
+komplex.js (zh-20), os10.js (zh-19); gy6.js is the file of claude/zh-rest-d (zh0 + zh-16) with a zh-10 block added, gy8.js the file
+of claude/zh-rest-c (zh-12) unchanged. School words as above: Gymnasium / Abitur / Oberschule / Realschulabschluss stay German and are
+explained once on the start page (Oberschule = 中间学校, Realschulbildungsgang = 实科方向, Wahlpflichtbereich = 限定选修领域 as mathe8-zh).
+
+Grade 11 (mathegy11-zh):
+
+| German | Chinese | note |
+|---|---|---|
+| Differenzenquotient · Differentialquotient | 差商（平均变化率）· 微分商（导数） | 人教A版 says 平均变化率 / 导数; 微分商 only as the German name |
+| Ableitung · Ableitungsfunktion · Tangente · Normale | 导数 · 导函数 · 切线 · 法线 | |
+| Vierfeldertafel · bedingte Wahrscheinlichkeit | 四格表 · 条件概率 | |
+| Stützvektor · Spannvektor | 定点向量 · 方向向量 | 人教 has no word for Stützvektor |
+
+Grade 10 (mathegy10-zh, mathe10-zh):
+
+| German | Chinese | note |
+|---|---|---|
+| explizite / rekursive Darstellung | 通项式 / 递推式 | |
+| Umkehrfunktion · umkehrbar · Horizontalentest | 反函数 · 可逆 · 水平线检验 | |
+| dekadischer / natürlicher Logarithmus | 常用对数 lg / 自然对数 ln | |
+| Logarithmengesetze · Basiswechsel | 对数运算法则 · 换底公式 | |
+| Rechenschieber · Verdopplungszeit · Halbwertszeit · 72er-Regel | 计算尺 · 倍增时间 · 半衰期 · 72 法则 | |
+| C14-Methode · Richterskala | 放射性碳定年法 · 里氏震级 | |
+| Verkettung · innere / äußere Funktion | 复合 · 内层 / 外层函数 | |
+| Tangensfunktion · Polstelle · Steigungswinkel | 正切函数 · 极点 · 倾斜角 | |
+| Steckbrief (einer Funktion) | 函数档案 | open question |
+| Potenz-, gebrochen-rationale, Wurzelfunktion | 幂函数 · 分式函数 · 平方根函数 | |
+| Folge · Glied · beschränkt · Grenzwert · konvergent / divergent · Nullfolge · ε-Schlauch | 数列 · 项 · 有界 · 极限 · 收敛 / 发散 · 零数列 · ε 带 | |
+| Zinseszins · einfache Zinsen · Zinsfaktor | 复利 · 单利 · 增长因子 | Zinsfaktor: open question (复利因子 in zh-2) |
+| Ratentilgung · Annuitätentilgung · Annuität · Restschuld · Tilgungsplan | 等额本金还款 · 等额本息还款 · 年金 · 剩余本金 · 还款计划表 | as zh-2 |
+| Dispokredit · Ratenkauf · Ratenkredit · effektiver Jahreszins | 透支 · 分期付款 · 分期贷款 · 实际年利率 | |
+| Brutto · Netto · Lohnsteuer · Sozialabgaben · Arbeitgeberanteil | 税前工资 · 税后工资 · 工资税 · 社会保险费 · 雇主承担部分 | lohnos10 |
+| Renten- / Kranken- / Pflege- / Arbeitslosenversicherung | 养老 / 医疗 / 护理 / 失业保险 | |
+| Kaufkraft · Schuldenfalle · Schuldnerberatung | 购买力 · 债务陷阱 · 债务咨询机构 | |
+| Gaußsche Zahlenebene · Betrag · Argument · imaginäre Einheit · konjugiert | 复平面（高斯平面）· 模 · 辐角 · 虚数单位 · 共轭复数 | |
+| Satz von Vieta · Mandelbrot-Menge | 韦达定理 · 曼德博集合 | |
+| Bogenmaß · Gradmaß · Einheitskreis · Amplitude · Periode | 弧度制 · 角度制 · 单位圆 · 振幅 · 周期 | |
+| Hoch- / Tiefpunkt (Sinus) · Nullstelle | 最高点 / 最低点 · 零点 | |
+| Zufallsgröße · Wahrscheinlichkeitsverteilung · Erwartungswert | 随机变量 · 概率分布 · 期望 | 数学期望 once |
+| Pfadregel · Summenregel · Gegenereignis · Pasch | 路径乘法法则 · 路径加法法则 · 对立事件 · 对子 | |
+| Gewinnchance · Gewinnerwartung · faires Spiel · Einsatz · Auszahlung | 获胜机会 · 收益期望 · 公平游戏 · 赌注 · 奖金（得到的钱） | |
+| Gesetz der großen Zahlen · Reihen- / Parallelschaltung | 大数定律 · 串联 / 并联 | |
+| Ankathete · Gegenkathete · Hypotenuse · Kathete | 邻边 · 对边 · 斜边 · 直角边 | |
+| Haus der Vierecke · Drachenviereck · Raute | 四边形之家 · 筝形 · 菱形 | |
+| Basiswinkel · Schenkel (Trapez, Dreieck) · Spitze | 底角 · 腰 · 顶角 | |
+| Satteldach · Giebel · First · Traufe · Dachsparren | 双坡屋顶 · 山墙 · 屋脊 · 屋檐 · 椽子 | |
+| Steigung p % · Neigungswinkel | 坡度 · 倾斜角 | |
+| Sinussatz · Kosinussatz · WSW / SWW / SsW / SSS / SWS | 正弦定理 · 余弦定理 · ASA / AAS / SSA / SSS / SAS | |
+| Dreiecksungleichung | 三角形三边关系 | |
+| Bestimmungsdreieck · Mittelpunktswinkel · Umkreisradius | （中心处的）三角形 · 中心角 · 外接圆半径 | |
+| Heronsche Formel · halber Umfang | 海伦公式 · 半周长 | |
+| Normalparabel · strecken / stauchen / spiegeln | 标准抛物线 · 伸长 / 压缩 / 翻折 | |
+| achsensymmetrisch zur y-Achse · punktsymmetrisch zum Ursprung | 关于 y 轴对称 · 关于原点对称 | |
+| umgekehrt proportional · Asymptote · Hyperbel | 成反比例 · 渐近线 · 双曲线 | |
+| Kegelstumpf · Pyramidenstumpf · Stumpf | 圆台 · 棱台 · 台体 | 棱台 as zh-12 |
+| Mantellinie · Mantel M · Seitenhöhe · Spitzkörper · Säulen | 母线 · 侧面积 M · 斜高 · 锥体 · 柱体 | |
+| Körper | 几何体 | as the geometrie dictionary |
+| Försterdreieck · Schattenmethode · Messrad · Peilstab · Daumensprung | 林务员三角板 · 影子法 · 测距轮 · 测杆 · 拇指跳跃法 | first two as zh-12 |
+| Standlinie · Nivellieren · Messlatte · Scheingenauigkeit | 基线 · 水准测量 · 水准尺 · 虚假的精确 | |
+| Strahlensatz | 平行线分线段成比例定理 | |
+| Fermi-Aufgabe | 费米问题 | |
+| ":" between numbers in TeX (mathe10) | \div | 初中 notation, as mathegy6; mathegy10-zh keeps ":" |
+| $a &lt; b$ in TeX | \lt | notation.py check turns "&lt;" into "&lt," (it takes the ";" for a German list separator) |
+
+Grade 6 (mathegy6-zh):
+
+| German | Chinese | note |
+|---|---|---|
+| gebrochene Zahlen (ℚ⁺) | 非负分数 | as zh-16; open question |
+| Zähler · Nenner · Hauptnenner · gleichnamig machen · Kehrwert | 分子 · 分母 · 公分母 · 通分 · 倒数 | |
+| endliche / periodische Dezimalbrüche | 有限小数 / 循环小数 | bar notation kept, 人教 writes dots |
+| Menge · Element · Teilmenge · Mengenbild | 集合 · 元素 · 子集 · 集合图 | |
+| Rechengesetze · Vorrangregeln | 交换律 / 结合律 / 乘法分配律 · 运算顺序 | |
+| Variable (Platzhalter) · Umkehraufgabe · Probe | 未知数 · 逆运算 · 检验 | |
+| Zuordnung · eindeutig / eineindeutig · Pfeildiagramm | 对应 · 唯一对应 / 一一对应 · 箭头图 | |
+| proportional / antiproportional · quotientengleich / produktgleich · Proportionalitätsfaktor | 成正比例 / 成反比例 · 商一定 / 积一定 · 比例系数 | |
+| Dreisatz | 归一法 | |
+| Innenwinkelsatz · Kongruenzsätze · Basiswinkelsatz | 三角形内角和定理 · 全等判定 · 底角定理 | |
+| Mittelsenkrechte · Winkelhalbierende · Seitenhalbierende · Höhe | 垂直平分线 · 角平分线 · 中线 · 高 | |
+| Umkreis · Inkreis · Höhenschnittpunkt · Schwerpunkt · Eulersche Gerade | 外接圆 · 内切圆 · 垂心 · 重心 · 欧拉线 | |
+| Satz von Pick · Prisma · Schrägbild · Netz | 皮克定理 · 直棱柱 · 直观图（斜二测画法）· 展开图 | |
+| Kreisdiagramm · Anteil | 扇形统计图 · 所占的比 | |
+| Primzahl · zusammengesetzte Zahl · Primfaktorzerlegung · Faktorbaum | 质数 · 合数 · 分解质因数 · 因数树 | |
+| ggT · kgV · euklidischer Algorithmus · Quersumme | 最大公因数 · 最小公倍数 · 辗转相除法 · 各位数字之和 | |
+| Primzahlzwillinge · vollkommene / befreundete Zahlen · Mersenne-Zahlen | 孪生质数 · 完全数 · 亲和数 · 梅森数 | |
+
+### Open questions for a native speaker (zh-rest-a)
+
+33. 微分商 for Differentialquotient (only as the German name next to 导数) – fine, or drop it?
+34. Steckbrief = 函数档案; maßgeschneiderte Funktion = 量身定做的函数 – natural?
+35. Zinsfaktor = 增长因子 (mathegy10) vs. 复利因子 (zh-2) – one word?
+36. Repeating decimals with a bar ($0.\overline{3}$) instead of the dot of 人教版 – acceptable in a German-based book?
+37. 非负分数 for the German "gebrochene Zahlen" (ℚ⁺ without the integers' point of view) – or 分数 / 正有理数?
+38. German Trapez = "at least one pair of parallel sides" (parallelograms are trapezia), Chinese 梯形 = exactly one pair;
+    the text says so once (mathegy6 lb3-3, mathe10 lb1-1 keeps the German definition) – enough?
+39. Realschulabschluss = 中等毕业证书, Hauptschulabschluss = 普通中学毕业证书 – clear?
+40. Ibn Challikan = 伊本·赫里康, Wafayat al-ayan = 《名人列传》 – the usual Chinese names?
+41. ":" (German division) → ÷ in mathegy6 and mathe10, kept ":" in mathegy10 and mathegy11 – draw the line at grade 9/10?
+42. 林务员三角板 / 拇指跳跃法 / 测杆 for Försterdreieck / Daumensprung / Peilstab – or other words?
