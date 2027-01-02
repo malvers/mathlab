@@ -152,6 +152,11 @@ window.BuchZH && BuchZH.add('os8', {
             '每片花瓣由两条半径为 $r$ 的圆弧组成，从圆心连到圆上的一个点。'],
         ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', '因为每片花瓣宽 $60^\\circ$，少于 6 片时会留下空隙。'],
         ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', '因为每片花瓣宽 $60^\\circ$，多于 6 片时花瓣会互相重叠。'],
+        // rosetteos8 and kreisflaecheos8: check helpers for the pieces of the label and the sentence the rules below translate whole
+        ['aria-label="Rosette mit ', 'aria-label="用圆规画出的 '], [' Blättern, mit dem Zirkel konstruiert"', ' 片花瓣的图案"'],
+        ['Die Punkte teilen den Kreis in ', '这些点把圆分成 '], [' gleiche Teile von je $', ' 等份，每份 $'],
+        ['aria-label="Ein Kreis in ', 'aria-label="一个圆被切成 '], [' Stücke geschnitten und die Stücke abwechselnd nebeneinandergelegt"', ' 份，各份交错地并排摆放"'],
+        [' Stücke bilden fast ein Rechteck. Seine Höhe ist fast der Radius $r$ (hier $', ' 份几乎拼成一个长方形。它的宽几乎等于半径 $r$（这里是 $r$ 的 $'],
         // zylinderos8: the mass row
         ['Masse (Holz, $', '质量（木头，$'], ['Masse (Aluminium, $', '质量（铝，$'], ['Masse (Stahl, $', '质量（钢，$'],
         // zaehlenos8
