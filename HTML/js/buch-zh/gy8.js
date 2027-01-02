@@ -41,6 +41,7 @@ window.BuchZH && BuchZH.add('gy8', {
         // lgs8 (Einsetzungs-, Gleichsetzungs-, Additionsverfahren = 代入消元法, 等值法, 加减消元法 as shuyu.md question 17;
         // 'Verfahren' and 'Alle Schritte' as js/buch-zh/gy12.js and bgy13lk.js say them, not loaded on these pages)
         'Einsetzungsverfahren': '代入消元法', 'Gleichsetzungsverfahren': '等值法', 'Additionsverfahren': '加减消元法',
+        'b-out lg8-sys': 'b-out lg8-sys', 'header.b-top': 'header.b-top',
         'Verfahren': '方法', 'Alle Schritte': '全部步骤', 'Neues Gleichungssystem': '新方程组',
         'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': '方程组的两条直线及其交点',
         // streckung8 (zentrische Streckung = 位似, Streckzentrum = 位似中心 Z (the letter of the German drawing stays), Streckfaktor = 位似比 k)
@@ -107,6 +108,11 @@ window.BuchZH && BuchZH.add('gy8', {
         // lgs8 (the steps with a variable or a number in them are rules below)
         ['<b>Probe</b> in beiden Gleichungen, dann die Lösungsmenge.', '在两个方程中<b>检验</b>，然后写出解集。'],
         ['Klammer auflösen und zusammenfassen.', '去括号，合并同类项。'],
+        // check helpers: the source pieces of the steps the rules below translate whole (' von ' as js/buch-zh/zahlen.js)
+        ['Löse Gleichung I nach $', '由方程 I 解出 $'], ['$ auf.', '$。'], ['Setze das für $', '把它代入方程 II 中的 $'], ['$ in Gleichung II ein.', '$。'], ['Nach $', '解出 $'], ['$ auflösen.', '$。'],
+        ['Setze $', '把 $'], ['$ in die umgestellte Gleichung ein.', '$ 代入变形后的方程。'], ['Setze $x = ', '把 $x = '],
+        ['$ in Gleichung I (umgestellt) ein.', '$ 代入变形后的方程 I。'], ['$ in Gleichung I ein.', '$ 代入方程 I。'],
+        ['Schritt ', '第 '], [' von ', ' / '], [': erst selbst überlegen, dann aufdecken.', '：先自己想一想，再揭开。'],
         ['Löse beide Gleichungen nach $y$ auf.', '由两个方程分别解出 $y$。'],
         ['Die rechten Seiten sind beide gleich $y$, also sind sie gleich: Gleichsetzen.', '两个右边都等于 $y$，所以它们相等：令它们相等。'],
         ['Alle $x$ nach links, alle Zahlen nach rechts, dann teilen.', '把含 $x$ 的项都移到左边，把数都移到右边，然后系数化为 1。'],
