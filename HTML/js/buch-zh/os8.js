@@ -138,6 +138,11 @@ window.BuchZH && BuchZH.add('os8', {
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', '两种套餐每单位的价钱相同，两条直线平行。'],
         ['Die Tarife sind gleich teuer.', '两种套餐一样贵。'],
         ['Gleichsetzen: $', '令两式相等：$'], ['$ ergibt $x \\approx ', '$，得 $x \\approx '],
+        // tarifos8: check helpers for the pieces of the sentences the rules below translate whole
+        ['Tarif A: ', '套餐 A：'], ['Tarif B: ', '套餐 B：'], ['Tarif ', '套餐 '], [' ist immer günstiger.', ' 总是更便宜。'],
+        ['$. Dann kosten beide etwa $', '$。这时两者都约为 $'], ['Bis etwa ', '大约 '], [' ist Tarif ', ' 以内套餐 '],
+        [' günstiger, darüber Tarif ', ' 更便宜，超过以后套餐 '],
+        ['Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ', '用量为正时两条直线不相交：套餐 '],
         // kreisflaecheos8
         ['\\%$ von $r$), ', '\\%$），'],
         ['seine Länge ist der halbe Umfang $\\dfrac{u}{2} = \\pi \\cdot r$. Je mehr Stücke, desto genauer stimmt es:',

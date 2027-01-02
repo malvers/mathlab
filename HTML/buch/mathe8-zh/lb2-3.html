@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 OS 8 · 第 2.3 章 · 二元一次方程组 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="图象法与代数方法、解的情况、资费与价格比较。第 2.3 章，互动教科书《数学 · Oberschule 8》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · OBERSCHULE 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.3 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.3 章 · 学习领域 2 · 11月 · 12月</p>
+            <h1>二元一次方程组</h1>
+            <p class="b-hero-lead">一群人在电影院买 2 张普通票和 3 张优惠票，共付 41 欧元；另一群人买 4 张普通票和 1 张优惠票，共付 47 欧元。每种票多少钱？这里有两个未知数和两个条件：这就是一个<b>二元一次方程组</b>。你可以用作图法把它解成两条直线的交点，也可以用三种方法计算求解。学完后你就知道，从什么时候起哪种手机、电费或租车套餐更划算。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x+1","-0.5*x+4"]' data-labels='["I","II"]' data-lat="[3.6,-3.4]" data-pts="[[2,3]]" data-x="-4,6" data-y="-2,6" data-h="240" data-aria="两条直线相交于点 (2, 3)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把含两个未知数的实际问题写成<b>方程组</b></li>
+                <li>用<b>作图法</b>解方程组，并通过检验验证解</li>
+                <li>用<b>等值法</b>、<b>代入消元法</b>和<b>加减消元法</b>计算求解</li>
+                <li>判断方程组恰有一个解、无解还是有无数个解，并<b>比较套餐</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="数"><p class="b-q-text">把 $2x + y = 7$ 变形为用 $x$ 表示 $y$ 的形式：$y = 7 - \square\, x$⁠。方框里填哪个数？</p><div class="b-sol"><p>$y = 7 - 2x$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">解方程 $3x - 4 = x + 6$⁠。</p><div class="b-sol"><p>$2x = 10$⁠，$x = 5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">点 $(2, 3)$ 在直线 $y = 2x - 1$ 上吗？</p><div class="b-mc"><button>在</button><button>不在</button></div><div class="b-sol"><p>$2 \times 2 - 1 = 3$⁠：在。</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">把 $x = 4$ 代入 $y = 0.5x + 1$⁠。</p><div class="b-sol"><p>$y = 2 + 1 = 3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">两支蜡烛</div>
+            <div class="b-text"><p>蜡烛 A 高 24 cm，每小时烧掉 3 cm；蜡烛 B 高 18 cm，每小时烧掉 1.5 cm。</p>
+                <ul><li>在同一个坐标系中画出两个图象：时间 → 高度。</li><li>两条直线的交点表示什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">电影票</div>
+            <div class="b-text"><p>2 张普通票和 3 张优惠票共 41 欧元，4 张普通票和 1 张优惠票共 47 欧元。</p>
+                <ul><li>试一试不同的票价，例如列一张表。怎样才能更快找到答案？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">哪种套餐更划算？</div>
+            <div class="b-text"><p>找两种套餐，它们都有固定的基本费和按单位计的价格，例如电费或共享汽车。</p>
+                <ul><li>哪种套餐对谁更便宜？有没有一个分界点？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="作图法求解" data-toc-k="1" data-toc-short="1 作图法">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>用作图法解方程组</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对两支蜡烛有 I：$y = -3x + 24$ 和 II：$y = -1.5x + 18$⁠。两条直线相交于点 $(4, 12)$⁠。4 小时后两支蜡烛都是 12 cm 高。数对 $(4, 12)$ 同时满足这两个方程。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 二元一次方程组</div>
+                <div class="b-text">
+                    <p>含两个未知数 $x$ 和 $y$ 的两个一次方程组成一个<b>二元一次方程组</b>。方程组的<b>解</b>是同时满足<b>两个</b>方程的数对 $(x, y)$⁠。</p>
+                    <p>每个方程表示一条直线。方程组的解就是它们的<b>交点</b>。</p>
+                    <ol>
+                        <li>把两个方程都变形为用 $x$ 表示 $y$ 的形式。</li>
+                        <li>画出两条直线。</li>
+                        <li>读出交点。</li>
+                        <li>把解代入两个方程<b>检验</b>。</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>作图有局限：</b>读出的结果只能和图画得一样精确。像 $(1.4, 2.7)$ 这样不整齐的值，只有计算才能可靠地求出。</p>
+            <p class="b-note"><b>写法：</b>I 和 II 是方程的编号。解集写作 $L = \{(2, 3)\}$⁠。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三步求交点</div>
+        <p class="b-help" style="margin:0 0 12px">选一个方程组，一步一步地做。小程序里的方程组 4 和 5 是特殊情况：那里会发生什么？</p>
+        <div data-widget="lgsgrafos8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 用作图法求解</div>
+            <div class="b-text"><p>用作图法解 I：$x + y = 5$ 和 II：$2x - y = 1$⁠。</p></div>
+            <div class="b-sol"><p>变形：I：$y = -x + 5$⁠，II：$y = 2x - 1$⁠。两条直线相交于 $(2, 3)$⁠。</p>
+                <p>检验：I：$2 + 3 = 5$ ✓，II：$4 - 3 = 1$ ✓</p>
+                <p><span class="b-res">$L = \{(2, 3)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 头和腿</div>
+            <div class="b-text"><p>一个农场里养着鸡和兔子，一共有 12 个头、34 条腿。每种动物各有多少只？</p></div>
+            <div class="b-sol"><p>设有 $x$ 只鸡、$y$ 只兔子：I：$x + y = 12$⁠，II：$2x + 4y = 34$⁠。变形得 $y = -x + 12$ 和 $y = -0.5x + 8.5$⁠。交点为 $(7, 5)$⁠。</p>
+                <p><span class="b-res">7 只鸡和 5 只兔子。</span>检验：$7 + 5 = 12$⁠，$14 + 20 = 34$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用作图法求解并检验。a) I：$y = x + 1$⁠，II：$y = -x + 5$ &nbsp; b) I：$y = 2x - 4$⁠，II：$y = -0.5x + 1$ &nbsp; c) I：$y = 3x$⁠，II：$y = x - 4$</p></div>
+            <div class="b-sol"><p>a) $(2, 3)$ &nbsp; b) $(2, 0)$ &nbsp; c) $(-2, -6)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$(3, -1)$ 是不是方程组的解？a) I：$x + y = 2$⁠，II：$x - y = 4$ &nbsp; b) I：$2x + y = 5$⁠，II：$x + 3y = 1$</p></div>
+            <div class="b-sol"><p>a) $3 - 1 = 2$ ✓ 且 $3 + 1 = 4$ ✓：是。 &nbsp; b) $6 - 1 = 5$ ✓，但 $3 - 3 = 0 \neq 1$⁠：不是。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>把两个方程都变形为用 $x$ 表示 $y$ 的形式，再用作图法求解：I：$2x + y = 6$⁠，II：$x - y = 3$⁠。</p></div>
+            <div class="b-sol"><p>I：$y = -2x + 6$⁠，II：$y = x - 3$⁠。交点为 $(3, 0)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>蜡烛 A 高 20 cm，每小时烧掉 2 cm；蜡烛 B 高 14 cm，每小时烧掉 1 cm。什么时候两支一样高？用作图法求解。</p></div>
+            <div class="b-sol"><p>I：$y = -2x + 20$⁠，II：$y = -x + 14$⁠。交点为 $(6, 8)$⁠：6 小时后两支都是 8 cm 高。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>编一个解为 $(-1, 4)$ 的方程组，并说明你是怎么做的。</p></div>
+            <div class="b-sol"><p>例如 I：$x + y = 3$ 和 II：$2x + y = 2$⁠。先随意选定左边，再用 $x = -1$ 和 $y = 4$ 算出右边。两条直线的斜率必须不同。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">I：$y = x + 2$⁠，II：$y = -2x + 8$⁠。交点的横坐标是多少？</p><div class="b-sol"><p>$x + 2 = -2x + 8$⁠，$x = 2$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">它的纵坐标又是多少？</p><div class="b-sol"><p>$y = 2 + 2 = 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(1, 2)$ 是 I：$x + y = 3$⁠，II：$3x - y = 2$ 的解吗？</p><div class="b-mc"><button>是</button><button>不是</button></div><div class="b-sol"><p>I 成立，但 II：$3 - 2 = 1 \neq 2$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="计算求解" data-toc-k="2" data-toc-short="2 计算">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>用计算法解方程组</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对电影票有 I：$2x + 3y = 41$ 和 II：$4x + y = 47$⁠。在图上，交点大约在 $(10, 7)$ 附近。是不是正好 10 欧元和 7 欧元，只有计算才能说明。每种方法的目标都是：得到只含一个未知数的方程。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 三种方法</div>
+                <div class="b-text">
+                    <p><b>等值法：</b>把两个方程都变形为用同一个未知数表示的形式，再让两个式子相等。</p>
+                    <p><b>代入消元法：</b>把一个方程变形为用一个未知数表示另一个未知数的形式，再把这个式子代入另一个方程。</p>
+                    <p><b>加减消元法：</b>把方程分别乘适当的数，使某个未知数的系数互为相反数。两式相加，这个未知数就消去了。</p>
+                    <p>然后通过代入求出第二个未知数，把解代入两个方程<b>检验</b>，并写出解集。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>选哪种方法？</b>如果两个方程都已经写成 $y = \ldots$ 的形式：用等值法。如果某个未知数已经单独在一边：代入。如果系数已经合适：相加。三种方法得出的解相同。</p>
+            <p class="b-note"><b>代入时加括号：</b>整个式子都要放进括号里，例如 $2x + 3 \cdot (47 - 4x)$ 。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 一步一步地计算</div>
+        <p class="b-help" style="margin:0 0 12px">选一种方法，让程序一步一步地显示解法。点一下按钮就有一道新题。</p>
+        <div data-widget="lgs8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 等值法</div>
+            <div class="b-text"><p>解方程组 I：$y = 3x - 5$⁠，II：$y = -x + 7$⁠。</p></div>
+            <div class="b-sol"><p>$3x - 5 = -x + 7$⁠，所以 $4x = 12$⁠，$x = 3$⁠。代入 I：$y = 9 - 5 = 4$⁠。</p>
+                <p>代入 II 检验：$-3 + 7 = 4$ ✓</p>
+                <p><span class="b-res">$L = \{(3, 4)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 代入消元法</div>
+            <div class="b-text"><p>解电影票问题：I：$2x + 3y = 41$⁠，II：$4x + y = 47$⁠。</p></div>
+            <div class="b-sol"><p>由 II 得 $y = 47 - 4x$⁠。代入 I：$2x + 3 \cdot (47 - 4x) = 41$⁠，所以 $2x + 141 - 12x = 41$⁠，$-10x = -100$⁠，$x = 10$⁠。</p>
+                <p>$y = 47 - 40 = 7$⁠。代入 I 检验：$20 + 21 = 41$ ✓</p>
+                <p><span class="b-res">普通票每张 10 欧元，优惠票每张 7 欧元。</span></p></div>
+        </div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 加减消元法</div>
+            <div class="b-text"><p>解方程组 I：$3x + 2y = 16$⁠，II：$5x - 2y = 8$⁠。</p></div>
+            <div class="b-sol"><p>$y$ 的系数已经是 $+2$ 和 $-2$⁠。I + II：$8x = 24$⁠，所以 $x = 3$⁠。代入 I：$9 + 2y = 16$⁠，$y = 3.5$⁠。</p>
+                <p>代入 II 检验：$15 - 7 = 8$ ✓</p>
+                <p><span class="b-res">$L = \{(3, 3.5)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 先乘再加</div>
+            <div class="b-text"><p>解方程组 I：$2x + 3y = 12$⁠，II：$3x - 2y = 5$⁠。</p></div>
+            <div class="b-sol"><p>I $\cdot 2$⁠：$4x + 6y = 24$⁠，II $\cdot 3$⁠：$9x - 6y = 15$⁠。相加：$13x = 39$⁠，$x = 3$⁠。代入 I：$6 + 3y = 12$⁠，$y = 2$⁠。</p>
+                <p>代入 II 检验：$9 - 4 = 5$ ✓</p>
+                <p><span class="b-res">$L = \{(3, 2)\}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用等值法求解。a) I：$y = 2x + 1$⁠，II：$y = 4x - 3$ &nbsp; b) I：$y = -x + 6$⁠，II：$y = 0.5x$</p></div>
+            <div class="b-sol"><p>a) $2x + 1 = 4x - 3$⁠，$x = 2$⁠，$y = 5$ &nbsp; b) $-x + 6 = 0.5x$⁠，$x = 4$⁠，$y = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用代入消元法求解。a) I：$y = 3x$⁠，II：$x + y = 12$ &nbsp; b) I：$x = 2y - 1$⁠，II：$3x + y = 18$</p></div>
+            <div class="b-sol"><p>a) $x + 3x = 12$⁠，$x = 3$⁠，$y = 9$ &nbsp; b) $3 \cdot (2y - 1) + y = 18$⁠，$7y = 21$⁠，$y = 3$⁠，$x = 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用加减消元法求解。a) I：$x + y = 10$⁠，II：$x - y = 4$ &nbsp; b) I：$2x + 5y = 1$⁠，II：$2x + y = 9$ &nbsp; c) I：$4x + 3y = 25$⁠，II：$2x - y = 5$</p></div>
+            <div class="b-sol"><p>a) $2x = 14$⁠，$x = 7$⁠，$y = 3$ &nbsp; b) I − II：$4y = -8$⁠，$y = -2$⁠，$x = 5.5$ &nbsp; c) II $\cdot 3$ 再相加：$10x = 40$⁠，$x = 4$⁠，$y = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>选一种简便的方法：I：$y = 5 - 2x$⁠，II：$3x - 2y = 4$⁠。</p></div>
+            <div class="b-sol"><p>代入：$3x - 2 \cdot (5 - 2x) = 4$⁠，$7x - 10 = 4$⁠，$x = 2$⁠，$y = 1$⁠。$L = \{(2, 1)\}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>两个数的和是 50，差是 14。列出方程组，求这两个数。</p></div>
+            <div class="b-sol"><p>I：$x + y = 50$⁠，II：$x - y = 14$⁠。相加：$2x = 64$⁠，$x = 32$⁠，$y = 18$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">I：$y = 2x$⁠，II：$x + y = 9$⁠。$x$ 等于多少？</p><div class="b-sol"><p>$3x = 9$⁠，$x = 3$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">I：$x + y = 8$⁠，II：$x - y = 2$⁠。$x$ 等于多少？</p><div class="b-sol"><p>$2x = 10$⁠，$x = 5$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="y ="><p class="b-q-text">I：$2x + y = 7$⁠，II：$3x - y = 8$⁠。$y$ 等于多少？</p><div class="b-sol"><p>相加：$5x = 15$⁠，$x = 3$⁠，于是 $y = 7 - 6 = 1$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="解的个数与套餐比较" data-toc-k="3" data-toc-short="3 套餐">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">3</span>解的个数与套餐比较</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>套餐 A 每月 4.99 欧元，每分钟 0.09 欧元；套餐 B 每月 9.99 欧元，每分钟 0.04 欧元。打电话少的人选 A 更好，打电话多的人选 B 更好。分界点就是两条费用直线的交点。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 有几个解？</div>
+                <div class="b-text">
+                    <p><b>恰有一个解：</b>斜率不同，两条直线相交。</p>
+                    <p><b>无解：</b>斜率相同，y 轴上的截距不同，两条直线平行。计算时会得到一个错误的等式，例如 $0 = 3$⁠。</p>
+                    <p><b>有无数个解：</b>两个方程表示同一条直线。计算时会得到一个恒成立的等式，例如 $0 = 0$⁠。</p>
+                    <p><b>套餐比较：</b>把两种套餐的费用写成一次函数，再让它们相等。交点说明从什么时候起另一种套餐更划算。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>先变形：</b>$2x + y = 3$ 和 $4x + 2y = 6$ 看起来不一样，表示的却是同一条直线 $y = -2x + 3$ 。</p>
+            <p class="b-note"><b>不只看价格：</b>真实的合同还要考虑合约期、解约期限和附加服务。计算只说明费用。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从什么时候起哪种套餐更划算？</div>
+        <p class="b-help" style="margin:0 0 12px">选一个例子，调整价格。白点表示两种套餐费用相同的位置。</p>
+        <div data-widget="tarifos8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 7 · 无解还是有无数个解？</div>
+            <div class="b-text"><p>a) I：$y = 2x + 1$⁠，II：$4x - 2y = 6$ &nbsp; b) I：$x + 2y = 4$⁠，II：$3x + 6y = 12$</p></div>
+            <div class="b-sol"><p>a) 把 II 变形：$y = 2x - 3$⁠。斜率相同，$n$ 不同：两条直线平行。计算：$4x - 2 \cdot (2x + 1) = 6$ 得 $-2 = 6$⁠。</p>
+                <p>b) II 是 I 的 3 倍：同一条直线。</p>
+                <p><span class="b-res">a) 无解，b) 有无数个解</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 8 · 两种手机套餐</div>
+            <div class="b-text"><p>每月通话超过多少分钟时，套餐 B 比套餐 A 便宜？</p></div>
+            <div class="b-sol"><p>A：$y = 0.09x + 4.99$⁠，B：$y = 0.04x + 9.99$⁠。令两式相等：$0.05x = 5$⁠，$x = 100$⁠。通话 100 分钟时两种套餐都是 13.99 欧元。</p>
+                <p><span class="b-res">不超过 100 分钟时 A 更便宜，超过时 B 更便宜。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>方程组有几个解？a) I：$y = 3x - 2$⁠，II：$y = 3x + 1$ &nbsp; b) I：$y = -x + 4$⁠，II：$y = x$ &nbsp; c) I：$2x - y = 1$⁠，II：$6x - 3y = 3$</p></div>
+            <div class="b-sol"><p>a) 无解（平行） &nbsp; b) 恰有一个：$(2, 2)$ &nbsp; c) 无数个（II 是 I 的 3 倍）</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>健身房 A 收 30 欧元入会费，每月 25 欧元；健身房 B 只收每月 32 欧元。从第几个月起 A 的总费用更低？</p></div>
+            <div class="b-sol"><p>$30 + 25x = 32x$ 得 $x = \tfrac{30}{7} \approx 4.3$⁠。4 个月后 B 仍然更便宜（128 欧元对 130 欧元），5 个月后 A 更便宜（155 欧元对 160 欧元）。从第 5 个月起。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>电费套餐 A：每年基本费 100 欧元，每 kWh 0.38 欧元。套餐 B：160 欧元，每 kWh 0.34 欧元。一个家庭每年用电 2500 kWh。哪种套餐更便宜？用电量超过多少时 B 更划算？</p></div>
+            <div class="b-sol"><p>A：$100 + 950 = 1050$ 欧元，B：$160 + 850 = 1010$ 欧元。B 更便宜。令两式相等：$0.04x = 60$⁠，$x = 1500$⁠。从 1500 kWh 起 B 更划算。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>共享汽车每 km 0.39 欧元。租车每天 29 欧元，外加每 km 0.19 欧元。一天内开多远时租车更划算？</p></div>
+            <div class="b-sol"><p>$0.39x = 29 + 0.19x$⁠，$0.2x = 29$⁠，$x = 145$⁠。从 145 km 起租车更便宜。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>已知 I：$2x + 3y = 6$ 和 II：$4x + 6y = c$⁠。$c$ 取什么数时方程组有无数个解，取什么数时无解？会不会恰有一个解？</p></div>
+            <div class="b-sol"><p>当 $c = 12$ 时 II 是 I 的 2 倍：有无数个解。$c$ 取其他任何数时两条直线平行：无解。方程组永远不会恰有一个解，因为两条直线的斜率都是 $-\tfrac{2}{3}$ 。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">I：$y = -2x + 5$⁠，II：$y = -2x - 1$ 有几个解？</p><div class="b-mc"><button>无解</button><button>恰有一个</button><button>无数个</button></div><div class="b-sol"><p>斜率相同，截距不同：两条直线平行。</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="单位"><p class="b-q-text">套餐 A：10 欧元，每单位 0.20 欧元。套餐 B：25 欧元，每单位 0.05 欧元。用多少单位时两种套餐费用相同？</p><div class="b-sol"><p>$0.15x = 15$⁠，$x = 100$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">解方程组时得到 $0 = 0$⁠。方程组有几个解？</p><div class="b-mc"><button>无解</button><button>恰有一个</button><button>无数个</button></div><div class="b-sol"><p>这个等式对所有的值都成立：两个方程表示同一条直线。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用你选择的方法求解：I：$x + y = 7$⁠，II：$2x + y = 11$⁠。</p></div>
+            <div class="b-sol"><p>II − I：$x = 4$⁠，于是 $y = 3$⁠。$L = \{(4, 3)\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>联系第 1.2 章：</b>一个长方形的周长是 34 cm，一条边比另一条边长 5 cm。用方程组求解。</p></div>
+            <div class="b-sol"><p>I：$2a + 2b = 34$⁠，II：$a = b + 5$⁠。代入：$4b + 10 = 34$⁠，$b = 6$⁠，$a = 11$⁠。两条边长分别是 11 cm 和 6 cm。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>鸡和兔子一共有 20 个头、56 条腿。每种动物各有多少只？</p></div>
+            <div class="b-sol"><p>I：$x + y = 20$⁠，II：$2x + 4y = 56$⁠。II − 2 · I：$2y = 16$⁠，$y = 8$⁠，$x = 12$⁠。12 只鸡和 8 只兔子。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一家烘焙坊把每 kg 12 欧元和每 kg 18 欧元的咖啡混合，要配成 30 kg 每 kg 14 欧元的混合咖啡。每种咖啡各需要多少 kg？</p></div>
+            <div class="b-sol"><p>I：$x + y = 30$⁠，II：$12x + 18y = 30 \times 14 = 420$⁠。代入：$12x + 18 \cdot (30 - x) = 420$⁠，$-6x = -120$⁠，$x = 20$⁠，$y = 10$⁠。便宜的咖啡 20 kg，贵的咖啡 10 kg。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：雉兔同笼" data-toc-k="X" data-toc-short="孙子">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>雉兔同笼</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>中国的算书《孙子算经》（<i>Sunzi Suanjing</i>）成书于 3 世纪到 5 世纪之间，书中有这样一道题：笼子里有雉（野鸡）和兔子。从上面数有 35 个头，从下面数有 94 只脚。雉和兔各有多少只？</p>
+            <p>孙子不用方程来算：他先把脚数除以 2，得到 47。这时可以想象每只雉用一只脚站着，每只兔用两只脚站着。减去 35 个头，还剩 12，这正好是兔的只数。所以有 12 只兔和 23 只雉。</p>
+            <p>用方程组来写就是：I：$x + y = 35$⁠，II：$2x + 4y = 94$⁠。把 II 除以 2 再减去 I，得到 $y = 12$⁠。所以孙子的窍门其实就是加减消元法。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>《孙子算经》卷下，中国，3 至 5 世纪。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>作图法</h4><p>把两个方程都变形为用 $x$ 表示 $y$ 的形式，画出直线，读出交点，检验</p></div>
+        <div><p>$y = -x + 5$⁠，$y = 2x - 1$⁠：$(2, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>等值法 · 代入消元法</h4><p>让两个式子相等，或把一个式子代入另一个方程</p></div>
+        <div><p>$2x + 3 \cdot (47 - 4x) = 41$</p></div></div>
+    <div class="b-rueck"><div><h4>加减消元法</h4><p>乘适当的数，相加，消去一个未知数</p></div>
+        <div><p>$3x + 2y = 16$⁠，$5x - 2y = 8$⁠：$8x = 24$</p></div></div>
+    <div class="b-rueck"><div><h4>解的个数 · 套餐</h4><p>相交：一个解 · 平行：无解 · 重合：无数个解 · 交点 = 分界点</p></div>
+        <div><p>通话 100 分钟时 A 和 B 一样贵</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 心算</div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">I：$x + y = 10$⁠，II：$x - y = 2$⁠。$x$ 等于多少？</p><div class="b-sol"><p>$2x = 12$⁠，$x = 6$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">$y$ 又等于多少？</p><div class="b-sol"><p>$y = 10 - 6 = 4$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">两条直线的斜率不同。方程组有几个解？</p><div class="b-mc"><button>无解</button><button>恰有一个</button><button>无数个</button></div><div class="b-sol"><p>它们恰好相交于一点。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 想一想</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">I：$y = 3x - 7$⁠，II：$2x + y = 13$⁠。$x$ 等于多少？</p><div class="b-sol"><p>$2x + 3x - 7 = 13$⁠，$5x = 20$⁠，$x = 4$（且 $y = 5$⁠）</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="欧元"><p class="b-q-text">3 本练习本和 2 本便笺本共 9 欧元，1 本练习本和 2 本便笺本共 5 欧元。4 本便笺本多少钱？（先算出一本便笺本的价格。）</p><div class="b-sol"><p>相减：2 本练习本 4 欧元，一本 2 欧元。于是 $2 + 2y = 5$⁠，一本便笺本 1.50 欧元，四本 6 欧元。</p></div></div>
+            <div class="b-q" data-ans="250" data-ph="km"><p class="b-q-text">租车公司 A：每天 40 欧元，每 km 0.20 欧元。B：每天 15 欧元，每 km 0.30 欧元。行驶多远时两家费用相同？</p><div class="b-sol"><p>$40 + 0.2x = 15 + 0.3x$⁠，$25 = 0.1x$⁠，$x = 250$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">方程组实验室</span><span class="b-lab-what">拖动直线，方程随之改变</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Oberschule 8 年级，实科方向 · 学习领域 2，依据萨克森州 Oberschule 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。表情符号：Apple，经由 iamcal 的 emoji-data。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-zh/gy8.js"></script>
+<script src="../../js/buch-os8.js"></script>
+<script src="../../js/buch-zh/os8.js"></script>
+</body>
+</html>
