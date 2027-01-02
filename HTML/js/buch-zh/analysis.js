@@ -62,6 +62,18 @@ window.BuchZH && BuchZH.add('analysis', {
         'Lineare Verkettung': '线性复合', 'z. B. x^3/3 - 2x oder -cos(2x)/2': '例如 x^3/3 - 2x 或 -cos(2x)/2',
         // schar (lb7-1): Funktionenschar = 函数族, Ortskurve = 轨迹
         // gewinn (lb7-2): Kosten K = 成本, Erlös E = 收入, Gewinn G = 利润 (the letters stay), Gewinnschwelle = 盈亏平衡点, Gewinngrenze = 利润界限
+        // book zh-8 mathegy12-zh:
+        'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
+            '封面图：曲线下方用梯形拼成的面积、带红色拒绝域的直方图、一条穿过平面的直线及其交角和法向量',
+        // integrieren (lb5-1): the keys are those of zh-5
+        // abstandmin (lb8-1): Abstandsfunktion = 距离函数, Lotfußpunkt = 垂足
+        'Gerade': '直线', 'Wurzelkurve': '平方根曲线', 'Kurve:': '曲线：', '$x$-Koordinate von $Q$': '$Q$ 的 $x$ 坐标',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': '拖动点 P。滑块让 Q 在曲线上移动，下方的距离 d(x) 随之增大或减小。',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': '曲线、点 P 和曲线上的点 Q 以及两点间的距离',
+        'Abstandsfunktion d(x) mit ihrem Minimum': '距离函数 d(x) 及其最小值',
+        // geradenschar (lb8-2): Geradenschar = 直线族, Büschel = 直线束
+        'Büschel': '直线束', 'Parallelen': '平行线', 'Gerade und Parabel': '直线与抛物线', 'Geradenschar': '直线族',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': '直线族，突出显示所选参数对应的直线',
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -180,6 +192,21 @@ window.BuchZH && BuchZH.add('analysis', {
         ['Bestimme eine Stammfunktion: $f(x) = ', '求一个原函数：$f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', '还不对。对你的答案求导来检验。提示：'],
         // schar (lb7-1)
+        // book zh-8 mathegy12-zh:
+        // abstandmin (lb8-1); a sentence ending in "$." has both forms, the rule "$.</p>" → "$。</p>" of vektoren runs first where it is loaded
+        ['Jetzt: $x = ', '当前：$x = '], ['$ · am kleinsten bei $x \\approx ', '$ · 最小值在 $x \\approx '], ['$: $d_{\\min} \\approx ', '$ 处：$d_{\\min} \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ 在曲线上，距离为 $0$。'], ['$P$ liegt auf der Kurve, der Abstand ist $0$。', '$P$ 在曲线上，距离为 $0$。'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', '最短线段（绿色）垂直于切线：夹角 $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$。因此这个点也叫作垂足。'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', '最小值在区间的端点处，那里的线段不一定垂直于切线。'],
+        // geradenschar (lb8-2)
+        ['Alle Geraden gehen durch $', '所有直线都经过点 $'],
+        ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.', '$：当 $x = 2$ 时，$a$ 被消去。参数是斜率，但少了一条直线：竖直的直线 $x = 2$。'],
+        ['Die Steigung ist immer $0.5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', '斜率始终是 $0.5$：这些直线互相平行，没有公共点。参数使它们平移。'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', '与 $y = x^2 + 2$ 联立：$x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$，判别式 $\\Delta = a^2 - 4 = '],
+        ['zwei Schnittpunkte.', '两个交点。'], ['kein gemeinsamer Punkt.', '没有公共点。'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', '恰有一个公共点，直线在 $x = '],
+        ['$. Das passiert für $a = \\pm 2$.', '$ 处与抛物线<b>相切</b>。$a = \\pm 2$ 时就是这种情况。'], ['$. Das passiert für $a = \\pm 2$。', '$ 处与抛物线<b>相切</b>。$a = \\pm 2$ 时就是这种情况。'],
     ],
     rule: [
         // zh0: notation of the module, for every book
@@ -225,5 +252,8 @@ window.BuchZH && BuchZH.add('analysis', {
         // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "从 $x \approx 14.9$ 件起盈利。"
         [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '从 $1 件起盈利。'],
         [/\$ €\.(?=<\/p>|$)/g, '$$ 欧元。'],
+        // book zh-8 mathegy12-zh:
+        // geradenschar: "Diskriminante $a^2 - 4 = 5$: zwei …" → "…$：两个…"
+        [/(Diskriminante \$a\^2 - 4 = [^$]*\$): /g, '$1：'],
     ]
 });

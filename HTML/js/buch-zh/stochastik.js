@@ -86,6 +86,7 @@ window.BuchZH && BuchZH.add('stochastik', {
         // signifikanztest (lb5-2): Nullhypothese = 原假设, Signifikanzniveau = 显著性水平, Ablehnungsbereich = 拒绝域 K (as the chapter text),
         // Fehler 1./2. Art = 第一类错误 / 第二类错误, links-/rechts-/zweiseitig = 左侧 / 右侧 / 双侧, Treffer = 成功
         // signifikanztest: the label of the side selector
+        // book zh-8 mathegy12-zh: its widget words are already in the blocks above
     },
     phrase: [
         // zh0: the helpers of the module (outside every widget; check.mjs stochastik/*)
