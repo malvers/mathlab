@@ -62,7 +62,7 @@ window.BuchZH && BuchZH.add('gy8', {
         // mcpi8 (Viertelkreis = 四分之一圆; the counts are rules below)
         'Zufallspunkte in einem Quadrat, Treffer im Viertelkreis gelb': '正方形中的随机点，落在四分之一圆内的点为黄色',
         // sammel8 (Sammelalbum = 集卡册, Bild = 卡片, Tüte = 包; the sentences with numbers are rules below)
-        'Größe des Albums': '集卡册的大小', 'Eine Tüte öffnen': '打开一包', 'Bis das Album voll ist': '直到集满', '1000 Alben': '1000 本集卡册',
+        'Größe des Albums': '集卡册的大小', 'b-svgbox sm8-hist': 'b-svgbox sm8-hist', 'g8-lab sc8-lam': 'g8-lab sc8-lam', 'Eine Tüte öffnen': '打开一包', 'Bis das Album voll ist': '直到集满', '1000 Alben': '1000 本集卡册',
         'Neues Album': '新集卡册', 'Voll!': '集满了！', 'Anzahl der Tüten bis zum vollen Album': '集满一本集卡册所需的包数',
         'Histogramm: wie viele Tüten 1000 Alben gebraucht haben': '直方图：1000 本集卡册各用了多少包',
     },
@@ -171,6 +171,11 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Der Viertelkreis bedeckt $\\tfrac{\\pi}{4}$ des Quadrats, also ist ', '四分之一圆占正方形的 $\\tfrac{\\pi}{4}$，所以 '],
         ['(Abweichung $', '（偏差 $'], ['Noch keine Punkte. Lass es regnen!', '还没有点。让点像雨一样落下吧！'],
         // sammel8 ('Mittelwert' as js/buch-zh/daten.js)
+        // check helpers: the source pieces of the mcpi8 and sammel8 sentences the rules below translate whole
+        ['Von $', '在 $'], ['$ Punkten liegen $', '$ 个点中有 $'], ['$ im Viertelkreis, das ist der Anteil $', '$ 个在四分之一圆内，所占比例为 $'],
+        [' Bilder', ' 张卡片'], ['Geöffnet: $', '已打开：$'], ['$ Tüten · im Album: $', '$ 包 · 册中已有：$'], ['$ Bildern · doppelt: $', '$ 张 · 重复：$'],
+        ['Jede Tüte enthält ein Bild. Alle ', '每包里有一张卡片。所有 '], [' Bilder sind gleich häufig. Wie viele Tüten brauchst du, bis das Album voll ist?', ' 张卡片出现的机会相同。要集满这本集卡册，你需要多少包？'],
+        ['1000 Alben: Im Mittel brauchte man ', '1000 本集卡册：平均需要 '], ['$ Tüten', '$ 包'], [' (am wenigsten $', '（最少 $'], [' Punkte', ' 个点'], ['$, am meisten $', '$ 包，最多 $'],
         ['Mittelwert', '平均数'], ['Man kann es auch ausrechnen, mit Mitteln aus der Oberstufe: $', '也可以用高中的数学方法算出来：$'],
     ],
     rule: [

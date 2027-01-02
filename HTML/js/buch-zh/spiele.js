@@ -54,6 +54,8 @@ window.BuchZH && BuchZH.add('spiele', {
         ['Das Spiel ist <b>fair</b>.', '这个游戏是 <b>公平的</b>。'],
         // book zh-12 mathegy8-zh:
         // verteilung: the piece of the result sentence as the source writes it (the whole sentence is the rule of zh-24), as zh-rest-a has it
+        // verteilung: where js/buch-zh/stochastik.js has already written "$X$ = …。", the hint follows without its full stop (as zh-rest-a has it)
+        [' Tippe auf ein Feld oder einen Wert.', '点一个格子或一个值。'],
         [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.', ' 种属于它（共 36 种等可能结果）。所有概率之和为 $1$。'],
     ],
     rule: [

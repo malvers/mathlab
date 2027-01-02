@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 8 · 第 W 章 · 用随机数模拟 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="随机数、蒙特卡洛方法、三门问题、集卡问题。第 W 章，互动教科书《数学 · Gymnasium 8》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 W 章 · 选修领域</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 W 章 · 选修领域 3 · 5月 · 6月</p>
+            <h1>用随机数模拟</h1>
+            <p class="b-hero-lead">要买多少包卡片，才能集满一本集卡册？在三门问题中应该换门吗？$\pi$ 有多大？有些问题很难算出来，却很容易试出来，而且一秒钟能试上千次。你将学习产生<b>随机数</b>，构造<b>结构相同</b>的随机试验，并用<b>蒙特卡洛方法</b>进行模拟。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">蒙特卡洛</span><span class="b-chip">三门问题</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="mcpi8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用骰子、转盘、袋子、表格和计算器产生<b>随机数</b></li>
+                <li>构造、实施和分析<b>结构相同</b>的随机试验</li>
+                <li>用模拟回答难以计算的问题：$\pi$⁠、三门问题、集卡册</li>
+                <li><b>了解</b>今天哪些地方在使用模拟</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="1/6" data-ph="分数"><p class="b-q-text">掷骰子时 $P(6)$ 是多少？</p><div class="b-sol"><p>六个数中的一个。</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="小数"><p class="b-q-text">250 占 1000 的比例是多少？</p><div class="b-sol"><p>$\tfrac{250}{1000}$</p></div></div>
+            <div class="b-q" data-ans="3,14" data-ph="小数"><p class="b-q-text">写出 $\pi$ 保留两位小数的值。</p><div class="b-sol"><p>$\pi = 3.14159\ldots$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-ph="分数"><p class="b-q-text">三扇门中的一扇后面有奖品。随机选一扇，选中正确的门的概率是多少？</p><div class="b-sol"><p>三扇中的一扇。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">雨点</div>
+            <div class="b-text"><p>画一个正方形，再以它的一个顶点为圆心在里面画一个四分之一圆。把米粒随意撒在纸上，数一数有多少粒落在四分之一圆内，有多少粒落在正方形内。</p>
+                <ul><li>这个比和 $\pi$ 有什么关系？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">集卡热</div>
+            <div class="b-text"><p>一本集卡册有 6 张卡片，每包里有一张。用一枚骰子来模拟：要掷多少次，才能每个数都至少出现一次？</p>
+                <ul><li>汇总全班的结果。平均要掷多少次？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">三个杯子</div>
+            <div class="b-text"><p>三个杯子中的一个下面有一枚硬币。有一个人知道在哪里。你们选一个杯子，然后他掀开另一个空杯子。你们坚持原来的选择，还是换一个？</p>
+                <ul><li>换和不换各玩 20 轮。你们注意到了什么？</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">随机落点求 π</span><span class="b-lab-what">点像雨一样落进正方形</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="随机数与蒙特卡洛" data-toc-k="1" data-toc-short="1 蒙特卡洛">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">CAS · 4 课时</span></div>
+    <h2><span class="b-no">1</span>随机数与结构相同的试验</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一枚骰子就是数 1 到 6 的随机数发生器。一个有 10 个扇区的转盘能产生数字 0 到 9。计算器几秒钟就能产生这样的数。用它们可以模拟任何一个<b>结构</b>相同的随机试验：一枚硬币的表现就和“随机数字是偶数”一样。</p></div></div>
+            <div class="b-text"><p>$\pi$ 也可以这样估计。半径为 1 的四分之一圆的面积是 $\tfrac{\pi}{4} \approx 0.785$⁠，它外面的正方形的面积是 1。如果有非常多的点随机落进正方形，大约有 $\tfrac{\pi}{4}$ 的点落在四分之一圆内。乘 4，就得到 $\pi$ 的一个估计值。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 模拟</div>
+                <div class="b-text">
+                    <p>为一个随机试验构造一个<b>结构相同</b>的试验：结果的个数相同，概率也相同，但更容易实施。</p>
+                    <p><b>随机数</b>可以由骰子、转盘、袋子、表格和计算器产生，例如在 CAS 中用 <code>randInt(1,6)</code>，在电子表格中用 <code>=RANDBETWEEN(1,6)</code>（德文版 Excel：ZUFALLSBEREICH）。</p>
+                    <p>大量重复后得到的<b>频率</b>可以估计所求的概率。这叫作<b>蒙特卡洛方法</b>。</p>
+                    <p>重复的次数越多，估计越可靠，但永远不会完全精确。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>伪随机：</b>计算器不会掷骰子。它按照一个公式计算出一些数，这些数看上去杂乱无章，好像是随机的。</p>
+            <p class="b-note"><b>圆的面积：</b>半径为 $r$ 的圆的面积是 $\pi r^2$⁠。更多内容在 9 年级。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 把随机数字当作硬币和骰子</div>
+        <p class="b-help" style="margin:0 0 12px">把表格当作硬币或骰子来读。点“新表格”，就会得到新的随机数字。</p>
+        <div data-widget="ziffern8"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 从雨点中求 π</div>
+        <p class="b-help" style="margin:0 0 12px">让点随机落进正方形。黄色的点在四分之一圆内。要得到两位正确的小数，你需要多少个点？</p>
+        <div data-widget="mcpi8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 结构相同</div>
+            <div class="b-text"><p>用随机数字 0 到 9 构造结构相同的试验：a) 一枚硬币 &nbsp; b) 一枚骰子 &nbsp; c) 一次命中率为 70% 的投篮</p></div>
+            <div class="b-sol"><p>a) 偶数数字：正面，奇数数字：反面 &nbsp; b) 用数字 1 到 6，跳过 0、7、8、9</p>
+                <p>c) <span class="b-res">数字 0 到 6：投中，7 到 9：没投中</span>，因为 10 个数字中的 7 个就是 70%。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 估计 π</div>
+            <div class="b-text"><p>正方形中的 1000 个随机点里，有 791 个在四分之一圆内。由此得到 $\pi$ 的什么近似值？</p></div>
+            <div class="b-sol"><p>比例 $\tfrac{791}{1000} = 0.791 \approx \tfrac{\pi}{4}$⁠，所以 <span class="b-res">$\pi \approx 4 \times 0.791 = 3.164$</span>。</p>
+                <p>连第二位小数都还不对。要更精确，需要非常多的点。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>怎样用随机数字模拟 a) 一个有 5 个相等扇区的转盘，b) 一个人的出生月份，c) 一次命中率为 $\tfrac34$ 的点球？</p></div>
+            <div class="b-sol"><p>a) 用数字 0 到 4，跳过其余的（或者每个扇区用两个数字） &nbsp; b) 用两位数字 01 到 12，跳过其余的 &nbsp; c) 数字 1、2、3：罚进，4：没罚进，其余的全部跳过</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>用上面的表格模拟抛 50 次硬币。正面出现多少次？比较全班的结果。</p></div>
+            <div class="b-sol"><p>通常在 20 到 30 次之间。所有结果合起来比单个的结果更接近 $0.5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在“从雨点中求 π”中，先让 100 个点落下，再让 10&nbsp;000 个点落下，每次记下近似值。重复三次。大约有几位 $\pi$ 的数字是对的？</p></div>
+            <div class="b-sol"><p>100 个点时常常只有 3 是对的，10&nbsp;000 个点时通常 3.1 是对的。蒙特卡洛方法简单，但收敛得慢。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一名射手的命中率是 40%。用随机数字模拟 20 次、每次射 5 发，数一数他有多少次至少命中两发。和计算结果（约 $0.66$⁠）作比较。</p></div>
+            <div class="b-sol"><p>数字 0 到 3：命中，4 到 9：脱靶。20 次中大约有 13 次成功，但数值波动明显。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> 编一个程序，掷 1000 次两枚骰子，数一数点数和为 7 出现了多少次。与第 2.1 章中按等可能试验算出的概率作比较。</p></div>
+            <div class="b-sol"><p>循环 1000 次：<code>a:=randInt(1,6)</code>，<code>b:=randInt(1,6)</code>，如果 <code>a+b=7</code>，计数器加 1。结果通常在 140 到 190 之间，预期值约为 $\tfrac16 \times 1000 \approx 167$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3,164" data-ph="小数"><p class="b-q-text">例 2 中得到的 $\pi$ 的近似值是多少？</p><div class="b-sol"><p>$4 \times 0.791$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="个数"><p class="b-q-text">对于一个命中率 70% 的投篮手，数字 0 到 9 中有几个表示“投中”？</p><div class="b-sol"><p>10 的 70%</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">用随机数字 0 到 9 模拟一枚公平的硬币。哪条规则是结构相同的？</p><div class="b-mc"><button>0 到 3：正面，其余：反面</button><button>偶数：正面，奇数：反面</button><button>0：正面，其余：反面</button></div><div class="b-sol"><p>每一面各五个数字。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="实践中的模拟" data-toc-k="2" data-toc-short="2 实践">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>实践中的模拟</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>三扇门，一扇后面是一辆汽车，另外两扇后面各是一只山羊。你选一扇门。知道汽车在哪里的主持人打开另一扇后面是山羊的门，问：“你要换吗？”大多数人会说：“无所谓，现在是五五开。”一次模拟显示的结果却完全不同。</p></div></div>
+            <div class="b-text"><p>换门的人，恰好在第一次选<b>错</b>时获胜。这种情况在三次中出现两次。坚持不换的人，只有在第一次选对时才获胜：三次中只有一次。所以换门使获胜的机会加倍。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 为什么要模拟</div>
+                <div class="b-text">
+                    <p>如果一个试验太贵、太危险、太慢或者太难计算，就在计算机上模拟它。</p>
+                    <p>一个<b>模型</b>规定了什么是重要的，以及适用哪些概率。结果的好坏取决于模型的好坏。</p>
+                    <p>模拟给出的是<b>估计值</b>。重复的次数越多，它们越精确。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>今天的模拟：</b>天气预报、疾病的传播、培训飞行员用的飞行模拟器、防灾减灾和交通规划。</p>
+            <p class="b-note"><b>在体育场：</b>如果每十个人中有一人要接受仔细检查，入口处的队伍会排多长？这样的事情事先要用模拟来试一试。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 三门问题</div>
+        <p class="b-help" style="margin:0 0 12px">自己换门和不换门各玩几轮。然后让计算机玩一千局。</p>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 集卡册</div>
+        <p class="b-help" style="margin:0 0 12px">一包一包地打开，或者一下子集满一千本。平均需要多少包，波动有多大？</p>
+        <div data-widget="sammel8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 用骰子模拟三门问题</div>
+            <div class="b-text"><p>用一枚骰子模拟：1 或 2 表示“汽车在 1 号门后”，3 或 4 表示“在 2 号门后”，5 或 6 表示“在 3 号门后”。你总是选 1 号门。换门时，你在什么情况下获胜？</p></div>
+            <div class="b-sol"><p>如果汽车在 2 号门或 3 号门后（骰子显示 3 到 6），主持人会打开另一扇山羊门，换门就能获胜。</p>
+                <p><span class="b-res">$P(\text{换门获胜}) = \tfrac46 = \tfrac23$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 集卡册</div>
+            <div class="b-text"><p>一本集卡册有 10 张卡片。模拟 1000 本集卡册，平均大约需要 29 包。这对买 10 包的人意味着什么？</p></div>
+            <div class="b-sol"><p>买 10 包几乎永远集不满。平均需要的包数几乎是卡片数的 3 倍，大约每二十次中甚至有一次需要 50 包以上。</p>
+                <p><span class="b-res">交换卡片是值得的。</span>到最后只差几张卡片时，几乎每一包都是重复的。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>在书中把三门问题换门和不换门各玩 30 次。把你们的频率和 $\tfrac23$⁠、$\tfrac13$ 作比较。</p></div>
+            <div class="b-sol"><p>换门时通常在 $0.67$ 左右，不换门时在 $0.33$ 左右。只玩 30 次时，波动还很明显。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>说出今天使用计算机模拟的三个领域，并描述其中一个领域模拟的是什么。</p></div>
+            <div class="b-sol"><p>例如天气（空气、热量和水汽怎样运动），医学（一种疾病怎样在人与人之间传播），飞行模拟器（飞机对操纵指令怎样反应），交通，气候，碰撞试验。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一本集卡册有 6 张卡片。用骰子或在书中模拟集满 10 本。得到的平均数是多少？与理论值 $6 \cdot \left(1 + \tfrac12 + \tfrac13 + \tfrac14 + \tfrac15 + \tfrac16\right) = 14.7$ 作比较。</p></div>
+            <div class="b-sol"><p>10 本时，平均数通常在 11 到 19 之间。本数越多，越接近 14.7。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在体育场入口，每个人有 10% 的概率接受仔细检查（2 分钟），否则接受简短检查（20 秒）。一名工作人员平均每人要花多长时间？怎样用随机数字模拟队伍会排多长？</p></div>
+            <div class="b-sol"><p>$0.1 \times 120 + 0.9 \times 20 = 12 + 18 = 30$ 秒。模拟：数字 0 表示仔细检查，1 到 9 表示简短检查。另外再用随机数决定每分钟来多少人，并记录队伍的长度。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个有 4 扇门和一辆汽车的变体：你选完后，主持人打开一扇山羊门。你可以随机换到另外两扇关着的门中的一扇。值得换吗？模拟或者计算。</p></div>
+            <div class="b-sol"><p>不换：$\tfrac14$⁠。换：第一次选错的概率是 $\tfrac34$⁠，这时汽车在另外两扇门中的一扇后面，你以 $\tfrac12$ 的概率选中它：$\tfrac34 \times \tfrac12 = \tfrac38$⁠。值得换。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2/3" data-ph="分数"><p class="b-q-text">在三门问题中，换门获胜的概率是多少？</p><div class="b-sol"><p>第一次选错时获胜。</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="秒"><p class="b-q-text">练习 9 中平均每人的检查时间是多少？</p><div class="b-sol"><p>$12 + 18$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="分数"><p class="b-q-text">4 扇门时换门获胜的概率是多少（练习 10）？</p><div class="b-sol"><p>$\tfrac34 \times \tfrac12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一次测验有 10 道判断题，有人全靠猜。怎样用随机数字模拟他至少答对 7 道的频率？</p></div>
+            <div class="b-sol"><p>偶数数字：答对，奇数数字：答错。每 10 个数字是一次测验。模拟很多次测验，数一数有多少次至少有 7 个偶数数字。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用随机数字掷骰子时要跳过 0、7、8 和 9。掷 100 次平均需要多少个数字？为什么？</p></div>
+            <div class="b-sol"><p>10 个数字中只有 6 个可用，所以大约需要 $\tfrac{100}{0.6} \approx 167$ 个数字。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>向一个不相信三门问题的人用 100 扇门来解释 $\tfrac23$⁠：你选一扇，主持人打开 98 扇山羊门。你换吗？</p></div>
+            <div class="b-sol"><p>你的门的概率是 $\tfrac{1}{100}$⁠。主持人在 99 扇门中留下的那一扇门的概率是 $\tfrac{99}{100}$⁠。换！</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：一家赌场的名字" data-toc-k="X" data-toc-short="蒙特卡洛">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">数学史</span></div>
+    <h2>蒙特卡洛：一家赌场的名字</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>20 世纪 40 年代，数学家<b>斯坦尼斯瓦夫·乌拉姆</b>（Stanisław Ulam）和他的同事们在美国洛斯阿拉莫斯研究一些谁也算不出来的问题。乌拉姆在玩单人纸牌游戏时想到一个主意：与其费力地计算一局纸牌获胜的机会，不如干脆玩非常多局，然后数一数，最好让一台新式计算机来玩。</p>
+            <p>因为这种方法和随机打交道，它就以摩纳哥那家著名赌场的名字命名。1949 年，<b>尼古拉斯·梅特罗波利斯</b>（Nicholas Metropolis）和乌拉姆发表了论文《The Monte Carlo Method》（《蒙特卡洛方法》）。今天，蒙特卡洛模拟用在天气预报、医学和动画电影的画面中。</p>
+            <p>三门问题也是通过模拟而出名的。1990 年，专栏作家玛丽莲·沃斯·莎凡特在一份美国杂志上建议换门，结果收到了成千上万封愤怒的来信，其中很多来自拥有博士学位的人。直到人们自己重新计算、亲手模拟之后，大多数人才被说服。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>来源：</b>N. Metropolis, S. Ulam：《The Monte Carlo Method》，Journal of the American Statistical Association 44（1949），第 335–341 页。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>随机数</h4><p>骰子、转盘、袋子、表格、计算器</p></div>
+        <div><p><code>randInt(1,6)</code></p></div></div>
+    <div class="b-rueck"><div><h4>结构相同</h4><p>结果的个数相同，概率也相同</p></div>
+        <div><p>硬币：数字是偶数还是奇数</p></div></div>
+    <div class="b-rueck"><div><h4>蒙特卡洛</h4><p>重复非常多次，用频率估计概率</p></div>
+        <div><p>$\pi \approx 4 \cdot$ 落在四分之一圆内的比例</p></div></div>
+    <div class="b-rueck"><div><h4>三门问题</h4><p>换门获胜的概率是 $\tfrac23$</p></div>
+        <div><p>100 扇门：$\tfrac{99}{100}$</p></div></div>
+    <div class="b-rueck"><div><h4>模型</h4><p>结果的好坏取决于它的假设</p></div>
+        <div><p>10 张卡片的集卡册：大约 29 包</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="1/3" data-ph="分数"><p class="b-q-text">在三门问题中，不换门获胜的概率是多少？</p><div class="b-sol"><p>第一次就选对了。</p></div></div>
+            <div class="b-q" data-ans="0,785" data-tol="0.002" data-ph="小数"><p class="b-q-text">你预计落在四分之一圆内的点占多大比例？保留三位小数。</p><div class="b-sol"><p>$\tfrac{\pi}{4}$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">哪个试验与抛一枚公平的硬币结构相同？</p><div class="b-mc"><button>随机数字是偶数还是奇数</button><button>骰子是否掷出 6</button><button>图钉钉帽着地还是侧面着地</button></div><div class="b-sol"><p>两个结果，概率各为 $\tfrac12$⁠。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 应用</div>
+            <div class="b-q" data-ans="167" data-tol="1" data-ph="个数"><p class="b-q-text">掷 100 次骰子平均需要多少个随机数字（练习 12）？</p><div class="b-sol"><p>$\tfrac{100}{0.6}$</p></div></div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="包数"><p class="b-q-text">6 张卡片的集卡册的理论平均数是多少（练习 8）？</p><div class="b-sol"><p>$6 \times 2.45$</p></div></div>
+            <div class="b-q" data-ans="99/100" data-ph="分数"><p class="b-q-text">100 扇门时换门获胜的概率是多少？</p><div class="b-sol"><p>第一次几乎肯定选错了。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">随机落点求 π</span><span class="b-lab-what">由几千个随机点求 π</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">传染病模拟</span><span class="b-lab-what">一种疾病怎样传播</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">大量的随机</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 8 年级 · 选修领域，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-zh/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-zh/gy8.js"></script>
+</body>
+</html>
