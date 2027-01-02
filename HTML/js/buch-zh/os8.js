@@ -177,6 +177,10 @@ window.BuchZH && BuchZH.add('os8', {
         [' Ein passender neuer Abschlag wäre etwa $', '合适的新预付款大约是每月 $'], ['\\,\\text{€}$ im Monat.', '\\,\\text{€}$。'],
         // stromos8: the label inside the svg tag (a phrase, the word above covers a bare label)
         ['Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge', '条形图：由电量电价和基本费构成的全年费用与已付的预付款对比'],
+        // raumos8: check helpers for the pieces of the label, the table and the note the rules below translate whole
+        ['Wände abgewickelt: ', '展开的墙面：'],
+        ['aria-label="Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern"', 'aria-label="一个房间的平面图，以及并排展开的四面墙，带门和窗"'],
+        [' % Verschnitt', '% 损耗'], [' Pakete zu $', ' 包，每包 $'], [' Eimer', ' 桶'], ['Annahmen: Laminat im Paket zu ', '假设：复合地板每包 '],
         // reifenos8
         ['Aufschrift auf dem Reifen: ', '轮胎上的标记：'], [' (Breite in mm, dann Felgendurchmesser in mm)', '（先是宽度 mm，然后是轮辋直径 mm）'],
     ],
