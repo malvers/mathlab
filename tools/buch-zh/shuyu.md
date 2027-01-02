@@ -261,3 +261,56 @@ Vectors in space, scalar product (lb5-1, lb5-2, js/buch-zh/vektoren.js; 人教A�
     Schwibbogen = 烛光拱架, Weihnachtspyramide = 圣诞塔, Skatblatt = 斯卡特牌 – fine?
 32. German words inside TeX `\text{…}` stay German (TeX is never touched): `\text{Änderung}`, `\text{Höhe}`, `\text{Gewinn}`,
     `\text{Dach}` … (exam book); the sentence around explains them. Translate the TeX in the zh edition?
+
+## zh-rest-c (02.01.2027): mathegy11lk-zh (zh-22), mathegy8-zh (zh-12), mathe8-zh (zh-17)
+
+### Gymnasium 11 Leistungskurs (zh-22, mathegy11lk-zh)
+
+School words: Gymnasium = 文理高中 (explained once on the start page, as in pruefung-zh), Grundkurs = 基础课程, Klausur = 学期考试（Klausur）.
+
+| German | Chinese | note |
+|---|---|---|
+| ε-Definition · ε-δ-Definition | ε 定义 · ε-δ 定义 | |
+| Grenzwertsätze | 极限的运算法则 | 积的极限法则, 和的极限法则 for the single rules |
+| bestimmt divergent | 发散到无穷大 | |
+| h-Methode · einseitiger Grenzwert | h 方法 · 单侧极限（左极限 / 右极限） | |
+| schiefe Asymptote · Polynomdivision | 斜渐近线 · 多项式除法 | |
+| Sprungstelle · Polstelle · hebbare Unstetigkeit / Lücke | 跳跃间断点 · 极点 · 可去间断点（图象上的“洞”） | 极点 as mathe12lk-zh / mathe13-zh |
+| Zwischenwertsatz · Einschließung | 介值定理 · 夹逼准则 | 人教A版 calls the special case 零点存在定理 |
+| Nahtstelle (abschnittsweise definiert) | 分段点 | |
+| Differenzenquotient · Differentialquotient | 差商 · 微商 | |
+| differenzierbar · Ableitungsfunktion · Knick | 可导 · 导函数 · 折点 | |
+| Momentangeschwindigkeit · lokale / mittlere Änderungsrate | 瞬时速度 · 瞬时变化率 / 平均变化率 | |
+| Potenz-, Faktor-, Summenregel | 幂的求导法则 · 常数因子法则 · 和的求导法则 | |
+| Stammfunktion · Umkehrung des Differenzierens | 原函数 · 求导的逆运算 | |
+| Kettenregel · äußere / innere Ableitung | 链式法则 · 外层导数 / 内层导数 | |
+| Sattelpunkt · Wendetangente · Ortskurve · Schar | 鞍点 · 拐点切线 · 轨迹 · 函数族 | as the earlier books |
+| Vielfachheit (einfache / doppelte Nullstelle) | 重数（一重 / 二重零点） | |
+| Typ (m,n) einer Matrix · verkettet | 类型 (m,n) / (m,n) 型 · 可相乘 | widget (zh-5) says 型 |
+| Gauß-Jordan-Verfahren · elementare Zeilenumformungen | 高斯-若尔当消元法 · 初等行变换 | |
+| Drehmatrix · Verflechtung · Gozinto-Graph · ME | 旋转矩阵 · 生产关联 · 零件需求图 · ME（数量单位） | ME kept as in zh-5 |
+| Steckbrief / Funktion aus Bedingungen | 由条件求函数 / 由条件确定函数 | as zh-2 |
+| knickfrei · krümmungsruckfrei | 无折点 · 曲率无突变 | |
+| Methode der kleinsten Quadrate · Extrapolation | 最小二乘法 · 外推 | |
+| Bisektion · Newton-Verfahren · Heron-Verfahren | 二分法 · 牛顿法 · 海伦法 | |
+| Fixpunkt · Fixpunktiteration · anziehend / abstoßend · Spinnennetz | 不动点 · 不动点迭代 · 吸引的 / 排斥的 · 蛛网图 | |
+| Fixpunktsatz von Banach · kontrahierend | 巴拿赫不动点定理 · 压缩映射 | |
+| Zylinder- / Kugel- / Polarkoordinaten · Länge / Breite | 柱面坐标 / 球面坐标 / 极坐标 · 经度 / 纬度 | |
+| Oktant · Schrägbild | 卦限 · 直观图 | |
+| Verbindungsvektor · Gegenvektor · Nullvektor | 两点间的向量 · 相反向量 · 零向量 $\vec{0}$ | German $\vec{o}$ written $\vec{0}$ in the zh text and widgets |
+| linear (un)abhängig · komplanar · kollinear · Basis | 线性相关（无关）· 共面 · 共线 · 基底 | |
+| Teilpunkt · Teilverhältnis · geschlossener Vektorzug · Koeffizientenvergleich | 分点 · 分比 · 封闭向量链 · 比较系数 | |
+| Stützvektor · Spannvektor / Richtungsvektor | 定点向量 · 方向向量 | |
+| windschief | 异面（直线） | |
+| parameterfreie Form · Achsenabschnittsform | 不含参数的形式 · 截距式 | |
+| Durchstoßpunkt · Schnittgerade · Spurdreieck · First | 交点 · 交线 · 迹三角形 · 屋脊 | |
+| Streichen (Geologie) | 走向 | |
+| Kolmogorow-Axiome · Additionssatz · empirisches Gesetz der großen Zahlen | 柯尔莫哥洛夫公理 · 概率加法公式 · 经验的大数定律 | |
+| Fakultät · Binomialkoeffizient | 阶乘 · 组合数 $\mathrm{C}_n^k$ | |
+| Lotto 6 aus 49 · Skatblatt · Herz / Bube | 49 选 6 乐透 · 斯卡特牌 · 红心 / J | |
+| Multiplikationssatz · totale Wahrscheinlichkeit · natürliche Häufigkeiten · Basisrate | 乘法公式 · 全概率公式 · 自然频数 · 基础比率 | |
+| Ziegenproblem | 三门问题 | |
+| Bernoulli-Kette · Treffer / Niete · kumuliert | n 重伯努利试验 · 成功 / 失败 · 累积 | path letters T/N kept |
+| Galtonbrett | 高尔顿板 | |
+
+Conditional probabilities the German book writes $P_A(B)$, $P_{\overline{A}}(B)$, $P_+(K)$ are written $P(B \mid A)$, $P(B \mid \overline{A})$, $P(K \mid +)$ in the zh text (notation.py prep only turns $P_A(B)$); V(X) in the text → D(X). Spreadsheet formula in lb4-1: the German Excel names (GANZZAHL, ZUFALLSZAHL) → INT, RAND. Coin letters in lb4-2: Z (正面) / F (反面) instead of the German W / Z.
