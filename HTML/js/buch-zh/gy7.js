@@ -228,6 +228,8 @@ window.BuchZH && BuchZH.add('gy7', {
         [/<b>(?:Würfel|骰子)<\/b>(?= · (?:Ecken|顶点数)|: |：)/g, '<b>正方体</b>'],
         // the operation behind the bar of an equation (umstellen7, and the waage of js/buch-gleichungen.js on the same pages): "\big|\; :4" → "\big|\; \div 4"
         [/\\big\|\\; :/g, '\\big|\\; \\div '],
+        // decimal commas that a widget writes by hand into an SVG label ("−7,5" on the hero number line) → a decimal point
+        [/(>−?\d+),(\d+<)/g, '$1.$2'],
         // prisms and pyramids with data-calc (schraegbild7): \text{groß} / \text{klein} of the frustum
         [/\\text\{groß\}/g, '\\text{大}'], [/\\text\{klein\}/g, '\\text{小}'],
         // book zh-11 mathegy7-zh:
@@ -247,6 +249,8 @@ window.BuchZH && BuchZH.add('gy7', {
             '三条$1角平分线$2相交于一点 $$I$$。它到三条<b>边</b>的距离相等：'],
         // konstruktion7: "SCHRITT 2 VON 5"
         [/SCHRITT (\d+) VON (\d+)/g, '第 $1 步（共 $2 步）'],
+        // zahlbereiche7: the colon after the number and the full stop before the count of the right answers
+        [/(<b>Richtig!<\/b> \$[^$]*\$): /g, '$1：'], [/\. · Richtig: (\d+) von (\d+)/g, '。正确：$2 次中答对 $1 次'],
         // zahlbereiche7: "Richtig: 3 von 5" (as zahlen.js)
         [/Richtig: (\d+) von (\d+)/g, '正确：$2 次中答对 $1 次'],
         // zahlengerade7: "Start bei $-2$, dann $3$ nach <b>rechts</b>." as a move in Chinese word order
