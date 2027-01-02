@@ -234,6 +234,7 @@ window.BuchZH && BuchZH.add('os5', {
         [/(<p class="g5-big">)(\d+) ist keine Quadratzahl\./, '$1$2 不是平方数。'],
         [/Es bleiben (\d+) Plättchen übrig, zum nächsten Quadrat fehlen (\d+)\./, '剩下 $1 个小方片，要组成下一个正方形还差 $2 个。'],
         [/\$ liegt zwischen (\d+) und (\d+)\./, '$$ 在 $1 和 $2 之间。'],
+        [/(, denn \$[^$]*\$)\.(?=<\/p>)/g, '$1。'],
         // probierenos5: ÷ in the task buttons, the count
         [/(<button type="button" data-v="\d">x) : (6 = 9<\/button>)/, '$1 ÷ $2'],
         [/ \((\d+) Zahlen\)\./, '（$1 个数）。'],
@@ -243,6 +244,7 @@ window.BuchZH && BuchZH.add('os5', {
         [/Quersumme ([^<]*?) ist (nicht )?durch (\d) teilbar\./g, (m, q, n, d) => '各位数字之和 ' + q + (n ? '，不能' : '，能') + '被 ' + d + ' 整除。'],
         [/Die letzten zwei Ziffern bilden (\d+), das ist (nicht )?durch 4 teilbar\./g, (m, x, n) => '末两位组成 ' + x + '，它' + (n ? '不能' : '能') + '被 4 整除。'],
         [/Die letzte Ziffer ist (\d)(, nicht 0 oder 5|, nicht 0)?\./g, (m, x, n) => '末位数字是 ' + x + (n ? (/5/.test(n) ? '，不是 0 或 5。' : '，不是 0。') : '。')],
+        [/<b>Alle Teiler<\/b> \((\d+)\): /g, '<b>所有的因数</b>（共 $1 个）：'],
         [/([\d\u202f ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 是质数：正好有两个因数。'], [/([\d\u202f ]+) ist keine Primzahl\./, '$1 不是质数。'],
         // bruchteilos5 and halbesos5: a fraction of a quantity ("24 的 $\tfrac23$ 是 16"), the steppers, the reasons; the units of the fractions
         ...(() => {
