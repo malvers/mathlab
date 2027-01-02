@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 GY 11 · 第 1.5 章 · 量身定做的函数 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="由条件求函数、最值问题、回归。第 1.5 章，互动教科书《数学 · Gymnasium 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="../../vendor/katex-0.16.9/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.5 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.5 章 · 学习领域 1 · 12月 · 1月</p>
+            <h1>量身定做的函数</h1>
+            <p class="b-hero-lead">一个滑梯在顶端和底端都应当水平地开始和结束，一座桥应当以优美的拱形跨过河流，一个盒子应当用很少的纸板装下尽可能多的东西。现在你把问题倒过来：不再研究一个给定的函数，而是由条件<b>构造</b>出合适的函数，寻找<b>最优解</b>，并用<b>回归</b>为测量数据找到最好的模型。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">1 个实验室</span><span class="b-chip">数学史</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/8-0.75*x^2+4"]' data-labels='["滑梯"]' data-lat="[2.2]" data-x="-0.5,4.6" data-y="-0.6,4.8" data-pts="[[0,4],[4,0],[2,2]]" data-xl="x/m" data-yl="y/m" data-h="240" data-aria="滑梯的剖面，顶端和底端都是水平的，中间有一个拐点"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>把图象的性质转化为<b>条件</b>，并用方程组确定多项式函数</li>
+                <li>不用辅助工具时最多三个未知数，用 CAS 时可以更多</li>
+                <li>借助目标函数、约束条件和定义域解决<b>最值问题</b></li>
+                <li>借助<b>回归</b>确定函数表达式，并评价模型的好坏</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">对 $f(x) = x^3$ 求 $f'(2)$⁠。</p><div class="b-sol"><p>$3 \times 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">解 $a + b = 2$⁠，$2a + b = 3$⁠。$a$ 是多少？</p><div class="b-sol"><p>相减：$a = 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">在可导函数的极大值点处，什么成立？</p><div class="b-mc"><button>$f(x) = 0$</button><button>$f'(x) = 0$</button><button>$f''(x) = 0$</button></div><div class="b-sol"><p>切线水平。</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="cm²"><p class="b-q-text">周长为 20 cm 的正方形面积是多少？</p><div class="b-sol"><p>边长 5 cm，面积 25 cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">完美的滑梯</div>
+            <div class="b-text"><p>一个滑梯从 4 m 高处开始，在水平距离 4 m 处到达地面；顶端和底端都应当是水平的，这样滑进去和滑出来时都不会有冲击。</p>
+                <ul><li>一条抛物线够用吗？你们有几个条件，需要几个未知数？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">最大的盒子</div>
+            <div class="b-text"><p>从一块 12 cm × 12 cm 的纸板的四个角上剪去正方形，再把四边折起来。</p>
+                <ul><li>做出边高为 1、2、3、4 cm 的盒子，并计算它们的容积。哪一个最大？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">有趋势的测量数据</div>
+            <div class="b-text"><p>一杯咖啡在变凉。你们每 5 分钟测一次温度。</p>
+                <ul><li>哪种函数类型合适：一次、二次还是指数？从哪里可以看出来？</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">拟合直线</span><span class="b-lab-what">穿过测量点的最佳直线</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="由条件求函数" data-toc-k="1" data-toc-short="1 由条件求函数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>由条件求多项式函数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>抛物线只有三个未知数，可滑梯给出了四个条件：$f(0) = 4$⁠，$f'(0) = 0$⁠，$f(4) = 0$⁠，$f'(4) = 0$⁠。所以需要一个三次函数 $f(x) = ax^3 + bx^2 + cx + d$⁠。前两个条件立即给出 $d = 4$ 和 $c = 0$⁠。由另外两个条件得：$64a + 16b + 4 = 0$ 和 $48a + 8b = 0$⁠，所以 $b = -6a$⁠，$-32a + 4 = 0$⁠：$a = \tfrac{1}{8}$⁠，$b = -\tfrac{3}{4}$⁠。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 由条件求函数</div>
+                <div class="b-text">
+                    <p>一个 $n$ 次多项式函数有 $n + 1$ 个系数；需要 $n + 1$ 个相互独立的条件。</p>
+                    <p>点 $P(x_0, y_0)$⁠：$f(x_0) = y_0$ · 在 $x_0$ 处取得极值：$f'(x_0) = 0$ · 在 $x_0$ 处有拐点：$f''(x_0) = 0$ · 在 $x_0$ 处斜率为 $m$⁠：$f'(x_0) = m$ · 与 $x$ 轴相切：$f(x_0) = 0$ 且 $f'(x_0) = 0$⁠。</p>
+                    <p><b>对称性可以减少未知数：</b>关于原点对称：所设解析式中只含奇次项；关于 $y$ 轴对称：只含偶次项。</p>
+                    <p>得到的线性方程组用高斯-若尔当消元法（第 2 章）求解，四个及以上未知数时用 CAS。最后：检验所有条件。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>无折点：</b>如果在连接点处函数值和斜率都相等，两段曲线就无折点地连接在一起。</p>
+            <p class="b-note"><b>条件太少</b>会得到一整族函数；条件太多而且互相矛盾，就一个函数也得不到。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 由条件确定函数</div>
+        <p class="b-help" style="margin:0 0 12px">选择条件的类型并拖动点。这个小工具会列出方程组并给出解。</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 三个点</div>
+            <div class="b-text"><p>一条抛物线经过 $(1, 2)$⁠、$(-1, 6)$ 和 $(2, 3)$⁠。</p></div>
+            <div class="b-sol"><p>解：$a + b + c = 2$⁠，$a - b + c = 6$⁠，$4a + 2b + c = 3$⁠。第一个方程减第二个方程：$2b = -4$⁠，$b = -2$⁠。</p>
+                <p>$a + c = 4$ 和 $4a + c = 7$⁠：$a = 1$⁠，$c = 3$⁠。<span class="b-res">$f(x) = x^2 - 2x + 3$</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 利用对称性</div>
+            <div class="b-text"><p>一个三次函数的图象关于原点对称，并有极大值点 $H(1, 2)$⁠。</p></div>
+            <div class="b-sol"><p>解：设 $f(x) = ax^3 + cx$⁠：$f(1) = a + c = 2$⁠，$f'(1) = 3a + c = 0$⁠。</p>
+                <p>$2a = -2$⁠：<span class="b-res">$f(x) = -x^3 + 3x$</span>。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $f(x) = ax^3 + bx^2 + cx + d$ 把下列条件转化为方程：a) 图象经过原点。b) 在 $x = 2$ 处取得极值。c) $W(1, 3)$ 是拐点。</p></div>
+            <div class="b-sol"><p>a) $d = 0$ &nbsp; b) $12a + 4b + c = 0$ &nbsp; c) $a + b + c + d = 3$ 且 $6a + 2b = 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>求经过 $(0, 3)$⁠、$(1, 0)$ 和 $(3, 0)$ 的抛物线，以及顶点为 $S(2, 1)$⁠、经过 $(0, 5)$ 的抛物线。</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 3$ 和 $(x - 2)^2 + 1 = x^2 - 4x + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一座桥拱的跨度为 40 m，中间高 10 m。求一条合适的抛物线。在距拱脚 5 m 处，拱有多高？</p></div>
+            <div class="b-sol"><p>$f(x) = -\tfrac{1}{40}x^2 + 10$⁠，$x \in [-20, 20]$⁠。在 $x = 15$ 处：$f(15) = 4.375$ m。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个三次函数的零点为 0、1 和 2，并经过 $(3, 6)$⁠。用一次因式相乘的形式设出解析式并求出它。</p></div>
+            <div class="b-sol"><p>$f(x) = a \cdot x(x - 1)(x - 2)$⁠，$6a = 6$⁠：$f(x) = x(x - 1)(x - 2)$⁠。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个四次函数的图象关于 $y$ 轴对称，在 $x = 1$ 处有极小值点且 $f(1) = 0$⁠，纵截距为 1。求出它，并用 CAS 检验这些条件。</p></div>
+            <div class="b-sol"><p>设 $ax^4 + cx^2 + e$⁠：$e = 1$⁠，$a + c + 1 = 0$⁠，$4a + 2c = 0$⁠，所以 $c = -2a$⁠，$-a + 1 = 0$⁠：$f(x) = x^4 - 2x^2 + 1 = (x^2 - 1)^2$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,125" data-ph="a ="><p class="b-q-text">滑梯函数的系数 $a$ 是多少？</p><div class="b-sol"><p>$a = \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="个数"><p class="b-q-text">确定一个三次函数需要几个条件？</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">“在 $x = 0$ 处有拐点”对应哪个条件？</p><div class="b-mc"><button>$f(0) = 0$</button><button>$f'(0) = 0$</button><button>$f''(0) = 0$</button></div><div class="b-sol"><p>拐点的必要条件。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="最值问题" data-toc-k="2" data-toc-short="2 最优解">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>最值问题</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>用 12 cm 纸板做成的边高为 $x$ 的盒子，容积为 $V(x) = x(12 - 2x)^2$⁠。有意义的范围是 $0 < x < 6$⁠。由 $V'(x) = (12 - 2x)(12 - 6x) = 0$ 得，在定义域内 $x = 2$⁠。在端点处 $V = 0$⁠，所以 $x = 2$ 给出最大值：$V(2) = 2 \times 8^2 = 128$ cm³。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 解最值问题的步骤</div>
+                <div class="b-text">
+                    <p>1. 画草图，给变量命名。2. <b>目标函数</b>：要取最大值或最小值的那个量。</p>
+                    <p>3. <b>约束条件</b>：把变量联系起来，使目标函数只依赖于一个变量。</p>
+                    <p>4. 由实际情境确定<b>定义域</b>。5. 用 $f' = 0$ 和充分条件求极值，并比较<b>端点处的函数值</b>。</p>
+                    <p>6. 作答：写出所有所求的量及其单位。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>典型结果：</b>周长一定时，正方形的面积最大；棱长之和一定时，正方体的体积最大。对称的解往往是最优的。</p>
+            <p class="b-note"><b>用 CAS</b> 可以画出目标函数的图象并读出最大值。但仍然必须说明理由。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 优化</div>
+        <p class="b-help" style="margin:0 0 12px">盒子、罐头或篱笆：改变变量，观察目标函数。最优解在哪里？$f' = 0$ 说明了什么？</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 靠墙的篱笆</div>
+            <div class="b-text"><p>用 40 m 长的篱笆靠着一面墙围出一块矩形花坛（三边用篱笆）。花坛最大能有多大？</p></div>
+            <div class="b-sol"><p>解：约束条件 $x + 2y = 40$⁠，目标函数 $A(y) = (40 - 2y)\,y$⁠，$0 < y < 20$⁠。</p>
+                <p>$A'(y) = 40 - 4y = 0 \Rightarrow y = 10$⁠，$x = 20$⁠：<span class="b-res">$A = 200$ m²</span>。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 抛物线下的矩形</div>
+            <div class="b-text"><p>在 $f(x) = 9 - x^2$ 下方有一个矩形，顶点为 $(\pm u, 0)$ 和 $(\pm u, f(u))$⁠。什么时候它最大？</p></div>
+            <div class="b-sol"><p>解：$A(u) = 2u(9 - u^2) = 18u - 2u^3$⁠，$A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt{3}$⁠。</p>
+                <p><span class="b-res">$A = 12\sqrt{3} \approx 20.8$</span> 个面积单位；$A''(u) = -12u < 0$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>两个正数的和为 10。它们的积最大是多少？两个数相差 8：它们的积最小可以是多少？</p></div>
+            <div class="b-sol"><p>25（5 和 5 时）；$-16$（$-4$ 和 $4$ 时）</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>利润用 $G(x) = -2x^2 + 120x - 1000$ 描述。产量为多少时利润最大？</p></div>
+            <div class="b-sol"><p>$G'(x) = -4x + 120 = 0$⁠：30 件，$G(30) = 800$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用 30 cm 宽的铁皮弯成一条横截面为矩形的雨水槽。两边要折多高，才能让尽可能多的水流走？</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - 2x)$⁠，在 $x = 7.5$ cm 时取最大值，$A = 112.5$ cm²。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个底面为正方形的长方体，所有棱长之和为 48 cm。求最大体积。</p></div>
+            <div class="b-sol"><p>$8a + 4h = 48$⁠，$V(a) = a^2(12 - 2a)$⁠，$V'(a) = 24a - 6a^2 = 0$⁠：$a = 4$⁠，$h = 4$⁠，$V = 64$ cm³。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>一个罐头应能装 1 升。半径为多少时用的铁皮最少？证明这时高和直径相等。</p></div>
+            <div class="b-hint"><p>$h = \dfrac{1000}{\pi r^2}$⁠，$O(r) = 2\pi r^2 + \dfrac{2000}{r}$⁠。</p></div>
+            <div class="b-sol"><p>$O'(r) = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi}$⁠，$r \approx 5.42$ cm。这时 $h = \dfrac{1000}{\pi r^2} = 2r$⁠。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="128" data-ph="cm³"><p class="b-q-text">用 12 cm 纸板做成的盒子的最大容积是多少？</p><div class="b-sol"><p>128 cm³</p></div></div>
+        <div class="b-q" data-ans="200" data-ph="m²"><p class="b-q-text">用 40 m 篱笆靠墙围成的花坛，最大面积是多少？</p><div class="b-sol"><p>200 m²</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">为什么要检查端点处的函数值？</p><div class="b-mc"><button>因为那里 $f' = 0$</button><button>因为最值可能在端点处取得</button><button>因为目标函数在那里没有定义</button></div><div class="b-sol"><p>$f' = 0$ 只能找到内部的局部极值。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="回归" data-toc-k="3" data-toc-short="3 回归">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">使用 CAS · 4 课时</span></div>
+    <h2><span class="b-no">3</span>用回归求函数表达式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>真实的测量数据从来不会恰好落在一条曲线上。与其硬找一个经过所有点的函数，不如在选定的类型中找一个<b>整体上最合适</b>的函数。CAS 用<b>最小二乘法</b>来做这件事：它选择参数，使偏差（残差）的平方和尽可能小。但函数类型必须由你自己选择并说明理由。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 回归</div>
+                <div class="b-text">
+                    <p><b>选择类型：</b>差相等 → 一次函数 · 差的差相等 → 二次函数 · 商相等 → 指数函数 · 周期性 → 正弦函数 · 趋近一个极限 → 有限增长。</p>
+                    <p><b>残差：</b>测量值减模型值。回归使残差的平方和最小。</p>
+                    <p><b>决定系数</b> $r^2$ 在 0 和 1 之间：越接近 1，模型对数据的描述就越好。</p>
+                    <p><b>局限：</b>模型只在数据的范围内有效；在远离数据范围的地方作预测（外推）是有风险的。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>过拟合：</b>过 5 个点总有一个四次函数。但它会跟随每一个测量波动，在点与点之间剧烈摆动。好的模型显示的是趋势。</p>
+            <p class="b-note"><b>用 CAS：</b>把测量数据输入两个列表，选择回归类型，读出方程和 $r^2$⁠，并把模型与数据点画在一起。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 回归</div>
+        <p class="b-help" style="margin:0 0 12px">选择线性、二次或指数回归，拖动测量点。方程和拟合优度怎样变化？</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 识别类型</div>
+            <div class="b-text"><p>某个总量在相继的几年中分别为 200、240、288。哪个模型合适？</p></div>
+            <div class="b-sol"><p>解：$\dfrac{240}{200} = \dfrac{288}{240} = 1.2$⁠：商相等，所以是指数型。</p>
+                <p><span class="b-res">$N(t) = 200 \times 1.2^t$</span>，每年增长 20%。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 冷却</div>
+            <div class="b-text"><p>在 20 °C 的房间里的咖啡：哪种模型类型合适？为什么单纯的 $a \cdot e^{-kt}$ 是错的？</p></div>
+            <div class="b-sol"><p>解：温度趋近 20 °C，而不是 0 °C。所以 $T(t) = 20 + a \cdot e^{-kt}$⁠。</p>
+                <p><span class="b-res">用 $T - 20$ 的值作回归</span>，之后再加上 20。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>哪个函数恰好符合？a) $(1, 3)$⁠，$(2, 5)$⁠，$(3, 7)$ &nbsp; b) $(0, 2)$⁠，$(1, 6)$⁠，$(2, 18)$ &nbsp; c) $(0, 1)$⁠，$(1, 2)$⁠，$(2, 5)$⁠，$(3, 10)$</p></div>
+            <div class="b-sol"><p>a) $y = 2x + 1$ &nbsp; b) $y = 2 \times 3^x$ &nbsp; c) $y = x^2 + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>一次回归给出 $y = 1.5x + 2$⁠，$r^2 = 0.98$⁠。模型对 $x = 10$ 的预测是什么？$r^2$ 表示什么？</p></div>
+            <div class="b-sol"><p>17；数据非常接近这条直线。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个衰减过程用 $N(t) = 100 \times 0.5^{\frac{t}{8}}$ 描述（$t$ 以天计）。求半衰期和 $N(24)$⁠。</p></div>
+            <div class="b-sol"><p>8 天；$N(24) = 100 \times 0.5^3 = 12.5$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>一个孩子从 2 岁到 10 岁几乎以每年 6 cm 的速度线性地长高。为什么这个模型不能用来预测他 40 岁时的身高？</p></div>
+            <div class="b-sol"><p>外推：生长会停止。线性模型预测的身高超过 2.5 m。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>测量数据：$t$（min）：0，5，10，15，20；$T$（°C）：85，62，46，36，29。用 CAS 求一个模型 $T(t) = 20 + a \cdot e^{-kt}$⁠，并估计咖啡什么时候是 25 °C。</p></div>
+            <div class="b-hint"><p>对 $T - 20$ 的值作指数回归：65，42，26，16，9。</p></div>
+            <div class="b-sol"><p>大约 $T(t) \approx 20 + 65e^{-0.1t}$⁠。由 $65e^{-0.1t} = 5$ 得 $t \approx 26$ 分钟。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="48" data-ph="y ="><p class="b-q-text">当 $x = 4$ 时，$y = 3 \times 2^x$ 的值是多少？</p><div class="b-sol"><p>48</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="%"><p class="b-q-text">总量 200、240、288 每年增长百分之几？</p><div class="b-sol"><p>20%</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">什么是残差？</p><div class="b-mc"><button>测量值减模型值</button><button>模型的初始值</button><button>回归直线的斜率</button></div><div class="b-sol"><p>某一点处的偏差。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = ax^2 + bx + c$ 满足 $f(0) = 2$⁠，$f'(0) = 3$ 和 $f(1) = 4$⁠。求 $f$⁠。</p></div>
+            <div class="b-sol"><p>$c = 2$⁠，$b = 3$⁠，$a + 5 = 4$⁠：$f(x) = -x^2 + 3x + 2$⁠。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>与第 1.4 章联系：</b>证明滑梯函数 $f(x) = \tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$ 在 $x = 2$ 处最陡。滑梯在那里有多陡？</p></div>
+            <div class="b-sol"><p>在 $x = 2$ 处 $f''(x) = \tfrac{3}{4}x - \tfrac{3}{2} = 0$⁠；$f'(2) = 1.5 - 3 = -1.5$⁠：下坡的坡度为 150%，约 56°。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>当价格为每件 $p(x) = 100 - 2x$ 欧元时，能卖出 $x$ 件。销量为多少时收入最大？</p></div>
+            <div class="b-sol"><p>$E(x) = x(100 - 2x)$⁠，在 $x = 25$ 时取最大值，$E = 1250$ 欧元。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>两条道路，$x \leq 0$ 时 $y = 0$⁠，$x \geq 4$ 时 $y = x - 4$⁠，要在 $x = 0$ 和 $x = 4$ 之间用一条抛物线无折点地连接起来。求出它。</p></div>
+            <div class="b-sol"><p>$f(0) = 0$⁠，$f'(0) = 0$⁠，$f(4) = 0$⁠，$f'(4) = 1$⁠：四个条件，抛物线不够。设 $ax^3 + bx^2$⁠：$64a + 16b = 0$⁠，$48a + 8b = 1$⁠：$a = \tfrac{1}{16}$⁠，$b = -\tfrac{1}{4}$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：高斯重新找到一颗行星" data-toc-k="X" data-toc-short="谷神星">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">天文学与历史</span></div>
+    <h2>高斯重新找到一颗行星</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1801 年 1 月 1 日，天文学家朱塞普·皮亚齐在巴勒莫发现了一个新的天体——矮行星谷神星。他跟踪观测了大约 40 天，之后谷神星就消失在太阳的光芒中。24 岁的卡尔·弗里德里希·高斯根据为数不多而且不精确的观测数据，把它的轨道算得如此精确，以致 1801 年底人们几乎恰好在他预言的位置重新找到了谷神星。</p>
+            <p>他用的工具之一就是<b>最小二乘法</b>：选择轨道，使它与测量值之间偏差的平方和最小。不过最先发表这种方法的，是 1805 年在巴黎的阿德里安-马里·勒让德。高斯在 1809 年描述了这种方法，并写道他从 1795 年起就在使用它。由此引发了一场优先权之争。直到今天，CAS 中的每一次回归都建立在这个思想之上。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>A.-M. Legendre，“Nouvelles méthodes pour la détermination des orbites des comètes”，巴黎，1805 年，附录。C. F. Gauß，“Theoria motus corporum coelestium”，汉堡，1809 年。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="本章小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>条件</h4><p>点 → $f$⁠，极值 → $f' = 0$⁠，拐点 → $f'' = 0$⁠；$n$ 次函数需要 $n + 1$ 个条件。</p></div>
+        <div><p>滑梯：$\tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>对称性</h4><p>关于原点对称：只含奇次项；关于 $y$ 轴对称：只含偶次项。</p></div>
+        <div><p>$H(1, 2)$⁠：$-x^3 + 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>最值问题</h4><p>目标函数、约束条件、定义域、$f' = 0$⁠、端点。</p></div>
+        <div><p>盒子：$x = 2$⁠，$V = 128$ cm³</p></div></div>
+    <div class="b-rueck"><div><h4>回归</h4><p>有理有据地选择类型，最小二乘法，解释 $r^2$⁠。</p></div>
+        <div><p>200，240，288：$200 \times 1.2^t$</p></div></div>
+    <div class="b-rueck"><div><h4>局限</h4><p>模型只在数据范围内有效；避免过拟合。</p></div>
+        <div><p>孩子的生长</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮 · 不用辅助工具</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">经过 $(1, 2)$⁠、$(-1, 6)$⁠、$(2, 3)$ 的抛物线：$b$ 是多少？</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+            <div class="b-q" data-ans="81" data-ph="cm²"><p class="b-q-text">周长为 36 cm 的矩形的最大面积是多少？</p><div class="b-sol"><p>边长为 9 cm 的正方形</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">“关于原点对称、三次”应当怎样设解析式？</p><div class="b-mc"><button>$ax^3 + bx^2$</button><button>$ax^3 + d$</button><button>$ax^3 + cx$</button></div><div class="b-sol"><p>只含奇次项。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮 · 使用辅助工具</div>
+            <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="cm"><p class="b-q-text">用铁皮最少的 1 升罐头的半径是多少（保留两位小数）？</p><div class="b-sol"><p>$\sqrt[3]{\tfrac{500}{\pi}} \approx 5.42$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-tol="0.01" data-ph="N(24)"><p class="b-q-text">$N(t) = 100 \times 0.5^{t/8}$⁠：$N(24)$ 是多少？</p><div class="b-sol"><p>12.5</p></div></div>
+            <div class="b-q" data-ans="1250" data-ph="欧元"><p class="b-q-text">当 $p(x) = 100 - 2x$ 时，最大收入是多少？</p><div class="b-sol"><p>1250 欧元</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">由条件求函数</span><span class="b-lab-what">转化条件、方程组，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">最值问题</span><span class="b-lab-what">目标函数与约束条件，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">回归</span><span class="b-lab-what">模型类型、拟合优度、局限，20 道题</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">11/I 学期考试</span><span class="b-lab-what">微分学与矩阵综合，20 道题</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Gymnasium 11 年级，Grundkurs · 学习领域 1，依据萨克森州 Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="../../vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../../vendor/katex-0.16.9/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
