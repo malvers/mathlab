@@ -58,7 +58,7 @@ window.BuchZH && BuchZH.add('gy8', {
         'Abstand $d$ zum Baum': '到树的距离 $d$', 'Höhe ausrechnen': '算出高度', 'Neuer Baum': '换一棵树', 'Stab 2 m': '2 m 高的杆',
         'Baum und Stab mit ihren Schatten': '树和杆及其影子', 'Höhenmessung mit dem Försterdreieck': '用林务员三角板测量高度',
         // rueckwaerts8 ('Richtig!' as js/buch-zh/zahlen.js)
-        'Rückwärts: ein Schritt': '逆推：一步', 'Neues Rätsel': '新谜题', 'Startzahl': '起始数',
+        'Rückwärts: ein Schritt': '逆推：一步', 'rw8-chain rw8-back': 'rw8-chain rw8-back', 'geteilt durch': '除以', 'Neues Rätsel': '新谜题', 'Startzahl': '起始数',
         // mcpi8 (Viertelkreis = 四分之一圆; the counts are rules below)
         'Zufallspunkte in einem Quadrat, Treffer im Viertelkreis gelb': '正方形中的随机点，落在四分之一圆内的点为黄色',
         // sammel8 (Sammelalbum = 集卡册, Bild = 卡片, Tüte = 包; the sentences with numbers are rules below)
@@ -162,6 +162,9 @@ window.BuchZH && BuchZH.add('gy8', {
         ['Deine Peillinie geht über die Spitze hinweg: Geh näher heran.', '你的视线从树梢上方经过：走近一些。'],
         // rueckwaerts8
         ['Das passt nicht.', '不对。'], ['Richtig!', '正确！'],
+        // check helpers: the source pieces of the sentences the rules below translate whole
+        ['Ich denke mir eine Zahl und rechne: ', '我心里想了一个数，然后'], ['. Heraus kommt $', '。结果是 $'], ['$. Welche Zahl war es?', '$。这个数是多少？'],
+        ['Mit $', '用 $'], ['Rückwärts von $', '从 $'], ['$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>', '$ 出发，用逆运算倒推回去：起始数是 <b>'],
         ['Probier eine Zahl im ersten Kästchen, oder rechne rückwärts: Jede Rechnung wird durch ihre Umkehrung ersetzt, plus durch minus, mal durch geteilt.',
             '在第一个方框里试一个数，或者逆推：每一步运算都换成它的逆运算，加换成减，乘换成除。'],
         // mcpi8
