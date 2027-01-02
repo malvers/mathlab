@@ -330,3 +330,43 @@ Open questions for a native speaker (zh-13):
 36. 定类 / 定序 / 定量尺度 for Nominal- / Ordinal- / metrische Skala – do Chinese Grade 9 pupils know these, or is 分类数据 / 顺序数据 / 数值数据 better?
 37. 射影定理（高）/（直角边）for Höhensatz and Kathetensatz – fine, or name them by formula only?
 38. 幂的运算法则 / 运算律保持不变的原则 for Potenzgesetze / Permanenzprinzip – the second has no school term in China.
+
+### Gymnasium 5 (mathegy5-zh, block zh-21; new module js/buch-zh/gy5.js)
+
+| German | Chinese | note |
+|---|---|---|
+| Stellenwerttafel · Stelle · Ziffer · Dreiergruppe | 数位顺序表 · 数位 · 数字 · （德国的）三位一组 | the widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) with Chinese column names; the text explains the Chinese 个级/万级/亿级 once |
+| Zahlwort (wort() of gy5) | 四百七十三万八千二百一十六 · 三点零四七 | zh0 rule, 人教版 reading (零, 一十 → 十 at the start) |
+| runden · aufrunden / abrunden · auf Zehner | 求近似数 · 五入 / 四舍 · 精确到十位 | 四舍五入法; "aufrunden" in Sachaufgaben = 进一法 |
+| Vorgänger / Nachfolger | 前一个数 / 后一个数 | |
+| Summe · Differenz · Produkt · Quotient; Summand, Minuend, Subtrahend, Faktor, Dividend, Divisor | 和 · 差 · 积 · 商；加数、被减数、减数、因数、被除数、除数 | |
+| Vertauschungs- / Verbindungs- / Verteilungsgesetz | 交换律 / 结合律 / 分配律 | |
+| Überschlag · Probe · Rest | 估算 · 验算 · 余数（“6 余 3”） | |
+| Potenz · Basis · Exponent · Vorrangregeln · Punkt vor Strich | 乘方 · 底数 · 指数 · 运算顺序 · 先乘除后加减 | "zwei hoch fünf" = 2 的 5 次方 |
+| ":" (Division) · "·" zwischen Zahlen | \div in TeX, ÷ and × in plain text and in the widgets | ratios stay ":"; \cdot stays between letters |
+| Teiler · Vielfaches · Teilermenge · Quersumme · Teilbarkeitsregeln | 因数 · 倍数 · 因数集合 · 各位数字之和 · 整除的特征 | $3 \mid 12$ kept, explained as the German notation |
+| Primzahl · Primfaktorzerlegung · Primzahlzwillinge · kgV | 质数 · 分解质因数 · 孪生质数 · 最小公倍数 | |
+| Zähler · Nenner · Stammbruch · kürzen · erweitern · echter / unechter Bruch · gemischte Zahl | 分子 · 分母 · 分数单位 · 约分 · 扩分（分子分母同乘） · 真分数 / 假分数 · 带分数 | 扩分 is not a 人教版 word; question below |
+| Zehnerbruch · Dezimalzahl · Komma · Zehntel | 分母是 10、100、1000 的分数 · 小数 · 小数点 · 十分之一 / 十分位 | 3.47 读作三点四七 |
+| arithmetisches Mittel (Klasse 5) · Ausgleichen | 平均数 · 移多补少 | |
+| Koordinatensystem · Ursprung · x-/y-Koordinate · Gitterpunkt | 坐标系 · 原点 · 横坐标 / 纵坐标 · 格点 | points (2, 7) |
+| Strecke · Strahl · Gerade · parallel · senkrecht | 线段 · 射线 · 直线 · 平行 · 垂直 | |
+| Scheitel · Schenkel · spitz / recht / stumpf / gestreckt / überstumpf / Vollwinkel · Nullwinkel | 顶点 · 边 · 锐角 / 直角 / 钝角 / 平角 / 优角 / 周角 · 零角 | 优角 is not 人教版 primary school |
+| Scheitel- / Neben- / Stufen- / Wechselwinkel | 对顶角 / 邻补角 / 同位角 / 内错角 | as 人教版 七年级 |
+| Geodreieck | 三角尺（德国带量角刻度的 Geodreieck）/ 量角器 | explained once |
+| achsensymmetrisch · punktsymmetrisch · Symmetrieachse · Symmetriezentrum | 轴对称图形 · 中心对称图形 · 对称轴 · 对称中心 | |
+| Verschiebung · Drehung · Spiegelung · Bildfigur · A′ | 平移 · 旋转 · 轴对称（翻折） · 像 · A 撇 | |
+| Rechteck · Umfang u · Flächeninhalt A · Ar · Hektar | 长方形（widget key "Rechteck" = 矩形, as the other branches） · 周长 u · 面积 A · 公亩 · 公顷 | letters stay German, Chinese S / C named once |
+| Quader · Würfel · Ecke · Kante · Fläche · Schrägbild · Körpernetz · Ansichten | 长方体 · 正方体 · 顶点 · 棱 · 面 · 直观图 · 展开图 · 俯视图 / 主视图 / 左视图 | |
+| Volumen V · Oberflächeninhalt O · Hohlmaße | 体积 V · 表面积 O · 容积单位（升、毫升） | |
+| Größe · Maßzahl · Einheit · Umrechnungszahl · gemischte Angabe | 量 · 数值 · 单位 · 进率 · 复名数 | widget key "Größe" = 量 (not 大小 as d-os6) |
+| Fermi-Aufgabe · Fahrplan | 费米问题 · 时刻表 | |
+| Additionssystem · Stellenwertsystem · Zweier- / Fünfer- / Zwanzigersystem | 累加记数制 · 位值制 · 二进制 / 五进制 / 二十进制 | |
+| Linienbrett · Rechenpfennig · bündeln | 线算板 · 算币 · 进位 | |
+
+Open questions for a native speaker (zh-21):
+
+39. 扩分 for "erweitern" (Chinese primary books only say 分子和分母同时乘相同的数) – acceptable as a short name?
+40. The place-value widget keeps the German three-digit groups (十亿 · 百万 · 千 · 个) – confusing for Chinese pupils who learn 个级/万级/亿级?
+41. 优角 for "überstumpfer Winkel" and 零角 for "Nullwinkel" – fine for grade 5?
+42. Letters u (Umfang), A (Fläche), O (Oberfläche) kept from the German book, with the Chinese C / S named once – or replace them?
