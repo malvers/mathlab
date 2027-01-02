@@ -116,6 +116,8 @@ window.BuchZH && BuchZH.add('gy11lk', {
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', '当 $a = e$ 时，极限恰好是 1：$\\left(e^x\\right)\' = e^x$。'],
         ['Bei welcher Basis ist der Grenzwert genau 1?', '底数取多少时，极限恰好是 1？'],
         // drehraum ("Drehung um die z-Achse um 90°:" has its rule below)
+        // (the two pieces are for check.mjs; in the page the rule below has already turned the heading)
+        ['Drehung um die ', '绕 '], ['-Achse um ', ' 轴旋转 '],
         ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$。沿旋转轴方向的坐标保持不变，'], ['die beiden anderen werden wie in der Ebene gedreht.', '另外两个坐标像在平面中一样旋转。'],
         // fixpunkt
         ['10 Schritte', '10 步'],
